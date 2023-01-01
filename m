@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] urbit: 0.7.3 -> 1.15
-Date: Sun, 01 Jan 2023 01:20:56 +0000
-Message-ID: <208483.r1233381822@nixpkgs.nixlore.dev>
-In-Reply-To: <208483@nixpkgs.nixlore.dev>
-References: <208483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] krb5: 1.20 -> 1.20.1
+Date: Sun, 01 Jan 2023 01:21:10 +0000
+Message-ID: <208521.c1368315451@nixpkgs.nixlore.dev>
+In-Reply-To: <208521@nixpkgs.nixlore.dev>
+References: <208521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#pullrequestreview-1233381822
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208521#issuecomment-1368315451
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
-
-If packages are more complex and require patches then the nix file should be in the same directory as a default.nix
+Built packages from #207869 on macos 10.15, nixos x86_64 & aarch64-linux.
