@@ -1,15 +1,17 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/system/boot/luksroot.nix: fallback on invalid keyfile
-Date: Fri, 30 Dec 2022 16:53:36 +0000
-Message-ID: <179836.c1368009355@nixpkgs.nixlore.dev>
-In-Reply-To: <179836@nixpkgs.nixlore.dev>
-References: <179836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] Update modsecurity packages
+Date: Sun, 01 Jan 2023 13:45:05 +0000
+Message-ID: <179583.c1368446974@nixpkgs.nixlore.dev>
+In-Reply-To: <179583@nixpkgs.nixlore.dev>
+References: <179583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179836#issuecomment-1368009355
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179583#issuecomment-1368446974
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ ping? Is there anything I could do to bump this review up?
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
+
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
