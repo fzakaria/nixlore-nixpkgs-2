@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Sat, 31 Dec 2022 09:28:16 +0000
-Message-ID: <158486.c1368190760@nixpkgs.nixlore.dev>
-In-Reply-To: <158486@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 00:02:25 +0000
+Message-ID: <158486.rc1059689936@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.patch.d35f5c2695ee@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.patch.d35f5c2695ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1368190760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1059689936
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29598,7 +29598,9 @@ with pkgs;
+>  
+>    slack-term = callPackage ../applications/networking/instant-messengers/slack-term { };
+>  
+> -  singularity = callPackage ../applications/virtualization/singularity { };
+> +  inherit (
+> +    callPackage ../applications/virtualization/singularity/packages.nix { }
+> +  ) apptainer singularity;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1630
+```suggestion
+  inherit (callPackage ../applications/virtualization/singularity/packages.nix { })
+    apptainer
+    singularity;
+```
