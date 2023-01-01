@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: use buildDotnetModule, add update script
-Date: Thu, 29 Dec 2022 16:34:15 +0000
-Message-ID: <191541.c1367450779@nixpkgs.nixlore.dev>
-In-Reply-To: <191541@nixpkgs.nixlore.dev>
-References: <191541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] doc/testers: testVersion -> testers.testVersion, add example
+Date: Sun, 01 Jan 2023 13:40:49 +0000
+Message-ID: <191398.c1368446303@nixpkgs.nixlore.dev>
+In-Reply-To: <191398@nixpkgs.nixlore.dev>
+References: <191398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191541#issuecomment-1367450779
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191398#issuecomment-1368446303
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also needs to make sure darwin works.
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
+
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
