@@ -1,48 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/cri-o: source cni and crictl from package
+Subject: [PATCH 1/1] qownnotes: 22.11.7 -> 22.12.3
 Date: Sun, 01 Jan 2023 02:49:09 +0000
-Message-ID: <208578.patch.7ef9b5893d12@nixpkgs.nixlore.dev>
-In-Reply-To: <208578@nixpkgs.nixlore.dev>
-References: <208578@nixpkgs.nixlore.dev>
+Message-ID: <208579.patch.90fa7722de44@nixpkgs.nixlore.dev>
+In-Reply-To: <208579@nixpkgs.nixlore.dev>
+References: <208579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208578/commits/7ef9b5893d12e3eeed0f360d8683be69f1e3d41a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208579/commits/90fa7722de44241ccbf2c4aeb8eb5d92cb8a18d0
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/cri-o.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/office/qownnotes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 95ce1fea58bb..c71035c338db 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, utils, ... }:
-+{ config, lib, pkgs, ... }:
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+index 73c470259f14..bb27f0d4ec90 100644
+--- a/pkgs/applications/office/qownnotes/default.nix
++++ b/pkgs/applications/office/qownnotes/default.nix
+@@ -5,13 +5,13 @@
  
- with lib;
- let
-@@ -93,7 +93,7 @@ in
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package pkgs.cri-tools ];
+ mkDerivation rec {
+   pname = "qownnotes";
+-  version = "22.11.7";
++  version = "22.12.3";
  
--    environment.etc."crictl.yaml".source = utils.copyFile "${pkgs.cri-o-unwrapped.src}/crictl.yaml";
-+    environment.etc."crictl.yaml".source = "${cfg.package}/etc/crictl.yaml";
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
+     # Fetch the checksum of current version with curl:
+     # curl https://download.tuxfamily.org/qownnotes/src/qownnotes-<version>.tar.xz.sha256
+-    sha256 = "2fbc20f17422bc44c35dd3e78feb710ca275ecb34c550b2a9c743939531f7878";
++    sha256 = "sha256-fpI7RYOGmWwmau6tF8FPmY2/FtN9foWRX8/WgrNU6E8=";
+   };
  
-     virtualisation.cri-o.settings.crio = {
-       storage_driver = cfg.storageDriver;
-@@ -124,8 +124,8 @@ in
-       };
-     };
- 
--    environment.etc."cni/net.d/10-crio-bridge.conf".source = utils.copyFile "${pkgs.cri-o-unwrapped.src}/contrib/cni/10-crio-bridge.conf";
--    environment.etc."cni/net.d/99-loopback.conf".source = utils.copyFile "${pkgs.cri-o-unwrapped.src}/contrib/cni/99-loopback.conf";
-+    environment.etc."cni/net.d/10-crio-bridge.conf".source = "${cfg.package}/etc/cni/net.d/10-crio-bridge.conf";
-+    environment.etc."cni/net.d/99-loopback.conf".source = "${cfg.package}/etc/cni/net.d/99-loopback.conf";
-     environment.etc."crio/crio.conf.d/00-default.conf".source = cfgFile;
- 
-     # Enable common /etc/containers configuration
+   nativeBuildInputs = [ qmake qttools ];
