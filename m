@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nativeCheckInputs
-Date: Sun, 01 Jan 2023 18:07:50 +0000
-Message-ID: <206742.r1233447909@nixpkgs.nixlore.dev>
-In-Reply-To: <206742@nixpkgs.nixlore.dev>
-References: <206742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imageio: 2.22.4 -> 2.23.0
+Date: Sun, 01 Jan 2023 18:31:59 +0000
+Message-ID: <206892.merged.1672597919@nixpkgs.nixlore.dev>
+In-Reply-To: <206892@nixpkgs.nixlore.dev>
+References: <206892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#pullrequestreview-1233447909
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 13cd9acb77ece3159bb07f7d0ad1af0fcba3f464.
