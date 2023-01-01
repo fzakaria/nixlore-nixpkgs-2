@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry2nix: 1.38.0 -> 1.39.1
-Date: Sun, 01 Jan 2023 17:36:35 +0000
-Message-ID: <205429.c1368494531@nixpkgs.nixlore.dev>
-In-Reply-To: <205429@nixpkgs.nixlore.dev>
-References: <205429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: mark insecure
+Date: Sun, 01 Jan 2023 17:36:36 +0000
+Message-ID: <205341.c1368494534@nixpkgs.nixlore.dev>
+In-Reply-To: <205341@nixpkgs.nixlore.dev>
+References: <205341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205429#issuecomment-1368494531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205341#issuecomment-1368494534
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
