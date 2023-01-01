@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak hevm
-Date: Sun, 01 Jan 2023 09:38:22 +0000
-Message-ID: <208484.merged.1672565902@nixpkgs.nixlore.dev>
-In-Reply-To: <208484@nixpkgs.nixlore.dev>
-References: <208484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] nixos/webhook: init
+Date: Sun, 01 Jan 2023 09:57:23 +0000
+Message-ID: <208547.c1368400760@nixpkgs.nixlore.dev>
+In-Reply-To: <208547@nixpkgs.nixlore.dev>
+References: <208547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208484
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208547#issuecomment-1368400760
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 7584aa9bcad4deb76c7da4f46e9aa671d2b88cf8.
+Yeah, I forgot about that.
+
+I had to delete the release notes for this to apply, of course.
+
+@ofborg test webhook
