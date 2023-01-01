@@ -1,39 +1,53 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libbluray: 1.3.2 -> 1.3.4
-Date: Sun, 01 Jan 2023 22:53:11 +0000
-Message-ID: <208681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libbluray: 1.3.2 -> 1.3.4
+Date: Sun, 01 Jan 2023 22:53:12 +0000
+Message-ID: <208681.patch.7789eab44f0b@nixpkgs.nixlore.dev>
+In-Reply-To: <208681@nixpkgs.nixlore.dev>
+References: <208681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208681/commits/7789eab44f0ba31c46064fda14e21096f88221c6
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208681
-base-commit: 619b9dd1cde26f981d5634dc4491820c4187f1cb
+ .../libraries/libbluray/default.nix            | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
+index f987e7c6497f..bc10d06b846c 100644
+--- a/pkgs/development/libraries/libbluray/default.nix
++++ b/pkgs/development/libraries/libbluray/default.nix
+@@ -11,27 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libbluray";
+-  version = "1.3.2";
++  version = "1.3.4";
+ 
+   src = fetchurl {
+     url = "https://get.videolan.org/libbluray/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-RWgU258Hwe7N736ED8uyCXbvgU34dUKL+4Hs9FhR8XA=";
++    hash = "sha256-R4/9aKD13ejvbKmJt/A1taCiLFmRQuXNP/ewO76+Xys=";
+   };
+ 
+-  patches = [
+-    ./BDJ-JARFILE-path.patch
+-    (fetchpatch {
+-      name = "Initial-support-for-Java-18.patch";
+-      url = "https://code.videolan.org/videolan/libbluray/-/commit/3187c3080096e107f0a27eed1843232b58342577.patch";
+-      hash = "sha256-2TSciAoPzELkgmFGB38h1RgynOCJueyCL8hIADxAPHo=";
+-    })
+-    (fetchpatch {
+-      name = "bd-j-BDJSecurityManager-Change-setSecurityManager-de.patch";
+-      url = "https://code.videolan.org/videolan/libbluray/-/commit/9a2d23d049760ef9cc9661ff90011a84d90368f1.patch";
+-      hash = "sha256-xCc2h5ocXCqnpVMPQaybT2Ncs2YOzifQ0mlCCUhYlc8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config autoreconfHook ]
+     ++ lib.optionals withJava [ ant ];
+ 
