@@ -1,42 +1,109 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups: fix #195090
-Date: Sun, 01 Jan 2023 22:37:23 +0000
-Message-ID: <208676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: fix #195090
+Date: Sun, 01 Jan 2023 22:37:24 +0000
+Message-ID: <208676.patch.2d713823a77e@nixpkgs.nixlore.dev>
+In-Reply-To: <208676@nixpkgs.nixlore.dev>
+References: <208676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208676/commits/2d713823a77e84c0a8d783c9e63a6cc219f564ec
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes #195090. Upstream PR https://github.com/OpenPrinting/cups/pull/578.
-
-Completely **untested** due to massive rebuild.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Patch message is in that file; also submitted upstream but that will
+probably take a while, so this is a stopgap until then.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208676
-base-commit: 051d49badb03c9c6587a6e50f4fccb4d897c137f
+ ...log-level-for-Expiring-subscriptions.patch | 29 +++++++++++++++++++
+ pkgs/misc/cups/0001-TargetConditionals.patch  | 29 -------------------
+ pkgs/misc/cups/default.nix                    |  4 +++
+ 3 files changed, 33 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/misc/cups/0001-Increase-log-level-for-Expiring-subscriptions.patch
+ delete mode 100644 pkgs/misc/cups/0001-TargetConditionals.patch
+
+diff --git a/pkgs/misc/cups/0001-Increase-log-level-for-Expiring-subscriptions.patch b/pkgs/misc/cups/0001-Increase-log-level-for-Expiring-subscriptions.patch
+new file mode 100644
+index 000000000000..d686b24af601
+--- /dev/null
++++ b/pkgs/misc/cups/0001-Increase-log-level-for-Expiring-subscriptions.patch
+@@ -0,0 +1,29 @@
++From 7225df2a2a52309dcb11922d718f79329cbdaefb Mon Sep 17 00:00:00 2001
++From: ckie <git-525ff67@ckie.dev>
++Date: Mon, 2 Jan 2023 00:20:51 +0200
++Subject: [PATCH] Increase log level for "Expiring subscriptions..."
++
++Fixes https://github.com/NixOS/nixpkgs/issues/195090.
++
++NixOS systems with Avahi enabled would previously spam the journal with
++this log message once a second: this hides that spam behind the log level.
++---
++ scheduler/subscriptions.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/scheduler/subscriptions.c b/scheduler/subscriptions.c
++index 2dbb28f85..9b31ec250 100644
++--- a/scheduler/subscriptions.c
+++++ b/scheduler/subscriptions.c
++@@ -621,7 +621,7 @@ cupsdExpireSubscriptions(
++   curtime = time(NULL);
++   update  = 0;
++ 
++-  cupsdLogMessage(CUPSD_LOG_INFO, "Expiring subscriptions...");
+++  cupsdLogMessage(CUPSD_LOG_DEBUG, "Expiring subscriptions...");
++ 
++   for (sub = (cupsd_subscription_t *)cupsArrayFirst(Subscriptions);
++        sub;
++-- 
++2.38.1
++
+diff --git a/pkgs/misc/cups/0001-TargetConditionals.patch b/pkgs/misc/cups/0001-TargetConditionals.patch
+deleted file mode 100644
+index 42cd4c051d4b..000000000000
+--- a/pkgs/misc/cups/0001-TargetConditionals.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-From 1204c841999808ba27267a0039777dcbccdcd6e3 Mon Sep 17 00:00:00 2001
+-From: toonn <toonn@toonn.io>
+-Date: Sun, 27 Jun 2021 12:30:08 +0200
+-Subject: [PATCH] TargetConditionals
+-
+----
+- test/ippserver.c | 6 +++++-
+- 1 file changed, 5 insertions(+), 1 deletion(-)
+-
+-diff --git a/test/ippserver.c b/test/ippserver.c
+-index 38b304f..68ccab1 100644
+---- a/test/ippserver.c
+-+++ b/test/ippserver.c
+-@@ -25,7 +25,11 @@
+-  * Include necessary headers...
+-  */
+- 
+--#include <config.h>			/* CUPS configuration header */
+-+#ifdef __APPLE__
+-+#  include <xcode/config.h>		/* CUPS configuration header macOS */
+-+#else
+-+#  include <config.h>			/* CUPS configuration header */
+-+#endif /* __APPLE__ */
+- #include <cups/cups.h>			/* Public API */
+- #include <cups/string-private.h>	/* CUPS string functions */
+- #include <cups/thread-private.h>	/* For multithreading functions */
+--- 
+-2.17.2 (Apple Git-113)
+-
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index b707647377ca..72fee09dc4e8 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -35,6 +35,10 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+ 
++  patches = [
++    ./0001-Increase-log-level-for-Expiring-subscriptions.patch
++  ];
++
+   postPatch = ''
+     substituteInPlace cups/testfile.c \
+       --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
