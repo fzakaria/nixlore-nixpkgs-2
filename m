@@ -1,83 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.recoll: add changelog to meta
-Date: Sun, 01 Jan 2023 02:45:03 +0000
-Message-ID: <208577.patch.26fff39e4f5b@nixpkgs.nixlore.dev>
-In-Reply-To: <208577@nixpkgs.nixlore.dev>
-References: <208577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] cri-o, skopeo: install config files
+Date: Sun, 01 Jan 2023 02:49:05 +0000
+Message-ID: <208578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208577/commits/26fff39e4f5bd4c4ccde1397aa92532fe4d3f95b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208578
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- specify license
----
- pkgs/applications/search/recoll/default.nix | 36 ++++++++++++++++-----
- 1 file changed, 28 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
-index 9fefc3070357..c037e41d74c6 100644
---- a/pkgs/applications/search/recoll/default.nix
-+++ b/pkgs/applications/search/recoll/default.nix
-@@ -42,9 +42,18 @@ mkDerivation rec {
-     sha256 = "sha256-ffD49sGYWYEWAFPRtpyDU/CYFvkrEDL21Ddq3QsXCvc=";
-   };
- 
--  configureFlags = [ "--enable-recollq" "--disable-webkit" "--without-systemd" ]
--    ++ lib.optionals (!withGui) [ "--disable-qtgui" "--disable-x11mon" ]
--    ++ (if stdenv.isLinux then [ "--with-inotify" ] else [ "--without-inotify" ]);
-+  configureFlags = [
-+    "--enable-recollq"
-+    "--disable-webkit"
-+    "--without-systemd"
-+  ] ++ lib.optionals (!withGui) [
-+    "--disable-qtgui"
-+    "--disable-x11mon"
-+  ] ++ (if stdenv.isLinux then [
-+    "--with-inotify"
-+  ] else [
-+    "--without-inotify"
-+  ]);
- 
-   NIX_CFLAGS_COMPILE = [ "-DNIXPKGS" ];
- 
-@@ -54,13 +63,23 @@ mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
--    file pkg-config python3Packages.setuptools which
-+    file
-+    pkg-config
-+    python3Packages.setuptools
-+    which
-   ];
- 
-   buildInputs = [
--    bison chmlib python3Packages.python xapian zlib
--  ] ++ lib.optional withGui qtbase
--    ++ lib.optional stdenv.isDarwin libiconv;
-+    bison
-+    chmlib
-+    python3Packages.python
-+    xapian
-+    zlib
-+  ] ++ lib.optional withGui [
-+    qtbase
-+  ] ++ lib.optional stdenv.isDarwin [
-+    libiconv
-+  ];
- 
-   # the filters search through ${PATH} using a sh proc 'checkcmds' for the
-   # filtering utils. Short circuit this by replacing the filtering command with
-@@ -108,7 +127,8 @@ mkDerivation rec {
-       members, email attachments.
-     '';
-     homepage = "https://www.lesbonscomptes.com/recoll/";
--    license = licenses.gpl2;
-+    changelog = "https://www.lesbonscomptes.com/recoll/pages/release-${version}.html";
-+    license = licenses.gpl2Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ jcumming ];
-   };
+Installing these files into the package outputs allows for easier access to them on non-nixos platforms.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208578
+base-commit: d87fcbe3cd948f8f1616723d2ed2e05f13ca13a5
