@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: clear clients Connection headers
-Date: Fri, 30 Dec 2022 23:19:33 +0000
-Message-ID: <196154.c1368121029@nixpkgs.nixlore.dev>
-In-Reply-To: <196154@nixpkgs.nixlore.dev>
-References: <196154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backport 22.05 - libtoxcore_0_1: remove
+Date: Sun, 01 Jan 2023 13:39:35 +0000
+Message-ID: <196308.c1368446072@nixpkgs.nixlore.dev>
+In-Reply-To: <196308@nixpkgs.nixlore.dev>
+References: <196308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196154#issuecomment-1368121029
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196308#issuecomment-1368446072
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is this required? It's not immediately obvious.
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
+
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
