@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] urbit: 0.7.3 -> 1.15
-Date: Sun, 01 Jan 2023 01:19:01 +0000
-Message-ID: <208483.rc1059694203@nixpkgs.nixlore.dev>
+Date: Sun, 01 Jan 2023 01:19:07 +0000
+Message-ID: <208483.rc1059694204@nixpkgs.nixlore.dev>
 In-Reply-To: <208483.patch.8d95edc2aaf0@nixpkgs.nixlore.dev>
 References: <208483@nixpkgs.nixlore.dev> <208483.patch.8d95edc2aaf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#discussion_r1059694203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208483#discussion_r1059694204
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/urbit/urbit.nix b/pkgs/misc/urbit/urbit.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +  # CFLAGS = oFlags ++ [ "-Werror" ];
-> +  CFLAGS = oFlags ++ [ "" ];
-> +
-> +  MEMORY_DEBUG = false;
-> +  CPU_DEBUG = false;
-> +  EVENT_TIME_DEBUG = false;
-> +
 > +  inherit enableParallelBuilding doCheck dontStrip;
+> +
+> +  meta = {
+> +    description = "An operating function";
+> +    homepage = "https://urbit.org";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.uningan ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
 ```suggestion
-  enableParallelBuilding = true;
-  doCheck = true;
-  dontStrip = true;
+    platforms = lib.platforms.unix;
 ```
-Why not strip?
