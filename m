@@ -1,15 +1,19 @@
-From: "nuttycom" <nuttycom@users.noreply.github.com>
+From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a patch to allow `true-name` to build with current template-haskell.
-Date: Sun, 01 Jan 2023 23:12:31 +0000
-Message-ID: <208428.c1368563415@nixpkgs.nixlore.dev>
-In-Reply-To: <208428@nixpkgs.nixlore.dev>
-References: <208428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 31.4.1.1 -> 31.4.2
+Date: Sun, 01 Jan 2023 23:37:51 +0000
+Message-ID: <208555.r1233465142@nixpkgs.nixlore.dev>
+In-Reply-To: <208555@nixpkgs.nixlore.dev>
+References: <208555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208428#issuecomment-1368563415
-X-GitHub-Login: nuttycom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208555#pullrequestreview-1233465142
+X-GitHub-Login: wesleyjrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased & ready for review.
+Approved.
+
+It seems to be working without problems.
+
+Reviewed-by: wesleyjrz <wesleyjrz@users.noreply.github.com>
