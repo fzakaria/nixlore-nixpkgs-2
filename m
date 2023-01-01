@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] flashrom: 1.2 -> 1.2.1
-Date: Sun, 01 Jan 2023 01:04:17 +0000
-Message-ID: <193559.closed.1672535057@nixpkgs.nixlore.dev>
-In-Reply-To: <193559@nixpkgs.nixlore.dev>
-References: <193559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] edk2: 202202 -> 202205
+Date: Sun, 01 Jan 2023 13:40:11 +0000
+Message-ID: <193953.c1368446158@nixpkgs.nixlore.dev>
+In-Reply-To: <193953@nixpkgs.nixlore.dev>
+References: <193953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193559
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193953#issuecomment-1368446158
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately NixOS 22.05 has reached its end-of-life status on 2022-12-31, one month after the release of NixOS 22.11.
+
+I'm closing this pull request, since we do not accept any changes to its branches anymore.
