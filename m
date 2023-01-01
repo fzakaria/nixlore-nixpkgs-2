@@ -1,45 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: Drop passthru.updateScript
-Date: Sun, 01 Jan 2023 17:08:08 +0000
-Message-ID: <208650.patch.c9ca13ce9abb@nixpkgs.nixlore.dev>
-In-Reply-To: <208650@nixpkgs.nixlore.dev>
-References: <208650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moar: 1.11.1 -> 1.11.2
+Date: Sun, 01 Jan 2023 17:09:35 +0000
+Message-ID: <208591.r1233444560@nixpkgs.nixlore.dev>
+In-Reply-To: <208591@nixpkgs.nixlore.dev>
+References: <208591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208650/commits/c9ca13ce9abb2f872c1a24f49fcc027343146a98
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208591#pullrequestreview-1233444560
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script for Chromium does not behave like other update
-scripts, e.g., it updates all channels and ungoogled-chromium (not just
-a single package). This causes issues when r-ryantm (the bot that runs
-nixpkgs-update) tries to update chromium and ungoogled-chromium (which
-it started to do recently):
-- https://github.com/NixOS/nixpkgs/pull/207185
-- https://github.com/NixOS/nixpkgs/pull/207482
-- https://github.com/NixOS/nixpkgs/pull/207596
-- https://github.com/NixOS/nixpkgs/pull/208048
-- https://github.com/NixOS/nixpkgs/pull/208287
+Approved.
 
-We could make the update script work as expected by other tooling but
-Chromium requires special attention anyway so it might also be for the
-best to do it manually for now (at least someone needs to ensure that
-the correct labels are set and that security fixes (~ all updates) are
-backported).
----
- pkgs/applications/networking/browsers/chromium/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 34c6f773046a..1511459058d7 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -231,6 +231,5 @@ in stdenv.mkDerivation {
-     inherit (chromium) upstream-info browser;
-     mkDerivation = chromium.mkChromiumDerivation;
-     inherit chromeSrc sandboxExecutableName;
--    updateScript = ./update.py;
-   };
- }
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
