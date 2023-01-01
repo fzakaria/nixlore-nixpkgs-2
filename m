@@ -1,41 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/meta.nix: make availableOn work when meta.platforms is missing
-Date: Sun, 01 Jan 2023 23:59:21 +0000
-Message-ID: <208687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/meta.nix: make availableOn work when meta.platforms is missing
+Date: Sun, 01 Jan 2023 23:59:22 +0000
+Message-ID: <208687.patch.bc4584e0bbb0@nixpkgs.nixlore.dev>
+In-Reply-To: <208687@nixpkgs.nixlore.dev>
+References: <208687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208687/commits/bc4584e0bbb061e4cd6be10c890a68097265189e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently, `lib.meta.availableOn` will fail for packages which omit `meta.platforms` (e.g. `djbdns`).  This commit avoids that failure.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently, `lib.meta.availableOn` will fail for packages which omit
+`meta.platforms` (e.g. `djbdns`).  This commit avoids that failure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208687
-base-commit: 1a99acd069d81883afb2be9bc975cf349b58e7be
+ lib/meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/meta.nix b/lib/meta.nix
+index 74b94211552b..76c6c8d23f1b 100644
+--- a/lib/meta.nix
++++ b/lib/meta.nix
+@@ -97,7 +97,7 @@ rec {
+        2. None of `meta.badPlatforms` pattern matches the given platform.
+   */
+   availableOn = platform: pkg:
+-    lib.any (platformMatch platform) pkg.meta.platforms &&
++    ((!pkg?meta.platforms) || lib.any (platformMatch platform) pkg.meta.platforms) &&
+     lib.all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or []);
+ 
+   /* Get the corresponding attribute in lib.licenses
