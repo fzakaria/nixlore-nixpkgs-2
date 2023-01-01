@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "richousrick" <richousrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.10.0 -> 0.11.1
-Date: Sun, 01 Jan 2023 02:47:14 +0000
-Message-ID: <207222.merged.1672541234@nixpkgs.nixlore.dev>
-In-Reply-To: <207222@nixpkgs.nixlore.dev>
-References: <207222@nixpkgs.nixlore.dev>
+Subject: Re: Invalid nftables configuration flushes rulesets.
+Date: Sun, 01 Jan 2023 05:27:48 +0000
+Message-ID: <207058.closed.1672550868@nixpkgs.nixlore.dev>
+In-Reply-To: <207058@nixpkgs.nixlore.dev>
+References: <207058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207222
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207058
+X-GitHub-Login: richousrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5be120bac3d30631cd903010b20fbc80a5d81eba.
+Closed.
