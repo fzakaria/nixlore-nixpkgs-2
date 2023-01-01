@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] nixos/{jitsi-meet,prosody}: Reload prosody after switch
-Date: Sun, 01 Jan 2023 13:44:01 +0000
-Message-ID: <188281.closed.1672580641@nixpkgs.nixlore.dev>
-In-Reply-To: <188281@nixpkgs.nixlore.dev>
-References: <188281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio: fix evaluation with Nix 2.3
+Date: Sun, 01 Jan 2023 16:35:22 +0000
+Message-ID: <188466.c1368482362@nixpkgs.nixlore.dev>
+In-Reply-To: <188466@nixpkgs.nixlore.dev>
+References: <188466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188281
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188466#issuecomment-1368482362
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+BTW, why are we still supporting Nix 2.3? The 22.05 channel has 2.8...
