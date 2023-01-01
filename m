@@ -1,15 +1,23 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencv: 4.6.0 -> 4.7.0
-Date: Sun, 01 Jan 2023 05:07:21 +0000
-Message-ID: <208144.c1368355569@nixpkgs.nixlore.dev>
-In-Reply-To: <208144@nixpkgs.nixlore.dev>
-References: <208144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultenv: 0.14 -> 0.15.1.
+Date: Sun, 01 Jan 2023 05:24:30 +0000
+Message-ID: <208509.rc1059707741@nixpkgs.nixlore.dev>
+In-Reply-To: <208509.patch.40b6147e416d@nixpkgs.nixlore.dev>
+References: <208509@nixpkgs.nixlore.dev> <208509.patch.40b6147e416d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208144#issuecomment-1368355569
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208509#discussion_r1059707741
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi :wave:  I've got another PR for opencv4, which adds unit tests and fixes some errors in packaging process. Maybe we can combine our branches? Because rebuild count seems to be very big. https://github.com/NixOS/nixpkgs/pull/208351
+> diff --git a/pkgs/development/tools/haskell/vaultenv/default.nix b/pkgs/development/tools/haskell/vaultenv/default.nix
+> @@ -96,8 +98,4 @@ mkDerivation rec {
+>    description = "Runs processes with secrets from HashiCorp Vault";
+>    license = lib.licenses.bsd3;
+>    maintainers = with lib.maintainers; [ lnl7 manveru ];
+
+Could you retarget this PR to the `haskell-updates` branch?  We generally ask all Haskell-related PRs to be targeted to that branch.
+
+Also, if you use `vaultenv`, maybe you'd consider adding yourself as a maintainer here?
