@@ -1,31 +1,20 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] julia_18: fix typo in JULIA_CPU_TARGET
-Date: Mon, 02 Jan 2023 01:53:15 +0000
-Message-ID: <208702.patch.ffc91f430204@nixpkgs.nixlore.dev>
-In-Reply-To: <208702@nixpkgs.nixlore.dev>
-References: <208702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] palemoon: 31.4.1.1 -> 31.4.2
+Date: Mon, 02 Jan 2023 01:56:20 +0000
+Message-ID: <208703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208702/commits/ffc91f430204d36cb0f58bab3affcc1481c77a6f
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208703
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/1.8.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #208555.
 
-diff --git a/pkgs/development/compilers/julia/1.8.nix b/pkgs/development/compilers/julia/1.8.nix
-index 643e762ab11b..83e87bf4c2f2 100644
---- a/pkgs/development/compilers/julia/1.8.nix
-+++ b/pkgs/development/compilers/julia/1.8.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     # https://github.com/JuliaCI/julia-buildbot/blob/master/master/inventory.py
-     "JULIA_CPU_TARGET=generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
-   ] ++ lib.optionals stdenv.isAarch64 [
--    "JULIA_CPU_TERGET=generic;cortex-a57;thunderx2t99;armv8.2-a,crypto,fullfp16,lse,rdm"
-+    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;armv8.2-a,crypto,fullfp16,lse,rdm"
-   ];
- 
-   # remove forbidden reference to $TMPDIR
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208703
+base-commit: 0bf3109eeb61780965c27f4a0a4affdcd0cd4d3d
