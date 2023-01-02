@@ -1,38 +1,25 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 1.0.10 -> 1.0.11
-Date: Mon, 02 Jan 2023 13:54:38 +0000
-Message-ID: <208763.patch.43889bbedb3f@nixpkgs.nixlore.dev>
-In-Reply-To: <208763@nixpkgs.nixlore.dev>
-References: <208763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: fix build
+Date: Mon, 02 Jan 2023 13:54:50 +0000
+Message-ID: <208723.rc1060047371@nixpkgs.nixlore.dev>
+In-Reply-To: <208723.rc1060003521@nixpkgs.nixlore.dev>
+References: <208723@nixpkgs.nixlore.dev> <208723.rc1060003521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208763/commits/43889bbedb3f186777c599d39f4d40b88d6fca0b
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060047371
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+> @@ -26,6 +26,9 @@ import ./make-test-python.nix ({ lib, ... }: {
+>          # Wait until server accepts connections
+>          machine.wait_until_succeeds("curl -fs localhost:28981")
+>  
+> +    with subtest("Task-queue gets ready"):
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index 13dc80c1dc63..303e0e265f81 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -42,13 +42,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "strawberry";
--  version = "1.0.10";
-+  version = "1.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    hash = "sha256-N3jLw2UXLXLpTmFIHihzcMXrxJY0gmvwoawTQ0vRR+w=";
-+    hash = "sha256-w2KOZwxPpe/yQw2RBeTEYueeq7m5ZCQXlUH/f52GiyI=";
-   };
- 
-   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+The `paperless-web.service` is started by `paperless-scheduler.service`. Independently, `paperless-consumer.service` and `paperless-task-queue.service` are also started by `paperless-scheduler.service`. 
+All of them are needed for the consumption by the web-ui. I'm not too sure whether adding `paperless-task-queue.service` to `after` of `paperless-web.service` is needed here.
+
+I guess an argument would be that `paperless-web.service` will fail to start, if the consumption pipeline is not up and running..
