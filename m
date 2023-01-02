@@ -1,15 +1,17 @@
-From: "deemp" <deemp@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions: add 40K VSCode extensions
-Date: Mon, 02 Jan 2023 20:16:47 +0000
-Message-ID: <208456.c1369184349@nixpkgs.nixlore.dev>
-In-Reply-To: <208456@nixpkgs.nixlore.dev>
-References: <208456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: Generate egg-info
+Date: Mon, 02 Jan 2023 20:33:34 +0000
+Message-ID: <208522.r1233974913@nixpkgs.nixlore.dev>
+In-Reply-To: <208522@nixpkgs.nixlore.dev>
+References: <208522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208456#issuecomment-1369184349
-X-GitHub-Login: deemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208522#pullrequestreview-1233974913
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu, IDK. Have just opened an issue https://github.com/microsoft/vsmarketplace/issues/548
+Approved.
+
+Reviewed-by: tfmoraes <tfmoraes@users.noreply.github.com>
