@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kunihir0" <kunihir0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] snipe-it: Substitute path to mysqldump
-Date: Sun, 01 Jan 2023 13:44:08 +0000
-Message-ID: <186172.closed.1672580648@nixpkgs.nixlore.dev>
-In-Reply-To: <186172@nixpkgs.nixlore.dev>
-References: <186172@nixpkgs.nixlore.dev>
+Subject: Re: DaVinci Resolve crashes
+Date: Mon, 02 Jan 2023 19:57:10 +0000
+Message-ID: <186116.c1369172465@nixpkgs.nixlore.dev>
+In-Reply-To: <186116@nixpkgs.nixlore.dev>
+References: <186116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186172
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186116#issuecomment-1369172465
+X-GitHub-Login: kunihir0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this issue persist
