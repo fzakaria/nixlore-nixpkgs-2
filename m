@@ -1,15 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
-Date: Mon, 02 Jan 2023 14:20:29 +0000
-Message-ID: <208747.c1368988355@nixpkgs.nixlore.dev>
-In-Reply-To: <208747@nixpkgs.nixlore.dev>
-References: <208747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: fix build
+Date: Mon, 02 Jan 2023 14:21:51 +0000
+Message-ID: <208723.rc1060061115@nixpkgs.nixlore.dev>
+In-Reply-To: <208723.rc1060003521@nixpkgs.nixlore.dev>
+References: <208723@nixpkgs.nixlore.dev> <208723.rc1060003521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#issuecomment-1368988355
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060061115
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering, wouldn't it be better to write these generators in a generic programming language, converting from the `builtins.toJSON` output to the desired format? While this wouldn't work for `lib.generators` since it needs to return a Nix string, it should work for `pkgs.formats`, which is mostly what's used for configuration generation nowadays. The benefits would be faster evaluation, ability to reuse existing tooling, better testability.
+> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+> @@ -26,6 +26,9 @@ import ./make-test-python.nix ({ lib, ... }: {
+>          # Wait until server accepts connections
+>          machine.wait_until_succeeds("curl -fs localhost:28981")
+>  
+> +    with subtest("Task-queue gets ready"):
+
+For this reason I'd be fine with just https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060054304.
