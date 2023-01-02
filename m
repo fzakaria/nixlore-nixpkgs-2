@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] strawberry: 1.0.5 -> 1.0.7
-Date: Sun, 01 Jan 2023 13:44:33 +0000
-Message-ID: <184106.closed.1672580673@nixpkgs.nixlore.dev>
-In-Reply-To: <184106@nixpkgs.nixlore.dev>
-References: <184106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.yojson: 1.7.0 -> 2.0.1
+Date: Mon, 02 Jan 2023 08:51:21 +0000
+Message-ID: <184431.closed.1672649481@nixpkgs.nixlore.dev>
+In-Reply-To: <184431@nixpkgs.nixlore.dev>
+References: <184431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184106
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184431
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
