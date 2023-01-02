@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: markdown transition fixes
-Date: Mon, 02 Jan 2023 21:17:52 +0000
-Message-ID: <208407.c1369210706@nixpkgs.nixlore.dev>
-In-Reply-To: <208407@nixpkgs.nixlore.dev>
-References: <208407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux: document some tips in debugging stdenv bootstrap tower
+Date: Mon, 02 Jan 2023 21:31:54 +0000
+Message-ID: <208478.c1369222261@nixpkgs.nixlore.dev>
+In-Reply-To: <208478@nixpkgs.nixlore.dev>
+References: <208478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1369210706
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208478#issuecomment-1369222261
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Half-hearted approval because the transitional period is taking way too long :/
-
-well, we're going to be at it for another two years or so either way at the current speed ...
+Something got mangled with the goals, 1 and 2 are almost the same now. I think 2 should be the one about being compiled by the bootstrap compiler?
