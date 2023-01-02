@@ -1,19 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clickup: init at 3.1.2
-Date: Mon, 02 Jan 2023 11:30:38 +0000
-Message-ID: <208733.c1368866517@nixpkgs.nixlore.dev>
-In-Reply-To: <208733@nixpkgs.nixlore.dev>
-References: <208733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-media-player: disable pipewireSupport in mpv to fix segfault
+Date: Mon, 02 Jan 2023 11:32:02 +0000
+Message-ID: <208641.merged.1672659122@nixpkgs.nixlore.dev>
+In-Reply-To: <208641@nixpkgs.nixlore.dev>
+References: <208641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733#issuecomment-1368866517
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208641
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- clickup
+Merged into master as 365fa435c9b9869b2d9e1ed4546b78ed5d9f51d2.
