@@ -1,27 +1,23 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
-Date: Mon, 02 Jan 2023 22:37:34 +0000
-Message-ID: <205364.rc1060203323@nixpkgs.nixlore.dev>
-In-Reply-To: <205364.rc1051189958@nixpkgs.nixlore.dev>
-References: <205364@nixpkgs.nixlore.dev> <205364.rc1051189958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crc: 2.6.0 -> 2.11.0
+Date: Mon, 02 Jan 2023 23:30:50 +0000
+Message-ID: <205126.rc1060210988@nixpkgs.nixlore.dev>
+In-Reply-To: <205126.patch.4fbb05b321c9@nixpkgs.nixlore.dev>
+References: <205126@nixpkgs.nixlore.dev> <205126.patch.4fbb05b321c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364#discussion_r1060203323
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205126#discussion_r1060210988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-gtk/default.nix b/pkgs/data/themes/catppuccin-gtk/default.nix
-> @@ -4,64 +4,81 @@
-> [...]
->    src = fetchFromGitHub {
->      repo = "gtk";
->      owner = "catppuccin";
-> -    rev = "v-${version}";
-> -    sha256 = "sha256-oTAfURHMWqlKHk4CNz5cn6vO/7GmQJM2rXXGDz2e+0w=";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-OFJeuwRBjqIGdP1vPX431DtpkPYZPgvUw3KFBrIsWnE=";
-> +    fetchSubmodules = true;
+> diff --git a/pkgs/applications/networking/cluster/crc/default.nix b/pkgs/applications/networking/cluster/crc/default.nix
+> @@ -40,22 +43,20 @@ buildGoModule rec {
+>  
+>    tags = [ "containers_image_openpgp" ];
+>  
+> +
 
-It seems like it works if I `chmod -R +w` the entire colloid source. Is this good enough?
+```suggestion
+```
