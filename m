@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Mon, 02 Jan 2023 09:49:52 +0000
-Message-ID: <194634.c1368786894@nixpkgs.nixlore.dev>
-In-Reply-To: <194634@nixpkgs.nixlore.dev>
-References: <194634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dm-sans: init at 1.002
+Date: Mon, 02 Jan 2023 17:15:32 +0000
+Message-ID: <194771.c1369103739@nixpkgs.nixlore.dev>
+In-Reply-To: <194771@nixpkgs.nixlore.dev>
+References: <194771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1368786894
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194771#issuecomment-1369103739
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates here? It would be nice to have this in the next staging cycle so Mesa works correctly on RDNA3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1648
