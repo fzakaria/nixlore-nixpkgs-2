@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/peertube: add nginx configuration
-Date: Sun, 01 Jan 2023 13:39:27 +0000
-Message-ID: <197127.closed.1672580367@nixpkgs.nixlore.dev>
-In-Reply-To: <197127@nixpkgs.nixlore.dev>
-References: <197127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoard: 1.0.1 -> 1.3.0
+Date: Mon, 02 Jan 2023 13:48:04 +0000
+Message-ID: <197396.merged.1672667284@nixpkgs.nixlore.dev>
+In-Reply-To: <197396@nixpkgs.nixlore.dev>
+References: <197396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197127
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197396
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a1d116f99097d15233fb36cb26035589e47e8a0a.
