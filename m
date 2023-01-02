@@ -1,60 +1,42 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "kototama" <kototama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pkgs-lib: add libconfig output validation
-Date: Mon, 02 Jan 2023 12:36:22 +0000
-Message-ID: <208747.patch.28a27cd874a1@nixpkgs.nixlore.dev>
-In-Reply-To: <208747@nixpkgs.nixlore.dev>
-References: <208747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpra: add missing invoke python3 module
+Date: Mon, 02 Jan 2023 12:42:00 +0000
+Message-ID: <208748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747/commits/28a27cd874a18b5b5cc4a6c0feb00efad1733680
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208748
+X-GitHub-Login: kototama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats.nix | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+This prevents the following error when starting xpra: xpra initialization error:
+ connection failed: No module named 'invoke'
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index d143a9bda9ae..b80a216012a7 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -433,6 +433,36 @@ rec {
-           };
-         in valueType;
-       generate = name: value:
--        pkgs.writeText name (lib.generators.toLibconfig { } value);
-+        let
-+          output = pkgs.writeText name (lib.generators.toLibconfig { } value);
-+          validator = pkgs.runCommandCC "libconfig-validator" { buildInputs = [ pkgs.libconfig ]; } ''
-+          $CC -lconfig -x c - -o "$out" <<EOF
-+//    Copyright (C) 2005-2023  Mark A Lindner, ckie
-+//    SPDX-License-Identifier: LGPL-2.1-or-later
-+#include <stdio.h>
-+#include <libconfig.h>
-+int main(int argc, char **argv)
-+{
-+  config_t cfg;
-+  config_init(&cfg);
-+  if (argc != 1)
-+  {
-+     fprintf(stderr, "USAGE: validator <path-to-validate>");
-+  }
-+  if(! config_read_file(&cfg, argv[1]))
-+  {
-+    fprintf(stderr, "[libconfig] %s:%d - %s\n", config_error_file(&cfg),
-+            config_error_line(&cfg), config_error_text(&cfg));
-+    config_destroy(&cfg);
-+    return 1;
-+  }
-+  printf("[libconfig] validation ok\n");
-+}
-+EOF
-+        '';
-+        in pkgs.runCommandLocal "validated-${name}" {} ''
-+          ${validator} ${output}
-+          cp ${output} "$out"
-+        '';
-     };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208748
+base-commit: d568507070738d3e65ce8eafedac5a740bdecf3b
