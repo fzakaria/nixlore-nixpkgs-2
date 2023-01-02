@@ -1,43 +1,56 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers: add github token to update-providers
-Date: Mon, 02 Jan 2023 03:53:56 +0000
-Message-ID: <208711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers: add github token to update-providers
+Date: Mon, 02 Jan 2023 03:53:57 +0000
+Message-ID: <208711.patch.9fde2b66f8fe@nixpkgs.nixlore.dev>
+In-Reply-To: <208711@nixpkgs.nixlore.dev>
+References: <208711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208711/commits/9fde2b66f8fe93768432d6354e205402138edf79
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Seeing intermittent failures related to the license in the update action that I can't reproduce so hopefully it's just the API rate limit and setting a token resolves it.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @Mic92 @zimbatm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208711
-base-commit: 7ab926e57bac5a0b92f38bed5f3b35bb5e9a846a
+ .github/workflows/update-terraform-providers.yml            | 6 ++++--
+ .../networking/cluster/terraform-providers/update-provider  | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+index 3a6e0ad63e52..079147f7d724 100644
+--- a/.github/workflows/update-terraform-providers.yml
++++ b/.github/workflows/update-terraform-providers.yml
+@@ -11,8 +11,8 @@ permissions:
+ jobs:
+   tf-providers:
+     permissions:
+-      contents: write  # for peter-evans/create-pull-request to create branch
+-      pull-requests: write  # for peter-evans/create-pull-request to create a PR, for peter-evans/create-or-update-comment to create or update comment
++      contents: write # for peter-evans/create-pull-request to create branch
++      pull-requests: write # for peter-evans/create-pull-request to create a PR, for peter-evans/create-or-update-comment to create or update comment
+     if: github.repository_owner == 'NixOS' && github.ref == 'refs/heads/master' # ensure workflow_dispatch only runs on master
+     runs-on: ubuntu-latest
+     steps:
+@@ -25,6 +25,8 @@ jobs:
+         run: |
+           echo "title=terraform-providers: update $(date -u +"%Y-%m-%d")" >> $GITHUB_OUTPUT
+       - name: update terraform-providers
++        env:
++          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+         run: |
+           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+           git config user.name "github-actions[bot]"
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
+index 5630cbe9ed57..aaa8a44d60c0 100755
+--- a/pkgs/applications/networking/cluster/terraform-providers/update-provider
++++ b/pkgs/applications/networking/cluster/terraform-providers/update-provider
+@@ -137,7 +137,7 @@ repo="$(echo "${provider_source_url}" | cut -d '/' -f 5)"
+ update_attr repo "${repo}"
+ 
+ if [[ ${spdx} == 1 ]]; then
+-  spdx="$(curl -L -s "https://api.github.com/repos/${org}/${repo}/license" | jq -r '.license.spdx_id')"
++  spdx="$(curl -L -s ${GITHUB_TOKEN:+-u ":${GITHUB_TOKEN}"} "https://api.github.com/repos/${org}/${repo}/license" | jq -r '.license.spdx_id')"
+   update_attr spdx "${spdx}"
+ fi
+ 
