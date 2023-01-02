@@ -1,34 +1,73 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] comby: use dune 3
-Date: Mon, 02 Jan 2023 07:54:26 +0000
-Message-ID: <208718.patch.1f812ff55813@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ocamlPackages.oseq: init at 0.4
+Date: Mon, 02 Jan 2023 07:54:27 +0000
+Message-ID: <208718.patch.ef6fc1dc51a8@nixpkgs.nixlore.dev>
 In-Reply-To: <208718@nixpkgs.nixlore.dev>
 References: <208718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208718/commits/1f812ff558137adc2e8bbba10fbb3f554b2e818b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208718/commits/ef6fc1dc51a8133d19a3c4bb75df62844a596874
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61bc8100f5ed7e716f0765b8725a4bedf1f811f7)
+(cherry picked from commit 44058cb0e3557ff71d96f83e974ba2dceeaf9738)
 ---
- pkgs/development/tools/comby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ocaml-modules/oseq/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/oseq/default.nix
 
-diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
-index d97287ab579b..f77acfffa9b3 100644
---- a/pkgs/development/tools/comby/default.nix
-+++ b/pkgs/development/tools/comby/default.nix
-@@ -15,8 +15,8 @@ let
-     ocamlPackages.buildDunePackage rec {
-       inherit pname preBuild;
-       version = "1.8.1";
--      useDune2 = true;
--      minimumOcamlVersion = "4.08.1";
-+      duneVersion = "3";
-+      minimalOcamlVersion = "4.08.1";
-       doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/oseq/default.nix b/pkgs/development/ocaml-modules/oseq/default.nix
+new file mode 100644
+index 000000000000..cbe02de2ef11
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/oseq/default.nix
+@@ -0,0 +1,33 @@
++{ lib, fetchFromGitHub, buildDunePackage
++, seq
++, containers, qcheck
++}:
++
++buildDunePackage rec {
++  version = "0.4";
++  pname = "oseq";
++
++  src = fetchFromGitHub {
++    owner = "c-cube";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-FoCBvvPwa/dUCrgDEd0clEKAO7EcpedjaO4v+yUO874=";
++  };
++
++  propagatedBuildInputs = [ seq ];
++
++  duneVersion = "3";
++
++  doCheck = true;
++  checkInputs = [
++    containers
++    qcheck
++  ];
++
++  meta = {
++    homepage = "https://c-cube.github.io/oseq/";
++    description = "Purely functional iterators compatible with standard `seq`";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 27d42a85c5a8..238055d8f8a5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1114,6 +1114,8 @@ let
  
-       src = fetchFromGitHub {
+     ordering = callPackage ../development/ocaml-modules/ordering { };
+ 
++    oseq = callPackage ../development/ocaml-modules/oseq { };
++
+     otfm = callPackage ../development/ocaml-modules/otfm { };
+ 
+     otoml = callPackage ../development/ocaml-modules/otoml { };
