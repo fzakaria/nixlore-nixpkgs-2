@@ -1,27 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Thu, 22 Dec 2022 17:00:22 +0000
-Message-ID: <108063.rc1055664890@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix dwarf-therapist build on OS X
+Date: Mon, 02 Jan 2023 22:54:31 +0000
+Message-ID: <108371.c1369255230@nixpkgs.nixlore.dev>
+In-Reply-To: <108371@nixpkgs.nixlore.dev>
+References: <108371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r1055664890
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108371#issuecomment-1369255230
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/doc-support/lib-functions-docs-cm.nix b/doc/doc-support/lib-functions-docs-cm.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +    docgen asserts 'Assert functions'
-> +    docgen attrsets 'Attrset functions'
-> +    docgen strings 'String manipulation functions'
-> +    docgen trivial 'Miscellaneous functions'
-> +    docgen lists 'List manipulation functions'
-> +    docgen debug 'Debugging functions'
-> +    docgen options 'NixOS / nixpkgs option handling'
-
-It looks like this is affected by https://github.com/NixOS/nixpkgs/pull/205643
+This is probably OBE.
