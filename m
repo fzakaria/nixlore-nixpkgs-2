@@ -1,17 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osl: unbreak on aarch64-linux
-Date: Mon, 02 Jan 2023 11:17:49 +0000
-Message-ID: <208716.r1233689037@nixpkgs.nixlore.dev>
-In-Reply-To: <208716@nixpkgs.nixlore.dev>
-References: <208716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: fix build
+Date: Mon, 02 Jan 2023 11:28:16 +0000
+Message-ID: <208723.c1368865067@nixpkgs.nixlore.dev>
+In-Reply-To: <208723@nixpkgs.nixlore.dev>
+References: <208723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208716#pullrequestreview-1233689037
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#issuecomment-1368865067
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@erikarvstedt I fixed it in this PR, as paperless-ngx fails without the first fix, anyway. 
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+The nixOS test timeout was due to a race condition in the startup of the celery worker. The celery scheduler first runs the migration scripts (in `preStart`) and isn't available to the worker yet. The worker fails and after reaching the restart Limit of 5, it will not be restarted. This causes the documents to not be consumed and the curl call to timeout.
+
+The fix was rather easy then. I added a line with `after` in the systemd module which fixes the race condition.
