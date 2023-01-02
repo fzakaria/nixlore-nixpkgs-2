@@ -1,19 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clickup: init at 3.1.2
-Date: Mon, 02 Jan 2023 17:14:17 +0000
-Message-ID: <208733.c1369102912@nixpkgs.nixlore.dev>
-In-Reply-To: <208733@nixpkgs.nixlore.dev>
-References: <208733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [22.11] Linux kernel updates 2023-01-02
+Date: Mon, 02 Jan 2023 17:14:18 +0000
+Message-ID: <208765.merged.1672679658@nixpkgs.nixlore.dev>
+In-Reply-To: <208765@nixpkgs.nixlore.dev>
+References: <208765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733#issuecomment-1369102912
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208765
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208733` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- clickup
+Merged into release-22.11 as df6f17d69ceff384efd60d0eb25a12683f4847f5.
