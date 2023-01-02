@@ -1,96 +1,41 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/paperless-ngx: reorder "after" keyword
-Date: Mon, 02 Jan 2023 09:06:35 +0000
-Message-ID: <208723.patch.b406baead835@nixpkgs.nixlore.dev>
-In-Reply-To: <208723@nixpkgs.nixlore.dev>
-References: <208723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evcxr: 0.14.1 -> 0.14.2
+Date: Mon, 02 Jan 2023 09:10:31 +0000
+Message-ID: <208724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723/commits/b406baead835cbc5e0bb4e316b89c8ddab2211fa
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208724
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- nixos/modules/services/misc/paperless.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 54c53a011343..1dddd147ac09 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -212,14 +212,14 @@ in
- 
-     systemd.services.paperless-scheduler = {
-       description = "Paperless Celery Beat";
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "paperless-consumer.service" "paperless-web.service" "paperless-task-queue.service" ];
-       serviceConfig = defaultServiceConfig // {
-         User = cfg.user;
-         ExecStart = "${pkg}/bin/celery --app paperless beat --loglevel INFO";
-         Restart = "on-failure";
-       };
-       environment = env;
--      wantedBy = [ "multi-user.target" ];
--      wants = [ "paperless-consumer.service" "paperless-web.service" "paperless-task-queue.service" ];
- 
-       preStart = ''
-         ln -sf ${manage} ${cfg.dataDir}/paperless-manage
-@@ -248,6 +248,7 @@ in
- 
-     systemd.services.paperless-task-queue = {
-       description = "Paperless Celery Workers";
-+      after = [ "paperless-scheduler.service" ];
-       serviceConfig = defaultServiceConfig // {
-         User = cfg.user;
-         ExecStart = "${pkg}/bin/celery --app paperless worker --loglevel INFO";
-@@ -258,7 +259,6 @@ in
-         PrivateNetwork = false;
-       };
-       environment = env;
--      after = [ "paperless-scheduler.service" ];
-     };
- 
-     # Reading the user-provided password file requires root access
-@@ -276,20 +276,24 @@ in
- 
-     systemd.services.paperless-consumer = {
-       description = "Paperless document consumer";
-+      # Bind to `paperless-scheduler` so that the consumer never runs
-+      # during migrations
-+      bindsTo = [ "paperless-scheduler.service" ];
-+      after = [ "paperless-scheduler.service" ];
-       serviceConfig = defaultServiceConfig // {
-         User = cfg.user;
-         ExecStart = "${pkg}/bin/paperless-ngx document_consumer";
-         Restart = "on-failure";
-       };
-       environment = env;
--      # Bind to `paperless-scheduler` so that the consumer never runs
--      # during migrations
--      bindsTo = [ "paperless-scheduler.service" ];
--      after = [ "paperless-scheduler.service" ];
-     };
- 
-     systemd.services.paperless-web = {
-       description = "Paperless web server";
-+      # Bind to `paperless-scheduler` so that the web server never runs
-+      # during migrations
-+      bindsTo = [ "paperless-scheduler.service" ];
-+      after = [ "paperless-scheduler.service" ];
-       serviceConfig = defaultServiceConfig // {
-         User = cfg.user;
-         ExecStart = ''
-@@ -313,10 +317,6 @@ in
-       # Allow the web interface to access the private /tmp directory of the server.
-       # This is required to support uploading files via the web interface.
-       unitConfig.JoinsNamespaceOf = "paperless-task-queue.service";
--      # Bind to `paperless-scheduler` so that the web server never runs
--      # during migrations
--      bindsTo = [ "paperless-scheduler.service" ];
--      after = [ "paperless-scheduler.service" ];
-     };
- 
-     users = optionalAttrs (cfg.user == defaultUser) {
+###### Description of changes
+ChangeLog: https://github.com/google/evcxr/releases/tag/v0.14.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208724
+base-commit: 39de76902438158eae21868c32947717d27aea4c
