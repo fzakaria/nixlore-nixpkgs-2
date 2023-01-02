@@ -1,47 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nginx: add option to define mime types file
-Date: Mon, 02 Jan 2023 17:47:57 +0000
-Message-ID: <208785.patch.6cff1ef37235@nixpkgs.nixlore.dev>
-In-Reply-To: <208785@nixpkgs.nixlore.dev>
-References: <208785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.kiwiki-client: init at 0.1.2
+Date: Mon, 02 Jan 2023 17:49:06 +0000
+Message-ID: <208786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208785/commits/6cff1ef372359c417307716b809375346bba2712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Description of changes
+Module to interact with the KIWI.KI API
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 95e600ea79a5..86299c8bf4b3 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -115,7 +115,7 @@ let
-       # The mime type definitions included with nginx are very incomplete, so
-       # we use a list of mime types from the mailcap package, which is also
-       # used by most other Linux distributions by default.
--      include ${pkgs.mailcap}/etc/nginx/mime.types;
-+      include ${cfg.mimeTypesFile};
-       # When recommendedOptimisation is disabled nginx fails to start because the mailmap mime.types database
-       # contains 1026 enries and the default is only 1024. Setting to a higher number to remove the need to
-       # overwrite it because nginx does not allow duplicated settings.
-@@ -580,6 +580,15 @@ in
-         '';
-       };
- 
-+      mimeTypesFile = mkOption {
-+        default = "${pkgs.mailcap}/etc/nginx/mime.types";
-+        defaultText = literalExpression "$''{pkgs.mailcap}/etc/nginx/mime.types";
-+        type = types.path;
-+        description = lib.mdDoc ''
-+          Path to the mime.types file used by nginx.
-+        '';
-+      };
-+
-       validateConfig = mkOption {
-         # FIXME: re-enable if we can make of the configurations work.
-         #default = pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform;
+https://github.com/c7h/kiwiki_client
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208786
+base-commit: eb44dbc1e63662c82b0bd35af7a3fdae2e6b4d8e
