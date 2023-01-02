@@ -1,30 +1,56 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] river: add adamcstephens as maintainer
-Date: Mon, 02 Jan 2023 16:27:40 +0000
-Message-ID: <208774.patch.4a9b4b7eaff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] river: 0.1.3 -> 0.2.0
+Date: Mon, 02 Jan 2023 16:27:41 +0000
+Message-ID: <208774.patch.aee464fa94e9@nixpkgs.nixlore.dev>
 In-Reply-To: <208774@nixpkgs.nixlore.dev>
 References: <208774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208774/commits/4a9b4b7eaff27b5c8971bdb82136ad08b0e9d893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208774/commits/aee464fa94e90c61cc3b848ebc3b744d48379dd2
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/river/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/window-managers/river/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-index 3231882a4fba..50813d28014f 100644
+index 50813d28014f..e4f0760b68eb 100644
 --- a/pkgs/applications/window-managers/river/default.nix
 +++ b/pkgs/applications/window-managers/river/default.nix
-@@ -69,6 +69,6 @@ stdenv.mkDerivation rec {
-     description = "A dynamic tiling wayland compositor";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ fortuneteller2k ];
-+    maintainers = with maintainers; [ fortuneteller2k adamcstephens ];
+@@ -7,7 +7,7 @@
+ , scdoc
+ , xwayland
+ , wayland-protocols
+-, wlroots
++, wlroots_0_16
+ , libxkbcommon
+ , pixman
+ , udev
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "river";
+-  version = "0.1.3";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "riverwm";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-bHfHhyDx/Wzhvhr7mAeVzJf0TBJgMTGb/ClGjWMLlQ8=";
++    sha256 = "sha256-BrOZch6wkiBB4rk0M7Aoy8sZh8uOTQFOPxd3xLyy/K0=";
+     fetchSubmodules = true;
    };
- }
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     wayland-protocols
+-    wlroots
++    wlroots_0_16
+     libxkbcommon
+     pixman
+     udev
