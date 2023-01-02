@@ -1,15 +1,19 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump zeebe-io/backport-action from 0.0.9 to 1.0.0
-Date: Mon, 02 Jan 2023 11:06:41 +0000
-Message-ID: <207823.c1368847944@nixpkgs.nixlore.dev>
-In-Reply-To: <207823@nixpkgs.nixlore.dev>
-References: <207823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openimageio2: 2.2.17.0 -> 2.4.6.1
+Date: Mon, 02 Jan 2023 12:57:24 +0000
+Message-ID: <208013.r1233752923@nixpkgs.nixlore.dev>
+In-Reply-To: <208013@nixpkgs.nixlore.dev>
+References: <208013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207823#issuecomment-1368847944
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208013#pullrequestreview-1233752923
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A newer version of zeebe-io/backport-action exists, but since this PR has been edited by someone other than Dependabot I haven't updated it. You'll get a PR for the updated version as normal once this PR is merged.
+Approved.
+
+I approve this definitely for x86_64-linux, and for aarch64-linux I trust your tests. However, I cannot test it for aarch64-linux, since master and this PR's branch fail for me for `pkgsCross.aarch64-multiplatform.opencolorio` on x86_64-linux. At the same time, Hydra seems to be fine with aarch64-linux on master. So it seems to be a problem on my side, not sure what that is.
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
