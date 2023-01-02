@@ -1,18 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] craftos-pc: 2.6.6 -> 2.7.3
-Date: Mon, 02 Jan 2023 18:11:34 +0000
-Message-ID: <208549.c1369129812@nixpkgs.nixlore.dev>
-In-Reply-To: <208549@nixpkgs.nixlore.dev>
-References: <208549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] gnome.gnome-flashback: fix crash on start due to not finding .desktops
+Date: Mon, 02 Jan 2023 18:24:57 +0000
+Message-ID: <208353.c1369136387@nixpkgs.nixlore.dev>
+In-Reply-To: <208353@nixpkgs.nixlore.dev>
+References: <208353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208549#issuecomment-1369129812
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208353#issuecomment-1369136387
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aforementioned PR has just been merged, retriggering CI.
-
-@ofborg build list of attrs
-@ofborg eval
+@jtojnar @bobby285271 Is this good to go? :)
