@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] librewolf-unwrapped: 108.0-1 -> 108.0.1-1
-Date: Mon, 02 Jan 2023 20:53:23 +0000
-Message-ID: <208788.merged.1672692803@nixpkgs.nixlore.dev>
-In-Reply-To: <208788@nixpkgs.nixlore.dev>
-References: <208788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
+Date: Mon, 02 Jan 2023 21:05:55 +0000
+Message-ID: <208793.rc1060188650@nixpkgs.nixlore.dev>
+In-Reply-To: <208793.rc1060180445@nixpkgs.nixlore.dev>
+References: <208793@nixpkgs.nixlore.dev> <208793.rc1060180445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208788
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1060188650
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 39824d5562ea62deea20b63269a9cf80dfbf9401.
+> diff --git a/pkgs/development/mobile/androidenv/cmdline-tools.nix b/pkgs/development/mobile/androidenv/cmdline-tools.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      autoPatchelf .
+> +    ''}
+> +
+> +    # Strip double dots from the root path
+> +    export ANDROID_SDK_ROOT="$out/libexec/android-sdk"
+> +
+> +    # Wrap all scripts that require JAVA_HOME
+> +    for i in $ANDROID_SDK_ROOT/cmdline-tools/${cmdLineToolsVersion}/bin
+
+Fixed on [41acb57](https://github.com/NixOS/nixpkgs/pull/208793/commits/41acb572e21fd2d1776a0e148d059a2188d68dad)
