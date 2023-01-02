@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataexplorer: pin jdk17
-Date: Mon, 02 Jan 2023 10:28:43 +0000
-Message-ID: <208646.merged.1672655323@nixpkgs.nixlore.dev>
-In-Reply-To: <208646@nixpkgs.nixlore.dev>
-References: <208646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.plugwise: 0.27.0 -> 0.27.1
+Date: Mon, 02 Jan 2023 10:29:46 +0000
+Message-ID: <208730.c1368816900@nixpkgs.nixlore.dev>
+In-Reply-To: <208730@nixpkgs.nixlore.dev>
+References: <208730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208646
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208730#issuecomment-1368816900
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c4971292f4bca7389b8a15271b08bbb56449d47.
+Result of `nixpkgs-review pr 208730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.plugwise
+- python310Packages.plugwise
+- python39Packages.plugwise
