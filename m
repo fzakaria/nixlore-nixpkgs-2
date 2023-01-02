@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.nokogiri: 1.13.9 -> 1.13.10
-Date: Mon, 02 Jan 2023 13:27:52 +0000
-Message-ID: <208601.merged.1672666072@nixpkgs.nixlore.dev>
-In-Reply-To: <208601@nixpkgs.nixlore.dev>
-References: <208601@nixpkgs.nixlore.dev>
+Subject: Ingnomia
+Date: Mon, 02 Jan 2023 13:32:49 +0000
+Message-ID: <208760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208601
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208760
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5576a5f2c5aa040ee651a922c40123afa206b80.
+**Project description**
+Ingnomia started out as an independent remake of the older [Gnomoria](https://store.steampowered.com/app/224500/Gnomoria/) colony simulator, from which it was permitted to borrow some of the assets. While the graphics look similar, all of the engine was rewritten from scratch. Compared to the reference, Ingnomias engine scales significantly better with large colonies.
+
+**Metadata**
+
+* homepage URL: https://github.com/rschurade/Ingnomia
+* source URL: https://github.com/rschurade/Ingnomia
+* license: GNU Affero General Public License v3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208760
