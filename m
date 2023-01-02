@@ -1,121 +1,65 @@
-From: "Matthias Thym" <git@thym.at>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] clickup: 2.0.23 -> 3.1.2
-Date: Mon, 02 Jan 2023 10:49:40 +0000
-Message-ID: <208733.patch.6675fcd5ec8f@nixpkgs.nixlore.dev>
-In-Reply-To: <208733@nixpkgs.nixlore.dev>
-References: <208733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spyder: add patch fix startup error
+Date: Mon, 02 Jan 2023 10:52:45 +0000
+Message-ID: <208734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733/commits/6675fcd5ec8f85c5345fe334675de39294b659b3
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208734
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clickup: add aarch64-darwin support
----
- pkgs/applications/office/clickup/default.nix | 65 ++++++++++----------
- 1 file changed, 32 insertions(+), 33 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/office/clickup/default.nix b/pkgs/applications/office/clickup/default.nix
-index 77d71bc26ee1..9550cc0f5875 100644
---- a/pkgs/applications/office/clickup/default.nix
-+++ b/pkgs/applications/office/clickup/default.nix
-@@ -1,33 +1,25 @@
- { lib, stdenv, fetchurl, appimageTools, makeWrapper, undmg, unzip }:
- 
- let
--  inherit (stdenv.hostPlatform) system;
-   pname = "clickup";
--  name = "clickup-desktop";
--  appname = "ClickUp";
--  version = "2.0.23";
--
--  platform = {
--    i386-linux = "i386";
--    x86_64-linux = "x86_64";
--    x86_64-darwin = "mac";
--  }.${stdenv.hostPlatform.system};
-+  name = "ClickUp";
-+  version = "3.1.2";
- 
--  extension = {
--    i386-linux = "AppImage";
--    x86_64-linux = "AppImage";
--    x86_64-darwin = "dmg";
--  }.${stdenv.hostPlatform.system};
--
--  sha256 = {
--    i386-linux = "16r9qia1ryyziiglvfkx38g6y7s582sx0hv2sa9wkq0w331zyf82";
--    x86_64-linux = "0wm9vas2a99229snjc5z04yknyl9w10rv61ca17n6kd46xng0d17";
--    x86_64-darwin = "0dwn3b77vh7yq25xdhbffalqdxh8nqg875cn4v5pc4mf1khqd0nm";
--  }.${stdenv.hostPlatform.system};
-+  inherit (stdenv.hostPlatform) system;
-+  throwSystem = throw "Unsupported system: ${system}";
- 
-   src = fetchurl {
--    url = "https://github.com/clickup/clickup-release/releases/download/v${version}/${name}-${version}-${platform}.${extension}";
--    inherit sha256;
-+    url = {
-+      x86_64-linux = "https://desktop.clickup.com/linux/${name}-{version}.AppImage";
-+      x86_64-darwin = "https://desktop.clickup.com/mac/dmg/x64/${name}%20${version}-x64.dmg";
-+      aarch64-darwin = "https://desktop.clickup.com/mac/dmg/arm64/${name}%20${version}-arm64.dmg";
-+    }.${system} or throwSystem;
-+
-+    sha256 = {
-+      x86_64-linux = "0rk382mbzraqd3gisqbdprl9i1fsf2vrqhagwkczpagxab9yqjs2";
-+      x86_64-darwin = "11lvysh36431ryipkip193rlr4id8fas48x304s82kj1g4ipz7n9";
-+      aarch64-darwin = "1b2adpcin428420bq917334ak2j76l98sdv71vh7jx5x8gc7lyv6";
-+    }.${system} or throwSystem;
-   };
- 
-   appimageContents = appimageTools.extract {
-@@ -36,16 +28,19 @@ let
- 
-   meta = with lib; {
-     description = "An all-in-one project management platform";
--    longDescription = "ClickUp is an all-in-one project management platform that eliminates the need of using more than one tool for your organization’s workflow. Its features include Kanban boards, recurring tasks, task time tracking, MarkDown support, Gantt charts, Scrum boards, calendar management etc.";
-+    longDescription = ''ClickUp is an all-in-one project management platform that eliminates the need of using
-+      more than one tool for your organization’s workflow. Its features include Kanban boards, recurring tasks,
-+      task time tracking, MarkDown support, Gantt charts, Scrum boards, calendar management etc.
-+    '';
-     homepage = "https://clickup.com/";
--    downloadPage = "https://github.com/clickup/clickup-release/releases";
-+    downloadPage = "https://clickup.com/download";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ totoroot ];
-   };
- 
-   linux = appimageTools.wrapType2 {
-     inherit pname version src;
--    meta = meta // { platforms = [ "x86_64-linux" "aarch64-linux" ]; };
-+    meta = meta // { platforms = [ "x86_64-linux" ]; };
-     extraInstallCommands = ''
-       install -m 444 -D ${appimageContents}/${name}.desktop -t $out/share/applications
-       substituteInPlace $out/share/applications/${name}.desktop \
-@@ -55,14 +50,18 @@ let
-   };
- 
-   darwin = stdenv.mkDerivation {
--    inherit pname appname version src;
--    meta = meta // { platforms = [ "x86_64-darwin" ]; };
--    sourceRoot = "${appname}.app";
--    nativeBuildInputs = [ makeWrapper undmg unzip ];
-+    inherit pname version src;
-+    meta = meta // { platforms = [ "x86_64-darwin" "aarch64-darwin" ]; };
-+    sourceRoot = "${name}.app";
-+    nativeBuildInputs = [
-+      makeWrapper
-+      undmg
-+      unzip
-+    ];
-     installPhase = ''
--      mkdir -p $out/{Applications/${appname}.app,bin}
--      cp -R . $out/Applications/${appname}.app
--      makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
-+      mkdir -p $out/{Applications/${name}.app,bin}
-+      cp -R . $out/Applications/${name}.app
-+      makeWrapper $out/Applications/${name}.app/Contents/MacOS/${name} $out/bin/${pname}
-     '';
-   };
- in
+Upstream clears out all sys.path entries that come from PYTHONPATH,
+which completely breaks Nixpkgs packaging. Patch out that code to fix
+running spyder.
+
+Before:
+```
+  $ spyder
+  Traceback (most recent call last):
+    File "/nix/store/icbklw22yrzy7s8k2ai8chkhrvna8pxr-python3.10-spyder-5.4.0/bin/..spyder-wrapped-wrapped", line 6, in <module>
+      from spyder.app.start import main
+    File "/nix/store/icbklw22yrzy7s8k2ai8chkhrvna8pxr-python3.10-spyder-5.4.0/lib/python3.10/site-packages/spyder/app/start.py", line 42, in <module>
+      import zmq
+  ModuleNotFoundError: No module named 'zmq'
+  (exit with error code 1)
+```
+After:
+```
+  $ spyder
+  (succeeds startup)
+```
+Note that once the GUI is up, it complains (inside GUI) that we've got
+wrong version of 2 deps and
+"ModuleNotFoundError: No module named 'spyder_kernels'".
+
+Fixes https://github.com/NixOS/nixpkgs/issues/208567
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208734
+base-commit: 776bc0a8a5f2987c5b8fc182f1e606bff08eaf4f
