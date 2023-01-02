@@ -1,15 +1,30 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etc: skip resolv.conf in nixos-enter chroot
-Date: Mon, 02 Jan 2023 01:23:01 +0000
-Message-ID: <208694.c1368595209@nixpkgs.nixlore.dev>
-In-Reply-To: <208694@nixpkgs.nixlore.dev>
-References: <208694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nss: set -DNS_PTR_LE_32=1 if isILP32
+Date: Mon, 02 Jan 2023 01:28:46 +0000
+Message-ID: <208698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208694#issuecomment-1368595209
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208698
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failing tests are already failing on Hydra.
+###### Description of changes
+
+A comment in RNG_RandomUpdate() (drdbg.c) says to add the `-DNS_PTR_LE_32=1` flag on ILP32 platforms.
+
+Without this PR, pkgsCross.mips64el-linux-gnuabin32.nss fails to build.  With this PR, it succeeds.
+
+This PR includes the commit found in #208697
+
+###### Things done
+
+- Built on platform(s)
+  - [x] mips64el-linux-gnuabin32
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208698
+base-commit: 789db3cfd51dfd7dbb2ac92d89ee431bf21322a1
