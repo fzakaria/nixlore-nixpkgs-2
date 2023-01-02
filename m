@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "utybo" <utybo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapui: 5.6.0 -> 5.7.0
-Date: Mon, 02 Jan 2023 15:20:51 +0000
-Message-ID: <207161.merged.1672672851@nixpkgs.nixlore.dev>
-In-Reply-To: <207161@nixpkgs.nixlore.dev>
-References: <207161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Mon, 02 Jan 2023 15:25:18 +0000
+Message-ID: <207308.rc1060092884@nixpkgs.nixlore.dev>
+In-Reply-To: <207308.rc1060056334@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev> <207308.rc1060056334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207161
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1060092884
+X-GitHub-Login: utybo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab4d4a837e9c3f828fc27f1dfa698e7a6be51162.
+> diff --git a/pkgs/development/tools/build-managers/gradle/tests.nix b/pkgs/development/tools/build-managers/gradle/tests.nix
+> @@ -0,0 +1,35 @@
+> +{ runCommand, testers, jdk11, jdk17, stdenv }:
+> +{ gradle, gradleWithToolchains ? null }:
+> +
+> +{
+> +  version = testers.testVersion {
+> +    package = gradle;
+> +  };
+
+Yes, it's the other test below that one that checks the JDK versions when using toolchains. iirc i implemented this test because it's something the nixpkgs 
+manual recommends as a trivial "can this thing even run" test.
