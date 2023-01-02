@@ -1,27 +1,15 @@
-From: "hervyqa" <hervyqa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glaxnimate
-Date: Mon, 02 Jan 2023 02:32:01 +0000
-Message-ID: <208707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] palemoon: 31.4.1.1 -> 31.4.2
+Date: Mon, 02 Jan 2023 02:58:45 +0000
+Message-ID: <208703.merged.1672628325@nixpkgs.nixlore.dev>
+In-Reply-To: <208703@nixpkgs.nixlore.dev>
+References: <208703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208707
-X-GitHub-Login: hervyqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208703
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-simple and fast vector graphics animation program. glaxnimate works with vector graphics, this means images are described with objects like lines, curves, and points.
-
-![img](https://glaxnimate.mattbas.org/img/screenshots/main_window/main_window.png)
-
-**Metadata**
-
-* homepage URL: https://glaxnimate.mattbas.org
-* source URL: https://gitlab.com/mattbas/glaxnimate/-/releases
-* license: GPLv3+ <https://gitlab.com/mattbas/glaxnimate#license>
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/208707
+Merged into release-22.11 as 6371d5b8174cfe3b7f08e1cf448b07142bc28027.
