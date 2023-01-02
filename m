@@ -1,15 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barcode: add darwin support
-Date: Mon, 02 Jan 2023 18:18:46 +0000
-Message-ID: <208770.merged.1672683526@nixpkgs.nixlore.dev>
-In-Reply-To: <208770@nixpkgs.nixlore.dev>
-References: <208770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: unbreak on aarch64-darwin
+Date: Mon, 02 Jan 2023 18:18:57 +0000
+Message-ID: <208722.c1369134157@nixpkgs.nixlore.dev>
+In-Reply-To: <208722@nixpkgs.nixlore.dev>
+References: <208722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208770
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208722#issuecomment-1369134157
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4c38ad4e69dc93c1366d576712f529585ec52ad.
+@Artturin did you test it on aarch64-darwin? I didn't approve it.
+I wanted to test it more thoroughly because we had tests not passing on the nix-community remote builder. :/
