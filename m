@@ -1,26 +1,43 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clickup: init at 3.1.2
-Date: Mon, 02 Jan 2023 16:49:29 +0000
-Message-ID: <208733.rc1060128042@nixpkgs.nixlore.dev>
-In-Reply-To: <208733.rc1059978408@nixpkgs.nixlore.dev>
-References: <208733@nixpkgs.nixlore.dev> <208733.rc1059978408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eiciel: 0.10.0-rc2 -> 0.10.0
+Date: Mon, 02 Jan 2023 16:51:01 +0000
+Message-ID: <208777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733#discussion_r1060128042
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208777
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/clickup/default.nix b/pkgs/applications/office/clickup/default.nix
-> @@ -0,0 +1,69 @@
-> +{ lib, stdenv, fetchurl, appimageTools, makeWrapper, undmg, unzip }:
-> +
-> +let
-> +  inherit (stdenv.hostPlatform) system;
-> +  pname = "clickup";
-> +  name = "clickup-desktop";
-> +  appname = "ClickUp";
-> +  version = "2.0.23";
+###### Description of changes
 
-I updated the PR to target the official download links as sources. This way I was able to also add aupport for aarch64-darwin. PR is ready for review.
+https://github.com/rofirrim/eiciel/releases/tag/0.10.0
+
+I'm unable to get the nautilus extension working, but I'm not sure it ever worked previously.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208777
+base-commit: 037d4463a063ccdf4f257a7ee263033b0ba1820d
