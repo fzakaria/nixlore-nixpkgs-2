@@ -1,12 +1,12 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] paperless-ngx: fix build
-Date: Mon, 02 Jan 2023 14:10:46 +0000
-Message-ID: <208723.rc1060055321@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jan 2023 14:13:13 +0000
+Message-ID: <208723.rc1060056574@nixpkgs.nixlore.dev>
 In-Reply-To: <208723.rc1060003521@nixpkgs.nixlore.dev>
 References: <208723@nixpkgs.nixlore.dev> <208723.rc1060003521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060055321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060056574
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    with subtest("Task-queue gets ready"):
 
-`paperless-scheduler` running doesn't imply that `paperless-task-queue` is running (only the inverse is true).
-Yes, the correct way to add this dependency is setting `after` and `required`.
+But maybe it's better to keep both services separated.
+- Simpler code
+- The webinterface stays functional on task-queue errors
+
+I'll let you decide.
