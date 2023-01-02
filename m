@@ -1,59 +1,15 @@
-From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] samba: etc
-Date: Mon, 02 Jan 2023 19:13:56 +0000
-Message-ID: <208790.patch.02ac56195328@nixpkgs.nixlore.dev>
-In-Reply-To: <208790@nixpkgs.nixlore.dev>
-References: <208790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] talloc: 2.3.3 -> 2.3.4
+Date: Mon, 02 Jan 2023 19:18:02 +0000
+Message-ID: <208726.c1369160181@nixpkgs.nixlore.dev>
+In-Reply-To: <208726@nixpkgs.nixlore.dev>
+References: <208726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208790/commits/02ac561953285d0a0f69067010f6e5e4001979b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208726#issuecomment-1369160181
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes samba use the nix vendored `talloc` instead of compiling its own,
-bundleded version. This fixes an issue where the library may be initialized
-with different magic numbers, resulting in segfaults. See in
-https://github.com/NixOS/nixpkgs/issues/205859 for further detail.
----
- pkgs/servers/samba/4.x.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 4a76fd22c93c..fa7b3db4c8f2 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -21,9 +21,12 @@
- , libunwind
- , systemd
- , samba
-+, talloc
- , jansson
-+, ldb
- , libtasn1
- , tdb
-+, tevent
- , libxcrypt
- , cmocka
- , rpcsvc-proto
-@@ -99,8 +102,11 @@ stdenv.mkDerivation rec {
-     zlib
-     libunwind
-     gnutls
-+    ldb
-+    talloc
-     libtasn1
-     tdb
-+    tevent
-     libxcrypt
-   ] ++ optionals stdenv.isLinux [ liburing systemd ]
-     ++ optionals enableLDAP [ openldap.dev python3Packages.markdown ]
-@@ -140,6 +146,7 @@ stdenv.mkDerivation rec {
-   ++ optionals (!enableLDAP) [
-     "--without-ldap"
-     "--without-ads"
-+    "--bundled-libraries=!ldb,!pyldb-util!talloc,!pytalloc-util,!tevent,!tdb,!pytdb"
-   ] ++ optional enableProfiling "--with-profiling-data"
-     ++ optional (!enableAcl) "--without-acl-support"
-     ++ optional (!enablePam) "--without-pam"
+Close in favor of https://github.com/NixOS/nixpkgs/pull/208790 due to the discussion in https://github.com/NixOS/nixpkgs/issues/205859#issuecomment-1369120085
