@@ -1,50 +1,65 @@
 From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libplacebo: remove redundant glslang dependency
-Date: Mon, 02 Jan 2023 21:34:17 +0000
-Message-ID: <208809.patch.e6beb19668ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shaderc: 2021.0 -> 2022.4
+Date: Mon, 02 Jan 2023 21:34:18 +0000
+Message-ID: <208809.patch.e5da45dc352b@nixpkgs.nixlore.dev>
 In-Reply-To: <208809@nixpkgs.nixlore.dev>
 References: <208809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208809/commits/e6beb19668ed88acd461ae7063cdd6dab2306959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208809/commits/e5da45dc352b7e20fe61fc932aa990920b277f81
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-src/glsl/meson.build says: "we only need one or the other, and shaderc
-is preferred". Reduces fragility due to glslang updates.
-
-(cherry picked from commit aca0d40720e63a0089d0f7744da56f599ebd314e)
+(cherry picked from commit b03bf9b29e9d381d484569a36c8c11b0e3da1770)
 ---
- pkgs/development/libraries/libplacebo/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/compilers/shaderc/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
-index 73d97a476559..754ac2097b95 100644
---- a/pkgs/development/libraries/libplacebo/default.nix
-+++ b/pkgs/development/libraries/libplacebo/default.nix
-@@ -7,7 +7,6 @@
- , vulkan-headers
- , vulkan-loader
- , shaderc
--, glslang
- , lcms2
- , libepoxy
- , libGL
-@@ -38,7 +37,6 @@ stdenv.mkDerivation rec {
-     vulkan-headers
-     vulkan-loader
-     shaderc
--    glslang
-     lcms2
-     libepoxy
-     libGL
-@@ -50,6 +48,7 @@ stdenv.mkDerivation rec {
-     "-Dvulkan-registry=${vulkan-headers}/share/vulkan/registry/vk.xml"
-     "-Ddemos=false" # Don't build and install the demo programs
-     "-Dd3d11=disabled" # Disable the Direct3D 11 based renderer
-+    "-Dglslang=disabled" # rely on shaderc for GLSL compilation instead
-   ] ++ lib.optionals stdenv.isDarwin [
-     "-Dunwind=disabled" # libplacebo doesn’t build with `darwin.libunwind`
-   ];
+diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
+index 65938fcc2265..3a75c9b8c959 100644
+--- a/pkgs/development/compilers/shaderc/default.nix
++++ b/pkgs/development/compilers/shaderc/default.nix
+@@ -8,25 +8,25 @@ let
+   glslang = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+-    rev = "18eef33bd7a4bf5ad8c69f99cb72022608cf6e73";
+-    sha256 = "sha256-tkWVvYmSpJPaZ8VJOkAWndDWhA0PiHAkR3feBAo+knM=";
++    rev = "728c689574fba7e53305b475cd57f196c1a21226";
++    hash = "sha256-BAgDQosiO3e4yy2DpQ6SjrJNrHTUDSduHFRvzWvd4v0=";
+   };
+   spirv-tools = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Tools";
+-    rev = "c2d5375fa7cc87c93f692e7200d5d974283d4391";
+-    sha256 = "sha256-tMJRljrlH+qb+27rTn+3LuEyMOVpiU0zSCiGNfUTb6g=";
++    rev = "d9446130d5165f7fafcb3599252a22e264c7d4bd";
++    hash = "sha256-fuYhzfkWXDm1icLHifc32XZCNQ6Dj5f5WJslT2JoMbc=";
+   };
+   spirv-headers = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "SPIRV-Headers";
+-    rev = "0c28b6451d77774912e52949c1e57fa726edf113";
+-    sha256 = "sha256-KpCMceTV/BRaoJe1qeXhKYQNQqdGaM6Q9nklpJKzHFY=";
++    rev = "c214f6f2d1a7253bb0e9f195c2dc5b0659dc99ef";
++    hash = "sha256-/9EDOiqN6ZzDhRKP/Kv8D/BT2Cs7G8wyzEsGATLpmrA=";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "shaderc";
+-  version = "2021.0";
++  version = "2022.4";
+ 
+   outputs = [ "out" "lib" "bin" "dev" "static" ];
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "google";
+     repo = "shaderc";
+     rev = "v${version}";
+-    sha256 = "sha256-RfSMzrGVtdXbr/mjSrHoN447e3vMQfJbesQMvLOARBs=";
++    hash = "sha256-/p2gJ7Lnh8IfvwBwHPDtmfLJ8j+Rbv+Oxu9lxY6fxfk=";
+   };
+ 
+   patchPhase = ''
