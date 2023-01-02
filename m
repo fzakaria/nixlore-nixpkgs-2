@@ -1,40 +1,40 @@
 From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tdb: 1.4.6 -> 1.4.7
-Date: Mon, 02 Jan 2023 19:46:40 +0000
-Message-ID: <208795.patch.300f427c59c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] talloc: 2.3.3 -> 2.3.4
+Date: Mon, 02 Jan 2023 19:46:41 +0000
+Message-ID: <208795.patch.0b1723ccbf16@nixpkgs.nixlore.dev>
 In-Reply-To: <208795@nixpkgs.nixlore.dev>
 References: <208795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795/commits/300f427c59c7699aa6e8ae238cbee93112d2df71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795/commits/0b1723ccbf160f7e4dc0cb54798a599ca160267d
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tdb/default.nix | 11 +++++++++--
+ pkgs/development/libraries/talloc/default.nix | 11 +++++++++--
  1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
-index 9a534c4c1465..774168847b94 100644
---- a/pkgs/development/libraries/tdb/default.nix
-+++ b/pkgs/development/libraries/tdb/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
+index fb52f75f8c10..951a3f1d3382 100644
+--- a/pkgs/development/libraries/talloc/default.nix
++++ b/pkgs/development/libraries/talloc/default.nix
+@@ -13,11 +13,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "tdb";
--  version = "1.4.6";
-+  version = "1.4.7";
+   pname = "talloc";
+-  version = "2.3.3";
++  version = "2.3.4";
  
    src = fetchurl {
-     url = "mirror://samba/tdb/${pname}-${version}.tar.gz";
--    sha256 = "sha256-1okr2L7+BKd2QqHdVuSoeTSb8c9bLAv1+4QQYZON7ws=";
-+    sha256 = "sha256-pPsWje9TPzH/LAf32YRLsxMeZ5nwlOvnfQOArcmHwg4=";
+     url = "mirror://samba/talloc/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-a+lbI2i9CvHEzXqIFG62zuoY5Gw//JMwv2JitA0diqo=";
++    sha256 = "sha256-F5+eviZeZ+SrLCbK0rfeS2p3xsIS+WaQM4KGnwa+ZQU=";
    };
  
    nativeBuildInputs = [
-@@ -34,6 +34,13 @@ stdenv.mkDerivation rec {
+@@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
      libxcrypt
    ];
  
