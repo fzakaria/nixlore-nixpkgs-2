@@ -1,15 +1,21 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] JabRef: 5.7 -> 5.8
-Date: Mon, 02 Jan 2023 13:38:46 +0000
-Message-ID: <208679.c1368955454@nixpkgs.nixlore.dev>
-In-Reply-To: <208679@nixpkgs.nixlore.dev>
-References: <208679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/make-options-doc: link manpages
+Date: Mon, 02 Jan 2023 13:40:06 +0000
+Message-ID: <208762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208679#issuecomment-1368955454
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208762
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also got this error so I didn't update it... Maybe you need to report it upstream.
+See discussion in https://github.com/NixOS/nixpkgs/pull/207268#issuecomment-1362940973, see commits.
+
+In the future we could consider generating the mapping dynamically as a `.nix` file, e.g. extracting the full list of systemd manpages from `pkgs.systemd.man`.
+
+If this is merged, nixos-search will temporarily have double links in nixos options because it extracts them from `options.json` (where the links have already been inserted) and [re-applies](https://github.com/NixOS/nixos-search/blob/24bdbc97b3e58d7d2056b3ead8bf8a5994f774fa/flake-info/src/data/pandoc.rs#L48) the old `link-unix-man-references.lua` filter in the Docbook → HTML conversion. Most browsers should handle this fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208762
+base-commit: 6ae49bc1077fae05b9ab2fae63e2cbb3047b9ff4
