@@ -1,47 +1,76 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcpcd: enable sandboxing options
-Date: Mon, 02 Jan 2023 17:37:34 +0000
-Message-ID: <208780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcpcd: enable sandboxing options
+Date: Mon, 02 Jan 2023 17:37:35 +0000
+Message-ID: <208780.patch.611b1d53b74a@nixpkgs.nixlore.dev>
+In-Reply-To: <208780@nixpkgs.nixlore.dev>
+References: <208780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780/commits/611b1d53b74a621d9ccafc7529badabef8a4b4ec
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Enable sandboxing options.
-Result:
-```
-systemd-analyze security dhcpcd
-...
-→ Overall exposure level for dhcpcd.service: 2.9 OK 🙂
-```
-cc @SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208780
-base-commit: fc6eb553aaee7fe6adebe7f25dd4e974ac8c4723
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ nixos/modules/services/networking/dhcpcd.nix  | 33 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 569c03ec3497..dd3d2025f38a 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -565,6 +565,8 @@
+ 
+ - `nixosTests` now provide a working IPv6 setup for VLAN 1 by default.
+ 
++- `services.dhcpcd` is now started with additional systemd sandbox/hardening options for better security. When using `networking.dhcpcd.runHook` these settings are not applied.
++
+ - Kanidm can now be provisioned using the new [`services.kanidm.provision`] option, but requires using a patched version available via `pkgs.kanidm.withSecretProvisioning`.
+ 
+ - Kanidm previously had an incorrect systemd service type, causing dependent units with an `after` and `requires` directive to start before `kanidm*` finished startup. The module has now been updated in line with upstream recommendations.
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index 9b3269e965f5..da96b0ca0da3 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -251,6 +251,39 @@ in
+             ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${lib.optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
+             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
+             Restart = "always";
++          } // lib.optionalAttrs (cfg.runHook == "") {
++            # Proc filesystem
++            ProcSubset = "all";
++            ProtectProc = "invisible";
++            # Access write directories
++            UMask = "0027";
++            # Capabilities
++            CapabilityBoundingSet = [ "CAP_NET_ADMIN" "CAP_NET_BIND_SERVICE" "CAP_NET_RAW" "CAP_SETGID" "CAP_SETUID" "CAP_SYS_CHROOT" ];
++            # Security
++            NoNewPrivileges = true;
++            # Sandboxing
++            ProtectSystem = true;
++            ProtectHome = true;
++            PrivateTmp = true;
++            PrivateDevices = true;
++            PrivateUsers = false;
++            ProtectHostname = true;
++            ProtectClock = true;
++            ProtectKernelTunables = false;
++            ProtectKernelModules = true;
++            ProtectKernelLogs = true;
++            ProtectControlGroups = true;
++            RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" "AF_PACKET" ];
++            RestrictNamespaces = true;
++            LockPersonality = true;
++            MemoryDenyWriteExecute = true;
++            RestrictRealtime = true;
++            RestrictSUIDSGID = true;
++            RemoveIPC = true;
++            PrivateMounts = true;
++            # System Call Filtering
++            SystemCallArchitectures = "native";
++            SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "chroot" "gettid" "setgroups" "setuid" ];
+           };
+       };
+ 
