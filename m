@@ -1,32 +1,28 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: allow building only the binaries
-Date: Mon, 02 Jan 2023 00:03:25 +0000
-Message-ID: <208688.patch.2761db99f54a@nixpkgs.nixlore.dev>
-In-Reply-To: <208688@nixpkgs.nixlore.dev>
-References: <208688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libftdi: do not force a build of python if !pythonSupport
+Date: Mon, 02 Jan 2023 00:05:41 +0000
+Message-ID: <208689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208688/commits/2761db99f54a6c218c2d5e6b983c286cddbd1e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208689
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit exposes the `binaries` attribute of the `msmtp`
-expression, to allow building just the binaries without the scripts.
+###### Description of changes
 
-The scripts have a gigantic dependency set; the binaries don't.
+libftdi has a `pythonSupport` parameter, but still produces a (build-time) dependency on python even when it is set to `false`. This commit corrects that.
+
+This allows building tiny systems (think embedded widgets) that need libftdi, without having to cross-build all of python for the target system.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/msmtp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index df5c1354562c..904239960181 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -128,4 +128,5 @@ symlinkJoin {
-   name = "msmtp-${version}";
-   inherit version meta;
-   paths = [ binaries scripts ];
-+  passthru = { inherit binaries scripts; };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/208689
+base-commit: 1a99acd069d81883afb2be9bc975cf349b58e7be
