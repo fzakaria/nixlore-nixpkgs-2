@@ -1,41 +1,41 @@
 From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ldb: 2.3.0 -> 2.6.1
-Date: Mon, 02 Jan 2023 19:13:52 +0000
-Message-ID: <208790.patch.c201248a2aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] tdb: 1.4.6 -> 1.4.7
+Date: Mon, 02 Jan 2023 19:13:53 +0000
+Message-ID: <208790.patch.930117a18828@nixpkgs.nixlore.dev>
 In-Reply-To: <208790@nixpkgs.nixlore.dev>
 References: <208790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208790/commits/c201248a2aecab32ea4b20788da59b4880f251e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208790/commits/930117a1882869d0148ec054a4ef3f74552fc4c9
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ldb/default.nix | 11 +++++++++--
+ pkgs/development/libraries/tdb/default.nix | 11 +++++++++--
  1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
-index d81e3eeabe6d..37856f5a0130 100644
---- a/pkgs/development/libraries/ldb/default.nix
-+++ b/pkgs/development/libraries/ldb/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
+index 9a534c4c1465..774168847b94 100644
+--- a/pkgs/development/libraries/tdb/default.nix
++++ b/pkgs/development/libraries/tdb/default.nix
+@@ -12,11 +12,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "ldb";
--  version = "2.3.0";
-+  version = "2.6.1";
+   pname = "tdb";
+-  version = "1.4.6";
++  version = "1.4.7";
  
    src = fetchurl {
-     url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
--    sha256 = "0bcjj4gv48ddg44wyxpsvrs26xry6yy9x9k16qgz0bljs2rhilx4";
-+    sha256 = "sha256-RnQD9334Z4LDlluxdUQLqi7XUan+uVYBlL2MBr8XNsk=";
+     url = "mirror://samba/tdb/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-1okr2L7+BKd2QqHdVuSoeTSb8c9bLAv1+4QQYZON7ws=";
++    sha256 = "sha256-pPsWje9TPzH/LAf32YRLsxMeZ5nwlOvnfQOArcmHwg4=";
    };
  
-   outputs = [ "out" "dev" ];
-@@ -44,6 +44,13 @@ stdenv.mkDerivation rec {
-     cmocka
+   nativeBuildInputs = [
+@@ -34,6 +34,13 @@ stdenv.mkDerivation rec {
+     libxcrypt
    ];
  
 +  # otherwise the configure script fails with
