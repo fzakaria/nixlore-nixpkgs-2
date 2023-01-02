@@ -1,17 +1,20 @@
-From: "NoelGisler" <NoelGisler@users.noreply.github.com>
+From: "Kukkerem" <Kukkerem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia Drivers disables Wayland on GNOME-43
-Date: Sat, 31 Dec 2022 14:21:44 +0000
-Message-ID: <203355.c1368221838@nixpkgs.nixlore.dev>
-In-Reply-To: <203355@nixpkgs.nixlore.dev>
-References: <203355@nixpkgs.nixlore.dev>
+Subject: Re: wavebox: does not build
+Date: Mon, 02 Jan 2023 11:48:43 +0000
+Message-ID: <203120.c1368876375@nixpkgs.nixlore.dev>
+In-Reply-To: <203120@nixpkgs.nixlore.dev>
+References: <203120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203355#issuecomment-1368221838
-X-GitHub-Login: NoelGisler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/203120#issuecomment-1368876375
+X-GitHub-Login: Kukkerem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has anyone been able to fix this by now and i just didn't get the memo?
+I have a working overlay:
+https://paste.rs/lQ4
 
-or is this still unfixed?
+I wanted to contribute it, but I'm a new NixOS user, and I had some uncertainties about the working of this derivation, which I have just found and modified a bit.
+
+The `appimage` format also works locally, but I don't know how to set hardware acceleration for it, so I eventually switched to a proper build.
