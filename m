@@ -1,17 +1,17 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: fix when QT_PLUGIN_PATH already exists in the env
-Date: Mon, 02 Jan 2023 21:34:24 +0000
-Message-ID: <206930.c1369224904@nixpkgs.nixlore.dev>
-In-Reply-To: <206930@nixpkgs.nixlore.dev>
-References: <206930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.builder: init
+Date: Mon, 02 Jan 2023 21:39:41 +0000
+Message-ID: <206951.c1369228026@nixpkgs.nixlore.dev>
+In-Reply-To: <206951@nixpkgs.nixlore.dev>
+References: <206951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206930#issuecomment-1369224904
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206951#issuecomment-1369228026
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I evaluated the changes on my system running i3 and everything checked out there (didnt have this issue to begin with but this didnt create any new issues) I was going to setup a a KDE environment for testing but the holidays kinda took over.
+> I thought it was a limitation of Nix's remote builder functionality (rather than a limitation of the VM)
 
-@kunihir0 would you be able to test these changes if you haven't already? If its good for you I'd be okay to approve and we can see if we can get someone to merge.
+I've configured `Port` in the `ssh_config` before. You may want to use the global client config, `/etc/ssh/ssh_config`, for this, or you may have to configure it for both root (the nix-daemon) and the user.
