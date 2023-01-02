@@ -1,34 +1,32 @@
 From: "Gabriella Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Reuse `user` variable
-Date: Mon, 02 Jan 2023 16:19:44 +0000
-Message-ID: <208772.patch.937bc3407d64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update doc/builders/special/darwin-builder.section.md
+Date: Mon, 02 Jan 2023 16:19:45 +0000
+Message-ID: <208772.patch.0cbe359699dc@nixpkgs.nixlore.dev>
 In-Reply-To: <208772@nixpkgs.nixlore.dev>
 References: <208772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208772/commits/937bc3407d64c4f88584a196a18276d8cdfb2fa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208772/commits/0cbe359699dc7262b7450a0e31ec17ccd4c539fc
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… as suggested by @raphaelr
-
-Co-authored-by: Raphael Robatsch <raphaelr@users.noreply.github.com>
+Co-authored-by: Winter <winter@winter.cafe>
 ---
- nixos/modules/profiles/macos-builder.nix | 2 +-
+ doc/builders/special/darwin-builder.section.md | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-index 902d8ab91887..4a5359582bce 100644
---- a/nixos/modules/profiles/macos-builder.nix
-+++ b/nixos/modules/profiles/macos-builder.nix
-@@ -60,7 +60,7 @@ in
-   };
+diff --git a/doc/builders/special/darwin-builder.section.md b/doc/builders/special/darwin-builder.section.md
+index e303f4d446e0..3913b692498d 100644
+--- a/doc/builders/special/darwin-builder.section.md
++++ b/doc/builders/special/darwin-builder.section.md
+@@ -42,7 +42,7 @@ nixos login: builder (automatic login)
+ [builder@nixos:~]$
+ ```
  
-   services = {
--    getty.autologinUser = "builder";
-+    getty.autologinUser = user;
+-> Note: When you need to stop the VM, run `shutdown now` as the builder user.
++> Note: When you need to stop the VM, run `shutdown now` as the `builder` user.
  
-     openssh = {
-       enable = true;
+ To delegate builds to the remote builder, add the following options to your
+ `nix.conf` file:
