@@ -1,42 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] starspace: fix build on aarch64-darwin
-Date: Mon, 02 Jan 2023 08:23:39 +0000
-Message-ID: <208721.patch.75a4b125dd5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] starspace: fix version
+Date: Mon, 02 Jan 2023 08:23:40 +0000
+Message-ID: <208721.patch.787f337dc106@nixpkgs.nixlore.dev>
 In-Reply-To: <208721@nixpkgs.nixlore.dev>
 References: <208721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208721/commits/75a4b125dd5c05f77f3c9f48ff2257bbfcea61a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208721/commits/787f337dc106c4189a9a66bdbe454efafe579fcf
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/machine-learning/starspace/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/science/machine-learning/starspace/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/machine-learning/starspace/default.nix b/pkgs/applications/science/machine-learning/starspace/default.nix
-index 81e0ccc71d66..59bc3a841759 100644
+index 59bc3a841759..ab0c10efebce 100644
 --- a/pkgs/applications/science/machine-learning/starspace/default.nix
 +++ b/pkgs/applications/science/machine-learning/starspace/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, boost165, zlib }:
-+{ lib, stdenv, fetchFromGitHub, boost, zlib }:
+@@ -2,7 +2,7 @@
  
  stdenv.mkDerivation rec {
    pname = "starspace";
-@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0sc7a37z1skb9377a1qs8ggwrkz0nmpybx7sms38xj05b702kbvj";
-   };
+-  version = "unstable-2021-01-17";
++  version = "unstable-2019-12-13";
  
--  buildInputs = [ boost165 zlib ];
-+  buildInputs = [ boost zlib ];
- 
-   makeFlags = [
-     "CXX=${stdenv.cc.targetPrefix}c++"
--    "BOOST_DIR=${boost165.dev}/include"
-+    "BOOST_DIR=${boost.dev}/include"
-   ];
- 
-   preBuild = ''
+   src = fetchFromGitHub {
+     owner = "facebookresearch";
