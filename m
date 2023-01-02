@@ -1,19 +1,15 @@
-From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 31.4.1.1 -> 31.4.2
-Date: Sun, 01 Jan 2023 23:37:51 +0000
-Message-ID: <208555.r1233465142@nixpkgs.nixlore.dev>
-In-Reply-To: <208555@nixpkgs.nixlore.dev>
-References: <208555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atomicparsley: 20210715.151551.e7ad03a -> 20221229.172126.d813aa6
+Date: Mon, 02 Jan 2023 00:24:57 +0000
+Message-ID: <208385.c1368576161@nixpkgs.nixlore.dev>
+In-Reply-To: <208385@nixpkgs.nixlore.dev>
+References: <208385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208555#pullrequestreview-1233465142
-X-GitHub-Login: wesleyjrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208385#issuecomment-1368576161
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-It seems to be working without problems.
-
-Reviewed-by: wesleyjrz <wesleyjrz@users.noreply.github.com>
+`nixpkgs-review` reveals no new failures, aarch64-linux
