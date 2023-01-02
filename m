@@ -1,31 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/convenient_test_manager/default.nix
-Date: Mon, 02 Jan 2023 16:51:16 +0000
-Message-ID: <208778.patch.1bfe5dcdc92a@nixpkgs.nixlore.dev>
-In-Reply-To: <208778@nixpkgs.nixlore.dev>
-References: <208778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clickup: init at 3.1.2
+Date: Mon, 02 Jan 2023 16:52:55 +0000
+Message-ID: <208733.rc1060129264@nixpkgs.nixlore.dev>
+In-Reply-To: <208733.rc1060127987@nixpkgs.nixlore.dev>
+References: <208733@nixpkgs.nixlore.dev> <208733.rc1060127987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208778/commits/1bfe5dcdc92ae8d45bef6f7003d81e8ffe7b017d
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208733#discussion_r1060129264
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/convenient_test_manager/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/office/clickup/default.nix b/pkgs/applications/office/clickup/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  inherit (stdenv.hostPlatform) system;
+> +  throwSystem = throw "Unsupported system: ${system}";
+> +
+> +  src = fetchurl {
+> +    url = {
+> +      x86_64-linux = "https://desktop.clickup.com/linux/${appname}-{version}.AppImage";
+> +      aarch64-linux = "https://desktop.clickup.com/linux/${appname}-{version}.AppImage";
 
-diff --git a/pkgs/development/tools/convenient_test_manager/default.nix b/pkgs/development/tools/convenient_test_manager/default.nix
-index dfea5d698615..d24e7190dcd4 100644
---- a/pkgs/development/tools/convenient_test_manager/default.nix
-+++ b/pkgs/development/tools/convenient_test_manager/default.nix
-@@ -27,7 +27,7 @@ flutter.mkFlutterApp rec {
-     categories = [ "Development" ];
-   };
- 
--  vendorHash = "sha256-0VZizwFlUfvrXLMn5iya2UMLcHhn5GtKaj2zekhqPS0=";
-+  vendorHash = "sha256-iR/U2vQQqj95j1XkgW3/u7DQzwQrNmho9M4yLvefb4A=";
- 
-   nativeBuildInputs = [ copyDesktopItems ];
- 
+No, you're right. The AppImage does not work on ARM devices. Fixed and pushed.
