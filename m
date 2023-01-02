@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/systems: fix uname.processor for powerpc and mips64
-Date: Sun, 01 Jan 2023 23:26:02 +0000
-Message-ID: <189967.rc1059805059@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jan 2023 00:27:54 +0000
+Message-ID: <189967.rc1059809340@nixpkgs.nixlore.dev>
 In-Reply-To: <189967.rc1057829627@nixpkgs.nixlore.dev>
 References: <189967@nixpkgs.nixlore.dev> <189967.rc1057829627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189967#discussion_r1059805059
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189967#discussion_r1059809340
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +           if final.isPower64
 > +           then "ppc64${lib.optionalString final.isLittleEndian "le"}"
 
-What about the ppc
+Thanks for catching that.
