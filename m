@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtreemfs: unbreak on aarch64-linux
-Date: Mon, 02 Jan 2023 19:37:32 +0000
-Message-ID: <208720.rc1060171840@nixpkgs.nixlore.dev>
-In-Reply-To: <208720.rc1060171383@nixpkgs.nixlore.dev>
-References: <208720@nixpkgs.nixlore.dev> <208720.rc1060171383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis, qgis-ltr: disable qtwebkit by default and correctly link grass
+Date: Mon, 02 Jan 2023 19:40:07 +0000
+Message-ID: <208692.r1233960605@nixpkgs.nixlore.dev>
+In-Reply-To: <208692@nixpkgs.nixlore.dev>
+References: <208692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208720#discussion_r1060171840
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208692#pullrequestreview-1233960605
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/xtreemfs/default.nix b/pkgs/tools/filesystems/xtreemfs/default.nix
-> @@ -9,38 +9,57 @@
-> [...]
->  , valgrind
->  , which
->  }:
->  
->  stdenv.mkDerivation {
-> +  pname = "XtreemFS";
-> +  # using unstable release because stable (v1.5.1) has broken repl java plugin
-> +  version = "unstable-2015-06-17";
+Approved.
 
-Not really: newer commits drop Ant in favor of Maven, and I have no idea how to build without network access...
+Reviewed-by: willcohen <willcohen@users.noreply.github.com>
