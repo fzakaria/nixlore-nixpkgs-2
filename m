@@ -1,26 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Mon, 02 Jan 2023 21:10:07 +0000
-Message-ID: <208793.rc1060189400@nixpkgs.nixlore.dev>
-In-Reply-To: <208793.patch.9c4e43ab70c5@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev> <208793.patch.9c4e43ab70c5@nixpkgs.nixlore.dev>
+Subject: Re: Ephemeral rootfs setup: root user doesn't get password set
+Date: Mon, 02 Jan 2023 21:10:12 +0000
+Message-ID: <208766.c1369206302@nixpkgs.nixlore.dev>
+In-Reply-To: <208766@nixpkgs.nixlore.dev>
+References: <208766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1060189400
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208766#issuecomment-1369206302
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-> @@ -2,7 +2,7 @@
->  , licenseAccepted ? false
->  }:
->  
-> -{ toolsVersion ? "26.1.1"
-> +{ cmdLineToolsVersion ? "8.0"
->  , platformToolsVersion ? "33.0.3"
->  , buildToolsVersions ? [ "33.0.1" ]
->  , includeEmulator ? false
+Does setting `users.users.root.initialHashedPassword = null` fix it?
 
-Can we still include a `toolsVersion ? null` after cmdLineToolsVersion and assert that it remains null? (And tell people to either remove it or switch to `cmdLinetoolsVersion` if it's provided?)
+I'm not great at following Perl code, but it looks like `initialHashedPassword` may override `hashedPassword` unconditionally when a user is first created (see code [here](https://github.com/NixOS/nixpkgs/blob/677ed08a50931e38382dbef01cba08a8f7eac8f6/nixos/modules/config/update-users-groups.pl#L215-L223)), which is always true when `users.mutableUsers = false`, and root's `initialHashedPassword` value is defaulted to `"!"`: https://github.com/NixOS/nixpkgs/blob/677ed08a50931e38382dbef01cba08a8f7eac8f6/nixos/modules/config/users-groups.nix#L539-L546
