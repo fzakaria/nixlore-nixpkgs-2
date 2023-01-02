@@ -1,59 +1,96 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/paperless-ngx: fix startup order
-Date: Mon, 02 Jan 2023 09:06:34 +0000
-Message-ID: <208723.patch.5b6881f4a079@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/paperless-ngx: reorder "after" keyword
+Date: Mon, 02 Jan 2023 09:06:35 +0000
+Message-ID: <208723.patch.b406baead835@nixpkgs.nixlore.dev>
 In-Reply-To: <208723@nixpkgs.nixlore.dev>
 References: <208723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723/commits/5b6881f4a0797cf7cc6c3350c4bc784a851e0124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723/commits/b406baead835cbc5e0bb4e316b89c8ddab2211fa
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixOS test failed sporadically with a timeout.
-This is due to a race condition in the startup  of
-the scheduler vs the task-queue.
-
-The scheduler runs the migration scripts in "pre-start" and
-celery isn't available, yet. The celery worker (paperless-task-queue)
-was already started by systemd but was unable to connect
-(as the migration scripts from "pre-start" still ran).
-
-This fix adds the necessary "after" condition in the systemd
-worker unit and adds a test to "paperless"
-
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- nixos/modules/services/misc/paperless.nix | 1 +
- nixos/tests/paperless.nix                 | 4 ++++
- 2 files changed, 5 insertions(+)
+ nixos/modules/services/misc/paperless.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 33a8394dff2d..54c53a011343 100644
+index 54c53a011343..1dddd147ac09 100644
 --- a/nixos/modules/services/misc/paperless.nix
 +++ b/nixos/modules/services/misc/paperless.nix
-@@ -258,6 +258,7 @@ in
+@@ -212,14 +212,14 @@ in
+ 
+     systemd.services.paperless-scheduler = {
+       description = "Paperless Celery Beat";
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "paperless-consumer.service" "paperless-web.service" "paperless-task-queue.service" ];
+       serviceConfig = defaultServiceConfig // {
+         User = cfg.user;
+         ExecStart = "${pkg}/bin/celery --app paperless beat --loglevel INFO";
+         Restart = "on-failure";
+       };
+       environment = env;
+-      wantedBy = [ "multi-user.target" ];
+-      wants = [ "paperless-consumer.service" "paperless-web.service" "paperless-task-queue.service" ];
+ 
+       preStart = ''
+         ln -sf ${manage} ${cfg.dataDir}/paperless-manage
+@@ -248,6 +248,7 @@ in
+ 
+     systemd.services.paperless-task-queue = {
+       description = "Paperless Celery Workers";
++      after = [ "paperless-scheduler.service" ];
+       serviceConfig = defaultServiceConfig // {
+         User = cfg.user;
+         ExecStart = "${pkg}/bin/celery --app paperless worker --loglevel INFO";
+@@ -258,7 +259,6 @@ in
          PrivateNetwork = false;
        };
        environment = env;
-+      after = [ "paperless-scheduler.service" ];
+-      after = [ "paperless-scheduler.service" ];
      };
  
      # Reading the user-provided password file requires root access
-diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-index b97834835c2c..7f36de4c29b7 100644
---- a/nixos/tests/paperless.nix
-+++ b/nixos/tests/paperless.nix
-@@ -26,6 +26,10 @@ import ./make-test-python.nix ({ lib, ... }: {
-         # Wait until server accepts connections
-         machine.wait_until_succeeds("curl -fs localhost:28981")
+@@ -276,20 +276,24 @@ in
  
-+    # Required for consuming documents via the web interface
-+    with subtest("Task-queue gets ready"):
-+        machine.wait_for_unit("paperless-task-queue.service")
-+
-     with subtest("Add a document via the web interface"):
-         machine.succeed(
-             "convert -size 400x40 xc:white -font 'DejaVu-Sans' -pointsize 20 -fill black "
+     systemd.services.paperless-consumer = {
+       description = "Paperless document consumer";
++      # Bind to `paperless-scheduler` so that the consumer never runs
++      # during migrations
++      bindsTo = [ "paperless-scheduler.service" ];
++      after = [ "paperless-scheduler.service" ];
+       serviceConfig = defaultServiceConfig // {
+         User = cfg.user;
+         ExecStart = "${pkg}/bin/paperless-ngx document_consumer";
+         Restart = "on-failure";
+       };
+       environment = env;
+-      # Bind to `paperless-scheduler` so that the consumer never runs
+-      # during migrations
+-      bindsTo = [ "paperless-scheduler.service" ];
+-      after = [ "paperless-scheduler.service" ];
+     };
+ 
+     systemd.services.paperless-web = {
+       description = "Paperless web server";
++      # Bind to `paperless-scheduler` so that the web server never runs
++      # during migrations
++      bindsTo = [ "paperless-scheduler.service" ];
++      after = [ "paperless-scheduler.service" ];
+       serviceConfig = defaultServiceConfig // {
+         User = cfg.user;
+         ExecStart = ''
+@@ -313,10 +317,6 @@ in
+       # Allow the web interface to access the private /tmp directory of the server.
+       # This is required to support uploading files via the web interface.
+       unitConfig.JoinsNamespaceOf = "paperless-task-queue.service";
+-      # Bind to `paperless-scheduler` so that the web server never runs
+-      # during migrations
+-      bindsTo = [ "paperless-scheduler.service" ];
+-      after = [ "paperless-scheduler.service" ];
+     };
+ 
+     users = optionalAttrs (cfg.user == defaultUser) {
