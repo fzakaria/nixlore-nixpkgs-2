@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maui Shell: convergent shell for desktops, tablets, and phones.
-Date: Fri, 23 Dec 2022 10:58:44 +0000
-Message-ID: <153657.closed.1671793124@nixpkgs.nixlore.dev>
-In-Reply-To: <153657@nixpkgs.nixlore.dev>
-References: <153657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguard-dnsproxy: init
+Date: Mon, 02 Jan 2023 13:15:32 +0000
+Message-ID: <153799.c1368938124@nixpkgs.nixlore.dev>
+In-Reply-To: <153799@nixpkgs.nixlore.dev>
+References: <153799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153657
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153799#issuecomment-1368938124
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Working last time I tried, but a rebase is required and I no longer need this.
