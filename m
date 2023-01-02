@@ -1,43 +1,50 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Wanja Zaeske" <wanja.zaeske@dlr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] samba: fix broken sssd because of bundled samba dependencies
-Date: Mon, 02 Jan 2023 19:46:38 +0000
-Message-ID: <208795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ldb: 2.3.0 -> 2.6.1
+Date: Mon, 02 Jan 2023 19:46:39 +0000
+Message-ID: <208795.patch.cd80df9e8a68@nixpkgs.nixlore.dev>
+In-Reply-To: <208795@nixpkgs.nixlore.dev>
+References: <208795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795/commits/cd80df9e8a68baeac061d1e4ca51aa628ca9cc1c
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix for fix for https://github.com/NixOS/nixpkgs/issues/205859
-
-Backport PR: https://github.com/NixOS/nixpkgs/pull/208790
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208795
-base-commit: 98675d974450478427819282ba5561536d19ea32
+ pkgs/development/libraries/ldb/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index d81e3eeabe6d..37856f5a0130 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ldb";
+-  version = "2.3.0";
++  version = "2.6.1";
+ 
+   src = fetchurl {
+     url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
+-    sha256 = "0bcjj4gv48ddg44wyxpsvrs26xry6yy9x9k16qgz0bljs2rhilx4";
++    sha256 = "sha256-RnQD9334Z4LDlluxdUQLqi7XUan+uVYBlL2MBr8XNsk=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -44,6 +44,13 @@ stdenv.mkDerivation rec {
+     cmocka
+   ];
+ 
++  # otherwise the configure script fails with
++  # PYTHONHASHSEED=1 missing! Don't use waf directly, use ./configure and make!
++  preConfigure = ''
++    export PKGCONFIG="$PKG_CONFIG"
++    export PYTHONHASHSEED=1
++  '';
++
+   wafPath = "buildtools/bin/waf";
+ 
+   wafConfigureFlags = [
