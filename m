@@ -1,22 +1,17 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: fix build
-Date: Mon, 02 Jan 2023 14:01:19 +0000
-Message-ID: <208723.rc1060050566@nixpkgs.nixlore.dev>
-In-Reply-To: <208723.rc1059991472@nixpkgs.nixlore.dev>
-References: <208723@nixpkgs.nixlore.dev> <208723.rc1059991472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.0.5 -> 7.0.7
+Date: Mon, 02 Jan 2023 14:01:38 +0000
+Message-ID: <208609.c1368971147@nixpkgs.nixlore.dev>
+In-Reply-To: <208609@nixpkgs.nixlore.dev>
+References: <208609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060050566
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208609#issuecomment-1368971147
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -258,6 +258,7 @@ in
->          PrivateNetwork = false;
->        };
->        environment = env;
-> +      after = [ "paperless-scheduler.service" ];
+Yeah I attempted to fix that in #203815 but I'm unable to reproduce your issue :/
 
-Yes, in a separate commit.
+If you wish I can disable them in this PR ¯\_(ツ)_/¯
