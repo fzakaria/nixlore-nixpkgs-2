@@ -1,47 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss: convert NIX_CFLAGS_COMPILE to a list
-Date: Mon, 02 Jan 2023 02:09:13 +0000
-Message-ID: <208704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss: convert NIX_CFLAGS_COMPILE to a list
+Date: Mon, 02 Jan 2023 02:09:14 +0000
+Message-ID: <208704.patch.91c5bcdafbbc@nixpkgs.nixlore.dev>
+In-Reply-To: <208704@nixpkgs.nixlore.dev>
+References: <208704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208704/commits/91c5bcdafbbc133564a312d8d51d72c2e6fd32bc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Nss has a lot of dependers, so subtle whitespace changes can cause mass rebuilds, like I did here:
+Nss has a lot of dependers, so subtle whitespace changes can cause
+mass rebuilds, like I did here:
 
   https://github.com/NixOS/nixpkgs/pull/208698#issuecomment-1368600990
 
-Let's use a list instead of concatenating individual strings in order to be more robust.  This will cause a lot of rebuilds, but will prevent rebuilds in the future.  Sending it this cleanup to staging because of that.
-
-~~Marked as draft until #208698 merges.  This includes the commits from that PR in order to avoid a merge conflict.~~
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Let's use a list instead of concatenating individual strings in
+order to be more robust.  This will cause a lot of rebuilds, but
+will prevent rebuilds in the future.  Sending it this cleanup to
+staging because of that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208704
-base-commit: 586c2d4f97df6baaac04be770bb11c774fdec94c
+ pkgs/development/libraries/nss/generic.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 89227b78f2f7..e1b6abc5b253 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -103,11 +103,14 @@ stdenv.mkDerivation rec {
+       runHook postBuild
+     '';
+ 
+-  NIX_CFLAGS_COMPILE =
+-    "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\" "
+-    + lib.optionalString stdenv.hostPlatform.is64bit "-DNSS_USE_64=1"
+-    + lib.optionalString stdenv.hostPlatform.isILP32 " -DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
+-  ;
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error"
++    "-DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\""
++  ] ++ lib.optionals stdenv.hostPlatform.is64bit [
++    "-DNSS_USE_64=1"
++  ] ++ lib.optionals stdenv.hostPlatform.isILP32 [
++    "-DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
