@@ -1,15 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need help with `rstudioWrapper` and `sf`
-Date: Mon, 02 Jan 2023 01:02:52 +0000
-Message-ID: <208070.c1368587148@nixpkgs.nixlore.dev>
-In-Reply-To: <208070@nixpkgs.nixlore.dev>
-References: <208070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 31.4.1.1 -> 31.4.2
+Date: Mon, 02 Jan 2023 01:50:27 +0000
+Message-ID: <208555.merged.1672624227@nixpkgs.nixlore.dev>
+In-Reply-To: <208555@nixpkgs.nixlore.dev>
+References: <208555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208070#issuecomment-1368587148
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208555
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I wasn't able to reproduce this issue in my (relatively new) NixOS and WSL environments. Everything seems to have worked perfectly on both platforms. Any chance this is a Mac OS issue?
+Merged into master as 8d6446d553365f3270b15c8a6c0a0462368deb73.
