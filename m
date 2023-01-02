@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shim: init at 15.7
-Date: Mon, 02 Jan 2023 22:29:14 +0000
-Message-ID: <208808.rc1060202234@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jan 2023 22:30:07 +0000
+Message-ID: <208808.rc1060202350@nixpkgs.nixlore.dev>
 In-Reply-To: <208808.patch.7576a5ba0786@nixpkgs.nixlore.dev>
 References: <208808@nixpkgs.nixlore.dev> <208808.patch.7576a5ba0786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208808#discussion_r1060202234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208808#discussion_r1060202350
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/shim/default.nix b/pkgs/tools/misc/shim/default.nix
 > @@ -0,0 +1,55 @@
-> +{ stdenv, fetchFromGitHub, lib, elfutils, vendorCertFile ? null
-> +, defaultLoader ? null, ... }:
+> [...]
+> +  makeFlags =
+> +    lib.optional (vendorCertFile != null) "VENDOR_CERT_FILE=${vendorCertFile}"
+> +    ++ lib.optional (defaultLoader != null) "DEFAULT_LOADER=${defaultLoader}"
+> +    ++ [ target ];
 > +
-> +let
-> +  gnu-efi-src = fetchFromGitHub {
+> +  installPhase = ''
+> +    mkdir $out
+> +    cp ${target} $out/
 
-Do you think we could have this as a passthru derivation or as a dependency so it can be overriden if necessary (or updated automatically)?
+`$out/bin` ?
