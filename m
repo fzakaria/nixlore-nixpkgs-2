@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: add missing wayland runtimeDependency
-Date: Mon, 02 Jan 2023 11:41:21 +0000
-Message-ID: <206978.c1368872431@nixpkgs.nixlore.dev>
-In-Reply-To: <206978@nixpkgs.nixlore.dev>
-References: <206978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] slack: add wayland dependency
+Date: Mon, 02 Jan 2023 14:12:29 +0000
+Message-ID: <206858.merged.1672668749@nixpkgs.nixlore.dev>
+In-Reply-To: <206858@nixpkgs.nixlore.dev>
+References: <206858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206978#issuecomment-1368872431
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206858
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #208742 for `release-22.11`.
+Merged into release-22.11 as 1188181d839a53f12b9a0135a54ae6124b97d56a.
