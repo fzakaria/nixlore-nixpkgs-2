@@ -1,15 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gccgo: track latest gcc
-Date: Sat, 24 Dec 2022 12:40:12 +0000
-Message-ID: <144467.merged.1671885612@nixpkgs.nixlore.dev>
-In-Reply-To: <144467@nixpkgs.nixlore.dev>
-References: <144467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add support for cross compiling to ESP MCUs
+Date: Mon, 02 Jan 2023 03:08:50 +0000
+Message-ID: <144452.c1368624253@nixpkgs.nixlore.dev>
+In-Reply-To: <144452@nixpkgs.nixlore.dev>
+References: <144452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144467
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144452#issuecomment-1368624253
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b40050bad1a99fa9a0455ea5318792d915d2e146.
+`ESP32-S3` has 2 CPU architectures (Xtensa and RISC-V) and it needs two GCC toolchains simultaneously.
+This does not fit well into the current concept of cross-compiling in Nixpkgs
