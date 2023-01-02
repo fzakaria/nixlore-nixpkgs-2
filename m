@@ -1,17 +1,19 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river: 0.1.3 -> 0.2.0
-Date: Mon, 02 Jan 2023 17:41:05 +0000
-Message-ID: <208774.r1233924899@nixpkgs.nixlore.dev>
-In-Reply-To: <208774@nixpkgs.nixlore.dev>
-References: <208774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.0.5 -> 7.0.7
+Date: Mon, 02 Jan 2023 17:44:20 +0000
+Message-ID: <208609.c1369115772@nixpkgs.nixlore.dev>
+In-Reply-To: <208609@nixpkgs.nixlore.dev>
+References: <208609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208774#pullrequestreview-1233924899
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208609#issuecomment-1369115772
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Damnit sorry now I've made it merge-conflict
 
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+No problem, thanks for the merge of the other PR.
+
+PR rebased.
