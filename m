@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mousai: Fix 'Namespace Gtk not available'
-Date: Mon, 02 Jan 2023 12:21:42 +0000
-Message-ID: <208488.merged.1672662102@nixpkgs.nixlore.dev>
-In-Reply-To: <208488@nixpkgs.nixlore.dev>
-References: <208488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.5.3 -> 5.5.4
+Date: Mon, 02 Jan 2023 12:24:04 +0000
+Message-ID: <208532.merged.1672662244@nixpkgs.nixlore.dev>
+In-Reply-To: <208532@nixpkgs.nixlore.dev>
+References: <208532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208488
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208532
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1dd69cc20928faa9ea64d8d4782f4797b5320ad.
+Merged into master as d568507070738d3e65ce8eafedac5a740bdecf3b.
