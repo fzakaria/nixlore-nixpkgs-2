@@ -1,44 +1,31 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-exporters: fix rspamd exporter
-Date: Mon, 02 Jan 2023 05:41:40 +0000
-Message-ID: <208715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-exporters: update rspamd exporter for prometheus-json-exporter >=0.5.0
+Date: Mon, 02 Jan 2023 05:41:41 +0000
+Message-ID: <208715.patch.ed060ff92b34@nixpkgs.nixlore.dev>
+In-Reply-To: <208715@nixpkgs.nixlore.dev>
+References: <208715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208715/commits/ed060ff92b34bba159fe52a5697030be6e3a4805
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The rspamd exporter uses prometheus-json-exporter, which requires a different configuration since v0.5.0, see https://github.com/prometheus-community/json_exporter/pull/146 for the upstream change.
-This change updates the configuration to include the module specification.
-
-Fixes #210390
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208715
-base-commit: 234ef727ed3dce1f6c970586b2c0144737648551
+ .../modules/services/monitoring/prometheus/exporters/rspamd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix b/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
+index 0b48827f43f7..f9dcfad07d30 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
+@@ -9,7 +9,7 @@ let
+     pkgs.writeText "rspamd-exporter-config.yml" (builtins.toJSON conf);
+ 
+   generateConfig = extraLabels: {
+-    metrics = (map (path: {
++    modules.default.metrics = (map (path: {
+       name = "rspamd_${replaceStrings [ "[" "." " " "]" "\\" "'" ] [ "_" "_" "_" "" "" "" ] path}";
+       path = "{ .${path} }";
+       labels = extraLabels;
