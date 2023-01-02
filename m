@@ -1,15 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "AlekSi" <AlekSi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet 3.1 is EOL
-Date: Sun, 01 Jan 2023 22:10:57 +0000
-Message-ID: <202572.c1368550116@nixpkgs.nixlore.dev>
-In-Reply-To: <202572@nixpkgs.nixlore.dev>
-References: <202572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 0.7.1 -> 0.9.0
+Date: Mon, 02 Jan 2023 16:31:36 +0000
+Message-ID: <202559.c1369078505@nixpkgs.nixlore.dev>
+In-Reply-To: <202559@nixpkgs.nixlore.dev>
+References: <202559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1368550116
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202559#issuecomment-1369078505
+X-GitHub-Login: AlekSi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream maintainer for `baget` appears to be unresponsive right now. I think we need to wait and see if a supported fork appears: https://github.com/loic-sharma/BaGet/pull/717#issuecomment-1368544083
+@dit7ya Sorry for the long delay. We added basic documentation for packagers [there](https://github.com/FerretDB/FerretDB#building-and-packaging) and a bit more information about files needed for build and Go build tags [there](https://pkg.go.dev/github.com/FerretDB/FerretDB/build/version).
+
+I think it is fine to use `buildGoModule` for now, but in the future, it would be better to use our recommended approach (`task build-release`).
+
+That PR should be updated to use newer SHA256 hashes. Also, is it possible to have a "test script" to ensure the build succeeds? Running `ferretdb --version` should be enough, I think.
