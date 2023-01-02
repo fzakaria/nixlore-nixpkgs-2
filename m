@@ -1,26 +1,25 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: fix build
-Date: Mon, 02 Jan 2023 14:13:13 +0000
-Message-ID: <208723.rc1060056574@nixpkgs.nixlore.dev>
-In-Reply-To: <208723.rc1060003521@nixpkgs.nixlore.dev>
-References: <208723@nixpkgs.nixlore.dev> <208723.rc1060003521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.plugwise: 0.27.0 -> 0.27.1
+Date: Mon, 02 Jan 2023 14:15:26 +0000
+Message-ID: <208730.r1233810249@nixpkgs.nixlore.dev>
+In-Reply-To: <208730@nixpkgs.nixlore.dev>
+References: <208730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060056574
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208730#pullrequestreview-1233810249
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-> @@ -26,6 +26,9 @@ import ./make-test-python.nix ({ lib, ... }: {
->          # Wait until server accepts connections
->          machine.wait_until_succeeds("curl -fs localhost:28981")
->  
-> +    with subtest("Task-queue gets ready"):
+Approved.
 
-But maybe it's better to keep both services separated.
-- Simpler code
-- The webinterface stays functional on task-queue errors
+Result of `nixpkgs-review pr 208730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll let you decide.
+3 packages built:
+
+- home-assistant-component-tests.plugwise
+- python310Packages.plugwise
+- python39Packages.plugwise
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
