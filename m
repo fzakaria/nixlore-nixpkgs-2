@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] paperless-ngx: fix build
-Date: Mon, 02 Jan 2023 14:08:42 +0000
-Message-ID: <208723.rc1060054216@nixpkgs.nixlore.dev>
+Date: Mon, 02 Jan 2023 14:08:52 +0000
+Message-ID: <208723.rc1060054304@nixpkgs.nixlore.dev>
 In-Reply-To: <208723.rc1060003521@nixpkgs.nixlore.dev>
 References: <208723@nixpkgs.nixlore.dev> <208723.rc1060003521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060054216
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060054304
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    with subtest("Task-queue gets ready"):
 
-I agree. But isn't that already the case? 
-From systemd.services.paperless-web:
-`after = [ "paperless-scheduler.service" ];`
-
-Or shall we add a `required` to the web-ui systemd service?
+I'd also be fine with just adding this comment instead:
+```nix
+    # Required for consuming documents via the web interface
+    with subtest("Task-queue gets ready"):
+```
