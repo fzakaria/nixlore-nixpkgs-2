@@ -1,22 +1,24 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paperless-ngx: fix build
-Date: Mon, 02 Jan 2023 14:21:51 +0000
-Message-ID: <208723.rc1060061115@nixpkgs.nixlore.dev>
-In-Reply-To: <208723.rc1060003521@nixpkgs.nixlore.dev>
-References: <208723@nixpkgs.nixlore.dev> <208723.rc1060003521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiortm: 0.3.1 -> 0.4.0
+Date: Mon, 02 Jan 2023 14:23:05 +0000
+Message-ID: <208728.r1233815724@nixpkgs.nixlore.dev>
+In-Reply-To: <208728@nixpkgs.nixlore.dev>
+References: <208728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060061115
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208728#pullrequestreview-1233815724
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-> @@ -26,6 +26,9 @@ import ./make-test-python.nix ({ lib, ... }: {
->          # Wait until server accepts connections
->          machine.wait_until_succeeds("curl -fs localhost:28981")
->  
-> +    with subtest("Task-queue gets ready"):
+Approved.
 
-For this reason I'd be fine with just https://github.com/NixOS/nixpkgs/pull/208723#discussion_r1060054304.
+Result of `nixpkgs-review pr 208728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python310Packages.aiortm
+- python39Packages.aiortm
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
