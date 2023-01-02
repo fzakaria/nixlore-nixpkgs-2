@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nitter is unable to fetch a token if service starts before network is fully up
-Date: Mon, 02 Jan 2023 19:56:59 +0000
-Message-ID: <208797.c1369172402@nixpkgs.nixlore.dev>
-In-Reply-To: <208797@nixpkgs.nixlore.dev>
-References: <208797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nurl: 0.2.2 -> 0.3.1
+Date: Mon, 02 Jan 2023 19:59:23 +0000
+Message-ID: <208699.merged.1672689563@nixpkgs.nixlore.dev>
+In-Reply-To: <208699@nixpkgs.nixlore.dev>
+References: <208699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208797#issuecomment-1369172402
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208699
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-append-string-to-existing-value-from-a-module/24335/8
+Merged into master as fef2ec01cfec482f032f55e1ede58fbbebf8d2e7.
