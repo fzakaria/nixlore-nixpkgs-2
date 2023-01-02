@@ -1,18 +1,17 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix replaceStdenv evaluation: avoid infinite recursion
-Date: Fri, 30 Dec 2022 14:19:05 +0000
-Message-ID: <144747.c1367943772@nixpkgs.nixlore.dev>
-In-Reply-To: <144747@nixpkgs.nixlore.dev>
-References: <144747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
+Date: Mon, 02 Jan 2023 14:42:55 +0000
+Message-ID: <145013.c1369002716@nixpkgs.nixlore.dev>
+In-Reply-To: <145013@nixpkgs.nixlore.dev>
+References: <145013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#issuecomment-1367943772
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#issuecomment-1369002716
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> TBH I think this is good, but I am unable to build anything right now. I guess the author did build some stuff, could you elaborate your testing @dguibert ?
+I have a simple question as a NixOS on ZFS root user which doesn't seem to be answered anywhere in this long thread:
 
-Hi, as a small testing overview you could read to https://github.com/NixOS/nixpkgs/pull/144747#issuecomment-1172880741
-Otherwise I use this on any machines where I have to override glibc (for adding NSS e.g.)
+Where the heck should I put my zfs configuration so that it applies as soon as possible and persists all the way to me being logged in, but without messing anything else up? `boot.extraModprobeConfig`? `boot.initrd.extraModprobeConfig`? `boot.kernelParams`? Or somewhere else? I'm talking about tunables like `zfs_arc_max`, `zfs.l2arc_mfuonly`, `l2arc_write_max`, `l2arc_headroom` etc.? (I'm aware that if they're in `kernelParams` they need to be prefixed with `zfs.` and if in `extraModprobeConfig` they need to be in a list of arguments after `options zfs ...`.)
