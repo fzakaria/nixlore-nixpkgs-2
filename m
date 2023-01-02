@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: add brotli
-Date: Mon, 02 Jan 2023 16:01:19 +0000
-Message-ID: <207284.merged.1672675279@nixpkgs.nixlore.dev>
-In-Reply-To: <207284@nixpkgs.nixlore.dev>
-References: <207284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 108.0-1 -> 108.0.1-1
+Date: Mon, 02 Jan 2023 18:34:41 +0000
+Message-ID: <207207.c1369139853@nixpkgs.nixlore.dev>
+In-Reply-To: <207207@nixpkgs.nixlore.dev>
+References: <207207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207284
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207207#issuecomment-1369139853
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d21f055413d7b38ff61db8def6d4efd0f7aedcc5.
+Looks good. NixOS tests pass. Basic browsing tests pass on x86_64-linux. @mweinelt
