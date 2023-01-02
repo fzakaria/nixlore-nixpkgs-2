@@ -1,17 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "utybo" <utybo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: document what `scriptArgs` is for
-Date: Mon, 02 Jan 2023 13:41:15 +0000
-Message-ID: <207268.c1368956971@nixpkgs.nixlore.dev>
-In-Reply-To: <207268@nixpkgs.nixlore.dev>
-References: <207268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Mon, 02 Jan 2023 13:57:20 +0000
+Message-ID: <207308.rc1060048666@nixpkgs.nixlore.dev>
+In-Reply-To: <207308.rc1055763129@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev> <207308.rc1055763129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207268#issuecomment-1368956971
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1060048666
+X-GitHub-Login: utybo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be nice to have manpage links working in `options.html`.
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -131,13 +152,15 @@ rec {
+>      nativeVersion = "0.22-milestone-24";
+>      sha256 = "0jwycvzv8a5v2bhg5d8zccr2csr3sf9y5mrr9d2ap44p09a8r9kv";
+>      defaultJava = jdk17;
+> +    runToolchainTest = true;
 
-Done in https://github.com/NixOS/nixpkgs/pull/208762
+This has been done, using a warning instead of a full-on evaluation failure
