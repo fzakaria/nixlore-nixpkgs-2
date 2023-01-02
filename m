@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inspircdMinimal: 3.14.0 -> 3.15.0
-Date: Mon, 02 Jan 2023 16:32:39 +0000
-Message-ID: <208627.merged.1672677159@nixpkgs.nixlore.dev>
-In-Reply-To: <208627@nixpkgs.nixlore.dev>
-References: <208627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] python3Packages.afdko: disable test broken by the new year
+Date: Mon, 02 Jan 2023 16:36:12 +0000
+Message-ID: <208773.merged.1672677372@nixpkgs.nixlore.dev>
+In-Reply-To: <208773@nixpkgs.nixlore.dev>
+References: <208773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208627
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208773
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7637635d96b5be0ff63a83bded0a236a72ea2b3.
+Merged into release-22.11 as 5e9871b0fc9a16007badf5935f6145271f6a124d.
