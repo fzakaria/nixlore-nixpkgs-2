@@ -1,15 +1,24 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] check-meta.nix: use meta.availableOn
-Date: Mon, 02 Jan 2023 01:00:45 +0000
-Message-ID: <208686.c1368586442@nixpkgs.nixlore.dev>
-In-Reply-To: <208686@nixpkgs.nixlore.dev>
-References: <208686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] default-crate-overrides: servo-fontconfig-sys needs fontconfig
+Date: Mon, 02 Jan 2023 01:06:23 +0000
+Message-ID: <208696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208686#issuecomment-1368586442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208696
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208696
+base-commit: 41b390e0b3605b1709bf9d4407c4f14174a9f5bc
