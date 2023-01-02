@@ -1,20 +1,43 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Mon, 02 Jan 2023 19:45:09 +0000
-Message-ID: <208793.c1369169021@nixpkgs.nixlore.dev>
-In-Reply-To: <208793@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] samba: fix broken sssd because of bundled samba dependencies
+Date: Mon, 02 Jan 2023 19:46:38 +0000
+Message-ID: <208795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#issuecomment-1369169021
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @numinit , please review this one. Thanks. 
+###### Description of changes
 
-- I decided to merge this one first, then 394e8e0f619d7a3648835b8c52d2f2b46d329066 to show the complains of the `avdmanager` about `package.xml` files.
-- Also `avdmanager` cannot create avd, but next PR will fix it.
+Fix for fix for https://github.com/NixOS/nixpkgs/issues/205859
 
-In the end, I want to add some tests to run commands in the shell of `example/shell.nix`. I took a look on tests in `nixos/tests`, but couldn't find any of them that opens an example shell and run commands there! Could you guide me through the best choices to make the tests here?
+Backport PR: https://github.com/NixOS/nixpkgs/pull/208790
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208795
+base-commit: 98675d974450478427819282ba5561536d19ea32
