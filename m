@@ -1,65 +1,39 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shaderc: 2021.0 -> 2022.4
-Date: Mon, 02 Jan 2023 21:34:18 +0000
-Message-ID: <208809.patch.e5da45dc352b@nixpkgs.nixlore.dev>
-In-Reply-To: <208809@nixpkgs.nixlore.dev>
-References: <208809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bloop: 1.5.4 -> 1.5.6
+Date: Mon, 02 Jan 2023 21:37:40 +0000
+Message-ID: <208810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208809/commits/e5da45dc352b7e20fe61fc932aa990920b277f81
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208810
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b03bf9b29e9d381d484569a36c8c11b0e3da1770)
----
- pkgs/development/compilers/shaderc/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/compilers/shaderc/default.nix b/pkgs/development/compilers/shaderc/default.nix
-index 65938fcc2265..3a75c9b8c959 100644
---- a/pkgs/development/compilers/shaderc/default.nix
-+++ b/pkgs/development/compilers/shaderc/default.nix
-@@ -8,25 +8,25 @@ let
-   glslang = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "glslang";
--    rev = "18eef33bd7a4bf5ad8c69f99cb72022608cf6e73";
--    sha256 = "sha256-tkWVvYmSpJPaZ8VJOkAWndDWhA0PiHAkR3feBAo+knM=";
-+    rev = "728c689574fba7e53305b475cd57f196c1a21226";
-+    hash = "sha256-BAgDQosiO3e4yy2DpQ6SjrJNrHTUDSduHFRvzWvd4v0=";
-   };
-   spirv-tools = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
--    rev = "c2d5375fa7cc87c93f692e7200d5d974283d4391";
--    sha256 = "sha256-tMJRljrlH+qb+27rTn+3LuEyMOVpiU0zSCiGNfUTb6g=";
-+    rev = "d9446130d5165f7fafcb3599252a22e264c7d4bd";
-+    hash = "sha256-fuYhzfkWXDm1icLHifc32XZCNQ6Dj5f5WJslT2JoMbc=";
-   };
-   spirv-headers = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Headers";
--    rev = "0c28b6451d77774912e52949c1e57fa726edf113";
--    sha256 = "sha256-KpCMceTV/BRaoJe1qeXhKYQNQqdGaM6Q9nklpJKzHFY=";
-+    rev = "c214f6f2d1a7253bb0e9f195c2dc5b0659dc99ef";
-+    hash = "sha256-/9EDOiqN6ZzDhRKP/Kv8D/BT2Cs7G8wyzEsGATLpmrA=";
-   };
- in
- stdenv.mkDerivation rec {
-   pname = "shaderc";
--  version = "2021.0";
-+  version = "2022.4";
- 
-   outputs = [ "out" "lib" "bin" "dev" "static" ];
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     owner = "google";
-     repo = "shaderc";
-     rev = "v${version}";
--    sha256 = "sha256-RfSMzrGVtdXbr/mjSrHoN447e3vMQfJbesQMvLOARBs=";
-+    hash = "sha256-/p2gJ7Lnh8IfvwBwHPDtmfLJ8j+Rbv+Oxu9lxY6fxfk=";
-   };
- 
-   patchPhase = ''
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208810
+base-commit: 8877cc2874efffe3663934cbfe5d0fce1d4d4bbc
