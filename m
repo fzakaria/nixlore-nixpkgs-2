@@ -1,23 +1,27 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] molsketch: init at 0.7.3
-Date: Mon, 02 Jan 2023 17:35:44 +0000
-Message-ID: <208367.rc1060143301@nixpkgs.nixlore.dev>
-In-Reply-To: <208367.rc1060120939@nixpkgs.nixlore.dev>
-References: <208367@nixpkgs.nixlore.dev> <208367.rc1060120939@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
+Date: Mon, 02 Jan 2023 17:38:26 +0000
+Message-ID: <208253.rc1060144027@nixpkgs.nixlore.dev>
+In-Reply-To: <208253.patch.e13ee020d262@nixpkgs.nixlore.dev>
+References: <208253@nixpkgs.nixlore.dev> <208253.patch.e13ee020d262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208367#discussion_r1060143301
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#discussion_r1060144027
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/molsketch/default.nix b/pkgs/applications/editors/molsketch/default.nix
-> @@ -0,0 +1,26 @@
-> +{ lib, stdenv, mkDerivation, fetchgit, cmake, pkg-config, hicolor-icon-theme, openbabel, desktop-file-utils, qttranslations }:
-> +
-> +mkDerivation {
-> +  pname = "molsketch";
-> +  version = "unstable-2022-09-18";
+> diff --git a/pkgs/os-specific/linux/fxload/default.nix b/pkgs/os-specific/linux/fxload/default.nix
+> @@ -1,37 +1,30 @@
+> [...]
+> +, libusb1
+> +}:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "fxload";
+> -  version = "2002.04.11";
+> +  version = libusb1.version;
+> +  passthru.libusb = libusb1.override { withExamples = true; };
 
-I believe this is the same revision as the latest stable (?).  I didn't want to use the tarballs and instead directly get the source from git, but upstream didn't have a tag for the stable release.
+Usually `passthru` comes right before `meta`.
