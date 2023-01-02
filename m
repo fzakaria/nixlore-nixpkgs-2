@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.afdko: disable test broken by the new year
-Date: Mon, 02 Jan 2023 15:25:55 +0000
-Message-ID: <208769.c1369035076@nixpkgs.nixlore.dev>
-In-Reply-To: <208769@nixpkgs.nixlore.dev>
-References: <208769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] paperless-ngx: fix build
+Date: Mon, 02 Jan 2023 15:26:58 +0000
+Message-ID: <208723.c1369035743@nixpkgs.nixlore.dev>
+In-Reply-To: <208723@nixpkgs.nixlore.dev>
+References: <208723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208769#issuecomment-1369035076
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208723#issuecomment-1369035743
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Can we also get an update to 3.9.1?
+@erikarvstedt thanks! I applied the fixup.
