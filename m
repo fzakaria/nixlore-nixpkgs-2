@@ -1,54 +1,54 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins.copilot-cmp: init at 2022-10-12
-Date: Mon, 02 Jan 2023 13:10:21 +0000
-Message-ID: <208755.patch.b2c22419afa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.nvim-treesitter: update grammars
+Date: Mon, 02 Jan 2023 13:10:22 +0000
+Message-ID: <208755.patch.61b43ddfe690@nixpkgs.nixlore.dev>
 In-Reply-To: <208755@nixpkgs.nixlore.dev>
 References: <208755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208755/commits/b2c22419afa88ba2dd6bf6a9b5539b7e901cd3d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208755/commits/61b43ddfe690f28cb1d036ac076ec45d5b578906
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+ .../vim/plugins/nvim-treesitter/generated.nix        | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 9df271b80be5..2b2f7f25c406 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2033,6 +2033,18 @@ final: prev:
-     meta.homepage = "https://github.com/Shougo/context_filetype.vim/";
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+index 49e115be3b7a..c6c995700075 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+@@ -604,12 +604,12 @@
    };
- 
-+  copilot-cmp = buildVimPluginFrom2Nix {
-+    pname = "copilot-cmp";
-+    version = "2022-10-12";
-+    src = fetchFromGitHub {
-+      owner = "zbirenbaum";
-+      repo = "copilot-cmp";
-+      rev = "84d5a0e8e4d1638e7554899cb7b642fa24cf463f";
-+      sha256 = "180y6d89bldlpilhfz7dakyaml6mfhspnxjn4jliwql4k45xckbi";
-+    };
-+    meta.homepage = "https://github.com/zbirenbaum/copilot-cmp/";
-+  };
-+
-   copilot-lua = buildVimPluginFrom2Nix {
-     pname = "copilot.lua";
-     version = "2022-12-20";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index bf53350006c6..c1aaf4c5be2a 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -170,6 +170,7 @@ https://github.com/rhysd/conflict-marker.vim/,,
- https://github.com/Olical/conjure/,,
- https://github.com/wellle/context.vim/,,
- https://github.com/Shougo/context_filetype.vim/,,
-+https://github.com/zbirenbaum/copilot-cmp/,HEAD,
- https://github.com/zbirenbaum/copilot.lua/,HEAD,
- https://github.com/github/copilot.vim/,,
- https://github.com/ms-jpq/coq.artifacts/,HEAD,
+   help = buildGrammar {
+     language = "help";
+-    version = "61c7505";
++    version = "9dee68e";
+     source = fetchFromGitHub {
+       owner = "neovim";
+       repo = "tree-sitter-vimdoc";
+-      rev = "61c75058299f3d1cf565697e4073d7b2cc6a6d6c";
+-      hash = "sha256-MTossQzmBoHqXu933suYUUyDbmb20uO5oZlV31BYqIA=";
++      rev = "9dee68e3912d16e9878b06e3cd87e21ada3d9029";
++      hash = "sha256-6XYEC+wKrCbPtcdjFH1O0EdX84M+NpPfTO2tXGFkwtk=";
+     };
+     meta.homepage = "https://github.com/neovim/tree-sitter-vimdoc";
+   };
+@@ -1496,12 +1496,12 @@
+   };
+   v = buildGrammar {
+     language = "v";
+-    version = "f0aa56e";
++    version = "0e3725a";
+     source = fetchFromGitHub {
+       owner = "vlang";
+       repo = "vls";
+-      rev = "f0aa56eec7689f08a389c90ad8d3e5e0d18b3cd7";
+-      hash = "sha256-d69SvXDWxeRk2hvou8MhXUpUrSBwYENqFDGpT/Y5UpM=";
++      rev = "0e3725a0c10d357f16b716f9a321a337bc802f02";
++      hash = "sha256-RDG/HFSMF5zxtO/elhtv2oH3OnUx47X3xYRqS1+Oz9U=";
+     };
+     location = "tree_sitter_v";
+     meta.homepage = "https://github.com/vlang/vls";
