@@ -1,61 +1,40 @@
 From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qownnotes: refactor
-Date: Mon, 02 Jan 2023 12:57:37 +0000
-Message-ID: <208752.patch.dd400dd33312@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qownnotes: add meta attributes
+Date: Mon, 02 Jan 2023 12:57:38 +0000
+Message-ID: <208752.patch.d729fc4385c6@nixpkgs.nixlore.dev>
 In-Reply-To: <208752@nixpkgs.nixlore.dev>
 References: <208752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752/commits/dd400dd3331227f19d47f7f55bcd7c3c23be8e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752/commits/d729fc4385c678c7a1bfc85f938472ec69f88f30
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for cleaner diffs going forward
 ---
- .../applications/office/qownnotes/default.nix | 27 +++++++++++++++----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+ pkgs/applications/office/qownnotes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index 7b1a7a591407..a9344eb55ff8 100644
+index a9344eb55ff8..b730daf797f9 100644
 --- a/pkgs/applications/office/qownnotes/default.nix
 +++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -1,6 +1,17 @@
--{ mkDerivation, lib, stdenv, fetchurl
--, qmake, qttools, qtbase, qtsvg, qtdeclarative, qtxmlpatterns, qtwebsockets
--, qtx11extras, qtwayland
-+{ lib
-+, stdenv
-+, fetchurl
-+, qmake
-+, qttools
-+, qtbase
-+, qtdeclarative
-+, qtsvg
-+, qtwayland
-+, qtwebsockets
-+, qtx11extras
-+, qtxmlpatterns
-+, makeWrapper
-+, wrapQtAppsHook
- }:
+@@ -24,8 +24,6 @@ stdenv.mkDerivation {
  
- let
-@@ -24,8 +35,14 @@ stdenv.mkDerivation {
-     wrapQtAppsHook
-   ] ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
+-    # Fetch the checksum of current version with curl:
+-    # curl https://download.tuxfamily.org/qownnotes/src/qownnotes-<version>.tar.xz.sha256
+     sha256 = "sha256-fpI7RYOGmWwmau6tF8FPmY2/FtN9foWRX8/WgrNU6E8=";
+   };
  
--  buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
--    ++ lib.optionals stdenv.isLinux [ qtwayland ];
-+  buildInputs = [
-+    qtbase
-+    qtdeclarative
-+    qtsvg
-+    qtwebsockets
-+    qtx11extras
-+    qtxmlpatterns
-+  ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
- 
-   postInstall =
-   # Create a lowercase symlink for Linux
+@@ -59,6 +57,8 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud/ownCloud integration";
+     homepage = "https://www.qownnotes.org/";
++    changelog = "https://www.qownnotes.org/changelog.html";
++    downloadPage = "https://github.com/pbek/QOwnNotes/releases/tag/v${version}";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ totoroot ];
+     platforms = platforms.unix;
