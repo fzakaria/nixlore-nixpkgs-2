@@ -1,41 +1,61 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepass-diff: init at 1.1.3
-Date: Mon, 02 Jan 2023 11:11:31 +0000
-Message-ID: <208740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepass-diff: init at 1.1.3
+Date: Mon, 02 Jan 2023 11:11:32 +0000
+Message-ID: <208740.patch.d219605a8254@nixpkgs.nixlore.dev>
+In-Reply-To: <208740@nixpkgs.nixlore.dev>
+References: <208740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208740/commits/d219605a8254af47d28cc90075471b54a0b10a06
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds [keepass-diff](https://keepass-diff.narigo.dev/), a cli diffing tool for KeePass databases. Very useful to resolve sync conflicts. Available in AUR and FreeBSD ports, and now in Nixpkgs. :)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208740
-base-commit: 2c4b97d6a0eb6beead204afd4e67c63ea1ad06a0
+ .../misc/keepass-diff/default.nix             | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/misc/keepass-diff/default.nix
+
+diff --git a/pkgs/applications/misc/keepass-diff/default.nix b/pkgs/applications/misc/keepass-diff/default.nix
+new file mode 100644
+index 000000000000..3f88c00b4f5a
+--- /dev/null
++++ b/pkgs/applications/misc/keepass-diff/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "keepass-diff";
++  version = "1.1.3";
++
++  src = fetchFromGitHub {
++    owner = "Narigo";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-jd/cUkTHylLwzxolQUzMlXHauCfXUhcUr/1zKpdngbo=";
++  };
++
++  cargoSha256 = "sha256-2e2lGG72HmX7AFk0+J3U62Kch5ylrqvaIpitRF546JA=";
++
++  meta = with lib; {
++    description = "A CLI-tool to diff Keepass (.kdbx) files";
++    homepage = "https://keepass-diff.narigo.dev/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ wamserma ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc9f67d7255c..6286623758d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28661,6 +28661,8 @@ with pkgs;
+   keepassx2 = callPackage ../applications/misc/keepassx/2.0.nix { };
+   keepassxc = libsForQt5.callPackage ../applications/misc/keepassx/community.nix { };
+ 
++  keepass-diff = callPackage ../applications/misc/keepass-diff { };
++
+   keeweb = callPackage ../applications/misc/keeweb { };
+ 
+   inherit (gnome) evince;
