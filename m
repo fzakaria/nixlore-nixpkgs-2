@@ -1,68 +1,69 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ocamlPackages.dscheck: init at 0.1.0
-Date: Mon, 02 Jan 2023 07:54:28 +0000
-Message-ID: <208718.patch.b527c363d81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ocamlPackages.lockfree: init at 0.3.0
+Date: Mon, 02 Jan 2023 07:54:29 +0000
+Message-ID: <208718.patch.6da3d155ceab@nixpkgs.nixlore.dev>
 In-Reply-To: <208718@nixpkgs.nixlore.dev>
 References: <208718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208718/commits/b527c363d81be8696f1f3d9c6bc33853289e028f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208718/commits/6da3d155ceab84b77249287b9b56a39e410b4a5d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 406fa9b6e65ea54a3aee508b4ac5c223c1a7939d)
+(cherry picked from commit 37f0b1e89fc548d519f94aba406d85987b03ba79)
 ---
- .../ocaml-modules/dscheck/default.nix         | 28 +++++++++++++++++++
+ .../ocaml-modules/lockfree/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/dscheck/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lockfree/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/dscheck/default.nix b/pkgs/development/ocaml-modules/dscheck/default.nix
+diff --git a/pkgs/development/ocaml-modules/lockfree/default.nix b/pkgs/development/ocaml-modules/lockfree/default.nix
 new file mode 100644
-index 000000000000..0f74fb5e2414
+index 000000000000..c3400d4583e0
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/dscheck/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/ocaml-modules/lockfree/default.nix
+@@ -0,0 +1,29 @@
 +{ lib, fetchurl, buildDunePackage
-+, containers
-+, oseq
++, dscheck
++, qcheck, qcheck-alcotest
 +}:
 +
 +buildDunePackage rec {
-+  pname = "dscheck";
-+  version = "0.1.0";
++  pname = "lockfree";
++  version = "0.3.0";
 +
 +  minimalOCamlVersion = "5.0";
 +  duneVersion = "3";
 +
 +  src = fetchurl {
-+    url = "https://github.com/ocaml-multicore/dscheck/releases/download/${version}/dscheck-${version}.tbz";
-+    hash = "sha256-zoouFZJcUp71yeluVb1xLUIMcFv99OpkcQQCHkPTKcI=";
++    url = "https://github.com/ocaml-multicore/lockfree/releases/download/${version}/lockfree-${version}.tbz";
++    hash = "sha256-XdJR5ojFsA7bJ4aZ5rh10NjopE0NjfqQ9KitOLMh3Jo=";
 +  };
 +
-+  propagatedBuildInputs = [ containers oseq ];
++  propagatedBuildInputs = [ dscheck ];
 +
 +  doCheck = true;
++  checkInputs = [ qcheck qcheck-alcotest ];
 +
 +  meta = {
-+    description = "Traced atomics";
-+    homepage = "https://github.com/ocaml-multicore/dscheck";
++    description = "Lock-free data structures for multicore OCaml";
++    homepage = "https://github.com/ocaml-multicore/lockfree";
 +    license = lib.licenses.isc;
 +    maintainers = [ lib.maintainers.vbgl ];
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 238055d8f8a5..5fd110185afa 100644
+index 5fd110185afa..c23dd70d7e63 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -330,6 +330,8 @@ let
+@@ -737,6 +737,8 @@ let
  
-     dose3 = callPackage ../development/ocaml-modules/dose3 { };
+     lo = callPackage ../development/ocaml-modules/lo { };
  
-+    dscheck = callPackage ../development/ocaml-modules/dscheck { };
++    lockfree = callPackage ../development/ocaml-modules/lockfree { };
 +
-     dssi = callPackage ../development/ocaml-modules/dssi { };
+     logs = callPackage ../development/ocaml-modules/logs { };
  
-     dtoa = callPackage ../development/ocaml-modules/dtoa { };
+     lru = callPackage ../development/ocaml-modules/lru { };
