@@ -1,45 +1,61 @@
-From: "figsoda" <figsoda@pm.me>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nurl: 0.3.0 -> 0.3.1
-Date: Mon, 02 Jan 2023 01:36:28 +0000
-Message-ID: <208699.patch.cd231b31f0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <208699@nixpkgs.nixlore.dev>
-References: <208699@nixpkgs.nixlore.dev>
+Subject: julia unable to find compatible target in system image
+Date: Mon, 02 Jan 2023 01:40:00 +0000
+Message-ID: <208700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208699/commits/cd231b31f0f2bc4029ae226b11888e7e051ed6de
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208700
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/nurl/compare/v0.3.0...v0.3.1
+### Describe the bug
+type Julia and an error message appears.
 
-Changelog: https://github.com/nix-community/nurl/blob/v0.3.1/CHANGELOG.md
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. add `julia` pkgs in configuration.nix
+2. `$ sudo nixos-rebuild switch`
+3. `$ julia`
+
+```console
+➜  ~ julia
+ERROR: Unable to find compatible target in system image.
+```
+
+### Expected behavior
+julia can run smoothly..
+
+```console
+$ julia
+
+               _
+   _       _ _(_)_     |  Documentation: https://docs.julialang.org
+  (_)     | (_) (_)    |
+   _ _   _| |_  __ _   |  Type "?" for help, "]?" for Pkg help.
+  | | | | | | |/ _` |  |
+  | | |_| | | | (_| |  |  Version 1.8.4 (2022-12-23)
+ _/ |\__'_|_|_|\__'_|  |  Official https://julialang.org/ release
+|__/                   |
+```
+
+### Notify maintainers
+@NickCao 
+
+### Metadata
+
+```console
+➜  ~ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.85, NixOS, 22.11 (Raccoon), 22.11.1198.913a47cd064`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(hervyqa): `""`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/tools/misc/nurl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/nurl/default.nix b/pkgs/tools/misc/nurl/default.nix
-index 409d50cf8f9b..6f0cf9bdfefa 100644
---- a/pkgs/tools/misc/nurl/default.nix
-+++ b/pkgs/tools/misc/nurl/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nurl";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nurl";
-     rev = "v${version}";
--    hash = "sha256-jZ+cCp1THDhfHH5yMmRPjGuthOqsgcF/3OjZ61FMdA4=";
-+    hash = "sha256-fLa9gNdwBOSOMisU1UI8KAKGOkDN13LZsBpH+bObqUM=";
-   };
- 
--  cargoSha256 = "sha256-v/imDpIY/uN8fdrmvCNjQu0iL92cAL+aGZR0YjNaAH8=";
-+  cargoSha256 = "sha256-vyhsZYYSpR2qbwTXOw8e1DFRQ78RVHktK6zCbiXT7RI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+GitHub: https://github.com/NixOS/nixpkgs/issues/208700
