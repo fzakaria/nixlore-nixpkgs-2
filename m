@@ -1,15 +1,19 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 2.1.3 -> 2.3.0
-Date: Sun, 01 Jan 2023 17:15:00 +0000
-Message-ID: <204108.c1368491465@nixpkgs.nixlore.dev>
-In-Reply-To: <204108@nixpkgs.nixlore.dev>
-References: <204108@nixpkgs.nixlore.dev>
+Subject: Re: movie-monad is outdated 0.0.5.0 -> 0.0.7.0
+Date: Mon, 02 Jan 2023 00:58:27 +0000
+Message-ID: <204544.c1368585760@nixpkgs.nixlore.dev>
+In-Reply-To: <204544@nixpkgs.nixlore.dev>
+References: <204544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204108#issuecomment-1368491465
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204544#issuecomment-1368585760
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think a team is needed for a single package? Editing `meta.maintainers` should be enough :thinking:
+@Birdthatcantfly could you open an issue on their github asking them to make a release to Hackage?
+
+We have an automated system in Nixpkgs for pulling the lastest packages from Hackage.
+
+Although, you might want to confirm that `movie-monad-0.0.7.0` would actually build on Nixpkgs.  It looks like the release was from 4 years ago, so it is possible that it won't easily build with ghc-9.2.
