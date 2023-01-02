@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: Generate egg-info
-Date: Mon, 02 Jan 2023 09:22:18 +0000
-Message-ID: <208522.c1368771623@nixpkgs.nixlore.dev>
-In-Reply-To: <208522@nixpkgs.nixlore.dev>
-References: <208522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: 6.0.3 -> 6.1.1
+Date: Mon, 02 Jan 2023 09:54:00 +0000
+Message-ID: <208529.c1368789104@nixpkgs.nixlore.dev>
+In-Reply-To: <208529@nixpkgs.nixlore.dev>
+References: <208529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208522#issuecomment-1368771623
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208529#issuecomment-1368789104
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.mayavi
+> Regarding the backport label - is this a security fix?
+> 
+> Is the 6.0 branch being abandoned?
+
+The 6.0 branch is still supported and currently at 6.0.3. I'm not sure if 6.1 introduced any security fixes but you're right, we shouldn't backport it and stay with 6.0 on NixOS 22.11
