@@ -1,68 +1,41 @@
-From: "marmay" <marmay@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvpx fails to cross-compile to armv7l-hf-multiplatform
-Date: Mon, 02 Jan 2023 12:33:07 +0000
-Message-ID: <208746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
+Date: Mon, 02 Jan 2023 12:36:18 +0000
+Message-ID: <208747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208746
-X-GitHub-Login: marmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Make sure that the system is set up for cross-compiling (extra-platforms).
-2. `nix-build '<nixpkgs>' -A pkgsCross.armv7l-hf-multiplatform.libvpx`
+###### Description of changes
 
-### Build log
-```
-Configuring for target 'armv7l-linux-gcc'
-  enabling armv7l
-# ...
-    [LD] libvpx.so.7.1.0
-    [AR] libvpx_g.a
-    [AR] libvpxrc_g.a
-    [STRIP] libvpxrc.a < libvpxrc_g.a
-    [STRIP] libvpx.a < libvpx_g.a
-/nix/store/y7bs7f9j931b2hps70dc1d165m45cpib-armv7l-unknown-linux-gnueabihf-binutils-2.39/bin/armv7l-unknown-linux-gnueabihf-ld: vpx_dsp/vpx_dsp_rtcd.c.o: in function `setup_rtcd_internal':
-vpx_dsp_rtcd.c:(.text+0x1014): undefined reference to `vpx_avg_4x4_neon'
-# ...
-```
-### Additional context
-The following patch fixes the cross-build I am looking for (but it might break other builds, I don't know):
-```
-diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
-index d78a0885..999ef381 100644
---- a/pkgs/development/libraries/libvpx/default.nix
-+++ b/pkgs/development/libraries/libvpx/default.nix
-@@ -148,7 +148,7 @@ stdenv.mkDerivation rec {
-     # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
-     # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
-     # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
--    "--force-target=${stdenv.hostPlatform.parsed.cpu.name}-${stdenv.hostPlatform.parsed.kernel.name}${
-+    "--target=${stdenv.hostPlatform.parsed.cpu.arch}-${stdenv.hostPlatform.parsed.kernel.name}${
-             if stdenv.hostPlatform.isDarwin then
-               if      stdenv.hostPlatform.osxMinVersion == "10.10" then "14"
-               else if stdenv.hostPlatform.osxMinVersion == "10.9"  then "13"
-```
-Issue seems to be that the configure script of libvpx does not know the target (as a result, we need to force it), which results in a mess. By using `arch` instead of `name`, the target is understood and everything works for me.
+Hey again. I've split out the `libconfig` serializer from https://github.com/NixOS/nixpkgs/pull/167388 and took the time to acknowledge a few more edge-cases, as well as adding a test and auto-validator.
 
-### Notify maintainers
-@codyopel
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.85, NixOS, 22.11 (Raccoon), 22.11.1198.913a47cd064`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(markus): `""`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208746
+GitHub: https://github.com/NixOS/nixpkgs/pull/208747
+base-commit: dfa3f1449343738c8a5c261cc0770bd74a2cfdb5
