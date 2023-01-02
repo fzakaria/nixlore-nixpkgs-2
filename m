@@ -1,15 +1,32 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orc: 0.4.32 -> 0.4.33
-Date: Mon, 02 Jan 2023 16:04:47 +0000
-Message-ID: <208489.merged.1672675487@nixpkgs.nixlore.dev>
-In-Reply-To: <208489@nixpkgs.nixlore.dev>
-References: <208489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] molsketch: init at 0.7.3
+Date: Mon, 02 Jan 2023 16:27:41 +0000
+Message-ID: <208367.rc1060120158@nixpkgs.nixlore.dev>
+In-Reply-To: <208367.patch.ca34a788fe4b@nixpkgs.nixlore.dev>
+References: <208367@nixpkgs.nixlore.dev> <208367.patch.ca34a788fe4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208489
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208367#discussion_r1060120158
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c50e348679778708852c51baad6095ec2281c744.
+> diff --git a/pkgs/applications/editors/molsketch/default.nix b/pkgs/applications/editors/molsketch/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, stdenv, mkDerivation, fetchgit, cmake, pkg-config, hicolor-icon-theme, openbabel, desktop-file-utils, qttranslations }:
+
+This is a long line.
+```suggestion
+{ lib
+, stdenv
+, mkDerivation
+, fetchgit
+, cmake
+, pkg-config
+, hicolor-icon-theme
+, openbabel
+, desktop-file-utils
+, qttranslations 
+}:
+```
