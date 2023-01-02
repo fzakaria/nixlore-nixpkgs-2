@@ -1,62 +1,60 @@
 From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib/tests: add testToLibconfigComprehensive
-Date: Mon, 02 Jan 2023 12:36:21 +0000
-Message-ID: <208747.patch.2b45729e421f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pkgs-lib: add libconfig output validation
+Date: Mon, 02 Jan 2023 12:36:22 +0000
+Message-ID: <208747.patch.28a27cd874a1@nixpkgs.nixlore.dev>
 In-Reply-To: <208747@nixpkgs.nixlore.dev>
 References: <208747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747/commits/2b45729e421f7d2e473c11bd6072230a0d7aefcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747/commits/28a27cd874a18b5b5cc4a6c0feb00efad1733680
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/misc.nix | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ pkgs/pkgs-lib/formats.nix | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index faf2b96530c1..93e878adf5d6 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -865,6 +865,39 @@ runTests {
-   };
- 
- 
-+  testToLibconfigComprehensive = {
-+    expr =
-+      let result = generators.toLibconfig {} {
-+          simple-top-level-attr = "1.0";
-+          nested.attrset.has.a.integer.value = 100;
-+          some-floaty = 29.95;
-+          ## Same syntax here on these two, but they should get serialized differently:
-+          # > A list may have zero or more elements, each of which can be a scalar value, an array, a group, or another list.
-+          list1d = [ 1 "mixed!" 5 2 ];
-+          list2d = [ 1 [ 1 1.2 "foo" ] [ "bar" 1.2 1 ] ];
-+          # > An array may have zero or more elements, but the elements must all be scalar values of the same type.
-+          array1d = [ 1 5 2 ];
-+          array2d = [ [ 1 1.2 ] [ 1.2 1 ] ];
-+
-+          weirderTypes = {
-+            pi = 3.141592654;
-+            bigint = "9223372036854775807L"; # (FYI: pylibconfig2 doesn't support this)
-+            hex = "0x1FC3";
-+            octal = "0027";
-+          };
-+        };
-+      in builtins.hashString "sha256" result;
-+    expected = "bb4cddd312e1aaf897a61c636883a9129dd255bdfc188bcff04b0c795dedefa0";
-+    # If this hash changes, look at the result yourself by adding a builtins.trace
-+    # to the hashString call, where result is used, and pipe it into your file:
-+    #+  in builtins.hashString "sha256" (builtins.trace result result);
-+    #   nix-instantiate --eval --strict lib/tests/misc.nix 2>test-output
-+    #
-+    # The config is usually validated in the //pkgs/pkgs-lib/formats.nix wrapper
-+    # to this function, but this uses `generators` directly since `pkgs` is not
-+    # supposed to be used in this context. Good luck!
-+  };
-+
- # CLI
- 
-   testToGNUCommandLine = {
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index d143a9bda9ae..b80a216012a7 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -433,6 +433,36 @@ rec {
+           };
+         in valueType;
+       generate = name: value:
+-        pkgs.writeText name (lib.generators.toLibconfig { } value);
++        let
++          output = pkgs.writeText name (lib.generators.toLibconfig { } value);
++          validator = pkgs.runCommandCC "libconfig-validator" { buildInputs = [ pkgs.libconfig ]; } ''
++          $CC -lconfig -x c - -o "$out" <<EOF
++//    Copyright (C) 2005-2023  Mark A Lindner, ckie
++//    SPDX-License-Identifier: LGPL-2.1-or-later
++#include <stdio.h>
++#include <libconfig.h>
++int main(int argc, char **argv)
++{
++  config_t cfg;
++  config_init(&cfg);
++  if (argc != 1)
++  {
++     fprintf(stderr, "USAGE: validator <path-to-validate>");
++  }
++  if(! config_read_file(&cfg, argv[1]))
++  {
++    fprintf(stderr, "[libconfig] %s:%d - %s\n", config_error_file(&cfg),
++            config_error_line(&cfg), config_error_text(&cfg));
++    config_destroy(&cfg);
++    return 1;
++  }
++  printf("[libconfig] validation ok\n");
++}
++EOF
++        '';
++        in pkgs.runCommandLocal "validated-${name}" {} ''
++          ${validator} ${output}
++          cp ${output} "$out"
++        '';
+     };
+ }
