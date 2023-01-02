@@ -1,27 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shim: init at 15.7
-Date: Mon, 02 Jan 2023 22:30:07 +0000
-Message-ID: <208808.rc1060202350@nixpkgs.nixlore.dev>
-In-Reply-To: <208808.patch.7576a5ba0786@nixpkgs.nixlore.dev>
-References: <208808@nixpkgs.nixlore.dev> <208808.patch.7576a5ba0786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/make-options-doc: link manpages
+Date: Mon, 02 Jan 2023 22:30:49 +0000
+Message-ID: <208762.rc1060202432@nixpkgs.nixlore.dev>
+In-Reply-To: <208762.patch.f61e538c432a@nixpkgs.nixlore.dev>
+References: <208762@nixpkgs.nixlore.dev> <208762.patch.f61e538c432a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208808#discussion_r1060202350
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208762#discussion_r1060202432
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/shim/default.nix b/pkgs/tools/misc/shim/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  makeFlags =
-> +    lib.optional (vendorCertFile != null) "VENDOR_CERT_FILE=${vendorCertFile}"
-> +    ++ lib.optional (defaultLoader != null) "DEFAULT_LOADER=${defaultLoader}"
-> +    ++ [ target ];
+> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+> @@ -130,6 +130,8 @@ in rec {
+>          if baseOptionsJSON == null
+>          then builtins.toFile "base.json" "{}"
+>          else baseOptionsJSON;
 > +
-> +  installPhase = ''
-> +    mkdir $out
-> +    cp ${target} $out/
+> +      NIXPKGS_PATH = pkgs.path;
 
-`$out/bin` ?
+@roberth should this be `toString`ed or something to avoid copying?
