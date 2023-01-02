@@ -1,41 +1,96 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport: 10.3.1 -> 11.1.4
-Date: Mon, 02 Jan 2023 20:48:25 +0000
-Message-ID: <208804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport: 10.3.1 -> 11.1.4
+Date: Mon, 02 Jan 2023 20:48:26 +0000
+Message-ID: <208804.patch.9b8bcfcf158a@nixpkgs.nixlore.dev>
+In-Reply-To: <208804@nixpkgs.nixlore.dev>
+References: <208804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208804/commits/9b8bcfcf158a405332f91483b941a892aaf498d2
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New upstream version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208804
-base-commit: ffd471c22bf59992b1fde1c9f8cca4c8529e36f6
+ .../from_md/release-notes/rl-2305.section.xml      | 10 ++++++++++
+ nixos/doc/manual/release-notes/rl-2305.section.md  |  2 ++
+ pkgs/servers/teleport/default.nix                  | 14 +++++++-------
+ 3 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index ea3be31a2060..4bc7a3b1f331 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -211,6 +211,16 @@
+           stage-2.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>teleport</literal> has been upgraded to major version
++          11. Please see upstream
++          <link xlink:href="https://goteleport.com/docs/setup/operations/upgrading/">upgrade
++          instructions</link> and
++          <link xlink:href="https://goteleport.com/docs/changelog/#1100">release
++          notes</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The EC2 image module previously detected and activated
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index df0ec622e56e..a9c8aca8df30 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -57,6 +57,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - The EC2 image module previously detected and automatically mounted ext3-formatted instance store devices and partitions in stage-1 (initramfs), storing `/tmp` on the first discovered device. This behaviour, which only catered to very specific use cases and could not be disabled, has been removed. Users relying on this should provide their own implementation, and probably use ext4 and perform the mount in stage-2.
+ 
++- `teleport` has been upgraded to major version 11. Please see upstream [upgrade instructions](https://goteleport.com/docs/setup/operations/upgrading/) and [release notes](https://goteleport.com/docs/changelog/#1100).
++
+ - The EC2 image module previously detected and activated swap-formatted instance store devices and partitions in stage-1 (initramfs). This behaviour has been removed. Users relying on this should provide their own implementation.
+ 
+ - Qt 5.12 and 5.14 have been removed, as the corresponding branches have been EOL upstream for a long time. This affected under 10 packages in nixpkgs, largely unmaintained upstream as well, however, out-of-tree package expressions may need to be updated manually.
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index 8cc67a1ff6ec..ac08b5958231 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -23,13 +23,13 @@ let
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    hash = "sha256-F5v3/eKPLhSxW7FImTbE+QMtfn8w5WVTrxMWhgNr3YA=";
++    hash = "sha256-8S+r5pd8icOljGkxqLsZKmh4+nIwPQErs7RK88q0vOQ=";
+   };
+-  version = "10.3.1";
++  version = "11.1.4";
+ 
+   rdpClient = rustPlatform.buildRustPackage rec {
+     pname = "teleport-rdpclient";
+-    cargoHash = "sha256-Xmabjoq1NXxXemeR06Gg8R/HwdSE+rsxxX645pQ3SuI=";
++    cargoHash = "sha256-XuJTdpb2eIeXnVtuSOlHjZQ8PpwxK4/4siK2S2h6xIw=";
+     inherit version src;
+ 
+     buildAndTestSubdir = "lib/srv/desktop/rdp/rdpclient";
+@@ -53,16 +53,16 @@ let
+   webassets = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "webassets";
+-    # Submodule rev from https://github.com/gravitational/teleport/tree/v10.3.1
+-    rev = "6710dcd0dc19ad101bac3259c463ef940f2ab1f3";
+-    hash = "sha256-A13FSpgJODmhugAwy4kqiDw4Rihr//DhQX/bjwaeo2A=";
++    # Submodule rev from https://github.com/gravitational/teleport/tree/v11.1.4
++    rev = "5f2597d5987804d37e61da8ae9d1a5a2d6b43ef4";
++    hash = "sha256-meRinI4VsJuRoJznVULHL38bUIu352lf5LRPLlef1OA=";
+   };
+ in
+ buildGoModule rec {
+   pname = "teleport";
+ 
+   inherit src version;
+-  vendorHash = "sha256-2Zrd3CbZvxns9lNVtwaaor1mi97IhPc+MRJhj3rU760=";
++  vendorHash = "sha256-nlwBjeh0BlZ3vUQxvaYW0aK5Y2YK1gEar9s1IMJJEMY=";
+ 
+   subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
+   tags = [ "libfido2" "webassets_embed" ]
