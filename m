@@ -1,19 +1,20 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qownnotes: add darwin support
-Date: Mon, 02 Jan 2023 13:19:57 +0000
-Message-ID: <208752.c1368941477@nixpkgs.nixlore.dev>
-In-Reply-To: <208752@nixpkgs.nixlore.dev>
-References: <208752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] rubyPackages.loofah: 2.19.0 -> 2.19.1
+Date: Mon, 02 Jan 2023 13:20:31 +0000
+Message-ID: <208756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752#issuecomment-1368941477
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208756
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208752` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #208620.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- qownnotes
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208756
+base-commit: 386834b3665c2c305a567adad2a3c6f5d1e5e662
