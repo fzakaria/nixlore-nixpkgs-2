@@ -1,72 +1,61 @@
 From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] qownnotes: add darwin support
-Date: Mon, 02 Jan 2023 12:57:36 +0000
-Message-ID: <208752.patch.7d7d53185d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] qownnotes: refactor
+Date: Mon, 02 Jan 2023 12:57:37 +0000
+Message-ID: <208752.patch.dd400dd33312@nixpkgs.nixlore.dev>
 In-Reply-To: <208752@nixpkgs.nixlore.dev>
 References: <208752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752/commits/7d7d53185d842e1b6dd01689df8fa98c3b0c155e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752/commits/dd400dd3331227f19d47f7f55bcd7c3c23be8e8e
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+for cleaner diffs going forward
 ---
- .../applications/office/qownnotes/default.nix | 26 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ .../applications/office/qownnotes/default.nix | 27 +++++++++++++++----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index bb27f0d4ec90..7b1a7a591407 100644
+index 7b1a7a591407..a9344eb55ff8 100644
 --- a/pkgs/applications/office/qownnotes/default.nix
 +++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -3,9 +3,13 @@
- , qtx11extras, qtwayland
+@@ -1,6 +1,17 @@
+-{ mkDerivation, lib, stdenv, fetchurl
+-, qmake, qttools, qtbase, qtsvg, qtdeclarative, qtxmlpatterns, qtwebsockets
+-, qtx11extras, qtwayland
++{ lib
++, stdenv
++, fetchurl
++, qmake
++, qttools
++, qtbase
++, qtdeclarative
++, qtsvg
++, qtwayland
++, qtwebsockets
++, qtx11extras
++, qtxmlpatterns
++, makeWrapper
++, wrapQtAppsHook
  }:
  
--mkDerivation rec {
-+let
-   pname = "qownnotes";
-+  appname = "QOwnNotes";
-   version = "22.12.3";
-+in
-+stdenv.mkDerivation {
-+  inherit pname appname version;
+ let
+@@ -24,8 +35,14 @@ stdenv.mkDerivation {
+     wrapQtAppsHook
+   ] ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
  
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/${pname}/src/${pname}-${version}.tar.xz";
-@@ -14,16 +18,32 @@ mkDerivation rec {
-     sha256 = "sha256-fpI7RYOGmWwmau6tF8FPmY2/FtN9foWRX8/WgrNU6E8=";
-   };
+-  buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
+-    ++ lib.optionals stdenv.isLinux [ qtwayland ];
++  buildInputs = [
++    qtbase
++    qtdeclarative
++    qtsvg
++    qtwebsockets
++    qtx11extras
++    qtxmlpatterns
++  ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
  
--  nativeBuildInputs = [ qmake qttools ];
-+  nativeBuildInputs = [
-+    qmake
-+    qttools
-+    wrapQtAppsHook
-+  ] ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
- 
-   buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
-     ++ lib.optionals stdenv.isLinux [ qtwayland ];
- 
-+  postInstall =
-+  # Create a lowercase symlink for Linux
-+  lib.optionalString stdenv.isLinux ''
-+    ln -s $out/bin/${appname} $out/bin/${pname}
-+  ''
-+  # Wrap application for macOS as lowercase binary
-+  + lib.optionalString stdenv.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv $out/bin/${appname}.app $out/Applications
-+    makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
-+  '';
-+
-   meta = with lib; {
-     description = "Plain-text file notepad and todo-list manager with markdown support and Nextcloud/ownCloud integration";
-     homepage = "https://www.qownnotes.org/";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ totoroot ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+   postInstall =
+   # Create a lowercase symlink for Linux
