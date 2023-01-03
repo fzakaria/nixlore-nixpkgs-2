@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix build on darwin
-Date: Tue, 03 Jan 2023 23:09:04 +0000
-Message-ID: <208918.rc1061024514@nixpkgs.nixlore.dev>
-In-Reply-To: <208918.rc1060918365@nixpkgs.nixlore.dev>
-References: <208918@nixpkgs.nixlore.dev> <208918.rc1060918365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gtk3: remove obsolete gobject-introspection from buildInputs
+Date: Tue, 03 Jan 2023 23:15:27 +0000
+Message-ID: <208945.r1235207590@nixpkgs.nixlore.dev>
+In-Reply-To: <208945@nixpkgs.nixlore.dev>
+References: <208945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208918#discussion_r1061024514
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208945#pullrequestreview-1235207590
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-> @@ -21,6 +22,37 @@ stdenv.mkDerivation rec {
-> [...]
-> +      url = "https://github.com/ziglang/zig/commit/304eb54169ad9b6d7fc278807df39ef68e76202f.patch";
-> +      hash = "sha256-PwxyDDUB2P0GYYzASHXVDATx+pydkIpSQQxOomNB+h4=";
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    for patch in ${toString patches'}; do
-> +      patch -p1 < $patch || true
+Approved.
 
-I rewrote the derivation, so no more heavy patches involved.
+`pkgsCross.aarch64-multiplatform.gtk3` and `gtk3` build
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
