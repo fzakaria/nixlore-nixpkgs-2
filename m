@@ -1,149 +1,93 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bitwig-studio1: drop
-Date: Tue, 03 Jan 2023 18:43:40 +0000
-Message-ID: <208912.patch.caca82dbcf93@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libxkbcommon_7: drop
+Date: Tue, 03 Jan 2023 18:43:41 +0000
+Message-ID: <208912.patch.7eccb801599d@nixpkgs.nixlore.dev>
 In-Reply-To: <208912@nixpkgs.nixlore.dev>
 References: <208912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208912/commits/caca82dbcf932ec186fdc1d4f53f41d40410deb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208912/commits/7eccb801599df2897d5cb4eca5fd1df3b30da4bc
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not used anymore in nixpkgs and affected by a bunch of security issues:
+CVE-2018-15853, CVE-2018-15857, CVE-2018-15858, CVE-2018-15859, CVE-2018-15861,
+CVE-2018-15862 and CVE-2018-15863.
 ---
- .../audio/bitwig-studio/bitwig-studio1.nix    | 95 -------------------
+ .../libraries/libxkbcommon/libxkbcommon_7.nix | 39 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  4 -
- 3 files changed, 1 insertion(+), 99 deletions(-)
- delete mode 100644 pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
 
-diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
+diff --git a/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix b/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
 deleted file mode 100644
-index d803b09c198b..000000000000
---- a/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
+index 6b375978a4b9..000000000000
+--- a/pkgs/development/libraries/libxkbcommon/libxkbcommon_7.nix
 +++ /dev/null
-@@ -1,95 +0,0 @@
--{ stdenv, fetchurl, alsa-lib, bzip2, cairo, dpkg, freetype, gdk-pixbuf
--, wrapGAppsHook, gtk2, gtk3, harfbuzz, jdk, lib, xorg
--, libbsd, libjack2, libpng, ffmpeg
--, libxkbcommon
--, makeWrapper, pixman, autoPatchelfHook
--, xdg-utils, zenity, zlib }:
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, bison, flex, xkeyboard_config, libxcb, libX11 }:
 -
 -stdenv.mkDerivation rec {
--  pname = "bitwig-studio";
--  version = "1.3.16";
+-  pname = "libxkbcommon";
+-  version = "0.7.2";
 -
 -  src = fetchurl {
--    url    = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
--    sha256 = "0n0fxh9gnmilwskjcayvjsjfcs3fz9hn00wh7b3gg0cv3qqhich8";
+-    url = "http://xkbcommon.org/download/libxkbcommon-${version}.tar.xz";
+-    sha256 = "1n5rv5n210kjnkyrvbh04gfwaa7zrmzy1393p8nyqfw66lkxr918";
 -  };
 -
--  nativeBuildInputs = [ dpkg makeWrapper autoPatchelfHook wrapGAppsHook ];
+-  outputs = [ "out" "dev" ];
 -
--  unpackCmd = "mkdir root ; dpkg-deb -x $curSrc root";
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ bison flex xkeyboard_config libxcb ];
 -
--  dontBuild    = true;
--  dontWrapGApps = true; # we only want $gappsWrapperArgs here
--
--  buildInputs = with xorg; [
--    alsa-lib bzip2.out cairo freetype gdk-pixbuf gtk2 gtk3 harfbuzz libX11 libXau
--    libXcursor libXdmcp libXext libXfixes libXrender libbsd libjack2 libpng libxcb
--    libxkbfile pixman xcbutil xcbutilwm zlib
+-  configureFlags = [
+-    "--with-xkb-config-root=${xkeyboard_config}/etc/X11/xkb"
+-    "--with-x-locale-root=${libX11.out}/share/X11/locale"
 -  ];
 -
--  installPhase = ''
--    mkdir -p $out
--    cp -r opt/bitwig-studio $out/libexec
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Needed with GCC 12
+-    "-Wno-error=array-bounds"
+-  ];
 -
--    # Use NixOS versions of these libs instead of the bundled ones.
--    (
--      cd $out/libexec/lib/bitwig-studio
--      rm libbz2.so* libxkbfile.so* libXcursor.so* libXau.so* \
--         libXdmcp.so* libpng16.so* libxcb*.so* libharfbuzz.so* \
--         libcairo.so* libfreetype.so*
--      ln -s ${bzip2.out}/lib/libbz2.so.1.0.6 libbz2.so.1.0
--    )
--
--    # Use our OpenJDK instead of Bitwig’s bundled—and commercial!—one.
--    rm -rf $out/libexec/lib/jre
--    ln -s ${jdk.home}/jre $out/libexec/lib/jre
--
--    mkdir -p $out/bin
--    ln -s $out/libexec/bitwig-studio $out/bin/bitwig-studio
--
--    cp -r usr/share $out/share
--    substitute usr/share/applications/bitwig-studio.desktop \
--      $out/share/applications/bitwig-studio.desktop \
--      --replace /usr/bin/bitwig-studio $out/bin/bitwig-studio
--  '';
--
--  postFixup = ''
--    # Bitwig’s `libx11-windowing-system.so` has several problems:
--    #
--    #   • has some old version of libxkbcommon linked statically (ಠ_ಠ),
--    #
--    #   • hardcodes path to `/usr/share/X11/xkb`,
--    #
--    #   • even if we redirected it with libredirect (after adding
--    #     `eaccess()` to libredirect!), their version of libxkbcommon
--    #     is unable to parse our xkeyboardconfig. Been there, done that.
--    #
--    # However, it suffices to override theirs with our libxkbcommon
--    # in LD_PRELOAD. :-)
--
--    find $out -type f -executable \
--      -not -name '*.so.*' \
--      -not -name '*.so' \
--      -not -path '*/resources/*' | \
--    while IFS= read -r f ; do
--      wrapProgram $f \
--        --suffix PATH : "${lib.makeBinPath [ ffmpeg zenity ]}" \
--        --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
--        "''${gappsWrapperArgs[@]}" \
--        --set LD_PRELOAD "${libxkbcommon.out}/lib/libxkbcommon.so" || true
--    done
+-  preBuild = lib.optionalString stdenv.isDarwin ''
+-    sed -i 's/,--version-script=.*$//' Makefile
 -  '';
 -
 -  meta = with lib; {
--    description = "A digital audio workstation";
--    longDescription = ''
--      Bitwig Studio is a multi-platform music-creation system for
--      production, performance and DJing, with a focus on flexible
--      editing tools and a super-fast workflow.
--    '';
--    homepage = "https://www.bitwig.com/";
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ michalrus mrVanDalo ];
+-    description = "A library to handle keyboard descriptions";
+-    homepage = "https://xkbcommon.org";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ttuegel ];
+-    mainProgram = "xkbcli";
+-    platforms = with platforms; unix;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 28982ffd0700..5467b46947d4 100644
+index 5467b46947d4..09a8533a13cc 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -87,6 +87,7 @@ mapAliases ({
-   bazel_3 = throw "bazel 3 is past end of life as it is not an lts version"; # Added 2023-02-02
-   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
-   bird2 = bird; # Added 2022-02-21
-+  bitwig-studio1 = throw "bitwig-studio1 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
-   bitwig-studio2 = throw "bitwig-studio2 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
-   ddclient = throw "ddclient has been removed on the request of the upstream maintainer because it is unmaintained and has bugs. Please switch to a different software like `inadyn` or `knsupdate`."; # Added 2023-07-04
-   bluezFull = throw "'bluezFull' has been renamed to/replaced by 'bluez'"; # Converted to throw 2023-09-10
+@@ -437,6 +437,7 @@ mapAliases ({
+   libwnck3 = libwnck;
+   libyamlcpp = yaml-cpp; # Added 2023-01-29
+   libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
++  libxkbcommon_7 = throw "libxkbcommon_7 has been removed because it is impacted by security issues and not used in nixpkgs, move to 'libxkbcommon'"; # Added 2023-01-03
+   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
+   llama = walk; # Added 2023-01-23
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 810e00edc1be..05e220afc55a 100644
+index 05e220afc55a..999e88593c15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30853,10 +30853,6 @@ with pkgs;
-   bitscope = recurseIntoAttrs
-     (callPackage ../applications/science/electronics/bitscope/packages.nix { });
+@@ -23916,7 +23916,6 @@ with pkgs;
  
--  bitwig-studio1 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio1.nix {
--    inherit (gnome) zenity;
--    libxkbcommon = libxkbcommon_7;
--  };
-   bitwig-studio3 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio3.nix { };
-   bitwig-studio4 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio4.nix {
-     libjpeg = libjpeg8;
+   libxkbcommon = libxkbcommon_8;
+   libxkbcommon_8 = callPackage ../development/libraries/libxkbcommon { };
+-  libxkbcommon_7 = callPackage ../development/libraries/libxkbcommon/libxkbcommon_7.nix { };
+ 
+   libxklavier = callPackage ../development/libraries/libxklavier { };
+ 
