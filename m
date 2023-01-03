@@ -1,42 +1,37 @@
-From: "Yaya" <mak@nyantec.com>
+From: "meierw" <meierw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/snipe-it: Fix a bug in the setup script
-Date: Tue, 03 Jan 2023 12:49:50 +0000
-Message-ID: <208869.patch.391fc921f3fc@nixpkgs.nixlore.dev>
-In-Reply-To: <208869@nixpkgs.nixlore.dev>
-References: <208869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi: 3.49.0 -> 3.50.2
+Date: Tue, 03 Jan 2023 12:59:59 +0000
+Message-ID: <208870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208869/commits/391fc921f3fc56c03dec404033f72043291d262d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208870
+X-GitHub-Login: meierw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `snipe-it-setup.service` script exits with an error if the
-invalid_barcode.gif already exists at the destination, due to
-`set -euo pipefail` at the beginning of the script. This commit
-refactors the affected lines so that it no longer causes an error.
+###### Description of changes
 
-Resolves #205791
+Upgraded `pulumi` from 3.49.0 to 3.50.2
 
-(cherry picked from commit 962ac19f8f12fe5d8a9794a3ae4b33289a497e86)
+Surprisingly `sdkVendorHash` did not change for this new version. `pulumi-language-nodejs` and `pulumi-language-python` built fine.
+
+Not to be confused with https://github.com/NixOS/nixpkgs/pull/207179 . `pulumi-bin` is a different package.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - with the tests inherited from pulumi repo, which run during build
+- [x] Tested compilation of all pulumiPackages that depend on this change
+- [x] Tested basic functionality of all binary files in `./result/bin/`, by calling the built binaries
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-apps/snipe-it.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/snipe-it.nix b/nixos/modules/services/web-apps/snipe-it.nix
-index 6da44f1bdf34..4a3978169936 100644
---- a/nixos/modules/services/web-apps/snipe-it.nix
-+++ b/nixos/modules/services/web-apps/snipe-it.nix
-@@ -454,8 +454,9 @@ in {
- 
-           # A placeholder file for invalid barcodes
-           invalid_barcode_location="${cfg.dataDir}/public/uploads/barcodes/invalid_barcode.gif"
--          [ ! -e "$invalid_barcode_location" ] \
--              && cp ${snipe-it}/share/snipe-it/invalid_barcode.gif "$invalid_barcode_location"
-+          if [ ! -e "$invalid_barcode_location" ]; then
-+              cp ${snipe-it}/share/snipe-it/invalid_barcode.gif "$invalid_barcode_location"
-+          fi
-         '';
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/208870
+base-commit: 6ae49bc1077fae05b9ab2fae63e2cbb3047b9ff4
