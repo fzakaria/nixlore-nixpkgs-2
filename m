@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] btdu: 0.3.1 -> 0.4.0
-Date: Sun, 01 Jan 2023 13:49:23 +0000
-Message-ID: <175839.closed.1672580963@nixpkgs.nixlore.dev>
-In-Reply-To: <175839@nixpkgs.nixlore.dev>
-References: <175839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mwprocapture: fix compile on new GCC and new linux kernel
+Date: Tue, 03 Jan 2023 19:31:12 +0000
+Message-ID: <176013.c1370147772@nixpkgs.nixlore.dev>
+In-Reply-To: <176013@nixpkgs.nixlore.dev>
+References: <176013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175839
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176013#issuecomment-1370147772
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+after rebasing on master and unmarking the package as broken 
+`nix build ".#linuxPackages_latest.mwprocapture" --impure` fails
+
+```
+mwprocapture> /build/ProCaptureForLinux_4236/src/sources/avstream/alsa.c:697:13: error: implicit declaration of function 'snd_dma_continuous_data' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Werror=implicit-function-declaration8;;]
+mwprocapture>   697 |             snd_dma_continuous_data(GFP_KERNEL),
+mwprocapture>       |             ^~~~~~~~~~~~~~~~~~~~~~~
+```
