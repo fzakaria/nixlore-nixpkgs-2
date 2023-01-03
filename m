@@ -1,15 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Tue, 03 Jan 2023 16:59:07 +0000
-Message-ID: <208793.c1370004420@nixpkgs.nixlore.dev>
-In-Reply-To: <208793@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: python: Run hooks in checkPhase
+Date: Tue, 03 Jan 2023 17:00:31 +0000
+Message-ID: <208872.merged.1672765231@nixpkgs.nixlore.dev>
+In-Reply-To: <208872@nixpkgs.nixlore.dev>
+References: <208872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#issuecomment-1370004420
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208872
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failed for some unknown reason! see https://gist.github.com/GrahamcOfBorg/66ee252b2a8e53188f0a8d749412a6c1?permalink_comment_id=4422732#gistcomment-4422732
+Merged into master as 83481b87082efe630b6bcd3c5089f488d90be51f.
