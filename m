@@ -1,41 +1,118 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workbench: init at 43.3
-Date: Tue, 03 Jan 2023 12:00:04 +0000
-Message-ID: <208866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workbench: init at 43.3
+Date: Tue, 03 Jan 2023 12:00:05 +0000
+Message-ID: <208866.patch.17de7db78367@nixpkgs.nixlore.dev>
+In-Reply-To: <208866@nixpkgs.nixlore.dev>
+References: <208866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208866/commits/17de7db78367e6255b13b5d11b2c4764155a3f0f
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packaging [Workbench](https://github.com/sonnyp/Workbench), a Gnome software for prototyping GTK4 applications
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208866
-base-commit: d14a54fcef78d71441ff3864946be41d3893cee9
+ pkgs/development/tools/workbench/default.nix | 79 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/tools/workbench/default.nix
+
+diff --git a/pkgs/development/tools/workbench/default.nix b/pkgs/development/tools/workbench/default.nix
+new file mode 100644
+index 000000000000..37875cf4668d
+--- /dev/null
++++ b/pkgs/development/tools/workbench/default.nix
+@@ -0,0 +1,79 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, desktop-file-utils
++, vte-gtk4
++, gtksourceview5
++, gjs
++, libadwaita
++, vala
++, blueprint-compiler
++, fetchpatch
++}:
++
++stdenv.mkDerivation rec {
++  pname = "workbench";
++  version = "43.3";
++
++  src = fetchFromGitHub {
++    owner = "sonnyp";
++    repo = "Workbench";
++    rev = "v${version}";
++    hash = "sha256-T/aOOvb3DRu/T0+uFMf3sx46U5LT544NQ45TmEBnkAo=";
++    fetchSubmodules = true;
++  };
++
++  patches = [
++    # Do not copy files with source permissions into home directory while
++    # running Workbench, see https://github.com/sonnyp/Workbench/pull/188
++    (fetchpatch {
++      url = "https://github.com/sonnyp/Workbench/commit/c553f932c952057674c3333e4af84044153b76d7.patch";
++      hash = "sha256-pFj2LvqJE7uGhCYs6GL2a7tj4n2BBoKcPzD1K1JZ3Rs=";
++      name = "do-not-copy-source-perms.patch";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace src/meson.build --replace "/app/bin/blueprint-compiler" "blueprint-compiler"
++    substituteInPlace troll/gjspack/bin/gjspack \
++      --replace "#!/usr/bin/env -S gjs -m" "#!${gjs}/bin/gjs -m"
++  '';
++
++  preFixup = ''
++    # https://github.com/NixOS/nixpkgs/issues/31168#issuecomment-341793501
++    sed -e '2iimports.package._findEffectiveEntryPointName = () => "re.sonny.Workbench"' \
++      -i $out/bin/re.sonny.Workbench
++    gappsWrapperArgs+=(--prefix PATH : $out/bin)
++  '';
++
++  dontPatchShebangs = true;
++
++  nativeBuildInputs = [
++    blueprint-compiler
++    desktop-file-utils
++    meson
++    ninja
++    pkg-config
++    vala
++  ];
++
++  buildInputs = [
++    gjs
++    gtksourceview5
++    libadwaita
++    vte-gtk4
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Learn and prototype with GNOME technologies";
++    homepage = "https://github.com/sonnyp/Workbench";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ onny ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9713f167e427..9cc5aad1e152 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1142,6 +1142,8 @@ with pkgs;
+     name = "find-xml-catalogs-hook";
+   } ../build-support/setup-hooks/find-xml-catalogs.sh;
+ 
++  workbench = callPackage ../development/tools/workbench { };
++
+   wrapGAppsHook = callPackage ../build-support/setup-hooks/wrap-gapps-hook {
+     makeWrapper = makeBinaryWrapper;
+   };
