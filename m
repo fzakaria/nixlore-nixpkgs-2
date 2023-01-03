@@ -1,44 +1,33 @@
-From: "Delan Azabani" <delan@azabani.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/45] mitmproxy: fix fetchFromGitHub rev
-Date: Tue, 03 Jan 2023 13:57:42 +0000
-Message-ID: <208876.patch.4572ff0cb21b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/45] python3Packages.pipx: appify
+Date: Tue, 03 Jan 2023 13:57:43 +0000
+Message-ID: <208876.patch.ca20514f520a@nixpkgs.nixlore.dev>
 In-Reply-To: <208876@nixpkgs.nixlore.dev>
 References: <208876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208876/commits/4572ff0cb21bb8798443f6104efc0dce05777681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208876/commits/ca20514f520aed2be46eb420865671d0528ffa63
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Make pipx available as a top level app, so it can be used like
+`nix run nixpkgs#pipx run pycowsay PipX!`
 ---
- pkgs/development/python-modules/mitmproxy/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index b85000fe05c5..688065712c81 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -47,8 +47,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mitmproxy";
-     repo = "mitmproxy";
--    rev = "refs/tags/v${version}";
--    sha256 = "sha256-nW/WfiY6uF67qNa95tvNvSv/alP2WmzTk34LEBma/04=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-CINKvRnBspciS+wefJB8gzBE13L8CjbYCkmLmTTeYlA=";
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f94257583060..81fd87c213d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16283,6 +16283,8 @@ with pkgs;
  
-   propagatedBuildInputs = [
-@@ -110,6 +110,10 @@ buildPythonPackage rec {
-     "test_flowview"
-     # ValueError: Exceeds the limit (4300) for integer string conversion
-     "test_roundtrip_big_integer"
+   pipenv = callPackage ../development/tools/pipenv {};
+ 
++  pipx = with python3.pkgs; toPythonApplication pipx;
 +
-+    "test_wireguard"
-+    "test_commands_exist"
-+    "test_statusbar"
-   ];
- 
-   disabledTestPaths = [
+   pipewire = callPackage ../development/libraries/pipewire {
+     # ffmpeg depends on SDL2 which depends on pipewire by default.
+     # Break the cycle by depending on ffmpeg-headless.
