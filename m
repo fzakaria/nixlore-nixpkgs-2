@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: python: Run hooks in checkPhase
-Date: Tue, 03 Jan 2023 17:00:31 +0000
-Message-ID: <208872.merged.1672765231@nixpkgs.nixlore.dev>
-In-Reply-To: <208872@nixpkgs.nixlore.dev>
-References: <208872@nixpkgs.nixlore.dev>
+Subject: Re: Ephemeral rootfs setup: root user doesn't get password set
+Date: Tue, 03 Jan 2023 17:11:12 +0000
+Message-ID: <208766.c1370019569@nixpkgs.nixlore.dev>
+In-Reply-To: <208766@nixpkgs.nixlore.dev>
+References: <208766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208872
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208766#issuecomment-1370019569
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83481b87082efe630b6bcd3c5089f488d90be51f.
+So reading over the Perl script more, it actually does still do some merge-ish logic even when `mutableUsers = false` (rather than just obliterating `/etc/{passwd,shadow,group}` like I had assumed)
+
+I'm assuming you do not have an ephemeral rootfs then @tejing1?
