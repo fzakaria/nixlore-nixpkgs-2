@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ax25-apps: init at 0.0.8-rc5
-Date: Mon, 02 Jan 2023 22:59:56 +0000
-Message-ID: <208255.merged.1672700396@nixpkgs.nixlore.dev>
-In-Reply-To: <208255@nixpkgs.nixlore.dev>
-References: <208255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] gnome.gnome-flashback: fix crash on start due to not finding .desktops
+Date: Tue, 03 Jan 2023 01:26:26 +0000
+Message-ID: <208353.merged.1672709186@nixpkgs.nixlore.dev>
+In-Reply-To: <208353@nixpkgs.nixlore.dev>
+References: <208353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208255
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208353
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3c939c116700bcbc161d2167775c8d146240330.
+Merged into release-22.11 as 6ad729be41d7d13700537d73730b5595e9834b1f.
