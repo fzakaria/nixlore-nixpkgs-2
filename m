@@ -1,23 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/make-options-doc: link manpages
-Date: Tue, 03 Jan 2023 13:03:59 +0000
-Message-ID: <208762.rc1060566460@nixpkgs.nixlore.dev>
-In-Reply-To: <208762.rc1060202432@nixpkgs.nixlore.dev>
-References: <208762@nixpkgs.nixlore.dev> <208762.rc1060202432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] electron: add missing wayland runtimeDependency
+Date: Tue, 03 Jan 2023 13:04:42 +0000
+Message-ID: <208742.c1369744568@nixpkgs.nixlore.dev>
+In-Reply-To: <208742@nixpkgs.nixlore.dev>
+References: <208742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208762#discussion_r1060566460
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208742#issuecomment-1369744568
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -130,6 +130,8 @@ in rec {
->          if baseOptionsJSON == null
->          then builtins.toFile "base.json" "{}"
->          else baseOptionsJSON;
-> +
-> +      NIXPKGS_PATH = pkgs.path;
-
-Yeah.
+On my part I can confirm having tested this with element-desktop and fixes the missing `libwayland-cursor.so.0` issue for me.
