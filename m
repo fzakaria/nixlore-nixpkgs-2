@@ -1,47 +1,39 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.clvm-tools-rs: 0.1.19 -> 0.1.25
-Date: Tue, 03 Jan 2023 23:50:33 +0000
-Message-ID: <208955.patch.f2949d8f0586@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.clvm-tools: 0.4.5 -> 0.4.6
+Date: Tue, 03 Jan 2023 23:50:34 +0000
+Message-ID: <208955.patch.91969cfd7b4a@nixpkgs.nixlore.dev>
 In-Reply-To: <208955@nixpkgs.nixlore.dev>
 References: <208955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208955/commits/f2949d8f058686a1af3029afb7be0c55a95df7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208955/commits/91969cfd7b4ad5b4f9b724b04027583f6d932e4b
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/clvm-tools-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/clvm-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clvm-tools-rs/default.nix b/pkgs/development/python-modules/clvm-tools-rs/default.nix
-index 3d88084169a1..0e82989caadb 100644
---- a/pkgs/development/python-modules/clvm-tools-rs/default.nix
-+++ b/pkgs/development/python-modules/clvm-tools-rs/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/clvm-tools/default.nix b/pkgs/development/python-modules/clvm-tools/default.nix
+index 7de885cc7384..4d4f3631595c 100644
+--- a/pkgs/development/python-modules/clvm-tools/default.nix
++++ b/pkgs/development/python-modules/clvm-tools/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "clvm-tools-rs";
--  version = "0.1.19";
-+  version = "0.1.25";
+   pname = "clvm_tools";
+-  version = "0.4.5";
++  version = "0.4.6";
    disabled = pythonOlder "3.7";
-   format = "pyproject";
  
-@@ -15,13 +15,13 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Chia-Network";
-     repo = "clvm_tools_rs";
+     repo = "clvm_tools";
      rev = version;
--    sha256 = "sha256-LQbFBZBLUAjyqIAWIn+N8tUrBMskRoKvMMg5gfTyVU8=";
-+    sha256 = "sha256-s4AeXoLOtEIxCSnW5CWVZoZrAJ+wKQPklEehPAvnHMw=";
+-    sha256 = "sha256-7FUZh9w6AM+7l7Br9V/ovS/1H62BLoas5gCrbeMvBAc=";
++    sha256 = "sha256-MAtVTSv1RR2/7QEKCOEQ+QH5vK4aE0Us2TXyRRAMl8U=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    sha256 = "sha256-LcDWpMM+PUElsXO82H6QVOp338+NduC/j3pXQKSni3I=";
-+    sha256 = "sha256-4SjSpEMu6NAPn50u7iyAznTw4AL4+KmBvppMV4+w6Jk=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+   nativeBuildInputs = [
