@@ -1,15 +1,21 @@
-From: "CajuM" <CajuM@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waydroid: 1.3.3 -> 1.3.4
-Date: Tue, 03 Jan 2023 19:22:17 +0000
-Message-ID: <206833.c1370140149@nixpkgs.nixlore.dev>
-In-Reply-To: <206833@nixpkgs.nixlore.dev>
-References: <206833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nativeCheckInputs
+Date: Tue, 03 Jan 2023 19:22:22 +0000
+Message-ID: <206742.rc1060886696@nixpkgs.nixlore.dev>
+In-Reply-To: <206742.rc1059781160@nixpkgs.nixlore.dev>
+References: <206742@nixpkgs.nixlore.dev> <206742.rc1059781160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206833#issuecomment-1370140149
-X-GitHub-Login: CajuM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#discussion_r1060886696
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 sh not being found by waydroid-container.service is still an issue even if all NixOS systems have a `/bin/sh`. As it happens the service doesn't have in its PATH neither `/run/current-system/sw/bin` nor `/bin`. This issue is visible only when initializing Waydroid. `sudo systemctl stop waydroid-container.service && sudo rm -rf /var/lib/waydroid ~/.local/share/waydroid && sudo systemctl start waydroid-container.service && waydroid first-launch` should trigger the bug.
+> diff --git a/pkgs/development/interpreters/lua-5/build-lua-package.nix b/pkgs/development/interpreters/lua-5/build-lua-package.nix
+> @@ -21,7 +21,7 @@
+>  
+>  # Dependencies needed for running the checkPhase.
+>  # These are added to buildInputs when doCheck = true.
+
+yes, thanks
