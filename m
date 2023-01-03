@@ -1,45 +1,83 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] haskell.compiler.ghcHEAD: support JS backend
-Date: Tue, 03 Jan 2023 23:03:13 +0000
-Message-ID: <208947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] systemd: fix evaluation in pkgsCross.ghcjs.buildPackages
+Date: Tue, 03 Jan 2023 23:03:14 +0000
+Message-ID: <208947.patch.1ee0f4c2aa2f@nixpkgs.nixlore.dev>
+In-Reply-To: <208947@nixpkgs.nixlore.dev>
+References: <208947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208947/commits/1ee0f4c2aa2f6f70dca68c0d9bc51663a923bf2b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+GHC's js backend depends on systemd via emscripten via closure compiler
+via jdk via cups. Before it fails to evaluate, though, since
+llvmPackages looks into `targetPackages.stdenv.cc` to determine which
+C++ library to use (something that should be rectified in the future).
+[Unfortunately], for `pkgsCross.ghcjs`, `stdenv.cc` throws which blows
+up evaluating `pkgsCross.buildPackages.llvmPackages.clang`.
 
-Was able to compile a test jsexe (impurely as the package set doesn't work yet, see the last commit for details)!
+This is in principle unnecessary. We want to build
+`pkgsCross.ghcjs.buildPackages.haskell.compiler.native-bignum.ghcHEAD`
+which depends on `pkgsCross.ghcjs.buildPackages.systemd` which needs
+clang and friends only in `nativeBuildInputs`, so
+`pkgsCross.ghcjs.buildPackages.buildPackages.llvmPackages.clang`.
+Unfortunately, due to the nature of splicing, we first evaluate the
+“adjacent” derivation before we can access the spliced derivation we are
+actually interested in. If the former
+fails (`pkgsCross.ghcjs.buildPackages.llvmPackages.clang`), we can't do
+the latter.
 
-To try it out, build `nix-build -A pkgsCross.ghcjs.buildPackages.haskell.compiler.ghcHEAD` on this branch.
+The solution is to just not rely on splicing in this case and take
+`buildPackages.llvmPackages.clang` directly (relative to
+`buildPackages.systemd` in this case!) which avoids the whole problem.
 
-Closes #208879.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[Unfortunately]: https://github.com/NixOS/nixpkgs/commit/c739c420db5b9d56c335414be1696c57f2dbbb6a#diff-3209527bd27cbc775f579b1e295b0264c850859c7245d526965cec456b8c70a4R61
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208947
-base-commit: 413c75fa1a6d40385af396eb0755ad688b85a6a2
+ pkgs/os-specific/linux/systemd/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 91746b9f1090..4e3f3762370d 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -70,9 +70,16 @@
+ 
+   # the (optional) BPF feature requires bpftool, libbpf, clang and llvm-strip to be available during build time.
+   # Only libbpf should be a runtime dependency.
++  # Note: llvmPackages is explicitly taken from buildPackages instead of relying
++  # on splicing. Splicing will evaluate the adjacent (pkgsHostTarget) llvmPackages
++  # which is sometimes problematic: llvmPackages.clang looks at targetPackages.stdenv.cc
++  # which, in the unfortunate case of pkgsCross.ghcjs, `throw`s. If we explicitly
++  # take buildPackages.llvmPackages, this is no problem because
++  # `buildPackages.targetPackages.stdenv.cc == stdenv.cc` relative to us. Working
++  # around this is important, because systemd is in the dependency closure of
++  # GHC via emscripten and jdk.
+ , bpftools
+ , libbpf
+-, llvmPackages
+ 
+ , withAnalyze ? true
+ , withApparmor ? true
+@@ -86,7 +93,7 @@
+ , withHostnamed ? true
+ , withHwdb ? true
+ , withImportd ? !stdenv.hostPlatform.isMusl
+-, withLibBPF ? lib.versionAtLeast llvmPackages.clang.version "10.0"
++, withLibBPF ? lib.versionAtLeast buildPackages.llvmPackages.clang.version "10.0"
+ , withLocaled ? true
+ , withLogind ? true
+ , withMachined ? true
+@@ -368,8 +375,8 @@ stdenv.mkDerivation {
+     ]
+     ++ lib.optionals withLibBPF [
+       bpftools
+-      llvmPackages.clang
+-      llvmPackages.libllvm
++      buildPackages.llvmPackages.clang
++      buildPackages.llvmPackages.libllvm
+     ]
+   ;
+ 
