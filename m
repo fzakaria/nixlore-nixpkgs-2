@@ -1,26 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Tue, 03 Jan 2023 23:59:24 +0000
-Message-ID: <208793.rc1061044191@nixpkgs.nixlore.dev>
-In-Reply-To: <208793.rc1060189400@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev> <208793.rc1060189400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.49.0 -> 3.50.2
+Date: Tue, 03 Jan 2023 23:59:37 +0000
+Message-ID: <208883.c1370342561@nixpkgs.nixlore.dev>
+In-Reply-To: <208883@nixpkgs.nixlore.dev>
+References: <208883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1061044191
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208883#issuecomment-1370342561
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-> @@ -2,7 +2,7 @@
->  , licenseAccepted ? false
->  }:
->  
-> -{ toolsVersion ? "26.1.1"
-> +{ cmdLineToolsVersion ? "8.0"
->  , platformToolsVersion ? "33.0.3"
->  , buildToolsVersions ? [ "33.0.1" ]
->  , includeEmulator ? false
+@ofborg build python3Packages.pulumi
 
-Alright, I see now. That's confusing. I would still specify toolsVersion in case there _is_ an update at some point then, and because it makes composeAndroidPackages compatible with existing code.
+:point_up: fails for me on x86_64 linux.
+
+Please do a `nixpkgs-review` to check _all_ packages that are affected somehow by pulumi.
