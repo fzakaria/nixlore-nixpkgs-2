@@ -1,23 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: use ffmpeg_5
-Date: Tue, 03 Jan 2023 21:50:55 +0000
-Message-ID: <208889.rc1060983674@nixpkgs.nixlore.dev>
-In-Reply-To: <208889.rc1060693147@nixpkgs.nixlore.dev>
-References: <208889@nixpkgs.nixlore.dev> <208889.rc1060693147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.geniushub-client: 0.6.30 -> 0.7.0
+Date: Tue, 03 Jan 2023 21:53:23 +0000
+Message-ID: <208937.c1370262199@nixpkgs.nixlore.dev>
+In-Reply-To: <208937@nixpkgs.nixlore.dev>
+References: <208937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208889#discussion_r1060983674
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208937#issuecomment-1370262199
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -129,7 +129,7 @@ in stdenv.mkDerivation rec {
->    ++ lib.optionals waylandSupport [ wayland-scanner ];
->  
->    buildInputs = [
-> -    ffmpeg
-> +    ffmpeg_5
+Result of `nixpkgs-review pr 208937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I forgot the exact number of the issue at that moment. Apologies.
+  2 packages built:
+
+- python310Packages.geniushub-client
+- python39Packages.geniushub-client
