@@ -1,17 +1,19 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Julia build system
-Date: Tue, 03 Jan 2023 16:18:31 +0000
-Message-ID: <208379.c1369960384@nixpkgs.nixlore.dev>
-In-Reply-To: <208379@nixpkgs.nixlore.dev>
-References: <208379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi-widevine: 4.10.2449.0 -> 4.10.2557.0
+Date: Tue, 03 Jan 2023 16:19:36 +0000
+Message-ID: <208534.c1369961584@nixpkgs.nixlore.dev>
+In-Reply-To: <208534@nixpkgs.nixlore.dev>
+References: <208534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#issuecomment-1369960384
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208534#issuecomment-1369961584
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No `julia-bin.version` works but it would be nice to be able to still access it from `julia-bin.withPackages` somehow.
+Hey @ryantm could you by any chance help me understand why your bot did not update/open a PR for the package `widevine-cdm` (cf. https://github.com/NixOS/nixpkgs/blob/7d44e664ca57801509881a165e8b7ac2ce0c2c23/pkgs/applications/networking/browsers/misc/widevine-cdm.nix)?
 
-I force pushed a change that allows `(...).julia.version`.
+It seems like repology consider that the package `widevine-cdm` (cf. https://repology.org/project/widevine/versions) is different from `widevine` (cf. https://repology.org/project/widevine/versions).
+
+Do you have any tips to help your bot update the package `widevine-cdm`?
