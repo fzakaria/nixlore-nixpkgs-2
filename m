@@ -1,32 +1,17 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.gym: use "refs/tags/foo" instead of "foo"
-Date: Tue, 03 Jan 2023 05:19:59 +0000
-Message-ID: <208846.patch.db383fa4f6dd@nixpkgs.nixlore.dev>
-In-Reply-To: <208846@nixpkgs.nixlore.dev>
-References: <208846@nixpkgs.nixlore.dev>
+Subject: Re: Ephemeral rootfs setup: root user doesn't get password set
+Date: Tue, 03 Jan 2023 05:31:30 +0000
+Message-ID: <208766.c1369409104@nixpkgs.nixlore.dev>
+In-Reply-To: <208766@nixpkgs.nixlore.dev>
+References: <208766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208846/commits/db383fa4f6dd4c05933728142c64e964a41eb3b0
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208766#issuecomment-1369409104
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
----
- pkgs/development/python-modules/gym/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> I'm not great at following Perl code, but it looks like initialHashedPassword may override hashedPassword unconditionally when a user is first created (see code here), which is always true when users.mutableUsers = false, and root's initialHashedPassword value is defaulted to "!":
 
-diff --git a/pkgs/development/python-modules/gym/default.nix b/pkgs/development/python-modules/gym/default.nix
-index fc168cd2be52..ad19991140ba 100644
---- a/pkgs/development/python-modules/gym/default.nix
-+++ b/pkgs/development/python-modules/gym/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     sha256 = "sha256-uJgm8l1SxIRC5PV6BIH/ht/1ucGT5UaUhkFMdusejgA=";
-   };
- 
+There must be more to it than this, since I'm [using](https://github.com/tejing1/nixos-config/tree/0357261dc1f99361baa065119febc293c49d8597/nixosConfigurations/tejingdesk) `mutableUsers = false` and `hashedPassword` yet my root password works fine, despite `initialHashedPassword` evaluating to `"!"`.
