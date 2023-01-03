@@ -1,40 +1,63 @@
-From: "InnovativeInventor" <InnovativeInventor@users.noreply.github.com>
+From: "Max Fan" <git@max.fan>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] borgmatic: expose backup frequency interval
-Date: Tue, 03 Jan 2023 04:18:18 +0000
-Message-ID: <208841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/borgmatic: expose backup frequency interval
+Date: Tue, 03 Jan 2023 04:18:19 +0000
+Message-ID: <208841.patch.0cb576858978@nixpkgs.nixlore.dev>
+In-Reply-To: <208841@nixpkgs.nixlore.dev>
+References: <208841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208841/commits/0cb5768589786aea053210ebe3eb25eab8667f8a
 X-GitHub-Login: InnovativeInventor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The previous default Borgmatic systemd files defaults to daily backups. This exposes the option to supply a different backup frequency (e.g. hourly).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The previous default Borgmatic systemd files defaults to daily backups.
+This exposes the option to supply a different backup frequency (e.g.
+hourly).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208841
-base-commit: 138399d9b73fe071ebd726a83df59d5b15e30f63
+ nixos/modules/services/backup/borgmatic.nix | 12 ++++++++++++
+ pkgs/tools/backup/borgmatic/default.nix     |  1 -
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
+index 73c4acda3936..9367e1e0876c 100644
+--- a/nixos/modules/services/backup/borgmatic.nix
++++ b/nixos/modules/services/backup/borgmatic.nix
+@@ -10,6 +10,16 @@ in {
+   options.services.borgmatic = {
+     enable = mkEnableOption (lib.mdDoc "borgmatic");
+ 
++    frequency = mkOption {
++      default = "daily";
++      type = types.str;
++      description = lib.mdDoc ''
++        Frequency at which borgmatic should be run. See 
++	https://man7.org/linux/man-pages/man7/systemd.time.7.html for 
++	options.
++      '';
++    };
++
+     settings = mkOption {
+       description = lib.mdDoc ''
+         See https://torsion.org/borgmatic/docs/reference/configuration/
+@@ -54,5 +64,7 @@ in {
+ 
+     systemd.packages = [ pkgs.borgmatic ];
+ 
++    systemd.services.borgmatic.startAt = cfg.frequency;
++
+   };
+ }
+diff --git a/pkgs/tools/backup/borgmatic/default.nix b/pkgs/tools/backup/borgmatic/default.nix
+index bd41dd4854cb..ddbe5a565d84 100644
+--- a/pkgs/tools/backup/borgmatic/default.nix
++++ b/pkgs/tools/backup/borgmatic/default.nix
+@@ -33,7 +33,6 @@ python3Packages.buildPythonApplication rec {
+       --bash <($out/bin/borgmatic --bash-completion)
+ 
+     mkdir -p $out/lib/systemd/system
+-    cp sample/systemd/borgmatic.timer $out/lib/systemd/system/
+     substitute sample/systemd/borgmatic.service \
+                $out/lib/systemd/system/borgmatic.service \
+                --replace /root/.local/bin/borgmatic $out/bin/borgmatic \
