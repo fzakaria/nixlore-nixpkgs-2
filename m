@@ -1,15 +1,15 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 12.0.7 -> 12.1.0
-Date: Tue, 03 Jan 2023 23:19:33 +0000
-Message-ID: <206713.c1370322909@nixpkgs.nixlore.dev>
-In-Reply-To: <206713@nixpkgs.nixlore.dev>
-References: <206713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: 1.3.0 -> 1.4.0
+Date: Tue, 03 Jan 2023 23:51:14 +0000
+Message-ID: <206639.merged.1672789874@nixpkgs.nixlore.dev>
+In-Reply-To: <206639@nixpkgs.nixlore.dev>
+References: <206639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206713#issuecomment-1370322909
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes are you still there and do you want to remain a maintainer? It looks like your GitHub activity ended in the middle of 2020.
+Merged into master as 6ee8dc0e31f80137e78b0e53c397d51ed7eecc35.
