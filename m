@@ -1,41 +1,41 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/45] sbcl: 2.2.11 -> 2.3.0
-Date: Tue, 03 Jan 2023 13:57:35 +0000
-Message-ID: <208876@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/45] debian-devscripts: Fix up a /bin/bash reference
+Date: Tue, 03 Jan 2023 13:57:36 +0000
+Message-ID: <208876.patch.1a0329fa5b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <208876@nixpkgs.nixlore.dev>
+References: <208876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208876/commits/1a0329fa5b5d6f5be74e6ba9767b3085aee91a18
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://github.com/Debian/devscripts/blob/v2.22.1/lib/Devscripts/Config.pm#L234
 
-Added 2.3.0 without removing any versions, as that's still pending in #203659 (that PR also includes 2.3.0).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208876
-base-commit: 47507cf77a26d73af8e8bf892b41b07402a7ed10
+ pkgs/tools/misc/debian-devscripts/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/debian-devscripts/default.nix b/pkgs/tools/misc/debian-devscripts/default.nix
+index 343713c02255..22f091e0c3ea 100644
+--- a/pkgs/tools/misc/debian-devscripts/default.nix
++++ b/pkgs/tools/misc/debian-devscripts/default.nix
+@@ -34,13 +34,14 @@ in stdenv.mkDerivation rec {
+     tgtpy="$out/lib/${python.libPrefix}/site-packages"
+     mkdir -p "$tgtpy"
+     export PYTHONPATH="$PYTHONPATH''${PYTHONPATH:+:}$tgtpy"
+-    find po4a scripts -type f -exec sed -r \
++    find lib po4a scripts -type f -exec sed -r \
+       -e "s@/usr/bin/gpg(2|)@${gnupg}/bin/gpg@g" \
+       -e "s@/usr/(s|)bin/sendmail@${sendmailPath}@g" \
+       -e "s@/usr/bin/diff@${diffutils}/bin/diff@g" \
+       -e "s@/usr/bin/gpgv(2|)@${gnupg}/bin/gpgv@g" \
+       -e "s@(command -v|/usr/bin/)curl@${curl.bin}/bin/curl@g" \
+       -e "s@sensible-editor@${sensible-editor}@g" \
++      -e "s@(^|\W)/bin/bash@\1${stdenv.shell}@g" \
+       -i {} +
+     sed -e "s@/usr/share/sgml/[^ ]*/manpages/docbook.xsl@${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl@" -i scripts/Makefile
+     sed -r \
