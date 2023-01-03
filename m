@@ -1,27 +1,15 @@
-From: "luizirber" <luizirber@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
-Date: Tue, 03 Jan 2023 19:37:19 +0000
-Message-ID: <205878.rc1060897407@nixpkgs.nixlore.dev>
-In-Reply-To: <205878.rc1060766264@nixpkgs.nixlore.dev>
-References: <205878@nixpkgs.nixlore.dev> <205878.rc1060766264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xnec2c: init at 4.4.12
+Date: Tue, 03 Jan 2023 20:12:36 +0000
+Message-ID: <205566.c1370182151@nixpkgs.nixlore.dev>
+In-Reply-To: <205566@nixpkgs.nixlore.dev>
+References: <205566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#discussion_r1060897407
-X-GitHub-Login: luizirber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205566#issuecomment-1370182151
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/screed/default.nix b/pkgs/development/python-modules/screed/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  disabled = pythonOlder "3.8";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-TDxF6AePMFY7areAJ9/++HSrEgdiWj7rVf8TooJthCY=";
-> +  };
-> +
-> +  buildInputs = [ setuptools-scm ];
-
-Updated
+Closing as this has been merged in a more recent PR at https://github.com/NixOS/nixpkgs/pull/208365
