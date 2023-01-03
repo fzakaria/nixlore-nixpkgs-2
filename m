@@ -1,45 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtksourceview5: Add Nix syntax highlighting
-Date: Tue, 03 Jan 2023 13:45:27 +0000
-Message-ID: <208874.patch.5dc86f23a189@nixpkgs.nixlore.dev>
-In-Reply-To: <208874@nixpkgs.nixlore.dev>
-References: <208874@nixpkgs.nixlore.dev>
+Subject: Broken links in Nixpkgs unstable Manual
+Date: Tue, 03 Jan 2023 13:45:28 +0000
+Message-ID: <208875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208874/commits/5dc86f23a189b3344ce6a529f9216b4ac7ba5d53
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208875
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that the default text editor (GNOME Text Editor) can highlight NixOS configuration out of the box.
----
- pkgs/development/libraries/gtksourceview/5.x.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Problem
 
-diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
-index d3ac8246d95e..083c98785342 100644
---- a/pkgs/development/libraries/gtksourceview/5.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/5.x.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch2
- , meson
- , ninja
- , pkg-config
-@@ -37,6 +38,13 @@ stdenv.mkDerivation rec {
-     # but not from its own datadr (it assumes it will be in XDG_DATA_DIRS).
-     # Since this is not generally true with Nix, let’s add $out/share unconditionally.
-     ./4.x-nix_share_path.patch
-+
-+    # Add Nix syntax highlighting.
-+    # https://gitlab.gnome.org/GNOME/gtksourceview/-/merge_requests/303
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/gtksourceview/-/commit/2cc7fd079f9fc8b593c727c68a2c783c82299562.patch";
-+      sha256 = "bTYWjEDpdbnUxcYNKl2YtSLfYlMfcbQSSYQjhixOGS8=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Found broken links in the Nixpkgs unstable manual: here's the list 
+
+- https://mike-fabian.github.io/ibus-typing-booster/documentation.html
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+- https://developer-docs.citrix.com/projects/receiver-for-linux-command-reference/en/13.7/
+- https://developer.gnome.org/gdk-pixbuf/stable/
+- https://www.citrix.de/downloads/workspace-app/linux/workspace-app-for-linux-latest.html
+- https://elementary.io/docs/human-interface-guidelines
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/beam-modules/elixir_ls.nix
+
+
+ #208868 addresses one
+
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208875
