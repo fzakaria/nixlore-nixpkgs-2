@@ -1,45 +1,120 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] freerdp: apply suggestions provided by upstream
-Date: Tue, 03 Jan 2023 01:58:03 +0000
-Message-ID: <208832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freerdp: apply suggestions provided by upstream
+Date: Tue, 03 Jan 2023 01:58:04 +0000
+Message-ID: <208832.patch.3d4ed50f1b3b@nixpkgs.nixlore.dev>
+In-Reply-To: <208832@nixpkgs.nixlore.dev>
+References: <208832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208832/commits/3d4ed50f1b3bae28133a2a4793ccfa46a48e9572
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Apply recommendations provided by upstream as outlined in #206886.
-
-wlfreerdp it is still nowhere near as stable as xfreerdp.
-
-Fixes #206886
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208832
-base-commit: 64d2ee501cdcc54b03f337d5a690a2f6ca3322ef
+ .../networking/remote/freerdp/default.nix     | 36 +++++++++++++------
+ 1 file changed, 25 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+index 58c22375af47..b6697812345c 100644
+--- a/pkgs/applications/networking/remote/freerdp/default.nix
++++ b/pkgs/applications/networking/remote/freerdp/default.nix
+@@ -4,10 +4,13 @@
+ , cmake
+ , pkg-config
+ , alsa-lib
++, faac
++, faad2
+ , ffmpeg
+ , glib
++, openh264
+ , openssl
+-, pcre
++, pcre2
+ , zlib
+ , libX11
+ , libXcursor
+@@ -42,6 +45,7 @@
+ , Carbon
+ , Cocoa
+ , CoreMedia
++, withUnfree ? false
+ }:
+ 
+ let
+@@ -59,6 +63,8 @@ let
+     }
+   ];
+ 
++  inherit (lib) optionals;
++
+ in
+ stdenv.mkDerivation rec {
+   pname = "freerdp";
+@@ -97,6 +103,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     cairo
+     cups
++    faad2
+     ffmpeg
+     glib
+     gst-plugins-base
+@@ -119,40 +126,47 @@ stdenv.mkDerivation rec {
+     libxkbcommon
+     libxkbfile
+     libxslt
++    openh264
+     openssl
+     orc
+-    pcre
++    pcre2
+     pcsclite
+     zlib
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ optionals stdenv.isLinux [
+     alsa-lib
+     systemd
+     wayland
+-  ] ++ lib.optionals stdenv.isDarwin [
++  ] ++ optionals stdenv.isDarwin [
+     AudioToolbox
+     AVFoundation
+     Carbon
+     Cocoa
+     CoreMedia
++  ]
++  ++ optionals withUnfree [
++    faac
+   ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   doCheck = true;
+ 
+-  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ]
+-    ++ lib.mapAttrsToList (k: v: "-D${k}=${if v then "ON" else "OFF"}") {
+-    BUILD_TESTING = doCheck;
++  # https://github.com/FreeRDP/FreeRDP/issues/8526#issuecomment-1357134746
++  cmakeFlags = [ "-Wno-dev" "-DCMAKE_INSTALL_LIBDIR=lib" ]
++    ++ lib.mapAttrsToList (k: v: "-D${k}=${cmFlag v}") {
++    BUILD_TESTING = false; # false is recommended by upstream
++    WITH_CAIRO = (cairo != null);
+     WITH_CUNIT = doCheck;
+     WITH_CUPS = (cups != null);
++    WITH_FAAC = (withUnfree && faac != null);
++    WITH_FAAD2 = (faad2 != null);
++    WITH_JPEG = (libjpeg_turbo != null);
++    WITH_OPENH264 = (openh264 != null);
+     WITH_OSS = false;
+     WITH_PCSC = (pcsclite != null);
+     WITH_PULSE = (libpulseaudio != null);
+     WITH_SERVER = buildServer;
+-    WITH_SSE2 = stdenv.isx86_64;
+-    WITH_VAAPI = true;
+-    WITH_JPEG = (libjpeg_turbo != null);
+-    WITH_CAIRO = (cairo != null);
++    WITH_VAAPI = false; # false is recommended by upstream
+     WITH_X11 = true;
+   };
+ 
