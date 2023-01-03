@@ -1,24 +1,37 @@
-From: "mbledkowski" <mbledkowski@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Health - Track your fitness goals
-Date: Tue, 03 Jan 2023 19:04:38 +0000
-Message-ID: <208915@nixpkgs.nixlore.dev>
+Subject: Incorrect channel link in nixos manual
+Date: Tue, 03 Jan 2023 19:06:03 +0000
+Message-ID: <208916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208915
-X-GitHub-Login: mbledkowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208916
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Health can visualize how many steps you’ve made daily, your weight development over time and your daily activities. Data can be synched from Google Fit or manually entered into Health. Afterwards, it can be viewed and edited in Health.
+## Problem
 
-**Metadata**
+https://github.com/NixOS/nixpkgs/blob/7d11350f8aa4e7887b48f825146116a9a3688b13/nixos/doc/manual/installation/upgrading.chapter.md#L9
 
-* homepage URL: https://gitlab.gnome.org/World/Health
-* source URL: https://gitlab.gnome.org/World/Health
-* license: gpl3
-* platforms: linux
+Note the mismatch between the text and url.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+Change the link url to point to the `nixos-22.11` channel.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208915
+GitHub: https://github.com/NixOS/nixpkgs/issues/208916
