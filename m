@@ -1,38 +1,47 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.chiavdf: 1.0.7 -> 1.0.8
-Date: Tue, 03 Jan 2023 23:50:32 +0000
-Message-ID: <208955.patch.7c5f496ea9b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.clvm-tools-rs: 0.1.19 -> 0.1.25
+Date: Tue, 03 Jan 2023 23:50:33 +0000
+Message-ID: <208955.patch.f2949d8f0586@nixpkgs.nixlore.dev>
 In-Reply-To: <208955@nixpkgs.nixlore.dev>
 References: <208955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208955/commits/7c5f496ea9b8e9b99ffe37c105ef4a1a1fcdfcba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208955/commits/f2949d8f058686a1af3029afb7be0c55a95df7cd
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chiavdf/dont_fetch_dependencies.patch      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/clvm-tools-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
-index 9b49db81fcf5..1bcea2e68b31 100644
---- a/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
-+++ b/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
-@@ -1,5 +1,5 @@
- diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index c975128..a9f6910 100644
-+index fb92c4d..9fa52ef 100644
- --- a/src/CMakeLists.txt
- +++ b/src/CMakeLists.txt
- @@ -31,8 +31,7 @@ include(FetchContent)
-@@ -7,7 +7,7 @@ index c975128..a9f6910 100644
-  FetchContent_Declare(
-    pybind11-src
- -  GIT_REPOSITORY https://github.com/pybind/pybind11.git
---  GIT_TAG        v2.6.2
-+-  GIT_TAG        v2.10.0
- +  SOURCE_DIR @pybind11_src@
-  )
-  FetchContent_MakeAvailable(pybind11-src)
+diff --git a/pkgs/development/python-modules/clvm-tools-rs/default.nix b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+index 3d88084169a1..0e82989caadb 100644
+--- a/pkgs/development/python-modules/clvm-tools-rs/default.nix
++++ b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "clvm-tools-rs";
+-  version = "0.1.19";
++  version = "0.1.25";
+   disabled = pythonOlder "3.7";
+   format = "pyproject";
+ 
+@@ -15,13 +15,13 @@ buildPythonPackage rec {
+     owner = "Chia-Network";
+     repo = "clvm_tools_rs";
+     rev = version;
+-    sha256 = "sha256-LQbFBZBLUAjyqIAWIn+N8tUrBMskRoKvMMg5gfTyVU8=";
++    sha256 = "sha256-s4AeXoLOtEIxCSnW5CWVZoZrAJ+wKQPklEehPAvnHMw=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    sha256 = "sha256-LcDWpMM+PUElsXO82H6QVOp338+NduC/j3pXQKSni3I=";
++    sha256 = "sha256-4SjSpEMu6NAPn50u7iyAznTw4AL4+KmBvppMV4+w6Jk=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
