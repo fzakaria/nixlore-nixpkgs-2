@@ -1,12 +1,12 @@
 From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_36/45]_terraform-providers.baiducloud:_1.19.1_=E2=86=92_?= =?utf-8?q?1.19.2?=
-Date: Tue, 03 Jan 2023 13:58:11 +0000
-Message-ID: <208876.patch.d0783970df75@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_37/45]_terraform-providers.github:_5.12.0_=E2=86=92_5.13?= =?utf-8?q?.0?=
+Date: Tue, 03 Jan 2023 13:58:12 +0000
+Message-ID: <208876.patch.e87b24218b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <208876@nixpkgs.nixlore.dev>
 References: <208876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208876/commits/d0783970df75d231f2f46a67d1ad180e40e45307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208876/commits/e87b24218b2b395ec09e68085da970a9f4a857f5
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 76e9f34dbeba..317c813cba27 100644
+index 317c813cba27..52416fc34c8b 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -149,11 +149,11 @@
+@@ -424,11 +424,11 @@
+     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
    },
-   "baiducloud": {
-     "deleteVendor": true,
--    "hash": "sha256-MwpFSUhAZ6TjqWfsy7qazBtd1CrLbsAIDyRLonsDXiM=",
-+    "hash": "sha256-g3+n0Q0Hl4yRaYK0snl4um5B5FS54Y6aMM7LeluPik4=",
-     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
-     "owner": "baidubce",
-     "repo": "terraform-provider-baiducloud",
--    "rev": "v1.19.1",
-+    "rev": "v1.19.2",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-3PLBs8LSE5JPtrhmdx+jQsnCrfZQQEUGA7wnf9M72yY="
+   "github": {
+-    "hash": "sha256-o7Sge0rCfP6Yueq+DP7siBsEinawgGe+nEu0/Olu8uQ=",
++    "hash": "sha256-foPj/zLJJx3mI1PpDwcThptT5EprEDfakUWRsjaa0nc=",
+     "homepage": "https://registry.terraform.io/providers/integrations/github",
+     "owner": "integrations",
+     "repo": "terraform-provider-github",
+-    "rev": "v5.12.0",
++    "rev": "v5.13.0",
+     "spdx": "MIT",
+     "vendorHash": null
    },
