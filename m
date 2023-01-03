@@ -1,13 +1,13 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-version: output configurationRevision
-Date: Tue, 03 Jan 2023 19:14:28 +0000
-Message-ID: <161237.rc1060881014@nixpkgs.nixlore.dev>
-In-Reply-To: <161237.rc1055573668@nixpkgs.nixlore.dev>
-References: <161237@nixpkgs.nixlore.dev> <161237.rc1055573668@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2023 21:47:55 +0000
+Message-ID: <161237.rc1060981362@nixpkgs.nixlore.dev>
+In-Reply-To: <161237.rc1055570337@nixpkgs.nixlore.dev>
+References: <161237@nixpkgs.nixlore.dev> <161237.rc1055570337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161237#discussion_r1060881014
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161237#discussion_r1060981362
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      ;;
 > +  --configuration-revision)
 > +    if [[ "@configurationRevision@" =~ "@" ]]; then
-> +      echo "$0: configuration revision is unknown" >&2
 
-Yes - I wasn't sure if this was in the scope of this PR, but I think it makes sense :)
+No, that's fine. `__structuredAttrs` wouldn't really help anyway since the structured attrs are only available at build time.
