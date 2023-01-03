@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: DeepGit
-Date: Tue, 03 Jan 2023 18:00:35 +0000
-Message-ID: <206573.closed.1672768835@nixpkgs.nixlore.dev>
-In-Reply-To: <206573@nixpkgs.nixlore.dev>
-References: <206573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nativeCheckInputs
+Date: Tue, 03 Jan 2023 19:18:34 +0000
+Message-ID: <206742.rc1060883966@nixpkgs.nixlore.dev>
+In-Reply-To: <206742.rc1056711919@nixpkgs.nixlore.dev>
+References: <206742@nixpkgs.nixlore.dev> <206742.rc1056711919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206573
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#discussion_r1060883966
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -200,6 +202,12 @@ then abort ("mkDerivation was called with unsupported hardening flags: " + lib.g
+> [...]
+>    doCheck = doCheck';
+>    doInstallCheck = doInstallCheck';
+> +  buildInputs' = buildInputs ++ (lib.optionals doCheck checkInputs) ++ (lib.optionals doInstallCheck installCheckInputs);
+> +  nativeBuildInputs' = nativeBuildInputs
+> +         ++ lib.optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
+> +         ++ lib.optional stdenv.hostPlatform.isWindows ../../build-support/setup-hooks/win-dll-link.sh
+> +         ++ (lib.optionals doCheck nativeCheckInputs)
+> +         ++ (lib.optionals doInstallCheck nativeInstallCheckInputs);
+
+done
