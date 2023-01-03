@@ -1,15 +1,15 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord's disable breaking updates script breaks if settings.json is invalid
-Date: Tue, 03 Jan 2023 17:19:54 +0000
-Message-ID: <206106.c1370030514@nixpkgs.nixlore.dev>
-In-Reply-To: <206106@nixpkgs.nixlore.dev>
-References: <206106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loccount: 1.2 -> 2.14
+Date: Tue, 03 Jan 2023 19:34:21 +0000
+Message-ID: <206410.merged.1672774461@nixpkgs.nixlore.dev>
+In-Reply-To: <206410@nixpkgs.nixlore.dev>
+References: <206410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206106#issuecomment-1370030514
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206410
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hit this same issue and adding an `~/.config/discord/settings.json` with contents `{}` got it running for me as well.
+Merged into master as 54360cca52b85451a09f4909bbb445aa22e3eff8.
