@@ -1,30 +1,20 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nmh: add -Wno-stringop-truncation
-Date: Tue, 03 Jan 2023 06:02:32 +0000
-Message-ID: <208848.patch.26ecc0c359f6@nixpkgs.nixlore.dev>
-In-Reply-To: <208848@nixpkgs.nixlore.dev>
-References: <208848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.11] Various fixes related to OCaml 5
+Date: Tue, 03 Jan 2023 06:04:44 +0000
+Message-ID: <208849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208848/commits/26ecc0c359f627cdf7b3a0e8b13f4b2b5902c53a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208849
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nmh/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.11`, triggered by a label in #207926.
 
-diff --git a/pkgs/tools/networking/nmh/default.nix b/pkgs/tools/networking/nmh/default.nix
-index 23c3efbbf313..e32da2708a5b 100644
---- a/pkgs/tools/networking/nmh/default.nix
-+++ b/pkgs/tools/networking/nmh/default.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     readline
-   ];
- 
-+  NIX_CFLAGS_COMPILE = "-Wno-stringop-truncation";
-   doCheck = true;
-   enableParallelBuilding = true;
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208849
+base-commit: c6f7969d926b1309c3b3e0809be70e8b61d88976
