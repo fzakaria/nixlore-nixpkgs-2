@@ -1,43 +1,76 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "jacobi petrucciani" <j@cobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.slack-bolt: init at 1.16.1
-Date: Tue, 03 Jan 2023 18:17:55 +0000
-Message-ID: <208906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.boddle: init at 0.2.9
+Date: Tue, 03 Jan 2023 18:17:56 +0000
+Message-ID: <208906.patch.124c83d5b3e8@nixpkgs.nixlore.dev>
+In-Reply-To: <208906@nixpkgs.nixlore.dev>
+References: <208906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208906/commits/124c83d5b3e838f7fa75bcc3bbb99071b6267631
 X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I would like to include [`slack-bolt`](https://github.com/slackapi/bolt-python/) in nixpkgs to be able to create [Slack](https://slack.com/) bots and other applications using Slack's [Bolt](https://api.slack.com/tools/bolt) framework! This PR also includes adding [`boddle`](https://github.com/keredson/boddle) as a `checkInput`.
-
-Previous PR for `boddle` here: #188832
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208906
-base-commit: e3e016984f9f449fe8f56b479894f2242aee57e1
+ .../python-modules/boddle/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/boddle/default.nix
+
+diff --git a/pkgs/development/python-modules/boddle/default.nix b/pkgs/development/python-modules/boddle/default.nix
+new file mode 100644
+index 000000000000..2d31e2b933f4
+--- /dev/null
++++ b/pkgs/development/python-modules/boddle/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, bottle
++}:
++
++buildPythonPackage rec {
++  pname = "boddle";
++  version = "0.2.9";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "keredson";
++    repo = pname;
++
++    # upstream doesn't tag releases
++    # https://github.com/keredson/boddle/issues/14
++    rev = "74413e4c5b39a37ea1694fab07b459ccd2998390";
++    hash = "sha256-iyxgdUM3NEbDaRd8ogCsxyNPF0nMuIV2S4FiFAZJXrY=";
++  };
++
++  propagatedBuildInputs = [ bottle ];
++
++  pythonImportsCheck = [
++    "boddle"
++  ];
++
++  meta = with lib; {
++    description = "Unit testing tool for Python's bottle library";
++    homepage = "https://github.com/keredson/boddle";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ jpetrucciani ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b8c5b329e45f..52de3d922e1d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1344,6 +1344,8 @@ self: super: with self; {
+ 
+   bme680 = callPackage ../development/python-modules/bme680 { };
+ 
++  boddle = callPackage ../development/python-modules/boddle { };
++
+   bokeh = callPackage ../development/python-modules/bokeh { };
+ 
+   boltons = callPackage ../development/python-modules/boltons { };
