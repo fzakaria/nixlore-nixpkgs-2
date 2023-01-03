@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-22.11] shaderc: 2021.0 -> 2022.4
-Date: Tue, 03 Jan 2023 10:34:17 +0000
-Message-ID: <208809.r1234359164@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2023 10:34:22 +0000
+Message-ID: <208809.merged.1672742062@nixpkgs.nixlore.dev>
 In-Reply-To: <208809@nixpkgs.nixlore.dev>
 References: <208809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208809#pullrequestreview-1234359164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208809
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into release-22.11 as 2343b4753e1e17e3a9ee21ac4b4b178a98fe82ae.
