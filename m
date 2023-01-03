@@ -1,17 +1,27 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-studio-plugins.droidcam-obs: init at 1.6.1
-Date: Tue, 03 Jan 2023 19:59:47 +0000
-Message-ID: <201295.r1235030763@nixpkgs.nixlore.dev>
-In-Reply-To: <201295@nixpkgs.nixlore.dev>
-References: <201295@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2023 20:18:51 +0000
+Message-ID: <201295.rc1060925129@nixpkgs.nixlore.dev>
+In-Reply-To: <201295.rc1060767404@nixpkgs.nixlore.dev>
+References: <201295@nixpkgs.nixlore.dev> <201295.rc1060767404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201295#pullrequestreview-1235030763
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201295#discussion_r1060925129
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix b/pkgs/applications/video/obs-studio/plugins/droidcam-obs/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    "IMOBILEDEV_DIR=${libimobiledevice}"
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/obs/obs-plugins/droidcam-obs
+> +    mkdir -p $out/lib/obs-plugins
+> +    cp build/droidcam-obs.so $out/lib/obs-plugins
+> +    cp build/droidcam-obs.so $out/share/obs/obs-plugins/droidcam-obs
 
-Please change the `droidcam-obs` in the commit message and PR title to `obs-studio-plugins.droidcam-obs`, so that ofborg will attempt to build it.
+For both or just 1?
