@@ -1,120 +1,95 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freerdp: apply suggestions provided by upstream
-Date: Tue, 03 Jan 2023 01:58:04 +0000
-Message-ID: <208832.patch.3d4ed50f1b3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build manpage and drop CUNIT which is not used
+Date: Tue, 03 Jan 2023 01:58:05 +0000
+Message-ID: <208832.patch.e48c9b8dec4e@nixpkgs.nixlore.dev>
 In-Reply-To: <208832@nixpkgs.nixlore.dev>
 References: <208832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208832/commits/3d4ed50f1b3bae28133a2a4793ccfa46a48e9572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208832/commits/e48c9b8dec4ec437c6897f12190f7220f9d27164
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/freerdp/default.nix     | 36 +++++++++++++------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+ .../networking/remote/freerdp/default.nix     | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
-index 58c22375af47..b6697812345c 100644
+index b6697812345c..a35e5b03f4a9 100644
 --- a/pkgs/applications/networking/remote/freerdp/default.nix
 +++ b/pkgs/applications/networking/remote/freerdp/default.nix
-@@ -4,10 +4,13 @@
+@@ -2,6 +2,8 @@
+ , lib
+ , fetchFromGitHub
  , cmake
++, docbook-xsl-nons
++, libxslt
  , pkg-config
  , alsa-lib
-+, faac
-+, faad2
- , ffmpeg
- , glib
-+, openh264
- , openssl
--, pcre
-+, pcre2
- , zlib
+ , faac
+@@ -15,13 +17,14 @@
  , libX11
  , libXcursor
-@@ -42,6 +45,7 @@
- , Carbon
- , Cocoa
- , CoreMedia
-+, withUnfree ? false
- }:
- 
- let
-@@ -59,6 +63,8 @@ let
-     }
-   ];
- 
-+  inherit (lib) optionals;
-+
- in
- stdenv.mkDerivation rec {
-   pname = "freerdp";
-@@ -97,6 +103,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     cairo
-     cups
-+    faad2
-     ffmpeg
-     glib
-     gst-plugins-base
-@@ -119,40 +126,47 @@ stdenv.mkDerivation rec {
+ , libXdamage
++, libXdmcp
+ , libXext
+ , libXi
+ , libXinerama
+ , libXrandr
+ , libXrender
+-, libXv
+ , libXtst
++, libXv
+ , libxkbcommon
+ , libxkbfile
+ , wayland
+@@ -30,7 +33,6 @@
+ , gst-plugins-good
+ , libunwind
+ , orc
+-, libxslt
+ , cairo
+ , libusb1
+ , libpulseaudio
+@@ -112,6 +114,7 @@ stdenv.mkDerivation rec {
+     libX11
+     libXcursor
+     libXdamage
++    libXdmcp
+     libXext
+     libXi
+     libXinerama
+@@ -125,7 +128,6 @@ stdenv.mkDerivation rec {
+     libusb1
      libxkbcommon
      libxkbfile
-     libxslt
-+    openh264
+-    libxslt
+     openh264
      openssl
      orc
--    pcre
-+    pcre2
-     pcsclite
-     zlib
--  ] ++ lib.optionals stdenv.isLinux [
-+  ] ++ optionals stdenv.isLinux [
-     alsa-lib
-     systemd
-     wayland
--  ] ++ lib.optionals stdenv.isDarwin [
-+  ] ++ optionals stdenv.isDarwin [
-     AudioToolbox
-     AVFoundation
-     Carbon
-     Cocoa
-     CoreMedia
-+  ]
-+  ++ optionals withUnfree [
-+    faac
+@@ -147,16 +149,19 @@ stdenv.mkDerivation rec {
+     faac
    ];
  
-   nativeBuildInputs = [ cmake pkg-config ];
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ cmake libxslt docbook-xsl-nons pkg-config ];
  
    doCheck = true;
  
--  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ]
--    ++ lib.mapAttrsToList (k: v: "-D${k}=${if v then "ON" else "OFF"}") {
--    BUILD_TESTING = doCheck;
-+  # https://github.com/FreeRDP/FreeRDP/issues/8526#issuecomment-1357134746
-+  cmakeFlags = [ "-Wno-dev" "-DCMAKE_INSTALL_LIBDIR=lib" ]
-+    ++ lib.mapAttrsToList (k: v: "-D${k}=${cmFlag v}") {
-+    BUILD_TESTING = false; # false is recommended by upstream
-+    WITH_CAIRO = (cairo != null);
-     WITH_CUNIT = doCheck;
+   # https://github.com/FreeRDP/FreeRDP/issues/8526#issuecomment-1357134746
+-  cmakeFlags = [ "-Wno-dev" "-DCMAKE_INSTALL_LIBDIR=lib" ]
+-    ++ lib.mapAttrsToList (k: v: "-D${k}=${cmFlag v}") {
++  cmakeFlags = [
++    "-Wno-dev"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DDOCBOOKXSL_DIR=${docbook-xsl-nons}/xml/xsl/docbook"
++  ]
++  ++ lib.mapAttrsToList (k: v: "-D${k}=${cmFlag v}") {
+     BUILD_TESTING = false; # false is recommended by upstream
+     WITH_CAIRO = (cairo != null);
+-    WITH_CUNIT = doCheck;
      WITH_CUPS = (cups != null);
-+    WITH_FAAC = (withUnfree && faac != null);
-+    WITH_FAAD2 = (faad2 != null);
-+    WITH_JPEG = (libjpeg_turbo != null);
-+    WITH_OPENH264 = (openh264 != null);
-     WITH_OSS = false;
-     WITH_PCSC = (pcsclite != null);
-     WITH_PULSE = (libpulseaudio != null);
-     WITH_SERVER = buildServer;
--    WITH_SSE2 = stdenv.isx86_64;
--    WITH_VAAPI = true;
--    WITH_JPEG = (libjpeg_turbo != null);
--    WITH_CAIRO = (cairo != null);
-+    WITH_VAAPI = false; # false is recommended by upstream
-     WITH_X11 = true;
-   };
- 
+     WITH_FAAC = (withUnfree && faac != null);
+     WITH_FAAD2 = (faad2 != null);
