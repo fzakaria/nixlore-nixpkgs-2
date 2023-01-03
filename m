@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptags: 0.3.2 -> 0.3.4
-Date: Tue, 03 Jan 2023 14:25:45 +0000
-Message-ID: <207354.merged.1672755945@nixpkgs.nixlore.dev>
-In-Reply-To: <207354@nixpkgs.nixlore.dev>
-References: <207354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nginx: fix config validation with hostnames in proxy_pass
+Date: Tue, 03 Jan 2023 19:39:54 +0000
+Message-ID: <207413.c1370154934@nixpkgs.nixlore.dev>
+In-Reply-To: <207413@nixpkgs.nixlore.dev>
+References: <207413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207354
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207413#issuecomment-1370154934
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64bf8c69613eb6d83c8cbe7e83d381a72def83b2.
+TBH, that's not something I'm willing to attempt.
