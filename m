@@ -1,17 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cross.nix: nixCrossStatic: do not burden *-darwin builders
-Date: Tue, 03 Jan 2023 09:32:28 +0000
-Message-ID: <208856.c1369553640@nixpkgs.nixlore.dev>
-In-Reply-To: <208856@nixpkgs.nixlore.dev>
-References: <208856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.whois: 0.9.19 -> 0.9.20
+Date: Tue, 03 Jan 2023 09:35:49 +0000
+Message-ID: <208776.c1369556488@nixpkgs.nixlore.dev>
+In-Reply-To: <208776@nixpkgs.nixlore.dev>
+References: <208776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208856#issuecomment-1369553640
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208776#issuecomment-1369556488
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat if you want to manually intervene and cancel those two jobs on Hydra, go for it.  They're going to bootstrap an entire cross-compilation chain, so they will be really big jobs.
+Result of `nixpkgs-review pr 208776` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sorry about this.  I should have realized this would happen when I submitted the PR.
+  4 packages built:
+
+- dnstwist
+- home-assistant-component-tests.whois
+- python310Packages.whois
+- python39Packages.whois
