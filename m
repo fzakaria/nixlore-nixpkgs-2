@@ -1,31 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.geniushub-client: update homepage
-Date: Tue, 03 Jan 2023 21:46:26 +0000
-Message-ID: <208937.patch.9312bbaa6ab1@nixpkgs.nixlore.dev>
-In-Reply-To: <208937@nixpkgs.nixlore.dev>
-References: <208937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zha-quirks: 0.0.89 -> 0.0.90
+Date: Tue, 03 Jan 2023 21:47:15 +0000
+Message-ID: <208933.c1370256936@nixpkgs.nixlore.dev>
+In-Reply-To: <208933@nixpkgs.nixlore.dev>
+References: <208933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208937/commits/9312bbaa6ab1457e49685ed6e87d433093531b93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208933#issuecomment-1370256936
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geniushub-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 208933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/geniushub-client/default.nix b/pkgs/development/python-modules/geniushub-client/default.nix
-index c7428da954ef..da0e7e2c3358 100644
---- a/pkgs/development/python-modules/geniushub-client/default.nix
-+++ b/pkgs/development/python-modules/geniushub-client/default.nix
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Module to interact with Genius Hub systems";
--    homepage = "https://github.com/zxdavb/geniushub-client";
-+    homepage = "https://github.com/manzanotti/geniushub-client";
-     changelog = "https://github.com/manzanotti/geniushub-client/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
+  1 package failed to build:
+
+- home-assistant-component-tests.homeassistant_hardware
+
+  6 packages built:
+
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.zha
+- python310Packages.zha-quirks
+- python39Packages.zha-quirks
