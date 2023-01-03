@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs.meta.platforms: restrict to upstream-supported $TARGET_CPUs
-Date: Mon, 02 Jan 2023 03:33:53 +0000
-Message-ID: <194148.c1368632377@nixpkgs.nixlore.dev>
-In-Reply-To: <194148@nixpkgs.nixlore.dev>
-References: <194148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librecad: 2.2.0-rc2 -> 2.2.0
+Date: Tue, 03 Jan 2023 05:23:10 +0000
+Message-ID: <194280.c1369406432@nixpkgs.nixlore.dev>
+In-Reply-To: <194280@nixpkgs.nixlore.dev>
+References: <194280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194148#issuecomment-1368632377
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194280#issuecomment-1369406432
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais, you marked your review comment as "resolved".  Are there any other changes you would like to request?
+Thanks @LeSuisse. Made those changes. Also removed a stale substitution and moved some pieces per [nixpkgs-hammer](https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/attribute-ordering.md).
