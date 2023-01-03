@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: Add myself to python language documentation
-Date: Tue, 03 Jan 2023 22:33:35 +0000
-Message-ID: <208943.merged.1672785215@nixpkgs.nixlore.dev>
-In-Reply-To: <208943@nixpkgs.nixlore.dev>
-References: <208943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: use ffmpeg_5
+Date: Tue, 03 Jan 2023 22:34:55 +0000
+Message-ID: <208889.r1235181612@nixpkgs.nixlore.dev>
+In-Reply-To: <208889@nixpkgs.nixlore.dev>
+References: <208889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208943
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208889#pullrequestreview-1235181612
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 530da99ea3fcf3acc4cec39213117be51a4d7de2.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64-linux
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
