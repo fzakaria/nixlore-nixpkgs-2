@@ -1,61 +1,39 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: python: Run hooks in checkPhase
-Date: Tue, 03 Jan 2023 13:36:20 +0000
-Message-ID: <208872.patch.4a7e5d4668ba@nixpkgs.nixlore.dev>
-In-Reply-To: <208872@nixpkgs.nixlore.dev>
-References: <208872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: 2.2.11 -> 2.3.0
+Date: Tue, 03 Jan 2023 13:39:59 +0000
+Message-ID: <208873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208872/commits/4a7e5d4668ba425c791cb8b04ee2ac245bb313f0
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208873
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index c8aec2e1e9cd..d2afa484e0b8 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -570,7 +570,13 @@ test run would be:
- 
- ```
-   checkInputs = [ pytest ];
--  checkPhase = "pytest";
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    pytest
-+
-+    runHook postCheck
-+  '';
- ```
- 
- However, many repositories' test suites do not translate well to nix's build
-@@ -582,7 +588,11 @@ To filter tests using pytest, one can do the following:
-   checkInputs = [ pytest ];
-   # avoid tests which need additional data or touch network
-   checkPhase = ''
-+    runHook preCheck
-+
-     pytest tests/ --ignore=tests/integration -k 'not download and not update'
-+
-+    runHook postCheck
-   '';
- ```
- 
-@@ -1408,7 +1418,11 @@ example of such a situation is when `py.test` is used.
-     # assumes the tests are located in tests
-     checkInputs = [ pytest ];
-     checkPhase = ''
-+      runHook preCheck
-+
-       py.test -k 'not function_name and not other_function' tests
-+
-+      runHook postCheck
-     '';
-   }
-   ```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208873
+base-commit: a72e226b04c008ccc499e9e19dcda9dae493a8c9
