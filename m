@@ -1,19 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: fix gstreamer for 32 bit
-Date: Tue, 03 Jan 2023 11:35:26 +0000
-Message-ID: <207687.c1369667588@nixpkgs.nixlore.dev>
-In-Reply-To: <207687@nixpkgs.nixlore.dev>
-References: <207687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.pgrouting: 3.3.2 -> 3.4.2
+Date: Tue, 03 Jan 2023 12:31:19 +0000
+Message-ID: <208003.merged.1672749079@nixpkgs.nixlore.dev>
+In-Reply-To: <208003@nixpkgs.nixlore.dev>
+References: <208003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207687#issuecomment-1369667588
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208003
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m911t Did you build Bottles with
-```bash
-nix-build -A bottles https://github.com/NixOS/nixpkgs/archive/pull/207687/head.tar.gz
-```
-and launched it with the path returned? (`/nix/store/1zd5figf0v0mw7gkaa2hsgl8zc804cnw-bottles/bin/bottles`)
+Merged into master as 9b00cee4408d6935f0df582fb98a4e83afb887f5.
