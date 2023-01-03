@@ -1,43 +1,46 @@
-From: "Yann B" <ybycode@gmail.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age-plugin-yubikey: 0.3.0 -> 0.3.2
-Date: Tue, 03 Jan 2023 15:50:08 +0000
-Message-ID: <208891.patch.7456989727b8@nixpkgs.nixlore.dev>
-In-Reply-To: <208891@nixpkgs.nixlore.dev>
-References: <208891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
+Date: Tue, 03 Jan 2023 15:50:49 +0000
+Message-ID: <208793.rc1060715392@nixpkgs.nixlore.dev>
+In-Reply-To: <208793.rc1060189400@nixpkgs.nixlore.dev>
+References: <208793@nixpkgs.nixlore.dev> <208793.rc1060189400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208891/commits/7456989727b84dcd3b8e0a76cb5e464cbbbcbc68
-X-GitHub-Login: ybycode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1060715392
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/str4d/age-plugin-yubikey/releases/tag/v0.3.2
----
- pkgs/tools/security/age-plugin-yubikey/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+> @@ -2,7 +2,7 @@
+>  , licenseAccepted ? false
+>  }:
+>  
+> -{ toolsVersion ? "26.1.1"
+> +{ cmdLineToolsVersion ? "8.0"
+>  , platformToolsVersion ? "33.0.3"
+>  , buildToolsVersions ? [ "33.0.1" ]
+>  , includeEmulator ? false
 
-diff --git a/pkgs/tools/security/age-plugin-yubikey/default.nix b/pkgs/tools/security/age-plugin-yubikey/default.nix
-index 1ca20e13828e..67c850eba4ae 100644
---- a/pkgs/tools/security/age-plugin-yubikey/default.nix
-+++ b/pkgs/tools/security/age-plugin-yubikey/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "age-plugin-yubikey";
--  version = "0.3.0";
-+  version = "0.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "str4d";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KXqicTZ9GZlNj1AH3tMmOrC8zjXoEnqo4JJJTBdiI4E=";
-+    sha256 = "sha256-x4J8lE4Peenu3I7bZ3yoLpyukkMHD2re63GCni0cfnI=";
-   };
- 
--  cargoSha256 = "sha256-m/v4E7KHyLIWZHX0TKpqwBVDDwLjhYpOjYMrKEtx6/4=";
-+  cargoSha256 = "sha256-Qp7AXy044G17FxR2sopN00cgX91A8TAydrwvJrAfhns=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ pkg-config ];
- 
+Also I just noticed
+```xml
+  <remotePackage obsolete="true" path="tools">
+    <!--Generated from:ab bid:4333796 branch:git_studio-sdk-release-->
+    <type-details xsi:type="generic:genericDetailsType"/>
+    <revision>
+      <major>26</major>
+      <minor>1</minor>
+      <micro>1</micro>
+    </revision>
+    <display-name>Android SDK Tools</display-name>
+    <uses-license ref="android-sdk-license"/>
+    <dependencies>
+      <dependency path="patcher;v4"/>
+      <dependency path="emulator"/>
+      <dependency path="platform-tools">
+        <min-revision>
+          <major>20</major>
+        </min-revision>
+```
+which means `tools` is depending on the `patcher`, `emulator`, and `platform-tools`. Let me create a commit to make them visible to the `tools`.
