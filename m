@@ -1,17 +1,27 @@
-From: "jcdickinson" <jcdickinson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_7.0: 7.0.100 -> 7.0.101
-Date: Tue, 03 Jan 2023 22:07:07 +0000
-Message-ID: <206768.c1370273629@nixpkgs.nixlore.dev>
-In-Reply-To: <206768@nixpkgs.nixlore.dev>
-References: <206768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yutto: 2.0.0b16 -> 2.0.0b17
+Date: Tue, 03 Jan 2023 22:13:17 +0000
+Message-ID: <206987.rc1060997287@nixpkgs.nixlore.dev>
+In-Reply-To: <206987.patch.5fbb537c99e2@nixpkgs.nixlore.dev>
+References: <206987@nixpkgs.nixlore.dev> <206987.patch.5fbb537c99e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206768#issuecomment-1370273629
-X-GitHub-Login: jcdickinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206987#discussion_r1060997287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This remediates a vulnerability. It's pretty frightening that this has gone without review for 2 weeks.
+> diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
+> @@ -7,14 +7,18 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-kgoQUX2l5YENEozcnfluwvcAO1ZSxlfHPVIa9ABW6IU=";
+> +    sha256 = "sha256-P7K3bt8MXD6HoJ7duQ9lG99yj0lVwn9SqEEC/TUudK4=";
+>    };
+>  
+> +  postPatch = ''
+> +    sed -i -e 's/4.21.9/4.21.8/' setup.py
 
-https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2022-41089
+Please add more context what is being substituted
