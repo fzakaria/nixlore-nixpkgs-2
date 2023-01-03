@@ -1,15 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_3.1: 3.1.425 -> 3.1.426
-Date: Tue, 03 Jan 2023 22:25:11 +0000
-Message-ID: <206765.c1370286565@nixpkgs.nixlore.dev>
-In-Reply-To: <206765@nixpkgs.nixlore.dev>
-References: <206765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hotspot: 1.3.0 -> 1.4.0
+Date: Tue, 03 Jan 2023 22:34:59 +0000
+Message-ID: <206639.c1370293372@nixpkgs.nixlore.dev>
+In-Reply-To: <206639@nixpkgs.nixlore.dev>
+References: <206639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206765#issuecomment-1370286565
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206639#issuecomment-1370293372
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains a fix for CVE-2022-41089. See https://github.com/dotnet/core/blob/main/release-notes/3.1/3.1.32/3.1.32.md
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1654
