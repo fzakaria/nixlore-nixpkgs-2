@@ -1,25 +1,41 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/activation-script: add option to diff system on user activation
-Date: Tue, 03 Jan 2023 19:49:55 +0000
-Message-ID: <208902.rc1060906162@nixpkgs.nixlore.dev>
-In-Reply-To: <208902.rc1060844851@nixpkgs.nixlore.dev>
-References: <208902@nixpkgs.nixlore.dev> <208902.rc1060844851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zcash: 5.3.0 -> 5.3.2
+Date: Tue, 03 Jan 2023 19:58:01 +0000
+Message-ID: <208921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208902#discussion_r1060906162
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208921
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-> @@ -200,6 +206,11 @@ in
->    config = {
->      system.activationScripts.stdio = ""; # obsolete
->  
-> +    system.activationScripts.diff = lib.mkIf config.system.showSystemDiffOnRebuild ''
-> +      if [[ -e /run/current-system ]]; then
+###### Description of changes
 
-I do not like pollution of the activation script phases. The point of the activation script is to activate a system derivation as atomically as possible. Too many phases are not good because they hurt atomicity (if a phase fails, there's nothing that rolls back previous phases unless you activate a previous generation), so they should be kept as small and atomic as possible. Dependencies between phases exist because certain things need to be set up before others, it's not really intended to be used by end users. In fact I think we already have too many builtin activation phases, a lot of them could be done using systemd units instead (with their obvious advantages).
+[Release notes](https://github.com/zcash/zcash/releases/tag/v5.3.2).
 
-While I can't see a critical issue with just a `diff` in an activation phase, I don't think the right place for it being written in Perl is a good justification for not putting it there. I'd be totally on board with rewriting `switch-to-configuration.pl` in e.g. Python btw.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208921
+base-commit: 7686cc8166b191dbba88237a8efe6909d6715920
