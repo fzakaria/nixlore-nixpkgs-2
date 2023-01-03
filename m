@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "qianlei90" <qianlei90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: add many `knownVulnerabilities`
-Date: Mon, 02 Jan 2023 22:47:45 +0000
-Message-ID: <205860.c1369253580@nixpkgs.nixlore.dev>
-In-Reply-To: <205860@nixpkgs.nixlore.dev>
-References: <205860@nixpkgs.nixlore.dev>
+Subject: Re: ncdu 2.2.1 on darwin in 22.11 channel
+Date: Tue, 03 Jan 2023 02:53:10 +0000
+Message-ID: <205713.c1369343502@nixpkgs.nixlore.dev>
+In-Reply-To: <205713@nixpkgs.nixlore.dev>
+References: <205713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205860#issuecomment-1369253580
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205713#issuecomment-1369343502
+X-GitHub-Login: qianlei90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #208823 for `release-22.11`.
+ncdu is still broken in 22.11 on darwin
