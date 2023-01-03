@@ -1,51 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convenient-test-manager: init at 1.2.1
-Date: Tue, 03 Jan 2023 21:59:51 +0000
-Message-ID: <208778.rc1060989582@nixpkgs.nixlore.dev>
-In-Reply-To: <208778.patch.1bfe5dcdc92a@nixpkgs.nixlore.dev>
-References: <208778@nixpkgs.nixlore.dev> <208778.patch.1bfe5dcdc92a@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
+Date: Tue, 03 Jan 2023 22:00:27 +0000
+Message-ID: <208939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208778#discussion_r1060989582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/convenient_test_manager/default.nix b/pkgs/development/tools/convenient_test_manager/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  vendorHash = "sha256-0VZizwFlUfvrXLMn5iya2UMLcHhn5GtKaj2zekhqPS0=";
-> +  sourceRoot = "source/packages/convenient_test_manager";
-> +  postBuild = ''
-> +    mkdir -p $out/share/applications
-> +    cp $desktopItem/share/applications/*.desktop $out/share/applications
-> +    substituteInPlace $out/share/applications/*.desktop --subst-var out'';
-> +  buildInputs = [ libvlc ];
+###### Description of changes
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "fzyzcjy";
-    repo = "flutter_convenient_test";
-    rev = "v${version}";
-    sha256 = "sha256-f0+nATpBAd+3ELRq7dfKi9HCawgF3LAAs0UqYjnKCPw=";
-  };
+Adds the "Orange Data Mining" application and all its dependencies as Python modules.
+This closes issue #208574. More information about the application can be found in the issue's description.
 
-  desktopItem = makeDesktopItem {
-    name = pname;
-    exec = "${placeholder "out"}/bin/convenient_test_manager";
-    icon = "convenient_test_manager";
-    desktopName = "Convenient Test Manager";
-    genericName = "Flutter test runner";
-    categories = [ "Development" ];
-  };
+###### Things done
 
-  vendorHash = "sha256-0VZizwFlUfvrXLMn5iya2UMLcHhn5GtKaj2zekhqPS0=";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  nativeBuildInputs = [ copyDesktopItems ];
-
-  buildInputs = [ libvlc ];
-
-  sourceRoot = "source/packages/convenient_test_manager";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208939
+base-commit: 49ec005f4d89291e09740bbcb032b9b35179718a
