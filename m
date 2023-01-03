@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termpdfpy: 2019-10-03 -> 2022-03-28
-Date: Tue, 03 Jan 2023 00:23:23 +0000
-Message-ID: <208613.merged.1672705403@nixpkgs.nixlore.dev>
-In-Reply-To: <208613@nixpkgs.nixlore.dev>
-References: <208613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc-toolkit: 0.1.5 -> 0.2.1
+Date: Tue, 03 Jan 2023 00:24:07 +0000
+Message-ID: <208828.c1369289911@nixpkgs.nixlore.dev>
+In-Reply-To: <208828@nixpkgs.nixlore.dev>
+References: <208828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208613
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208828#issuecomment-1369289911
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e18beea4959bdd0439f70fc51522b9b8932e31f.
+Unfortunately it appears that `pipewire` does not compile with these changes.
+
+Cc @ribosomerocker
