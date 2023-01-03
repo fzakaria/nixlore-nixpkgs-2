@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
-Date: Tue, 03 Jan 2023 16:28:58 +0000
-Message-ID: <205878.c1369972155@nixpkgs.nixlore.dev>
-In-Reply-To: <205878@nixpkgs.nixlore.dev>
-References: <205878@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2023 16:46:24 +0000
+Message-ID: <205878.rc1060766264@nixpkgs.nixlore.dev>
+In-Reply-To: <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
+References: <205878@nixpkgs.nixlore.dev> <205878.patch.105c76e711cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#issuecomment-1369972155
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#discussion_r1060766264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/screed/default.nix b/pkgs/development/python-modules/screed/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  disabled = pythonOlder "3.8";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-TDxF6AePMFY7areAJ9/++HSrEgdiWj7rVf8TooJthCY=";
+> +  };
+> +
+> +  buildInputs = [ setuptools-scm ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/769
+```suggestion
+  nativeBuildInputs = [ setuptools-scm ];
+```
