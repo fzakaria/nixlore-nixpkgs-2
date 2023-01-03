@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shadowsocks-rust: 1.14.3 -> 1.15.1
-Date: Tue, 03 Jan 2023 14:36:25 +0000
-Message-ID: <206876.merged.1672756585@nixpkgs.nixlore.dev>
-In-Reply-To: <206876@nixpkgs.nixlore.dev>
-References: <206876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waydroid: 1.3.3 -> 1.3.4
+Date: Tue, 03 Jan 2023 16:42:43 +0000
+Message-ID: <206833.rc1060762940@nixpkgs.nixlore.dev>
+In-Reply-To: <206833.patch.791c45adacf5@nixpkgs.nixlore.dev>
+References: <206833@nixpkgs.nixlore.dev> <206833.patch.791c45adacf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206876
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206833#discussion_r1060762940
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb6bb541a602633963dd370b377d329f641c42ec.
+> diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+> @@ -49,6 +50,7 @@ python3Packages.buildPythonApplication rec {
+>        python3Packages.gbinder-python
+>        python3Packages.pygobject3
+>        python3Packages.pyclip
+> +      bash
+
+```suggestion
+```
+nixos always has a /bin/sh
