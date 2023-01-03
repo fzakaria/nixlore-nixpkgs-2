@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Alexnortung" <Alexnortung@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quadprog: init at 0.1.11
-Date: Tue, 03 Jan 2023 08:04:39 +0000
-Message-ID: <206316.c1369480751@nixpkgs.nixlore.dev>
-In-Reply-To: <206316@nixpkgs.nixlore.dev>
-References: <206316@nixpkgs.nixlore.dev>
+Subject: Re: vimPlugins.copilot-cmp
+Date: Tue, 03 Jan 2023 08:45:29 +0000
+Message-ID: <206236.c1369509328@nixpkgs.nixlore.dev>
+In-Reply-To: <206236@nixpkgs.nixlore.dev>
+References: <206236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206316#issuecomment-1369480751
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206236#issuecomment-1369509328
+X-GitHub-Login: Alexnortung
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1651
+This is actually not the same plugin
+https://github.com/zbirenbaum/copilot-cmp
+and
+https://github.com/hrsh7th/cmp-copilot/
