@@ -1,59 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Vincent Laporte" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_ocamlPackages.biniou:_1.2.1_=E2=86=92_1.2.2?=
-Date: Tue, 03 Jan 2023 07:13:13 +0000
-Message-ID: <208852.patch.ae60ec0f3e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update pkgs/development/ocaml-modules/biniou/default.nix
+Date: Tue, 03 Jan 2023 07:13:14 +0000
+Message-ID: <208852.patch.0a390d47c67f@nixpkgs.nixlore.dev>
 In-Reply-To: <208852@nixpkgs.nixlore.dev>
 References: <208852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208852/commits/ae60ec0f3e73a625a7602bbf4846706d8cedec12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208852/commits/0a390d47c67f06d9dee50c711c95f19595699351
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Et7f3 <cadeaudeelie@gmail.com>
 ---
- .../ocaml-modules/biniou/default.nix          | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/development/ocaml-modules/biniou/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/ocaml-modules/biniou/default.nix b/pkgs/development/ocaml-modules/biniou/default.nix
-index ff3b87699356..0304d4bee35b 100644
+index 0304d4bee35b..1bc585191fa1 100644
 --- a/pkgs/development/ocaml-modules/biniou/default.nix
 +++ b/pkgs/development/ocaml-modules/biniou/default.nix
-@@ -1,29 +1,21 @@
--{ lib, fetchFromGitHub, buildDunePackage, easy-format }:
-+{ lib, fetchurl, buildDunePackage, camlp-streams, easy-format }:
+@@ -5,7 +5,7 @@ buildDunePackage rec {
+   version = "1.2.2";
  
- buildDunePackage rec {
-   pname = "biniou";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
--  useDune2 = true;
--
--  src = fetchFromGitHub {
--    owner = "ocaml-community";
--    repo = pname;
--    rev = version;
--    sha256 = "0x2kiy809n1j0yf32l7hj102y628jp5jdrkbi3z7ld8jq04h1790";
-+  src = fetchurl {
-+    url = "https://github.com/mjambon/biniou/releases/download/${version}/biniou-${version}.tbz";
-+    hash = "sha256-i/P/F80Oyy1rbR2UywjvCJ1Eyu+W6brmvmg51Cj6MY8=";
+   src = fetchurl {
+-    url = "https://github.com/mjambon/biniou/releases/download/${version}/biniou-${version}.tbz";
++    url = "https://github.com/ocaml-community/biniou/releases/download/${version}/biniou-${version}.tbz"
+     hash = "sha256-i/P/F80Oyy1rbR2UywjvCJ1Eyu+W6brmvmg51Cj6MY8=";
    };
  
--  propagatedBuildInputs = [ easy-format ];
-+  propagatedBuildInputs = [ camlp-streams easy-format ];
- 
-   strictDeps = true;
- 
--  postPatch = ''
--   patchShebangs .
--  '';
--
-   meta = {
-     description = "Binary data format designed for speed, safety, ease of use and backward compatibility as protocols evolve";
--    inherit (src.meta) homepage;
-+    homepage = "https://github.com/ocaml-community/biniou";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.vbgl ];
-     mainProgram = "bdump";
