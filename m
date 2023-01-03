@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamescope: 3.11.39 -> 3.11.48
-Date: Sun, 01 Jan 2023 13:38:53 +0000
-Message-ID: <199886.closed.1672580333@nixpkgs.nixlore.dev>
-In-Reply-To: <199886@nixpkgs.nixlore.dev>
-References: <199886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
+Date: Tue, 03 Jan 2023 01:55:51 +0000
+Message-ID: <199965.c1369319134@nixpkgs.nixlore.dev>
+In-Reply-To: <199965@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199886
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#issuecomment-1369319134
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'll merge this in 24hrs.
