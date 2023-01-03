@@ -1,26 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord (ordinary) with openasar doesn't work
-Date: Tue, 03 Jan 2023 19:24:25 +0000
-Message-ID: <208749.c1370141941@nixpkgs.nixlore.dev>
-In-Reply-To: <208749@nixpkgs.nixlore.dev>
-References: <208749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gnirehtet: patch for recent rust versions
+Date: Tue, 03 Jan 2023 19:26:56 +0000
+Message-ID: <208920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208749#issuecomment-1370141941
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208920
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'm not sure if it's a Nix problem, it might just be that Discord updated and changed things which separately broke OpenAsar.
-> 
-> I'm sure it is
+Bot-based backport to `release-22.11`, triggered by a label in #207990.
 
-then have you confirmed that it does not replicate with https://github.com/GooseMod/OpenAsar/wiki/Install-Guide ?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-
-does discord_desktop_core contain these 3 files?
-```
-$ ls .config/discord/0.0.22/modules/discord_desktop_core
-core.asar  index.js  package.json
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208920
+base-commit: bd054e9c99708cbbce61e982c5f8e2d67834408b
