@@ -1,15 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.builder: auto-login as the `builder` user
-Date: Tue, 03 Jan 2023 06:06:01 +0000
-Message-ID: <208772.c1369422691@nixpkgs.nixlore.dev>
-In-Reply-To: <208772@nixpkgs.nixlore.dev>
-References: <208772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] borgmatic: expose backup frequency interval
+Date: Tue, 03 Jan 2023 06:16:26 +0000
+Message-ID: <208841.r1234123627@nixpkgs.nixlore.dev>
+In-Reply-To: <208841@nixpkgs.nixlore.dev>
+References: <208841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208772#issuecomment-1369422691
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208841#pullrequestreview-1234123627
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, just want to quickly sanity check it; can do so in ~18 hours, if you don't mind waiting. Thanks again!
+Approved.
+
+LGTM
+
+Reviewed-by: imlonghao <imlonghao@users.noreply.github.com>
