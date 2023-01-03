@@ -1,17 +1,17 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ephemeral rootfs setup: root user doesn't get password set
-Date: Tue, 03 Jan 2023 17:13:57 +0000
-Message-ID: <208766.c1370023319@nixpkgs.nixlore.dev>
-In-Reply-To: <208766@nixpkgs.nixlore.dev>
-References: <208766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shim: init at 15.7
+Date: Tue, 03 Jan 2023 17:14:40 +0000
+Message-ID: <208808.c1370024095@nixpkgs.nixlore.dev>
+In-Reply-To: <208808@nixpkgs.nixlore.dev>
+References: <208808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208766#issuecomment-1370023319
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208808#issuecomment-1370024095
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm assuming you do not have an ephemeral rootfs then @tejing1?
+I can't just throw a VM test like that. I'd need to mock the UEFI keyring, inject that in the edk2's db from outside of qemu, and then sign the shim with that mock keyring.
 
-That's the funny thing, I *do*.
+I already have a test doing just that, but I need to clean things up, and upstream them piece by piece.
