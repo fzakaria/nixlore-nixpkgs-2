@@ -1,15 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.compiler.ghcHEAD: get JS backend to work
-Date: Tue, 03 Jan 2023 16:11:57 +0000
-Message-ID: <208879.c1369952806@nixpkgs.nixlore.dev>
-In-Reply-To: <208879@nixpkgs.nixlore.dev>
-References: <208879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: use ffmpeg_5
+Date: Tue, 03 Jan 2023 16:13:18 +0000
+Message-ID: <208889.rc1060735936@nixpkgs.nixlore.dev>
+In-Reply-To: <208889.rc1060693147@nixpkgs.nixlore.dev>
+References: <208889@nixpkgs.nixlore.dev> <208889.rc1060693147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208879#issuecomment-1369952806
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208889#discussion_r1060735936
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably blocked on #194634, as the JS backend [requires](https://gitlab.haskell.org/ghc/ghc/-/wikis/javascript-backend#js-backend-fails-during-stage1-with-error-symbol-memset-missing-functype) https://github.com/llvm/llvm-project/commit/2368f18eb305ae9d5a4f2110c048e5daf5007992.
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -129,7 +129,7 @@ in stdenv.mkDerivation rec {
+>    ++ lib.optionals waylandSupport [ wayland-scanner ];
+>  
+>    buildInputs = [
+> -    ffmpeg
+> +    ffmpeg_5
+
+https://github.com/NixOS/nixpkgs/issues/204303
+
+I see.
