@@ -1,37 +1,27 @@
-From: "prtzl" <matej.blagsic@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: start app in background
-Date: Tue, 03 Jan 2023 23:05:06 +0000
-Message-ID: <208948.patch.3da1beee6676@nixpkgs.nixlore.dev>
-In-Reply-To: <208948@nixpkgs.nixlore.dev>
-References: <208948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: fix build on darwin
+Date: Tue, 03 Jan 2023 23:09:04 +0000
+Message-ID: <208918.rc1061024514@nixpkgs.nixlore.dev>
+In-Reply-To: <208918.rc1060918365@nixpkgs.nixlore.dev>
+References: <208918@nixpkgs.nixlore.dev> <208918.rc1060918365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208948/commits/3da1beee66760eccdcb74a3277d22c8789c13d53
-X-GitHub-Login: prtzl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208918#discussion_r1061024514
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signal-desktop/generic.nix          | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
+> @@ -21,6 +22,37 @@ stdenv.mkDerivation rec {
+> [...]
+> +      url = "https://github.com/ziglang/zig/commit/304eb54169ad9b6d7fc278807df39ef68e76202f.patch";
+> +      hash = "sha256-PwxyDDUB2P0GYYzASHXVDATx+pydkIpSQQxOomNB+h4=";
+> +    })
+> +  ];
+> +
+> +  postPatch = ''
+> +    for patch in ${toString patches'}; do
+> +      patch -p1 < $patch || true
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index ee1d6b8aed1f..27c546717220 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -155,9 +155,12 @@ stdenv.mkDerivation rec {
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-     )
- 
--    # Fix the desktop link
-+    # Fix the desktop link - start and remain in background
-     substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace "/opt/${dir}/${pname}" $out/bin/${pname}
-+      --replace "/opt/${dir}/${pname}" "$out/bin/${pname} --start-in-tray"
-+    # Fix end of command - redirect stdout to /dev/zero to avoid crash while running in background
-+    substituteInPlace $out/share/applications/signal-desktop.desktop \
-+      --replace "%U" "2> /dev/null > /dev/null %U"
- 
-     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
-     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node"
+I rewrote the derivation, so no more heavy patches involved.
