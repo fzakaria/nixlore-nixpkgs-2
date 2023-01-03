@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.5.20220921 -> 9.7.20221224
-Date: Tue, 03 Jan 2023 14:23:53 +0000
-Message-ID: <206844.merged.1672755833@nixpkgs.nixlore.dev>
-In-Reply-To: <206844@nixpkgs.nixlore.dev>
-References: <206844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shadowsocks-rust: 1.14.3 -> 1.15.1
+Date: Tue, 03 Jan 2023 14:36:25 +0000
+Message-ID: <206876.merged.1672756585@nixpkgs.nixlore.dev>
+In-Reply-To: <206876@nixpkgs.nixlore.dev>
+References: <206876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206844
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206876
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 3665c429d349fbda46b0651e554cca8434452748.
+Merged into master as bb6bb541a602633963dd370b377d329f641c42ec.
