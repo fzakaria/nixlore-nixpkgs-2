@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] aqbanking: 6.5.0 -> 6.5.3
-Date: Sun, 01 Jan 2023 13:40:41 +0000
-Message-ID: <192046.closed.1672580441@nixpkgs.nixlore.dev>
-In-Reply-To: <192046@nixpkgs.nixlore.dev>
-References: <192046@nixpkgs.nixlore.dev>
+Subject: Re: trace that stateVersion is not set, but it is?
+Date: Tue, 03 Jan 2023 09:04:29 +0000
+Message-ID: <191622.c1369527757@nixpkgs.nixlore.dev>
+In-Reply-To: <191622@nixpkgs.nixlore.dev>
+References: <191622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192046
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191622#issuecomment-1369527757
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/trace-that-stateversion-is-not-set-but-it-is/24394/1
