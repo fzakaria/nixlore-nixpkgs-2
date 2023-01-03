@@ -1,15 +1,15 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aseprite-unfree: package outdated
-Date: Tue, 08 Nov 2022 13:48:57 +0000
-Message-ID: <128308.c1307250459@nixpkgs.nixlore.dev>
-In-Reply-To: <128308@nixpkgs.nixlore.dev>
-References: <128308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add easystroke to available packages
+Date: Tue, 03 Jan 2023 18:03:54 +0000
+Message-ID: <128513.closed.1672769034@nixpkgs.nixlore.dev>
+In-Reply-To: <128513@nixpkgs.nixlore.dev>
+References: <128513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128308#issuecomment-1307250459
-X-GitHub-Login: kyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128513
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened PR #200202 that will fix this
+Closed without merging.
