@@ -1,25 +1,20 @@
-From: "WesleyAC" <WesleyAC@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Our Paint
-Date: Tue, 03 Jan 2023 22:08:28 +0000
-Message-ID: <208940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] brave: 1.46.133 -> 1.46.144
+Date: Tue, 03 Jan 2023 22:08:52 +0000
+Message-ID: <208941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208940
-X-GitHub-Login: WesleyAC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208941
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-22.11`, triggered by a label in #206145.
 
-> Our Paint is a featureless but programmable painting program.
-
-**Metadata**
-
-* homepage URL: https://www.wellobserve.com/index.php?post=20221222155743
-* source URL: https://www.wellobserve.com/Files/OurPaint/Releases/OurPaint_src_v0.1.tar.gz
-* license: GPLv3
-* platforms: linux
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208940
+GitHub: https://github.com/NixOS/nixpkgs/pull/208941
+base-commit: a9eedea7232f5d00f0aca7267efb69a54da1b8a1
