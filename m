@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.angr: 9.2.31 -> 9.2.32
-Date: Tue, 03 Jan 2023 21:22:35 +0000
-Message-ID: <208931.patch.93950305aa3d@nixpkgs.nixlore.dev>
-In-Reply-To: <208931@nixpkgs.nixlore.dev>
-References: <208931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nocturne: init at unstable-2022-10-15
+Date: Tue, 03 Jan 2023 21:28:28 +0000
+Message-ID: <208847.rc1060969662@nixpkgs.nixlore.dev>
+In-Reply-To: <208847.rc1060347500@nixpkgs.nixlore.dev>
+References: <208847@nixpkgs.nixlore.dev> <208847.rc1060347500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208931/commits/93950305aa3dbaa77b739e2efc8e3bf807365b42
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208847#discussion_r1060969662
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/nocturne/default.nix b/pkgs/development/python-modules/nocturne/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, PyVirtualDisplay
+> +, sfml
+> +, substituteAll
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "nocturne";
+> +  version = "unstable-2023-01-02";
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index 82355e75be92..0646d10a1373 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "angr";
--  version = "9.2.31";
-+  version = "9.2.32";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-i7kIHDg1iCtEeigS2+4MTS2fmUYYEbruL7q0s1skR9k=";
-+    hash = "sha256-nyFEyOo4qtkyjAmkOV0JEOKAKWJKwjRrywKqP2yoJ54=";
-   };
- 
-   propagatedBuildInputs = [
+good point!
