@@ -1,59 +1,41 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "1sixth" <1sixth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixpkgs release: explicitly add aarch64-darwin blockers
-Date: Tue, 03 Jan 2023 15:19:55 +0000
-Message-ID: <208888.patch.373fd0a51b73@nixpkgs.nixlore.dev>
-In-Reply-To: <208888@nixpkgs.nixlore.dev>
-References: <208888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: use ffmpeg_5
+Date: Tue, 03 Jan 2023 15:20:03 +0000
+Message-ID: <208889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208888/commits/373fd0a51b735803e591268cb7f5d42c6149173e
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208889
+X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 702c51c3632e..3fcf536ba0bc 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -161,6 +161,36 @@ let
-               jobs.tests.macOSSierraShared.x86_64-darwin
-               jobs.tests.patch-shebangs.x86_64-darwin
-               */
-+            ]
-+            ++ lib.optionals supportDarwin.aarch64 [
-+              jobs.stdenv.aarch64-darwin
-+              jobs.cargo.aarch64-darwin
-+              jobs.cachix.aarch64-darwin
-+              jobs.go.aarch64-darwin
-+              jobs.python3.aarch64-darwin
-+              jobs.nixpkgs-review.aarch64-darwin
-+              jobs.nix.aarch64-darwin
-+              jobs.nix-info.aarch64-darwin
-+              jobs.nix-info-tested.aarch64-darwin
-+              jobs.git.aarch64-darwin
-+              jobs.mariadb.aarch64-darwin
-+              jobs.vim.aarch64-darwin
-+              jobs.inkscape.aarch64-darwin
-+              jobs.qt5.qtmultimedia.aarch64-darwin
-+              /*
-+              jobs.tests.cc-wrapper.x86_64-darwin
-+              jobs.tests.cc-wrapper-gcc7.x86_64-darwin
-+              # jobs.tests.cc-wrapper-gcc8.x86_64-darwin
-+              jobs.tests.cc-wrapper-clang.x86_64-darwin
-+              jobs.tests.cc-wrapper-libcxx.x86_64-darwin
-+              jobs.tests.cc-wrapper-clang-5.x86_64-darwin
-+              jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
-+              jobs.tests.cc-wrapper-clang-6.x86_64-darwin
-+              jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
-+              jobs.tests.stdenv-inputs.x86_64-darwin
-+              jobs.tests.macOSSierraShared.x86_64-darwin
-+              jobs.tests.patch-shebangs.x86_64-darwin
-+              */
-             ];
-         };
- 
+This enables mpv to play Dolby Vision videos properly. More details can be found at <https://github.com/mpv-player/mpv/issues/7326>.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208889
+base-commit: 298add347c2bbce14020fcb54051f517c391196b
