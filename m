@@ -1,27 +1,34 @@
-From: "tripleo1" <tripleo1@users.noreply.github.com>
+From: "TheNeikos" <TheNeikos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fernflower
-Date: Tue, 03 Jan 2023 14:18:00 +0000
-Message-ID: <208672.c1369820370@nixpkgs.nixlore.dev>
-In-Reply-To: <208672@nixpkgs.nixlore.dev>
-References: <208672@nixpkgs.nixlore.dev>
+Subject: ldtk is out of date, latest is 1.2.1
+Date: Tue, 03 Jan 2023 14:26:18 +0000
+Message-ID: <208880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208672#issuecomment-1369820370
-X-GitHub-Login: tripleo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208880
+X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/totoroot/nixpkgs/blob/init/fernflower-unstable-2022-12-30/pkgs/tools/security/fernflower/default.nix
+###### Checklist
 
-Why is this not in development/java/<something> ??
-```sh
-$ JAVA_HOME=~/.jdks/semeru-17.0.5/ ./gradlew jar
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-BUILD SUCCESSFUL in 27s
-2 actionable tasks: 2 executed
-```
-```sh
-JAVA_HOME=~/.jdks/semeru-17.0.5/ ./gradlew jar
-```
-I think it needs Java 17 to compile, failed with 11.  Also is gradle a supported build system?
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 1.1.3
+desired version: 1.2.1
+
+###### Notify maintainers
+
+maintainers: [Felix Schröter](https://github.com/felschr) <[dev@felschr.com](mailto:dev@felschr.com)> @felschr
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208880
