@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: add `buildGems` to passthru
-Date: Tue, 03 Jan 2023 14:21:17 +0000
-Message-ID: <205337.merged.1672755677@nixpkgs.nixlore.dev>
-In-Reply-To: <205337@nixpkgs.nixlore.dev>
-References: <205337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] russ: init at unstable-2022-11-19
+Date: Tue, 03 Jan 2023 16:28:58 +0000
+Message-ID: <205478.c1369972142@nixpkgs.nixlore.dev>
+In-Reply-To: <205478@nixpkgs.nixlore.dev>
+References: <205478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205337
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205478#issuecomment-1369972142
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5a38863e4a0fd1c53754b9b2a89bb36ae635f0b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/769
