@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] karmor: init at 0.11.1
-Date: Tue, 03 Jan 2023 15:53:22 +0000
-Message-ID: <207794.c1369930917@nixpkgs.nixlore.dev>
-In-Reply-To: <207794@nixpkgs.nixlore.dev>
-References: <207794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepgit: init at 4.3
+Date: Tue, 03 Jan 2023 17:00:52 +0000
+Message-ID: <207812.rc1060779098@nixpkgs.nixlore.dev>
+In-Reply-To: <207812.patch.7724ff072135@nixpkgs.nixlore.dev>
+References: <207812@nixpkgs.nixlore.dev> <207812.patch.7724ff072135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207794#issuecomment-1369930917
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207812#discussion_r1060779098
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/version-management/deepgit/default.nix b/pkgs/applications/version-management/deepgit/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    homepage = "https://www.syntevo.com/deepgit";
+> +    changelog = "https://www.syntevo.com/deepgit/changelog.txt";
+> +    license = {
+> +      fullName = "License Agreement";
+> +      url = "${src}/license.html";
+> +      free = false;
+> +      redistributable = false;
+> +    };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1653
+I don't see the point of encoding this in such detail.
+```suggestion
+    license = licenses.unfree;
+```
