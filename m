@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-arango: 7.5.3 -> 7.5.4
-Date: Tue, 03 Jan 2023 14:12:25 +0000
-Message-ID: <208581.merged.1672755145@nixpkgs.nixlore.dev>
-In-Reply-To: <208581@nixpkgs.nixlore.dev>
-References: <208581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/stage-1: fix `modprobe` in initial ramdisk on systems w/glibc-2.34"
+Date: Tue, 03 Jan 2023 14:13:23 +0000
+Message-ID: <208803.c1369815209@nixpkgs.nixlore.dev>
+In-Reply-To: <208803@nixpkgs.nixlore.dev>
+References: <208803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208581
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208803#issuecomment-1369815209
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6786f7e93584435d2e5991edd74584dd91a5a5f6.
+@ofborg test simple installer.simple
