@@ -1,80 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] etebase-server: add changelog to meta
-Date: Tue, 03 Jan 2023 20:34:12 +0000
-Message-ID: <208927.patch.81af5f82eb56@nixpkgs.nixlore.dev>
-In-Reply-To: <208927@nixpkgs.nixlore.dev>
-References: <208927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove outdated multiple versions of Qt stuff
+Date: Tue, 03 Jan 2023 20:36:39 +0000
+Message-ID: <208867.rc1060936381@nixpkgs.nixlore.dev>
+In-Reply-To: <208867.patch.bf5a65096c94@nixpkgs.nixlore.dev>
+References: <208867@nixpkgs.nixlore.dev> <208867.patch.bf5a65096c94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208927/commits/81af5f82eb56ea51dbc31106d023600377611c14
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208867#discussion_r1060936381
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etebase/default.nix | 33 +++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -2,14 +2,9 @@
+> [...]
+>  
+> -1.  There are usually multiple supported versions of Qt in Nixpkgs.
+> -    All of a package's dependencies must be built with the same version of Qt.
+> -    This is similar to the version constraints imposed on interpreted languages like Python.
+> -2.  Qt makes extensive use of runtime dependency detection.
+> -    Runtime dependencies are made into build dependencies through wrappers.
+> +However, Qt makes extensive use of runtime dependency detection.
+> +In nixpkgs, those runtime dependencies are made into build dependencies through wrappers.
 
-diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-index 6f38b3f43e48..079b87fe9a73 100644
---- a/pkgs/servers/etebase/default.nix
-+++ b/pkgs/servers/etebase/default.nix
-@@ -1,7 +1,18 @@
--{ lib, fetchFromGitHub, buildPythonPackage, aiofiles, django_3
--, fastapi, msgpack, pynacl, redis, typing-extensions
--, withLdap ? true, python-ldap
--, withPostgres ? true, psycopg2 }:
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, aiofiles
-+, django_3
-+, fastapi
-+, msgpack
-+, pynacl
-+, redis
-+, typing-extensions
-+, withLdap ? true
-+, python-ldap
-+, withPostgres ? true
-+, psycopg2
-+}:
- 
- buildPythonPackage rec {
-   pname = "etebase-server";
-@@ -11,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "server";
--    rev = version;
--    sha256 = "sha256-+MSNX+CFmIQII+SFjM2TQKCgRMOTdsOIVAP8ur4WjQY=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-+MSNX+CFmIQII+SFjM2TQKCgRMOTdsOIVAP8ur4WjQY=";
-   };
- 
-   patches = [ ./secret.patch ];
-@@ -25,8 +36,11 @@ buildPythonPackage rec {
-     pynacl
-     redis
-     typing-extensions
--  ] ++ lib.optional withLdap python-ldap
--    ++ lib.optional withPostgres psycopg2;
-+  ] ++ lib.optional withLdap [
-+    python-ldap
-+  ] ++ lib.optional withPostgres [
-+    psycopg2
-+  ];
- 
-   installPhase = ''
-     mkdir -p $out/bin $out/lib
-@@ -38,7 +52,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/etesync/server";
--    description = "An Etebase (EteSync 2.0) server so you can run your own.";
-+    description = "An Etebase (EteSync 2.0) server so you can run your own";
-+    changelog = "https://github.com/etesync/server/blob/${version}/ChangeLog.md";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ felschr ];
-   };
+If I didn't know already, I would think *made into build dependencies* here means that the build will error out when runtime dependencies are missing during build-time.
+
+Is there a way we can rephrase and signal correctly that this is adds *tracking* for runtime dependencies at build-time?
