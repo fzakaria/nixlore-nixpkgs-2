@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.63 -> 0.3.63
-Date: Tue, 03 Jan 2023 17:41:40 +0000
-Message-ID: <207895.merged.1672767700@nixpkgs.nixlore.dev>
-In-Reply-To: <207895@nixpkgs.nixlore.dev>
-References: <207895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepgit: init at 4.3
+Date: Tue, 03 Jan 2023 18:00:34 +0000
+Message-ID: <207812.merged.1672768834@nixpkgs.nixlore.dev>
+In-Reply-To: <207812@nixpkgs.nixlore.dev>
+References: <207812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207895
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207812
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f8f2be7bc41ea4eae5bae8a621940d4641cd00.
+Merged into master as a09abe0b4396394eb88428d176eca9f67de8ddf6.
