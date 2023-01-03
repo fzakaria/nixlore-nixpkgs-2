@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dhcpcd: enable sandboxing options
-Date: Tue, 03 Jan 2023 17:59:53 +0000
-Message-ID: <208780.rc1060827442@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2023 18:02:10 +0000
+Message-ID: <208780.rc1060829231@nixpkgs.nixlore.dev>
 In-Reply-To: <208780.rc1060820887@nixpkgs.nixlore.dev>
 References: <208780@nixpkgs.nixlore.dev> <208780.rc1060820887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#discussion_r1060827442
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#discussion_r1060829231
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ProtectClock = true;
 > +            ProtectKernelTunables = false;
 
-When `ProtectKernelTunables` is active, there is an error in the `dhcpcd` log:
-```
-dhcpcd[14944]: ipv6nd_applyra: Read-only file system
-```
+It would be nice if we had a better method than trial-and-error for determining which hardening settings are okay to enable. Has nobody hardened dhcpcd before?
