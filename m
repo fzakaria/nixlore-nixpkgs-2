@@ -1,27 +1,21 @@
 From: "jdbaldry" <jdbaldry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Tue, 03 Jan 2023 15:37:31 +0000
-Message-ID: <201562.rc1060702885@nixpkgs.nixlore.dev>
-In-Reply-To: <201562.rc1054988332@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev> <201562.rc1054988332@nixpkgs.nixlore.dev>
+Date: Tue, 03 Jan 2023 15:50:29 +0000
+Message-ID: <201562.c1369927492@nixpkgs.nixlore.dev>
+In-Reply-To: <201562@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1060702885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1369927492
 X-GitHub-Login: jdbaldry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/osquery/default.nix b/nixos/modules/services/monitoring/osquery/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +      description = mdDoc ''
-> +        Configuration to be written to the osqueryd JSON configuration file.
-> +        To understand the configuration format, refer to https://osquery.readthedocs.io/en/stable/deployment/configuration/#configuration-components.
-> +      '';
-> +      example = {
-> +        options.utc = false;
-> +      };
-> +      type = types.attrs;
+I've just spent a little while looking into make use of systemd sandboxing and have a question of module design practice.
 
-I'm not sure I understand. I don't have a `with types` that brings `attrs` into scope. Is `with types; attrs` preferred over `types.attrs`?
+The defaults specified for each option are currently set to match the defaults set by the application itself if no alternative is specified.
+
+For NixOS modules, is it generally preferred that we ignore application defaults and provide our own? If it is not generally preferred, is it occasionally preferred for reasons such as security?
+
+Assuming a yes to either of the previous questions, and given the requirement for relative paths for StateDirectory and similar directives, should the module attempt to do anything smart when the user sets these flags to values that are not compatible?
