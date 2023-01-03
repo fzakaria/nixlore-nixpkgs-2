@@ -1,15 +1,15 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] electron: add missing wayland runtimeDependency
-Date: Tue, 03 Jan 2023 13:04:42 +0000
-Message-ID: <208742.c1369744568@nixpkgs.nixlore.dev>
-In-Reply-To: <208742@nixpkgs.nixlore.dev>
-References: <208742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: update sandboxing options
+Date: Tue, 03 Jan 2023 13:04:55 +0000
+Message-ID: <208751.merged.1672751095@nixpkgs.nixlore.dev>
+In-Reply-To: <208751@nixpkgs.nixlore.dev>
+References: <208751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208742#issuecomment-1369744568
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208751
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my part I can confirm having tested this with element-desktop and fixes the missing `libwayland-cursor.so.0` issue for me.
+Merged into master as b943fb24b7bb827677fb7dad0de1562c13db27c5.
