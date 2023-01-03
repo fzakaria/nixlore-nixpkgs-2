@@ -1,15 +1,18 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/stage-1: fix `modprobe` in initial ramdisk on systems w/glibc-2.34"
-Date: Tue, 03 Jan 2023 14:13:23 +0000
-Message-ID: <208803.c1369815209@nixpkgs.nixlore.dev>
-In-Reply-To: <208803@nixpkgs.nixlore.dev>
-References: <208803@nixpkgs.nixlore.dev>
+Subject: haskell.compiler.ghcHEAD: get JS backend to work
+Date: Tue, 03 Jan 2023 14:15:25 +0000
+Message-ID: <208879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208803#issuecomment-1369815209
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208879
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test simple installer.simple
+`ghcHEAD`  (and the to be released GHC 9.6) have a JS backend that will replace `ghcjs`. We should get it to work in order to be able to get rid of the burdensome `ghcjs` 8.10.7. Ideally we can do this via the already existing `pkgsCross.ghcjs` infrastructure, but emscripten is proving to be a little annoying, so it may not be entirely possible.
+
+Upstream [build instructions](https://gitlab.haskell.org/ghc/ghc/-/wikis/javascript-backend).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208879
