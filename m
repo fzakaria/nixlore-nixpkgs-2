@@ -1,17 +1,17 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
-Date: Tue, 03 Jan 2023 16:09:00 +0000
-Message-ID: <206005.r1234774985@nixpkgs.nixlore.dev>
-In-Reply-To: <206005@nixpkgs.nixlore.dev>
-References: <206005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.screed: init at 1.1.1
+Date: Tue, 03 Jan 2023 16:28:58 +0000
+Message-ID: <205878.c1369972155@nixpkgs.nixlore.dev>
+In-Reply-To: <205878@nixpkgs.nixlore.dev>
+References: <205878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206005#pullrequestreview-1234774985
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205878#issuecomment-1369972155
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: willcohen <willcohen@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/769
