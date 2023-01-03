@@ -1,67 +1,41 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git immediately dies on aarch64-darwin
-Date: Tue, 03 Jan 2023 23:25:56 +0000
-Message-ID: <208951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-assume-role: init at 0.3.2
+Date: Tue, 03 Jan 2023 23:31:11 +0000
+Message-ID: <208952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208951
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208952
+X-GitHub-Login: averyvigolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running `git` from nixpkgs master `nix shell github:nixos/nixpkgs/master#git` fails (it is sent signal 9 by the OS)
+###### Description of changes
 
-This appears to be a codesigning issue: (from the system log)
-```
-Termination Reason:    Namespace CODESIGNING, Code 2 
-```
-Forcing nix to build git locally solves the problem: `nix-shell --pure --run "git"` with `default.nix`:
-```nix
-with import <nixpkgs> {}; let
-  git = pkgs.git.overrideAttrs (old: {
-      rebuildMe = true;
-    });
-in
-  mkShell {
-    buildInputs = [git];
-  }
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. be on aarch64-darwin
-2. run git
-3. `zsh: killed     git`
+assume-role is an AWS CLI tool which makes it easy to assume a different AWS role in your terminal session.
 
-### Expected behavior
-git should work
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@NixOS/darwin-maintainers
-@primeos
-@wmertens
-@globin
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.6.0, macOS 12.5.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.12.0`
- - channels(jamie): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nix/path/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/208951
+GitHub: https://github.com/NixOS/nixpkgs/pull/208952
+base-commit: 022f8093322f2d5a291d219f272167003504ba64
