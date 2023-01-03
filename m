@@ -1,39 +1,58 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-bindata: Use buildGoModule
-Date: Tue, 03 Jan 2023 03:32:22 +0000
-Message-ID: <208837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-bindata: Use buildGoModule
+Date: Tue, 03 Jan 2023 03:32:23 +0000
+Message-ID: <208837.patch.4434e57cf7c6@nixpkgs.nixlore.dev>
+In-Reply-To: <208837@nixpkgs.nixlore.dev>
+References: <208837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208837/commits/4434e57cf7c64b25bba9e03b32c818d704d1b389
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208837
-base-commit: 3302bc3ddda5b1f72f7382b259d25856ed763a5e
+ pkgs/development/tools/go-bindata/default.nix | 20 ++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/go-bindata/default.nix b/pkgs/development/tools/go-bindata/default.nix
+index 2f40aed044bf..11f42d81a3e5 100644
+--- a/pkgs/development/tools/go-bindata/default.nix
++++ b/pkgs/development/tools/go-bindata/default.nix
+@@ -1,20 +1,30 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "go-bindata";
+   version = "3.24.0";
+ 
+-  goPackagePath = "github.com/kevinburke/go-bindata";
+-
+   src = fetchFromGitHub {
+     owner = "kevinburke";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-dEfD5oV2nXLVg+a7PlB6LqhEBosG7eTptqKKDWcQAss=";
++    hash = "sha256-dEfD5oV2nXLVg+a7PlB6LqhEBosG7eTptqKKDWcQAss=";
+   };
+ 
++  vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  patches = [
++    # Add go modules support
++    (fetchpatch {
++      url = "https://github.com/kevinburke/go-bindata/commit/b5c6f880d411b9c24a8ae1c8b608ab80cb9aacb4.patch";
++      hash = "sha256-dzzp5p+jdg09oo6jeSlms+MMMDWUXpsescj132MT6D8=";
++    })
++  ];
++
+   subPackages = [ "go-bindata" ];
+ 
++  ldflags = [ "-s" "-w" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/kevinburke/go-bindata";
+     changelog = "https://github.com/kevinburke/go-bindata/blob/v${version}/CHANGELOG.md";
