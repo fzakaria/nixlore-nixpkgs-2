@@ -1,72 +1,50 @@
-From: "williamvds" <william@williamvds.me>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-assume-role: init at 0.3.2
-Date: Tue, 03 Jan 2023 23:31:13 +0000
-Message-ID: <208952.patch.6d8cb115c9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <208952@nixpkgs.nixlore.dev>
-References: <208952@nixpkgs.nixlore.dev>
+Subject: yubioath-flutter cannot capture QR codes
+Date: Tue, 03 Jan 2023 23:38:22 +0000
+Message-ID: <208953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208952/commits/6d8cb115c9b277cbbea826a7661b23a6368a0f3f
-X-GitHub-Login: averyvigolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208953
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aws-assume-role/default.nix | 33 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/admin/aws-assume-role/default.nix
+### Describe the bug
+The yubioath-flutter application fails to read QR codes on the scree.
 
-diff --git a/pkgs/tools/admin/aws-assume-role/default.nix b/pkgs/tools/admin/aws-assume-role/default.nix
-new file mode 100644
-index 000000000000..7a09c8d2571c
---- /dev/null
-+++ b/pkgs/tools/admin/aws-assume-role/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoPackage
-+}:
-+
-+buildGoPackage rec {
-+  pname = "aws-assume-role";
-+  version = "0.3.2";
-+
-+  outputs = [ "out" "doc" ];
-+
-+  goPackagePath = "github.com/remind101/assume-role";
-+
-+  src = fetchFromGitHub {
-+    owner = "remind101";
-+    repo = "assume-role";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-7+9qi9lYzv1YCFhUyla+5Gqs5nBUiiazhFwiqHzMFd4=";
-+  };
-+
-+  postInstall = ''
-+    install -Dm444 -t $out/share/doc/$name ./go/src/${goPackagePath}/README.md
-+  '';
-+
-+  meta = with lib; {
-+    description = "Easily assume AWS roles in your terminal.";
-+    homepage = "https://github.com/remind101/assume-role";
-+    license = licenses.bsd2;
-+    mainProgram = "assume-role";
-+    maintainers = with lib.maintainers; [ williamvds ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 522025e8baf4..ef967f8e43ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2820,6 +2820,8 @@ with pkgs;
- 
-   awslogs = callPackage ../tools/admin/awslogs { };
- 
-+  aws-assume-role = callPackage ../tools/admin/aws-assume-role { };
-+
-   aws-lambda-rie = callPackage ../tools/admin/aws-lambda-runtime-interface-emulator { };
- 
-   aws-env = callPackage ../tools/admin/aws-env { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open yubiath-flutter
+2. Click the YubiKey icon in the top-right corner of the window.
+3. Select "Add account
+4. Click "Scan QR Code"
+5. You will get an error popup at the bottom of the window
+
+### Expected behavior
+The account fields to be populated from the information in the QR code.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/2313201/210458805-5cbb438d-5161-4546-b9d6-73ddda1af44c.png)
+
+### Additional context
+No relevant errors on stdout/stderr.
+
+### Notify maintainers
+@lukegb 
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.12, NixOS, 22.11 (Raccoon), 22.11.20221210.9c5e57f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(aidan): `"nixpkgs"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/aidan/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208953
