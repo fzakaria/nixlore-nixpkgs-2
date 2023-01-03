@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing/quick-start: Replace dead thunderbird link
-Date: Tue, 03 Jan 2023 13:18:18 +0000
-Message-ID: <208868.c1369758024@nixpkgs.nixlore.dev>
-In-Reply-To: <208868@nixpkgs.nixlore.dev>
-References: <208868@nixpkgs.nixlore.dev>
+Subject: Re: spark2014 'gnatprove' does not work out of the box due to missing gnatwhy3
+Date: Tue, 03 Jan 2023 13:20:21 +0000
+Message-ID: <208830.c1369760028@nixpkgs.nixlore.dev>
+In-Reply-To: <208830@nixpkgs.nixlore.dev>
+References: <208830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208868#issuecomment-1369758024
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208830#issuecomment-1369760028
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any weird animal will do.
+Nice job! I got similar errors but was unable to find the culprit.
