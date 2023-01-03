@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snipe-it: Fix a bug in the setup script
-Date: Tue, 03 Jan 2023 12:49:51 +0000
-Message-ID: <206869.c1369731057@nixpkgs.nixlore.dev>
-In-Reply-To: <206869@nixpkgs.nixlore.dev>
-References: <206869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpg_query: 14-3.0.0 -> 15-4.0.0
+Date: Tue, 03 Jan 2023 13:57:59 +0000
+Message-ID: <206563.merged.1672754279@nixpkgs.nixlore.dev>
+In-Reply-To: <206563@nixpkgs.nixlore.dev>
+References: <206563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206869#issuecomment-1369731057
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206563
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #208869 for `release-22.11`.
+Merged into master as d8adb53dd8c86a59b306d525a5e3d5e80c843afe.
