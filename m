@@ -1,15 +1,30 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spek: unstable-2018-12-29 -> 0.8.4
-Date: Tue, 03 Jan 2023 07:38:50 +0000
-Message-ID: <208822.c1369466115@nixpkgs.nixlore.dev>
-In-Reply-To: <208822@nixpkgs.nixlore.dev>
-References: <208822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eudev: remove glib from buildInputs
+Date: Tue, 03 Jan 2023 07:45:02 +0000
+Message-ID: <208853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208822#issuecomment-1369466115
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208853
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+###### Description of changes
+
+eudev does not depend on glib.  I grepped the source code for glib
+and found no references to it.
+
+cc: @AndersonTorres
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208853
+base-commit: 4df597f4272b5c22f63cc80fba1770bfd6949558
