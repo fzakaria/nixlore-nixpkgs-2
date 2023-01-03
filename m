@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "jdbaldry" <jdbaldry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonic-pi: add updateScript and add ruby to nativeBuildInputs
-Date: Tue, 03 Jan 2023 06:10:08 +0000
-Message-ID: <201755.r1234120226@nixpkgs.nixlore.dev>
-In-Reply-To: <201755@nixpkgs.nixlore.dev>
-References: <201755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Tue, 03 Jan 2023 08:45:00 +0000
+Message-ID: <201562.c1369508969@nixpkgs.nixlore.dev>
+In-Reply-To: <201562@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201755#pullrequestreview-1234120226
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1369508969
+X-GitHub-Login: jdbaldry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Haven't glanced over the update script yet ~~(forgive me, it's 1 AM)~~, but do you think it's worth explaining why the Ruby change was made (even just a sentence, not even) in the commit message?
+Thanks for the thorough reviews. I'm back today after a Christmas break and will look to implement the proposed changes this week.
