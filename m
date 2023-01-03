@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default-crate-overrides: prost-build needs protobuf
-Date: Mon, 02 Jan 2023 02:34:08 +0000
-Message-ID: <189026.c1368615908@nixpkgs.nixlore.dev>
-In-Reply-To: <189026@nixpkgs.nixlore.dev>
-References: <189026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boddle: init at 0.2.9
+Date: Tue, 03 Jan 2023 21:29:39 +0000
+Message-ID: <188832.c1370243366@nixpkgs.nixlore.dev>
+In-Reply-To: <188832@nixpkgs.nixlore.dev>
+References: <188832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189026#issuecomment-1368615908
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188832#issuecomment-1370243366
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved merge conflict.
+Closing in favor of #208906 which is what I wanted boddle in nixpkgs for
