@@ -1,19 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 5.1.3 -> 5.1.4
-Date: Mon, 02 Jan 2023 19:21:08 +0000
-Message-ID: <207330.r1233955523@nixpkgs.nixlore.dev>
-In-Reply-To: <207330@nixpkgs.nixlore.dev>
-References: <207330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-sqlalchemy: add updateScript
+Date: Tue, 03 Jan 2023 04:05:44 +0000
+Message-ID: <207169.c1369376391@nixpkgs.nixlore.dev>
+In-Reply-To: <207169@nixpkgs.nixlore.dev>
+References: <207169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207330#pullrequestreview-1233955523
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207169#issuecomment-1369376391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, looks good
-
-Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
+We don't need this. [python-updates](https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/update-python-libraries), nixpkgs-update and nix-update all handle this fine without this.
