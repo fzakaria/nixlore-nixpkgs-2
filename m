@@ -1,27 +1,34 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: apply security patches
-Date: Wed, 04 Jan 2023 15:34:45 +0000
-Message-ID: <208614.rc1061609373@nixpkgs.nixlore.dev>
-In-Reply-To: <208614.rc1061603206@nixpkgs.nixlore.dev>
-References: <208614@nixpkgs.nixlore.dev> <208614.rc1061603206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.slack-bolt: init at 1.16.1
+Date: Wed, 04 Jan 2023 15:38:50 +0000
+Message-ID: <208906.rc1061613678@nixpkgs.nixlore.dev>
+In-Reply-To: <208906.patch.124c83d5b3e8@nixpkgs.nixlore.dev>
+References: <208906@nixpkgs.nixlore.dev> <208906.patch.124c83d5b3e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208614#discussion_r1061609373
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208906#discussion_r1061613678
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -291,7 +291,7 @@ let
->            # builds stuff in the VM, needs more juice
->            virtualisation.diskSize = 8 * 1024;
->            virtualisation.cores = 8;
-> -          virtualisation.memorySize = 1536;
-> +          virtualisation.memorySize = 2047;
+> diff --git a/pkgs/development/python-modules/boddle/default.nix b/pkgs/development/python-modules/boddle/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +, pythonOlder
+> +, bottle
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "boddle";
+> +  version = "0.2.9";
+> +  disabled = pythonOlder "3.7";
 
-https://github.com/NixOS/nixpkgs/commit/aa3b13549fbd4d5da27bdf07b6cb66555e837b8e
-https://hydra.nixos.org/build/24983009
-on i686-linux
+Not required at the moment but perhaps in the future.
 
-`machine# qemu: at most 2047 MB RAM can be simulated`
+```suggestion
+  version = "0.2.9";
+  format = "setuptools";
+
+  disabled = pythonOlder "3.7";
+```
