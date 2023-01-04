@@ -1,32 +1,38 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] haskell-modules/configuration-common.nix: Bring fetchpatch2 into scope
-Date: Wed, 04 Jan 2023 17:30:05 +0000
-Message-ID: <209067.patch.6f6f26db9ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] hercules-ci-agent: Patch for cachix 1.1
+Date: Wed, 04 Jan 2023 17:30:06 +0000
+Message-ID: <209067.patch.cef7bb23ee66@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/6f6f26db9ab8087b3225444b4a7ba625481aac9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/cef7bb23ee669a4b9ffdad5c4d5c859904cb173a
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a08bcf1d5a58a528b1b9a00c99ed7a49fc2fbef)
+(cherry picked from commit 50da22497914903fd0b01ff247fe59556bd5aefc)
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8267a47ff7e9..f3347f681e45 100644
+index f3347f681e45..21da355e546f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -12,7 +12,7 @@
- { pkgs, haskellLib }:
- 
- let
--  inherit (pkgs) fetchpatch lib;
-+  inherit (pkgs) fetchpatch fetchpatch2 lib;
-   inherit (lib) throwIfNot versionOlder;
- in
- 
+@@ -1733,6 +1733,14 @@ self: super: {
+         sha256 = "sha256-0dtmNL1rqzeXvXWinfANc57a5LIM3uNnhR3A+p8mH0A=";
+         stripLen = 1;
+       })
++      # haskell-updates branch, will be merged in 0.9.10
++      (fetchpatch2 {
++        name = "hercules-ci-agent-cachix-1.1";
++        url = "https://github.com/hercules-ci/hercules-ci-agent/commit/b76d888548da37a96ae47f1be871de6605d38edd.patch";
++        sha256 = "sha256-kqEkDHbatcYS8LuQlGV/1j/6LXWviQoDQAHDr6DBbDU=";
++        stripLen = 1;
++        includes = [ "*.hs" ];
++      })
+     ])
+     (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
+   ];
