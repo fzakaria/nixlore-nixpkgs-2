@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cinnamon: add missing xapp icons
-Date: Wed, 04 Jan 2023 02:05:17 +0000
-Message-ID: <208897.merged.1672797917@nixpkgs.nixlore.dev>
-In-Reply-To: <208897@nixpkgs.nixlore.dev>
-References: <208897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.typeguard: build offline documentation
+Date: Wed, 04 Jan 2023 02:09:49 +0000
+Message-ID: <208967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208897
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208967
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 474405c522f990c43f074aa679a0b1737ebe9cc1.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208967
+base-commit: e464bde9ba6554bbc0cc29bc65777e68bdaa5b9a
