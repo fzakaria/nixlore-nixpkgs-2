@@ -1,27 +1,28 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: make `either` expose submodules
-Date: Wed, 04 Jan 2023 11:05:52 +0000
-Message-ID: <208227.rc1061370653@nixpkgs.nixlore.dev>
-In-Reply-To: <208227.rc1059165851@nixpkgs.nixlore.dev>
-References: <208227@nixpkgs.nixlore.dev> <208227.rc1059165851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trufflehog: 2.2.1 -> 3.21.0
+Date: Wed, 04 Jan 2023 11:06:59 +0000
+Message-ID: <208314.r1235709086@nixpkgs.nixlore.dev>
+In-Reply-To: <208314@nixpkgs.nixlore.dev>
+References: <208314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1061370653
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208314#pullrequestreview-1235709086
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -4,20 +4,18 @@ with lib;
-> [...]
-> -    in valueType;
-> +  jsonValue = with types; recursive (t:
-> +    nullOr (oneOf [
-> +      bool
-> +      int
-> +      float
-> +      str
-> +      (lazyAttrsOf t)
+Approved.
 
-It should probably be done for all formats. I'm going to leave this to another PR.
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/208314#issuecomment-1370643662)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-208314-1]$ ./results/trufflehog/bin/trufflehog github --repo=https://github.com/home-assistant-ecosystem/python-luftdaten
+🐷🔑🐷  TruffleHog. Unearth your secrets. 🐷🔑🐷
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
