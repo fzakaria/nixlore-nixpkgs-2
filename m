@@ -1,41 +1,35 @@
-From: "drperceptron" <drperceptron@users.noreply.github.com>
+From: "Dr Perceptron" <92106371+drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ioquake3: fix binaries installation location; bump version
-Date: Wed, 04 Jan 2023 10:03:40 +0000
-Message-ID: <209008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ioquake3: install binaries into $out/bin
+Date: Wed, 04 Jan 2023 10:03:41 +0000
+Message-ID: <209008.patch.3c22923e0ae3@nixpkgs.nixlore.dev>
+In-Reply-To: <209008@nixpkgs.nixlore.dev>
+References: <209008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209008/commits/3c22923e0ae36754438c71be8db5f44402f773fb
 X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #69162. Bumps version too while we're here. Separate commits.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209008
-base-commit: 62f7bf5a13149097694e84cff1e928a97a39741b
+ pkgs/games/quake3/ioquake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
+index 2bbbb43c963c..8b718dafd42f 100644
+--- a/pkgs/games/quake3/ioquake/default.nix
++++ b/pkgs/games/quake3/ioquake/default.nix
+@@ -50,10 +50,10 @@ stdenv.mkDerivation {
+ 
+   installTargets = [ "copyfiles" ];
+ 
+-  installFlags = [ "COPYDIR=$(out)" ];
++  installFlags = [ "COPYDIR=$(out)" "COPYBINDIR=$(out)/bin" ];
+ 
+   preInstall = ''
+-    mkdir -p $out/baseq3
++    mkdir -p $out/baseq3 $out/bin
+   '';
+ 
+   meta = with lib; {
