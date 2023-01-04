@@ -1,35 +1,36 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] npmHooks.npmConfigHook: make diagnostic match prefetch-npm-deps
-Date: Wed, 04 Jan 2023 17:30:08 +0000
-Message-ID: <209067.patch.8fae5b96eb56@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] npmHooks.npmBuildHook: fix diagnostic
+Date: Wed, 04 Jan 2023 17:30:09 +0000
+Message-ID: <209067.patch.6ba9e989a878@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/8fae5b96eb56a8f00884f752f3676f6745e1239f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/6ba9e989a87851f92f3b244999b3eed4b7a318eb
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the diagnostic message for a missing package-lock.json to
-match what fetchNpmDeps currently says
+Single quotes must be used when using graves in a quote, else Bash will interpret it as a command to run.
 
-(cherry picked from commit 940dd58cc1ef9f2b165863865d043b0c695228f7)
+Thanks to Dimitri for catching this (https://github.com/NixOS/nixpkgs/commit/8e651111b77e590a933d525563daa2a3e14bb0e2#commitcomment-92100762).
+
+(cherry picked from commit 5c25627817b08ae01641eb76113bff86d7de2622)
 ---
- .../node/build-npm-package/hooks/npm-config-hook.sh             | 2 +-
+ .../node/build-npm-package/hooks/npm-build-hook.sh              | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-index 6fa6a0f940b1..a31118626877 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-@@ -28,7 +28,7 @@ npmConfigHook() {
-       if ! [ -e "$srcLockfile" ]; then
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+index 7f601512c7e7..b712e3a0543a 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-build-hook.sh
+@@ -20,7 +20,7 @@ npmBuildHook() {
          echo
-         echo "ERROR: Missing package-lock.json from src. Expected to find it at: $srcLockfile"
--        echo "Hint: You can use the patches attribute to add a package-lock.json manually to the build."
-+        echo "Hint: You can copy a vendored package-lock.json file via postPatch."
+         echo "Here are a few things you can try, depending on the error:"
+         echo "1. Make sure your build script ($npmBuildScript) exists"
+-        echo "  If there is none, set `dontNpmBuild = true`."
++        echo '  If there is none, set `dontNpmBuild = true`.'
+         echo '2. If the error being thrown is something similar to "error:0308010C:digital envelope routines::unsupported", add `NODE_OPTIONS = "--openssl-legacy-provider"` to your derivation'
+         echo "  See https://github.com/webpack/webpack/issues/14532 for more information."
          echo
- 
-         exit 1
