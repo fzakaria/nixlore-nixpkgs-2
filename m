@@ -1,29 +1,29 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "skvl" <skvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ephemeral rootfs setup: root user doesn't get password set
-Date: Wed, 04 Jan 2023 10:49:39 +0000
-Message-ID: <208766.c1370768488@nixpkgs.nixlore.dev>
-In-Reply-To: <208766@nixpkgs.nixlore.dev>
-References: <208766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: add option to configure bulk upload
+Date: Wed, 04 Jan 2023 10:58:40 +0000
+Message-ID: <209001.c1370777434@nixpkgs.nixlore.dev>
+In-Reply-To: <209001@nixpkgs.nixlore.dev>
+References: <209001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208766#issuecomment-1370768488
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209001#issuecomment-1370777434
+X-GitHub-Login: skvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really know perl also, but shouldn't it be like this:
+> Is it possible to enable this via `extraOptions` too?
+>
+> ```
+> services.nextcloud = {
+>   extraOptions = {
+>     bulkUpload.enable = true;
+>   };
+> };
+> ```
+>
+> I would be really happy to keep the Nextcloud module slim and only add options which are reused in the module somewhere else. There are some other options in the Nextcloud module too which could be handled by `extraOptions` now and might not be required anymore ...
 
-```
-    } else {
-        $u->{uid} = allocUid($name, $u->{isSystemUser}) if !defined $u->{uid};
+I don't yet know. I'm newbie in NixOS and Nixpkgs.
 
-        if (defined $u->{hashedPassword}) {
-            # a set hashedPassword doesn't need any change and superseeds the rest
-        } elsif (defined $u->{initialPassword}) {
-            $u->{hashedPassword} = hashPassword($u->{initialPassword});
-        } elsif (defined $u->{initialHashedPassword}) {
-            $u->{hashedPassword} = $u->{initialHashedPassword};
-        }
-    }
-```
+With this patch I fixed my client<>server problem
