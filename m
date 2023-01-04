@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: throw from ghcjs.cc.outputs rather than ghcjs.cc
-Date: Wed, 04 Jan 2023 14:28:28 +0000
-Message-ID: <208993.c1370998944@nixpkgs.nixlore.dev>
-In-Reply-To: <208993@nixpkgs.nixlore.dev>
-References: <208993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 0.7.3 -> 2.1.8
+Date: Wed, 04 Jan 2023 14:32:02 +0000
+Message-ID: <208949.c1371002974@nixpkgs.nixlore.dev>
+In-Reply-To: <208949@nixpkgs.nixlore.dev>
+References: <208949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208993#issuecomment-1370998944
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208949#issuecomment-1371002974
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might still be a good idea, but note both of you that I made a `stdenv.hasCC` which can be used to guard accesses to e.g. `stdenv.cc.isClang`.
+> Can you please write about how to test this package? Is this supposed to work on Wayland as well?
+
+It is supposed to work on wayland. If you use flakes, I would suggest pulling the branch in as an input and making an overlay or just pulling the package out of the set. Then you could have a small config in your $CONFIG/espanso folder, which would be picked up by the service. This should also be able to build on MacOS, though I have not been able to test it.
