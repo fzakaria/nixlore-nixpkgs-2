@@ -1,17 +1,38 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpressPackages.plugins.civicrm: init at 5.56.0
-Date: Wed, 04 Jan 2023 09:33:47 +0000
-Message-ID: <209002.c1370687201@nixpkgs.nixlore.dev>
-In-Reply-To: <209002@nixpkgs.nixlore.dev>
-References: <209002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysrs: init at 1.0.3
+Date: Wed, 04 Jan 2023 09:34:33 +0000
+Message-ID: <208610.rc1061291060@nixpkgs.nixlore.dev>
+In-Reply-To: <208610.patch.02071645ac9f@nixpkgs.nixlore.dev>
+References: <208610@nixpkgs.nixlore.dev> <208610.patch.02071645ac9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209002#issuecomment-1370687201
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208610#discussion_r1061291060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pysrs/default.nix b/pkgs/development/python-modules/pysrs/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ ];
+> +
+> +  propagatedBuildInputs = [ bsddb3 ];
+> +
+> +  preCheck = ''
+> +    rm -v testd.py testSRS.py
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1656
+```suggestion
+  # Comment about why we can't run the tests
+  doCheck = false;
+```
+Add `pythonImportsCheck`. E.g., something like:
+
+```nix
+pythonImportsCheck = [
+    "SRS"
+    "SES"
+  ];
+```
