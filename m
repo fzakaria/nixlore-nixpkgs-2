@@ -1,32 +1,41 @@
-From: "Vincent Laporte" <vbgl@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/ocaml-modules/tar/default.nix
-Date: Wed, 04 Jan 2023 11:01:37 +0000
-Message-ID: <209021.patch.5307f198f012@nixpkgs.nixlore.dev>
-In-Reply-To: <209021@nixpkgs.nixlore.dev>
-References: <209021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mailman: fix hyperkitty css/js when virtualRoot is `/`
+Date: Wed, 04 Jan 2023 11:02:38 +0000
+Message-ID: <209022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209021/commits/5307f198f012cce75935a5fb32a401afe10bc229
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209022
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ulrik Strid <ulrik.strid@outlook.com>
----
- pkgs/development/ocaml-modules/tar/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/tar/default.nix b/pkgs/development/ocaml-modules/tar/default.nix
-index 09710aa5df62..031bd4d5b141 100644
---- a/pkgs/development/ocaml-modules/tar/default.nix
-+++ b/pkgs/development/ocaml-modules/tar/default.nix
-@@ -31,7 +31,7 @@ buildDunePackage rec {
-   doCheck = true;
- 
-   meta = {
--    description = "Decode and encode tar format files from Unix";
-+    description = "Decode and encode tar format files in pure OCaml";
-     homepage = "https://github.com/mirage/ocaml-tar";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ulrikstrid ];
+###### Description of changes
+The `manage-script-name` / `mount` approach doesn't work if you don't serve your instance behind e.g. `/lists`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209022
+base-commit: a942dceffe7c65ddf54b57c7656c98844d61ed44
