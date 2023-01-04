@@ -1,94 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.gassist-text: init at 0.0.7
-Date: Wed, 04 Jan 2023 22:16:37 +0000
-Message-ID: <209097.patch.056d990d4755@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: update component-packages
+Date: Wed, 04 Jan 2023 22:16:38 +0000
+Message-ID: <209097.patch.7fa675ecd2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <209097@nixpkgs.nixlore.dev>
 References: <209097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209097/commits/056d990d4755c71152cc8756efa0b6ac85229ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209097/commits/7fa675ecd2ea086ddf0218433855ea7df5e1dd71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gassist-text/default.nix   | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/gassist-text/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/gassist-text/default.nix b/pkgs/development/python-modules/gassist-text/default.nix
-new file mode 100644
-index 000000000000..7abff1aee252
---- /dev/null
-+++ b/pkgs/development/python-modules/gassist-text/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, beautifulsoup4
-+, buildPythonPackage
-+, fetchFromGitHub
-+, google-auth
-+, grpcio
-+, protobuf
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "gassist-text";
-+  version = "0.0.7";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "tronikos";
-+    repo = "gassist_text";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-NLktSHiZK0AmXbET8cVVYM8QfPuet7HwTZC+6oVtxAs=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    beautifulsoup4
-+    google-auth
-+    grpcio
-+    protobuf
-+    requests
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "gassist_text"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module for interacting with Google Assistant API via text";
-+    homepage = "https://github.com/tronikos/gassist_text";
-+    changelog = "https://github.com/tronikos/gassist_text/releases/tag/${version}";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c07ff886535e..129e76005154 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3620,6 +3620,8 @@ self: super: with self; {
- 
-   garminconnect = callPackage ../development/python-modules/garminconnect { };
- 
-+  gassist-text = callPackage ../development/python-modules/gassist-text { };
-+
-   gast = callPackage ../development/python-modules/gast { };
- 
-   gatt = callPackage ../development/python-modules/gatt { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index dee4a13077ac..941855477590 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1233,8 +1233,9 @@
+     "google_assistant_sdk" = ps: with ps; [
+       aiohttp-cors
+       fnvhash
++      gassist-text
+       sqlalchemy
+-    ]; # missing inputs: gassist-text
++    ];
+     "google_cloud" = ps: with ps; [
+       google-cloud-texttospeech
+     ];
+@@ -4310,6 +4311,7 @@
+     "goodwe"
+     "google"
+     "google_assistant"
++    "google_assistant_sdk"
+     "google_domains"
+     "google_pubsub"
+     "google_sheets"
