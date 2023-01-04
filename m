@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: 2.8.3 -> 2.8.5
-Date: Wed, 04 Jan 2023 21:51:14 +0000
-Message-ID: <209093.patch.504f2de46c34@nixpkgs.nixlore.dev>
-In-Reply-To: <209093@nixpkgs.nixlore.dev>
-References: <209093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: add aarch64-darwin and x86_64-darwin to platforms
+Date: Wed, 04 Jan 2023 21:55:07 +0000
+Message-ID: <209086.rc1061916637@nixpkgs.nixlore.dev>
+In-Reply-To: <209086.patch.2410b9204b49@nixpkgs.nixlore.dev>
+References: <209086@nixpkgs.nixlore.dev> <209086.patch.2410b9204b49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209093/commits/504f2de46c3484f3ff0f67a7585384105e6688da
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209086#discussion_r1061916637
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v2.8.5
----
- pkgs/tools/security/nuclei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+> @@ -80,170 +21,50 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> -  pname = "${optionalString onlyLibVLC "lib"}vlc";
+>    version = "3.0.18";
+>  
+> -  src = fetchurl {
+> -    url = "http://get.videolan.org/vlc/${version}/vlc-${version}.tar.xz";
+> -    sha256 = "sha256-VwlEOcNl2KqLm0H6MIDMDu8r7+YCW7XO9yKszGJa7ew=";
+> +  srcs = rec {
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 67f627c28a11..6163dd091fc5 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "2.8.3";
-+  version = "2.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yh7bKJBj8Y73wT8MXZp6CYZ2y0gLebYZk9Pif8BC2a0=";
-+    hash = "sha256-Fxf2AKB4soWkBRJHbP0IWPGSuoI3b3S7wyR7pmRreL8=";
-   };
- 
--  vendorHash = "sha256-snBbte1TNDRcFwzq4QtixmqHarvQJ7E8euYPEYFlXe0=";
-+  vendorHash = "sha256-2nVsEHMdz5sn9VeKG40an4q8Ke4xedj1yhF+BsHZ/qQ=";
- 
-   modRoot = "./v2";
-   subPackages = [
+`srcs` and `meta` should be declared separately for the two derivations: otherwise, `linux.nix` would still be evaluable on darwin, and thus ibtool errors.
