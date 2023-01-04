@@ -1,24 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmdstan: add aarch64-darwin support
-Date: Wed, 04 Jan 2023 00:19:19 +0000
-Message-ID: <208132.rc1061050915@nixpkgs.nixlore.dev>
-In-Reply-To: <208132.rc1061001817@nixpkgs.nixlore.dev>
-References: <208132@nixpkgs.nixlore.dev> <208132.rc1061001817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] androidenv: Support deploying multiple packages in one derivation
+Date: Wed, 04 Jan 2023 00:24:07 +0000
+Message-ID: <208380.rc1061052557@nixpkgs.nixlore.dev>
+In-Reply-To: <208380.rc1060187229@nixpkgs.nixlore.dev>
+References: <208380@nixpkgs.nixlore.dev> <208380.rc1060187229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208132#discussion_r1061050915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208380#discussion_r1061052557
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cmdstan/default.nix b/pkgs/development/compilers/cmdstan/default.nix
-> @@ -38,6 +31,11 @@ stdenv.mkDerivation rec {
->        src/test/interface/stansummary_test.cpp
->    '';
->  
-> +  preConfigure = ''
-> +    mkdir -p bin
-> +    ln -s ${stanc}/bin/stanc bin/stanc
+> diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackages.nix b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    for srcArchive in $src; do
+> +      extractedZip="extractedzip-$i"
+> +      i=$((i+1))
+> +      cd "$buildDir"
+> +      mkdir "$extractedZip"
+> +      cd "$extractedZip"
+> +      unpackFile "$srcArchive"
+> +    done
 
-The makefile [requires that](https://github.com/stan-dev/cmdstan/blob/develop/make/stanc#L47) an executable to be at `bin/stanc`, and patching `bin/stanc$(EXE)` around gave me errors on tests. I guess it's easier to leave it as is.
+Thanks @Artturin, apparently the block you mentioned that iterates on `$srcs` is in `unpackPhase`, which I didn't use! I used `unpackFile` because I needed to have control on the directories that it extracts the packages. Am I missing something here?! Also I remember I couldn't make it work with `$srcs`, however, this solution with `$src` definitely works as expected. Therefore, I'll resolve this conversation.
