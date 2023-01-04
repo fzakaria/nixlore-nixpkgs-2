@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitmproxy2swagger: 0.7.1 -> 0.7.2
-Date: Wed, 04 Jan 2023 08:38:49 +0000
-Message-ID: <208986.patch.3fdc7bc916eb@nixpkgs.nixlore.dev>
-In-Reply-To: <208986@nixpkgs.nixlore.dev>
-References: <208986@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.fileutils:_0?= =?utf-8?q?.6.3_=E2=86=92_0.6.4?=
+Date: Wed, 04 Jan 2023 08:40:15 +0000
+Message-ID: <208987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208986/commits/3fdc7bc916ebc6b08c6855314bc8e1ebef37f26f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208987
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/alufers/mitmproxy2swagger/releases/tag/0.7.2
----
- pkgs/tools/security/mitmproxy2swagger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #208082.
 
-diff --git a/pkgs/tools/security/mitmproxy2swagger/default.nix b/pkgs/tools/security/mitmproxy2swagger/default.nix
-index 560e9a175da0..3378e0d332c7 100644
---- a/pkgs/tools/security/mitmproxy2swagger/default.nix
-+++ b/pkgs/tools/security/mitmproxy2swagger/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "mitmproxy2swagger";
--  version = "0.7.1";
-+  version = "0.7.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "alufers";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-morBtuRZZ/d3ye8aB+m2dSwWoaF3JJ92c+CgF71MqH4=";
-+    hash = "sha256-LnH0RDiRYJAGI7ZT6Idu1AqSz0yBRuBJvhIgY72Z4CA=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208987
+base-commit: da7992a7b0f4e36dc72a7e9ebf7b6cc3e2e7aad9
