@@ -1,48 +1,43 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] clutter-gst: Add patch from Arch Linux to fix corrupted display with Cheese
-Date: Wed, 04 Jan 2023 17:30:30 +0000
-Message-ID: <209067.patch.cf447507c468@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_gnome.cheese:_43.alpha_=E2=86=92_43.0?=
+Date: Wed, 04 Jan 2023 17:30:31 +0000
+Message-ID: <209067.patch.6d7114db9327@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/cf447507c4687c4237833be24f9bb44a36a15cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/6d7114db9327d4343586dfbee1281bc634196d41
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream project is archived.
+https://gitlab.gnome.org/GNOME/cheese/-/compare/43.alpha...43.0
 
-(cherry picked from commit ecbfab132896c26a59b71d7fc78fdeaa5b9b3667)
+The only non-translation change is "Remove glibc debug environment variables".
+
+(cherry picked from commit 766d49f1ec0ec51a6b3d483247818926dd7b946e)
 ---
- pkgs/development/libraries/clutter-gst/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome/apps/cheese/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/clutter-gst/default.nix b/pkgs/development/libraries/clutter-gst/default.nix
-index 71e32e074c8f..e00cda47da6d 100644
---- a/pkgs/development/libraries/clutter-gst/default.nix
-+++ b/pkgs/development/libraries/clutter-gst/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, lib, stdenv, pkg-config, clutter, gtk3, glib, cogl, gnome, gdk-pixbuf }:
-+{ fetchurl, fetchpatch, lib, stdenv, pkg-config, clutter, gtk3, glib, cogl, gnome, gdk-pixbuf }:
+diff --git a/pkgs/desktops/gnome/apps/cheese/default.nix b/pkgs/desktops/gnome/apps/cheese/default.nix
+index 4001e358e851..68d94abb33b6 100644
+--- a/pkgs/desktops/gnome/apps/cheese/default.nix
++++ b/pkgs/desktops/gnome/apps/cheese/default.nix
+@@ -34,13 +34,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "clutter-gst";
-@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "17czmpl92dzi4h3rn5rishk015yi3jwiw29zv8qan94xcmnbssgy";
+   pname = "cheese";
+-  version = "43.alpha";
++  version = "43.0";
+ 
+   outputs = [ "out" "man" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/cheese/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "utrp972m+lch2regi4I3p15TJcDJpmlJj/VPdyFG5M8=";
++    sha256 = "dFdMSjwycyfxotbQs/k3vir7B6YVm21425wZLeZmfws=";
    };
  
-+  patches = [
-+    # Add patch from Arch Linux to fix corrupted display with Cheese
-+    # https://gitlab.gnome.org/GNOME/cheese/-/issues/51
-+    # https://github.com/archlinux/svntogit-packages/tree/packages/clutter-gst/trunk
-+    (fetchpatch {
-+      url = "https://github.com/archlinux/svntogit-packages/raw/c4dd0bbda35aa603ee790676f6e15541f71b6d36/trunk/0001-video-sink-Remove-RGBx-BGRx-support.patch";
-+      sha256 = "sha256-k1fCiM/u7q81UrDYgbqhN/C+q9DVQ+qOyq6vmA3hbSQ=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ clutter gtk3 glib cogl gdk-pixbuf ];
-   nativeBuildInputs = [ pkg-config ];
- 
+   nativeBuildInputs = [
