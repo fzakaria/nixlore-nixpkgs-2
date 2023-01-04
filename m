@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miller: 6.5.0 -> 6.6.0
-Date: Wed, 04 Jan 2023 17:59:58 +0000
-Message-ID: <208877.merged.1672855198@nixpkgs.nixlore.dev>
-In-Reply-To: <208877@nixpkgs.nixlore.dev>
-References: <208877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.slack-bolt: init at 1.16.1
+Date: Wed, 04 Jan 2023 18:02:56 +0000
+Message-ID: <208906.c1371250459@nixpkgs.nixlore.dev>
+In-Reply-To: <208906@nixpkgs.nixlore.dev>
+References: <208906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208877
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208906#issuecomment-1371250459
+X-GitHub-Login: jpetrucciani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65670248dbf98c5e9c24850457b4a40d780e2099.
+@fabaff thanks for the thorough review! I've made all the requested changes, and added a comment noting your issue in the boddle github repo!
