@@ -1,22 +1,23 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: init at 0.13.0
-Date: Wed, 04 Jan 2023 18:03:29 +0000
-Message-ID: <209034.c1371250971@nixpkgs.nixlore.dev>
-In-Reply-To: <209034@nixpkgs.nixlore.dev>
-References: <209034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress6_1: init at 6.1.1
+Date: Wed, 04 Jan 2023 18:15:12 +0000
+Message-ID: <209025.rc1061762168@nixpkgs.nixlore.dev>
+In-Reply-To: <209025.patch.f9d1f80045d3@nixpkgs.nixlore.dev>
+References: <209025@nixpkgs.nixlore.dev> <209025.patch.f9d1f80045d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#issuecomment-1371250971
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209025#discussion_r1061762168
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Can you please consider installing README.md and less.yaml?
-> 
-> What would be a good canonical location for those?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37887,7 +37887,7 @@ with pkgs;
+>  
+>    wmutils-opt = callPackage ../tools/X11/wmutils-opt { };
+>  
+> -  wordpress = callPackage ../servers/web-apps/wordpress { };
+> +  inherit (callPackage ../servers/web-apps/wordpress {}) wordpress wordpress6_1;
 
-For readme it would be `$out/share/doc/$name/README.md`. I would convert it to README.html, too (`pandoc -s`).
-For sample config file some people put it also into `$out/share/doc/$name`, some put it into `$out/etc`. I like first more.
-
-Also, add `outputs = [ "out" "doc" ]`. This way documentation can be installed separately.
+I don't think we need wordpress here. We can just update the package option of the module.
