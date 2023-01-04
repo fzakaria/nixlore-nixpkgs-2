@@ -1,41 +1,41 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "Erik Jensen" <erikjensen@rkjnsn.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubioath-desktop: fix dependencies on 22.11
-Date: Wed, 04 Jan 2023 22:20:44 +0000
-Message-ID: <209098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubioath-desktop: Fix dependencies on 22.11
+Date: Wed, 04 Jan 2023 22:20:45 +0000
+Message-ID: <209098.patch.52a31a76f46e@nixpkgs.nixlore.dev>
+In-Reply-To: <209098@nixpkgs.nixlore.dev>
+References: <209098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209098/commits/52a31a76f46e60fd9b55fe8576f4379bac8a07f0
 X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 yubioath-desktop has been removed on unstable in favor of yubioath-flutter, but 22.11 currently only has the former, and it's broken due to #202295. This change fixes it by depending on the previous, compatible version of the yubikey-manager library.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209098
-base-commit: e9ade2c8240e00a4784fac282a502efff2786bdc
+ pkgs/applications/misc/yubioath-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/yubioath-desktop/default.nix b/pkgs/applications/misc/yubioath-desktop/default.nix
+index 8a1645239082..86aff4280f07 100644
+--- a/pkgs/applications/misc/yubioath-desktop/default.nix
++++ b/pkgs/applications/misc/yubioath-desktop/default.nix
+@@ -11,7 +11,7 @@
+ , pyotherside
+ , pcsclite
+ , yubikey-personalization
+-, yubikey-manager
++, yubikey-manager4
+ , makeWrapper
+ }:
+ 
+@@ -35,7 +35,7 @@ mkDerivation rec {
+       --replace 'target.path = $$PREFIX/lib' 'target.path = $$PREFIX/bin'
+   '';
+ 
+-  pythonPath = [ yubikey-manager ];
++  pythonPath = [ yubikey-manager4 ];
+ 
+   # Need LD_PRELOAD for libykpers as the Nix cpython disables ctypes.cdll.LoadLibrary
+   # support that the yubicommon library uses to load libykpers
