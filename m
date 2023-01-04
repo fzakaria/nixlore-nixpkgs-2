@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlojet: unbreak on aarch64-darwin
-Date: Wed, 04 Jan 2023 11:07:30 +0000
-Message-ID: <209016.r1235709708@nixpkgs.nixlore.dev>
-In-Reply-To: <209016@nixpkgs.nixlore.dev>
-References: <209016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thepeg: unbreak on aarch64-darwin
+Date: Wed, 04 Jan 2023 11:08:09 +0000
+Message-ID: <209017.r1235710465@nixpkgs.nixlore.dev>
+In-Reply-To: <209017@nixpkgs.nixlore.dev>
+References: <209017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209016#pullrequestreview-1235709708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209017#pullrequestreview-1235710465
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
