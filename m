@@ -1,64 +1,32 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher: add support for gamemode + mangohud
-Date: Wed, 04 Jan 2023 15:27:24 +0000
-Message-ID: <209047.patch.637915382bce@nixpkgs.nixlore.dev>
-In-Reply-To: <209047@nixpkgs.nixlore.dev>
-References: <209047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: init at 0.13.0
+Date: Wed, 04 Jan 2023 15:28:41 +0000
+Message-ID: <209034.rc1061602853@nixpkgs.nixlore.dev>
+In-Reply-To: <209034.rc1061598414@nixpkgs.nixlore.dev>
+References: <209034@nixpkgs.nixlore.dev> <209034.rc1061598414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209047/commits/637915382bcee2830ea1612c17762675a027f31c
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#discussion_r1061602853
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/prismlauncher/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/text/ov/default.nix b/pkgs/tools/text/ov/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    "tail"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Feature-rich terminal-based text viewer";
+> +    homepage = "https://noborus.github.io/ov";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-index 7f6ba52dccc4..3a2a38da5d8e 100644
---- a/pkgs/games/prismlauncher/default.nix
-+++ b/pkgs/games/prismlauncher/default.nix
-@@ -21,6 +21,10 @@
- , ghc_filesystem
- , msaClientID ? ""
- , jdks ? [ jdk17 jdk8 ]
-+, withMangohud ? false
-+, mangohud
-+, withGamemode ? false
-+, gamemode
- }:
- 
- let
-@@ -51,7 +55,10 @@ stdenv.mkDerivation rec {
-     quazip
-     ghc_filesystem
-     tomlplusplus
--  ] ++ lib.optional (lib.versionAtLeast qtbase.version "6") qtwayland;
-+  ]
-+  ++ lib.optional (lib.versionAtLeast qtbase.version "6") qtwayland
-+  ++ lib.optional withMangohud mangohud;
-+
- 
-   cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
-     ++ lib.optionals (lib.versionAtLeast qtbase.version "6") [ "-DLauncher_QT_VERSION_MAJOR=6" ];
-@@ -68,7 +75,7 @@ stdenv.mkDerivation rec {
-   postInstall =
-     let
-       libpath = with xorg;
--        lib.makeLibraryPath [
-+        lib.makeLibraryPath ([
-           libX11
-           libXext
-           libXcursor
-@@ -79,7 +86,8 @@ stdenv.mkDerivation rec {
-           glfw
-           openal
-           stdenv.cc.cc.lib
--        ];
-+        ]
-+        ++ lib.optional withGamemode gamemode);
-     in
-     ''
-       # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+```
+nix-repl> lib.platforms.unix
+[ "i686-cygwin" "x86_64-cygwin" "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin" "i686-freebsd" "x86_64-freebsd" "x86_64-solaris" "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "m68k-linux" "microblaze-linux" "microblazeel-linux" "mipsel-linux" "mips64el-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" "i686-openbsd" "x86_64-openbsd" "x86_64-redox" ]
+```
+
+Looks like it adds cygwin, *BSD, and solaris. I think go has some issues in a cygwin environment.
