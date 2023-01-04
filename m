@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeek: 4.2.2 -> 5.1.2
-Date: Wed, 04 Jan 2023 09:48:47 +0000
-Message-ID: <180653.c1370703312@nixpkgs.nixlore.dev>
-In-Reply-To: <180653@nixpkgs.nixlore.dev>
-References: <180653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Provide an update script.
+Date: Wed, 04 Jan 2023 10:13:43 +0000
+Message-ID: <180827.c1370731399@nixpkgs.nixlore.dev>
+In-Reply-To: <180827@nixpkgs.nixlore.dev>
+References: <180827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180653#issuecomment-1370703312
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180827#issuecomment-1370731399
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1657
+@jtojnar The shell script you provided failed to find a new PHP version.
