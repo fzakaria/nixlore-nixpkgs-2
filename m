@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/servers/web-apps/phylactery/default.nix
-Date: Wed, 04 Jan 2023 06:23:12 +0000
-Message-ID: <208980.patch.645406755545@nixpkgs.nixlore.dev>
-In-Reply-To: <208980@nixpkgs.nixlore.dev>
-References: <208980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] samba: fix broken sssd because of bundled samba dependencies
+Date: Wed, 04 Jan 2023 06:51:35 +0000
+Message-ID: <208795.c1370545068@nixpkgs.nixlore.dev>
+In-Reply-To: <208795@nixpkgs.nixlore.dev>
+References: <208795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208980/commits/64540675554593e5de926477c6d6afdad6fa3d4e
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795#issuecomment-1370545068
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/phylactery/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+merge conflict caused by https://github.com/NixOS/nixpkgs/commit/555ba5840809bb5842e115877f80901162b618d6. Can you please rebase on master?
 
-diff --git a/pkgs/servers/web-apps/phylactery/default.nix b/pkgs/servers/web-apps/phylactery/default.nix
-index aa7e7ff3900e..e7756e4bb3b6 100644
---- a/pkgs/servers/web-apps/phylactery/default.nix
-+++ b/pkgs/servers/web-apps/phylactery/default.nix
-@@ -13,7 +13,7 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
- 
--  postPatch = ''
-+  preBuild = ''
-     cp ${./go.mod} go.mod
-   '';
- 
+Also, I think the PR name needs to have `samba: ` as the prefix
