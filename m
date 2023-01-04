@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencolorio_1: fix output references
-Date: Wed, 04 Jan 2023 15:14:40 +0000
-Message-ID: <208429.r1236041008@nixpkgs.nixlore.dev>
-In-Reply-To: <208429@nixpkgs.nixlore.dev>
-References: <208429@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 15:15:46 +0000
+Message-ID: <208429.rc1061589044@nixpkgs.nixlore.dev>
+In-Reply-To: <208429.rc1061587825@nixpkgs.nixlore.dev>
+References: <208429@nixpkgs.nixlore.dev> <208429.rc1061587825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208429#pullrequestreview-1236041008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208429#discussion_r1061589044
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/opencolorio/1.x.nix b/pkgs/development/libraries/opencolorio/1.x.nix
+> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    postInstall = ''
+> -    mkdir -p $bin/bin; mv $out/bin $bin/
+> +    moveToOutput bin "$bin"
+> +    moveToOutput cmake "$dev"
+> +    moveToOutput OpenColorIOConfig.cmake "$dev"
+> +
+> +    substituteInPlace "$dev/cmake/OpenColorIO-release.cmake" \
+> +      --replace "$out/bin" "$bin/bin"
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Also when I locally checked out the PR and build it as is the cmake file was in $dev/OpenColorIOConfig.cmake
