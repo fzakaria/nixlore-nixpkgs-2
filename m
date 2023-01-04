@@ -1,42 +1,38 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.htop: fix build
-Date: Wed, 04 Jan 2023 23:20:59 +0000
-Message-ID: <209111.patch.ab5a0dbfe94e@nixpkgs.nixlore.dev>
-In-Reply-To: <209111@nixpkgs.nixlore.dev>
-References: <209111@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/34] haskellPackages: update stackage and hackage
+Date: Wed, 04 Jan 2023 23:23:43 +0000
+Message-ID: <209112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209111/commits/ab5a0dbfe94e0eeca60e3d510968ba78175af5de
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/htop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### This Merge
 
-diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-index 7e1d64942d57..e3dca89c4646 100644
---- a/pkgs/tools/system/htop/default.nix
-+++ b/pkgs/tools/system/htop/default.nix
-@@ -2,7 +2,8 @@
- , ncurses
- , IOKit
- , sensorsSupport ? stdenv.isLinux, lm_sensors
--, systemdSupport ? stdenv.isLinux, systemd
-+, systemdSupport ? stdenv.isLinux && !stdenv.hostPlatform.isStatic
-+, systemd
- }:
- 
- assert systemdSupport -> stdenv.isLinux;
-@@ -33,8 +34,7 @@ stdenv.mkDerivation rec {
-   postFixup =
-     let
-       optionalPatch = pred: so: lib.optionalString pred "patchelf --add-needed ${so} $out/bin/htop";
--    in
--    ''
-+    in lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-       ${optionalPatch sensorsSupport "${lm_sensors}/lib/libsensors.so"}
-       ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
-     '';
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #208421. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209112
+base-commit: f9bce7444555bf24caad325080b9c614ba8ce0e0
