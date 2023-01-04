@@ -1,37 +1,41 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/34] nix-diff: fix build
-Date: Wed, 04 Jan 2023 23:24:11 +0000
-Message-ID: <209112.patch.316f093b4e7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/34] pkgsCross.ghcjs.haskellPackages.ghc: don't revert edited config.sub
+Date: Wed, 04 Jan 2023 23:24:12 +0000
+Message-ID: <209112.patch.0aa01bef7626@nixpkgs.nixlore.dev>
 In-Reply-To: <209112@nixpkgs.nixlore.dev>
 References: <209112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112/commits/316f093b4e7d28a37c08f2eb20915d7b079ec88e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112/commits/0aa01bef762611eed3f3fc47023902d4d32759a0
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+GHC ships a [modified] config.sub so that js-unknown-ghcjs is accepted
+by autotools. For some platforms, we automatically update config.sub
+from upstream's source in order to prevent that builds fail when we use
+an outdated config.sub. In this case of course the perfectly up to date
+config.sub would reject the target platform we are trying to use, so we
+must disable this mechanism for now.
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ccfdc2ef20ab..3cc9cb81a604 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -800,6 +800,14 @@ self: super: builtins.intersectAttrs super {
-   # time
-   random = dontCheck super.random;
+I have asked in the GHC IRC channel if there are any plans on
+upstreaming the platform. It would be nice if were able to drop this
+change in the future.
+---
+ pkgs/development/compilers/ghc/common-hadrian.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index 15073bfec107..5f0953b1bca3 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -353,6 +353,8 @@ stdenv.mkDerivation ({
+   '';
  
-+  # https://github.com/Gabriella439/nix-diff/pull/74
-+  nix-diff = overrideCabal (drv: {
-+    postPatch = ''
-+      substituteInPlace src/Nix/Diff/Types.hs \
-+        --replace "{-# OPTIONS_GHC -Wno-orphans #-}" "{-# OPTIONS_GHC -Wno-orphans -fconstraint-solver-iterations=0 #-}"
-+      '';
-+  }) (doJailbreak (dontCheck super.nix-diff));
-+
-   # mockery's tests depend on hspec-discover which dependso on mockery for its tests
-   mockery = dontCheck super.mockery;
-   # same for logging-facade
+   ${if targetPlatform.isGhcjs then "configureScript" else null} = "emconfigure ./configure";
++  # GHC currently ships an edited config.sub so ghcjs is accepted which we can not rollback
++  ${if targetPlatform.isGhcjs then "dontUpdateAutotoolsGnuConfigScripts" else null} = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+   configurePlatforms = [ "build" "host" ]
