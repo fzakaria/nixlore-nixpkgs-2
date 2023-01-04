@@ -1,24 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bootstrap Reform and aarch64-linux's GCC Upgrade
-Date: Wed, 04 Jan 2023 17:24:26 +0000
-Message-ID: <208412.c1371211147@nixpkgs.nixlore.dev>
-In-Reply-To: <208412@nixpkgs.nixlore.dev>
-References: <208412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib/types: make `either` expose submodules
+Date: Wed, 04 Jan 2023 17:30:22 +0000
+Message-ID: <208227.rc1061726120@nixpkgs.nixlore.dev>
+In-Reply-To: <208227.rc1059158371@nixpkgs.nixlore.dev>
+References: <208227@nixpkgs.nixlore.dev> <208227.rc1059158371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208412#issuecomment-1371211147
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1061726120
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I got a PoC:
-- [ ] : Full branch to get `libgcc_s.so` rebuilt using one extra `gcc` step: https://github.com/NixOS/nixpkgs/pull/209063
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -829,6 +829,17 @@ rec {
+> [...]
+>            else mergeOneOption loc defs;
+> +      getSubOptions = prefix: t2.getSubOptions prefix // t1.getSubOptions prefix;
+> +      getSubModules =
+> +        if t1.getSubModules == null && t2.getSubModules == null then null
+> +        else if t1.getSubModules == null then t2.getSubModules
+> +        # FIXME If both t1 and t2 have submodules, we should return the concatenation of both lists;
+> +        # however this causes "option is already defined" errors seemingly due to `fixupOptionType`
+> +        # for types of the form `either someSubmodule (listOf someSubmodule)`.
 
-The branch contains these non-controversial changes we could merge either as part of PoC or separately:
-- [x] : Remove `libstdc++` from default paths in `bootstrapTools`: https://github.com/NixOS/nixpkgs/pull/209054
-- [x] : Copy `libgcc_s.so.1` from `.lib` locations if we copy it not from `bootstrapTools` source: https://github.com/NixOS/nixpkgs/pull/209055
-- [x] Add a cross-like symlink to `gcc.lib` for clang's discovery : https://github.com/NixOS/nixpkgs/pull/209153
-- [x] Add a fake `--sysroot=` parameter to `cc-wrapper` to allow `glibc` switching: https://github.com/NixOS/nixpkgs/pull/210004
-
-Please give it a go.
+I think having the duplicate options is the right solution, because you are actually passing `someSubmodule` twice for different cases. They shouldn't be exact duplicates though, one set should be nested under `.*.` to indicate list items.
