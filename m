@@ -1,29 +1,15 @@
-From: "skvl" <skvl@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: add option to configure bulk upload
-Date: Wed, 04 Jan 2023 10:58:40 +0000
-Message-ID: <209001.c1370777434@nixpkgs.nixlore.dev>
-In-Reply-To: <209001@nixpkgs.nixlore.dev>
-References: <209001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.2.11 -> 2.3.0
+Date: Wed, 04 Jan 2023 11:01:03 +0000
+Message-ID: <208873.c1370779788@nixpkgs.nixlore.dev>
+In-Reply-To: <208873@nixpkgs.nixlore.dev>
+References: <208873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209001#issuecomment-1370777434
-X-GitHub-Login: skvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208873#issuecomment-1370779788
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to enable this via `extraOptions` too?
->
-> ```
-> services.nextcloud = {
->   extraOptions = {
->     bulkUpload.enable = true;
->   };
-> };
-> ```
->
-> I would be really happy to keep the Nextcloud module slim and only add options which are reused in the module somewhere else. There are some other options in the Nextcloud module too which could be handled by `extraOptions` now and might not be required anymore ...
-
-I don't yet know. I'm newbie in NixOS and Nixpkgs.
-
-With this patch I fixed my client<>server problem
+Actually no, the large number of Common Lisp packages are really small and really fast to build, it's fine to do to `master`
