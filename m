@@ -1,416 +1,311 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/53] nixos/gitlab: convert manual chapter to MD
-Date: Wed, 04 Jan 2023 08:07:03 +0000
-Message-ID: <208983.patch.73d8b04f3056@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/53] nixos/sourcehut: convert manual chapter to MD
+Date: Wed, 04 Jan 2023 08:07:04 +0000
+Message-ID: <208983.patch.0cc9d6cf5d26@nixpkgs.nixlore.dev>
 In-Reply-To: <208983@nixpkgs.nixlore.dev>
 References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/73d8b04f3056aaff635885f9dacb253c75239656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/0cc9d6cf5d264b4a561105c667c9d1065d05528f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gitlab.md  | 112 ++++++++++++
- nixos/modules/services/misc/gitlab.nix |   2 +
- nixos/modules/services/misc/gitlab.xml | 226 ++++++++++++-------------
- 3 files changed, 222 insertions(+), 118 deletions(-)
- create mode 100644 nixos/modules/services/misc/gitlab.md
+ .../services/misc/sourcehut/default.nix       |   2 +
+ .../services/misc/sourcehut/sourcehut.md      |  93 ++++++++++++
+ .../services/misc/sourcehut/sourcehut.xml     | 138 +++++++++---------
+ 3 files changed, 160 insertions(+), 73 deletions(-)
+ create mode 100644 nixos/modules/services/misc/sourcehut/sourcehut.md
 
-diff --git a/nixos/modules/services/misc/gitlab.md b/nixos/modules/services/misc/gitlab.md
-new file mode 100644
-index 000000000000..916b23584ed0
---- /dev/null
-+++ b/nixos/modules/services/misc/gitlab.md
-@@ -0,0 +1,112 @@
-+# GitLab {#module-services-gitlab}
-+
-+GitLab is a feature-rich git hosting service.
-+
-+## Prerequisites {#module-services-gitlab-prerequisites}
-+
-+The `gitlab` service exposes only an Unix socket at
-+`/run/gitlab/gitlab-workhorse.socket`. You need to
-+configure a webserver to proxy HTTP requests to the socket.
-+
-+For instance, the following configuration could be used to use nginx as
-+frontend proxy:
-+```
-+services.nginx = {
-+  enable = true;
-+  recommendedGzipSettings = true;
-+  recommendedOptimisation = true;
-+  recommendedProxySettings = true;
-+  recommendedTlsSettings = true;
-+  virtualHosts."git.example.com" = {
-+    enableACME = true;
-+    forceSSL = true;
-+    locations."/".proxyPass = "http://unix:/run/gitlab/gitlab-workhorse.socket";
-+  };
-+};
-+```
-+
-+## Configuring {#module-services-gitlab-configuring}
-+
-+GitLab depends on both PostgreSQL and Redis and will automatically enable
-+both services. In the case of PostgreSQL, a database and a role will be
-+created.
-+
-+The default state dir is `/var/gitlab/state`. This is where
-+all data like the repositories and uploads will be stored.
-+
-+A basic configuration with some custom settings could look like this:
-+```
-+services.gitlab = {
-+  enable = true;
-+  databasePasswordFile = "/var/keys/gitlab/db_password";
-+  initialRootPasswordFile = "/var/keys/gitlab/root_password";
-+  https = true;
-+  host = "git.example.com";
-+  port = 443;
-+  user = "git";
-+  group = "git";
-+  smtp = {
-+    enable = true;
-+    address = "localhost";
-+    port = 25;
-+  };
-+  secrets = {
-+    dbFile = "/var/keys/gitlab/db";
-+    secretFile = "/var/keys/gitlab/secret";
-+    otpFile = "/var/keys/gitlab/otp";
-+    jwsFile = "/var/keys/gitlab/jws";
-+  };
-+  extraConfig = {
-+    gitlab = {
-+      email_from = "gitlab-no-reply@example.com";
-+      email_display_name = "Example GitLab";
-+      email_reply_to = "gitlab-no-reply@example.com";
-+      default_projects_features = { builds = false; };
-+    };
-+  };
-+};
-+```
-+
-+If you're setting up a new GitLab instance, generate new
-+secrets. You for instance use
-+`tr -dc A-Za-z0-9 < /dev/urandom | head -c 128 > /var/keys/gitlab/db` to
-+generate a new db secret. Make sure the files can be read by, and
-+only by, the user specified by
-+[services.gitlab.user](#opt-services.gitlab.user). GitLab
-+encrypts sensitive data stored in the database. If you're restoring
-+an existing GitLab instance, you must specify the secrets secret
-+from `config/secrets.yml` located in your GitLab
-+state folder.
-+
-+When `incoming_mail.enabled` is set to `true`
-+in [extraConfig](#opt-services.gitlab.extraConfig) an additional
-+service called `gitlab-mailroom` is enabled for fetching incoming mail.
-+
-+Refer to [](#ch-options) for all available configuration
-+options for the [services.gitlab](#opt-services.gitlab.enable) module.
-+
-+## Maintenance {#module-services-gitlab-maintenance}
-+
-+### Backups {#module-services-gitlab-maintenance-backups}
-+
-+Backups can be configured with the options in
-+[services.gitlab.backup](#opt-services.gitlab.backup.keepTime). Use
-+the [services.gitlab.backup.startAt](#opt-services.gitlab.backup.startAt)
-+option to configure regular backups.
-+
-+To run a manual backup, start the `gitlab-backup` service:
-+```ShellSession
-+$ systemctl start gitlab-backup.service
-+```
-+
-+### Rake tasks {#module-services-gitlab-maintenance-rake}
-+
-+You can run GitLab's rake tasks with `gitlab-rake`
-+which will be available on the system when GitLab is enabled. You
-+will have to run the command as the user that you configured to run
-+GitLab with.
-+
-+A list of all available rake tasks can be obtained by running:
-+```ShellSession
-+$ sudo -u git -H gitlab-rake -T
-+```
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index e7c707228f1b..d5dfc22dc226 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1502,6 +1502,8 @@ in {
- 
-   };
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+index 7dd254e34920..da3bf0698130 100644
+--- a/nixos/modules/services/misc/sourcehut/default.nix
++++ b/nixos/modules/services/misc/sourcehut/default.nix
+@@ -1390,6 +1390,8 @@ in
+     '')
+   ];
  
 +  # Don't edit the docbook xml directly, edit the md and generate it:
-+  # `pandoc gitlab.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > gitlab.xml`
-   meta.doc = ./gitlab.xml;
- 
++  # `pandoc sourcehut.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > sourcehut.xml`
+   meta.doc = ./sourcehut.xml;
+   meta.maintainers = with maintainers; [ tomberek ];
  }
-diff --git a/nixos/modules/services/misc/gitlab.xml b/nixos/modules/services/misc/gitlab.xml
-index a9f8d5fd7219..42e26afa824b 100644
---- a/nixos/modules/services/misc/gitlab.xml
-+++ b/nixos/modules/services/misc/gitlab.xml
-@@ -1,151 +1,141 @@
+diff --git a/nixos/modules/services/misc/sourcehut/sourcehut.md b/nixos/modules/services/misc/sourcehut/sourcehut.md
+new file mode 100644
+index 000000000000..44d58aa0bef3
+--- /dev/null
++++ b/nixos/modules/services/misc/sourcehut/sourcehut.md
+@@ -0,0 +1,93 @@
++# Sourcehut {#module-services-sourcehut}
++
++[Sourcehut](https://sr.ht.com/) is an open-source,
++self-hostable software development platform. The server setup can be automated using
++[services.sourcehut](#opt-services.sourcehut.enable).
++
++## Basic usage {#module-services-sourcehut-basic-usage}
++
++Sourcehut is a Python and Go based set of applications.
++This NixOS module also provides basic configuration integrating Sourcehut into locally running
++`services.nginx`, `services.redis.servers.sourcehut`, `services.postfix`
++and `services.postgresql` services.
++
++A very basic configuration may look like this:
++```
++{ pkgs, ... }:
++let
++  fqdn =
++    let
++      join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
++    in join config.networking.hostName config.networking.domain;
++in {
++
++  networking = {
++    hostName = "srht";
++    domain = "tld";
++    firewall.allowedTCPPorts = [ 22 80 443 ];
++  };
++
++  services.sourcehut = {
++    enable = true;
++    git.enable = true;
++    man.enable = true;
++    meta.enable = true;
++    nginx.enable = true;
++    postfix.enable = true;
++    postgresql.enable = true;
++    redis.enable = true;
++    settings = {
++        "sr.ht" = {
++          environment = "production";
++          global-domain = fqdn;
++          origin = "https://${fqdn}";
++          # Produce keys with srht-keygen from sourcehut.coresrht.
++          network-key = "/run/keys/path/to/network-key";
++          service-key = "/run/keys/path/to/service-key";
++        };
++        webhooks.private-key= "/run/keys/path/to/webhook-key";
++    };
++  };
++
++  security.acme.certs."${fqdn}".extraDomainNames = [
++    "meta.${fqdn}"
++    "man.${fqdn}"
++    "git.${fqdn}"
++  ];
++
++  services.nginx = {
++    enable = true;
++    # only recommendedProxySettings are strictly required, but the rest make sense as well.
++    recommendedTlsSettings = true;
++    recommendedOptimisation = true;
++    recommendedGzipSettings = true;
++    recommendedProxySettings = true;
++
++    # Settings to setup what certificates are used for which endpoint.
++    virtualHosts = {
++      "${fqdn}".enableACME = true;
++      "meta.${fqdn}".useACMEHost = fqdn:
++      "man.${fqdn}".useACMEHost = fqdn:
++      "git.${fqdn}".useACMEHost = fqdn:
++    };
++  };
++}
++```
++
++  The `hostName` option is used internally to configure the nginx
++reverse-proxy. The `settings` attribute set is
++used by the configuration generator and the result is placed in `/etc/sr.ht/config.ini`.
++
++## Configuration {#module-services-sourcehut-configuration}
++
++All configuration parameters are also stored in
++`/etc/sr.ht/config.ini` which is generated by
++the module and linked from the store to ensure that all values from `config.ini`
++can be modified by the module.
++
++## Using an alternative webserver as reverse-proxy (e.g. `httpd`) {#module-services-sourcehut-httpd}
++
++By default, `nginx` is used as reverse-proxy for `sourcehut`.
++However, it's possible to use e.g. `httpd` by explicitly disabling
++`nginx` using [](#opt-services.nginx.enable) and fixing the
++`settings`.
+diff --git a/nixos/modules/services/misc/sourcehut/sourcehut.xml b/nixos/modules/services/misc/sourcehut/sourcehut.xml
+index 5f9cc75bc9fd..883b6f01ef81 100644
+--- a/nixos/modules/services/misc/sourcehut/sourcehut.xml
++++ b/nixos/modules/services/misc/sourcehut/sourcehut.xml
+@@ -1,41 +1,36 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="module-services-gitlab">
-- <title>GitLab</title>
+-         xml:id="module-services-sourcehut">
+- <title>Sourcehut</title>
 - <para>
--  GitLab is a feature-rich git hosting service.
+-  <link xlink:href="https://sr.ht.com/">Sourcehut</link> is an open-source,
+-  self-hostable software development platform. The server setup can be automated using
+-  <link linkend="opt-services.sourcehut.enable">services.sourcehut</link>.
 - </para>
-- <section xml:id="module-services-gitlab-prerequisites">
--  <title>Prerequisites</title>
 -
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-gitlab">
-+  <title>GitLab</title>
+- <section xml:id="module-services-sourcehut-basic-usage">
+-  <title>Basic usage</title>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-sourcehut">
++  <title>Sourcehut</title>
    <para>
--   The <literal>gitlab</literal> service exposes only an Unix socket at
--   <literal>/run/gitlab/gitlab-workhorse.socket</literal>. You need to
--   configure a webserver to proxy HTTP requests to the socket.
-+    GitLab is a feature-rich git hosting service.
+-   Sourcehut is a Python and Go based set of applications.
+-   This NixOS module also provides basic configuration integrating Sourcehut into locally running
+-   <literal>services.nginx</literal>,
+-   <literal>services.redis.servers.sourcehut</literal>,
+-   <literal>services.postfix</literal>
+-   and
+-   <literal>services.postgresql</literal> services.
++    <link xlink:href="https://sr.ht.com/">Sourcehut</link> is an
++    open-source, self-hostable software development platform. The server
++    setup can be automated using
++    <link linkend="opt-services.sourcehut.enable">services.sourcehut</link>.
    </para>
 -
 -  <para>
--   For instance, the following configuration could be used to use nginx as
--   frontend proxy:
+-   A very basic configuration may look like this:
 -<programlisting>
-+  <section xml:id="module-services-gitlab-prerequisites">
-+    <title>Prerequisites</title>
++  <section xml:id="module-services-sourcehut-basic-usage">
++    <title>Basic usage</title>
 +    <para>
-+      The <literal>gitlab</literal> service exposes only an Unix socket
-+      at <literal>/run/gitlab/gitlab-workhorse.socket</literal>. You
-+      need to configure a webserver to proxy HTTP requests to the
-+      socket.
++      Sourcehut is a Python and Go based set of applications. This NixOS
++      module also provides basic configuration integrating Sourcehut
++      into locally running <literal>services.nginx</literal>,
++      <literal>services.redis.servers.sourcehut</literal>,
++      <literal>services.postfix</literal> and
++      <literal>services.postgresql</literal> services.
 +    </para>
 +    <para>
-+      For instance, the following configuration could be used to use
-+      nginx as frontend proxy:
++      A very basic configuration may look like this:
 +    </para>
 +    <programlisting>
- services.nginx = {
-   enable = true;
-   recommendedGzipSettings = true;
-   recommendedOptimisation = true;
-   recommendedProxySettings = true;
-   recommendedTlsSettings = true;
--  virtualHosts."git.example.com" = {
-+  virtualHosts.&quot;git.example.com&quot; = {
-     enableACME = true;
-     forceSSL = true;
--    locations."/".proxyPass = "http://unix:/run/gitlab/gitlab-workhorse.socket";
-+    locations.&quot;/&quot;.proxyPass = &quot;http://unix:/run/gitlab/gitlab-workhorse.socket&quot;;
+ { pkgs, ... }:
+ let
+   fqdn =
+     let
+-      join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
++      join = hostName: domain: hostName + optionalString (domain != null) &quot;.${domain}&quot;;
+     in join config.networking.hostName config.networking.domain;
+ in {
+ 
+   networking = {
+-    hostName = "srht";
+-    domain = "tld";
++    hostName = &quot;srht&quot;;
++    domain = &quot;tld&quot;;
+     firewall.allowedTCPPorts = [ 22 80 443 ];
    };
- };
- </programlisting>
--  </para>
-- </section>
-- <section xml:id="module-services-gitlab-configuring">
--  <title>Configuring</title>
--
--  <para>
--   GitLab depends on both PostgreSQL and Redis and will automatically enable
--   both services. In the case of PostgreSQL, a database and a role will be
--   created.
--  </para>
--
--  <para>
--   The default state dir is <literal>/var/gitlab/state</literal>. This is where
--   all data like the repositories and uploads will be stored.
--  </para>
--
--  <para>
--   A basic configuration with some custom settings could look like this:
--<programlisting>
-+  </section>
-+  <section xml:id="module-services-gitlab-configuring">
-+    <title>Configuring</title>
-+    <para>
-+      GitLab depends on both PostgreSQL and Redis and will automatically
-+      enable both services. In the case of PostgreSQL, a database and a
-+      role will be created.
-+    </para>
-+    <para>
-+      The default state dir is <literal>/var/gitlab/state</literal>.
-+      This is where all data like the repositories and uploads will be
-+      stored.
-+    </para>
-+    <para>
-+      A basic configuration with some custom settings could look like
-+      this:
-+    </para>
-+    <programlisting>
- services.gitlab = {
-   enable = true;
--  databasePasswordFile = "/var/keys/gitlab/db_password";
--  initialRootPasswordFile = "/var/keys/gitlab/root_password";
-+  databasePasswordFile = &quot;/var/keys/gitlab/db_password&quot;;
-+  initialRootPasswordFile = &quot;/var/keys/gitlab/root_password&quot;;
-   https = true;
--  host = "git.example.com";
-+  host = &quot;git.example.com&quot;;
-   port = 443;
--  user = "git";
--  group = "git";
-+  user = &quot;git&quot;;
-+  group = &quot;git&quot;;
-   smtp = {
-     enable = true;
--    address = "localhost";
-+    address = &quot;localhost&quot;;
-     port = 25;
-   };
-   secrets = {
--    dbFile = "/var/keys/gitlab/db";
--    secretFile = "/var/keys/gitlab/secret";
--    otpFile = "/var/keys/gitlab/otp";
--    jwsFile = "/var/keys/gitlab/jws";
-+    dbFile = &quot;/var/keys/gitlab/db&quot;;
-+    secretFile = &quot;/var/keys/gitlab/secret&quot;;
-+    otpFile = &quot;/var/keys/gitlab/otp&quot;;
-+    jwsFile = &quot;/var/keys/gitlab/jws&quot;;
-   };
-   extraConfig = {
-     gitlab = {
--      email_from = "gitlab-no-reply@example.com";
--      email_display_name = "Example GitLab";
--      email_reply_to = "gitlab-no-reply@example.com";
-+      email_from = &quot;gitlab-no-reply@example.com&quot;;
-+      email_display_name = &quot;Example GitLab&quot;;
-+      email_reply_to = &quot;gitlab-no-reply@example.com&quot;;
-       default_projects_features = { builds = false; };
+ 
+@@ -49,22 +44,22 @@ in {
+     postgresql.enable = true;
+     redis.enable = true;
+     settings = {
+-        "sr.ht" = {
+-          environment = "production";
++        &quot;sr.ht&quot; = {
++          environment = &quot;production&quot;;
+           global-domain = fqdn;
+-          origin = "https://${fqdn}";
++          origin = &quot;https://${fqdn}&quot;;
+           # Produce keys with srht-keygen from sourcehut.coresrht.
+-          network-key = "/run/keys/path/to/network-key";
+-          service-key = "/run/keys/path/to/service-key";
++          network-key = &quot;/run/keys/path/to/network-key&quot;;
++          service-key = &quot;/run/keys/path/to/service-key&quot;;
+         };
+-        webhooks.private-key= "/run/keys/path/to/webhook-key";
++        webhooks.private-key= &quot;/run/keys/path/to/webhook-key&quot;;
      };
    };
- };
+ 
+-  security.acme.certs."${fqdn}".extraDomainNames = [
+-    "meta.${fqdn}"
+-    "man.${fqdn}"
+-    "git.${fqdn}"
++  security.acme.certs.&quot;${fqdn}&quot;.extraDomainNames = [
++    &quot;meta.${fqdn}&quot;
++    &quot;man.${fqdn}&quot;
++    &quot;git.${fqdn}&quot;
+   ];
+ 
+   services.nginx = {
+@@ -77,43 +72,40 @@ in {
+ 
+     # Settings to setup what certificates are used for which endpoint.
+     virtualHosts = {
+-      "${fqdn}".enableACME = true;
+-      "meta.${fqdn}".useACMEHost = fqdn:
+-      "man.${fqdn}".useACMEHost = fqdn:
+-      "git.${fqdn}".useACMEHost = fqdn:
++      &quot;${fqdn}&quot;.enableACME = true;
++      &quot;meta.${fqdn}&quot;.useACMEHost = fqdn:
++      &quot;man.${fqdn}&quot;.useACMEHost = fqdn:
++      &quot;git.${fqdn}&quot;.useACMEHost = fqdn:
+     };
+   };
+ }
  </programlisting>
 -  </para>
 -
 -  <para>
--   If you're setting up a new GitLab instance, generate new
--   secrets. You for instance use <literal>tr -dc A-Za-z0-9 &lt;
--   /dev/urandom | head -c 128 &gt; /var/keys/gitlab/db</literal> to
--   generate a new db secret. Make sure the files can be read by, and
--   only by, the user specified by <link
--   linkend="opt-services.gitlab.user">services.gitlab.user</link>. GitLab
--   encrypts sensitive data stored in the database. If you're restoring
--   an existing GitLab instance, you must specify the secrets secret
--   from <literal>config/secrets.yml</literal> located in your GitLab
--   state folder.
--  </para>
--
--  <para>
--    When <literal>incoming_mail.enabled</literal> is set to <literal>true</literal>
--    in <link linkend="opt-services.gitlab.extraConfig">extraConfig</link> an additional
--    service called <literal>gitlab-mailroom</literal> is enabled for fetching incoming mail.
--  </para>
--
--  <para>
--   Refer to <xref linkend="ch-options" /> for all available configuration
--   options for the
--   <link linkend="opt-services.gitlab.enable">services.gitlab</link> module.
+-   The <literal>hostName</literal> option is used internally to configure the nginx
+-   reverse-proxy. The <literal>settings</literal> attribute set is
+-   used by the configuration generator and the result is placed in <literal>/etc/sr.ht/config.ini</literal>.
 -  </para>
 - </section>
-- <section xml:id="module-services-gitlab-maintenance">
--  <title>Maintenance</title>
 -
--  <section xml:id="module-services-gitlab-maintenance-backups">
--   <title>Backups</title>
--   <para>
--     Backups can be configured with the options in <link
--     linkend="opt-services.gitlab.backup.keepTime">services.gitlab.backup</link>. Use
--     the <link
--     linkend="opt-services.gitlab.backup.startAt">services.gitlab.backup.startAt</link>
--     option to configure regular backups.
--   </para>
+- <section xml:id="module-services-sourcehut-configuration">
+-  <title>Configuration</title>
 -
--   <para>
--     To run a manual backup, start the <literal>gitlab-backup</literal> service:
--<screen>
--<prompt>$ </prompt>systemctl start gitlab-backup.service
--</screen>
--   </para>
-+    <para>
-+      If you're setting up a new GitLab instance, generate new secrets.
-+      You for instance use
-+      <literal>tr -dc A-Za-z0-9 &lt; /dev/urandom | head -c 128 &gt; /var/keys/gitlab/db</literal>
-+      to generate a new db secret. Make sure the files can be read by,
-+      and only by, the user specified by
-+      <link linkend="opt-services.gitlab.user">services.gitlab.user</link>.
-+      GitLab encrypts sensitive data stored in the database. If you're
-+      restoring an existing GitLab instance, you must specify the
-+      secrets secret from <literal>config/secrets.yml</literal> located
-+      in your GitLab state folder.
-+    </para>
-+    <para>
-+      When <literal>incoming_mail.enabled</literal> is set to
-+      <literal>true</literal> in
-+      <link linkend="opt-services.gitlab.extraConfig">extraConfig</link>
-+      an additional service called <literal>gitlab-mailroom</literal> is
-+      enabled for fetching incoming mail.
-+    </para>
-+    <para>
-+      Refer to <xref linkend="ch-options"></xref> for all available
-+      configuration options for the
-+      <link linkend="opt-services.gitlab.enable">services.gitlab</link>
-+      module.
-+    </para>
-   </section>
+-  <para>
+-   All configuration parameters are also stored in
+-   <literal>/etc/sr.ht/config.ini</literal> which is generated by
+-   the module and linked from the store to ensure that all values from <literal>config.ini</literal>
+-   can be modified by the module.
+-  </para>
 -
--  <section xml:id="module-services-gitlab-maintenance-rake">
--   <title>Rake tasks</title>
--
--   <para>
--    You can run GitLab's rake tasks with <literal>gitlab-rake</literal>
--    which will be available on the system when GitLab is enabled. You
--    will have to run the command as the user that you configured to run
--    GitLab with.
--   </para>
--
--   <para>
--    A list of all available rake tasks can be obtained by running:
--<screen>
--<prompt>$ </prompt>sudo -u git -H gitlab-rake -T
--</screen>
--   </para>
-+  <section xml:id="module-services-gitlab-maintenance">
-+    <title>Maintenance</title>
-+    <section xml:id="module-services-gitlab-maintenance-backups">
-+      <title>Backups</title>
-+      <para>
-+        Backups can be configured with the options in
-+        <link linkend="opt-services.gitlab.backup.keepTime">services.gitlab.backup</link>.
-+        Use the
-+        <link linkend="opt-services.gitlab.backup.startAt">services.gitlab.backup.startAt</link>
-+        option to configure regular backups.
-+      </para>
-+      <para>
-+        To run a manual backup, start the
-+        <literal>gitlab-backup</literal> service:
-+      </para>
-+      <programlisting>
-+$ systemctl start gitlab-backup.service
-+</programlisting>
-+    </section>
-+    <section xml:id="module-services-gitlab-maintenance-rake">
-+      <title>Rake tasks</title>
-+      <para>
-+        You can run GitLab's rake tasks with
-+        <literal>gitlab-rake</literal> which will be available on the
-+        system when GitLab is enabled. You will have to run the command
-+        as the user that you configured to run GitLab with.
-+      </para>
-+      <para>
-+        A list of all available rake tasks can be obtained by running:
-+      </para>
-+      <programlisting>
-+$ sudo -u git -H gitlab-rake -T
-+</programlisting>
-+    </section>
-   </section>
 - </section>
+-
+- <section xml:id="module-services-sourcehut-httpd">
+-  <title>Using an alternative webserver as reverse-proxy (e.g. <literal>httpd</literal>)</title>
+-  <para>
+-   By default, <literal>nginx</literal> is used as reverse-proxy for <literal>sourcehut</literal>.
+-   However, it's possible to use e.g. <literal>httpd</literal> by explicitly disabling
+-   <literal>nginx</literal> using <xref linkend="opt-services.nginx.enable" /> and fixing the
+-   <literal>settings</literal>.
+-  </para>
+-</section>
+-
++    <para>
++      The <literal>hostName</literal> option is used internally to
++      configure the nginx reverse-proxy. The <literal>settings</literal>
++      attribute set is used by the configuration generator and the
++      result is placed in <literal>/etc/sr.ht/config.ini</literal>.
++    </para>
++  </section>
++  <section xml:id="module-services-sourcehut-configuration">
++    <title>Configuration</title>
++    <para>
++      All configuration parameters are also stored in
++      <literal>/etc/sr.ht/config.ini</literal> which is generated by the
++      module and linked from the store to ensure that all values from
++      <literal>config.ini</literal> can be modified by the module.
++    </para>
++  </section>
++  <section xml:id="module-services-sourcehut-httpd">
++    <title>Using an alternative webserver as reverse-proxy (e.g.
++    <literal>httpd</literal>)</title>
++    <para>
++      By default, <literal>nginx</literal> is used as reverse-proxy for
++      <literal>sourcehut</literal>. However, it's possible to use e.g.
++      <literal>httpd</literal> by explicitly disabling
++      <literal>nginx</literal> using
++      <xref linkend="opt-services.nginx.enable"></xref> and fixing the
++      <literal>settings</literal>.
++    </para>
++  </section>
  </chapter>
