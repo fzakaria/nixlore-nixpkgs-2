@@ -1,27 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: include and utilize systemd service from upstream
-Date: Sun, 20 Nov 2022 12:05:53 +0000
-Message-ID: <147305.rc1027278120@nixpkgs.nixlore.dev>
-In-Reply-To: <147305.rc1027277761@nixpkgs.nixlore.dev>
-References: <147305@nixpkgs.nixlore.dev> <147305.rc1027277761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marp: update to 1.4.2
+Date: Wed, 04 Jan 2023 16:03:19 +0000
+Message-ID: <147311.c1371115870@nixpkgs.nixlore.dev>
+In-Reply-To: <147311@nixpkgs.nixlore.dev>
+References: <147311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147305#discussion_r1027278120
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147311#issuecomment-1371115870
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -171,34 +171,27 @@ in
-> [...]
-> +        ExecReload = [ "" "${cfg.package}/bin/caddy reload --config ${configJSON}" ];
-> +
->          User = cfg.user;
->          Group = cfg.group;
-> +        ReadWriteDirectories = cfg.dataDir;
->          Restart = "on-abnormal";
-> -        AmbientCapabilities = "cap_net_bind_service";
-> -        CapabilityBoundingSet = "cap_net_bind_service";
+`marp` has long been superseded by `marp-cli` (https://github.com/NixOS/nixpkgs/pull/90241).
 
-Ah, they're in the upstream service file. Never mind me.
+I think this PR can be closed.
