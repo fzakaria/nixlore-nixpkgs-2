@@ -1,27 +1,19 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
-Date: Wed, 04 Jan 2023 18:42:10 +0000
-Message-ID: <209063.rc1061782482@nixpkgs.nixlore.dev>
-In-Reply-To: <209063.rc1061726521@nixpkgs.nixlore.dev>
-References: <209063@nixpkgs.nixlore.dev> <209063.rc1061726521@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 18:43:46 +0000
+Message-ID: <209063.c1371289999@nixpkgs.nixlore.dev>
+In-Reply-To: <209063@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1061782482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#issuecomment-1371289999
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -468,15 +511,7 @@ in
-> [...]
-> -  # - gcc: from nixpkgs, built by bootstrapFiles toolchain. Can assume
-> -  #        it has almost no code from bootstrapTools as gcc bootstraps
-> -  #        internally. The only exceptions are crt files from glibc
-> -  #        built by bootstrapTools used to link executables and libraries,
-> -  #        and the bootstrapTools-built, statically-linked
-> -  #        lib{mpfr,mpc,gmp,isl}.a which are linked into the final gcc
-> -  #        (see commit cfde88976ba4cddd01b1bb28b40afd12ea93a11d).
-> +  # - coreutils, binutils, glibc, gcc: from nixpkgs, built by bootstrapFiles toolchain
+> I'll push it in a few minutes along with comment updates.
 
-Oh, good catch! Pushed the update.
+Pushed the update. Was able to build `stdenv` on `x86_64` and a bunch of `c++` packages on top of it.
+
+Should be ready to test.
