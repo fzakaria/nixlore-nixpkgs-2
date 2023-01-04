@@ -1,55 +1,32 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.deprecated: build offline documentation
-Date: Wed, 04 Jan 2023 01:32:03 +0000
-Message-ID: <208963.patch.f1f5c2a60aac@nixpkgs.nixlore.dev>
-In-Reply-To: <208963@nixpkgs.nixlore.dev>
-References: <208963@nixpkgs.nixlore.dev>
+Subject: Re: git immediately dies on aarch64-darwin
+Date: Wed, 04 Jan 2023 01:34:54 +0000
+Message-ID: <208951.c1370393692@nixpkgs.nixlore.dev>
+In-Reply-To: <208951@nixpkgs.nixlore.dev>
+References: <208951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208963/commits/f1f5c2a60aac80561831299e1f344ada0f40c42b
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208951#issuecomment-1370393692
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/deprecated/default.nix       | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Works for me:
 
-diff --git a/pkgs/development/python-modules/deprecated/default.nix b/pkgs/development/python-modules/deprecated/default.nix
-index d172849d6c33..4c8dae04e7bd 100644
---- a/pkgs/development/python-modules/deprecated/default.nix
-+++ b/pkgs/development/python-modules/deprecated/default.nix
-@@ -1,20 +1,27 @@
- { lib
--, fetchPypi
-+, fetchFromGitHub
- , buildPythonPackage
- , wrapt
- , pytestCheckHook
-+, sphinxHook
- }:
- 
- buildPythonPackage rec {
-   pname = "deprecated";
-   version = "1.2.13";
-+  outputs = [ "out" "doc" ];
- 
--  src = fetchPypi {
--    pname = "Deprecated";
--    inherit version;
--    hash = "sha256-Q6xTNdqQwxwkugKK9TapHUHVP55pAd2wIbzFcs5E440=";
-+  src = fetchFromGitHub {
-+    owner = "tantale";
-+    repo = "deprecated";
-+    rev = "v${version}";
-+    hash = "sha256-rCDUY/TVmJqhrxDah62lEhqpr05JNZSyiFNTlHvSnmw=";
-   };
- 
-+  nativeBuildInputs = [
-+    sphinxHook
-+  ];
-+
-   propagatedBuildInputs = [
-     wrapt
-   ];
+```bash
+$ nix run github:nixos/nixpkgs/master#git status                                                                                                                                                                                                                                                                 
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ nix run nixpkgs#nix-info -- -m                                                                                                                                                                                                                                                                                     
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.5.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(kubukoz): `"nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/kubukoz/.nix-defexpr/channels/nixpkgs`
+```
