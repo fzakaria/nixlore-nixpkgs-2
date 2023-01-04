@@ -1,22 +1,15 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maestro: 1.18.2 -> 1.18.3
-Date: Wed, 04 Jan 2023 14:27:40 +0000
-Message-ID: <208975.rc1061537471@nixpkgs.nixlore.dev>
-In-Reply-To: <208975.rc1061526045@nixpkgs.nixlore.dev>
-References: <208975@nixpkgs.nixlore.dev> <208975.rc1061526045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: throw from ghcjs.cc.outputs rather than ghcjs.cc
+Date: Wed, 04 Jan 2023 14:28:28 +0000
+Message-ID: <208993.c1370998944@nixpkgs.nixlore.dev>
+In-Reply-To: <208993@nixpkgs.nixlore.dev>
+References: <208993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208975#discussion_r1061537471
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208993#issuecomment-1370998944
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ktlint/default.nix b/pkgs/development/tools/ktlint/default.nix
-> @@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://ktlint.github.io/";
->      license = licenses.mit;
->      platforms = jre_headless.meta.platforms;
-> +    changelog = "https://github.com/mobile-dev-inc/maestro/blob/main/CHANGELOG.md";
-
-Thanks for catching this. Corrected it
+This might still be a good idea, but note both of you that I made a `stdenv.hasCC` which can be used to guard accesses to e.g. `stdenv.cc.isClang`.
