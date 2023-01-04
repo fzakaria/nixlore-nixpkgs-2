@@ -1,31 +1,66 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] pypy38: 7.3.9 -> 7.3.11
-Date: Wed, 04 Jan 2023 22:25:56 +0000
-Message-ID: <209100.patch.be456598db9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] pythonInterpreters.pypy27_prebuilt: add support for aarch64-linux
+Date: Wed, 04 Jan 2023 22:25:57 +0000
+Message-ID: <209100.patch.a49d01ce3f77@nixpkgs.nixlore.dev>
 In-Reply-To: <209100@nixpkgs.nixlore.dev>
 References: <209100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100/commits/be456598db9e4ce72684686683210f11da232efb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100/commits/a49d01ce3f77ba8eb1eebfaf677e2645466b7925
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/python/default.nix         | 5 ++++-
+ .../interpreters/python/pypy/prebuilt_2_7.nix            | 9 +++++++--
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index b1aedad30027..53a471ccedf1 100644
+index 53a471ccedf1..6f4d941e9cbe 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -279,7 +279,7 @@ in {
-   pypy38 = __splicedPackages.pypy39.override {
-     self = __splicedPackages.pythonInterpreters.pypy38;
-     pythonVersion = "3.8";
--    sha256 = "sha256-W12dklbxKhKa+DhOL1gb36s7wPu+OgpIDZwdLpVJDrE=";
-+    sha256 = "sha256-TWdpv8pzc06GZv1wUDt86wam4lkRDmFzMbs4mcpOYFg=";
+@@ -293,7 +293,10 @@ in {
+       patch = "11";
+     };
+ 
+-    sha256 = "sha256-uo7ZWKkFwHNaTP/yh1wlCJlU3AIOCH2YKw/6W52jFs0="; # linux64
++    sha256 = {
++      aarch64-linux = "sha256-6pJNod7+kyXvdg4oiwT5hGFOQFWA9TIetqXI9Tm9QVo=";
++      x86_64-linux = "sha256-uo7ZWKkFwHNaTP/yh1wlCJlU3AIOCH2YKw/6W52jFs0=";
++    }.${stdenv.system};
+     pythonVersion = "2.7";
+     inherit passthruFun;
+   };
+diff --git a/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix b/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
+index 877a00efa483..c987f51295bb 100644
+--- a/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
++++ b/pkgs/development/interpreters/python/pypy/prebuilt_2_7.nix
+@@ -55,11 +55,16 @@ let
+     tk-8_5
+   ];
+ 
++  downloadUrls = {
++    aarch64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-aarch64.tar.bz2";
++    x86_64-linux = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-linux64.tar.bz2";
++  };
++
+ in with passthru; stdenv.mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+-    url = "https://downloads.python.org/pypy/pypy${pythonVersion}-v${version}-linux64.tar.bz2";
++    url = downloadUrls.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+     inherit sha256;
    };
  
-   pypy37 = throw "pypy37 has been removed from nixpkgs since it is no longer supported upstream"; # Added 2023-01-04
+@@ -124,7 +129,7 @@ in with passthru; stdenv.mkDerivation {
+     homepage = "http://pypy.org/";
+     description = "Fast, compliant alternative implementation of the Python language (${pythonVersion})";
+     license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
++    platforms = lib.mapAttrsToList (arch: _: arch) downloadUrls;
+   };
+ 
+ }
