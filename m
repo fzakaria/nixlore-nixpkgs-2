@@ -1,46 +1,71 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.tubeup: 0.0.34 -> 0.0.35
-Date: Wed, 04 Jan 2023 02:03:04 +0000
-Message-ID: <208966.patch.e76246283bdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.tubeup: add changelog to meta
+Date: Wed, 04 Jan 2023 02:03:05 +0000
+Message-ID: <208966.patch.d73083e05966@nixpkgs.nixlore.dev>
 In-Reply-To: <208966@nixpkgs.nixlore.dev>
 References: <208966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208966/commits/e76246283bdd209e9559f6bbec38ef85ef857df3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208966/commits/d73083e05966ba8da1efea752a5272d2794a072f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bibanon/tubeup/releases/tag/0.00.35
+- update disabled
 ---
- pkgs/development/python-modules/tubeup/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/tubeup/default.nix         | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tubeup/default.nix b/pkgs/development/python-modules/tubeup/default.nix
-index 045780219d42..6dc5dcdb3a0f 100644
+index 6dc5dcdb3a0f..abb5e6c1fc0f 100644
 --- a/pkgs/development/python-modules/tubeup/default.nix
 +++ b/pkgs/development/python-modules/tubeup/default.nix
-@@ -9,18 +9,20 @@
+@@ -4,7 +4,8 @@
+ , fetchPypi
+ , yt-dlp
+ , docopt
+-, isPy27
++, pythonOlder
++, urllib3
+ }:
  
  buildPythonPackage rec {
-   pname = "tubeup";
--  version = "0.0.34";
-+  version = "0.0.35";
+@@ -12,7 +13,7 @@ buildPythonPackage rec {
+   version = "0.0.35";
    format = "setuptools";
  
-   disabled = isPy27;
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ae1e606b243fd70742f8b5871c497628d258ee9f416caa46544aca9a5fbfbca0";
-+    sha256 = "006aea68bb8d967a7427c58ee7862e3f2481dae667c2bbcfb1a1f2fd80e665d1";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
-+      --replace "internetarchive==3.0.2" "internetarchive" \
-+      --replace "urllib3==1.26.13" "urllib3" \
+@@ -26,9 +27,16 @@ buildPythonPackage rec {
        --replace "docopt==0.6.2" "docopt"
    '';
  
+-  propagatedBuildInputs = [ internetarchive docopt yt-dlp ];
++  propagatedBuildInputs = [
++    internetarchive
++    docopt
++    urllib3
++    yt-dlp
++  ];
+ 
+-  pythonImportsCheck = [ "tubeup" ];
++  pythonImportsCheck = [
++    "tubeup"
++  ];
+ 
+   # Tests failing upstream
+   doCheck = false;
+@@ -36,7 +44,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Youtube (and other video site) to Internet Archive Uploader";
+     homepage = "https://github.com/bibanon/tubeup";
++    changelog = "https://github.com/bibanon/tubeup/releases/tag/${version}";
+     license = licenses.gpl3Only;
+-    maintainers = [ maintainers.marsam ];
++    maintainers = with maintainers; [ marsam ];
+   };
+ }
