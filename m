@@ -1,32 +1,31 @@
-From: "squalus" <squalus@squalus.net>
+From: "Liam Diprose" <liam@liamdiprose.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] nixos/grafana: add Admin to valid auto_assign_org_role values
-Date: Wed, 04 Jan 2023 17:30:25 +0000
-Message-ID: <209067.patch.cec22c7a99e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] zrythm: add path for fallback icons
+Date: Wed, 04 Jan 2023 17:30:26 +0000
+Message-ID: <209067.patch.d8444b22b32e@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/cec22c7a99e418f4dedb4587e81493d914eaed72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/d8444b22b32eb04d1e2eb7a22141be6d0b5549a0
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef90ce7093f36a74523afbbf3714a466aa59bb79)
+(cherry picked from commit 91b2c4bf92381c44bb7381a174bd15026b808f17)
 ---
- nixos/modules/services/monitoring/grafana.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/audio/zrythm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 9b3068796d8e..32fbb2b067e0 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -555,7 +555,7 @@ in {
-             auto_assign_org_role = mkOption {
-               description = lib.mdDoc "Default role new users will be auto assigned.";
-               default = "Viewer";
--              type = types.enum ["Viewer" "Editor"];
-+              type = types.enum ["Viewer" "Editor" "Admin"];
-             };
-           };
+diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
+index 9500c63a7af3..7b92626d5b33 100644
+--- a/pkgs/applications/audio/zrythm/default.nix
++++ b/pkgs/applications/audio/zrythm/default.nix
+@@ -160,6 +160,7 @@ stdenv.mkDerivation rec {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix GSETTINGS_SCHEMA_DIR : "$out/share/gsettings-schemas/${pname}-${version}/glib-2.0/schemas/"
++      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
+              )
+   '';
  
