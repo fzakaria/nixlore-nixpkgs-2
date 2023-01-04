@@ -1,27 +1,20 @@
-From: "drperceptron" <drperceptron@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ioquake3: fix binaries installation location; bump version
-Date: Wed, 04 Jan 2023 23:43:04 +0000
-Message-ID: <209008.rc1061974181@nixpkgs.nixlore.dev>
-In-Reply-To: <209008.rc1061418864@nixpkgs.nixlore.dev>
-References: <209008@nixpkgs.nixlore.dev> <209008.rc1061418864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
+Date: Wed, 04 Jan 2023 23:52:11 +0000
+Message-ID: <208983.rc1061977770@nixpkgs.nixlore.dev>
+In-Reply-To: <208983.patch.53fc887582fb@nixpkgs.nixlore.dev>
+References: <208983@nixpkgs.nixlore.dev> <208983.patch.53fc887582fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209008#discussion_r1061974181
-X-GitHub-Login: drperceptron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1061977770
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
-> @@ -56,6 +57,12 @@ stdenv.mkDerivation {
->      mkdir -p $out/baseq3
->    '';
->  
-> +  postInstall = ''
-> +    mkdir $out/bin
-> +    makeWrapper $out/ioquake3.x86_64 $out/bin/ioquake3
-> +    makeWrapper $out/ioq3ded.x86_64 $out/bin/ioq3ded
+> diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
+> @@ -60,8 +60,8 @@
+> 
+>  <programlisting>
 
-Thank you. Fixed.
-
-When I realized supported platforms are all `lib.platforms.linux` it became obvious this was something to defer to the package's installer. We now simply specify `COPYBINDIR` to `installFlags`.
+Maybe we could start marking these `language="nix nixos-module"`. Then we could re-add those links automatically.
