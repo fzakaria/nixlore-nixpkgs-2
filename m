@@ -1,43 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] python3Packages.async-upnp-client: 0.32.3 -> 0.33.0
-Date: Wed, 04 Jan 2023 22:14:50 +0000
-Message-ID: <209096.patch.98c92e795050@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] python3Packages.bthome-ble: 2.3.1 -> 2.4.0
+Date: Wed, 04 Jan 2023 22:14:51 +0000
+Message-ID: <209096.patch.10140fc79f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <209096@nixpkgs.nixlore.dev>
 References: <209096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209096/commits/98c92e795050e2484f07f91b4387500a95472281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209096/commits/10140fc79f5a79d9d4b71b7bdadc5b87a7593191
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StevenLooman/async_upnp_client/compare/refs/tags/0.32.3...0.33.0
-
-Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.33.0/CHANGES.rst
 ---
- pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
+ pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 451ac4ed221f..5299ad46e505 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
+index 5831ea18ee33..8e25f403a5e8 100644
+--- a/pkgs/development/python-modules/bthome-ble/default.nix
++++ b/pkgs/development/python-modules/bthome-ble/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.32.3";
-+  version = "0.33.0";
-   format = "setuptools";
+   pname = "bthome-ble";
+-  version = "2.3.1";
++  version = "2.4.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1/RW84ammc6mu90izMtL7Cv11krc4WhdqCSq9ncFibI=";
-+    hash = "sha256-I7C2ho+pmowerJFK82wYcqEOhRV3KZ5j5IBVCKjhllM=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4KsMYQQN/4A2sbk2Fj8CYOBf7/UAciJ4wTSFYZaCfdk=";
++    hash = "sha256-BLRXoKZkSWgzGIztwmO8El8pF25QBrTEX05FWXZrHxc=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
