@@ -1,30 +1,32 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "0z13" <0z13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chia: fix build
-Date: Wed, 04 Jan 2023 15:49:26 +0000
-Message-ID: <209052.patch.18fd8e32e96b@nixpkgs.nixlore.dev>
-In-Reply-To: <209052@nixpkgs.nixlore.dev>
-References: <209052@nixpkgs.nixlore.dev>
+Subject: devpi-server: add devpi-web plugin
+Date: Wed, 04 Jan 2023 15:53:15 +0000
+Message-ID: <209053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209052/commits/18fd8e32e96bcf1c68f7db1705e684ebee5c5e2a
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209053
+X-GitHub-Login: 0z13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/chia/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
+Hello!
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index 801cfd38cd1d..bae0fc7988d9 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -54,6 +54,7 @@ let chia = python3Packages.buildPythonApplication rec {
-     fasteners
-     filelock
-     keyrings-cryptfile
-+    psutil
-     pyyaml
-     setproctitle
-     setuptools # needs pkg_resources at runtime
+Currently running devpi-server with the devpi-web plugin. I'm wondering if there's any interest in adding the plugin to the devpi-server package-ecosystem?
+
+I made a draft-PR with the devpi-web package [here](https://github.com/NixOS/nixpkgs/pull/209049).
+
+If the maintainer can see a viable path and utility in adding this package, please let me know, and I'll finish up the rest of the work. 
+
+@makefu
+
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209053
