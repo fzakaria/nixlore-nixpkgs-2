@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
-Date: Wed, 04 Jan 2023 15:58:32 +0000
-Message-ID: <208939.rc1061635449@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 15:58:36 +0000
+Message-ID: <208939.rc1061635519@nixpkgs.nixlore.dev>
 In-Reply-To: <208939.patch.75003dcb45a2@nixpkgs.nixlore.dev>
 References: <208939@nixpkgs.nixlore.dev> <208939.patch.75003dcb45a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1061635449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1061635519
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,14 @@ Content-Transfer-Encoding: 8bit
 > +{ lib
 > +, buildPythonPackage, fetchFromGitHub, pythonOlder
 > +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "anyqt";
+> +  version = "0.2.0";
 
-One item per line starting with `lib` gives us easier to read diffs in the future.
+Not needed at the moment but perhaps in the future.
 
 ```suggestion
-{ lib
-, buildPythonPackage
-, fetchFromGitHub
-, pythonOlder
-}:
+  version = "0.2.0";
+  format = "setuptools";
 ```
