@@ -1,15 +1,33 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "itsmefdil" <itsmefdil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Wed, 04 Jan 2023 04:58:32 +0000
-Message-ID: <208793.c1370488387@nixpkgs.nixlore.dev>
-In-Reply-To: <208793@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev>
+Subject: Please Update Virtualbox to Latest
+Date: Wed, 04 Jan 2023 05:00:13 +0000
+Message-ID: <208976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#issuecomment-1370488387
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208976
+X-GitHub-Login: itsmefdil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds like a good idea.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: virtualbox
+
+current version: 6.1.40
+desired version: 7.0,4
+
+###### Notify maintainers
+
+maintainers: @svanderburg
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208976
