@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imlib: drop
-Date: Wed, 04 Jan 2023 11:14:16 +0000
-Message-ID: <208995.c1370793743@nixpkgs.nixlore.dev>
-In-Reply-To: <208995@nixpkgs.nixlore.dev>
-References: <208995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: 4.3.2 -> 4.3.3
+Date: Wed, 04 Jan 2023 11:22:25 +0000
+Message-ID: <208935.merged.1672831345@nixpkgs.nixlore.dev>
+In-Reply-To: <208935@nixpkgs.nixlore.dev>
+References: <208935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208995#issuecomment-1370793743
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208935
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being insecure, it deserves backport.
+Merged into master as 5bfffa1fc0a05d15e1f5261600dfeb78082b6072.
