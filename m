@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.1.3 -> 2.1.4
-Date: Wed, 04 Jan 2023 04:07:03 +0000
-Message-ID: <208957.c1370465466@nixpkgs.nixlore.dev>
-In-Reply-To: <208957@nixpkgs.nixlore.dev>
-References: <208957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] universal-ctags: 5.9.20221106.0 -> 6.0.0
+Date: Wed, 04 Jan 2023 04:08:32 +0000
+Message-ID: <208882.merged.1672805312@nixpkgs.nixlore.dev>
+In-Reply-To: <208882@nixpkgs.nixlore.dev>
+References: <208882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208957#issuecomment-1370465466
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208882
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am affected by https://github.com/NixOS/nixpkgs/pull/197367 (so it modify the test result) but it builds all dependents and test fail but not related to this PR. So LGTM for x86_64-darwin.
+Merged into master as 76eb4a33321315008a5d961cf58d4bf194ae989d.
