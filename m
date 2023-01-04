@@ -1,24 +1,17 @@
-From: "prehonor" <prehonor@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python-for-android
-Date: Wed, 04 Jan 2023 08:51:25 +0000
-Message-ID: <208989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: 3.34 -> 3.38
+Date: Wed, 04 Jan 2023 08:52:40 +0000
+Message-ID: <208950.r1235522964@nixpkgs.nixlore.dev>
+In-Reply-To: <208950@nixpkgs.nixlore.dev>
+References: <208950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208989
-X-GitHub-Login: prehonor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208950#pullrequestreview-1235522964
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-python-for-android is a packaging tool for Python apps on Android. You can create your own Python distribution including the modules and dependencies you want, and bundle it in an APK or AAB along with your own code.
+Changes requested.
 
-**Metadata**
-
-* homepage URL:https://python-for-android.readthedocs.io/en/latest/
-* source URL:https://github.com/kivy/python-for-android
-* license:MIT license 
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/208989
+Please revert your formatting changes. Alejandra is not a preferred tool for Nixpkgs. If you need a formatter try `nixpkgs-fmt` (which is also not "official", but proposed to as). Ref: NixOS/rfcs#101
