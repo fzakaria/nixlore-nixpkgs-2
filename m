@@ -1,32 +1,17 @@
-From: "0z13" <0z13@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: devpi-server: add devpi-web plugin
-Date: Wed, 04 Jan 2023 15:53:15 +0000
-Message-ID: <209053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [22.11] wordpress6_1: init at 6.1.1
+Date: Wed, 04 Jan 2023 15:54:15 +0000
+Message-ID: <209051.c1371104489@nixpkgs.nixlore.dev>
+In-Reply-To: <209051@nixpkgs.nixlore.dev>
+References: <209051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209053
-X-GitHub-Login: 0z13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209051#issuecomment-1371104489
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Hello!
+Nice :) One thing left is that the tests should probably cover all Wordpress versions packaged. Maybe similar to the tests made in Nextcloud for all versions https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nextcloud/default.nix
 
-Currently running devpi-server with the devpi-web plugin. I'm wondering if there's any interest in adding the plugin to the devpi-server package-ecosystem?
-
-I made a draft-PR with the devpi-web package [here](https://github.com/NixOS/nixpkgs/pull/209049).
-
-If the maintainer can see a viable path and utility in adding this package, please let me know, and I'll finish up the rest of the work. 
-
-@makefu
-
-**Metadata**
-
-* homepage URL:
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/209053
+Thank you for your work!
