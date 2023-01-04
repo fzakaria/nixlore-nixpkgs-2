@@ -1,71 +1,53 @@
-From: "jackkav" <jackkav@gmail.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] add package: keet
-Date: Wed, 04 Jan 2023 20:43:29 +0000
-Message-ID: <209084.patch.314dc9e82281@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] libbluray: 1.3.2 -> 1.3.4
+Date: Wed, 04 Jan 2023 20:43:30 +0000
+Message-ID: <209084.patch.7789eab44f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <209084@nixpkgs.nixlore.dev>
 References: <209084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209084/commits/314dc9e822810e03d7514f94bea1ea2a9d222ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209084/commits/7789eab44f0ba31c46064fda14e21096f88221c6
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- .../instant-messengers/keet/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/keet/default.nix
+ .../libraries/libbluray/default.nix            | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/keet/default.nix b/pkgs/applications/networking/instant-messengers/keet/default.nix
-new file mode 100644
-index 000000000000..557078cd8b50
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/keet/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, appimageTools, fetchurl }:
-+
-+let
-+  pname = "keet";
-+  version = "1.2.1";
-+
-+  src = fetchurl {
-+    url = "https://keet.io/downloads/${version}/Keet.AppImage";
-+    sha256 = "1f76ccfa16719a24f6d84b88e5ca49fab1c372de309ce74393461903c5c49d98";
-+  };
-+
-+  appimageContents = appimageTools.extract { inherit pname version src; };
-+in appimageTools.wrapType2 {
-+  inherit src pname version;
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/${pname}-${version} $out/bin/${pname}
-+
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+  '';
-+
-+  meta = with lib; {
-+    description = "Peer-to-Peer Chat";
-+    homepage = "https://keet.io";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ extends ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d37566466fef..a2cdaad3487b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30081,6 +30081,8 @@ with pkgs;
+diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
+index f987e7c6497f..bc10d06b846c 100644
+--- a/pkgs/development/libraries/libbluray/default.nix
++++ b/pkgs/development/libraries/libbluray/default.nix
+@@ -11,27 +11,13 @@
  
-   kdeltachat = libsForQt5.callPackage ../applications/networking/instant-messengers/kdeltachat { };
+ stdenv.mkDerivation rec {
+   pname = "libbluray";
+-  version = "1.3.2";
++  version = "1.3.4";
  
-+  keet = callPackage ../applications/networking/instant-messengers/keet { };
-+
-   kepubify = callPackage ../tools/misc/kepubify { };
+   src = fetchurl {
+     url = "https://get.videolan.org/libbluray/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-RWgU258Hwe7N736ED8uyCXbvgU34dUKL+4Hs9FhR8XA=";
++    hash = "sha256-R4/9aKD13ejvbKmJt/A1taCiLFmRQuXNP/ewO76+Xys=";
+   };
  
-   kermit = callPackage ../tools/misc/kermit { };
+-  patches = [
+-    ./BDJ-JARFILE-path.patch
+-    (fetchpatch {
+-      name = "Initial-support-for-Java-18.patch";
+-      url = "https://code.videolan.org/videolan/libbluray/-/commit/3187c3080096e107f0a27eed1843232b58342577.patch";
+-      hash = "sha256-2TSciAoPzELkgmFGB38h1RgynOCJueyCL8hIADxAPHo=";
+-    })
+-    (fetchpatch {
+-      name = "bd-j-BDJSecurityManager-Change-setSecurityManager-de.patch";
+-      url = "https://code.videolan.org/videolan/libbluray/-/commit/9a2d23d049760ef9cc9661ff90011a84d90368f1.patch";
+-      hash = "sha256-xCc2h5ocXCqnpVMPQaybT2Ncs2YOzifQ0mlCCUhYlc8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ pkg-config autoreconfHook ]
+     ++ lib.optionals withJava [ ant ];
+ 
