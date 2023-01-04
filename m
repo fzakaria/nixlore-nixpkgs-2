@@ -1,12 +1,12 @@
 From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] map-machine: init at unstable-2022-10-26
-Date: Wed, 04 Jan 2023 18:19:49 +0000
-Message-ID: <198459.rc1061765811@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 18:20:16 +0000
+Message-ID: <198459.rc1061766203@nixpkgs.nixlore.dev>
 In-Reply-To: <198459.patch.61465bcfaf73@nixpkgs.nixlore.dev>
 References: <198459@nixpkgs.nixlore.dev> <198459.patch.61465bcfaf73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198459#discussion_r1061765811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198459#discussion_r1061766203
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/graphics/map-machine/default.nix b/pkgs/tools/graphics/map-machine/default.nix
 > @@ -0,0 +1,32 @@
-> +{ lib, fetchFromGitHub, python3, pkgs }:
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha512 = "sha512-VtdsI6ATIWoksLzUQGEVlcIjQ9ADrBQwfmUPPHI/DHRcC8yKKiiiKuSxF5mOphKIyWVCL065iMdnzRCccI8QLg==";
+> +  };
 > +
-> +python3.pkgs.buildPythonPackage rec {
-> +  pname = "map-machine";
-> +  version = "dcf3ffa00902d7812dd581c959e97d8d33f3a78d";
+> +  doCheck = false;
+> +
+> +  checkInputs = with python3.pkgs; [ ];
 
-Please try to ping the maintainer to get a tagged release. In the mean time, the usual convention is to name the version "unstable-YYYY-MM-DD" where you set the commit date as part of the version.
+No need for an empty list.
