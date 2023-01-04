@@ -1,23 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenvBootstrapTools: native aarch64-darwin build
-Date: Tue, 03 Jan 2023 20:57:39 +0000
-Message-ID: <202347.rc1060949574@nixpkgs.nixlore.dev>
-In-Reply-To: <202347.rc1060702210@nixpkgs.nixlore.dev>
-References: <202347@nixpkgs.nixlore.dev> <202347.rc1060702210@nixpkgs.nixlore.dev>
+Subject: Re: nix fails to build on Hydra (aarch64-darwin)
+Date: Wed, 04 Jan 2023 15:01:33 +0000
+Message-ID: <202251.c1371038592@nixpkgs.nixlore.dev>
+In-Reply-To: <202251@nixpkgs.nixlore.dev>
+References: <202251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202347#discussion_r1060949574
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202251#issuecomment-1371038592
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -11,7 +11,7 @@
->  { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
->  , officialRelease ? false
->    # The platforms for which we build Nixpkgs.
-> -, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
-> +, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]
-
-Oh, I think #208888 answers my question.
+And now it fails again due to `aws-sdk-cpp-nix`.
