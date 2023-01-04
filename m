@@ -1,17 +1,15 @@
-From: "p3t33" <p3t33@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvim-treesitter: declarative install of parsers causes errors
-Date: Wed, 04 Jan 2023 07:11:14 +0000
-Message-ID: <189838.c1370557784@nixpkgs.nixlore.dev>
-In-Reply-To: <189838@nixpkgs.nixlore.dev>
-References: <189838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sile: Drop broken flag on Darwin
+Date: Wed, 04 Jan 2023 09:01:56 +0000
+Message-ID: <189582.c1370643534@nixpkgs.nixlore.dev>
+In-Reply-To: <189582@nixpkgs.nixlore.dev>
+References: <189582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189838#issuecomment-1370557784
-X-GitHub-Login: p3t33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189582#issuecomment-1370643534
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So deciding if treesitter is active only based of shine colors isn't the best approach, especially when there are other settings/plugins that may effect the color scheme.
-
-A better "test" for if treesitter "is working" is to look into something like textobjects(nvim-treesitter-textobjects). A basic test for me(After configuring textobjects) was to try and do visual select a function/inside function and that it is working.
+@doronbehar I've now tried this build with (d484852) and without (dbf72c9) the hotfix patch and both sets of CI runs are throwing an error. I'm not sure whether to blame the Lua binary wrapper or the monkey patching or what...
