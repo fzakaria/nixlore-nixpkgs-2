@@ -1,22 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maestro: 1.18.2 -> 1.18.3
-Date: Wed, 04 Jan 2023 14:16:12 +0000
-Message-ID: <208975.rc1061526045@nixpkgs.nixlore.dev>
-In-Reply-To: <208975.patch.1bdcdba0baaa@nixpkgs.nixlore.dev>
-References: <208975@nixpkgs.nixlore.dev> <208975.patch.1bdcdba0baaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: add farcaller as a maintainer
+Date: Wed, 04 Jan 2023 14:16:30 +0000
+Message-ID: <209035.rc1061526316@nixpkgs.nixlore.dev>
+In-Reply-To: <209035.rc1061522784@nixpkgs.nixlore.dev>
+References: <209035@nixpkgs.nixlore.dev> <209035.rc1061522784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208975#discussion_r1061526045
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209035#discussion_r1061526316
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ktlint/default.nix b/pkgs/development/tools/ktlint/default.nix
-> @@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://ktlint.github.io/";
->      license = licenses.mit;
->      platforms = jre_headless.meta.platforms;
-> +    changelog = "https://github.com/mobile-dev-inc/maestro/blob/main/CHANGELOG.md";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16186,4 +16186,10 @@
+>      github = "ziguana";
+>      githubId = 45833444;
+>    };
+> +  farcaller = {
+> +    name = "Vladimir Pouzanov";
+> +    email = "farcaller@gmail.com";
+> +    github = "farcaller";
+> +    githubId = 693;
 
-Maybe you are adding this to the wrong package?
+Funny right? I was confused about it myself. Apparently I'd been here for a long while.
