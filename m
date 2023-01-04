@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.18.0 -> 1.19.0
-Date: Wed, 04 Jan 2023 21:49:04 +0000
-Message-ID: <209056.merged.1672868944@nixpkgs.nixlore.dev>
-In-Reply-To: <209056@nixpkgs.nixlore.dev>
-References: <209056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 109.0.5414.61 -> 109.0.5414.74
+Date: Wed, 04 Jan 2023 21:50:11 +0000
+Message-ID: <209087.merged.1672869011@nixpkgs.nixlore.dev>
+In-Reply-To: <209087@nixpkgs.nixlore.dev>
+References: <209087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209056
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209087
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f0f80b7fe025e59a50fb20c08c35e32d25c2364.
+Merged into master as 5f752ec14b2fc7ed91a3e0a3afb0b2c8c7b377b7.
