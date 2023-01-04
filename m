@@ -1,313 +1,841 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/53] nixos/matomo: convert manual chapter to MD
-Date: Wed, 04 Jan 2023 08:07:16 +0000
-Message-ID: <208983.patch.66fdc39d804e@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/53] nixos/nextcloud: convert manual chapter to MD
+Date: Wed, 04 Jan 2023 08:07:17 +0000
+Message-ID: <208983.patch.42ea3f26993c@nixpkgs.nixlore.dev>
 In-Reply-To: <208983@nixpkgs.nixlore.dev>
 References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/66fdc39d804eb585f4bf94993bf4abeb5469f1ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/42ea3f26993cd6b467ec900495915ec3b0a01c26
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/matomo-doc.md |  77 ++++++++
- .../modules/services/web-apps/matomo-doc.xml  | 180 +++++++++---------
- nixos/modules/services/web-apps/matomo.nix    |   2 +
- 3 files changed, 168 insertions(+), 91 deletions(-)
- create mode 100644 nixos/modules/services/web-apps/matomo-doc.md
+ nixos/modules/services/web-apps/nextcloud.md  | 237 +++++++++
+ nixos/modules/services/web-apps/nextcloud.nix |   2 +
+ nixos/modules/services/web-apps/nextcloud.xml | 502 +++++++++---------
+ 3 files changed, 500 insertions(+), 241 deletions(-)
+ create mode 100644 nixos/modules/services/web-apps/nextcloud.md
 
-diff --git a/nixos/modules/services/web-apps/matomo-doc.md b/nixos/modules/services/web-apps/matomo-doc.md
+diff --git a/nixos/modules/services/web-apps/nextcloud.md b/nixos/modules/services/web-apps/nextcloud.md
 new file mode 100644
-index 000000000000..f5536a35f7a8
+index 000000000000..014807f3da23
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/matomo-doc.md
-@@ -0,0 +1,77 @@
-+# Matomo {#module-services-matomo}
++++ b/nixos/modules/services/web-apps/nextcloud.md
+@@ -0,0 +1,237 @@
++# Nextcloud {#module-services-nextcloud}
 +
-+Matomo is a real-time web analytics application. This module configures
-+php-fpm as backend for Matomo, optionally configuring an nginx vhost as well.
++[Nextcloud](https://nextcloud.com/) is an open-source,
++self-hostable cloud platform. The server setup can be automated using
++[services.nextcloud](#opt-services.nextcloud.enable). A
++desktop client is packaged at `pkgs.nextcloud-client`.
 +
-+An automatic setup is not suported by Matomo, so you need to configure Matomo
-+itself in the browser-based Matomo setup.
++The current default by NixOS is `nextcloud25` which is also the latest
++major version available.
 +
-+## Database Setup {#module-services-matomo-database-setup}
++## Basic usage {#module-services-nextcloud-basic-usage}
 +
-+You also need to configure a MariaDB or MySQL database and -user for Matomo
-+yourself, and enter those credentials in your browser. You can use
-+passwordless database authentication via the UNIX_SOCKET authentication
-+plugin with the following SQL commands:
++Nextcloud is a PHP-based application which requires an HTTP server
++([`services.nextcloud`](#opt-services.nextcloud.enable)
++optionally supports
++[`services.nginx`](#opt-services.nginx.enable))
++and a database (it's recommended to use
++[`services.postgresql`](#opt-services.postgresql.enable)).
++
++A very basic configuration may look like this:
 +```
-+# For MariaDB
-+INSTALL PLUGIN unix_socket SONAME 'auth_socket';
-+CREATE DATABASE matomo;
-+CREATE USER 'matomo'@'localhost' IDENTIFIED WITH unix_socket;
-+GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
++{ pkgs, ... }:
++{
++  services.nextcloud = {
++    enable = true;
++    hostName = "nextcloud.tld";
++    config = {
++      dbtype = "pgsql";
++      dbuser = "nextcloud";
++      dbhost = "/run/postgresql"; # nextcloud will add /.s.PGSQL.5432 by itself
++      dbname = "nextcloud";
++      adminpassFile = "/path/to/admin-pass-file";
++      adminuser = "root";
++    };
++  };
 +
-+# For MySQL
-+INSTALL PLUGIN auth_socket SONAME 'auth_socket.so';
-+CREATE DATABASE matomo;
-+CREATE USER 'matomo'@'localhost' IDENTIFIED WITH auth_socket;
-+GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
++  services.postgresql = {
++    enable = true;
++    ensureDatabases = [ "nextcloud" ];
++    ensureUsers = [
++     { name = "nextcloud";
++       ensurePermissions."DATABASE nextcloud" = "ALL PRIVILEGES";
++     }
++    ];
++  };
++
++  # ensure that postgres is running *before* running the setup
++  systemd.services."nextcloud-setup" = {
++    requires = ["postgresql.service"];
++    after = ["postgresql.service"];
++  };
++
++  networking.firewall.allowedTCPPorts = [ 80 443 ];
++}
 +```
-+Then fill in `matomo` as database user and database name,
-+and leave the password field blank. This authentication works by allowing
-+only the `matomo` unix user to authenticate as the
-+`matomo` database user (without needing a password), but no
-+other users. For more information on passwordless login, see
-+<https://mariadb.com/kb/en/mariadb/unix_socket-authentication-plugin/>.
 +
-+Of course, you can use password based authentication as well, e.g. when the
-+database is not on the same host.
++The `hostName` option is used internally to configure an HTTP
++server using [`PHP-FPM`](https://php-fpm.org/)
++and `nginx`. The `config` attribute set is
++used by the imperative installer and all values are written to an additional file
++to ensure that changes can be applied by changing the module's options.
 +
-+## Archive Processing {#module-services-matomo-archive-processing}
++In case the application serves multiple domains (those are checked with
++[`$_SERVER['HTTP_HOST']`](http://php.net/manual/en/reserved.variables.server.php))
++it's needed to add them to
++[`services.nextcloud.config.extraTrustedDomains`](#opt-services.nextcloud.config.extraTrustedDomains).
 +
-+This module comes with the systemd service
-+`matomo-archive-processing.service` and a timer that
-+automatically triggers archive processing every hour. This means that you
-+can safely
-+[disable browser triggers for Matomo archiving](
-+https://matomo.org/docs/setup-auto-archiving/#disable-browser-triggers-for-matomo-archiving-and-limit-matomo-reports-to-updating-every-hour
-+) at
-+`Administration > System > General Settings`.
++Auto updates for Nextcloud apps can be enabled using
++[`services.nextcloud.autoUpdateApps`](#opt-services.nextcloud.autoUpdateApps.enable).
 +
-+With automatic archive processing, you can now also enable to
-+[delete old visitor logs](https://matomo.org/docs/privacy/#step-2-delete-old-visitors-logs)
-+at `Administration > System > Privacy`, but make sure that you run `systemctl start
-+matomo-archive-processing.service` at least once without errors if
-+you have already collected data before, so that the reports get archived
-+before the source data gets deleted.
++## Common problems {#module-services-nextcloud-pitfalls-during-upgrade}
 +
-+## Backup {#module-services-matomo-backups}
++  - **General notes.**
++    Unfortunately Nextcloud appears to be very stateful when it comes to
++    managing its own configuration. The config file lives in the home directory
++    of the `nextcloud` user (by default
++    `/var/lib/nextcloud/config/config.php`) and is also used to
++    track several states of the application (e.g., whether installed or not).
 +
-+You only need to take backups of your MySQL database and the
-+{file}`/var/lib/matomo/config/config.ini.php` file. Use a user
-+in the `matomo` group or root to access the file. For more
-+information, see
-+<https://matomo.org/faq/how-to-install/faq_138/>.
++     All configuration parameters are also stored in
++    {file}`/var/lib/nextcloud/config/override.config.php` which is generated by
++    the module and linked from the store to ensure that all values from
++    {file}`config.php` can be modified by the module.
++    However {file}`config.php` manages the application's state and shouldn't be
++    touched manually because of that.
 +
-+## Issues {#module-services-matomo-issues}
++    ::: {.warning}
++    Don't delete {file}`config.php`! This file
++    tracks the application's state and a deletion can cause unwanted
++    side-effects!
++    :::
 +
-+  - Matomo will warn you that the JavaScript tracker is not writable. This is
-+    because it's located in the read-only nix store. You can safely ignore
-+    this, unless you need a plugin that needs JavaScript tracker access.
++    ::: {.warning}
++    Don't rerun `nextcloud-occ maintenance:install`!
++    This command tries to install the application
++    and can cause unwanted side-effects!
++    :::
++  - **Multiple version upgrades.**
++    Nextcloud doesn't allow to move more than one major-version forward. E.g., if you're on
++    `v16`, you cannot upgrade to `v18`, you need to upgrade to
++    `v17` first. This is ensured automatically as long as the
++    [stateVersion](#opt-system.stateVersion) is declared properly. In that case
++    the oldest version available (one major behind the one from the previous NixOS
++    release) will be selected by default and the module will generate a warning that reminds
++    the user to upgrade to latest Nextcloud *after* that deploy.
++  - **`Error: Command "upgrade" is not defined.`**
++    This error usually occurs if the initial installation
++    ({command}`nextcloud-occ maintenance:install`) has failed. After that, the application
++    is not installed, but the upgrade is attempted to be executed. Further context can
++    be found in [NixOS/nixpkgs#111175](https://github.com/NixOS/nixpkgs/issues/111175).
 +
-+## Using other Web Servers than nginx {#module-services-matomo-other-web-servers}
++    First of all, it makes sense to find out what went wrong by looking at the logs
++    of the installation via {command}`journalctl -u nextcloud-setup` and try to fix
++    the underlying issue.
 +
-+You can use other web servers by forwarding calls for
-+{file}`index.php` and {file}`piwik.php` to the
-+[`services.phpfpm.pools.<name>.socket`](#opt-services.phpfpm.pools._name_.socket)
-+fastcgi unix socket. You can use
-+the nginx configuration in the module code as a reference to what else
-+should be configured.
-diff --git a/nixos/modules/services/web-apps/matomo-doc.xml b/nixos/modules/services/web-apps/matomo-doc.xml
-index 78cd6dd4d434..af445a9e627e 100644
---- a/nixos/modules/services/web-apps/matomo-doc.xml
-+++ b/nixos/modules/services/web-apps/matomo-doc.xml
-@@ -1,26 +1,23 @@
++    - If this occurs on an *existing* setup, this is most likely because
++      the maintenance mode is active. It can be deactivated by running
++      {command}`nextcloud-occ maintenance:mode --off`. It's advisable though to
++      check the logs first on why the maintenance mode was activated.
++    - ::: {.warning}
++      Only perform the following measures on
++      *freshly installed instances!*
++      :::
++
++      A re-run of the installer can be forced by *deleting*
++      {file}`/var/lib/nextcloud/config/config.php`. This is the only time
++      advisable because the fresh install doesn't have any state that can be lost.
++      In case that doesn't help, an entire re-creation can be forced via
++      {command}`rm -rf ~nextcloud/`.
++
++  - **Server-side encryption.**
++    Nextcloud supports [server-side encryption (SSE)](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html).
++    This is not an end-to-end encryption, but can be used to encrypt files that will be persisted
++    to external storage such as S3. Please note that this won't work anymore when using OpenSSL 3
++    for PHP's openssl extension because this is implemented using the legacy cipher RC4.
++    If [](#opt-system.stateVersion) is *above* `22.05`,
++    this is disabled by default. To turn it on again and for further information please refer to
++    [](#opt-services.nextcloud.enableBrokenCiphersForSSE).
++
++## Using an alternative webserver as reverse-proxy (e.g. `httpd`) {#module-services-nextcloud-httpd}
++
++By default, `nginx` is used as reverse-proxy for `nextcloud`.
++However, it's possible to use e.g. `httpd` by explicitly disabling
++`nginx` using [](#opt-services.nginx.enable) and fixing the
++settings `listen.owner` &amp; `listen.group` in the
++[corresponding `phpfpm` pool](#opt-services.phpfpm.pools).
++
++An exemplary configuration may look like this:
++```
++{ config, lib, pkgs, ... }: {
++  services.nginx.enable = false;
++  services.nextcloud = {
++    enable = true;
++    hostName = "localhost";
++
++    /* further, required options */
++  };
++  services.phpfpm.pools.nextcloud.settings = {
++    "listen.owner" = config.services.httpd.user;
++    "listen.group" = config.services.httpd.group;
++  };
++  services.httpd = {
++    enable = true;
++    adminAddr = "webmaster@localhost";
++    extraModules = [ "proxy_fcgi" ];
++    virtualHosts."localhost" = {
++      documentRoot = config.services.nextcloud.package;
++      extraConfig = ''
++        <Directory "${config.services.nextcloud.package}">
++          <FilesMatch "\.php$">
++            <If "-f %{REQUEST_FILENAME}">
++              SetHandler "proxy:unix:${config.services.phpfpm.pools.nextcloud.socket}|fcgi://localhost/"
++            </If>
++          </FilesMatch>
++          <IfModule mod_rewrite.c>
++            RewriteEngine On
++            RewriteBase /
++            RewriteRule ^index\.php$ - [L]
++            RewriteCond %{REQUEST_FILENAME} !-f
++            RewriteCond %{REQUEST_FILENAME} !-d
++            RewriteRule . /index.php [L]
++          </IfModule>
++          DirectoryIndex index.php
++          Require all granted
++          Options +FollowSymLinks
++        </Directory>
++      '';
++    };
++  };
++}
++```
++
++## Installing Apps and PHP extensions {#installing-apps-php-extensions-nextcloud}
++
++Nextcloud apps are installed statefully through the web interface.
++Some apps may require extra PHP extensions to be installed.
++This can be configured with the [](#opt-services.nextcloud.phpExtraExtensions) setting.
++
++Alternatively, extra apps can also be declared with the [](#opt-services.nextcloud.extraApps) setting.
++When using this setting, apps can no longer be managed statefully because this can lead to Nextcloud updating apps
++that are managed by Nix. If you want automatic updates it is recommended that you use web interface to install apps.
++
++## Maintainer information {#module-services-nextcloud-maintainer-info}
++
++As stated in the previous paragraph, we must provide a clean upgrade-path for Nextcloud
++since it cannot move more than one major version forward on a single upgrade. This chapter
++adds some notes how Nextcloud updates should be rolled out in the future.
++
++While minor and patch-level updates are no problem and can be done directly in the
++package-expression (and should be backported to supported stable branches after that),
++major-releases should be added in a new attribute (e.g. Nextcloud `v19.0.0`
++should be available in `nixpkgs` as `pkgs.nextcloud19`).
++To provide simple upgrade paths it's generally useful to backport those as well to stable
++branches. As long as the package-default isn't altered, this won't break existing setups.
++After that, the versioning-warning in the `nextcloud`-module should be
++updated to make sure that the
++[package](#opt-services.nextcloud.package)-option selects the latest version
++on fresh setups.
++
++If major-releases will be abandoned by upstream, we should check first if those are needed
++in NixOS for a safe upgrade-path before removing those. In that case we should keep those
++packages, but mark them as insecure in an expression like this (in
++`<nixpkgs/pkgs/servers/nextcloud/default.nix>`):
++```
++/* ... */
++{
++  nextcloud17 = generic {
++    version = "17.0.x";
++    sha256 = "0000000000000000000000000000000000000000000000000000";
++    eol = true;
++  };
++}
++```
++
++Ideally we should make sure that it's possible to jump two NixOS versions forward:
++i.e. the warnings and the logic in the module should guard a user to upgrade from a
++Nextcloud on e.g. 19.09 to a Nextcloud on 20.09.
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 90801e996817..580064865644 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1146,5 +1146,7 @@ in {
+     }
+   ]);
+ 
++  # Don't edit the docbook xml directly, edit the md and generate it:
++  # `pandoc nextcloud.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > nextcloud.xml`
+   meta.doc = ./nextcloud.xml;
+ }
+diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
+index 434df8f0d343..7d4b074514c2 100644
+--- a/nixos/modules/services/web-apps/nextcloud.xml
++++ b/nixos/modules/services/web-apps/nextcloud.xml
+@@ -1,229 +1,247 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="module-services-matomo">
-- <title>Matomo</title>
+-         xml:id="module-services-nextcloud">
+- <title>Nextcloud</title>
 - <para>
--  Matomo is a real-time web analytics application. This module configures
--  php-fpm as backend for Matomo, optionally configuring an nginx vhost as well.
+-  <link xlink:href="https://nextcloud.com/">Nextcloud</link> is an open-source,
+-  self-hostable cloud platform. The server setup can be automated using
+-  <link linkend="opt-services.nextcloud.enable">services.nextcloud</link>. A
+-  desktop client is packaged at <literal>pkgs.nextcloud-client</literal>.
 - </para>
 - <para>
--  An automatic setup is not suported by Matomo, so you need to configure Matomo
--  itself in the browser-based Matomo setup.
+-  The current default by NixOS is <literal>nextcloud25</literal> which is also the latest
+-  major version available.
 - </para>
-- <section xml:id="module-services-matomo-database-setup">
--  <title>Database Setup</title>
+- <section xml:id="module-services-nextcloud-basic-usage">
+-  <title>Basic usage</title>
 -
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-matomo">
-+  <title>Matomo</title>
-+  <para>
-+    Matomo is a real-time web analytics application. This module
-+    configures php-fpm as backend for Matomo, optionally configuring an
-+    nginx vhost as well.
-+  </para>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-nextcloud">
++  <title>Nextcloud</title>
    <para>
--   You also need to configure a MariaDB or MySQL database and -user for Matomo
--   yourself, and enter those credentials in your browser. You can use
--   passwordless database authentication via the UNIX_SOCKET authentication
--   plugin with the following SQL commands:
+-   Nextcloud is a PHP-based application which requires an HTTP server
+-   (<link linkend="opt-services.nextcloud.enable"><literal>services.nextcloud</literal></link>
+-   optionally supports
+-   <link linkend="opt-services.nginx.enable"><literal>services.nginx</literal></link>)
+-   and a database (it's recommended to use
+-   <link linkend="opt-services.postgresql.enable"><literal>services.postgresql</literal></link>).
++    <link xlink:href="https://nextcloud.com/">Nextcloud</link> is an
++    open-source, self-hostable cloud platform. The server setup can be
++    automated using
++    <link linkend="opt-services.nextcloud.enable">services.nextcloud</link>.
++    A desktop client is packaged at
++    <literal>pkgs.nextcloud-client</literal>.
+   </para>
+-
+   <para>
+-   A very basic configuration may look like this:
 -<programlisting>
-+    An automatic setup is not suported by Matomo, so you need to
-+    configure Matomo itself in the browser-based Matomo setup.
++    The current default by NixOS is <literal>nextcloud25</literal> which
++    is also the latest major version available.
 +  </para>
-+  <section xml:id="module-services-matomo-database-setup">
-+    <title>Database Setup</title>
++  <section xml:id="module-services-nextcloud-basic-usage">
++    <title>Basic usage</title>
 +    <para>
-+      You also need to configure a MariaDB or MySQL database and -user
-+      for Matomo yourself, and enter those credentials in your browser.
-+      You can use passwordless database authentication via the
-+      UNIX_SOCKET authentication plugin with the following SQL commands:
++      Nextcloud is a PHP-based application which requires an HTTP server
++      (<link linkend="opt-services.nextcloud.enable"><literal>services.nextcloud</literal></link>
++      optionally supports
++      <link linkend="opt-services.nginx.enable"><literal>services.nginx</literal></link>)
++      and a database (it's recommended to use
++      <link linkend="opt-services.postgresql.enable"><literal>services.postgresql</literal></link>).
++    </para>
++    <para>
++      A very basic configuration may look like this:
 +    </para>
 +    <programlisting>
- # For MariaDB
- INSTALL PLUGIN unix_socket SONAME 'auth_socket';
- CREATE DATABASE matomo;
-@@ -33,75 +30,76 @@ CREATE DATABASE matomo;
- CREATE USER 'matomo'@'localhost' IDENTIFIED WITH auth_socket;
- GRANT ALL PRIVILEGES ON matomo.* TO 'matomo'@'localhost';
+ { pkgs, ... }:
+ {
+   services.nextcloud = {
+     enable = true;
+-    hostName = "nextcloud.tld";
++    hostName = &quot;nextcloud.tld&quot;;
+     config = {
+-      dbtype = "pgsql";
+-      dbuser = "nextcloud";
+-      dbhost = "/run/postgresql"; # nextcloud will add /.s.PGSQL.5432 by itself
+-      dbname = "nextcloud";
+-      adminpassFile = "/path/to/admin-pass-file";
+-      adminuser = "root";
++      dbtype = &quot;pgsql&quot;;
++      dbuser = &quot;nextcloud&quot;;
++      dbhost = &quot;/run/postgresql&quot;; # nextcloud will add /.s.PGSQL.5432 by itself
++      dbname = &quot;nextcloud&quot;;
++      adminpassFile = &quot;/path/to/admin-pass-file&quot;;
++      adminuser = &quot;root&quot;;
+     };
+   };
+ 
+   services.postgresql = {
+     enable = true;
+-    ensureDatabases = [ "nextcloud" ];
++    ensureDatabases = [ &quot;nextcloud&quot; ];
+     ensureUsers = [
+-     { name = "nextcloud";
+-       ensurePermissions."DATABASE nextcloud" = "ALL PRIVILEGES";
++     { name = &quot;nextcloud&quot;;
++       ensurePermissions.&quot;DATABASE nextcloud&quot; = &quot;ALL PRIVILEGES&quot;;
+      }
+     ];
+   };
+ 
+   # ensure that postgres is running *before* running the setup
+-  systemd.services."nextcloud-setup" = {
+-    requires = ["postgresql.service"];
+-    after = ["postgresql.service"];
++  systemd.services.&quot;nextcloud-setup&quot; = {
++    requires = [&quot;postgresql.service&quot;];
++    after = [&quot;postgresql.service&quot;];
+   };
+ 
+   networking.firewall.allowedTCPPorts = [ 80 443 ];
+ }
  </programlisting>
--   Then fill in <literal>matomo</literal> as database user and database name,
--   and leave the password field blank. This authentication works by allowing
--   only the <literal>matomo</literal> unix user to authenticate as the
--   <literal>matomo</literal> database user (without needing a password), but no
--   other users. For more information on passwordless login, see
--   <link xlink:href="https://mariadb.com/kb/en/mariadb/unix_socket-authentication-plugin/" />.
 -  </para>
 -
 -  <para>
--   Of course, you can use password based authentication as well, e.g. when the
--   database is not on the same host.
+-   The <literal>hostName</literal> option is used internally to configure an HTTP
+-   server using <link xlink:href="https://php-fpm.org/"><literal>PHP-FPM</literal></link>
+-   and <literal>nginx</literal>. The <literal>config</literal> attribute set is
+-   used by the imperative installer and all values are written to an additional file
+-   to ensure that changes can be applied by changing the module's options.
 -  </para>
+-
+-  <para>
+-   In case the application serves multiple domains (those are checked with
+-   <link xlink:href="http://php.net/manual/en/reserved.variables.server.php"><literal>$_SERVER['HTTP_HOST']</literal></link>)
+-   it's needed to add them to
+-   <link linkend="opt-services.nextcloud.config.extraTrustedDomains"><literal>services.nextcloud.config.extraTrustedDomains</literal></link>.
+-  </para>
+-
+-  <para>
+-   Auto updates for Nextcloud apps can be enabled using
+-   <link linkend="opt-services.nextcloud.autoUpdateApps.enable"><literal>services.nextcloud.autoUpdateApps</literal></link>.
+-</para>
+-
 - </section>
-- <section xml:id="module-services-matomo-archive-processing">
--  <title>Archive Processing</title>
 -
--  <para>
--   This module comes with the systemd service
--   <literal>matomo-archive-processing.service</literal> and a timer that
--   automatically triggers archive processing every hour. This means that you
--   can safely
--   <link xlink:href="https://matomo.org/docs/setup-auto-archiving/#disable-browser-triggers-for-matomo-archiving-and-limit-matomo-reports-to-updating-every-hour">
--   disable browser triggers for Matomo archiving </link> at
--   <literal>Administration > System > General Settings</literal>.
--  </para>
--
--  <para>
--   With automatic archive processing, you can now also enable to
--   <link xlink:href="https://matomo.org/docs/privacy/#step-2-delete-old-visitors-logs">
--   delete old visitor logs </link> at <literal>Administration > System >
--   Privacy</literal>, but make sure that you run <literal>systemctl start
--   matomo-archive-processing.service</literal> at least once without errors if
--   you have already collected data before, so that the reports get archived
--   before the source data gets deleted.
--  </para>
-- </section>
-- <section xml:id="module-services-matomo-backups">
--  <title>Backup</title>
--
--  <para>
--   You only need to take backups of your MySQL database and the
--   <filename>/var/lib/matomo/config/config.ini.php</filename> file. Use a user
--   in the <literal>matomo</literal> group or root to access the file. For more
--   information, see
--   <link xlink:href="https://matomo.org/faq/how-to-install/faq_138/" />.
--  </para>
-- </section>
-- <section xml:id="module-services-matomo-issues">
--  <title>Issues</title>
--
+- <section xml:id="module-services-nextcloud-pitfalls-during-upgrade">
+-  <title>Common problems</title>
 -  <itemizedlist>
 -   <listitem>
+-    <formalpara>
+-     <title>General notes</title>
+-     <para>
+-      Unfortunately Nextcloud appears to be very stateful when it comes to
+-      managing its own configuration. The config file lives in the home directory
+-      of the <literal>nextcloud</literal> user (by default
+-      <literal>/var/lib/nextcloud/config/config.php</literal>) and is also used to
+-      track several states of the application (e.g., whether installed or not).
+-     </para>
+-    </formalpara>
      <para>
--     Matomo will warn you that the JavaScript tracker is not writable. This is
--     because it's located in the read-only nix store. You can safely ignore
--     this, unless you need a plugin that needs JavaScript tracker access.
-+      Then fill in <literal>matomo</literal> as database user and
-+      database name, and leave the password field blank. This
-+      authentication works by allowing only the
-+      <literal>matomo</literal> unix user to authenticate as the
-+      <literal>matomo</literal> database user (without needing a
-+      password), but no other users. For more information on
-+      passwordless login, see
-+      <link xlink:href="https://mariadb.com/kb/en/mariadb/unix_socket-authentication-plugin/" role="uri">https://mariadb.com/kb/en/mariadb/unix_socket-authentication-plugin/</link>.
+-     All configuration parameters are also stored in
+-     <filename>/var/lib/nextcloud/config/override.config.php</filename> which is generated by
+-     the module and linked from the store to ensure that all values from
+-     <filename>config.php</filename> can be modified by the module.
+-     However <filename>config.php</filename> manages the application's state and shouldn't be
+-     touched manually because of that.
++      The <literal>hostName</literal> option is used internally to
++      configure an HTTP server using
++      <link xlink:href="https://php-fpm.org/"><literal>PHP-FPM</literal></link>
++      and <literal>nginx</literal>. The <literal>config</literal>
++      attribute set is used by the imperative installer and all values
++      are written to an additional file to ensure that changes can be
++      applied by changing the module's options.
++    </para>
++    <para>
++      In case the application serves multiple domains (those are checked
++      with
++      <link xlink:href="http://php.net/manual/en/reserved.variables.server.php"><literal>$_SERVER['HTTP_HOST']</literal></link>)
++      it's needed to add them to
++      <link linkend="opt-services.nextcloud.config.extraTrustedDomains"><literal>services.nextcloud.config.extraTrustedDomains</literal></link>.
      </para>
+-    <warning>
+-     <para>Don't delete <filename>config.php</filename>! This file
+-     tracks the application's state and a deletion can cause unwanted
+-     side-effects!</para>
+-    </warning>
+-
+-    <warning>
+-     <para>Don't rerun <literal>nextcloud-occ
+-     maintenance:install</literal>! This command tries to install the application
+-     and can cause unwanted side-effects!</para>
+-    </warning>
+-   </listitem>
+-   <listitem>
+-    <formalpara>
+-     <title>Multiple version upgrades</title>
+-     <para>
+-      Nextcloud doesn't allow to move more than one major-version forward. E.g., if you're on
+-      <literal>v16</literal>, you cannot upgrade to <literal>v18</literal>, you need to upgrade to
+-      <literal>v17</literal> first. This is ensured automatically as long as the
+-      <link linkend="opt-system.stateVersion">stateVersion</link> is declared properly. In that case
+-      the oldest version available (one major behind the one from the previous NixOS
+-      release) will be selected by default and the module will generate a warning that reminds
+-      the user to upgrade to latest Nextcloud <emphasis>after</emphasis> that deploy.
+-     </para>
+-    </formalpara>
+-   </listitem>
+-   <listitem>
+-    <formalpara>
+-     <title><literal>Error: Command "upgrade" is not defined.</literal></title>
+-     <para>
+-      This error usually occurs if the initial installation
+-      (<command>nextcloud-occ maintenance:install</command>) has failed. After that, the application
+-      is not installed, but the upgrade is attempted to be executed. Further context can
+-      be found in <link xlink:href="https://github.com/NixOS/nixpkgs/issues/111175">NixOS/nixpkgs#111175</link>.
+-     </para>
+-    </formalpara>
+     <para>
+-     First of all, it makes sense to find out what went wrong by looking at the logs
+-     of the installation via <command>journalctl -u nextcloud-setup</command> and try to fix
+-     the underlying issue.
++      Auto updates for Nextcloud apps can be enabled using
++      <link linkend="opt-services.nextcloud.autoUpdateApps.enable"><literal>services.nextcloud.autoUpdateApps</literal></link>.
+     </para>
++  </section>
++  <section xml:id="module-services-nextcloud-pitfalls-during-upgrade">
++    <title>Common problems</title>
+     <itemizedlist>
+-     <listitem>
+-      <para>
+-       If this occurs on an <emphasis>existing</emphasis> setup, this is most likely because
+-       the maintenance mode is active. It can be deactivated by running
+-       <command>nextcloud-occ maintenance:mode --off</command>. It's advisable though to
+-       check the logs first on why the maintenance mode was activated.
+-      </para>
+-     </listitem>
+-     <listitem>
+-      <warning><para>Only perform the following measures on
+-      <emphasis>freshly installed instances!</emphasis></para></warning>
+-      <para>
+-       A re-run of the installer can be forced by <emphasis>deleting</emphasis>
+-       <filename>/var/lib/nextcloud/config/config.php</filename>. This is the only time
+-       advisable because the fresh install doesn't have any state that can be lost.
+-       In case that doesn't help, an entire re-creation can be forced via
+-       <command>rm -rf ~nextcloud/</command>.
+-      </para>
+-     </listitem>
++      <listitem>
++        <para>
++          <emphasis role="strong">General notes.</emphasis>
++          Unfortunately Nextcloud appears to be very stateful when it
++          comes to managing its own configuration. The config file lives
++          in the home directory of the <literal>nextcloud</literal> user
++          (by default
++          <literal>/var/lib/nextcloud/config/config.php</literal>) and
++          is also used to track several states of the application (e.g.,
++          whether installed or not).
++        </para>
++        <para>
++          All configuration parameters are also stored in
++          <filename>/var/lib/nextcloud/config/override.config.php</filename>
++          which is generated by the module and linked from the store to
++          ensure that all values from <filename>config.php</filename>
++          can be modified by the module. However
++          <filename>config.php</filename> manages the application's
++          state and shouldn't be touched manually because of that.
++        </para>
++        <warning>
++          <para>
++            Don't delete <filename>config.php</filename>! This file
++            tracks the application's state and a deletion can cause
++            unwanted side-effects!
++          </para>
++        </warning>
++        <warning>
++          <para>
++            Don't rerun
++            <literal>nextcloud-occ maintenance:install</literal>! This
++            command tries to install the application and can cause
++            unwanted side-effects!
++          </para>
++        </warning>
++      </listitem>
++      <listitem>
++        <para>
++          <emphasis role="strong">Multiple version upgrades.</emphasis>
++          Nextcloud doesn't allow to move more than one major-version
++          forward. E.g., if you're on <literal>v16</literal>, you cannot
++          upgrade to <literal>v18</literal>, you need to upgrade to
++          <literal>v17</literal> first. This is ensured automatically as
++          long as the
++          <link linkend="opt-system.stateVersion">stateVersion</link> is
++          declared properly. In that case the oldest version available
++          (one major behind the one from the previous NixOS release)
++          will be selected by default and the module will generate a
++          warning that reminds the user to upgrade to latest Nextcloud
++          <emphasis>after</emphasis> that deploy.
++        </para>
++      </listitem>
++      <listitem>
++        <para>
++          <emphasis role="strong"><literal>Error: Command &quot;upgrade&quot; is not defined.</literal></emphasis>
++          This error usually occurs if the initial installation
++          (<command>nextcloud-occ maintenance:install</command>) has
++          failed. After that, the application is not installed, but the
++          upgrade is attempted to be executed. Further context can be
++          found in
++          <link xlink:href="https://github.com/NixOS/nixpkgs/issues/111175">NixOS/nixpkgs#111175</link>.
++        </para>
++        <para>
++          First of all, it makes sense to find out what went wrong by
++          looking at the logs of the installation via
++          <command>journalctl -u nextcloud-setup</command> and try to
++          fix the underlying issue.
++        </para>
++        <itemizedlist>
++          <listitem>
++            <para>
++              If this occurs on an <emphasis>existing</emphasis> setup,
++              this is most likely because the maintenance mode is
++              active. It can be deactivated by running
++              <command>nextcloud-occ maintenance:mode --off</command>.
++              It's advisable though to check the logs first on why the
++              maintenance mode was activated.
++            </para>
++          </listitem>
++          <listitem>
++            <warning>
++              <para>
++                Only perform the following measures on <emphasis>freshly
++                installed instances!</emphasis>
++              </para>
++            </warning>
++            <para>
++              A re-run of the installer can be forced by
++              <emphasis>deleting</emphasis>
++              <filename>/var/lib/nextcloud/config/config.php</filename>.
++              This is the only time advisable because the fresh install
++              doesn't have any state that can be lost. In case that
++              doesn't help, an entire re-creation can be forced via
++              <command>rm -rf ~nextcloud/</command>.
++            </para>
++          </listitem>
++        </itemizedlist>
++      </listitem>
++      <listitem>
++        <para>
++          <emphasis role="strong">Server-side encryption.</emphasis>
++          Nextcloud supports
++          <link xlink:href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html">server-side
++          encryption (SSE)</link>. This is not an end-to-end encryption,
++          but can be used to encrypt files that will be persisted to
++          external storage such as S3. Please note that this won't work
++          anymore when using OpenSSL 3 for PHP's openssl extension
++          because this is implemented using the legacy cipher RC4. If
++          <xref linkend="opt-system.stateVersion"></xref> is
++          <emphasis>above</emphasis> <literal>22.05</literal>, this is
++          disabled by default. To turn it on again and for further
++          information please refer to
++          <xref linkend="opt-services.nextcloud.enableBrokenCiphersForSSE"></xref>.
++        </para>
++      </listitem>
+     </itemizedlist>
+-   </listitem>
+-   <listitem>
+-    <formalpara>
+-     <title>Server-side encryption</title>
+-     <para>
+-      Nextcloud supports <link xlink:href="https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html">server-side encryption (SSE)</link>.
+-      This is not an end-to-end encryption, but can be used to encrypt files that will be persisted
+-      to external storage such as S3. Please note that this won't work anymore when using OpenSSL 3
+-      for PHP's openssl extension because this is implemented using the legacy cipher RC4.
+-      If <xref linkend="opt-system.stateVersion" /> is <emphasis>above</emphasis> <literal>22.05</literal>,
+-      this is disabled by default. To turn it on again and for further information please refer to
+-      <xref linkend="opt-services.nextcloud.enableBrokenCiphersForSSE" />.
+-     </para>
+-    </formalpara>
 -   </listitem>
 -  </itemizedlist>
 - </section>
-- <section xml:id="module-services-matomo-other-web-servers">
--  <title>Using other Web Servers than nginx</title>
+-
+- <section xml:id="module-services-nextcloud-httpd">
+-  <title>Using an alternative webserver as reverse-proxy (e.g. <literal>httpd</literal>)</title>
+-  <para>
+-   By default, <literal>nginx</literal> is used as reverse-proxy for <literal>nextcloud</literal>.
+-   However, it's possible to use e.g. <literal>httpd</literal> by explicitly disabling
+-   <literal>nginx</literal> using <xref linkend="opt-services.nginx.enable" /> and fixing the
+-   settings <literal>listen.owner</literal> &amp; <literal>listen.group</literal> in the
+-   <link linkend="opt-services.phpfpm.pools">corresponding <literal>phpfpm</literal> pool</link>.
+-  </para>
+-  <para>
+-   An exemplary configuration may look like this:
+-<programlisting>
++  </section>
++  <section xml:id="module-services-nextcloud-httpd">
++    <title>Using an alternative webserver as reverse-proxy (e.g.
++    <literal>httpd</literal>)</title>
++    <para>
++      By default, <literal>nginx</literal> is used as reverse-proxy for
++      <literal>nextcloud</literal>. However, it's possible to use e.g.
++      <literal>httpd</literal> by explicitly disabling
++      <literal>nginx</literal> using
++      <xref linkend="opt-services.nginx.enable"></xref> and fixing the
++      settings <literal>listen.owner</literal> &amp;
++      <literal>listen.group</literal> in the
++      <link linkend="opt-services.phpfpm.pools">corresponding
++      <literal>phpfpm</literal> pool</link>.
++    </para>
++    <para>
++      An exemplary configuration may look like this:
++    </para>
++    <programlisting>
+ { config, lib, pkgs, ... }: {
+   services.nginx.enable = false;
+   services.nextcloud = {
+     enable = true;
+-    hostName = "localhost";
++    hostName = &quot;localhost&quot;;
+ 
+     /* further, required options */
+   };
+   services.phpfpm.pools.nextcloud.settings = {
+-    "listen.owner" = config.services.httpd.user;
+-    "listen.group" = config.services.httpd.group;
++    &quot;listen.owner&quot; = config.services.httpd.user;
++    &quot;listen.group&quot; = config.services.httpd.group;
+   };
+   services.httpd = {
+     enable = true;
+-    adminAddr = "webmaster@localhost";
+-    extraModules = [ "proxy_fcgi" ];
+-    virtualHosts."localhost" = {
++    adminAddr = &quot;webmaster@localhost&quot;;
++    extraModules = [ &quot;proxy_fcgi&quot; ];
++    virtualHosts.&quot;localhost&quot; = {
+       documentRoot = config.services.nextcloud.package;
+       extraConfig = ''
+-        &lt;Directory "${config.services.nextcloud.package}"&gt;
+-          &lt;FilesMatch "\.php$"&gt;
+-            &lt;If "-f %{REQUEST_FILENAME}"&gt;
+-              SetHandler "proxy:unix:${config.services.phpfpm.pools.nextcloud.socket}|fcgi://localhost/"
++        &lt;Directory &quot;${config.services.nextcloud.package}&quot;&gt;
++          &lt;FilesMatch &quot;\.php$&quot;&gt;
++            &lt;If &quot;-f %{REQUEST_FILENAME}&quot;&gt;
++              SetHandler &quot;proxy:unix:${config.services.phpfpm.pools.nextcloud.socket}|fcgi://localhost/&quot;
+             &lt;/If&gt;
+           &lt;/FilesMatch&gt;
+           &lt;IfModule mod_rewrite.c&gt;
+@@ -243,69 +261,71 @@
+   };
+ }
+ </programlisting>
+-  </para>
+- </section>
+-
+- <section xml:id="installing-apps-php-extensions-nextcloud">
+-  <title>Installing Apps and PHP extensions</title>
 -
 -  <para>
--   You can use other web servers by forwarding calls for
--   <filename>index.php</filename> and <filename>piwik.php</filename> to the
--   <link linkend="opt-services.phpfpm.pools._name_.socket"><literal>services.phpfpm.pools.&lt;name&gt;.socket</literal></link> fastcgi unix socket. You can use
--   the nginx configuration in the module code as a reference to what else
--   should be configured.
+-   Nextcloud apps are installed statefully through the web interface.
+-
+-   Some apps may require extra PHP extensions to be installed.
+-   This can be configured with the <xref linkend="opt-services.nextcloud.phpExtraExtensions" /> setting.
+-  </para>
+-
+-  <para>
+-   Alternatively, extra apps can also be declared with the <xref linkend="opt-services.nextcloud.extraApps" /> setting.
+-   When using this setting, apps can no longer be managed statefully because this can lead to Nextcloud updating apps
+-   that are managed by Nix. If you want automatic updates it is recommended that you use web interface to install apps.
+-  </para>
+- </section>
+-
+- <section xml:id="module-services-nextcloud-maintainer-info">
+-  <title>Maintainer information</title>
+-
+-  <para>
+-   As stated in the previous paragraph, we must provide a clean upgrade-path for Nextcloud
+-   since it cannot move more than one major version forward on a single upgrade. This chapter
+-   adds some notes how Nextcloud updates should be rolled out in the future.
+-  </para>
+-
+-  <para>
+-   While minor and patch-level updates are no problem and can be done directly in the
+-   package-expression (and should be backported to supported stable branches after that),
+-   major-releases should be added in a new attribute (e.g. Nextcloud <literal>v19.0.0</literal>
+-   should be available in <literal>nixpkgs</literal> as <literal>pkgs.nextcloud19</literal>).
+-   To provide simple upgrade paths it's generally useful to backport those as well to stable
+-   branches. As long as the package-default isn't altered, this won't break existing setups.
+-   After that, the versioning-warning in the <literal>nextcloud</literal>-module should be
+-   updated to make sure that the
+-   <link linkend="opt-services.nextcloud.package">package</link>-option selects the latest version
+-   on fresh setups.
+-  </para>
+-
+-  <para>
+-   If major-releases will be abandoned by upstream, we should check first if those are needed
+-   in NixOS for a safe upgrade-path before removing those. In that case we should keep those
+-   packages, but mark them as insecure in an expression like this (in
+-   <literal>&lt;nixpkgs/pkgs/servers/nextcloud/default.nix&gt;</literal>):
+-<programlisting>
++  </section>
++  <section xml:id="installing-apps-php-extensions-nextcloud">
++    <title>Installing Apps and PHP extensions</title>
++    <para>
++      Nextcloud apps are installed statefully through the web interface.
++      Some apps may require extra PHP extensions to be installed. This
++      can be configured with the
++      <xref linkend="opt-services.nextcloud.phpExtraExtensions"></xref>
++      setting.
++    </para>
++    <para>
++      Alternatively, extra apps can also be declared with the
++      <xref linkend="opt-services.nextcloud.extraApps"></xref> setting.
++      When using this setting, apps can no longer be managed statefully
++      because this can lead to Nextcloud updating apps that are managed
++      by Nix. If you want automatic updates it is recommended that you
++      use web interface to install apps.
++    </para>
++  </section>
++  <section xml:id="module-services-nextcloud-maintainer-info">
++    <title>Maintainer information</title>
++    <para>
++      As stated in the previous paragraph, we must provide a clean
++      upgrade-path for Nextcloud since it cannot move more than one
++      major version forward on a single upgrade. This chapter adds some
++      notes how Nextcloud updates should be rolled out in the future.
++    </para>
++    <para>
++      While minor and patch-level updates are no problem and can be done
++      directly in the package-expression (and should be backported to
++      supported stable branches after that), major-releases should be
++      added in a new attribute (e.g. Nextcloud
++      <literal>v19.0.0</literal> should be available in
++      <literal>nixpkgs</literal> as
++      <literal>pkgs.nextcloud19</literal>). To provide simple upgrade
++      paths it's generally useful to backport those as well to stable
++      branches. As long as the package-default isn't altered, this won't
++      break existing setups. After that, the versioning-warning in the
++      <literal>nextcloud</literal>-module should be updated to make sure
++      that the
++      <link linkend="opt-services.nextcloud.package">package</link>-option
++      selects the latest version on fresh setups.
++    </para>
++    <para>
++      If major-releases will be abandoned by upstream, we should check
++      first if those are needed in NixOS for a safe upgrade-path before
++      removing those. In that case we should keep those packages, but
++      mark them as insecure in an expression like this (in
++      <literal>&lt;nixpkgs/pkgs/servers/nextcloud/default.nix&gt;</literal>):
++    </para>
++    <programlisting>
+ /* ... */
+ {
+   nextcloud17 = generic {
+-    version = "17.0.x";
+-    sha256 = "0000000000000000000000000000000000000000000000000000";
++    version = &quot;17.0.x&quot;;
++    sha256 = &quot;0000000000000000000000000000000000000000000000000000&quot;;
+     eol = true;
+   };
+ }
+ </programlisting>
+-  </para>
+-
+-  <para>
+-   Ideally we should make sure that it's possible to jump two NixOS versions forward:
+-   i.e. the warnings and the logic in the module should guard a user to upgrade from a
+-   Nextcloud on e.g. 19.09 to a Nextcloud on 20.09.
 -  </para>
 - </section>
 +    <para>
-+      Of course, you can use password based authentication as well, e.g.
-+      when the database is not on the same host.
-+    </para>
-+  </section>
-+  <section xml:id="module-services-matomo-archive-processing">
-+    <title>Archive Processing</title>
-+    <para>
-+      This module comes with the systemd service
-+      <literal>matomo-archive-processing.service</literal> and a timer
-+      that automatically triggers archive processing every hour. This
-+      means that you can safely
-+      <link xlink:href="https://matomo.org/docs/setup-auto-archiving/#disable-browser-triggers-for-matomo-archiving-and-limit-matomo-reports-to-updating-every-hour">disable
-+      browser triggers for Matomo archiving</link> at
-+      <literal>Administration &gt; System &gt; General Settings</literal>.
-+    </para>
-+    <para>
-+      With automatic archive processing, you can now also enable to
-+      <link xlink:href="https://matomo.org/docs/privacy/#step-2-delete-old-visitors-logs">delete
-+      old visitor logs</link> at
-+      <literal>Administration &gt; System &gt; Privacy</literal>, but
-+      make sure that you run
-+      <literal>systemctl start matomo-archive-processing.service</literal>
-+      at least once without errors if you have already collected data
-+      before, so that the reports get archived before the source data
-+      gets deleted.
-+    </para>
-+  </section>
-+  <section xml:id="module-services-matomo-backups">
-+    <title>Backup</title>
-+    <para>
-+      You only need to take backups of your MySQL database and the
-+      <filename>/var/lib/matomo/config/config.ini.php</filename> file.
-+      Use a user in the <literal>matomo</literal> group or root to
-+      access the file. For more information, see
-+      <link xlink:href="https://matomo.org/faq/how-to-install/faq_138/" role="uri">https://matomo.org/faq/how-to-install/faq_138/</link>.
-+    </para>
-+  </section>
-+  <section xml:id="module-services-matomo-issues">
-+    <title>Issues</title>
-+    <itemizedlist spacing="compact">
-+      <listitem>
-+        <para>
-+          Matomo will warn you that the JavaScript tracker is not
-+          writable. This is because it's located in the read-only nix
-+          store. You can safely ignore this, unless you need a plugin
-+          that needs JavaScript tracker access.
-+        </para>
-+      </listitem>
-+    </itemizedlist>
-+  </section>
-+  <section xml:id="module-services-matomo-other-web-servers">
-+    <title>Using other Web Servers than nginx</title>
-+    <para>
-+      You can use other web servers by forwarding calls for
-+      <filename>index.php</filename> and <filename>piwik.php</filename>
-+      to the
-+      <link linkend="opt-services.phpfpm.pools._name_.socket"><literal>services.phpfpm.pools.&lt;name&gt;.socket</literal></link>
-+      fastcgi unix socket. You can use the nginx configuration in the
-+      module code as a reference to what else should be configured.
++      Ideally we should make sure that it's possible to jump two NixOS
++      versions forward: i.e. the warnings and the logic in the module
++      should guard a user to upgrade from a Nextcloud on e.g. 19.09 to a
++      Nextcloud on 20.09.
 +    </para>
 +  </section>
  </chapter>
-diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index 0435d21ce8a2..fcc5dc5650e3 100644
---- a/nixos/modules/services/web-apps/matomo.nix
-+++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -325,6 +325,8 @@ in {
-   };
- 
-   meta = {
-+    # Don't edit the docbook xml directly, edit the md and generate it:
-+    # `pandoc matomo-doc.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > matomo-doc.xml`
-     doc = ./matomo-doc.xml;
-     maintainers = with lib.maintainers; [ florianjacob ];
-   };
