@@ -1,44 +1,35 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/34] haskellPackages.mkDerivation: disable stripping in ghcjs cross set
-Date: Wed, 04 Jan 2023 23:23:45 +0000
-Message-ID: <209112.patch.066591a35960@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/34] haskellPackages.mkDerivation: fix shebangs in JS backend binaries
+Date: Wed, 04 Jan 2023 23:23:46 +0000
+Message-ID: <209112.patch.d9591db6f648@nixpkgs.nixlore.dev>
 In-Reply-To: <209112@nixpkgs.nixlore.dev>
 References: <209112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112/commits/066591a35960ddb43652935423ceaacf90536ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112/commits/d9591db6f648fecabefb2557cfb3fc4212fe72c6
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This line may look odd, but we should not set ghc.isGhcjs if we are
-using the JavaScript backend. It is a normal cross backend and no
-special code is required to make it work, i.e. everything will be named
-as it would be normally. Additionally, passing --ghcjs to Cabal will
-make it do the wrong thing.
-
-We need to, of course, stop strip from being thrown at the JS objects in
-both cases.
+The JavaScript backend emits `#!/usr/bin/env node` shebangs we need to
+take care off using patchShebangs in fixupPhase.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index a723e56c9e17..9bb64bd90298 100644
+index 9bb64bd90298..4b7201bb6ac9 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -11,7 +11,12 @@ let
- in
+@@ -324,7 +324,9 @@ stdenv.mkDerivation ({
+   inherit src;
  
- { pname
--, dontStrip ? (ghc.isGhcjs or false)
-+# Note that ghc.isGhcjs != stdenv.hostPlatform.isGhcjs.
-+# ghc.isGhcjs implies that we are using ghcjs, a project separate from GHC.
-+# (mere) stdenv.hostPlatform.isGhcjs means that we are using GHC's JavaScript
-+# backend. The latter is a normal cross compilation backend and needs little
-+# special accomodation.
-+, dontStrip ? (ghc.isGhcjs or false || stdenv.hostPlatform.isGhcjs)
- , version, revision ? null
- , sha256 ? null
- , src ? fetchurl { url = "mirror://hackage/${pname}-${version}.tar.gz"; inherit sha256; }
+   inherit depsBuildBuild nativeBuildInputs;
+-  buildInputs = otherBuildInputs ++ optionals (!isLibrary) propagatedBuildInputs;
++  buildInputs = otherBuildInputs ++ optionals (!isLibrary) propagatedBuildInputs
++    # For patchShebangsAuto in fixupPhase
++    ++ optionals stdenv.hostPlatform.isGhcjs [ nodejs ];
+   propagatedBuildInputs = optionals isLibrary propagatedBuildInputs;
+ 
+   LANG = "en_US.UTF-8";         # GHC needs the locale configured during the Haddock phase.
