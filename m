@@ -1,51 +1,16 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: copy libgcc_s.so from .lib output if it exists
-Date: Wed, 04 Jan 2023 16:07:25 +0000
-Message-ID: <209055.patch.76f5618e1e59@nixpkgs.nixlore.dev>
-In-Reply-To: <209055@nixpkgs.nixlore.dev>
-References: <209055@nixpkgs.nixlore.dev>
+Subject: Re: lsp-plugins, provide version-less file names.
+Date: Wed, 04 Jan 2023 16:10:00 +0000
+Message-ID: <208960.c1371124706@nixpkgs.nixlore.dev>
+In-Reply-To: <208960@nixpkgs.nixlore.dev>
+References: <208960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209055/commits/76f5618e1e591bb54b4e84cd769bb8fb10fed49f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208960#issuecomment-1371124706
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise copy it from the default output. The difference is visible
-when we build `glibc` with:
-
-- `bootstrapTools` `gcc`: ${stdenv.cc.cc.out}/lib/libgcc_s.so.1 is used
-- `nixpkgs` `gcc`: ${stdenv.cc.cc.lib}/lib/libgcc_s.so.1 is used
-
-Noticed when experimented with multiple `gcc` rebuilds in bootstrap.
-
-While at it killing `RUNPATH` reference to bootstrap `glibc`.
----
- pkgs/development/libraries/glibc/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index 2d7e6614cecc..dfe165c869d2 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -76,11 +76,16 @@ in
-     # - clang-wrapper in cross-compilation
-     # Last attempt: https://github.com/NixOS/nixpkgs/pull/36948
-     preInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
--      if [ -f ${stdenv.cc.cc}/lib/libgcc_s.so.1 ]; then
-+      if [ -f ${lib.getLib stdenv.cc.cc}/lib/libgcc_s.so.1 ]; then
-           mkdir -p $out/lib
--          cp ${stdenv.cc.cc}/lib/libgcc_s.so.1 $out/lib/libgcc_s.so.1
-+          cp ${lib.getLib stdenv.cc.cc}/lib/libgcc_s.so.1 $out/lib/libgcc_s.so.1
-           # the .so It used to be a symlink, but now it is a script
--          cp -a ${stdenv.cc.cc}/lib/libgcc_s.so $out/lib/libgcc_s.so
-+          cp -a ${lib.getLib stdenv.cc.cc}/lib/libgcc_s.so $out/lib/libgcc_s.so
-+          # wipe out reference to previous libc it was built against
-+          chmod +w $out/lib/libgcc_s.so.1
-+          # rely on default RUNPATHs of the binary and other libraries
-+          # Do no force-pull wrong glibc.
-+          patchelf --remove-rpath $out/lib/libgcc_s.so.1
-       fi
-     '';
- 
+@YellowOnion This seems like an upstream issue to me, not a NixOS one, as we are just using the upstream pkg as is.
+Feel free to correct me if I'm wrong!
