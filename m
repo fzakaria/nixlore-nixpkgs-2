@@ -1,662 +1,369 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/53] nixos/gnome: convert manual chapter to MD
-Date: Wed, 04 Jan 2023 08:07:20 +0000
-Message-ID: <208983.patch.da6641a57a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/53] nixos/pantheon: convert manual chapter to MD
+Date: Wed, 04 Jan 2023 08:07:21 +0000
+Message-ID: <208983.patch.03c72f224cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <208983@nixpkgs.nixlore.dev>
 References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/da6641a57a7bd33a59c6c00d2f82c9344ca15d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/03c72f224cc721b359c5477aeef4bcfa185477bd
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/gnome.md    | 167 +++++++
- .../services/x11/desktop-managers/gnome.nix   |   2 +
- .../services/x11/desktop-managers/gnome.xml   | 408 +++++++++---------
- 3 files changed, 376 insertions(+), 201 deletions(-)
- create mode 100644 nixos/modules/services/x11/desktop-managers/gnome.md
+ .../services/x11/desktop-managers/pantheon.md |  74 ++++++
+ .../x11/desktop-managers/pantheon.nix         |   2 +
+ .../x11/desktop-managers/pantheon.xml         | 227 +++++++++++-------
+ 3 files changed, 214 insertions(+), 89 deletions(-)
+ create mode 100644 nixos/modules/services/x11/desktop-managers/pantheon.md
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.md b/nixos/modules/services/x11/desktop-managers/gnome.md
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.md b/nixos/modules/services/x11/desktop-managers/pantheon.md
 new file mode 100644
-index 000000000000..d9e75bfe6bdd
+index 000000000000..1c14ede84749
 --- /dev/null
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.md
-@@ -0,0 +1,167 @@
-+# GNOME Desktop {#chap-gnome}
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.md
+@@ -0,0 +1,74 @@
++# Pantheon Desktop {#chap-pantheon}
 +
-+GNOME provides a simple, yet full-featured desktop environment with a focus on productivity. Its Mutter compositor supports both Wayland and X server, and the GNOME Shell user interface is fully customizable by extensions.
++Pantheon is the desktop environment created for the elementary OS distribution. It is written from scratch in Vala, utilizing GNOME technologies with GTK and Granite.
 +
-+## Enabling GNOME {#sec-gnome-enable}
++## Enabling Pantheon {#sec-pantheon-enable}
 +
-+All of the core apps, optional apps, games, and core developer tools from GNOME are available.
-+
-+To enable the GNOME desktop use:
-+
++All of Pantheon is working in NixOS and the applications should be available, aside from a few [exceptions](https://github.com/NixOS/nixpkgs/issues/58161). To enable Pantheon, set
 +```
-+services.xserver.desktopManager.gnome.enable = true;
-+services.xserver.displayManager.gdm.enable = true;
++services.xserver.desktopManager.pantheon.enable = true;
 +```
-+
-+::: {.note}
-+While it is not strictly necessary to use GDM as the display manager with GNOME, it is recommended, as some features such as screen lock [might not work](#sec-gnome-faq-can-i-use-lightdm-with-gnome) without it.
-+:::
-+
-+The default applications used in NixOS are very minimal, inspired by the defaults used in [gnome-build-meta](https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/40.0/elements/core/meta-gnome-core-utilities.bst).
-+
-+### GNOME without the apps {#sec-gnome-without-the-apps}
-+
-+If you’d like to only use the GNOME desktop and not the apps, you can disable them with:
-+
++This automatically enables LightDM and Pantheon's LightDM greeter. If you'd like to disable this, set
 +```
-+services.gnome.core-utilities.enable = false;
++services.xserver.displayManager.lightdm.greeters.pantheon.enable = false;
++services.xserver.displayManager.lightdm.enable = false;
 +```
-+
-+and none of them will be installed.
-+
-+If you’d only like to omit a subset of the core utilities, you can use
-+[](#opt-environment.gnome.excludePackages).
-+Note that this mechanism can only exclude core utilities, games and core developer tools.
-+
-+### Disabling GNOME services {#sec-gnome-disabling-services}
-+
-+It is also possible to disable many of the [core services](https://github.com/NixOS/nixpkgs/blob/b8ec4fd2a4edc4e30d02ba7b1a2cc1358f3db1d5/nixos/modules/services/x11/desktop-managers/gnome.nix#L329-L348). For example, if you do not need indexing files, you can disable Tracker with:
-+
++but please be aware using Pantheon without LightDM as a display manager will break screenlocking from the UI. The NixOS module for Pantheon installs all of Pantheon's default applications. If you'd like to not install Pantheon's apps, set
 +```
-+services.gnome.tracker-miners.enable = false;
-+services.gnome.tracker.enable = false;
++services.pantheon.apps.enable = false;
 +```
++You can also use [](#opt-environment.pantheon.excludePackages) to remove any other app (like `elementary-mail`).
 +
-+Note, however, that doing so is not supported and might break some applications. Notably, GNOME Music cannot work without Tracker.
++## Wingpanel and Switchboard plugins {#sec-pantheon-wingpanel-switchboard}
 +
-+### GNOME games {#sec-gnome-games}
++Wingpanel and Switchboard work differently than they do in other distributions, as far as using plugins. You cannot install a plugin globally (like with {option}`environment.systemPackages`) to start using it. You should instead be using the following options:
 +
-+You can install all of the GNOME games with:
++  - [](#opt-services.xserver.desktopManager.pantheon.extraWingpanelIndicators)
++  - [](#opt-services.xserver.desktopManager.pantheon.extraSwitchboardPlugs)
 +
++to configure the programs with plugs or indicators.
++
++The difference in NixOS is both these programs are patched to load plugins from a directory that is the value of an environment variable. All of which is controlled in Nix. If you need to configure the particular packages manually you can override the packages like:
 +```
-+services.gnome.games.enable = true;
-+```
++wingpanel-with-indicators.override {
++  indicators = [
++    pkgs.some-special-indicator
++  ];
++};
 +
-+### GNOME core developer tools {#sec-gnome-core-developer-tools}
-+
-+You can install GNOME core developer tools with:
-+
-+```
-+services.gnome.core-developer-tools.enable = true;
-+```
-+
-+## Enabling GNOME Flashback {#sec-gnome-enable-flashback}
-+
-+GNOME Flashback provides a desktop environment based on the classic GNOME 2 architecture. You can enable the default GNOME Flashback session, which uses the Metacity window manager, with:
-+
-+```
-+services.xserver.desktopManager.gnome.flashback.enableMetacity = true;
-+```
-+
-+It is also possible to create custom sessions that replace Metacity with a different window manager using [](#opt-services.xserver.desktopManager.gnome.flashback.customSessions).
-+
-+The following example uses `xmonad` window manager:
-+
-+```
-+services.xserver.desktopManager.gnome.flashback.customSessions = [
-+  {
-+    wmName = "xmonad";
-+    wmLabel = "XMonad";
-+    wmCommand = "${pkgs.haskellPackages.xmonad}/bin/xmonad";
-+    enableGnomePanel = false;
-+  }
-+];
-+```
-+
-+## Icons and GTK Themes {#sec-gnome-icons-and-gtk-themes}
-+
-+Icon themes and GTK themes don’t require any special option to install in NixOS.
-+
-+You can add them to [](#opt-environment.systemPackages) and switch to them with GNOME Tweaks.
-+If you’d like to do this manually in dconf, change the values of the following keys:
-+
-+```
-+/org/gnome/desktop/interface/gtk-theme
-+/org/gnome/desktop/interface/icon-theme
-+```
-+
-+in `dconf-editor`
-+
-+## Shell Extensions {#sec-gnome-shell-extensions}
-+
-+Most Shell extensions are packaged under the `gnomeExtensions` attribute.
-+Some packages that include Shell extensions, like `gnome.gpaste`, don’t have their extension decoupled under this attribute.
-+
-+You can install them like any other package:
-+
-+```
-+environment.systemPackages = [
-+  gnomeExtensions.dash-to-dock
-+  gnomeExtensions.gsconnect
-+  gnomeExtensions.mpris-indicator-button
-+];
-+```
-+
-+Unfortunately, we lack a way for these to be managed in a completely declarative way.
-+So you have to enable them manually with an Extensions application.
-+It is possible to use a [GSettings override](#sec-gnome-gsettings-overrides) for this on `org.gnome.shell.enabled-extensions`, but that will only influence the default value.
-+
-+## GSettings Overrides {#sec-gnome-gsettings-overrides}
-+
-+Majority of software building on the GNOME platform use GLib’s [GSettings](https://developer.gnome.org/gio/unstable/GSettings.html) system to manage runtime configuration. For our purposes, the system consists of XML schemas describing the individual configuration options, stored in the package, and a settings backend, where the values of the settings are stored. On NixOS, like on most Linux distributions, dconf database is used as the backend.
-+
-+[GSettings vendor overrides](https://developer.gnome.org/gio/unstable/GSettings.html#id-1.4.19.2.9.25) can be used to adjust the default values for settings of the GNOME desktop and apps by replacing the default values specified in the XML schemas. Using overrides will allow you to pre-seed user settings before you even start the session.
-+
-+::: {.warning}
-+Overrides really only change the default values for GSettings keys so if you or an application changes the setting value, the value set by the override will be ignored. Until [NixOS’s dconf module implements changing values](https://github.com/NixOS/nixpkgs/issues/54150), you will either need to keep that in mind and clear the setting from the backend using `dconf reset` command when that happens, or use the [module from home-manager](https://nix-community.github.io/home-manager/options.html#opt-dconf.settings).
-+:::
-+
-+You can override the default GSettings values using the
-+[](#opt-services.xserver.desktopManager.gnome.extraGSettingsOverrides) option.
-+
-+Take note that whatever packages you want to override GSettings for, you need to add them to
-+[](#opt-services.xserver.desktopManager.gnome.extraGSettingsOverridePackages).
-+
-+You can use `dconf-editor` tool to explore which GSettings you can set.
-+
-+### Example {#sec-gnome-gsettings-overrides-example}
-+
-+```
-+services.xserver.desktopManager.gnome = {
-+  extraGSettingsOverrides = ''
-+    # Change default background
-+    [org.gnome.desktop.background]
-+    picture-uri='file://${pkgs.nixos-artwork.wallpapers.mosaic-blue.gnomeFilePath}'
-+
-+    # Favorite apps in gnome-shell
-+    [org.gnome.shell]
-+    favorite-apps=['org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop']
-+  '';
-+
-+  extraGSettingsOverridePackages = [
-+    pkgs.gsettings-desktop-schemas # for org.gnome.desktop
-+    pkgs.gnome.gnome-shell # for org.gnome.shell
++switchboard-with-plugs.override {
++  plugs = [
++    pkgs.some-special-plug
 +  ];
 +};
 +```
++please note that, like how the NixOS options describe these as extra plugins, this would only add to the default plugins included with the programs. If for some reason you'd like to configure which plugins to use exactly, both packages have an argument for this:
++```
++wingpanel-with-indicators.override {
++  useDefaultIndicators = false;
++  indicators = specialListOfIndicators;
++};
 +
-+## Frequently Asked Questions {#sec-gnome-faq}
++switchboard-with-plugs.override {
++  useDefaultPlugs = false;
++  plugs = specialListOfPlugs;
++};
++```
++this could be most useful for testing a particular plug-in in isolation.
 +
-+### Can I use LightDM with GNOME? {#sec-gnome-faq-can-i-use-lightdm-with-gnome}
++## FAQ {#sec-pantheon-faq}
 +
-+Yes you can, and any other display-manager in NixOS.
++[I have switched from a different desktop and Pantheon’s theming looks messed up.]{#sec-pantheon-faq-messed-up-theme}
++  : Open Switchboard and go to: Administration → About → Restore Default Settings → Restore Settings. This will reset any dconf settings to their Pantheon defaults. Note this could reset certain GNOME specific preferences if that desktop was used prior.
 +
-+However, it doesn’t work correctly for the Wayland session of GNOME Shell yet, and
-+won’t be able to lock your screen.
++[I cannot enable both GNOME and Pantheon.]{#sec-pantheon-faq-gnome-and-pantheon}
++  : This is a known [issue](https://github.com/NixOS/nixpkgs/issues/64611) and there is no known workaround.
 +
-+See [this issue.](https://github.com/NixOS/nixpkgs/issues/56342)
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 9c1978e362bc..21c3608290cf 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -66,6 +66,8 @@ in
++[Does AppCenter work, or is it available?]{#sec-pantheon-faq-appcenter}
++  : AppCenter has been available since 20.03. Starting from 21.11, the Flatpak backend should work so you can install some Flatpak applications using it. However, due to missing appstream metadata, the Packagekit backend does not function currently. See this [issue](https://github.com/NixOS/nixpkgs/issues/15932).
++
++    If you are using Pantheon, AppCenter should be installed by default if you have [Flatpak support](#module-services-flatpak) enabled. If you also wish to add the `appcenter` Flatpak remote:
++
++    ```ShellSession
++    $ flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
++    ```
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index 5c0203224e13..25d5d8612944 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -17,6 +17,8 @@ in
  {
  
    meta = {
 +    # Don't edit the docbook xml directly, edit the md and generate it:
-+    # `pandoc gnome.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > gnome.xml`
-     doc = ./gnome.xml;
-     maintainers = teams.gnome.members;
++    # `pandoc pantheon.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > pantheon.xml`
+     doc = ./pantheon.xml;
+     maintainers = teams.pantheon.members;
    };
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.xml b/nixos/modules/services/x11/desktop-managers/gnome.xml
-index 1b3a270c17e2..d1038bded000 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.xml
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.xml
-@@ -1,215 +1,224 @@
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
+index 72ce0edbef57..27ed5977ff02 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.xml
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.xml
+@@ -1,53 +1,76 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xml:id="chap-gnome">
-- <title>GNOME Desktop</title>
+-         xml:id="chap-pantheon">
+- <title>Pantheon Desktop</title>
 - <para>
--  GNOME provides a simple, yet full-featured desktop environment with a focus on productivity. Its Mutter compositor supports both Wayland and X server, and the GNOME Shell user interface is fully customizable by extensions.
+-  Pantheon is the desktop environment created for the elementary OS distribution. It is written from scratch in Vala, utilizing GNOME technologies with GTK and Granite.
 - </para>
+- <section xml:id="sec-pantheon-enable">
+-  <title>Enabling Pantheon</title>
 -
-- <section xml:id="sec-gnome-enable">
--  <title>Enabling GNOME</title>
--
--  <para>
--   All of the core apps, optional apps, games, and core developer tools from GNOME are available.
--  </para>
--
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="chap-gnome">
-+  <title>GNOME Desktop</title>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="chap-pantheon">
++  <title>Pantheon Desktop</title>
    <para>
--   To enable the GNOME desktop use:
-+    GNOME provides a simple, yet full-featured desktop environment with
-+    a focus on productivity. Its Mutter compositor supports both Wayland
-+    and X server, and the GNOME Shell user interface is fully
-+    customizable by extensions.
-   </para>
--
+-   All of Pantheon is working in NixOS and the applications should be available, aside from a few <link xlink:href="https://github.com/NixOS/nixpkgs/issues/58161">exceptions</link>. To enable Pantheon, set
 -<programlisting>
-+  <section xml:id="sec-gnome-enable">
-+    <title>Enabling GNOME</title>
++    Pantheon is the desktop environment created for the elementary OS
++    distribution. It is written from scratch in Vala, utilizing GNOME
++    technologies with GTK and Granite.
++  </para>
++  <section xml:id="sec-pantheon-enable">
++    <title>Enabling Pantheon</title>
 +    <para>
-+      All of the core apps, optional apps, games, and core developer
-+      tools from GNOME are available.
-+    </para>
-+    <para>
-+      To enable the GNOME desktop use:
++      All of Pantheon is working in NixOS and the applications should be
++      available, aside from a few
++      <link xlink:href="https://github.com/NixOS/nixpkgs/issues/58161">exceptions</link>.
++      To enable Pantheon, set
 +    </para>
 +    <programlisting>
- services.xserver.desktopManager.gnome.enable = true;
- services.xserver.displayManager.gdm.enable = true;
+ services.xserver.desktopManager.pantheon.enable = true;
  </programlisting>
--
--  <note>
--   <para>
--    While it is not strictly necessary to use GDM as the display manager with GNOME, it is recommended, as some features such as screen lock <link xlink:href="#sec-gnome-faq-can-i-use-lightdm-with-gnome">might not work</link> without it.
--   </para>
--  </note>
--
--  <para>
--   The default applications used in NixOS are very minimal, inspired by the defaults used in <link xlink:href="https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/40.0/elements/core/meta-gnome-core-utilities.bst">gnome-build-meta</link>.
--  </para>
--
--  <section xml:id="sec-gnome-without-the-apps">
--   <title>GNOME without the apps</title>
--
--   <para>
--    If you’d like to only use the GNOME desktop and not the apps, you can disable them with:
--   </para>
--
+-   This automatically enables LightDM and Pantheon's LightDM greeter. If you'd like to disable this, set
 -<programlisting>
-+    <note>
-+      <para>
-+        While it is not strictly necessary to use GDM as the display
-+        manager with GNOME, it is recommended, as some features such as
-+        screen lock
-+        <link linkend="sec-gnome-faq-can-i-use-lightdm-with-gnome">might
-+        not work</link> without it.
-+      </para>
-+    </note>
 +    <para>
-+      The default applications used in NixOS are very minimal, inspired
-+      by the defaults used in
-+      <link xlink:href="https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/40.0/elements/core/meta-gnome-core-utilities.bst">gnome-build-meta</link>.
-+    </para>
-+    <section xml:id="sec-gnome-without-the-apps">
-+      <title>GNOME without the apps</title>
-+      <para>
-+        If you’d like to only use the GNOME desktop and not the apps,
-+        you can disable them with:
-+      </para>
-+      <programlisting>
- services.gnome.core-utilities.enable = false;
- </programlisting>
--
--   <para>
--    and none of them will be installed.
--   </para>
--
--   <para>
--    If you’d only like to omit a subset of the core utilities, you can use <xref linkend="opt-environment.gnome.excludePackages"/>.
--    Note that this mechanism can only exclude core utilities, games and core developer tools.
--   </para>
--  </section>
--
--  <section xml:id="sec-gnome-disabling-services">
--   <title>Disabling GNOME services</title>
--
--   <para>
--    It is also possible to disable many of the <link xlink:href="https://github.com/NixOS/nixpkgs/blob/b8ec4fd2a4edc4e30d02ba7b1a2cc1358f3db1d5/nixos/modules/services/x11/desktop-managers/gnome.nix#L329-L348">core services</link>. For example, if you do not need indexing files, you can disable Tracker with:
--   </para>
--
--<programlisting>
-+      <para>
-+        and none of them will be installed.
-+      </para>
-+      <para>
-+        If you’d only like to omit a subset of the core utilities, you
-+        can use
-+        <xref linkend="opt-environment.gnome.excludePackages"></xref>.
-+        Note that this mechanism can only exclude core utilities, games
-+        and core developer tools.
-+      </para>
-+    </section>
-+    <section xml:id="sec-gnome-disabling-services">
-+      <title>Disabling GNOME services</title>
-+      <para>
-+        It is also possible to disable many of the
-+        <link xlink:href="https://github.com/NixOS/nixpkgs/blob/b8ec4fd2a4edc4e30d02ba7b1a2cc1358f3db1d5/nixos/modules/services/x11/desktop-managers/gnome.nix#L329-L348">core
-+        services</link>. For example, if you do not need indexing files,
-+        you can disable Tracker with:
-+      </para>
-+      <programlisting>
- services.gnome.tracker-miners.enable = false;
- services.gnome.tracker.enable = false;
- </programlisting>
--
--   <para>
--    Note, however, that doing so is not supported and might break some applications. Notably, GNOME Music cannot work without Tracker.
--   </para>
--  </section>
--
--  <section xml:id="sec-gnome-games">
--   <title>GNOME games</title>
--
--   <para>
--    You can install all of the GNOME games with:
--   </para>
--
--<programlisting>
-+      <para>
-+        Note, however, that doing so is not supported and might break
-+        some applications. Notably, GNOME Music cannot work without
-+        Tracker.
-+      </para>
-+    </section>
-+    <section xml:id="sec-gnome-games">
-+      <title>GNOME games</title>
-+      <para>
-+        You can install all of the GNOME games with:
-+      </para>
-+      <programlisting>
- services.gnome.games.enable = true;
- </programlisting>
--  </section>
--
--  <section xml:id="sec-gnome-core-developer-tools">
--   <title>GNOME core developer tools</title>
--
--   <para>
--    You can install GNOME core developer tools with:
--   </para>
--
--<programlisting>
-+    </section>
-+    <section xml:id="sec-gnome-core-developer-tools">
-+      <title>GNOME core developer tools</title>
-+      <para>
-+        You can install GNOME core developer tools with:
-+      </para>
-+      <programlisting>
- services.gnome.core-developer-tools.enable = true;
- </programlisting>
-+    </section>
-   </section>
-- </section>
--
-- <section xml:id="sec-gnome-enable-flashback">
--  <title>Enabling GNOME Flashback</title>
--
--  <para>
--   GNOME Flashback provides a desktop environment based on the classic GNOME 2 architecture. You can enable the default GNOME Flashback session, which uses the Metacity window manager, with:
--  </para>
--
--<programlisting>
-+  <section xml:id="sec-gnome-enable-flashback">
-+    <title>Enabling GNOME Flashback</title>
-+    <para>
-+      GNOME Flashback provides a desktop environment based on the
-+      classic GNOME 2 architecture. You can enable the default GNOME
-+      Flashback session, which uses the Metacity window manager, with:
++      This automatically enables LightDM and Pantheon's LightDM greeter.
++      If you'd like to disable this, set
 +    </para>
 +    <programlisting>
- services.xserver.desktopManager.gnome.flashback.enableMetacity = true;
+ services.xserver.displayManager.lightdm.greeters.pantheon.enable = false;
+ services.xserver.displayManager.lightdm.enable = false;
  </programlisting>
--
--  <para>
--   It is also possible to create custom sessions that replace Metacity with a different window manager using <xref linkend="opt-services.xserver.desktopManager.gnome.flashback.customSessions"/>.
--  </para>
--
--  <para>
--   The following example uses <literal>xmonad</literal> window manager:
--  </para>
--
+-   but please be aware using Pantheon without LightDM as a display manager will break screenlocking from the UI. The NixOS module for Pantheon installs all of Pantheon's default applications. If you'd like to not install Pantheon's apps, set
 -<programlisting>
 +    <para>
-+      It is also possible to create custom sessions that replace
-+      Metacity with a different window manager using
-+      <xref linkend="opt-services.xserver.desktopManager.gnome.flashback.customSessions"></xref>.
-+    </para>
-+    <para>
-+      The following example uses <literal>xmonad</literal> window
-+      manager:
++      but please be aware using Pantheon without LightDM as a display
++      manager will break screenlocking from the UI. The NixOS module for
++      Pantheon installs all of Pantheon's default applications. If you'd
++      like to not install Pantheon's apps, set
 +    </para>
 +    <programlisting>
- services.xserver.desktopManager.gnome.flashback.customSessions = [
-   {
--    wmName = "xmonad";
--    wmLabel = "XMonad";
--    wmCommand = "${pkgs.haskellPackages.xmonad}/bin/xmonad";
-+    wmName = &quot;xmonad&quot;;
-+    wmLabel = &quot;XMonad&quot;;
-+    wmCommand = &quot;${pkgs.haskellPackages.xmonad}/bin/xmonad&quot;;
-     enableGnomePanel = false;
-   }
- ];
+ services.pantheon.apps.enable = false;
  </programlisting>
--
-- </section>
--
-- <section xml:id="sec-gnome-icons-and-gtk-themes">
--  <title>Icons and GTK Themes</title>
--
--  <para>
--   Icon themes and GTK themes don’t require any special option to install in NixOS.
--  </para>
--
--  <para>
--   You can add them to <xref linkend="opt-environment.systemPackages"/> and switch to them with GNOME Tweaks.
--   If you’d like to do this manually in dconf, change the values of the following keys:
--  </para>
--
--<programlisting>
-+  </section>
-+  <section xml:id="sec-gnome-icons-and-gtk-themes">
-+    <title>Icons and GTK Themes</title>
-+    <para>
-+      Icon themes and GTK themes don’t require any special option to
-+      install in NixOS.
-+    </para>
-+    <para>
-+      You can add them to
-+      <xref linkend="opt-environment.systemPackages"></xref> and switch
-+      to them with GNOME Tweaks. If you’d like to do this manually in
-+      dconf, change the values of the following keys:
-+    </para>
-+    <programlisting>
- /org/gnome/desktop/interface/gtk-theme
- /org/gnome/desktop/interface/icon-theme
- </programlisting>
--
--  <para>
--   in <literal>dconf-editor</literal>
+-   You can also use <xref linkend="opt-environment.pantheon.excludePackages"/> to remove any other app (like <literal>elementary-mail</literal>).
 -  </para>
 - </section>
--
-- <section xml:id="sec-gnome-shell-extensions">
--  <title>Shell Extensions</title>
+- <section xml:id="sec-pantheon-wingpanel-switchboard">
+-  <title>Wingpanel and Switchboard plugins</title>
 -
 -  <para>
--   Most Shell extensions are packaged under the <literal>gnomeExtensions</literal> attribute.
--   Some packages that include Shell extensions, like <literal>gnome.gpaste</literal>, don’t have their extension decoupled under this attribute.
+-   Wingpanel and Switchboard work differently than they do in other distributions, as far as using plugins. You cannot install a plugin globally (like with <option>environment.systemPackages</option>) to start using it. You should instead be using the following options:
+-   <itemizedlist>
+-    <listitem>
+-     <para>
+-      <xref linkend="opt-services.xserver.desktopManager.pantheon.extraWingpanelIndicators"/>
+-     </para>
+-    </listitem>
+-    <listitem>
+-     <para>
+-      <xref linkend="opt-services.xserver.desktopManager.pantheon.extraSwitchboardPlugs"/>
+-     </para>
+-    </listitem>
+-   </itemizedlist>
+-   to configure the programs with plugs or indicators.
 -  </para>
 -
 -  <para>
--   You can install them like any other package:
--  </para>
--
+-   The difference in NixOS is both these programs are patched to load plugins from a directory that is the value of an environment variable. All of which is controlled in Nix. If you need to configure the particular packages manually you can override the packages like:
 -<programlisting>
 +    <para>
-+      in <literal>dconf-editor</literal>
++      You can also use
++      <xref linkend="opt-environment.pantheon.excludePackages"></xref>
++      to remove any other app (like <literal>elementary-mail</literal>).
 +    </para>
 +  </section>
-+  <section xml:id="sec-gnome-shell-extensions">
-+    <title>Shell Extensions</title>
++  <section xml:id="sec-pantheon-wingpanel-switchboard">
++    <title>Wingpanel and Switchboard plugins</title>
 +    <para>
-+      Most Shell extensions are packaged under the
-+      <literal>gnomeExtensions</literal> attribute. Some packages that
-+      include Shell extensions, like <literal>gnome.gpaste</literal>,
-+      don’t have their extension decoupled under this attribute.
++      Wingpanel and Switchboard work differently than they do in other
++      distributions, as far as using plugins. You cannot install a
++      plugin globally (like with
++      <option>environment.systemPackages</option>) to start using it.
++      You should instead be using the following options:
++    </para>
++    <itemizedlist spacing="compact">
++      <listitem>
++        <para>
++          <xref linkend="opt-services.xserver.desktopManager.pantheon.extraWingpanelIndicators"></xref>
++        </para>
++      </listitem>
++      <listitem>
++        <para>
++          <xref linkend="opt-services.xserver.desktopManager.pantheon.extraSwitchboardPlugs"></xref>
++        </para>
++      </listitem>
++    </itemizedlist>
++    <para>
++      to configure the programs with plugs or indicators.
 +    </para>
 +    <para>
-+      You can install them like any other package:
++      The difference in NixOS is both these programs are patched to load
++      plugins from a directory that is the value of an environment
++      variable. All of which is controlled in Nix. If you need to
++      configure the particular packages manually you can override the
++      packages like:
 +    </para>
 +    <programlisting>
- environment.systemPackages = [
-   gnomeExtensions.dash-to-dock
-   gnomeExtensions.gsconnect
-   gnomeExtensions.mpris-indicator-button
- ];
- </programlisting>
--
--  <para>
--   Unfortunately, we lack a way for these to be managed in a completely declarative way.
--   So you have to enable them manually with an Extensions application.
--   It is possible to use a <link xlink:href="#sec-gnome-gsettings-overrides">GSettings override</link> for this on <literal>org.gnome.shell.enabled-extensions</literal>, but that will only influence the default value.
--  </para>
-- </section>
--
-- <section xml:id="sec-gnome-gsettings-overrides">
--  <title>GSettings Overrides</title>
--
--  <para>
--   Majority of software building on the GNOME platform use GLib’s <link xlink:href="https://developer.gnome.org/gio/unstable/GSettings.html">GSettings</link> system to manage runtime configuration. For our purposes, the system consists of XML schemas describing the individual configuration options, stored in the package, and a settings backend, where the values of the settings are stored. On NixOS, like on most Linux distributions, dconf database is used as the backend.
--  </para>
--
--  <para>
--   <link xlink:href="https://developer.gnome.org/gio/unstable/GSettings.html#id-1.4.19.2.9.25">GSettings vendor overrides</link> can be used to adjust the default values for settings of the GNOME desktop and apps by replacing the default values specified in the XML schemas. Using overrides will allow you to pre-seed user settings before you even start the session.
--  </para>
--
--  <warning>
--   <para>
--    Overrides really only change the default values for GSettings keys so if you or an application changes the setting value, the value set by the override will be ignored. Until <link xlink:href="https://github.com/NixOS/nixpkgs/issues/54150">NixOS’s dconf module implements changing values</link>, you will either need to keep that in mind and clear the setting from the backend using <literal>dconf reset</literal> command when that happens, or use the <link xlink:href="https://nix-community.github.io/home-manager/options.html#opt-dconf.settings">module from home-manager</link>.
--   </para>
--  </warning>
--
--  <para>
--   You can override the default GSettings values using the <xref linkend="opt-services.xserver.desktopManager.gnome.extraGSettingsOverrides"/> option.
--  </para>
--
--  <para>
--   Take note that whatever packages you want to override GSettings for, you need to add them to
--   <xref linkend="opt-services.xserver.desktopManager.gnome.extraGSettingsOverridePackages"/>.
--  </para>
--
--  <para>
--   You can use <literal>dconf-editor</literal> tool to explore which GSettings you can set.
--  </para>
--
--  <section xml:id="sec-gnome-gsettings-overrides-example">
--   <title>Example</title>
--
--<programlisting>
-+    <para>
-+      Unfortunately, we lack a way for these to be managed in a
-+      completely declarative way. So you have to enable them manually
-+      with an Extensions application. It is possible to use a
-+      <link linkend="sec-gnome-gsettings-overrides">GSettings
-+      override</link> for this on
-+      <literal>org.gnome.shell.enabled-extensions</literal>, but that
-+      will only influence the default value.
-+    </para>
-+  </section>
-+  <section xml:id="sec-gnome-gsettings-overrides">
-+    <title>GSettings Overrides</title>
-+    <para>
-+      Majority of software building on the GNOME platform use GLib’s
-+      <link xlink:href="https://developer.gnome.org/gio/unstable/GSettings.html">GSettings</link>
-+      system to manage runtime configuration. For our purposes, the
-+      system consists of XML schemas describing the individual
-+      configuration options, stored in the package, and a settings
-+      backend, where the values of the settings are stored. On NixOS,
-+      like on most Linux distributions, dconf database is used as the
-+      backend.
-+    </para>
-+    <para>
-+      <link xlink:href="https://developer.gnome.org/gio/unstable/GSettings.html#id-1.4.19.2.9.25">GSettings
-+      vendor overrides</link> can be used to adjust the default values
-+      for settings of the GNOME desktop and apps by replacing the
-+      default values specified in the XML schemas. Using overrides will
-+      allow you to pre-seed user settings before you even start the
-+      session.
-+    </para>
-+    <warning>
-+      <para>
-+        Overrides really only change the default values for GSettings
-+        keys so if you or an application changes the setting value, the
-+        value set by the override will be ignored. Until
-+        <link xlink:href="https://github.com/NixOS/nixpkgs/issues/54150">NixOS’s
-+        dconf module implements changing values</link>, you will either
-+        need to keep that in mind and clear the setting from the backend
-+        using <literal>dconf reset</literal> command when that happens,
-+        or use the
-+        <link xlink:href="https://nix-community.github.io/home-manager/options.html#opt-dconf.settings">module
-+        from home-manager</link>.
-+      </para>
-+    </warning>
-+    <para>
-+      You can override the default GSettings values using the
-+      <xref linkend="opt-services.xserver.desktopManager.gnome.extraGSettingsOverrides"></xref>
-+      option.
-+    </para>
-+    <para>
-+      Take note that whatever packages you want to override GSettings
-+      for, you need to add them to
-+      <xref linkend="opt-services.xserver.desktopManager.gnome.extraGSettingsOverridePackages"></xref>.
-+    </para>
-+    <para>
-+      You can use <literal>dconf-editor</literal> tool to explore which
-+      GSettings you can set.
-+    </para>
-+    <section xml:id="sec-gnome-gsettings-overrides-example">
-+      <title>Example</title>
-+      <programlisting>
- services.xserver.desktopManager.gnome = {
-   extraGSettingsOverrides = ''
-     # Change default background
-@@ -227,27 +236,24 @@ services.xserver.desktopManager.gnome = {
+ wingpanel-with-indicators.override {
+   indicators = [
+     pkgs.some-special-indicator
+@@ -60,8 +83,14 @@ switchboard-with-plugs.override {
    ];
  };
  </programlisting>
-+    </section>
-   </section>
+-   please note that, like how the NixOS options describe these as extra plugins, this would only add to the default plugins included with the programs. If for some reason you'd like to configure which plugins to use exactly, both packages have an argument for this:
+-<programlisting>
++    <para>
++      please note that, like how the NixOS options describe these as
++      extra plugins, this would only add to the default plugins included
++      with the programs. If for some reason you'd like to configure
++      which plugins to use exactly, both packages have an argument for
++      this:
++    </para>
++    <programlisting>
+ wingpanel-with-indicators.override {
+   useDefaultIndicators = false;
+   indicators = specialListOfIndicators;
+@@ -72,49 +101,69 @@ switchboard-with-plugs.override {
+   plugs = specialListOfPlugs;
+ };
+ </programlisting>
+-   this could be most useful for testing a particular plug-in in isolation.
+-  </para>
 - </section>
+- <section xml:id="sec-pantheon-faq">
+-  <title>FAQ</title>
 -
-- <section xml:id="sec-gnome-faq">
--  <title>Frequently Asked Questions</title>
--
--  <section xml:id="sec-gnome-faq-can-i-use-lightdm-with-gnome">
--   <title>Can I use LightDM with GNOME?</title>
--
--   <para>
--    Yes you can, and any other display-manager in NixOS.
--   </para>
--
--   <para>
--    However, it doesn’t work correctly for the Wayland session of GNOME Shell yet, and
--    won’t be able to lock your screen.
--   </para>
--
--   <para>
--    See <link xlink:href="https://github.com/NixOS/nixpkgs/issues/56342">this issue.</link>
--   </para>
-+  <section xml:id="sec-gnome-faq">
-+    <title>Frequently Asked Questions</title>
-+    <section xml:id="sec-gnome-faq-can-i-use-lightdm-with-gnome">
-+      <title>Can I use LightDM with GNOME?</title>
-+      <para>
-+        Yes you can, and any other display-manager in NixOS.
-+      </para>
-+      <para>
-+        However, it doesn’t work correctly for the Wayland session of
-+        GNOME Shell yet, and won’t be able to lock your screen.
-+      </para>
-+      <para>
-+        See
-+        <link xlink:href="https://github.com/NixOS/nixpkgs/issues/56342">this
-+        issue.</link>
-+      </para>
-+    </section>
-   </section>
+-  <variablelist>
+-   <varlistentry xml:id="sec-pantheon-faq-messed-up-theme">
+-    <term>
+-     I have switched from a different desktop and Pantheon’s theming looks messed up.
+-    </term>
+-    <listitem>
+-     <para>
+-      Open Switchboard and go to: Administration → About → Restore Default Settings → Restore Settings. This will reset any dconf settings to their Pantheon defaults. Note this could reset certain GNOME specific preferences if that desktop was used prior.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry xml:id="sec-pantheon-faq-gnome-and-pantheon">
+-    <term>
+-     I cannot enable both GNOME and Pantheon.
+-    </term>
+-    <listitem>
+-     <para>
+-      This is a known <link xlink:href="https://github.com/NixOS/nixpkgs/issues/64611">issue</link> and there is no known workaround.
+-     </para>
+-    </listitem>
+-   </varlistentry>
+-   <varlistentry xml:id="sec-pantheon-faq-appcenter">
+-    <term>
+-     Does AppCenter work, or is it available?
+-    </term>
+-    <listitem>
+-     <para>
+-      AppCenter has been available since 20.03. Starting from 21.11, the Flatpak backend should work so you can install some Flatpak applications using it. However, due to missing appstream metadata, the Packagekit backend does not function currently. See this <link xlink:href="https://github.com/NixOS/nixpkgs/issues/15932">issue</link>.
+-     </para>
+-     <para>
+-      If you are using Pantheon, AppCenter should be installed by default if you have <link linkend="module-services-flatpak">Flatpak support</link> enabled. If you also wish to add the <literal>appcenter</literal> Flatpak remote:
+-     </para>
+-<screen>
+-<prompt>$ </prompt>flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
+-</screen>
+-    </listitem>
+-   </varlistentry>
+-  </variablelist>
 - </section>
++    <para>
++      this could be most useful for testing a particular plug-in in
++      isolation.
++    </para>
++  </section>
++  <section xml:id="sec-pantheon-faq">
++    <title>FAQ</title>
++    <variablelist>
++      <varlistentry>
++        <term>
++          <anchor xml:id="sec-pantheon-faq-messed-up-theme" />I have
++          switched from a different desktop and Pantheon’s theming looks
++          messed up.
++        </term>
++        <listitem>
++          <para>
++            Open Switchboard and go to: Administration → About → Restore
++            Default Settings → Restore Settings. This will reset any
++            dconf settings to their Pantheon defaults. Note this could
++            reset certain GNOME specific preferences if that desktop was
++            used prior.
++          </para>
++        </listitem>
++      </varlistentry>
++      <varlistentry>
++        <term>
++          <anchor xml:id="sec-pantheon-faq-gnome-and-pantheon" />I
++          cannot enable both GNOME and Pantheon.
++        </term>
++        <listitem>
++          <para>
++            This is a known
++            <link xlink:href="https://github.com/NixOS/nixpkgs/issues/64611">issue</link>
++            and there is no known workaround.
++          </para>
++        </listitem>
++      </varlistentry>
++      <varlistentry>
++        <term>
++          <anchor xml:id="sec-pantheon-faq-appcenter" />Does AppCenter
++          work, or is it available?
++        </term>
++        <listitem>
++          <para>
++            AppCenter has been available since 20.03. Starting from
++            21.11, the Flatpak backend should work so you can install
++            some Flatpak applications using it. However, due to missing
++            appstream metadata, the Packagekit backend does not function
++            currently. See this
++            <link xlink:href="https://github.com/NixOS/nixpkgs/issues/15932">issue</link>.
++          </para>
++          <para>
++            If you are using Pantheon, AppCenter should be installed by
++            default if you have
++            <link linkend="module-services-flatpak">Flatpak
++            support</link> enabled. If you also wish to add the
++            <literal>appcenter</literal> Flatpak remote:
++          </para>
++          <programlisting>
++$ flatpak remote-add --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
++</programlisting>
++        </listitem>
++      </varlistentry>
++    </variablelist>
++  </section>
  </chapter>
