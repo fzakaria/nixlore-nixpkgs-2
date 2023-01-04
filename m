@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aliyun-python-sdk-dbfs: 2.0.3 -> 2.0.4, python310Packages.aliyun-python-sdk-iot: 8.47.0 -> 8.48.0
-Date: Wed, 04 Jan 2023 21:33:11 +0000
-Message-ID: <209091.c1371451199@nixpkgs.nixlore.dev>
-In-Reply-To: <209091@nixpkgs.nixlore.dev>
-References: <209091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 1.3.1 -> 1.3.2
+Date: Wed, 04 Jan 2023 21:39:30 +0000
+Message-ID: <209062.rc1061904309@nixpkgs.nixlore.dev>
+In-Reply-To: <209062.patch.7317a23ece13@nixpkgs.nixlore.dev>
+References: <209062@nixpkgs.nixlore.dev> <209062.patch.7317a23ece13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209091#issuecomment-1371451199
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209062#discussion_r1061904309
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
+> @@ -19,30 +19,24 @@
+> [...]
+> -  patches = [
+> -    # Fix Exec= path in runtime-generated
+> -    # ~/.config/autostart/syncthingtray.desktop file - this is required because
+> -    # we are wrapping the executable. We can't use `substituteAll` because we
+> -    # can't use `${placeholder "out"}` because that will produce the $out of
+> -    # the patch derivation itself, and not of syncthing's "out" placeholder.
+> -    # Hence we use a C definition with NIX_CFLAGS_COMPILE
+> -    ./use-nix-path-in-autostart.patch
 
-  4 packages built:
-
-- python310Packages.aliyun-python-sdk-dbfs
-- python310Packages.aliyun-python-sdk-iot
-- python39Packages.aliyun-python-sdk-dbfs
-- python39Packages.aliyun-python-sdk-iot
+Patch gets unreferenced but not remoed from nixpkgs?
