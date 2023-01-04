@@ -1,44 +1,145 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "Carl Richard Theodor Schneider" <dev.github@crtified.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/adguardhome: Add `allowDHCP` option
-Date: Wed, 04 Jan 2023 17:44:12 +0000
-Message-ID: <209068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/adguardhome: Add `allowDHCP` option
+Date: Wed, 04 Jan 2023 17:44:13 +0000
+Message-ID: <209068.patch.59207cc93015@nixpkgs.nixlore.dev>
+In-Reply-To: <209068@nixpkgs.nixlore.dev>
+References: <209068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209068/commits/59207cc93015ba7a5b0436bb669587cb81177326
 X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This option conditionally adds the `CAP_NET_RAW` capability to the service,
+which is mandatory for enabling the integrated DHCP server.
+It also adds another test case to validate that the DHCP server successfully
+provides IP addresses to clients.
 
-This option conditionally adds the `CAP_NET_RAW` capability to the service, which is mandatory for enabling the integrated DHCP server.
-It also adds another test case to validate that the DHCP server successfully provides IP addresses to clients.
-
-I'm unsure whether this option warrants a release note, it's only a minor change that improves UX with the adguardhome module, and the explicit option is only necessary for non-declarative setups that use the integrated DHCP.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209068
-base-commit: 686111b8a6a8ab96afa5c2cd50b0787dc7c9ccf6
+ .../services/networking/adguardhome.nix       | 16 ++++-
+ nixos/tests/adguardhome.nix                   | 69 +++++++++++++++++++
+ 2 files changed, 84 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index bda99cb7942b..1701e5b439c1 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -41,6 +41,20 @@ in
+       '';
+     };
+ 
++    allowDHCP = mkOption {
++      default = cfg.settings.dhcp.enabled or false;
++      defaultText = literalExpression ''config.services.adguardhome.settings.dhcp.enabled or false'';
++      type = bool;
++      description = lib.mdDoc ''
++        Allows AdGuard Home to open raw sockets (`CAP_NET_RAW`), which is
++        required for the integrated DHCP server.
++
++        The default enables this conditionally if the declarative configuration
++        enables the integrated DHCP server. Manually setting this option is only
++        required for non-declarative setups.
++      '';
++    };
++
+     mutableSettings = mkOption {
+       default = true;
+       type = bool;
+@@ -147,7 +161,7 @@ in
+       serviceConfig = {
+         DynamicUser = true;
+         ExecStart = "${pkgs.adguardhome}/bin/adguardhome ${args}";
+-        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
++        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ] ++ optionals cfg.allowDHCP [ "CAP_NET_RAW" ];
+         Restart = "always";
+         RestartSec = 10;
+         RuntimeDirectory = "AdGuardHome";
+diff --git a/nixos/tests/adguardhome.nix b/nixos/tests/adguardhome.nix
+index ec1cc1e497b5..9f8ddc33f57e 100644
+--- a/nixos/tests/adguardhome.nix
++++ b/nixos/tests/adguardhome.nix
+@@ -40,6 +40,67 @@
+         };
+       };
+     };
++
++    dhcpConf = { lib, ... }: {
++      virtualisation.vlans = [ 1 ];
++
++      networking = {
++        # Configure static IP for DHCP server
++        useDHCP = false;
++        interfaces."eth1" = lib.mkForce {
++          useDHCP = false;
++          ipv4 = {
++            addresses = [{
++              address = "10.0.10.1";
++              prefixLength = 24;
++            }];
++
++            routes = [{
++              address = "10.0.10.0";
++              prefixLength = 24;
++            }];
++          };
++        };
++
++        # Required for DHCP
++        firewall.allowedUDPPorts = [ 67 68 ];
++      };
++
++      services.adguardhome = {
++        enable = true;
++        allowDHCP = true;
++        mutableSettings = false;
++        settings = {
++          schema_version = 0;
++          dns = {
++            bind_host = "0.0.0.0";
++            bootstrap_dns = "127.0.0.1";
++          };
++          dhcp = {
++            # This implicitly enables CAP_NET_RAW
++            enabled = true;
++            interface_name = "eth1";
++            local_domain_name = "lan";
++            dhcpv4 = {
++              gateway_ip = "10.0.10.1";
++              range_start = "10.0.10.100";
++              range_end = "10.0.10.101";
++              subnet_mask = "255.255.255.0";
++            };
++          };
++        };
++      };
++    };
++
++    client = { lib, ... }: {
++      virtualisation.vlans = [ 1 ];
++      networking = {
++        interfaces.eth1 = {
++          useDHCP = true;
++          ipv4.addresses = lib.mkForce [ ];
++        };
++      };
++    };
+   };
+ 
+   testScript = ''
+@@ -63,5 +124,13 @@
+         mixedConf.systemctl("restart adguardhome.service")
+         mixedConf.wait_for_unit("adguardhome.service")
+         mixedConf.wait_for_open_port(3000)
++
++    with subtest("Testing successful DHCP start"):
++        dhcpConf.wait_for_unit("adguardhome.service")
++        client.wait_for_unit("network-online.target")
++        # Test IP assignment via DHCP
++        dhcpConf.wait_until_succeeds("ping -c 5 10.0.10.100")
++        # Test hostname resolution over DHCP-provided DNS
++        dhcpConf.wait_until_succeeds("ping -c 5 client.lan")
+   '';
+ }
