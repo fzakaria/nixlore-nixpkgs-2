@@ -1,35 +1,19 @@
-From: "Vladimir Pouzanov" <farcaller@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer-list: add farcaller as a maintainer
-Date: Wed, 04 Jan 2023 14:10:02 +0000
-Message-ID: <209035.patch.da5b6312bf1f@nixpkgs.nixlore.dev>
-In-Reply-To: <209035@nixpkgs.nixlore.dev>
-References: <209035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: init at 0.13.0
+Date: Wed, 04 Jan 2023 14:10:10 +0000
+Message-ID: <209034.c1370975658@nixpkgs.nixlore.dev>
+In-Reply-To: <209034@nixpkgs.nixlore.dev>
+References: <209034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209035/commits/da5b6312bf1fc5984e765aafe43a484119094a44
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#issuecomment-1370975658
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 209034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f384f6835820..8ea7119a3cae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4552,6 +4552,12 @@
-     githubId = 225893;
-     name = "James Cook";
-   };
-+  farcaller = {
-+    name = "Vladimir Pouzanov";
-+    email = "farcaller@gmail.com";
-+    github = "farcaller";
-+    githubId = 693;
-+  };
-   fare = {
-     email = "fahree@gmail.com";
-     github = "fare";
+  1 package built:
+
+- ov
