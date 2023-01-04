@@ -1,27 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 3.34 -> 3.38
-Date: Wed, 04 Jan 2023 08:46:39 +0000
-Message-ID: <208950.rc1061249666@nixpkgs.nixlore.dev>
-In-Reply-To: <208950.patch.040bf815ef15@nixpkgs.nixlore.dev>
-References: <208950@nixpkgs.nixlore.dev> <208950.patch.040bf815ef15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
+Date: Wed, 04 Jan 2023 08:47:39 +0000
+Message-ID: <208939.rc1061250475@nixpkgs.nixlore.dev>
+In-Reply-To: <208939.rc1061062268@nixpkgs.nixlore.dev>
+References: <208939@nixpkgs.nixlore.dev> <208939.rc1061062268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208950#discussion_r1061249666
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1061250475
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
-> @@ -1,24 +1,24 @@
+> diff --git a/pkgs/development/python-modules/baycomp/default.nix b/pkgs/development/python-modules/baycomp/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
->  
->    src = fetchFromGitHub {
-> -    owner = "chrislusf";
-> +    owner = "seaweedfs";
->      repo = "seaweedfs";
->      rev = version;
-> -    hash = "sha256-lOCZHkLJCDvaT3CcHUBbsybdy0H6BfKKGpd/73cxcWA=";
-> +    sha256 = "sha256-LYMGkv1rgUtA/TwulBhgw0w+8kbICtEgr7/K6exalxM=";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-xDRywWvXzfSITdTHPdMH5KPacJf+Scg81eiNdRQpI7A=";
+> +  };
+> +
+> +  buildInputs = [ ];
+> +  nativeBuildInputs = [ setuptools setuptools_scm];
 
-Please don't change this attribute name.
+Thanks, fixed
