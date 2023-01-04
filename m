@@ -1,20 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.gassist-text: init at 0.0.7
-Date: Wed, 04 Jan 2023 22:23:32 +0000
-Message-ID: <209097.c1371499010@nixpkgs.nixlore.dev>
-In-Reply-To: <209097@nixpkgs.nixlore.dev>
-References: <209097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.path.subpath.join: init
+Date: Wed, 04 Jan 2023 22:23:57 +0000
+Message-ID: <209099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209097#issuecomment-1371499010
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages built:
+This function can be used to safely join subpaths together, a bit like `concatStringsSep "/"`, but safer. Relates to other work in [the path library effort](https://github.com/NixOS/nixpkgs/issues/210426).
 
-- python310Packages.gassist-text
-- python39Packages.gassist-text
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+###### Things done
+
+- [x] Wrote documentation
+- [x] Added and ran tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209099
+base-commit: e9be28ebacfd89a9123d3cc716493fd73479790e
