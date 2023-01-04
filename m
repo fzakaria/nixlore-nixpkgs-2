@@ -1,57 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.fileutils:_0.6.3_=E2=86=92_0.6.4?=
-Date: Wed, 04 Jan 2023 08:40:16 +0000
-Message-ID: <208987.patch.602b0465365e@nixpkgs.nixlore.dev>
-In-Reply-To: <208987@nixpkgs.nixlore.dev>
-References: <208987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libLAS: unbreak on aarch64-darwin
+Date: Wed, 04 Jan 2023 08:41:14 +0000
+Message-ID: <208988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208987/commits/602b0465365e9405088ea401d2c98860087c0fc6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208988
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 96a73063ecb18d924979f1408f845765f9d5b743)
----
- .../ocaml-modules/fileutils/default.nix          | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/fileutils/default.nix b/pkgs/development/ocaml-modules/fileutils/default.nix
-index 819298ac8cf1..0431c733cb90 100644
---- a/pkgs/development/ocaml-modules/fileutils/default.nix
-+++ b/pkgs/development/ocaml-modules/fileutils/default.nix
-@@ -1,25 +1,25 @@
--{ lib, fetchurl, buildDunePackage, stdlib-shims, ounit }:
-+{ lib, fetchurl, ocaml, buildDunePackage, seq, stdlib-shims, ounit2 }:
- 
- buildDunePackage rec {
-   pname = "fileutils";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchurl {
--    url = "https://github.com/gildor478/ocaml-fileutils/releases/download/v${version}/fileutils-v${version}.tbz";
--    sha256 = "0qhlhc7fzcq0yfg1wyszsi0gyc4w9hyzmfv84aq9wc79i3283xgg";
-+    url = "https://github.com/gildor478/ocaml-fileutils/releases/download/v${version}/fileutils-${version}.tbz";
-+    hash = "sha256-enu2vGo2tuvawrTkap6bENNmxaLUQXpfHWih+7oKRF8=";
-   };
- 
--  minimumOCamlVersion = "4.03";
--  useDune2 = true;
-+  minimalOCamlVersion = "4.03";
- 
-   propagatedBuildInputs = [
-+    seq
-     stdlib-shims
-   ];
- 
-   checkInputs = [
--    ounit
-+    ounit2
-   ];
--  doCheck = true;
-+  doCheck = lib.versionAtLeast ocaml.version "4.04";
- 
-   meta = with lib; {
-     description = "OCaml API to manipulate real files (POSIX like) and filenames";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208988
+base-commit: aa371581dd110352b217e214867dd2a83660fa3c
