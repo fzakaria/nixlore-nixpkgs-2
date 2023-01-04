@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 0.9.3 -> 0.10.0
-Date: Wed, 04 Jan 2023 11:49:51 +0000
-Message-ID: <209019.merged.1672832991@nixpkgs.nixlore.dev>
-In-Reply-To: <209019@nixpkgs.nixlore.dev>
-References: <209019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] clickhouse: 22.8.5.29 -> 22.8.11.15
+Date: Wed, 04 Jan 2023 11:50:29 +0000
+Message-ID: <209027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209019
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03287dc59d2363061e4f1f697d5c05ac67c7c94a.
+Bot-based backport to `release-22.11`, triggered by a label in #206390.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209027
+base-commit: 97d92681867f18ea249659c806f7efa3075c00f3
