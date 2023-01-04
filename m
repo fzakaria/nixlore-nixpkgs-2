@@ -1,29 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: throw from ghcjs.cc.outputs rather than ghcjs.cc
-Date: Wed, 04 Jan 2023 10:25:49 +0000
-Message-ID: <208993.rc1061337350@nixpkgs.nixlore.dev>
-In-Reply-To: <208993.patch.a3a2a12fa138@nixpkgs.nixlore.dev>
-References: <208993@nixpkgs.nixlore.dev> <208993.patch.a3a2a12fa138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskell.compiler.ghcHEAD: support JS backend
+Date: Wed, 04 Jan 2023 10:27:20 +0000
+Message-ID: <208947.rc1061338744@nixpkgs.nixlore.dev>
+In-Reply-To: <208947.rc1061269333@nixpkgs.nixlore.dev>
+References: <208947@nixpkgs.nixlore.dev> <208947.rc1061269333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208993#discussion_r1061337350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208947#discussion_r1061338744
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -64,11 +64,17 @@ in lib.init bootStages ++ [
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -70,9 +70,16 @@
 > [...]
-> +             then {
-> +               # Need to use `throw` for the `outputs` attribute so tryEval for
-> +               # splicing works.  Using `null` or skipping the attribute would
-> +               # cause an eval failure that `tryEval` wouldn't catch, wrecking
-> +               # accessing previous stages when there is a C compiler and
-> +               # everything should be fine.
-> +               outputs = throw "no C compiler provided for this platform";
-> +               libc = "none";
+> +  # Note: llvmPackages is explicitly taken from buildPackages instead of relying
+> +  # on splicing. Splicing will evaluate the adjacent (pkgsHostTarget) llvmPackages
+> +  # which is sometimes problematic: llvmPackages.clang looks at targetPackages.stdenv.cc
+> +  # which, in the unfortunate case of pkgsCross.ghcjs, `throw`s. If we explicitly
+> +  # take buildPackages.llvmPackages, this is no problem because
+> +  # `buildPackages.targetPackages.stdenv.cc == stdenv.cc` relative to us. Working
+> +  # around this is important, because systemd is in the dependency closure of
+> +  # GHC via emscripten and jdk.
 
-```suggestion
-               libc = null;
-```
+I guess we can revert that later. In principle this change is entirely unproblematic, as the resulting derivation is the exact same one (as can be discerned from the rebuild count).
