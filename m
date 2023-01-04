@@ -1,17 +1,17 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "p3t33" <p3t33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Espanso and add Espanso Wayland
-Date: Tue, 03 Jan 2023 16:43:57 +0000
-Message-ID: <189978.c1369988843@nixpkgs.nixlore.dev>
-In-Reply-To: <189978@nixpkgs.nixlore.dev>
-References: <189978@nixpkgs.nixlore.dev>
+Subject: Re: nvim-treesitter: declarative install of parsers causes errors
+Date: Wed, 04 Jan 2023 07:11:14 +0000
+Message-ID: <189838.c1370557784@nixpkgs.nixlore.dev>
+In-Reply-To: <189838@nixpkgs.nixlore.dev>
+References: <189838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189978#issuecomment-1369988843
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189838#issuecomment-1370557784
+X-GitHub-Login: p3t33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @dit7ya 
-I would like to help you to update espanso to the last version because it's too complex to do it by myself
-What do you think?
+So deciding if treesitter is active only based of shine colors isn't the best approach, especially when there are other settings/plugins that may effect the color scheme.
+
+A better "test" for if treesitter "is working" is to look into something like textobjects(nvim-treesitter-textobjects). A basic test for me(After configuring textobjects) was to try and do visual select a function/inside function and that it is working.
