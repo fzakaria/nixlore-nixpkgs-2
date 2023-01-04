@@ -1,41 +1,42 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] temporal_tables: 1.2.0 -> git-3ce22da
-Date: Wed, 04 Jan 2023 18:14:50 +0000
-Message-ID: <209072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temporal_tables: 1.2.0 -> git-3ce22da
+Date: Wed, 04 Jan 2023 18:14:51 +0000
+Message-ID: <209072.patch.70c759ae2bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <209072@nixpkgs.nixlore.dev>
+References: <209072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209072/commits/70c759ae2bcf5fd2dc52df0beeea188a8040e07f
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Version 1.2.0 was released in 2017, and there have been no releases since then.  However, commit 3ce22da adds support for postgres version 13.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209072
-base-commit: 9f548d0e2cfa4e59370538b24be779f2f4bc7c6a
+ pkgs/servers/sql/postgresql/ext/temporal_tables.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
+index 66b8b10e8783..3b1e7e4028e8 100644
+--- a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
++++ b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "temporal_tables";
+-  version = "1.2.0";
++  version = "git-3ce22da";
+ 
+   buildInputs = [ postgresql ];
+ 
+   src = fetchFromGitHub {
+     owner  = "mlt";
+     repo   = pname;
+-    rev    = "6cc86eb03d618d6b9fc09ae523f1a1e5228d22b5";
+-    sha256 = "0ykv37rm511n5955mbh9dcp7pgg88z1nwgszav7z6pziaj3nba8x";
++    rev    = "3ce22da51f2549e8f8b8fbf2850c63eb3a2f1fbb";
++    sha256 = "sha256-kmcl6vVHRZj2G5GijEyaZgDpZBDcdIUKzXv0rYYqUu4=";
+   };
+ 
+   installPhase = ''
