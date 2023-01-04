@@ -1,39 +1,45 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpressPackages.plugins.wpforms-lite: init at 1.7.8
-Date: Wed, 04 Jan 2023 09:00:43 +0000
-Message-ID: <208992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpressPackages.plugins.wpforms-lite: init at 1.7.8
+Date: Wed, 04 Jan 2023 09:00:44 +0000
+Message-ID: <208992.patch.9e8e0ef31a98@nixpkgs.nixlore.dev>
+In-Reply-To: <208992@nixpkgs.nixlore.dev>
+References: <208992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208992/commits/9e8e0ef31a98958821ba22d52c0401c588c1e7c5
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208992
-base-commit: aa371581dd110352b217e214867dd2a83660fa3c
+ pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
+ .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index 6746d21c6ee8..7ca5cbe40a60 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -160,5 +160,11 @@
+     "rev": "2540784",
+     "sha256": "1g21nl6xs9zyq0ainjwa06wl90975l8f9rj0fa20zkmw17w2mdgl",
+     "version": "1.4.1"
++  },
++  "wpforms-lite": {
++    "path": "wpforms-lite/tags/1.7.8",
++    "rev": "2815943",
++    "sha256": "0xqnjxlj2m6zpcasj3gksg9qzjm8pynjr8sar8xbgfz8ichs5m6m",
++    "version": "1.7.8"
+   }
+ }
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index 4e4e84ab8ccc..193c0ae4f2ae 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -26,4 +26,5 @@
+ , "wp-mail-smtp"
+ , "wp-statistics"
+ , "wp-user-avatars"
++, "wpforms-lite"
+ ]
