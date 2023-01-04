@@ -1,27 +1,25 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.adguardhome: 0.5.1 -> 0.6.1
-Date: Wed, 04 Jan 2023 02:37:47 +0000
-Message-ID: <208932.rc1061095130@nixpkgs.nixlore.dev>
-In-Reply-To: <208932.patch.5cb2efaf2123@nixpkgs.nixlore.dev>
-References: <208932@nixpkgs.nixlore.dev> <208932.patch.5cb2efaf2123@nixpkgs.nixlore.dev>
+Subject: Packaging request: lookatme
+Date: Wed, 04 Jan 2023 02:45:13 +0000
+Message-ID: <208969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208932#discussion_r1061095130
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208969
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/adguardhome/default.nix b/pkgs/development/python-modules/adguardhome/default.nix
-> @@ -12,15 +12,16 @@
-> [...]
->    disabled = pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
->      owner = "frenck";
->      repo = "python-${pname}";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-HAgt52Bo2NOUkpr5xvWTcRyrLKpfcBDlVAZxgDNI7hY=";
-> +    rev = "refs/tags/v${version}";
+**Project description**
 
-Why was this change required?
+"An interactive, terminal-based markdown presenter"
+
+**Metadata**
+
+* homepage URL: https://lookatme.readthedocs.io/en/latest/
+* source URL: https://github.com/d0c-s4vage/lookatme
+* license: mit
+* platforms: unix (python)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/208969
