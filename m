@@ -1,47 +1,56 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ocamlPackages.xenstore_transport: minor cleaning
-Date: Wed, 04 Jan 2023 17:29:41 +0000
-Message-ID: <209067.patch.59a41e372820@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_048/100]_ocamlPackages.xenstore:_2.1.1_=E2=86=92_2.2.0?=
+Date: Wed, 04 Jan 2023 17:29:42 +0000
+Message-ID: <209067.patch.edfcb320aa3c@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/59a41e3728202dd747f091d369c8c5b4c9486997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/edfcb320aa3c8c880b50890bc67e5647b9335786
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f8292722845190f5f824fe5ae8b1012ddbf481a)
+(cherry picked from commit d7b2edf0195377bd55ee6bd4dc869983925a49e6)
 ---
- pkgs/development/ocaml-modules/xenstore-tool/default.nix      | 2 +-
- pkgs/development/ocaml-modules/xenstore_transport/default.nix | 3 +--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ .../ocaml-modules/xenstore/default.nix           | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-index 34f32e4f117c..4b6c0d89a82a 100644
---- a/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-@@ -3,7 +3,7 @@
- buildDunePackage {
-   pname = "xenstore-tool";
+diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
+index 189920290e37..745752947232 100644
+--- a/pkgs/development/ocaml-modules/xenstore/default.nix
++++ b/pkgs/development/ocaml-modules/xenstore/default.nix
+@@ -1,25 +1,23 @@
+ { lib, buildDunePackage, fetchurl
+-, cstruct, ppx_cstruct, lwt, ounit, stdlib-shims
++, cstruct, ppx_cstruct, lwt, ounit2
+ }:
  
--  inherit (xenstore_transport) src version useDune2 minimumOCamlVersion;
-+  inherit (xenstore_transport) src version;
- 
-   buildInputs = [ xenstore_transport xenstore lwt ];
- 
-diff --git a/pkgs/development/ocaml-modules/xenstore_transport/default.nix b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-index 1981f2d5cabb..a7fb853f3bec 100644
---- a/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-@@ -4,8 +4,7 @@ buildDunePackage rec {
-   pname = "xenstore_transport";
-   version = "1.3.0";
+ buildDunePackage rec {
+   pname = "xenstore";
+-  version = "2.1.1";
++  version = "2.2.0";
  
 -  minimumOCamlVersion = "4.04";
+-
 -  useDune2 = true;
 +  minimalOCamlVersion = "4.08";
  
-   src = fetchFromGitHub {
-     owner = "xapi-project";
+   src = fetchurl {
+-    url = "https://github.com/mirage/ocaml-xenstore/releases/download/${version}/xenstore-${version}.tbz";
+-    sha256 = "283814ea21adc345c4d59cfcb17b2f7c1185004ecaecc3871557c961874c84f5";
++    url = "https://github.com/mirage/ocaml-xenstore/releases/download/v${version}/xenstore-${version}.tbz";
++    hash = "sha256-1Mnqtt5zHeRdYJHvhdQNjN8d4yxUEKD2cpwtoc7DGC0=";
+   };
+ 
+   nativeBuildInputs = [ ppx_cstruct ];
+-  propagatedBuildInputs = [ stdlib-shims cstruct lwt ];
++  propagatedBuildInputs = [ cstruct lwt ];
+ 
+   doCheck = true;
+-  checkInputs = [ ounit ];
++  checkInputs = [ ounit2 ];
+ 
+   meta = with lib; {
+     description = "Xenstore protocol in pure OCaml";
