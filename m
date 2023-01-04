@@ -1,38 +1,49 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/34] haskellPackages: update stackage and hackage
-Date: Wed, 04 Jan 2023 23:23:43 +0000
-Message-ID: <209112@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/34] haskellPackages.mkDerivation: use CC_FOR_BUILD if !stdenv.hasCC
+Date: Wed, 04 Jan 2023 23:23:44 +0000
+Message-ID: <209112.patch.ff2d74b3294f@nixpkgs.nixlore.dev>
+In-Reply-To: <209112@nixpkgs.nixlore.dev>
+References: <209112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112/commits/ff2d74b3294f5c5488ddd1aad2d05fbeb045a7af
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
+Previously, we would try to calculate the name of
+buildPackages.stdenv.cc and then just hope that it is in PATH somehow.
+This definitely doesn't work in all cases.
 
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
-
-We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+The new approach is to add buildPackages.stdenv.cc to depsBuildBuild
+which also populates CC_FOR_BUILD which we can directly re-use.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-This is the follow-up to #208421. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/209112
-base-commit: f9bce7444555bf24caad325080b9c614ba8ce0e0
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index bf1f2c387ad9..a723e56c9e17 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -171,7 +171,7 @@ let
+     # Pass the "wrong" C compiler rather than none at all so packages that just
+     # use the C preproccessor still work, see
+     # https://github.com/haskell/cabal/issues/6466 for details.
+-    "--with-gcc=${(if stdenv.hasCC then stdenv else buildPackages.stdenv).cc.targetPrefix}cc"
++    "--with-gcc=${if stdenv.hasCC then "$CC" else "$CC_FOR_BUILD"}"
+   ] ++ optionals stdenv.hasCC [
+     "--with-ld=${stdenv.cc.bintools.targetPrefix}ld"
+     "--with-ar=${stdenv.cc.bintools.targetPrefix}ar"
+@@ -246,7 +246,10 @@ let
+   allPkgconfigDepends = pkg-configDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
+                         optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
+ 
+-  depsBuildBuild = [ nativeGhc ];
++  depsBuildBuild = [ nativeGhc ]
++    # CC_FOR_BUILD may be necessary if we have no C preprocessor for the host
++    # platform. See crossCabalFlags above for more details.
++    ++ lib.optionals (!stdenv.hasCC) [ buildPackages.stdenv.cc ];
+   collectedToolDepends =
+     buildTools ++ libraryToolDepends ++ executableToolDepends ++
+     optionals doCheck testToolDepends ++
