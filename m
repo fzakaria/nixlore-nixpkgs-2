@@ -1,74 +1,64 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacsPackages.tree-sitter-langs: Python grammar uses incompatible ABI version
-Date: Wed, 04 Jan 2023 23:37:25 +0000
-Message-ID: <209114@nixpkgs.nixlore.dev>
+Subject: lab completion in zsh broken
+Date: Wed, 04 Jan 2023 23:38:32 +0000
+Message-ID: <209115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209114
-X-GitHub-Login: mcwitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209115
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Trying to use elisp-tree-sitter in Python buffers fails with the following error:
-
+In a zsh shell:
+```zsh
+$ lab <TAB> xargs: .lab-wrapped: No such file or directory
 ```
-Language’s ABI is too new: 14, (13 . 13), "/nix/store/y5yzbhx8k4c5svc86aq9mrmljqciijbj-emacs-tree-sitter-grammars/langs/bin/python.so"
+This patch
 ```
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-``` shell
-nix-shell -I nixpkgs=. -p 'emacsWithPackages (ps: with ps; [ tree-sitter tree-sitter-langs ])' --run "emacs -Q"
+diff --git a/pkgs/applications/version-management/lab/default.nix b/pkgs/applications/version-management/lab/default.nix
+index 754fa778fed..f9760e77ac1 100644
+--- a/pkgs/applications/version-management/lab/default.nix
++++ b/pkgs/applications/version-management/lab/default.nix
+@@ -26,10 +26,12 @@ buildGoModule rec {
+     wrapProgram $out/bin/lab \
+       --prefix PATH ":" "${lib.makeBinPath [ git ]}" \
+       --suffix PATH ":" "${lib.makeBinPath [ xdg-utils ]}"
++    $out/bin/lab completion zsh > tmp
++    sed -i s,.lab-wrapped,lab, tmp
+     installShellCompletion --cmd lab \
+       --bash <($out/bin/lab completion bash) \
+       --fish <($out/bin/lab completion fish) \
+-      --zsh <($out/bin/lab completion zsh)
++      --zsh <(cat tmp)
+   '';
+ 
+   meta = with lib; {
 ```
-
-Execute the elisp commands:
-
-``` elisp
-(require 'tree-sitter)
-(require 'tree-sitter-langs)
+fixes it
 ```
+$ lab <TAB>
 
-Finally, open a Python buffer and do `M-x tree-sitter-hl-mode` to reproduce the above error.
-
-### Expected behavior
-elisp-tree-sitter should work in Python buffers. (This issue does not occur with Haskell or Nix buffers, for example).
-
-### Additional context
-The cause seems to be that the upstream https://github.com/tree-sitter/tree-sitter-python generated the parser using ABI version 14 (which is now the default, since https://github.com/tree-sitter/tree-sitter/commit/e2fe380a08408ff42eada21f8723f653e6da6606), but elisp-tree-sitter does not support this since it uses an [older tree-sitter version](https://github.com/emacs-tree-sitter/elisp-tree-sitter/blob/d3eab879e9b0ccc9582113d81a93ad06f3c6bfb1/core/Cargo.toml#L16).
-
-I'm able to work around this with the following nixpkgs overlay:
-
-``` nix
-final: prev:
-{
-  tree-sitter-grammars = prev.tree-sitter-grammars // {
-    tree-sitter-python = prev.tree-sitter-grammars.tree-sitter-python.overrideAttrs (_: {
-      nativeBuildInputs = [ final.nodejs final.tree-sitter ];
-      configurePhase = ''
-        tree-sitter generate --abi 13 src/grammar.json
-      '';
-    });
-  };
-}
+ci         -- Work with GitLab CI pipelines and jobs
+clone      -- GitLab aware clone repo command
+completion -- Generates autocompletion for different shell implementations
+fork       -- Fork a remote repository on GitLab and add as remote
+help       -- Show the help for lab
+i          -- Describe, list, and create issues
+issue      -- Describe, list, and create issues
+label      -- List and search labels
+milestone  -- List and search milestones
+mr         -- Describe, list, and create merge requests
+project    -- Perform project level operations on GitLab
+repo       -- Perform project level operations on GitLab
+snip       -- Create a personal or project snippet
+snippet    -- Create a personal or project snippet
+todo       -- Check out the todo list for MR or issues
 ```
+(this is on unstable)
 
-Related issue: https://github.com/emacs-tree-sitter/elisp-tree-sitter/issues/247
-
-### Notify maintainers
-@pimeys , @adisbladis 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.85, NixOS, 22.11 (Raccoon), 22.11.20230103.a9eedea`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(matt): `""`
- - channels(root): `"nixos, nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Pinging maintainers @SuperSandro2000 @marsam
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/209114
+GitHub: https://github.com/NixOS/nixpkgs/issues/209115
