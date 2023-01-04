@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] electrum: 4.3.2 -> 4.3.3
-Date: Wed, 04 Jan 2023 13:43:01 +0000
-Message-ID: <209026.merged.1672839781@nixpkgs.nixlore.dev>
-In-Reply-To: <209026@nixpkgs.nixlore.dev>
-References: <209026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fail2ban: support nftables with default configuration
+Date: Wed, 04 Jan 2023 13:43:52 +0000
+Message-ID: <209031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209026
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209031
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 5632bd406d11233346c8a56ba051f0a829634439.
+Make things work nicer when the nftables firewall is enabled (https://github.com/NixOS/nixpkgs/pull/203011). cc @duament
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209031
+base-commit: cd215b45dfea5b0a3ecce1f649d0ed6203859731
