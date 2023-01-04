@@ -1,56 +1,17 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpressPackages.plugins.civicrm: init at 5.56.0
-Date: Wed, 04 Jan 2023 09:32:17 +0000
-Message-ID: <209002.patch.b2266ed09bad@nixpkgs.nixlore.dev>
-In-Reply-To: <209002@nixpkgs.nixlore.dev>
-References: <209002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpressPackages.plugins.wpforms-lite: init at 1.7.8
+Date: Wed, 04 Jan 2023 09:33:45 +0000
+Message-ID: <208992.c1370687165@nixpkgs.nixlore.dev>
+In-Reply-To: <208992@nixpkgs.nixlore.dev>
+References: <208992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209002/commits/b2266ed09bad9c8688615be3f580b991629f7400
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208992#issuecomment-1370687165
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a number of third party wordpress components that cannot be
-trivially fetched via wp4nix. As such, we have broken out a file that
-contains these derivations and merges them back into wordpressPackages.
----
- pkgs/servers/web-apps/wordpress/packages/default.nix    | 4 ++--
- pkgs/servers/web-apps/wordpress/packages/thirdparty.nix | 8 ++++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
-index d8968de20c39..715e9556bc7f 100644
---- a/pkgs/servers/web-apps/wordpress/packages/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/packages/default.nix
-@@ -2,7 +2,7 @@
- # Licensed under: MIT
- # Slightly modified
- 
--{ lib, newScope, plugins, themes, languages }:
-+{ lib, newScope, plugins, themes, languages, callPackage }:
- 
- let packages = self:
-   let
-@@ -82,4 +82,4 @@ let packages = self:
-   } // lib.mapAttrs (type: pkgs: lib.makeExtensible (_: lib.mapAttrs (pname: data: self.mkOfficialWordpressDerivation { type = lib.removeSuffix "s" type; inherit pname data; }) pkgs)) generatedJson;
- 
- # This creates an extensible scope.
--in (lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (selfWP: superWP: {})
-+in lib.recursiveUpdate ((lib.makeExtensible (_: (lib.makeScope newScope packages))).extend (selfWP: superWP: {})) (callPackage ./thirdparty.nix {})
-diff --git a/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-new file mode 100644
-index 000000000000..19d23531f6b0
---- /dev/null
-+++ b/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
-@@ -0,0 +1,8 @@
-+{fetchzip}: {
-+  plugins.civicrm = fetchzip rec {
-+    name = "civicrm";
-+    version = "5.56.0";
-+    url = "https://storage.googleapis.com/${name}/${name}-stable/${version}/${name}-${version}-wordpress.zip";
-+    hash = "sha256-XsNFxVL0LF+OHlsqjjTV41x9ERLwMDq9BnKKP3Px2aI=";
-+  };
-+}
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1656
