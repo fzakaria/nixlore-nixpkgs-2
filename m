@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: backport fix for correctly render cursors
-Date: Wed, 04 Jan 2023 04:23:20 +0000
-Message-ID: <207113.c1370473660@nixpkgs.nixlore.dev>
-In-Reply-To: <207113@nixpkgs.nixlore.dev>
-References: <207113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] php.packages.composer: 2.4.4 -> 2.5.0
+Date: Wed, 04 Jan 2023 10:47:54 +0000
+Message-ID: <207088.merged.1672829274@nixpkgs.nixlore.dev>
+In-Reply-To: <207088@nixpkgs.nixlore.dev>
+References: <207088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207113#issuecomment-1370473660
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207088
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.24.36 got tagged and includes https://gitlab.gnome.org/GNOME/gtk/-/commit/91c37c8692753febe0f89133f26a63af80f03ca4
+Merged into release-22.11 as 97d92681867f18ea249659c806f7efa3075c00f3.
