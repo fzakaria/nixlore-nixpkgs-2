@@ -1,13 +1,13 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/github-runner: add workDir option
-Date: Wed, 04 Jan 2023 03:58:43 +0000
-Message-ID: <205526.rc1061118157@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 08:26:21 +0000
+Message-ID: <205526.rc1061234791@nixpkgs.nixlore.dev>
 In-Reply-To: <205526.rc1061037409@nixpkgs.nixlore.dev>
 References: <205526@nixpkgs.nixlore.dev> <205526.rc1061037409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205526#discussion_r1061118157
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205526#discussion_r1061234791
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  workDir = mkOption {
 > +    type = with types; nullOr path;
 
-I changed it to `type = with types; nullOr str;`, the default with `null` is different for `services.github-runner` vs `services.github-runners` and I'm not sure if that can be expressed here.
+Ah right, yes!
