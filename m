@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpng: 1.6.37 -> 1.6.39
-Date: Wed, 04 Jan 2023 19:29:14 +0000
-Message-ID: <208294.merged.1672860554@nixpkgs.nixlore.dev>
-In-Reply-To: <208294@nixpkgs.nixlore.dev>
-References: <208294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] androidenv: Support deploying multiple packages in one derivation
+Date: Wed, 04 Jan 2023 19:52:46 +0000
+Message-ID: <208380.c1371352860@nixpkgs.nixlore.dev>
+In-Reply-To: <208380@nixpkgs.nixlore.dev>
+References: <208380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208294
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208380#issuecomment-1371352860
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 25038952a18584e5be31854c724f6dafeba10e1d.
+@SuperSandro2000, @Artturin is there anything else left in this PR to block it to be merged?
