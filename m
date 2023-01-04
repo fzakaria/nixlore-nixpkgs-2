@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.meshcat: init at 0.3.2
-Date: Wed, 04 Jan 2023 01:00:40 +0000
-Message-ID: <206315.rc1061064701@nixpkgs.nixlore.dev>
-In-Reply-To: <206315.rc1060997594@nixpkgs.nixlore.dev>
-References: <206315@nixpkgs.nixlore.dev> <206315.rc1060997594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildNpmPackage: patch npm to work around various roadblocks
+Date: Wed, 04 Jan 2023 02:36:12 +0000
+Message-ID: <206477.c1370422794@nixpkgs.nixlore.dev>
+In-Reply-To: <206477@nixpkgs.nixlore.dev>
+References: <206477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206315#discussion_r1061064701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206477#issuecomment-1370422794
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/meshcat/default.nix b/pkgs/development/python-modules/meshcat/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    numpy
-> +    tornado
-> +    pyzmq
-> +    pyngrok
-> +    pillow
-> +  ];
-> +
-> +  # requires a running server
-
-In fact, a [MeshCat viewer](https://github.com/rdeits/meshcat/#meshcat).
+@lilyinstarlight Pushed the fix for my dumb mistake, should be good now.
