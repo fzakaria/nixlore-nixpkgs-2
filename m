@@ -1,24 +1,43 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phylactery: use buildGoModule
-Date: Wed, 04 Jan 2023 08:03:26 +0000
-Message-ID: <208980.c1370591951@nixpkgs.nixlore.dev>
-In-Reply-To: <208980@nixpkgs.nixlore.dev>
-References: <208980@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/53] nixos/manual: convert module chapters to markdown
+Date: Wed, 04 Jan 2023 08:06:34 +0000
+Message-ID: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208980#issuecomment-1370591951
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is buildGoPackage being deprecated?
+###### Description of changes
 
-Negative. 
-I'm helping to migrate from `buildGoPackage` to `buildGoModule`. There are only 80+ packages built with `buildGoPackage`. Most of them are legacy pacakges(unmaintained or abandoned).
+convert all the module chapters that still use docbook is their primary format to markdown. this requires a few preparatory changes (because docbook is obviously more powerful than markdown) to make the actual conversion easier to review. all the MD conversion commits combined produce a [rather small diff](https://gist.github.com/pennae/e9e3aab7df8bd9972ad7015760f78f81) to the HTML manual.
 
-> Phylactery does not and will not use any third party module, so `buildGoModule` is unnecessary.
+once everything is converted we make just one more change: enabling smart quotes for the markdown conversions, which itself produces a diff much larger than the actual conversions.
 
-I suggest upstream to adopt Go Modules, even if there are no third-party dependencies. GOPATH mode will be removed eventually.
+###### Things done
 
-I will close this PR if you insist on keeping it as-is. :)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208983
+base-commit: dfdaa0ce26e1e29967a01e1900aba5b112fc087e
