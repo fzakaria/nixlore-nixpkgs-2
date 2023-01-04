@@ -1,23 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami-*: 20221031.1308.130cc26 -> 20221220.0956.79e1207
-Date: Wed, 04 Jan 2023 02:58:50 +0000
-Message-ID: <207806.rc1061101512@nixpkgs.nixlore.dev>
-In-Reply-To: <207806.rc1060997112@nixpkgs.nixlore.dev>
-References: <207806@nixpkgs.nixlore.dev> <207806.rc1060997112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] debian-devscripts: Fix up a /bin/bash reference, add missing symlinks
+Date: Wed, 04 Jan 2023 10:59:32 +0000
+Message-ID: <208034.merged.1672829972@nixpkgs.nixlore.dev>
+In-Reply-To: <208034@nixpkgs.nixlore.dev>
+References: <208034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207806#discussion_r1061101512
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208034
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/client.nix b/pkgs/applications/networking/instant-messengers/jami/client.nix
-> @@ -31,14 +31,6 @@ stdenv.mkDerivation {
->  
->    sourceRoot = "source/client-qt";
->  
-> -  patches = [
-> -    (fetchpatch {
-
-Done.
+Merged into master as a942dceffe7c65ddf54b57c7656c98844d61ed44.
