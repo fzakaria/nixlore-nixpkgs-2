@@ -1,29 +1,39 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: start app in background
-Date: Wed, 04 Jan 2023 02:16:39 +0000
-Message-ID: <208948.rc1061088676@nixpkgs.nixlore.dev>
-In-Reply-To: <208948.patch.3da1beee6676@nixpkgs.nixlore.dev>
-References: <208948@nixpkgs.nixlore.dev> <208948.patch.3da1beee6676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iredis: 1.12.1 -> 1.13.0
+Date: Wed, 04 Jan 2023 02:18:00 +0000
+Message-ID: <208968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208948#discussion_r1061088676
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208968
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-> @@ -155,9 +155,12 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -    # Fix the desktop link
-> +    # Fix the desktop link - start and remain in background
->      substituteInPlace $out/share/applications/${pname}.desktop \
-> -      --replace "/opt/${dir}/${pname}" $out/bin/${pname}
-> +      --replace "/opt/${dir}/${pname}" "$out/bin/${pname} --start-in-tray"
-> +    # Fix end of command - redirect stdout to /dev/zero to avoid crash while running in background
-> +    substituteInPlace $out/share/applications/signal-desktop.desktop \
+###### Description of changes
 
-```suggestion
-    substituteInPlace $out/share/applications/${pname}.desktop \
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208968
+base-commit: e3e7a85fbd2f33b1693d7a13008bb9e7c1511fee
