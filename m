@@ -1,29 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskell.compiler.ghcHEAD: support JS backend
-Date: Wed, 04 Jan 2023 09:10:14 +0000
-Message-ID: <208947.rc1061269333@nixpkgs.nixlore.dev>
-In-Reply-To: <208947.patch.1ee0f4c2aa2f@nixpkgs.nixlore.dev>
-References: <208947@nixpkgs.nixlore.dev> <208947.patch.1ee0f4c2aa2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] imlib: drop
+Date: Wed, 04 Jan 2023 09:13:31 +0000
+Message-ID: <208995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208947#discussion_r1061269333
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208995
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -70,9 +70,16 @@
-> [...]
-> +  # Note: llvmPackages is explicitly taken from buildPackages instead of relying
-> +  # on splicing. Splicing will evaluate the adjacent (pkgsHostTarget) llvmPackages
-> +  # which is sometimes problematic: llvmPackages.clang looks at targetPackages.stdenv.cc
-> +  # which, in the unfortunate case of pkgsCross.ghcjs, `throw`s. If we explicitly
-> +  # take buildPackages.llvmPackages, this is no problem because
-> +  # `buildPackages.targetPackages.stdenv.cc == stdenv.cc` relative to us. Working
-> +  # around this is important, because systemd is in the dependency closure of
-> +  # GHC via emscripten and jdk.
+###### Description of changes
 
-After dropping this commit and rebasing upon #208993 I get the same derivation from `pkgsCross.ghcjs.buildPackages.haskell.compiler.ghcHEAD`.  Would you consider doing that?
+This PR drops imlib, an [obsolete](https://download.gnome.org/sources/imlib/1.9/) and [insecure](https://repology.org/project/imlib/versions) library from the GTK 1 era.
 
-Then the systemd expression maintainers don't need to carry this comment reminding them to not do certain things in order to avoid breaking ghcjs... it moves the ghcjs-specific workaround into the preexisting `if targetPlatform.isGhcjs` block in `pkgs/stdenv/cross/default.nix`.
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208995
+base-commit: aa371581dd110352b217e214867dd2a83660fa3c
