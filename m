@@ -1,26 +1,20 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer-list: add farcaller as a maintainer
-Date: Wed, 04 Jan 2023 14:16:30 +0000
-Message-ID: <209035.rc1061526316@nixpkgs.nixlore.dev>
-In-Reply-To: <209035.rc1061522784@nixpkgs.nixlore.dev>
-References: <209035@nixpkgs.nixlore.dev> <209035.rc1061522784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.skodaconnect: 1.2.5 -> 1.3.0
+Date: Wed, 04 Jan 2023 14:18:11 +0000
+Message-ID: <209037.c1370986770@nixpkgs.nixlore.dev>
+In-Reply-To: <209037@nixpkgs.nixlore.dev>
+References: <209037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209035#discussion_r1061526316
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209037#issuecomment-1370986770
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16186,4 +16186,10 @@
->      github = "ziguana";
->      githubId = 45833444;
->    };
-> +  farcaller = {
-> +    name = "Vladimir Pouzanov";
-> +    email = "farcaller@gmail.com";
-> +    github = "farcaller";
-> +    githubId = 693;
+Result of `nixpkgs-review pr 209037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Funny right? I was confused about it myself. Apparently I'd been here for a long while.
+  2 packages built:
+
+- python310Packages.skodaconnect
+- python39Packages.skodaconnect
