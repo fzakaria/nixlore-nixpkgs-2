@@ -1,20 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.socialscan: 1.4.2 -> 2.0.0
-Date: Wed, 04 Jan 2023 14:26:01 +0000
-Message-ID: <209036.c1370995919@nixpkgs.nixlore.dev>
-In-Reply-To: <209036@nixpkgs.nixlore.dev>
-References: <209036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer-list: add farcaller as a maintainer
+Date: Wed, 04 Jan 2023 14:27:18 +0000
+Message-ID: <209035.rc1061537076@nixpkgs.nixlore.dev>
+In-Reply-To: <209035.rc1061535117@nixpkgs.nixlore.dev>
+References: <209035@nixpkgs.nixlore.dev> <209035.rc1061535117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209036#issuecomment-1370995919
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209035#discussion_r1061537076
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16186,4 +16186,10 @@
+>      github = "ziguana";
+>      githubId = 45833444;
+>    };
+> +  farcaller = {
 
-  2 packages built:
-
-- socialscan (python310Packages.socialscan)
-- python39Packages.socialscan
+Fixed! I noticed it wasn't the case in the bottom of the list so wasn't sure. Thanks for correcting me.
