@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Wed, 04 Jan 2023 12:18:32 +0000
-Message-ID: <201859.c1370859273@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fail2ban: RFC42-ize
+Date: Wed, 04 Jan 2023 12:53:05 +0000
+Message-ID: <201907.c1370894777@nixpkgs.nixlore.dev>
+In-Reply-To: <201907@nixpkgs.nixlore.dev>
+References: <201907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1370859273
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201907#issuecomment-1370894777
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest to merge this as is and leave all the remaining packages broken for now.
+> The biggest problem with this PR is that it breaks backwards compatibility without providing a clear migration path. I am not entirely sure how this should be done for this module. Ideally, old configurations should still work but raise warnings with instructions on how to migrate.
 
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1027108
-
-
-Anyone want to maintain the other ~10 to 100 packages? If not I consider them unmaintained and also unimportant.
-
-I am planning to merge this until the weekend.
+So I think there are two options for this, either parse the old config and transform it into an attrset, or append it directly at the end of the configuration file, note that this would only apply to the jails config. Both options are hackish imo, thus I don't know which one is best...
