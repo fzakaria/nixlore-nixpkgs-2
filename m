@@ -1,39 +1,40 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] linux: 6.1.2 -> 6.1.3
-Date: Wed, 04 Jan 2023 15:44:15 +0000
-Message-ID: <209050.patch.a54325524c7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] linux/hardened/patches/5.15: 5.15.85-hardened1 -> 5.15.86-hardened1
+Date: Wed, 04 Jan 2023 15:44:16 +0000
+Message-ID: <209050.patch.fab20a5d508e@nixpkgs.nixlore.dev>
 In-Reply-To: <209050@nixpkgs.nixlore.dev>
 References: <209050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209050/commits/a54325524c7b7edf4d4464f4bc31513b7f30ec96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209050/commits/fab20a5d508e13df8aa8f2ef595d8c00f2d4c22b
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-index fb7aff46e537..c51936f845bd 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.1.2";
-+  version = "6.1.3";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1bni72q0jjg39vqckcif57kh7d1x4k4jir5a11pz9clryp2g6hgf";
-+    sha256 = "05q3b32kinvbgbibb8s3x8ax3gzlgznlcwvwb4y46gjilzkrmj3d";
-   };
- } // (args.argsOverride or { }))
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index ca8d5f90f660..d04d57114e28 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -32,12 +32,12 @@
+     "5.15": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-5.15.85-hardened1.patch",
+-            "sha256": "03zjcjyiklhxhq958hx1mlhhjcz0isdrij217q8ji78bz3y40m0q",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.85-hardened1/linux-hardened-5.15.85-hardened1.patch"
++            "name": "linux-hardened-5.15.86-hardened1.patch",
++            "sha256": "04yp2qqn9axvkaqgihb1vxnkwnjs5s2q9106y5x4r1q4bf42nz2v",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.15.86-hardened1/linux-hardened-5.15.86-hardened1.patch"
+         },
+-        "sha256": "024qhjh9mgfnanr1qd8002n6a4wpn98lajli12a0m3n9z8lsw2rc",
+-        "version": "5.15.85"
++        "sha256": "1vpjnmwqsx6akph2nvbsv2jl7pp8b7xns3vmwbljsl23lkpxkz40",
++        "version": "5.15.86"
+     },
+     "5.4": {
+         "patch": {
