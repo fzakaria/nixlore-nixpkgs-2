@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmaster: init at 1.0.0
-Date: Tue, 03 Jan 2023 15:53:23 +0000
-Message-ID: <203020.c1369930934@nixpkgs.nixlore.dev>
-In-Reply-To: <203020@nixpkgs.nixlore.dev>
-References: <203020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdecimal: init at 2.5.1
+Date: Wed, 04 Jan 2023 02:42:34 +0000
+Message-ID: <202756.c1370427561@nixpkgs.nixlore.dev>
+In-Reply-To: <202756@nixpkgs.nixlore.dev>
+References: <202756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203020#issuecomment-1369930934
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202756#issuecomment-1370427561
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1653
+@happysalada Can you please review this one?
