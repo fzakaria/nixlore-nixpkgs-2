@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpressPackages.plugins: upgrade various
-Date: Wed, 04 Jan 2023 09:33:46 +0000
-Message-ID: <208994.c1370687177@nixpkgs.nixlore.dev>
-In-Reply-To: <208994@nixpkgs.nixlore.dev>
-References: <208994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpressPackages.plugins.civicrm: init at 5.56.0
+Date: Wed, 04 Jan 2023 09:33:47 +0000
+Message-ID: <209002.c1370687201@nixpkgs.nixlore.dev>
+In-Reply-To: <209002@nixpkgs.nixlore.dev>
+References: <209002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208994#issuecomment-1370687177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209002#issuecomment-1370687201
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
