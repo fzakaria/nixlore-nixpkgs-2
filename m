@@ -1,15 +1,20 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/contributing/quick-start: Replace dead thunderbird link
-Date: Wed, 04 Jan 2023 05:49:34 +0000
-Message-ID: <208868.merged.1672811374@nixpkgs.nixlore.dev>
-In-Reply-To: <208868@nixpkgs.nixlore.dev>
-References: <208868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] doc/contributing/quick-start: Replace dead thunderbird link
+Date: Wed, 04 Jan 2023 05:50:12 +0000
+Message-ID: <208978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208868
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208978
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 895a4d1cd14563ec7783a2689af1533e1fa6f46b.
+Bot-based backport to `release-22.11`, triggered by a label in #208868.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/208978
+base-commit: a9eedea7232f5d00f0aca7267efb69a54da1b8a1
