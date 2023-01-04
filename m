@@ -1,56 +1,46 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_048/100]_ocamlPackages.xenstore:_2.1.1_=E2=86=92_2.2.0?=
-Date: Wed, 04 Jan 2023 17:29:42 +0000
-Message-ID: <209067.patch.edfcb320aa3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] glib: Pick security patches
+Date: Wed, 04 Jan 2023 17:29:43 +0000
+Message-ID: <209067.patch.8add7dbb5246@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/edfcb320aa3c8c880b50890bc67e5647b9335786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/8add7dbb52460af1249d5a41e036783637e12631
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d7b2edf0195377bd55ee6bd4dc869983925a49e6)
+https://discourse.gnome.org/t/multiple-fixes-for-gvariant-normalisation-issues-in-glib/12835
+https://discourse.gnome.org/t/fixes-for-gdbusmenumodel-crashes-in-glib/12846
+(cherry picked from commit cf63ef8b34724aed31e3b4702865bcd4260c23d5)
 ---
- .../ocaml-modules/xenstore/default.nix           | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
-index 189920290e37..745752947232 100644
---- a/pkgs/development/ocaml-modules/xenstore/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore/default.nix
-@@ -1,25 +1,23 @@
- { lib, buildDunePackage, fetchurl
--, cstruct, ppx_cstruct, lwt, ounit, stdlib-shims
-+, cstruct, ppx_cstruct, lwt, ounit2
- }:
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index bf65c0a0dcbb..55304d560789 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -118,6 +118,20 @@ stdenv.mkDerivation (finalAttrs: {
+     # Disable flaky test.
+     # https://gitlab.gnome.org/GNOME/glib/-/issues/820
+     ./skip-timer-test.patch
++
++    # GVariant security fixes
++    # https://discourse.gnome.org/t/multiple-fixes-for-gvariant-normalisation-issues-in-glib/12835
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/glib/-/merge_requests/3126.patch";
++      sha256 = "CNCxouYy8xNHt4eJtPZ2eOi9b0SxzI2DkklNfQMk3d8=";
++    })
++
++    # Menu model security fix
++    # https://discourse.gnome.org/t/fixes-for-gdbusmenumodel-crashes-in-glib/12846
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/glib/-/commit/4f4d770a1e40f719d5a310cffdac29cbb4e20c11.patch";
++      sha256 = "+S44AnC86HfbMwkRe1ll54IK9pLxaFD3LqiVhPelnXI=";
++    })
+   ];
  
- buildDunePackage rec {
-   pname = "xenstore";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
--  minimumOCamlVersion = "4.04";
--
--  useDune2 = true;
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/ocaml-xenstore/releases/download/${version}/xenstore-${version}.tbz";
--    sha256 = "283814ea21adc345c4d59cfcb17b2f7c1185004ecaecc3871557c961874c84f5";
-+    url = "https://github.com/mirage/ocaml-xenstore/releases/download/v${version}/xenstore-${version}.tbz";
-+    hash = "sha256-1Mnqtt5zHeRdYJHvhdQNjN8d4yxUEKD2cpwtoc7DGC0=";
-   };
- 
-   nativeBuildInputs = [ ppx_cstruct ];
--  propagatedBuildInputs = [ stdlib-shims cstruct lwt ];
-+  propagatedBuildInputs = [ cstruct lwt ];
- 
-   doCheck = true;
--  checkInputs = [ ounit ];
-+  checkInputs = [ ounit2 ];
- 
-   meta = with lib; {
-     description = "Xenstore protocol in pure OCaml";
+   outputs = [ "bin" "out" "dev" "devdoc" ];
