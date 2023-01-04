@@ -1,26 +1,25 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.1.3 -> 2.1.4
-Date: Wed, 04 Jan 2023 19:14:08 +0000
-Message-ID: <208957.rc1061805763@nixpkgs.nixlore.dev>
-In-Reply-To: <208957.patch.b3f148a4d072@nixpkgs.nixlore.dev>
-References: <208957@nixpkgs.nixlore.dev> <208957.patch.b3f148a4d072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: init at 0.13.0
+Date: Wed, 04 Jan 2023 19:18:40 +0000
+Message-ID: <209034.c1371322151@nixpkgs.nixlore.dev>
+In-Reply-To: <209034@nixpkgs.nixlore.dev>
+References: <209034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208957#discussion_r1061805763
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#issuecomment-1371322151
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15164,7 +15164,9 @@ with pkgs;
->  
->    opaline = callPackage ../development/tools/ocaml/opaline { };
->  
-> -  opam = callPackage ../development/tools/ocaml/opam { };
-> +  opam = callPackage ../development/tools/ocaml/opam {
-> +    inherit (darwin.apple_sdk.frameworks) Foundation;
+I don't think you need symlinkJoin. I think you need `makeWrapper` or `makeBinaryWrapper`.
 
-```suggestion
-    inherit (darwin.apple_sdk.frameworks) CoreServices Foundation;
+If you add either of them into `nativeBuildInputs`, in your `postInstall` hook you will be able to use `makeWrapper`:
+
 ```
+postInstall = ''
+  makeWrapper $out/bin/ov $out/bin/ov-less --add-flags --config-file $out/share/$name/less.yaml
+'';
+```
+
+Note that now  `less.yaml` is used by stuff in $out/bin, `less.yaml` must go into `$out/share/$name`, not `$out/share/doc`.
