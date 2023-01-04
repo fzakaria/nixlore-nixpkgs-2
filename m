@@ -1,17 +1,27 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.49.0 -> 3.50.2
-Date: Wed, 04 Jan 2023 21:03:21 +0000
-Message-ID: <208883.c1371415462@nixpkgs.nixlore.dev>
-In-Reply-To: <208883@nixpkgs.nixlore.dev>
-References: <208883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.adguardhome: 0.5.1 -> 0.6.1
+Date: Wed, 04 Jan 2023 21:08:19 +0000
+Message-ID: <208932.rc1061884412@nixpkgs.nixlore.dev>
+In-Reply-To: <208932.rc1061095130@nixpkgs.nixlore.dev>
+References: <208932@nixpkgs.nixlore.dev> <208932.rc1061095130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208883#issuecomment-1371415462
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208932#discussion_r1061884412
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for doing this! `python3Packages.pulumi` can be fixed by updating the dependency substitution, see https://github.com/Trundle/nixpkgs/commit/5492024e932ab77d4950d6c74e5c5af594089fa6
+> diff --git a/pkgs/development/python-modules/adguardhome/default.nix b/pkgs/development/python-modules/adguardhome/default.nix
+> @@ -12,15 +12,16 @@
+> [...]
+>    disabled = pythonOlder "3.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "frenck";
+>      repo = "python-${pname}";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-HAgt52Bo2NOUkpr5xvWTcRyrLKpfcBDlVAZxgDNI7hY=";
+> +    rev = "refs/tags/v${version}";
 
-For skipping tests, we already have a mechanism in this package: you can add them to the `disabledTests` attribute https://github.com/NixOS/nixpkgs/blob/981963240aba52ba3c974b1fd370ff9760b71f66/pkgs/tools/admin/pulumi/default.nix#L49-L52
+Because we want to prevent branch/tag confusion.
