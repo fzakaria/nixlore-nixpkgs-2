@@ -1,17 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: support nftables with default configuration
-Date: Wed, 04 Jan 2023 15:55:57 +0000
-Message-ID: <209031.r1236106322@nixpkgs.nixlore.dev>
-In-Reply-To: <209031@nixpkgs.nixlore.dev>
-References: <209031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
+Date: Wed, 04 Jan 2023 15:58:32 +0000
+Message-ID: <208939.rc1061635449@nixpkgs.nixlore.dev>
+In-Reply-To: <208939.patch.75003dcb45a2@nixpkgs.nixlore.dev>
+References: <208939@nixpkgs.nixlore.dev> <208939.patch.75003dcb45a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209031#pullrequestreview-1236106322
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1061635449
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, buildPythonPackage, fetchFromGitHub, pythonOlder
+> +}:
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+One item per line starting with `lib` gives us easier to read diffs in the future.
+
+```suggestion
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, pythonOlder
+}:
+```
