@@ -1,533 +1,274 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/53] nixos/pleroma: convert manual chapter to MD
-Date: Wed, 04 Jan 2023 08:07:09 +0000
-Message-ID: <208983.patch.5917123885c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/53] nixos/prosody: convert manual chapter to MD
+Date: Wed, 04 Jan 2023 08:07:10 +0000
+Message-ID: <208983.patch.963c6f54aa14@nixpkgs.nixlore.dev>
 In-Reply-To: <208983@nixpkgs.nixlore.dev>
 References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/5917123885c19a1044a8599a0891b40f79e0de18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/963c6f54aa14cb040ee3ef38626cadf445dcd732
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/pleroma.md  | 180 ++++++++++++++
- nixos/modules/services/networking/pleroma.nix |   2 +
- nixos/modules/services/networking/pleroma.xml | 225 +++++++++++-------
- 3 files changed, 322 insertions(+), 85 deletions(-)
- create mode 100644 nixos/modules/services/networking/pleroma.md
+ nixos/modules/services/networking/prosody.md  |  72 ++++++++++
+ nixos/modules/services/networking/prosody.nix |   3 +
+ nixos/modules/services/networking/prosody.xml | 135 +++++++++---------
+ 3 files changed, 143 insertions(+), 67 deletions(-)
+ create mode 100644 nixos/modules/services/networking/prosody.md
 
-diff --git a/nixos/modules/services/networking/pleroma.md b/nixos/modules/services/networking/pleroma.md
+diff --git a/nixos/modules/services/networking/prosody.md b/nixos/modules/services/networking/prosody.md
 new file mode 100644
-index 000000000000..7c499e1c616c
+index 000000000000..2da2c242a98b
 --- /dev/null
-+++ b/nixos/modules/services/networking/pleroma.md
-@@ -0,0 +1,180 @@
-+# Pleroma {#module-services-pleroma}
++++ b/nixos/modules/services/networking/prosody.md
+@@ -0,0 +1,72 @@
++# Prosody {#module-services-prosody}
 +
-+[Pleroma](https://pleroma.social/) is a lightweight activity pub server.
++[Prosody](https://prosody.im/) is an open-source, modern XMPP server.
 +
-+## Generating the Pleroma config {#module-services-pleroma-generate-config}
++## Basic usage {#module-services-prosody-basic-usage}
 +
-+The `pleroma_ctl` CLI utility will prompt you some questions and it will generate an initial config file. This is an example of usage
-+```ShellSession
-+$ mkdir tmp-pleroma
-+$ cd tmp-pleroma
-+$ nix-shell -p pleroma-otp
-+$ pleroma_ctl instance gen --output config.exs --output-psql setup.psql
++A common struggle for most XMPP newcomers is to find the right set
++of XMPP Extensions (XEPs) to setup. Forget to activate a few of
++those and your XMPP experience might turn into a nightmare!
++
++The XMPP community tackles this problem by creating a meta-XEP
++listing a decent set of XEPs you should implement. This meta-XEP
++is issued every year, the 2020 edition being
++[XEP-0423](https://xmpp.org/extensions/xep-0423.html).
++
++The NixOS Prosody module will implement most of these recommendend XEPs out of
++the box. That being said, two components still require some
++manual configuration: the
++[Multi User Chat (MUC)](https://xmpp.org/extensions/xep-0045.html)
++and the [HTTP File Upload](https://xmpp.org/extensions/xep-0363.html) ones.
++You'll need to create a DNS subdomain for each of those. The current convention is to name your
++MUC endpoint `conference.example.org` and your HTTP upload domain `upload.example.org`.
++
++A good configuration to start with, including a
++[Multi User Chat (MUC)](https://xmpp.org/extensions/xep-0045.html)
++endpoint as well as a [HTTP File Upload](https://xmpp.org/extensions/xep-0363.html)
++endpoint will look like this:
 +```
-+
-+The `config.exs` file can be further customized following the instructions on the [upstream documentation](https://docs-develop.pleroma.social/backend/configuration/cheatsheet/). Many refinements can be applied also after the service is running.
-+
-+## Initializing the database {#module-services-pleroma-initialize-db}
-+
-+First, the Postgresql service must be enabled in the NixOS configuration
-+```
-+services.postgresql = {
++services.prosody = {
 +  enable = true;
-+  package = pkgs.postgresql_13;
-+};
-+```
-+and activated with the usual
-+```ShellSession
-+$ nixos-rebuild switch
-+```
-+
-+Then you can create and seed the database, using the `setup.psql` file that you generated in the previous section, by running
-+```ShellSession
-+$ sudo -u postgres psql -f setup.psql
-+```
-+
-+## Enabling the Pleroma service locally {#module-services-pleroma-enable}
-+
-+In this section we will enable the Pleroma service only locally, so its configurations can be improved incrementally.
-+
-+This is an example of configuration, where [](#opt-services.pleroma.configs) option contains the content of the file `config.exs`, generated [in the first section](#module-services-pleroma-generate-config), but with the secrets (database password, endpoint secret key, salts, etc.) removed. Removing secrets is important, because otherwise they will be stored publicly in the Nix store.
-+```
-+services.pleroma = {
-+  enable = true;
-+  secretConfigFile = "/var/lib/pleroma/secrets.exs";
-+  configs = [
-+    ''
-+    import Config
-+
-+    config :pleroma, Pleroma.Web.Endpoint,
-+      url: [host: "pleroma.example.net", scheme: "https", port: 443],
-+      http: [ip: {127, 0, 0, 1}, port: 4000]
-+
-+    config :pleroma, :instance,
-+      name: "Test",
-+      email: "admin@example.net",
-+      notify_email: "admin@example.net",
-+      limit: 5000,
-+      registrations_open: true
-+
-+    config :pleroma, :media_proxy,
-+      enabled: false,
-+      redirect_on_failure: true
-+
-+    config :pleroma, Pleroma.Repo,
-+      adapter: Ecto.Adapters.Postgres,
-+      username: "pleroma",
-+      database: "pleroma",
-+      hostname: "localhost"
-+
-+    # Configure web push notifications
-+    config :web_push_encryption, :vapid_details,
-+      subject: "mailto:admin@example.net"
-+
-+    # ... TO CONTINUE ...
-+    ''
-+  ];
++  admins = [ "root@example.org" ];
++  ssl.cert = "/var/lib/acme/example.org/fullchain.pem";
++  ssl.key = "/var/lib/acme/example.org/key.pem";
++  virtualHosts."example.org" = {
++      enabled = true;
++      domain = "example.org";
++      ssl.cert = "/var/lib/acme/example.org/fullchain.pem";
++      ssl.key = "/var/lib/acme/example.org/key.pem";
++  };
++  muc = [ {
++      domain = "conference.example.org";
++  } ];
++  uploadHttp = {
++      domain = "upload.example.org";
++  };
 +};
 +```
 +
-+Secrets must be moved into a file pointed by [](#opt-services.pleroma.secretConfigFile), in our case `/var/lib/pleroma/secrets.exs`. This file can be created copying the previously generated `config.exs` file and then removing all the settings, except the secrets. This is an example
-+```
-+# Pleroma instance passwords
++## Let's Encrypt Configuration {#module-services-prosody-letsencrypt}
 +
-+import Config
++As you can see in the code snippet from the
++[previous section](#module-services-prosody-basic-usage),
++you'll need a single TLS certificate covering your main endpoint,
++the MUC one as well as the HTTP Upload one. We can generate such a
++certificate by leveraging the ACME
++[extraDomainNames](#opt-security.acme.certs._name_.extraDomainNames) module option.
 +
-+config :pleroma, Pleroma.Web.Endpoint,
-+   secret_key_base: "<the secret generated by pleroma_ctl>",
-+   signing_salt: "<the secret generated by pleroma_ctl>"
-+
-+config :pleroma, Pleroma.Repo,
-+  password: "<the secret generated by pleroma_ctl>"
-+
-+# Configure web push notifications
-+config :web_push_encryption, :vapid_details,
-+  public_key: "<the secret generated by pleroma_ctl>",
-+  private_key: "<the secret generated by pleroma_ctl>"
-+
-+# ... TO CONTINUE ...
-+```
-+Note that the lines of the same configuration group are comma separated (i.e. all the lines end with a comma, except the last one), so when the lines with passwords are added or removed, commas must be adjusted accordingly.
-+
-+The service can be enabled with the usual
-+```ShellSession
-+$ nixos-rebuild switch
-+```
-+
-+The service is accessible only from the local `127.0.0.1:4000` port. It can be tested using a port forwarding like this
-+```ShellSession
-+$ ssh -L 4000:localhost:4000 myuser@example.net
-+```
-+and then accessing <http://localhost:4000> from a web browser.
-+
-+## Creating the admin user {#module-services-pleroma-admin-user}
-+
-+After Pleroma service is running, all [Pleroma administration utilities](https://docs-develop.pleroma.social/) can be used. In particular an admin user can be created with
-+```ShellSession
-+$ pleroma_ctl user new <nickname> <email>  --admin --moderator --password <password>
-+```
-+
-+## Configuring Nginx {#module-services-pleroma-nginx}
-+
-+In this configuration, Pleroma is listening only on the local port 4000. Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service. This is an example of configuration, using
-+[Let's Encrypt](https://letsencrypt.org/) for the TLS certificates
++Provided the setup detailed in the previous section, you'll need the following acme configuration to generate
++a TLS certificate for the three endponits:
 +```
 +security.acme = {
-+  email = "root@example.net";
++  email = "root@example.org";
 +  acceptTerms = true;
-+};
-+
-+services.nginx = {
-+  enable = true;
-+  addSSL = true;
-+
-+  recommendedTlsSettings = true;
-+  recommendedOptimisation = true;
-+  recommendedGzipSettings = true;
-+
-+  recommendedProxySettings = false;
-+  # NOTE: if enabled, the NixOS proxy optimizations will override the Pleroma
-+  # specific settings, and they will enter in conflict.
-+
-+  virtualHosts = {
-+    "pleroma.example.net" = {
-+      http2 = true;
-+      enableACME = true;
-+      forceSSL = true;
-+
-+      locations."/" = {
-+        proxyPass = "http://127.0.0.1:4000";
-+
-+        extraConfig = ''
-+          etag on;
-+          gzip on;
-+
-+          add_header 'Access-Control-Allow-Origin' '*' always;
-+          add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
-+          add_header 'Access-Control-Allow-Headers' 'Authorization, Content-Type, Idempotency-Key' always;
-+          add_header 'Access-Control-Expose-Headers' 'Link, X-RateLimit-Reset, X-RateLimit-Limit, X-RateLimit-Remaining, X-Request-Id' always;
-+          if ($request_method = OPTIONS) {
-+            return 204;
-+          }
-+          add_header X-XSS-Protection "1; mode=block";
-+          add_header X-Permitted-Cross-Domain-Policies none;
-+          add_header X-Frame-Options DENY;
-+          add_header X-Content-Type-Options nosniff;
-+          add_header Referrer-Policy same-origin;
-+          add_header X-Download-Options noopen;
-+          proxy_http_version 1.1;
-+          proxy_set_header Upgrade $http_upgrade;
-+          proxy_set_header Connection "upgrade";
-+          proxy_set_header Host $host;
-+
-+          client_max_body_size 16m;
-+          # NOTE: increase if users need to upload very big files
-+        '';
-+      };
++  certs = {
++    "example.org" = {
++      webroot = "/var/www/example.org";
++      email = "root@example.org";
++      extraDomainNames = [ "conference.example.org" "upload.example.org" ];
 +    };
 +  };
 +};
 +```
-diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
-index f317510258ba..d4d659a41d18 100644
---- a/nixos/modules/services/networking/pleroma.nix
-+++ b/nixos/modules/services/networking/pleroma.nix
-@@ -147,5 +147,7 @@ in {
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 342638f93bae..07d3afa73b1c 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -904,5 +904,8 @@ in
+     };
  
    };
-   meta.maintainers = with lib.maintainers; [ ninjatrappeur ];
++
 +  # Don't edit the docbook xml directly, edit the md and generate it:
-+  # `pandoc pleroma.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > pleroma.xml`
-   meta.doc = ./pleroma.xml;
++  # `pandoc prosody.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > prosody.xml`
+   meta.doc = ./prosody.xml;
  }
-diff --git a/nixos/modules/services/networking/pleroma.xml b/nixos/modules/services/networking/pleroma.xml
-index ad0a481af28b..5014ac644f74 100644
---- a/nixos/modules/services/networking/pleroma.xml
-+++ b/nixos/modules/services/networking/pleroma.xml
-@@ -1,63 +1,90 @@
+diff --git a/nixos/modules/services/networking/prosody.xml b/nixos/modules/services/networking/prosody.xml
+index 89b0377d97d9..32b5dc8c129f 100644
+--- a/nixos/modules/services/networking/prosody.xml
++++ b/nixos/modules/services/networking/prosody.xml
+@@ -1,89 +1,90 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="module-services-pleroma">
-- <title>Pleroma</title>
+-         xml:id="module-services-prosody">
+- <title>Prosody</title>
 - <para>
--  <link xlink:href="https://pleroma.social/">Pleroma</link> is a lightweight activity pub server.</para>
-- <section xml:id="module-services-pleroma-generate-config">
--  <title>Generating the Pleroma config</title>
--  <para>The <literal>pleroma_ctl</literal> CLI utility will prompt you some questions and it will generate an initial config file. This is an example of usage
--<programlisting>
--<prompt>$ </prompt>mkdir tmp-pleroma
--<prompt>$ </prompt>cd tmp-pleroma
--<prompt>$ </prompt>nix-shell -p pleroma-otp
--<prompt>$ </prompt>pleroma_ctl instance gen --output config.exs --output-psql setup.psql
--</programlisting>
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-pleroma">
-+  <title>Pleroma</title>
-+  <para>
-+    <link xlink:href="https://pleroma.social/">Pleroma</link> is a
-+    lightweight activity pub server.
-   </para>
--  <para>The <literal>config.exs</literal> file can be further customized following the instructions on the <link xlink:href="https://docs-develop.pleroma.social/backend/configuration/cheatsheet/">upstream documentation</link>. Many refinements can be applied also after the service is running.</para>
-- </section>
-- <section xml:id="module-services-pleroma-initialize-db">
--  <title>Initializing the database</title>
--  <para>First, the Postgresql service must be enabled in the NixOS configuration
--<programlisting>
-+  <section xml:id="module-services-pleroma-generate-config">
-+    <title>Generating the Pleroma config</title>
-+    <para>
-+      The <literal>pleroma_ctl</literal> CLI utility will prompt you
-+      some questions and it will generate an initial config file. This
-+      is an example of usage
-+    </para>
-+    <programlisting>
-+$ mkdir tmp-pleroma
-+$ cd tmp-pleroma
-+$ nix-shell -p pleroma-otp
-+$ pleroma_ctl instance gen --output config.exs --output-psql setup.psql
-+</programlisting>
-+    <para>
-+      The <literal>config.exs</literal> file can be further customized
-+      following the instructions on the
-+      <link xlink:href="https://docs-develop.pleroma.social/backend/configuration/cheatsheet/">upstream
-+      documentation</link>. Many refinements can be applied also after
-+      the service is running.
-+    </para>
-+  </section>
-+  <section xml:id="module-services-pleroma-initialize-db">
-+    <title>Initializing the database</title>
-+    <para>
-+      First, the Postgresql service must be enabled in the NixOS
-+      configuration
-+    </para>
-+    <programlisting>
- services.postgresql = {
-   enable = true;
-   package = pkgs.postgresql_13;
- };
- </programlisting>
--and activated with the usual
--<programlisting>
--<prompt>$ </prompt>nixos-rebuild switch
-+    <para>
-+      and activated with the usual
-+    </para>
-+    <programlisting>
-+$ nixos-rebuild switch
- </programlisting>
--  </para>
--  <para>Then you can create and seed the database, using the <literal>setup.psql</literal> file that you generated in the previous section, by running
--<programlisting>
--<prompt>$ </prompt>sudo -u postgres psql -f setup.psql
-+    <para>
-+      Then you can create and seed the database, using the
-+      <literal>setup.psql</literal> file that you generated in the
-+      previous section, by running
-+    </para>
-+    <programlisting>
-+$ sudo -u postgres psql -f setup.psql
- </programlisting>
--  </para>
-- </section>
-- <section xml:id="module-services-pleroma-enable">
--  <title>Enabling the Pleroma service locally</title>
--  <para>In this section we will enable the Pleroma service only locally, so its configurations can be improved incrementally.</para>
--  <para>This is an example of configuration, where <link linkend="opt-services.pleroma.configs">services.pleroma.configs</link> option contains the content of the file <literal>config.exs</literal>, generated <link linkend="module-services-pleroma-generate-config">in the first section</link>, but with the secrets (database password, endpoint secret key, salts, etc.) removed. Removing secrets is important, because otherwise they will be stored publicly in the Nix store.
--<programlisting>
-+  </section>
-+  <section xml:id="module-services-pleroma-enable">
-+    <title>Enabling the Pleroma service locally</title>
-+    <para>
-+      In this section we will enable the Pleroma service only locally,
-+      so its configurations can be improved incrementally.
-+    </para>
-+    <para>
-+      This is an example of configuration, where
-+      <xref linkend="opt-services.pleroma.configs"></xref> option
-+      contains the content of the file <literal>config.exs</literal>,
-+      generated
-+      <link linkend="module-services-pleroma-generate-config">in the
-+      first section</link>, but with the secrets (database password,
-+      endpoint secret key, salts, etc.) removed. Removing secrets is
-+      important, because otherwise they will be stored publicly in the
-+      Nix store.
-+    </para>
-+    <programlisting>
- services.pleroma = {
-   enable = true;
--  secretConfigFile = "/var/lib/pleroma/secrets.exs";
-+  secretConfigFile = &quot;/var/lib/pleroma/secrets.exs&quot;;
-   configs = [
-     ''
-     import Config
- 
-     config :pleroma, Pleroma.Web.Endpoint,
--      url: [host: "pleroma.example.net", scheme: "https", port: 443],
-+      url: [host: &quot;pleroma.example.net&quot;, scheme: &quot;https&quot;, port: 443],
-       http: [ip: {127, 0, 0, 1}, port: 4000]
- 
-     config :pleroma, :instance,
--      name: "Test",
--      email: "admin@example.net",
--      notify_email: "admin@example.net",
-+      name: &quot;Test&quot;,
-+      email: &quot;admin@example.net&quot;,
-+      notify_email: &quot;admin@example.net&quot;,
-       limit: 5000,
-       registrations_open: true
- 
-@@ -67,68 +94,97 @@ services.pleroma = {
- 
-     config :pleroma, Pleroma.Repo,
-       adapter: Ecto.Adapters.Postgres,
--      username: "pleroma",
--      database: "pleroma",
--      hostname: "localhost"
-+      username: &quot;pleroma&quot;,
-+      database: &quot;pleroma&quot;,
-+      hostname: &quot;localhost&quot;
- 
-     # Configure web push notifications
-     config :web_push_encryption, :vapid_details,
--      subject: "mailto:admin@example.net"
-+      subject: &quot;mailto:admin@example.net&quot;
- 
-     # ... TO CONTINUE ...
-     ''
-   ];
- };
- </programlisting>
--  </para>
--  <para>Secrets must be moved into a file pointed by <link linkend="opt-services.pleroma.secretConfigFile">services.pleroma.secretConfigFile</link>, in our case <literal>/var/lib/pleroma/secrets.exs</literal>. This file can be created copying the previously generated <literal>config.exs</literal> file and then removing all the settings, except the secrets. This is an example
--<programlisting>
-+    <para>
-+      Secrets must be moved into a file pointed by
-+      <xref linkend="opt-services.pleroma.secretConfigFile"></xref>, in
-+      our case <literal>/var/lib/pleroma/secrets.exs</literal>. This
-+      file can be created copying the previously generated
-+      <literal>config.exs</literal> file and then removing all the
-+      settings, except the secrets. This is an example
-+    </para>
-+    <programlisting>
- # Pleroma instance passwords
- 
- import Config
- 
- config :pleroma, Pleroma.Web.Endpoint,
--   secret_key_base: "&lt;the secret generated by pleroma_ctl&gt;",
--   signing_salt: "&lt;the secret generated by pleroma_ctl&gt;"
-+   secret_key_base: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;,
-+   signing_salt: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;
- 
- config :pleroma, Pleroma.Repo,
--  password: "&lt;the secret generated by pleroma_ctl&gt;"
-+  password: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;
- 
- # Configure web push notifications
- config :web_push_encryption, :vapid_details,
--  public_key: "&lt;the secret generated by pleroma_ctl&gt;",
--  private_key: "&lt;the secret generated by pleroma_ctl&gt;"
-+  public_key: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;,
-+  private_key: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;
- 
- # ... TO CONTINUE ...
- </programlisting>
--  Note that the lines of the same configuration group are comma separated (i.e. all the lines end with a comma, except the last one), so when the lines with passwords are added or removed, commas must be adjusted accordingly.</para>
+-  <link xlink:href="https://prosody.im/">Prosody</link> is an open-source, modern XMPP server.
+- </para>
+- <section xml:id="module-services-prosody-basic-usage">
+-  <title>Basic usage</title>
 -
--  <para>The service can be enabled with the usual
--<programlisting>
--<prompt>$ </prompt>nixos-rebuild switch
-+    <para>
-+      Note that the lines of the same configuration group are comma
-+      separated (i.e. all the lines end with a comma, except the last
-+      one), so when the lines with passwords are added or removed,
-+      commas must be adjusted accordingly.
-+    </para>
-+    <para>
-+      The service can be enabled with the usual
-+    </para>
-+    <programlisting>
-+$ nixos-rebuild switch
- </programlisting>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-prosody">
++  <title>Prosody</title>
+   <para>
+-    A common struggle for most XMPP newcomers is to find the right set
+-    of XMPP Extensions (XEPs) to setup. Forget to activate a few of
+-    those and your XMPP experience might turn into a nightmare!
++    <link xlink:href="https://prosody.im/">Prosody</link> is an
++    open-source, modern XMPP server.
+   </para>
+-
+-  <para>
+-    The XMPP community tackles this problem by creating a meta-XEP
+-    listing a decent set of XEPs you should implement. This meta-XEP
+-    is issued every year, the 2020 edition being
+-    <link xlink:href="https://xmpp.org/extensions/xep-0423.html">XEP-0423</link>.
 -  </para>
--  <para>The service is accessible only from the local <literal>127.0.0.1:4000</literal> port. It can be tested using a port forwarding like this
--<programlisting>
--<prompt>$ </prompt>ssh -L 4000:localhost:4000 myuser@example.net
-+    <para>
-+      The service is accessible only from the local
-+      <literal>127.0.0.1:4000</literal> port. It can be tested using a
-+      port forwarding like this
-+    </para>
-+    <programlisting>
-+$ ssh -L 4000:localhost:4000 myuser@example.net
- </programlisting>
--and then accessing <link xlink:href="http://localhost:4000">http://localhost:4000</link> from a web browser.</para>
-- </section>
-- <section xml:id="module-services-pleroma-admin-user">
--  <title>Creating the admin user</title>
--  <para>After Pleroma service is running, all <link xlink:href="https://docs-develop.pleroma.social/">Pleroma administration utilities</link> can be used. In particular an admin user can be created with
--<programlisting>
--<prompt>$ </prompt>pleroma_ctl user new &lt;nickname&gt; &lt;email&gt;  --admin --moderator --password &lt;password&gt;
-+    <para>
-+      and then accessing
-+      <link xlink:href="http://localhost:4000" role="uri">http://localhost:4000</link>
-+      from a web browser.
-+    </para>
-+  </section>
-+  <section xml:id="module-services-pleroma-admin-user">
-+    <title>Creating the admin user</title>
-+    <para>
-+      After Pleroma service is running, all
-+      <link xlink:href="https://docs-develop.pleroma.social/">Pleroma
-+      administration utilities</link> can be used. In particular an
-+      admin user can be created with
-+    </para>
-+    <programlisting>
-+$ pleroma_ctl user new &lt;nickname&gt; &lt;email&gt;  --admin --moderator --password &lt;password&gt;
- </programlisting>
+-  <para>
+-    The NixOS Prosody module will implement most of these recommendend XEPs out of
+-    the box. That being said, two components still require some
+-    manual configuration: the
+-    <link xlink:href="https://xmpp.org/extensions/xep-0045.html">Multi User Chat (MUC)</link>
+-    and the <link xlink:href="https://xmpp.org/extensions/xep-0363.html">HTTP File Upload</link> ones.
+-    You'll need to create a DNS subdomain for each of those. The current convention is to name your
+-    MUC endpoint <literal>conference.example.org</literal> and your HTTP upload domain <literal>upload.example.org</literal>.
 -  </para>
-- </section>
-- <section xml:id="module-services-pleroma-nginx">
--  <title>Configuring Nginx</title>
--  <para>In this configuration, Pleroma is listening only on the local port 4000. Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service. This is an example of configuration, using
--<link xlink:href="https://letsencrypt.org/">Let's Encrypt</link> for the TLS certificates
--<programlisting>
-+  </section>
-+  <section xml:id="module-services-pleroma-nginx">
-+    <title>Configuring Nginx</title>
+-  <para>
+-    A good configuration to start with, including a
+-    <link xlink:href="https://xmpp.org/extensions/xep-0045.html">Multi User Chat (MUC)</link>
+-    endpoint as well as a <link xlink:href="https://xmpp.org/extensions/xep-0363.html">HTTP File Upload</link>
+-    endpoint will look like this:
++  <section xml:id="module-services-prosody-basic-usage">
++    <title>Basic usage</title>
 +    <para>
-+      In this configuration, Pleroma is listening only on the local port
-+      4000. Nginx can be configured as a Reverse Proxy, for forwarding
-+      requests from public ports to the Pleroma service. This is an
-+      example of configuration, using
-+      <link xlink:href="https://letsencrypt.org/">Let's Encrypt</link>
-+      for the TLS certificates
++      A common struggle for most XMPP newcomers is to find the right set
++      of XMPP Extensions (XEPs) to setup. Forget to activate a few of
++      those and your XMPP experience might turn into a nightmare!
 +    </para>
-+    <programlisting>
- security.acme = {
--  email = "root@example.net";
-+  email = &quot;root@example.net&quot;;
-   acceptTerms = true;
- };
- 
-@@ -145,13 +201,13 @@ services.nginx = {
-   # specific settings, and they will enter in conflict.
- 
-   virtualHosts = {
--    "pleroma.example.net" = {
-+    &quot;pleroma.example.net&quot; = {
-       http2 = true;
-       enableACME = true;
-       forceSSL = true;
- 
--      locations."/" = {
--        proxyPass = "http://127.0.0.1:4000";
-+      locations.&quot;/&quot; = {
-+        proxyPass = &quot;http://127.0.0.1:4000&quot;;
- 
-         extraConfig = ''
-           etag on;
-@@ -164,7 +220,7 @@ services.nginx = {
-           if ($request_method = OPTIONS) {
-             return 204;
-           }
--          add_header X-XSS-Protection "1; mode=block";
-+          add_header X-XSS-Protection &quot;1; mode=block&quot;;
-           add_header X-Permitted-Cross-Domain-Policies none;
-           add_header X-Frame-Options DENY;
-           add_header X-Content-Type-Options nosniff;
-@@ -172,7 +228,7 @@ services.nginx = {
-           add_header X-Download-Options noopen;
-           proxy_http_version 1.1;
-           proxy_set_header Upgrade $http_upgrade;
--          proxy_set_header Connection "upgrade";
-+          proxy_set_header Connection &quot;upgrade&quot;;
-           proxy_set_header Host $host;
- 
-           client_max_body_size 16m;
-@@ -183,6 +239,5 @@ services.nginx = {
++    <para>
++      The XMPP community tackles this problem by creating a meta-XEP
++      listing a decent set of XEPs you should implement. This meta-XEP
++      is issued every year, the 2020 edition being
++      <link xlink:href="https://xmpp.org/extensions/xep-0423.html">XEP-0423</link>.
++    </para>
++    <para>
++      The NixOS Prosody module will implement most of these recommendend
++      XEPs out of the box. That being said, two components still require
++      some manual configuration: the
++      <link xlink:href="https://xmpp.org/extensions/xep-0045.html">Multi
++      User Chat (MUC)</link> and the
++      <link xlink:href="https://xmpp.org/extensions/xep-0363.html">HTTP
++      File Upload</link> ones. You'll need to create a DNS subdomain for
++      each of those. The current convention is to name your MUC endpoint
++      <literal>conference.example.org</literal> and your HTTP upload
++      domain <literal>upload.example.org</literal>.
++    </para>
++    <para>
++      A good configuration to start with, including a
++      <link xlink:href="https://xmpp.org/extensions/xep-0045.html">Multi
++      User Chat (MUC)</link> endpoint as well as a
++      <link xlink:href="https://xmpp.org/extensions/xep-0363.html">HTTP
++      File Upload</link> endpoint will look like this:
++    </para>
+     <programlisting>
+ services.prosody = {
+   enable = true;
+-  admins = [ "root@example.org" ];
+-  ssl.cert = "/var/lib/acme/example.org/fullchain.pem";
+-  ssl.key = "/var/lib/acme/example.org/key.pem";
+-  virtualHosts."example.org" = {
++  admins = [ &quot;root@example.org&quot; ];
++  ssl.cert = &quot;/var/lib/acme/example.org/fullchain.pem&quot;;
++  ssl.key = &quot;/var/lib/acme/example.org/key.pem&quot;;
++  virtualHosts.&quot;example.org&quot; = {
+       enabled = true;
+-      domain = "example.org";
+-      ssl.cert = "/var/lib/acme/example.org/fullchain.pem";
+-      ssl.key = "/var/lib/acme/example.org/key.pem";
++      domain = &quot;example.org&quot;;
++      ssl.cert = &quot;/var/lib/acme/example.org/fullchain.pem&quot;;
++      ssl.key = &quot;/var/lib/acme/example.org/key.pem&quot;;
+   };
+   muc = [ {
+-      domain = "conference.example.org";
++      domain = &quot;conference.example.org&quot;;
+   } ];
+   uploadHttp = {
+-      domain = "upload.example.org";
++      domain = &quot;upload.example.org&quot;;
    };
  };
  </programlisting>
 -  </para>
 - </section>
+- <section xml:id="module-services-prosody-letsencrypt">
+-  <title>Let's Encrypt Configuration</title>
+- <para>
+-   As you can see in the code snippet from the
+-   <link linkend="module-services-prosody-basic-usage">previous section</link>,
+-   you'll need a single TLS certificate covering your main endpoint,
+-   the MUC one as well as the HTTP Upload one. We can generate such a
+-   certificate by leveraging the ACME
+-   <link linkend="opt-security.acme.certs._name_.extraDomainNames">extraDomainNames</link> module option.
+- </para>
+- <para>
+-   Provided the setup detailed in the previous section, you'll need the following acme configuration to generate
+-   a TLS certificate for the three endponits:
++  </section>
++  <section xml:id="module-services-prosody-letsencrypt">
++    <title>Let's Encrypt Configuration</title>
++    <para>
++      As you can see in the code snippet from the
++      <link linkend="module-services-prosody-basic-usage">previous
++      section</link>, you'll need a single TLS certificate covering your
++      main endpoint, the MUC one as well as the HTTP Upload one. We can
++      generate such a certificate by leveraging the ACME
++      <link linkend="opt-security.acme.certs._name_.extraDomainNames">extraDomainNames</link>
++      module option.
++    </para>
++    <para>
++      Provided the setup detailed in the previous section, you'll need
++      the following acme configuration to generate a TLS certificate for
++      the three endponits:
++    </para>
+     <programlisting>
+ security.acme = {
+-  email = "root@example.org";
++  email = &quot;root@example.org&quot;;
+   acceptTerms = true;
+   certs = {
+-    "example.org" = {
+-      webroot = "/var/www/example.org";
+-      email = "root@example.org";
+-      extraDomainNames = [ "conference.example.org" "upload.example.org" ];
++    &quot;example.org&quot; = {
++      webroot = &quot;/var/www/example.org&quot;;
++      email = &quot;root@example.org&quot;;
++      extraDomainNames = [ &quot;conference.example.org&quot; &quot;upload.example.org&quot; ];
+     };
+   };
+ };
+ </programlisting>
+- </para>
+-</section>
 +  </section>
  </chapter>
