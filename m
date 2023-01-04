@@ -1,43 +1,45 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/53] nixos/manual: convert module chapters to markdown
-Date: Wed, 04 Jan 2023 08:06:34 +0000
-Message-ID: <208983@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/53] doc/filters: fix myst-reader role detection
+Date: Wed, 04 Jan 2023 08:06:35 +0000
+Message-ID: <208983.patch.798b7fdc5cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <208983@nixpkgs.nixlore.dev>
+References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/798b7fdc5cf07786c74a79e5c63b6ebcafed42eb
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-convert all the module chapters that still use docbook is their primary format to markdown. this requires a few preparatory changes (because docbook is obviously more powerful than markdown) to make the actual conversion easier to review. all the MD conversion commits combined produce a [rather small diff](https://gist.github.com/pennae/e9e3aab7df8bd9972ad7015760f78f81) to the HTML manual.
-
-once everything is converted we make just one more change: enabling smart quotes for the markdown conversions, which itself produces a diff much larger than the actual conversions.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+matching on only `{...}` does not trigger if the role tag is preceded by
+something usually considered a semantic separator that isn't a separator
+as markdown knows it, e.g. punctuation characters.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/208983
-base-commit: dfdaa0ce26e1e29967a01e1900aba5b112fc087e
+ doc/build-aux/pandoc-filters/myst-reader/roles.lua | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/doc/build-aux/pandoc-filters/myst-reader/roles.lua b/doc/build-aux/pandoc-filters/myst-reader/roles.lua
+index c33a688eeba7..f4ef6d390b40 100644
+--- a/doc/build-aux/pandoc-filters/myst-reader/roles.lua
++++ b/doc/build-aux/pandoc-filters/myst-reader/roles.lua
+@@ -17,9 +17,16 @@ function Inlines(inlines)
+     if correct_tags then
+       -- docutils supports alphanumeric strings separated by [-._:]
+       -- We are slightly more liberal for simplicity.
+-      local role = first.text:match('^{([-._+:%w]+)}$')
+-      if role ~= nil then
+-        inlines:remove(i)
++      -- Allow preceding punctuation (eg '('), otherwise '({file}`...`)'
++      -- does not match. Also allow anything followed by a non-breaking space
++      -- since pandoc emits those after certain abbreviations (e.g. e.g.).
++      local prefix, role = first.text:match('^(.*){([-._+:%w]+)}$')
++      if role ~= nil and (prefix == '' or prefix:match("^.*[%p ]$") ~= nil) then
++        if prefix == '' then
++          inlines:remove(i)
++        else
++          first.text = prefix
++        end
+         second.attributes['role'] = role
+         second.classes:insert('interpreted-text')
+       end
