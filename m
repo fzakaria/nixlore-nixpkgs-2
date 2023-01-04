@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress6_1: init at 6.1.1
-Date: Wed, 04 Jan 2023 15:06:19 +0000
-Message-ID: <209025.c1371045275@nixpkgs.nixlore.dev>
-In-Reply-To: <209025@nixpkgs.nixlore.dev>
-References: <209025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: init at 0.13.0
+Date: Wed, 04 Jan 2023 15:06:58 +0000
+Message-ID: <209034.c1371046118@nixpkgs.nixlore.dev>
+In-Reply-To: <209034@nixpkgs.nixlore.dev>
+References: <209034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209025#issuecomment-1371045275
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#issuecomment-1371046118
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice thank you :) We could consider backporting wordpress6_1 for nixos-22.11 👀
+> Is it rebased @farcaller ? This does not eval because of the separate maintainer PR.
+
+I think the proper way to land it is to get #209035 merged first and then rebase against master, no? Because otherwise da5b6312bf1fc5984e765aafe43a484119094a44 leaks into this branch, making the other PR obsolete. I'm fine with either option and would love an advice as it's my first major package contribution to nixpkgs.
