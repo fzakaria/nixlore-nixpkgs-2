@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress6_1: init at 6.1.1
-Date: Wed, 04 Jan 2023 18:16:08 +0000
-Message-ID: <209025.rc1061762903@nixpkgs.nixlore.dev>
-In-Reply-To: <209025.patch.f9d1f80045d3@nixpkgs.nixlore.dev>
-References: <209025@nixpkgs.nixlore.dev> <209025.patch.f9d1f80045d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
+Date: Wed, 04 Jan 2023 18:32:20 +0000
+Message-ID: <208939.rc1061775236@nixpkgs.nixlore.dev>
+In-Reply-To: <208939.patch.75003dcb45a2@nixpkgs.nixlore.dev>
+References: <208939@nixpkgs.nixlore.dev> <208939.patch.75003dcb45a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209025#discussion_r1061762903
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1061775236
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wordpress/generic.nix b/pkgs/servers/web-apps/wordpress/generic.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +    url = "https://wordpress.org/${pname}-${version}.tar.gz";
-> +    inherit hash;
-> +  };
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/share/wordpress
-> +    cp -r . $out/share/wordpress
-> +  '';
+> +  pythonImportsCheck = [ "AnyQt" ];
+> +
+> +  meta = with lib; {
+> +    description = "A PyQt/PySide compatibility layer";
+> +    homepage = "https://anyqt.readthedocs.io";
+> +    changelog = "https://github.com/ales-erjavec/anyqt/releases/tag/${version}";
+> +    downloadPage = changelog;
 
-Are we compiling even anything? If we just copy from src to out then we can leave this as plain fetchurl.
+To be able to do this you need to use the `rec` keyword before this attrset's opening brace.
