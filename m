@@ -1,178 +1,533 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/53] nixos/litestream: convert manual chapter to MD
-Date: Wed, 04 Jan 2023 08:07:08 +0000
-Message-ID: <208983.patch.d075d2c27660@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/53] nixos/pleroma: convert manual chapter to MD
+Date: Wed, 04 Jan 2023 08:07:09 +0000
+Message-ID: <208983.patch.5917123885c1@nixpkgs.nixlore.dev>
 In-Reply-To: <208983@nixpkgs.nixlore.dev>
 References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/d075d2c276608c5d497970c4d36922e1065b74bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/5917123885c19a1044a8599a0891b40f79e0de18
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../litestream/default.nix                    |  3 ++
- .../litestream/litestream.md                  | 52 ++++++++++++++++++
- .../litestream/litestream.xml                 | 53 +++++++++----------
- 3 files changed, 79 insertions(+), 29 deletions(-)
- create mode 100644 nixos/modules/services/network-filesystems/litestream/litestream.md
+ nixos/modules/services/networking/pleroma.md  | 180 ++++++++++++++
+ nixos/modules/services/networking/pleroma.nix |   2 +
+ nixos/modules/services/networking/pleroma.xml | 225 +++++++++++-------
+ 3 files changed, 322 insertions(+), 85 deletions(-)
+ create mode 100644 nixos/modules/services/networking/pleroma.md
 
-diff --git a/nixos/modules/services/network-filesystems/litestream/default.nix b/nixos/modules/services/network-filesystems/litestream/default.nix
-index 884ffa50e7c6..24ac3130f36c 100644
---- a/nixos/modules/services/network-filesystems/litestream/default.nix
-+++ b/nixos/modules/services/network-filesystems/litestream/default.nix
-@@ -94,5 +94,8 @@ in
-     };
-     users.groups.litestream = {};
-   };
-+
-+  # Don't edit the docbook xml directly, edit the md and generate it:
-+  # `pandoc litestream.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > litestream.xml`
-   meta.doc = ./litestream.xml;
- }
-diff --git a/nixos/modules/services/network-filesystems/litestream/litestream.md b/nixos/modules/services/network-filesystems/litestream/litestream.md
+diff --git a/nixos/modules/services/networking/pleroma.md b/nixos/modules/services/networking/pleroma.md
 new file mode 100644
-index 000000000000..8d8486507b77
+index 000000000000..7c499e1c616c
 --- /dev/null
-+++ b/nixos/modules/services/network-filesystems/litestream/litestream.md
-@@ -0,0 +1,52 @@
-+# Litestream {#module-services-litestream}
++++ b/nixos/modules/services/networking/pleroma.md
+@@ -0,0 +1,180 @@
++# Pleroma {#module-services-pleroma}
 +
-+[Litestream](https://litestream.io/) is a standalone streaming
-+replication tool for SQLite.
++[Pleroma](https://pleroma.social/) is a lightweight activity pub server.
 +
-+## Configuration {#module-services-litestream-configuration}
++## Generating the Pleroma config {#module-services-pleroma-generate-config}
 +
-+Litestream service is managed by a dedicated user named `litestream`
-+which needs permission to the database file. Here's an example config which gives
-+required permissions to access [grafana database](#opt-services.grafana.settings.database.path):
++The `pleroma_ctl` CLI utility will prompt you some questions and it will generate an initial config file. This is an example of usage
++```ShellSession
++$ mkdir tmp-pleroma
++$ cd tmp-pleroma
++$ nix-shell -p pleroma-otp
++$ pleroma_ctl instance gen --output config.exs --output-psql setup.psql
 +```
-+{ pkgs, ... }:
-+{
-+  users.users.litestream.extraGroups = [ "grafana" ];
 +
-+  systemd.services.grafana.serviceConfig.ExecStartPost = "+" + pkgs.writeShellScript "grant-grafana-permissions" ''
-+    timeout=10
++The `config.exs` file can be further customized following the instructions on the [upstream documentation](https://docs-develop.pleroma.social/backend/configuration/cheatsheet/). Many refinements can be applied also after the service is running.
 +
-+    while [ ! -f /var/lib/grafana/data/grafana.db ];
-+    do
-+      if [ "$timeout" == 0 ]; then
-+        echo "ERROR: Timeout while waiting for /var/lib/grafana/data/grafana.db."
-+        exit 1
-+      fi
++## Initializing the database {#module-services-pleroma-initialize-db}
 +
-+      sleep 1
++First, the Postgresql service must be enabled in the NixOS configuration
++```
++services.postgresql = {
++  enable = true;
++  package = pkgs.postgresql_13;
++};
++```
++and activated with the usual
++```ShellSession
++$ nixos-rebuild switch
++```
 +
-+      ((timeout--))
-+    done
++Then you can create and seed the database, using the `setup.psql` file that you generated in the previous section, by running
++```ShellSession
++$ sudo -u postgres psql -f setup.psql
++```
 +
-+    find /var/lib/grafana -type d -exec chmod -v 775 {} \;
-+    find /var/lib/grafana -type f -exec chmod -v 660 {} \;
-+  '';
++## Enabling the Pleroma service locally {#module-services-pleroma-enable}
 +
-+  services.litestream = {
-+    enable = true;
++In this section we will enable the Pleroma service only locally, so its configurations can be improved incrementally.
 +
-+    environmentFile = "/run/secrets/litestream";
++This is an example of configuration, where [](#opt-services.pleroma.configs) option contains the content of the file `config.exs`, generated [in the first section](#module-services-pleroma-generate-config), but with the secrets (database password, endpoint secret key, salts, etc.) removed. Removing secrets is important, because otherwise they will be stored publicly in the Nix store.
++```
++services.pleroma = {
++  enable = true;
++  secretConfigFile = "/var/lib/pleroma/secrets.exs";
++  configs = [
++    ''
++    import Config
 +
-+    settings = {
-+      dbs = [
-+        {
-+          path = "/var/lib/grafana/data/grafana.db";
-+          replicas = [{
-+            url = "s3://mybkt.litestream.io/grafana";
-+          }];
-+        }
-+      ];
++    config :pleroma, Pleroma.Web.Endpoint,
++      url: [host: "pleroma.example.net", scheme: "https", port: 443],
++      http: [ip: {127, 0, 0, 1}, port: 4000]
++
++    config :pleroma, :instance,
++      name: "Test",
++      email: "admin@example.net",
++      notify_email: "admin@example.net",
++      limit: 5000,
++      registrations_open: true
++
++    config :pleroma, :media_proxy,
++      enabled: false,
++      redirect_on_failure: true
++
++    config :pleroma, Pleroma.Repo,
++      adapter: Ecto.Adapters.Postgres,
++      username: "pleroma",
++      database: "pleroma",
++      hostname: "localhost"
++
++    # Configure web push notifications
++    config :web_push_encryption, :vapid_details,
++      subject: "mailto:admin@example.net"
++
++    # ... TO CONTINUE ...
++    ''
++  ];
++};
++```
++
++Secrets must be moved into a file pointed by [](#opt-services.pleroma.secretConfigFile), in our case `/var/lib/pleroma/secrets.exs`. This file can be created copying the previously generated `config.exs` file and then removing all the settings, except the secrets. This is an example
++```
++# Pleroma instance passwords
++
++import Config
++
++config :pleroma, Pleroma.Web.Endpoint,
++   secret_key_base: "<the secret generated by pleroma_ctl>",
++   signing_salt: "<the secret generated by pleroma_ctl>"
++
++config :pleroma, Pleroma.Repo,
++  password: "<the secret generated by pleroma_ctl>"
++
++# Configure web push notifications
++config :web_push_encryption, :vapid_details,
++  public_key: "<the secret generated by pleroma_ctl>",
++  private_key: "<the secret generated by pleroma_ctl>"
++
++# ... TO CONTINUE ...
++```
++Note that the lines of the same configuration group are comma separated (i.e. all the lines end with a comma, except the last one), so when the lines with passwords are added or removed, commas must be adjusted accordingly.
++
++The service can be enabled with the usual
++```ShellSession
++$ nixos-rebuild switch
++```
++
++The service is accessible only from the local `127.0.0.1:4000` port. It can be tested using a port forwarding like this
++```ShellSession
++$ ssh -L 4000:localhost:4000 myuser@example.net
++```
++and then accessing <http://localhost:4000> from a web browser.
++
++## Creating the admin user {#module-services-pleroma-admin-user}
++
++After Pleroma service is running, all [Pleroma administration utilities](https://docs-develop.pleroma.social/) can be used. In particular an admin user can be created with
++```ShellSession
++$ pleroma_ctl user new <nickname> <email>  --admin --moderator --password <password>
++```
++
++## Configuring Nginx {#module-services-pleroma-nginx}
++
++In this configuration, Pleroma is listening only on the local port 4000. Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service. This is an example of configuration, using
++[Let's Encrypt](https://letsencrypt.org/) for the TLS certificates
++```
++security.acme = {
++  email = "root@example.net";
++  acceptTerms = true;
++};
++
++services.nginx = {
++  enable = true;
++  addSSL = true;
++
++  recommendedTlsSettings = true;
++  recommendedOptimisation = true;
++  recommendedGzipSettings = true;
++
++  recommendedProxySettings = false;
++  # NOTE: if enabled, the NixOS proxy optimizations will override the Pleroma
++  # specific settings, and they will enter in conflict.
++
++  virtualHosts = {
++    "pleroma.example.net" = {
++      http2 = true;
++      enableACME = true;
++      forceSSL = true;
++
++      locations."/" = {
++        proxyPass = "http://127.0.0.1:4000";
++
++        extraConfig = ''
++          etag on;
++          gzip on;
++
++          add_header 'Access-Control-Allow-Origin' '*' always;
++          add_header 'Access-Control-Allow-Methods' 'POST, PUT, DELETE, GET, PATCH, OPTIONS' always;
++          add_header 'Access-Control-Allow-Headers' 'Authorization, Content-Type, Idempotency-Key' always;
++          add_header 'Access-Control-Expose-Headers' 'Link, X-RateLimit-Reset, X-RateLimit-Limit, X-RateLimit-Remaining, X-Request-Id' always;
++          if ($request_method = OPTIONS) {
++            return 204;
++          }
++          add_header X-XSS-Protection "1; mode=block";
++          add_header X-Permitted-Cross-Domain-Policies none;
++          add_header X-Frame-Options DENY;
++          add_header X-Content-Type-Options nosniff;
++          add_header Referrer-Policy same-origin;
++          add_header X-Download-Options noopen;
++          proxy_http_version 1.1;
++          proxy_set_header Upgrade $http_upgrade;
++          proxy_set_header Connection "upgrade";
++          proxy_set_header Host $host;
++
++          client_max_body_size 16m;
++          # NOTE: increase if users need to upload very big files
++        '';
++      };
 +    };
 +  };
-+}
++};
 +```
-diff --git a/nixos/modules/services/network-filesystems/litestream/litestream.xml b/nixos/modules/services/network-filesystems/litestream/litestream.xml
-index 8f5597bb6891..6ea40c8bf474 100644
---- a/nixos/modules/services/network-filesystems/litestream/litestream.xml
-+++ b/nixos/modules/services/network-filesystems/litestream/litestream.xml
-@@ -1,34 +1,31 @@
+diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
+index f317510258ba..d4d659a41d18 100644
+--- a/nixos/modules/services/networking/pleroma.nix
++++ b/nixos/modules/services/networking/pleroma.nix
+@@ -147,5 +147,7 @@ in {
+ 
+   };
+   meta.maintainers = with lib.maintainers; [ ninjatrappeur ];
++  # Don't edit the docbook xml directly, edit the md and generate it:
++  # `pandoc pleroma.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > pleroma.xml`
+   meta.doc = ./pleroma.xml;
+ }
+diff --git a/nixos/modules/services/networking/pleroma.xml b/nixos/modules/services/networking/pleroma.xml
+index ad0a481af28b..5014ac644f74 100644
+--- a/nixos/modules/services/networking/pleroma.xml
++++ b/nixos/modules/services/networking/pleroma.xml
+@@ -1,63 +1,90 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="module-services-litestream">
-- <title>Litestream</title>
+-         xml:id="module-services-pleroma">
+- <title>Pleroma</title>
 - <para>
--  <link xlink:href="https://litestream.io/">Litestream</link> is a standalone streaming
--  replication tool for SQLite.
-- </para>
--
-- <section xml:id="module-services-litestream-configuration">
--  <title>Configuration</title>
--
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-litestream">
-+  <title>Litestream</title>
-   <para>
--   Litestream service is managed by a dedicated user named <literal>litestream</literal>
--   which needs permission to the database file. Here's an example config which gives
--   required permissions to access <link linkend="opt-services.grafana.settings.database.path">
--   grafana database</link>:
+-  <link xlink:href="https://pleroma.social/">Pleroma</link> is a lightweight activity pub server.</para>
+- <section xml:id="module-services-pleroma-generate-config">
+-  <title>Generating the Pleroma config</title>
+-  <para>The <literal>pleroma_ctl</literal> CLI utility will prompt you some questions and it will generate an initial config file. This is an example of usage
 -<programlisting>
-+    <link xlink:href="https://litestream.io/">Litestream</link> is a
-+    standalone streaming replication tool for SQLite.
-+  </para>
-+  <section xml:id="module-services-litestream-configuration">
-+    <title>Configuration</title>
+-<prompt>$ </prompt>mkdir tmp-pleroma
+-<prompt>$ </prompt>cd tmp-pleroma
+-<prompt>$ </prompt>nix-shell -p pleroma-otp
+-<prompt>$ </prompt>pleroma_ctl instance gen --output config.exs --output-psql setup.psql
+-</programlisting>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-pleroma">
++  <title>Pleroma</title>
++  <para>
++    <link xlink:href="https://pleroma.social/">Pleroma</link> is a
++    lightweight activity pub server.
+   </para>
+-  <para>The <literal>config.exs</literal> file can be further customized following the instructions on the <link xlink:href="https://docs-develop.pleroma.social/backend/configuration/cheatsheet/">upstream documentation</link>. Many refinements can be applied also after the service is running.</para>
+- </section>
+- <section xml:id="module-services-pleroma-initialize-db">
+-  <title>Initializing the database</title>
+-  <para>First, the Postgresql service must be enabled in the NixOS configuration
+-<programlisting>
++  <section xml:id="module-services-pleroma-generate-config">
++    <title>Generating the Pleroma config</title>
 +    <para>
-+      Litestream service is managed by a dedicated user named
-+      <literal>litestream</literal> which needs permission to the
-+      database file. Here's an example config which gives required
-+      permissions to access
-+      <link linkend="opt-services.grafana.settings.database.path">grafana
-+      database</link>:
++      The <literal>pleroma_ctl</literal> CLI utility will prompt you
++      some questions and it will generate an initial config file. This
++      is an example of usage
 +    </para>
 +    <programlisting>
- { pkgs, ... }:
- {
--  users.users.litestream.extraGroups = [ "grafana" ];
-+  users.users.litestream.extraGroups = [ &quot;grafana&quot; ];
- 
--  systemd.services.grafana.serviceConfig.ExecStartPost = "+" + pkgs.writeShellScript "grant-grafana-permissions" ''
-+  systemd.services.grafana.serviceConfig.ExecStartPost = &quot;+&quot; + pkgs.writeShellScript &quot;grant-grafana-permissions&quot; ''
-     timeout=10
- 
-     while [ ! -f /var/lib/grafana/data/grafana.db ];
-     do
--      if [ "$timeout" == 0 ]; then
--        echo "ERROR: Timeout while waiting for /var/lib/grafana/data/grafana.db."
-+      if [ &quot;$timeout&quot; == 0 ]; then
-+        echo &quot;ERROR: Timeout while waiting for /var/lib/grafana/data/grafana.db.&quot;
-         exit 1
-       fi
- 
-@@ -44,14 +41,14 @@
-   services.litestream = {
-     enable = true;
- 
--    environmentFile = "/run/secrets/litestream";
-+    environmentFile = &quot;/run/secrets/litestream&quot;;
- 
-     settings = {
-       dbs = [
-         {
--          path = "/var/lib/grafana/data/grafana.db";
-+          path = &quot;/var/lib/grafana/data/grafana.db&quot;;
-           replicas = [{
--            url = "s3://mybkt.litestream.io/grafana";
-+            url = &quot;s3://mybkt.litestream.io/grafana&quot;;
-           }];
-         }
-       ];
-@@ -59,7 +56,5 @@
-   };
- }
++$ mkdir tmp-pleroma
++$ cd tmp-pleroma
++$ nix-shell -p pleroma-otp
++$ pleroma_ctl instance gen --output config.exs --output-psql setup.psql
++</programlisting>
++    <para>
++      The <literal>config.exs</literal> file can be further customized
++      following the instructions on the
++      <link xlink:href="https://docs-develop.pleroma.social/backend/configuration/cheatsheet/">upstream
++      documentation</link>. Many refinements can be applied also after
++      the service is running.
++    </para>
++  </section>
++  <section xml:id="module-services-pleroma-initialize-db">
++    <title>Initializing the database</title>
++    <para>
++      First, the Postgresql service must be enabled in the NixOS
++      configuration
++    </para>
++    <programlisting>
+ services.postgresql = {
+   enable = true;
+   package = pkgs.postgresql_13;
+ };
+ </programlisting>
+-and activated with the usual
+-<programlisting>
+-<prompt>$ </prompt>nixos-rebuild switch
++    <para>
++      and activated with the usual
++    </para>
++    <programlisting>
++$ nixos-rebuild switch
+ </programlisting>
+-  </para>
+-  <para>Then you can create and seed the database, using the <literal>setup.psql</literal> file that you generated in the previous section, by running
+-<programlisting>
+-<prompt>$ </prompt>sudo -u postgres psql -f setup.psql
++    <para>
++      Then you can create and seed the database, using the
++      <literal>setup.psql</literal> file that you generated in the
++      previous section, by running
++    </para>
++    <programlisting>
++$ sudo -u postgres psql -f setup.psql
  </programlisting>
 -  </para>
 - </section>
+- <section xml:id="module-services-pleroma-enable">
+-  <title>Enabling the Pleroma service locally</title>
+-  <para>In this section we will enable the Pleroma service only locally, so its configurations can be improved incrementally.</para>
+-  <para>This is an example of configuration, where <link linkend="opt-services.pleroma.configs">services.pleroma.configs</link> option contains the content of the file <literal>config.exs</literal>, generated <link linkend="module-services-pleroma-generate-config">in the first section</link>, but with the secrets (database password, endpoint secret key, salts, etc.) removed. Removing secrets is important, because otherwise they will be stored publicly in the Nix store.
+-<programlisting>
++  </section>
++  <section xml:id="module-services-pleroma-enable">
++    <title>Enabling the Pleroma service locally</title>
++    <para>
++      In this section we will enable the Pleroma service only locally,
++      so its configurations can be improved incrementally.
++    </para>
++    <para>
++      This is an example of configuration, where
++      <xref linkend="opt-services.pleroma.configs"></xref> option
++      contains the content of the file <literal>config.exs</literal>,
++      generated
++      <link linkend="module-services-pleroma-generate-config">in the
++      first section</link>, but with the secrets (database password,
++      endpoint secret key, salts, etc.) removed. Removing secrets is
++      important, because otherwise they will be stored publicly in the
++      Nix store.
++    </para>
++    <programlisting>
+ services.pleroma = {
+   enable = true;
+-  secretConfigFile = "/var/lib/pleroma/secrets.exs";
++  secretConfigFile = &quot;/var/lib/pleroma/secrets.exs&quot;;
+   configs = [
+     ''
+     import Config
+ 
+     config :pleroma, Pleroma.Web.Endpoint,
+-      url: [host: "pleroma.example.net", scheme: "https", port: 443],
++      url: [host: &quot;pleroma.example.net&quot;, scheme: &quot;https&quot;, port: 443],
+       http: [ip: {127, 0, 0, 1}, port: 4000]
+ 
+     config :pleroma, :instance,
+-      name: "Test",
+-      email: "admin@example.net",
+-      notify_email: "admin@example.net",
++      name: &quot;Test&quot;,
++      email: &quot;admin@example.net&quot;,
++      notify_email: &quot;admin@example.net&quot;,
+       limit: 5000,
+       registrations_open: true
+ 
+@@ -67,68 +94,97 @@ services.pleroma = {
+ 
+     config :pleroma, Pleroma.Repo,
+       adapter: Ecto.Adapters.Postgres,
+-      username: "pleroma",
+-      database: "pleroma",
+-      hostname: "localhost"
++      username: &quot;pleroma&quot;,
++      database: &quot;pleroma&quot;,
++      hostname: &quot;localhost&quot;
+ 
+     # Configure web push notifications
+     config :web_push_encryption, :vapid_details,
+-      subject: "mailto:admin@example.net"
++      subject: &quot;mailto:admin@example.net&quot;
+ 
+     # ... TO CONTINUE ...
+     ''
+   ];
+ };
+ </programlisting>
+-  </para>
+-  <para>Secrets must be moved into a file pointed by <link linkend="opt-services.pleroma.secretConfigFile">services.pleroma.secretConfigFile</link>, in our case <literal>/var/lib/pleroma/secrets.exs</literal>. This file can be created copying the previously generated <literal>config.exs</literal> file and then removing all the settings, except the secrets. This is an example
+-<programlisting>
++    <para>
++      Secrets must be moved into a file pointed by
++      <xref linkend="opt-services.pleroma.secretConfigFile"></xref>, in
++      our case <literal>/var/lib/pleroma/secrets.exs</literal>. This
++      file can be created copying the previously generated
++      <literal>config.exs</literal> file and then removing all the
++      settings, except the secrets. This is an example
++    </para>
++    <programlisting>
+ # Pleroma instance passwords
+ 
+ import Config
+ 
+ config :pleroma, Pleroma.Web.Endpoint,
+-   secret_key_base: "&lt;the secret generated by pleroma_ctl&gt;",
+-   signing_salt: "&lt;the secret generated by pleroma_ctl&gt;"
++   secret_key_base: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;,
++   signing_salt: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;
+ 
+ config :pleroma, Pleroma.Repo,
+-  password: "&lt;the secret generated by pleroma_ctl&gt;"
++  password: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;
+ 
+ # Configure web push notifications
+ config :web_push_encryption, :vapid_details,
+-  public_key: "&lt;the secret generated by pleroma_ctl&gt;",
+-  private_key: "&lt;the secret generated by pleroma_ctl&gt;"
++  public_key: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;,
++  private_key: &quot;&lt;the secret generated by pleroma_ctl&gt;&quot;
+ 
+ # ... TO CONTINUE ...
+ </programlisting>
+-  Note that the lines of the same configuration group are comma separated (i.e. all the lines end with a comma, except the last one), so when the lines with passwords are added or removed, commas must be adjusted accordingly.</para>
 -
+-  <para>The service can be enabled with the usual
+-<programlisting>
+-<prompt>$ </prompt>nixos-rebuild switch
++    <para>
++      Note that the lines of the same configuration group are comma
++      separated (i.e. all the lines end with a comma, except the last
++      one), so when the lines with passwords are added or removed,
++      commas must be adjusted accordingly.
++    </para>
++    <para>
++      The service can be enabled with the usual
++    </para>
++    <programlisting>
++$ nixos-rebuild switch
+ </programlisting>
+-  </para>
+-  <para>The service is accessible only from the local <literal>127.0.0.1:4000</literal> port. It can be tested using a port forwarding like this
+-<programlisting>
+-<prompt>$ </prompt>ssh -L 4000:localhost:4000 myuser@example.net
++    <para>
++      The service is accessible only from the local
++      <literal>127.0.0.1:4000</literal> port. It can be tested using a
++      port forwarding like this
++    </para>
++    <programlisting>
++$ ssh -L 4000:localhost:4000 myuser@example.net
+ </programlisting>
+-and then accessing <link xlink:href="http://localhost:4000">http://localhost:4000</link> from a web browser.</para>
+- </section>
+- <section xml:id="module-services-pleroma-admin-user">
+-  <title>Creating the admin user</title>
+-  <para>After Pleroma service is running, all <link xlink:href="https://docs-develop.pleroma.social/">Pleroma administration utilities</link> can be used. In particular an admin user can be created with
+-<programlisting>
+-<prompt>$ </prompt>pleroma_ctl user new &lt;nickname&gt; &lt;email&gt;  --admin --moderator --password &lt;password&gt;
++    <para>
++      and then accessing
++      <link xlink:href="http://localhost:4000" role="uri">http://localhost:4000</link>
++      from a web browser.
++    </para>
++  </section>
++  <section xml:id="module-services-pleroma-admin-user">
++    <title>Creating the admin user</title>
++    <para>
++      After Pleroma service is running, all
++      <link xlink:href="https://docs-develop.pleroma.social/">Pleroma
++      administration utilities</link> can be used. In particular an
++      admin user can be created with
++    </para>
++    <programlisting>
++$ pleroma_ctl user new &lt;nickname&gt; &lt;email&gt;  --admin --moderator --password &lt;password&gt;
+ </programlisting>
+-  </para>
+- </section>
+- <section xml:id="module-services-pleroma-nginx">
+-  <title>Configuring Nginx</title>
+-  <para>In this configuration, Pleroma is listening only on the local port 4000. Nginx can be configured as a Reverse Proxy, for forwarding requests from public ports to the Pleroma service. This is an example of configuration, using
+-<link xlink:href="https://letsencrypt.org/">Let's Encrypt</link> for the TLS certificates
+-<programlisting>
++  </section>
++  <section xml:id="module-services-pleroma-nginx">
++    <title>Configuring Nginx</title>
++    <para>
++      In this configuration, Pleroma is listening only on the local port
++      4000. Nginx can be configured as a Reverse Proxy, for forwarding
++      requests from public ports to the Pleroma service. This is an
++      example of configuration, using
++      <link xlink:href="https://letsencrypt.org/">Let's Encrypt</link>
++      for the TLS certificates
++    </para>
++    <programlisting>
+ security.acme = {
+-  email = "root@example.net";
++  email = &quot;root@example.net&quot;;
+   acceptTerms = true;
+ };
+ 
+@@ -145,13 +201,13 @@ services.nginx = {
+   # specific settings, and they will enter in conflict.
+ 
+   virtualHosts = {
+-    "pleroma.example.net" = {
++    &quot;pleroma.example.net&quot; = {
+       http2 = true;
+       enableACME = true;
+       forceSSL = true;
+ 
+-      locations."/" = {
+-        proxyPass = "http://127.0.0.1:4000";
++      locations.&quot;/&quot; = {
++        proxyPass = &quot;http://127.0.0.1:4000&quot;;
+ 
+         extraConfig = ''
+           etag on;
+@@ -164,7 +220,7 @@ services.nginx = {
+           if ($request_method = OPTIONS) {
+             return 204;
+           }
+-          add_header X-XSS-Protection "1; mode=block";
++          add_header X-XSS-Protection &quot;1; mode=block&quot;;
+           add_header X-Permitted-Cross-Domain-Policies none;
+           add_header X-Frame-Options DENY;
+           add_header X-Content-Type-Options nosniff;
+@@ -172,7 +228,7 @@ services.nginx = {
+           add_header X-Download-Options noopen;
+           proxy_http_version 1.1;
+           proxy_set_header Upgrade $http_upgrade;
+-          proxy_set_header Connection "upgrade";
++          proxy_set_header Connection &quot;upgrade&quot;;
+           proxy_set_header Host $host;
+ 
+           client_max_body_size 16m;
+@@ -183,6 +239,5 @@ services.nginx = {
+   };
+ };
+ </programlisting>
+-  </para>
+- </section>
 +  </section>
  </chapter>
