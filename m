@@ -1,15 +1,27 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade lensfun to 0.3.3
-Date: Wed, 04 Jan 2023 01:31:23 +0000
-Message-ID: <207531.c1370392203@nixpkgs.nixlore.dev>
-In-Reply-To: <207531@nixpkgs.nixlore.dev>
-References: <207531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Octave packages: auto update script and fixes
+Date: Wed, 04 Jan 2023 01:57:54 +0000
+Message-ID: <207359.rc1061082958@nixpkgs.nixlore.dev>
+In-Reply-To: <207359.rc1059642078@nixpkgs.nixlore.dev>
+References: <207359@nixpkgs.nixlore.dev> <207359.rc1059642078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207531#issuecomment-1370392203
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207359#discussion_r1061082958
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I've opened another PR here https://github.com/NixOS/nixpkgs/pull/208961
+> diff --git a/pkgs/development/octave-modules/strings/default.nix b/pkgs/development/octave-modules/strings/default.nix
+> @@ -14,8 +16,12 @@ buildOctavePackage rec {
+> [...]
+>  
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+>    buildInputs = [
+> -    pcre
+> +    pcre pcre2
+
+Honestly, I have no idea.
