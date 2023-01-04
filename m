@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_ocamlPackages.fileutils:_0?= =?utf-8?q?.6.3_=E2=86=92_0.6.4?=
-Date: Wed, 04 Jan 2023 08:40:15 +0000
-Message-ID: <208987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitea: update configuration
+Date: Wed, 04 Jan 2023 08:40:16 +0000
+Message-ID: <208605.rc1061244864@nixpkgs.nixlore.dev>
+In-Reply-To: <208605.rc1061238018@nixpkgs.nixlore.dev>
+References: <208605@nixpkgs.nixlore.dev> <208605.rc1061238018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208987
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208605#discussion_r1061244864
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #208082.
+> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+> @@ -587,15 +590,17 @@ in
+> [...]
+>          RestrictRealtime = true;
+>          RestrictSUIDSGID = true;
+> +        RemoveIPC = true;
+>          PrivateMounts = true;
+>          # System Call Filtering
+>          SystemCallArchitectures = "native";
+> -        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @setuid @swap";
+> +        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @memlock @mount @obsolete @privileged @resources @setuid" "setrlimit" ];
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/208987
-base-commit: da7992a7b0f4e36dc72a7e9ebf7b6cc3e2e7aad9
+This variant It won't work:
+```
+SystemCallFilter = [ "~@cpu-emulation @debug @keyring @memlock @mount @obsolete @privileged @resources @setuid setrlimit" ];
+```
+It is necessary that the configuration of the systemd file looks like this:
+```
+systemctl cat gitea
+...
+SystemCallFilter=~@cpu-emulation @debug @keyring @memlock @mount @obsolete @privileged @resources @setuid
+SystemCallFilter=setrlimit
+...
+```
+The first entry `SystemCallFilter` prohibits calls, and the second allows.
