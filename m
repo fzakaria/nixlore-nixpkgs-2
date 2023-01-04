@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskell-language-server missing wrapping scripts checking ABI compatibility
-Date: Tue, 03 Jan 2023 23:44:14 +0000
-Message-ID: <175565.c1370335528@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 17:19:44 +0000
+Message-ID: <175565.c1371205935@nixpkgs.nixlore.dev>
 In-Reply-To: <175565@nixpkgs.nixlore.dev>
 References: <175565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175565#issuecomment-1370335528
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175565#issuecomment-1371205935
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn I presume this can be closed?
+Correct, our wrapper script is working fine (with one minor, but fixed, hickup) for months.
