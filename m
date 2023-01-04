@@ -1,279 +1,368 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/53] nixos/mailman: convert manual chapter to MD
-Date: Wed, 04 Jan 2023 08:07:00 +0000
-Message-ID: <208983.patch.5320b4cff8a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/53] nixos/mjolnir: convert manual chapter to MD
+Date: Wed, 04 Jan 2023 08:07:01 +0000
+Message-ID: <208983.patch.078707524efb@nixpkgs.nixlore.dev>
 In-Reply-To: <208983@nixpkgs.nixlore.dev>
 References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/5320b4cff8a7f454ac0c086804fd4316696be0ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983/commits/078707524efb010b01f491bfdd672a3a53567bee
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/mailman.md  |  82 +++++++++++++++++++
- nixos/modules/services/mail/mailman.nix |   2 +
- nixos/modules/services/mail/mailman.xml | 102 +++++++++++++-----------
- 3 files changed, 141 insertions(+), 45 deletions(-)
- create mode 100644 nixos/modules/services/mail/mailman.md
+ nixos/modules/services/matrix/mjolnir.md  | 110 +++++++++++++
+ nixos/modules/services/matrix/mjolnir.nix |   2 +
+ nixos/modules/services/matrix/mjolnir.xml | 180 ++++++++++++----------
+ 3 files changed, 208 insertions(+), 84 deletions(-)
+ create mode 100644 nixos/modules/services/matrix/mjolnir.md
 
-diff --git a/nixos/modules/services/mail/mailman.md b/nixos/modules/services/mail/mailman.md
+diff --git a/nixos/modules/services/matrix/mjolnir.md b/nixos/modules/services/matrix/mjolnir.md
 new file mode 100644
-index 000000000000..55b61f8a2582
+index 000000000000..f6994eeb8fa5
 --- /dev/null
-+++ b/nixos/modules/services/mail/mailman.md
-@@ -0,0 +1,82 @@
-+# Mailman {#module-services-mailman}
++++ b/nixos/modules/services/matrix/mjolnir.md
+@@ -0,0 +1,110 @@
++# Mjolnir (Matrix Moderation Tool) {#module-services-mjolnir}
 +
-+[Mailman](https://www.list.org) is free
-+software for managing electronic mail discussion and e-newsletter
-+lists. Mailman and its web interface can be configured using the
-+corresponding NixOS module. Note that this service is best used with
-+an existing, securely configured Postfix setup, as it does not automatically configure this.
++This chapter will show you how to set up your own, self-hosted
++[Mjolnir](https://github.com/matrix-org/mjolnir) instance.
 +
-+## Basic usage with Postfix {#module-services-mailman-basic-usage}
++As an all-in-one moderation tool, it can protect your server from
++malicious invites, spam messages, and whatever else you don't want.
++In addition to server-level protection, Mjolnir is great for communities
++wanting to protect their rooms without having to use their personal
++accounts for moderation.
 +
-+For a basic configuration with Postfix as the MTA, the following settings are suggested:
++The bot by default includes support for bans, redactions, anti-spam,
++server ACLs, room directory changes, room alias transfers, account
++deactivation, room shutdown, and more.
++
++See the [README](https://github.com/matrix-org/mjolnir#readme)
++page and the [Moderator's guide](https://github.com/matrix-org/mjolnir/blob/main/docs/moderators.md)
++for additional instructions on how to setup and use Mjolnir.
++
++For [additional settings](#opt-services.mjolnir.settings)
++see [the default configuration](https://github.com/matrix-org/mjolnir/blob/main/config/default.yaml).
++
++## Mjolnir Setup {#module-services-mjolnir-setup}
++
++First create a new Room which will be used as a management room for Mjolnir. In
++this room, Mjolnir will log possible errors and debugging information. You'll
++need to set this Room-ID in [services.mjolnir.managementRoom](#opt-services.mjolnir.managementRoom).
++
++Next, create a new user for Mjolnir on your homeserver, if not present already.
++
++The Mjolnir Matrix user expects to be free of any rate limiting.
++See [Synapse #6286](https://github.com/matrix-org/synapse/issues/6286)
++for an example on how to achieve this.
++
++If you want Mjolnir to be able to deactivate users, move room aliases, shutdown rooms, etc.
++you'll need to make the Mjolnir user a Matrix server admin.
++
++Now invite the Mjolnir user to the management room.
++
++It is recommended to use [Pantalaimon](https://github.com/matrix-org/pantalaimon),
++so your management room can be encrypted. This also applies if you are looking to moderate an encrypted room.
++
++To enable the Pantalaimon E2E Proxy for mjolnir, enable
++[services.mjolnir.pantalaimon](#opt-services.mjolnir.pantalaimon.enable). This will
++autoconfigure a new Pantalaimon instance, which will connect to the homeserver
++set in [services.mjolnir.homeserverUrl](#opt-services.mjolnir.homeserverUrl) and Mjolnir itself
++will be configured to connect to the new Pantalaimon instance.
++
 +```
-+{ config, ... }: {
-+  services.postfix = {
++{
++  services.mjolnir = {
 +    enable = true;
-+    relayDomains = ["hash:/var/lib/mailman/data/postfix_domains"];
-+    sslCert = config.security.acme.certs."lists.example.org".directory + "/full.pem";
-+    sslKey = config.security.acme.certs."lists.example.org".directory + "/key.pem";
-+    config = {
-+      transport_maps = ["hash:/var/lib/mailman/data/postfix_lmtp"];
-+      local_recipient_maps = ["hash:/var/lib/mailman/data/postfix_lmtp"];
++    homeserverUrl = "https://matrix.domain.tld";
++    pantalaimon = {
++       enable = true;
++       username = "mjolnir";
++       passwordFile = "/run/secrets/mjolnir-password";
 +    };
-+  };
-+  services.mailman = {
-+    enable = true;
-+    serve.enable = true;
-+    hyperkitty.enable = true;
-+    webHosts = ["lists.example.org"];
-+    siteOwner = "mailman@example.org";
-+  };
-+  services.nginx.virtualHosts."lists.example.org".enableACME = true;
-+  networking.firewall.allowedTCPPorts = [ 25 80 443 ];
-+}
-+```
-+
-+DNS records will also be required:
-+
-+  - `AAAA` and `A` records pointing to the host in question, in order for browsers to be able to discover the address of the web server;
-+  - An `MX` record pointing to a domain name at which the host is reachable, in order for other mail servers to be able to deliver emails to the mailing lists it hosts.
-+
-+After this has been done and appropriate DNS records have been
-+set up, the Postorius mailing list manager and the Hyperkitty
-+archive browser will be available at
-+https://lists.example.org/. Note that this setup is not
-+sufficient to deliver emails to most email providers nor to
-+avoid spam -- a number of additional measures for authenticating
-+incoming and outgoing mails, such as SPF, DMARC and DKIM are
-+necessary, but outside the scope of the Mailman module.
-+
-+## Using with other MTAs {#module-services-mailman-other-mtas}
-+
-+Mailman also supports other MTA, though with a little bit more configuration. For example, to use Mailman with Exim, you can use the following settings:
-+```
-+{ config, ... }: {
-+  services = {
-+    mailman = {
-+      enable = true;
-+      siteOwner = "mailman@example.org";
-+      enablePostfix = false;
-+      settings.mta = {
-+        incoming = "mailman.mta.exim4.LMTP";
-+        outgoing = "mailman.mta.deliver.deliver";
-+        lmtp_host = "localhost";
-+        lmtp_port = "8024";
-+        smtp_host = "localhost";
-+        smtp_port = "25";
-+        configuration = "python:mailman.config.exim4";
-+      };
-+    };
-+    exim = {
-+      enable = true;
-+      # You can configure Exim in a separate file to reduce configuration.nix clutter
-+      config = builtins.readFile ./exim.conf;
-+    };
++    protectedRooms = [
++      "https://matrix.to/#/!xxx:domain.tld"
++    ];
++    managementRoom = "!yyy:domain.tld";
 +  };
 +}
 +```
 +
-+The exim config needs some special additions to work with Mailman. Currently
-+NixOS can't manage Exim config with such granularity. Please refer to
-+[Mailman documentation](https://mailman.readthedocs.io/en/latest/src/mailman/docs/mta.html)
-+for more info on configuring Mailman for working with Exim.
-diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-index 2adc7427abf4..cc072505c3cf 100644
---- a/nixos/modules/services/mail/mailman.nix
-+++ b/nixos/modules/services/mail/mailman.nix
-@@ -642,6 +642,8 @@ in {
- 
-   meta = {
-     maintainers = with lib.maintainers; [ lheckemann qyliss ma27 ];
-+    # Don't edit the docbook xml directly, edit the md and generate it:
-+    # `pandoc mailman.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > mailman.xml`
-     doc = ./mailman.xml;
++### Element Matrix Services (EMS) {#module-services-mjolnir-setup-ems}
++
++If you are using a managed ["Element Matrix Services (EMS)"](https://ems.element.io/)
++server, you will need to consent to the terms and conditions. Upon startup, an error
++log entry with a URL to the consent page will be generated.
++
++## Synapse Antispam Module {#module-services-mjolnir-matrix-synapse-antispam}
++
++A Synapse module is also available to apply the same rulesets the bot
++uses across an entire homeserver.
++
++To use the Antispam Module, add `matrix-synapse-plugins.matrix-synapse-mjolnir-antispam`
++to the Synapse plugin list and enable the `mjolnir.Module` module.
++
++```
++{
++  services.matrix-synapse = {
++    plugins = with pkgs; [
++      matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
++    ];
++    extraConfig = ''
++      modules:
++        - module: mjolnir.Module
++          config:
++            # Prevent servers/users in the ban lists from inviting users on this
++            # server to rooms. Default true.
++            block_invites: true
++            # Flag messages sent by servers/users in the ban lists as spam. Currently
++            # this means that spammy messages will appear as empty to users. Default
++            # false.
++            block_messages: false
++            # Remove users from the user directory search by filtering matrix IDs and
++            # display names by the entries in the user ban list. Default false.
++            block_usernames: false
++            # The room IDs of the ban lists to honour. Unlike other parts of Mjolnir,
++            # this list cannot be room aliases or permalinks. This server is expected
++            # to already be joined to the room - Mjolnir will not automatically join
++            # these rooms.
++            ban_lists:
++              - "!roomid:example.org"
++    '';
++  };
++}
++```
+diff --git a/nixos/modules/services/matrix/mjolnir.nix b/nixos/modules/services/matrix/mjolnir.nix
+index cbf7b93329d7..26d5914151cd 100644
+--- a/nixos/modules/services/matrix/mjolnir.nix
++++ b/nixos/modules/services/matrix/mjolnir.nix
+@@ -236,6 +236,8 @@ in
    };
  
-diff --git a/nixos/modules/services/mail/mailman.xml b/nixos/modules/services/mail/mailman.xml
-index c1ad5d1a2851..115f3225333a 100644
---- a/nixos/modules/services/mail/mailman.xml
-+++ b/nixos/modules/services/mail/mailman.xml
-@@ -1,82 +1,93 @@
+   meta = {
++    # Don't edit the docbook xml directly, edit the md and generate it:
++    # `pandoc mjolnir.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > mjolnir.xml`
+     doc = ./mjolnir.xml;
+     maintainers = with maintainers; [ jojosch ];
+   };
+diff --git a/nixos/modules/services/matrix/mjolnir.xml b/nixos/modules/services/matrix/mjolnir.xml
+index 34b5d4df1d22..34a6767c476b 100644
+--- a/nixos/modules/services/matrix/mjolnir.xml
++++ b/nixos/modules/services/matrix/mjolnir.xml
+@@ -1,106 +1,118 @@
 -<chapter xmlns="http://docbook.org/ns/docbook"
 -         xmlns:xlink="http://www.w3.org/1999/xlink"
 -         xmlns:xi="http://www.w3.org/2001/XInclude"
 -         version="5.0"
--         xml:id="module-services-mailman">
-+<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-mailman">
-   <title>Mailman</title>
+-         xml:id="module-services-mjolnir">
+- <title>Mjolnir (Matrix Moderation Tool)</title>
+- <para>
+-  This chapter will show you how to set up your own, self-hosted
+-  <link xlink:href="https://github.com/matrix-org/mjolnir">Mjolnir</link>
+-  instance.
+- </para>
+- <para>
+-  As an all-in-one moderation tool, it can protect your server from
+-  malicious invites, spam messages, and whatever else you don't want.
+-  In addition to server-level protection, Mjolnir is great for communities
+-  wanting to protect their rooms without having to use their personal
+-  accounts for moderation.
+- </para>
+- <para>
+-  The bot by default includes support for bans, redactions, anti-spam,
+-  server ACLs, room directory changes, room alias transfers, account
+-  deactivation, room shutdown, and more.
+- </para>
+- <para>
+-  See the <link xlink:href="https://github.com/matrix-org/mjolnir#readme">README</link>
+-  page and the <link xlink:href="https://github.com/matrix-org/mjolnir/blob/main/docs/moderators.md">Moderator's guide</link>
+-  for additional instructions on how to setup and use Mjolnir.
+- </para>
+- <para>
+-  For <link linkend="opt-services.mjolnir.settings">additional settings</link>
+-  see <link xlink:href="https://github.com/matrix-org/mjolnir/blob/main/config/default.yaml">the default configuration</link>.
+- </para>
+- <section xml:id="module-services-mjolnir-setup">
+-  <title>Mjolnir Setup</title>
++<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="module-services-mjolnir">
++  <title>Mjolnir (Matrix Moderation Tool)</title>
    <para>
-     <link xlink:href="https://www.list.org">Mailman</link> is free
-     software for managing electronic mail discussion and e-newsletter
-     lists. Mailman and its web interface can be configured using the
-     corresponding NixOS module. Note that this service is best used with
--    an existing, securely configured Postfix setup, as it does not automatically configure this.
-+    an existing, securely configured Postfix setup, as it does not
-+    automatically configure this.
+-   First create a new Room which will be used as a management room for Mjolnir. In
+-   this room, Mjolnir will log possible errors and debugging information. You'll
+-   need to set this Room-ID in <link linkend="opt-services.mjolnir.managementRoom">services.mjolnir.managementRoom</link>.
++    This chapter will show you how to set up your own, self-hosted
++    <link xlink:href="https://github.com/matrix-org/mjolnir">Mjolnir</link>
++    instance.
    </para>
+   <para>
+-   Next, create a new user for Mjolnir on your homeserver, if not present already.
++    As an all-in-one moderation tool, it can protect your server from
++    malicious invites, spam messages, and whatever else you don't want.
++    In addition to server-level protection, Mjolnir is great for
++    communities wanting to protect their rooms without having to use
++    their personal accounts for moderation.
+   </para>
+   <para>
+-   The Mjolnir Matrix user expects to be free of any rate limiting.
+-   See <link xlink:href="https://github.com/matrix-org/synapse/issues/6286">Synapse #6286</link>
+-   for an example on how to achieve this.
++    The bot by default includes support for bans, redactions, anti-spam,
++    server ACLs, room directory changes, room alias transfers, account
++    deactivation, room shutdown, and more.
+   </para>
+   <para>
+-   If you want Mjolnir to be able to deactivate users, move room aliases, shutdown rooms, etc.
+-   you'll need to make the Mjolnir user a Matrix server admin.
++    See the
++    <link xlink:href="https://github.com/matrix-org/mjolnir#readme">README</link>
++    page and the
++    <link xlink:href="https://github.com/matrix-org/mjolnir/blob/main/docs/moderators.md">Moderator's
++    guide</link> for additional instructions on how to setup and use
++    Mjolnir.
+   </para>
+   <para>
+-   Now invite the Mjolnir user to the management room.
++    For <link linkend="opt-services.mjolnir.settings">additional
++    settings</link> see
++    <link xlink:href="https://github.com/matrix-org/mjolnir/blob/main/config/default.yaml">the
++    default configuration</link>.
+   </para>
+-  <para>
+-   It is recommended to use <link xlink:href="https://github.com/matrix-org/pantalaimon">Pantalaimon</link>,
+-   so your management room can be encrypted. This also applies if you are looking to moderate an encrypted room.
+-  </para>
+-  <para>
+-   To enable the Pantalaimon E2E Proxy for mjolnir, enable
+-   <link linkend="opt-services.mjolnir.pantalaimon.enable">services.mjolnir.pantalaimon</link>. This will
+-   autoconfigure a new Pantalaimon instance, which will connect to the homeserver
+-   set in <link linkend="opt-services.mjolnir.homeserverUrl">services.mjolnir.homeserverUrl</link> and Mjolnir itself
+-   will be configured to connect to the new Pantalaimon instance.
+-  </para>
+-<programlisting>
++  <section xml:id="module-services-mjolnir-setup">
++    <title>Mjolnir Setup</title>
++    <para>
++      First create a new Room which will be used as a management room
++      for Mjolnir. In this room, Mjolnir will log possible errors and
++      debugging information. You'll need to set this Room-ID in
++      <link linkend="opt-services.mjolnir.managementRoom">services.mjolnir.managementRoom</link>.
++    </para>
++    <para>
++      Next, create a new user for Mjolnir on your homeserver, if not
++      present already.
++    </para>
++    <para>
++      The Mjolnir Matrix user expects to be free of any rate limiting.
++      See
++      <link xlink:href="https://github.com/matrix-org/synapse/issues/6286">Synapse
++      #6286</link> for an example on how to achieve this.
++    </para>
++    <para>
++      If you want Mjolnir to be able to deactivate users, move room
++      aliases, shutdown rooms, etc. you'll need to make the Mjolnir user
++      a Matrix server admin.
++    </para>
++    <para>
++      Now invite the Mjolnir user to the management room.
++    </para>
++    <para>
++      It is recommended to use
++      <link xlink:href="https://github.com/matrix-org/pantalaimon">Pantalaimon</link>,
++      so your management room can be encrypted. This also applies if you
++      are looking to moderate an encrypted room.
++    </para>
++    <para>
++      To enable the Pantalaimon E2E Proxy for mjolnir, enable
++      <link linkend="opt-services.mjolnir.pantalaimon.enable">services.mjolnir.pantalaimon</link>.
++      This will autoconfigure a new Pantalaimon instance, which will
++      connect to the homeserver set in
++      <link linkend="opt-services.mjolnir.homeserverUrl">services.mjolnir.homeserverUrl</link>
++      and Mjolnir itself will be configured to connect to the new
++      Pantalaimon instance.
++    </para>
++    <programlisting>
+ {
+   services.mjolnir = {
+     enable = true;
+-    homeserverUrl = "https://matrix.domain.tld";
++    homeserverUrl = &quot;https://matrix.domain.tld&quot;;
+     pantalaimon = {
+        enable = true;
+-       username = "mjolnir";
+-       passwordFile = "/run/secrets/mjolnir-password";
++       username = &quot;mjolnir&quot;;
++       passwordFile = &quot;/run/secrets/mjolnir-password&quot;;
+     };
+     protectedRooms = [
+-      "https://matrix.to/#/!xxx:domain.tld"
++      &quot;https://matrix.to/#/!xxx:domain.tld&quot;
+     ];
+-    managementRoom = "!yyy:domain.tld";
++    managementRoom = &quot;!yyy:domain.tld&quot;;
+   };
+ }
+ </programlisting>
+- <section xml:id="module-services-mjolnir-setup-ems">
+-  <title>Element Matrix Services (EMS)</title>
+-  <para>
+-   If you are using a managed <link xlink:href="https://ems.element.io/">"Element Matrix Services (EMS)"</link>
+-   server, you will need to consent to the terms and conditions. Upon startup, an error
+-   log entry with a URL to the consent page will be generated.
+-  </para>
+- </section>
+- </section>
 -
-   <section xml:id="module-services-mailman-basic-usage">
-     <title>Basic usage with Postfix</title>
-     <para>
--      For a basic configuration with Postfix as the MTA, the following settings are suggested:
--      <programlisting>
-+      For a basic configuration with Postfix as the MTA, the following
-+      settings are suggested:
+- <section xml:id="module-services-mjolnir-matrix-synapse-antispam">
+-  <title>Synapse Antispam Module</title>
+-  <para>
+-   A Synapse module is also available to apply the same rulesets the bot
+-   uses across an entire homeserver.
+-  </para>
+-  <para>
+-   To use the Antispam Module, add <literal>matrix-synapse-plugins.matrix-synapse-mjolnir-antispam</literal>
+-   to the Synapse plugin list and enable the <literal>mjolnir.Module</literal> module.
+-  </para>
+-<programlisting>
++    <section xml:id="module-services-mjolnir-setup-ems">
++      <title>Element Matrix Services (EMS)</title>
++      <para>
++        If you are using a managed
++        <link xlink:href="https://ems.element.io/">&quot;Element Matrix
++        Services (EMS)&quot;</link> server, you will need to consent to
++        the terms and conditions. Upon startup, an error log entry with
++        a URL to the consent page will be generated.
++      </para>
++    </section>
++  </section>
++  <section xml:id="module-services-mjolnir-matrix-synapse-antispam">
++    <title>Synapse Antispam Module</title>
++    <para>
++      A Synapse module is also available to apply the same rulesets the
++      bot uses across an entire homeserver.
++    </para>
++    <para>
++      To use the Antispam Module, add
++      <literal>matrix-synapse-plugins.matrix-synapse-mjolnir-antispam</literal>
++      to the Synapse plugin list and enable the
++      <literal>mjolnir.Module</literal> module.
 +    </para>
 +    <programlisting>
- { config, ... }: {
-   services.postfix = {
-     enable = true;
--    relayDomains = ["hash:/var/lib/mailman/data/postfix_domains"];
--    sslCert = config.security.acme.certs."lists.example.org".directory + "/full.pem";
--    sslKey = config.security.acme.certs."lists.example.org".directory + "/key.pem";
-+    relayDomains = [&quot;hash:/var/lib/mailman/data/postfix_domains&quot;];
-+    sslCert = config.security.acme.certs.&quot;lists.example.org&quot;.directory + &quot;/full.pem&quot;;
-+    sslKey = config.security.acme.certs.&quot;lists.example.org&quot;.directory + &quot;/key.pem&quot;;
-     config = {
--      transport_maps = ["hash:/var/lib/mailman/data/postfix_lmtp"];
--      local_recipient_maps = ["hash:/var/lib/mailman/data/postfix_lmtp"];
-+      transport_maps = [&quot;hash:/var/lib/mailman/data/postfix_lmtp&quot;];
-+      local_recipient_maps = [&quot;hash:/var/lib/mailman/data/postfix_lmtp&quot;];
-     };
-   };
-   services.mailman = {
-     enable = true;
-     serve.enable = true;
-     hyperkitty.enable = true;
--    webHosts = ["lists.example.org"];
--    siteOwner = "mailman@example.org";
-+    webHosts = [&quot;lists.example.org&quot;];
-+    siteOwner = &quot;mailman@example.org&quot;;
-   };
--  services.nginx.virtualHosts."lists.example.org".enableACME = true;
-+  services.nginx.virtualHosts.&quot;lists.example.org&quot;.enableACME = true;
-   networking.firewall.allowedTCPPorts = [ 25 80 443 ];
- }
- </programlisting>
--    </para>
-     <para>
-       DNS records will also be required:
--      <itemizedlist>
--        <listitem><para><literal>AAAA</literal> and <literal>A</literal> records pointing to the host in question, in order for browsers to be able to discover the address of the web server;</para></listitem>
--        <listitem><para>An <literal>MX</literal> record pointing to a domain name at which the host is reachable, in order for other mail servers to be able to deliver emails to the mailing lists it hosts.</para></listitem>
--      </itemizedlist>
-     </para>
-+    <itemizedlist spacing="compact">
-+      <listitem>
-+        <para>
-+          <literal>AAAA</literal> and <literal>A</literal> records
-+          pointing to the host in question, in order for browsers to be
-+          able to discover the address of the web server;
-+        </para>
-+      </listitem>
-+      <listitem>
-+        <para>
-+          An <literal>MX</literal> record pointing to a domain name at
-+          which the host is reachable, in order for other mail servers
-+          to be able to deliver emails to the mailing lists it hosts.
-+        </para>
-+      </listitem>
-+    </itemizedlist>
-     <para>
--      After this has been done and appropriate DNS records have been
--      set up, the Postorius mailing list manager and the Hyperkitty
--      archive browser will be available at
--      https://lists.example.org/. Note that this setup is not
--      sufficient to deliver emails to most email providers nor to
--      avoid spam -- a number of additional measures for authenticating
--      incoming and outgoing mails, such as SPF, DMARC and DKIM are
--      necessary, but outside the scope of the Mailman module.
-+      After this has been done and appropriate DNS records have been set
-+      up, the Postorius mailing list manager and the Hyperkitty archive
-+      browser will be available at https://lists.example.org/. Note that
-+      this setup is not sufficient to deliver emails to most email
-+      providers nor to avoid spam -- a number of additional measures for
-+      authenticating incoming and outgoing mails, such as SPF, DMARC and
-+      DKIM are necessary, but outside the scope of the Mailman module.
-     </para>
-   </section>
-   <section xml:id="module-services-mailman-other-mtas">
-     <title>Using with other MTAs</title>
-     <para>
--      Mailman also supports other MTA, though with a little bit more configuration. For example, to use Mailman with Exim, you can use the following settings:
--      <programlisting>
-+      Mailman also supports other MTA, though with a little bit more
-+      configuration. For example, to use Mailman with Exim, you can use
-+      the following settings:
-+    </para>
-+    <programlisting>
- { config, ... }: {
-   services = {
-     mailman = {
-       enable = true;
--      siteOwner = "mailman@example.org";
-+      siteOwner = &quot;mailman@example.org&quot;;
-       enablePostfix = false;
-       settings.mta = {
--        incoming = "mailman.mta.exim4.LMTP";
--        outgoing = "mailman.mta.deliver.deliver";
--        lmtp_host = "localhost";
--        lmtp_port = "8024";
--        smtp_host = "localhost";
--        smtp_port = "25";
--        configuration = "python:mailman.config.exim4";
-+        incoming = &quot;mailman.mta.exim4.LMTP&quot;;
-+        outgoing = &quot;mailman.mta.deliver.deliver&quot;;
-+        lmtp_host = &quot;localhost&quot;;
-+        lmtp_port = &quot;8024&quot;;
-+        smtp_host = &quot;localhost&quot;;
-+        smtp_port = &quot;25&quot;;
-+        configuration = &quot;python:mailman.config.exim4&quot;;
-       };
-     };
-     exim = {
-@@ -87,12 +98,13 @@
+ {
+   services.matrix-synapse = {
+     plugins = with pkgs; [
+@@ -125,10 +137,10 @@
+             # to already be joined to the room - Mjolnir will not automatically join
+             # these rooms.
+             ban_lists:
+-              - "!roomid:example.org"
++              - &quot;!roomid:example.org&quot;
+     '';
    };
  }
  </programlisting>
--    </para>
-     <para>
--      The exim config needs some special additions to work with Mailman. Currently
--      NixOS can't manage Exim config with such granularity. Please refer to
--      <link xlink:href="https://mailman.readthedocs.io/en/latest/src/mailman/docs/mta.html">Mailman documentation</link>
--      for more info on configuring Mailman for working with Exim.
-+      The exim config needs some special additions to work with Mailman.
-+      Currently NixOS can't manage Exim config with such granularity.
-+      Please refer to
-+      <link xlink:href="https://mailman.readthedocs.io/en/latest/src/mailman/docs/mta.html">Mailman
-+      documentation</link> for more info on configuring Mailman for
-+      working with Exim.
-     </para>
-   </section>
+- </section>
++  </section>
  </chapter>
