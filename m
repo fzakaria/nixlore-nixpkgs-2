@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maestro: 1.18.2 -> 1.18.3
-Date: Wed, 04 Jan 2023 15:00:17 +0000
-Message-ID: <208975.merged.1672844417@nixpkgs.nixlore.dev>
-In-Reply-To: <208975@nixpkgs.nixlore.dev>
-References: <208975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress6_1: init at 6.1.1
+Date: Wed, 04 Jan 2023 15:04:19 +0000
+Message-ID: <209025.c1371042467@nixpkgs.nixlore.dev>
+In-Reply-To: <209025@nixpkgs.nixlore.dev>
+References: <209025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208975
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209025#issuecomment-1371042467
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92e9905a79bd87c9819d21ba56a6f9e8706e3e22.
+Result of `nixpkgs-review pr 209025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wordpress6_1
