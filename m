@@ -1,21 +1,28 @@
 From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
-Date: Wed, 04 Jan 2023 20:01:06 +0000
-Message-ID: <208939.c1371360040@nixpkgs.nixlore.dev>
-In-Reply-To: <208939@nixpkgs.nixlore.dev>
-References: <208939@nixpkgs.nixlore.dev>
+Date: Wed, 04 Jan 2023 20:03:02 +0000
+Message-ID: <208939.rc1061840298@nixpkgs.nixlore.dev>
+In-Reply-To: <208939.rc1061775236@nixpkgs.nixlore.dev>
+References: <208939@nixpkgs.nixlore.dev> <208939.rc1061775236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#issuecomment-1371360040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1061840298
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much, @fabaff and @risicle! :pray:
-I feel like I've already learned a lot from your reviews.
-I tried fixing the issues according to your feedback and have resolved the comments, that I've dealt with.
+> diff --git a/pkgs/development/python-modules/anyqt/default.nix b/pkgs/development/python-modules/anyqt/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "AnyQt" ];
+> +
+> +  meta = with lib; {
+> +    description = "A PyQt/PySide compatibility layer";
+> +    homepage = "https://anyqt.readthedocs.io";
+> +    changelog = "https://github.com/ales-erjavec/anyqt/releases/tag/${version}";
+> +    downloadPage = changelog;
 
-**Tests are still not enabled for all added packages**
-I've enabled checks/tests for `baycomp` and `serverfiles` without problems.
-The checks for `anyqt` and `qasync` fail due to some issues with pyqt5 modules and the tests for `opentsne` seem to require some archive that  I do not know how to pass.
+Thanks, but that didn't work. ofborg-eval is then running into issues since `maintainers` gets redefined.
+I've just removed the `downloadPage` attribute if it was just a copy of `changelog` since it is not strictly necessary.
