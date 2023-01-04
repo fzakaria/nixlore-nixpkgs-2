@@ -1,49 +1,44 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] haskellPackages.mkDerivation: use CC_FOR_BUILD if !stdenv.hasCC
-Date: Wed, 04 Jan 2023 14:32:16 +0000
-Message-ID: <209043.patch.ff2d74b3294f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] haskellPackages.mkDerivation: disable stripping in ghcjs cross set
+Date: Wed, 04 Jan 2023 14:32:17 +0000
+Message-ID: <209043.patch.066591a35960@nixpkgs.nixlore.dev>
 In-Reply-To: <209043@nixpkgs.nixlore.dev>
 References: <209043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209043/commits/ff2d74b3294f5c5488ddd1aad2d05fbeb045a7af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209043/commits/066591a35960ddb43652935423ceaacf90536ce8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, we would try to calculate the name of
-buildPackages.stdenv.cc and then just hope that it is in PATH somehow.
-This definitely doesn't work in all cases.
+This line may look odd, but we should not set ghc.isGhcjs if we are
+using the JavaScript backend. It is a normal cross backend and no
+special code is required to make it work, i.e. everything will be named
+as it would be normally. Additionally, passing --ghcjs to Cabal will
+make it do the wrong thing.
 
-The new approach is to add buildPackages.stdenv.cc to depsBuildBuild
-which also populates CC_FOR_BUILD which we can directly re-use.
+We need to, of course, stop strip from being thrown at the JS objects in
+both cases.
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/generic-builder.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index bf1f2c387ad9..a723e56c9e17 100644
+index a723e56c9e17..9bb64bd90298 100644
 --- a/pkgs/development/haskell-modules/generic-builder.nix
 +++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -171,7 +171,7 @@ let
-     # Pass the "wrong" C compiler rather than none at all so packages that just
-     # use the C preproccessor still work, see
-     # https://github.com/haskell/cabal/issues/6466 for details.
--    "--with-gcc=${(if stdenv.hasCC then stdenv else buildPackages.stdenv).cc.targetPrefix}cc"
-+    "--with-gcc=${if stdenv.hasCC then "$CC" else "$CC_FOR_BUILD"}"
-   ] ++ optionals stdenv.hasCC [
-     "--with-ld=${stdenv.cc.bintools.targetPrefix}ld"
-     "--with-ar=${stdenv.cc.bintools.targetPrefix}ar"
-@@ -246,7 +246,10 @@ let
-   allPkgconfigDepends = pkg-configDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
-                         optionals doCheck testPkgconfigDepends ++ optionals doBenchmark benchmarkPkgconfigDepends;
+@@ -11,7 +11,12 @@ let
+ in
  
--  depsBuildBuild = [ nativeGhc ];
-+  depsBuildBuild = [ nativeGhc ]
-+    # CC_FOR_BUILD may be necessary if we have no C preprocessor for the host
-+    # platform. See crossCabalFlags above for more details.
-+    ++ lib.optionals (!stdenv.hasCC) [ buildPackages.stdenv.cc ];
-   collectedToolDepends =
-     buildTools ++ libraryToolDepends ++ executableToolDepends ++
-     optionals doCheck testToolDepends ++
+ { pname
+-, dontStrip ? (ghc.isGhcjs or false)
++# Note that ghc.isGhcjs != stdenv.hostPlatform.isGhcjs.
++# ghc.isGhcjs implies that we are using ghcjs, a project separate from GHC.
++# (mere) stdenv.hostPlatform.isGhcjs means that we are using GHC's JavaScript
++# backend. The latter is a normal cross compilation backend and needs little
++# special accomodation.
++, dontStrip ? (ghc.isGhcjs or false || stdenv.hostPlatform.isGhcjs)
+ , version, revision ? null
+ , sha256 ? null
+ , src ? fetchurl { url = "mirror://hackage/${pname}-${version}.tar.gz"; inherit sha256; }
