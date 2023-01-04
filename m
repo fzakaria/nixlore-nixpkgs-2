@@ -1,29 +1,25 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
-Date: Wed, 04 Jan 2023 10:13:48 +0000
-Message-ID: <206934.rc1061326963@nixpkgs.nixlore.dev>
-In-Reply-To: <206934.rc1061322293@nixpkgs.nixlore.dev>
-References: <206934@nixpkgs.nixlore.dev> <206934.rc1061322293@nixpkgs.nixlore.dev>
+Subject: Re: transmission leaks memory
+Date: Wed, 04 Jan 2023 12:42:56 +0000
+Message-ID: <207047.c1370884037@nixpkgs.nixlore.dev>
+In-Reply-To: <207047@nixpkgs.nixlore.dev>
+References: <207047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206934#discussion_r1061326963
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207047#issuecomment-1370884037
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-> @@ -54,7 +54,7 @@ let
->        srcs.remote_java_tools_for_testing
->        srcs."coverage_output_generator-v2.6.zip"
->        srcs.build_bazel_rules_nodejs
-> -      srcs."android_tools_pkg-0.26.0.tar.gz"
-> +      srcs."android_tools_pkg-0.27.0.tar.gz"
->        srcs."zulu11.56.19-ca-jdk11.0.15-linux_x64.tar.gz"
+While yes, the issue you linked does link to memory leak fixes after transmission 3.00, the bug report was created by someone on Ubuntu, after the release of 22.04, so it's likely that the really bad memory leak they're hitting is actually the one caused by the Ubuntu downstream patch.
 
-You will need a fix above though (which I think is the reason why these archives where first introduced):
-
-```diff
--    urls = d.urls;
-+    urls = d.urls or [d.url];
+I've had this overlay (where unstable is `nixos-unstable-small`, as part of `super`, for reasons) :
 ```
+(self: super: {
+    transmission = (super.unstable.transmission.overrideAttrs (oA: {
+      patches = [];
+    })).override { openssl = super.unstable.openssl_legacy; };
+  }) ];
+```
+running for the last two weeks and transmission has been running fine again. Same as before 22.11, where we already were on transmission 3.00.
