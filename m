@@ -1,38 +1,38 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fvwm: drop unused imlib
-Date: Wed, 04 Jan 2023 09:13:32 +0000
-Message-ID: <208995.patch.e245f99133da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sawfish: drop unused imlib
+Date: Wed, 04 Jan 2023 09:13:33 +0000
+Message-ID: <208995.patch.8cf8dc233a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <208995@nixpkgs.nixlore.dev>
 References: <208995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208995/commits/e245f99133da5a24260a3ca90722bdffa493726b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208995/commits/8cf8dc233a3edeef8e33748cd9926bc0f5e4785b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/fvwm/3.nix | 2 --
+ pkgs/applications/window-managers/sawfish/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/fvwm/3.nix b/pkgs/applications/window-managers/fvwm/3.nix
-index 5c2cc999f45e..2e458c84f5f6 100644
---- a/pkgs/applications/window-managers/fvwm/3.nix
-+++ b/pkgs/applications/window-managers/fvwm/3.nix
-@@ -7,7 +7,6 @@
- , fontconfig
- , freetype
- , fribidi
+diff --git a/pkgs/applications/window-managers/sawfish/default.nix b/pkgs/applications/window-managers/sawfish/default.nix
+index ef001787a596..51f3b0012a40 100644
+--- a/pkgs/applications/window-managers/sawfish/default.nix
++++ b/pkgs/applications/window-managers/sawfish/default.nix
+@@ -5,7 +5,6 @@
+ , gdk-pixbuf-xlib
+ , gettext
+ , gtk2
 -, imlib
+ , libICE
  , libSM
- , libX11
- , libXcursor
-@@ -53,7 +52,6 @@ stdenv.mkDerivation (finalAttrs: {
-     fontconfig
-     freetype
-     fribidi
+ , libxcrypt
+@@ -42,7 +41,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gdk-pixbuf-xlib
+     gtk2
 -    imlib
+     libICE
      libSM
-     libX11
-     libXcursor
+     libxcrypt
