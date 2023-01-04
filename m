@@ -1,44 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbde: 20220121 -> 20221031
-Date: Wed, 04 Jan 2023 09:35:04 +0000
-Message-ID: <209003.patch.75f45721161a@nixpkgs.nixlore.dev>
-In-Reply-To: <209003@nixpkgs.nixlore.dev>
-References: <209003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysrs: init at 1.0.3
+Date: Wed, 04 Jan 2023 09:35:24 +0000
+Message-ID: <208610.rc1061291742@nixpkgs.nixlore.dev>
+In-Reply-To: <208610.patch.02071645ac9f@nixpkgs.nixlore.dev>
+References: <208610@nixpkgs.nixlore.dev> <208610.patch.02071645ac9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209003/commits/75f45721161ac52b1de1a4040271eb0eebc59f82
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208610#discussion_r1061291742
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbde/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/pysrs/default.nix b/pkgs/development/python-modules/pysrs/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    rm -v testd.py testSRS.py
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Python SRS (Sender Rewriting Scheme) library";
+> +    homepage = "https://pypi.org/project/pysrs/";
+> +    license = licenses.psfl;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/development/libraries/libbde/default.nix b/pkgs/development/libraries/libbde/default.nix
-index d6d1724ccabb..4bef9748701c 100644
---- a/pkgs/development/libraries/libbde/default.nix
-+++ b/pkgs/development/libraries/libbde/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libbde";
--  version = "20220121";
-+  version = "20221031";
- 
-   src = fetchurl {
-     url = "https://github.com/libyal/libbde/releases/download/${version}/${pname}-alpha-${version}.tar.gz";
--    sha256 = "sha256-dnSMuTm/nMiZ6t2rbhDqGpp/e9xt5Msz2In8eiuTjC8=";
-+    sha256 = "sha256-uMbwofboePCFWlxEOdRbZK7uZuj0MZC/qusWuu0Bm7g=";
-   };
- 
-   buildInputs = [ fuse ncurses python3 ];
-@@ -25,7 +25,5 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ eliasp ];
-     platforms = platforms.all;
--    # never built on aarch64-darwin since first introduction in nixpkgs
--    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+New packages need a maintainer (see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes).
