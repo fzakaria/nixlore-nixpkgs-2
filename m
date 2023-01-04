@@ -1,41 +1,54 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dynamips: 0.2.22 -> 0.2.23
-Date: Wed, 04 Jan 2023 22:48:04 +0000
-Message-ID: <209102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dynamips: 0.2.22 -> 0.2.23
+Date: Wed, 04 Jan 2023 22:48:05 +0000
+Message-ID: <209102.patch.7a5b362ea109@nixpkgs.nixlore.dev>
+In-Reply-To: <209102@nixpkgs.nixlore.dev>
+References: <209102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209102/commits/7a5b362ea10978a00dde812922388db2956dcb09
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/GNS3/dynamips/releases/tag/v0.2.23
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209102
-base-commit: 05968fc7e41177096305caa0b9360574367ce9fa
+ pkgs/applications/emulators/dynamips/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/emulators/dynamips/default.nix b/pkgs/applications/emulators/dynamips/default.nix
+index 9c7261f09301..80910700da93 100644
+--- a/pkgs/applications/emulators/dynamips/default.nix
++++ b/pkgs/applications/emulators/dynamips/default.nix
+@@ -4,17 +4,18 @@
+ , cmake
+ , libelf
+ , libpcap
++, nix-update-script
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dynamips";
+-  version = "0.2.22";
++  version = "0.2.23";
+ 
+   src = fetchFromGitHub {
+     owner = "GNS3";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fjjjdaxlw1k95kyq73fndn21qfhrm4cn79av0i4sn7anhg8m83f";
++    hash = "sha256-+h+WsZ/QrDd+dNrR6CJb2uMG+vbUvK8GTxFJZOxknL0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -22,6 +23,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DDYNAMIPS_CODE=stable" ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = with lib; {
+     inherit (src.meta) homepage;
+     description = "A Cisco router emulator";
