@@ -1,27 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: make `either` expose submodules
-Date: Wed, 04 Jan 2023 11:08:28 +0000
-Message-ID: <208227.rc1061372596@nixpkgs.nixlore.dev>
-In-Reply-To: <208227.rc1059156884@nixpkgs.nixlore.dev>
-References: <208227@nixpkgs.nixlore.dev> <208227.rc1059156884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afflib: 3.7.19 -> 3.7.20
+Date: Wed, 04 Jan 2023 11:09:18 +0000
+Message-ID: <208383.merged.1672830558@nixpkgs.nixlore.dev>
+In-Reply-To: <208383@nixpkgs.nixlore.dev>
+References: <208383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1061372596
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208383
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -869,9 +869,17 @@ rec {
-> [...]
-> -    if opt.type.getSubModules or null == null
-> +    builtins.addErrorContext ''
-> +      while evaluating the type of option `${showOption loc}`
-> +
-> +      ====================================
-> +      A possible cause for this error is that `${showOption loc}` has a recursively
-> +      defined type that does not use `types.recursive`.
-> +      ====================================
-
-I've added a test
+Merged into master as 0ec9304a200ef7672ed58761610418ff89e6680b.
