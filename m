@@ -1,30 +1,27 @@
-From: "bcardiff" <bcardiff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] souffle: add darwin support
-Date: Wed, 04 Jan 2023 18:18:02 +0000
-Message-ID: <208373.rc1061764340@nixpkgs.nixlore.dev>
-In-Reply-To: <208373.rc1061529163@nixpkgs.nixlore.dev>
-References: <208373@nixpkgs.nixlore.dev> <208373.rc1061529163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio_1: fix output references
+Date: Wed, 04 Jan 2023 18:19:12 +0000
+Message-ID: <208429.rc1061765337@nixpkgs.nixlore.dev>
+In-Reply-To: <208429.rc1061587825@nixpkgs.nixlore.dev>
+References: <208429@nixpkgs.nixlore.dev> <208429.rc1061587825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208373#discussion_r1061764340
-X-GitHub-Login: bcardiff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208429#discussion_r1061765337
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-> @@ -19,6 +19,17 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-wdTBSmyA2I+gaSV577NNKA2oY2fdVTGmvV7h15NY1tU=";
->    };
->  
-> +  patches = lib.optionals stdenv.isDarwin [ ./threads.patch ] ++ [
-> +    (fetchpatch {
-> +      name = "missing-override.patch";
-> +      url =
-> +        "https://github.com/souffle-lang/souffle/commit/da2d778f0cca94f206686546fa56b9ffc738ad75.patch";
+> diff --git a/pkgs/development/libraries/opencolorio/1.x.nix b/pkgs/development/libraries/opencolorio/1.x.nix
+> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    postInstall = ''
+> -    mkdir -p $bin/bin; mv $out/bin $bin/
+> +    moveToOutput bin "$bin"
+> +    moveToOutput cmake "$dev"
+> +    moveToOutput OpenColorIOConfig.cmake "$dev"
+> +
+> +    substituteInPlace "$dev/cmake/OpenColorIO-release.cmake" \
+> +      --replace "$out/bin" "$bin/bin"
 
-Done. It was nixfmt choice to put in a different line. I only kept the nixfmt suggestions for the additions since there were a lots of changes in this file if I go along with it.
-
-Eitherway, lines merged. I'm not 100% the conventions here. It's my first PR to nixpkgs.
-
-Thanks for the review.
+Did you _try_ this? Doesn't seem to me like it will work, `substituteInPlace` not being able to find `OpenColorIO-release.cmake`. Note there are a number of cmake files in the `cmake` subdir, only `cmake/OpenColorIO-release.cmake` needing substitutions.
