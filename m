@@ -1,15 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peroxide: init at 0.5.0
-Date: Tue, 03 Jan 2023 22:06:25 +0000
-Message-ID: <181013.c1370272980@nixpkgs.nixlore.dev>
-In-Reply-To: <181013@nixpkgs.nixlore.dev>
-References: <181013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zeek: 4.2.2 -> 5.1.2
+Date: Wed, 04 Jan 2023 09:48:47 +0000
+Message-ID: <180653.c1370703312@nixpkgs.nixlore.dev>
+In-Reply-To: <180653@nixpkgs.nixlore.dev>
+References: <180653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181013#issuecomment-1370272980
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180653#issuecomment-1370703312
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, done.  I wasn't sure what to put for a commit message that adds a module.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1657
