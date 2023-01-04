@@ -1,20 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modprobe: add boot.initrd.extraModprobeConfig option
-Date: Mon, 02 Jan 2023 15:36:22 +0000
-Message-ID: <145013.c1369041575@nixpkgs.nixlore.dev>
-In-Reply-To: <145013@nixpkgs.nixlore.dev>
-References: <145013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: Suppress deprecation warnings on darwin
+Date: Wed, 04 Jan 2023 00:46:06 +0000
+Message-ID: <144623.closed.1672793166@nixpkgs.nixlore.dev>
+In-Reply-To: <144623@nixpkgs.nixlore.dev>
+References: <144623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/145013#issuecomment-1369041575
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144623
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Peter Marreck ***@***.***> writes:
-> Where the heck should I put my zfs configuration so that it applies as soon as possible and persists all the way to me being logged in, but without messing anything else up? `boot.extraModprobeConfig`? `boot.initrd.extraModprobeConfig`? `boot.kernelParams`? Or somewhere else? I'm talking about tunables like `zfs_arc_max`, `zfs.l2arc_mfuonly`, `l2arc_write_max`, `l2arc_headroom` etc.? (I'm aware that if they're in `kernelParams` they need to be prefixed with `zfs.` and if in `extraModprobeConfig` they need to be in a list of arguments after `options zfs ...`.)
-
-I use `boot.extraModprobeConfig`.
--- 
-Cordialement, David
+Closed without merging.
