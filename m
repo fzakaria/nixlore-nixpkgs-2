@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] or-tools: add darwin support
-Date: Wed, 04 Jan 2023 15:50:40 +0000
-Message-ID: <201136.r1236097967@nixpkgs.nixlore.dev>
-In-Reply-To: <201136@nixpkgs.nixlore.dev>
-References: <201136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clini: init at 0.1.0
+Date: Wed, 04 Jan 2023 23:12:12 +0000
+Message-ID: <201378.reopened.1672873932@nixpkgs.nixlore.dev>
+In-Reply-To: <201378@nixpkgs.nixlore.dev>
+References: <201378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201136#pullrequestreview-1236097967
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201378
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Build passes on macOS 13.1, both aarch64-darwin and x86_64-darwin (via Rosetta).
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Reopened.
