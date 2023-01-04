@@ -1,21 +1,42 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic.htop: fix build
-Date: Wed, 04 Jan 2023 23:20:58 +0000
-Message-ID: <209111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic.htop: fix build
+Date: Wed, 04 Jan 2023 23:20:59 +0000
+Message-ID: <209111.patch.ab5a0dbfe94e@nixpkgs.nixlore.dev>
+In-Reply-To: <209111@nixpkgs.nixlore.dev>
+References: <209111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209111/commits/ab5a0dbfe94e0eeca60e3d510968ba78175af5de
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-
-maintainers: @rbvermaa @relrod @SuperSandro2000
-build log on x86_64 NixOS: https://gist.github.com/31f7af603abb5c68a7c5c964d57641d3
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209111
-base-commit: 05968fc7e41177096305caa0b9360574367ce9fa
+ pkgs/tools/system/htop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+index 7e1d64942d57..e3dca89c4646 100644
+--- a/pkgs/tools/system/htop/default.nix
++++ b/pkgs/tools/system/htop/default.nix
+@@ -2,7 +2,8 @@
+ , ncurses
+ , IOKit
+ , sensorsSupport ? stdenv.isLinux, lm_sensors
+-, systemdSupport ? stdenv.isLinux, systemd
++, systemdSupport ? stdenv.isLinux && !stdenv.hostPlatform.isStatic
++, systemd
+ }:
+ 
+ assert systemdSupport -> stdenv.isLinux;
+@@ -33,8 +34,7 @@ stdenv.mkDerivation rec {
+   postFixup =
+     let
+       optionalPatch = pred: so: lib.optionalString pred "patchelf --add-needed ${so} $out/bin/htop";
+-    in
+-    ''
++    in lib.optionalString (!stdenv.hostPlatform.isStatic) ''
+       ${optionalPatch sensorsSupport "${lm_sensors}/lib/libsensors.so"}
+       ${optionalPatch systemdSupport "${systemd}/lib/libsystemd.so"}
+     '';
