@@ -1,15 +1,32 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Merge release-22.11 into staging-next-22.11
-Date: Wed, 04 Jan 2023 17:30:24 +0000
-Message-ID: <209067.patch.d7af5ed84b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] nixos/grafana: add Admin to valid auto_assign_org_role values
+Date: Wed, 04 Jan 2023 17:30:25 +0000
+Message-ID: <209067.patch.cec22c7a99e4@nixpkgs.nixlore.dev>
 In-Reply-To: <209067@nixpkgs.nixlore.dev>
 References: <209067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/d7af5ed84b8d424c31df8ed9e1f0741dddd2b6c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209067/commits/cec22c7a99e418f4dedb4587e81493d914eaed72
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d7af5ed84b8d424c31df8ed9e1f0741dddd2b6c9 is a merge and has no patch of its own.]
+(cherry picked from commit ef90ce7093f36a74523afbbf3714a466aa59bb79)
+---
+ nixos/modules/services/monitoring/grafana.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 9b3068796d8e..32fbb2b067e0 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -555,7 +555,7 @@ in {
+             auto_assign_org_role = mkOption {
+               description = lib.mdDoc "Default role new users will be auto assigned.";
+               default = "Viewer";
+-              type = types.enum ["Viewer" "Editor"];
++              type = types.enum ["Viewer" "Editor" "Admin"];
+             };
+           };
+ 
