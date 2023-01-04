@@ -1,21 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] busybox: 1.35.0 -> 1.36.0
-Date: Wed, 04 Jan 2023 22:58:21 +0000
-Message-ID: <209106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] busybox: 1.35.0 -> 1.36.0
+Date: Wed, 04 Jan 2023 22:58:22 +0000
+Message-ID: <209106.patch.976970b2bb5c@nixpkgs.nixlore.dev>
+In-Reply-To: <209106@nixpkgs.nixlore.dev>
+References: <209106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209106/commits/976970b2bb5c4be7e271c453b8ad12d39c5af0b3
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release announcement on busybox homepage: https://busybox.net/
-
-  Changes:
-<pre>
+Changes:
+```
 Aaro Koskinen:
       devmem: add 128-bit width
 
@@ -195,32 +193,41 @@ Xiaoming Ni (4):
       loop: refactor: extract subfunction get_next_free_loop()
       loop: simplify code of LOOP_SET_FD failure
       loop: refactor: extract subfunction set_loopdev_params()
-</pre>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-No new failures on the 144 dependents that I have built.
-
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209106
-base-commit: e60ddddbbbf50b3f2a45d40001c1bb2ab0df204d
+ pkgs/os-specific/linux/busybox/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index 3feb590eb5d6..8a510a4d0c5d 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -50,14 +50,14 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "busybox";
+-  version = "1.35.0";
++  version = "1.36.0";
+ 
+   # Note to whoever is updating busybox: please verify that:
+   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
+   # still builds after the update.
+   src = fetchurl {
+     url = "https://busybox.net/downloads/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-+u6yRMNaNIozT0pZ5EYm7ocPsHtohNaMEK6LwZ+DppQ=";
++    sha256 = "sha256-VCdQyK98smMOIBeAtPmfPczusG9QW0eexoJBweavYaU=";
+   };
+ 
+   hardeningDisable = [ "format" "pie" ]
+@@ -75,11 +75,6 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/aports/plain/main/busybox/0002-nslookup-sanitize-all-printed-strings-with-printable.patch?id=ed92963eb55bbc8d938097b9ccb3e221a94653f4";
+       sha256 = "sha256-vl1wPbsHtXY9naajjnTicQ7Uj3N+EQ8pRNnrdsiow+w=";
+     })
+-    (fetchurl {
+-      name = "CVE-2022-30065.patch";
+-      url = "https://git.alpinelinux.org/aports/plain/main/busybox/CVE-2022-30065.patch?id=4ffd996b3f8298c7dd424b912c245864c816e354";
+-      sha256 = "sha256-+WSYxI6eF8S0tya/S62f9Nc6jVMnHO0q1OyM69GlNTY=";
+-    })
+   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
+ 
+   separateDebugInfo = true;
