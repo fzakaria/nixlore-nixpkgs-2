@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] sbcl: cleanup old versions
-Date: Wed, 04 Jan 2023 11:10:52 +0000
-Message-ID: <203659.c1370790348@nixpkgs.nixlore.dev>
-In-Reply-To: <203659@nixpkgs.nixlore.dev>
-References: <203659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: init at 4.1.1
+Date: Thu, 05 Jan 2023 21:39:51 +0000
+Message-ID: <204031.c1372810407@nixpkgs.nixlore.dev>
+In-Reply-To: <204031@nixpkgs.nixlore.dev>
+References: <204031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203659#issuecomment-1370790348
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204031#issuecomment-1372810407
+X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops sorry didn't get around to checking if we have a working stumpwm afterwards… and then GitHub decided to drop obsolete checks completely
+Webcord released another update to [4.1.1](https://github.com/SpacingBat3/WebCord/releases/tag/v4.1.1), which could maybe be integrated directly before this gets merged
