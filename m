@@ -1,35 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.factory_boy: Disable failing tests
-Date: Thu, 05 Jan 2023 15:15:35 +0000
-Message-ID: <209180.patch.a9125ee26186@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.autobahn: Stop testing with eth-abi
+Date: Thu, 05 Jan 2023 15:15:36 +0000
+Message-ID: <209180.patch.f986c13814dc@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/a9125ee26186fd91eee791284ee24ceba17e3aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/f986c13814dc75dd6918d4fece378ca0d1dd69cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with latest flask-sqlalchemy.
+The dependency chain is broken on every bump and causes a major hassle
+that is just not worth it.
 ---
- pkgs/development/python-modules/factory_boy/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/autobahn/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/factory_boy/default.nix b/pkgs/development/python-modules/factory_boy/default.nix
-index 407083e4f691..e3168c863bce 100644
---- a/pkgs/development/python-modules/factory_boy/default.nix
-+++ b/pkgs/development/python-modules/factory_boy/default.nix
-@@ -39,6 +39,11 @@ buildPythonPackage rec {
-     "MongoEngineTestCase"
-   ];
- 
-+  disabledTestPaths = [
-+    # incompatible with latest flask-sqlalchemy
-+    "examples/flask_alchemy/test_demoapp.py"
-+  ];
-+
-   pythonImportsCheck = [
-     "factory"
-   ];
+diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+index c18d3b2bb84f..11bcb603f909 100644
+--- a/pkgs/development/python-modules/autobahn/default.nix
++++ b/pkgs/development/python-modules/autobahn/default.nix
+@@ -83,8 +83,6 @@ buildPythonPackage rec {
+     mock
+     pytest-asyncio
+     pytestCheckHook
+-    # FIXME: remove the following dependencies when web3 gets added
+-    eth-account
+   ] ++ passthru.optional-dependencies.scram
+   ++ passthru.optional-dependencies.serialization
+   ++ passthru.optional-dependencies.xbr;
