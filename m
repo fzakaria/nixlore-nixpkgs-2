@@ -1,60 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.pylint: 2.15.5 -> 2.15.9
-Date: Thu, 05 Jan 2023 15:15:55 +0000
-Message-ID: <209180.patch.5f65eb06cc64@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.simpy: Pass py into checkInputs
+Date: Thu, 05 Jan 2023 15:15:56 +0000
+Message-ID: <209180.patch.abbc2c7810ad@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/5f65eb06cc642e90cdc942dc6a22fbaa31a855d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/abbc2c7810ad587726a577459006452a0f4babf9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/PyCQA/pylint/releases/tag/v2.15.6
-https://github.com/PyCQA/pylint/releases/tag/v2.15.7
-https://github.com/PyCQA/pylint/releases/tag/v2.15.8
-https://github.com/PyCQA/pylint/releases/tag/v2.15.9
+and reformat
 ---
- pkgs/development/python-modules/pylint/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/simpy/default.nix          | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index a8a0229f8621..60204d70ca64 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -16,6 +16,7 @@
- , tomlkit
- , typing-extensions
- , gitpython
+diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
+index ff139523e1f4..6d805c68a850 100644
+--- a/pkgs/development/python-modules/simpy/default.nix
++++ b/pkgs/development/python-modules/simpy/default.nix
+@@ -1,9 +1,16 @@
+-{ buildPythonPackage, fetchPypi, isPy27, lib, setuptools, setuptools-scm
++{ buildPythonPackage
++, fetchPypi
++, isPy27
++, lib
++, setuptools
++, setuptools-scm
 +, py
- , pytest-timeout
- , pytest-xdist
- , pytestCheckHook
-@@ -23,7 +24,7 @@
+ , pytestCheckHook }:
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.15.5";
-+  version = "2.15.9";
-   format = "pyproject";
+   pname = "simpy";
+   version = "4.0.1";
++  format = "setuptools";
  
-   disabled = pythonOlder "3.7.2";
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-dchzwMaUhHB1TqcaMZO9tCZ4KA5I1T+tdkGOxikm5AY=";
-+    hash = "sha256-T+om5rrG0Gjyr05L5X4j82/S11Q7JBUDNOm4gVEQ494=";
+   disabled = isPy27;
+ 
+@@ -12,11 +19,18 @@ buildPythonPackage rec {
+     sha256 = "b36542e2faab612f861c5ef4da17220ac1553f5892b3583c67281dbe4faad404";
    };
  
-   patches = [
-@@ -75,6 +76,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     gitpython
-     # https://github.com/PyCQA/pylint/blob/main/requirements_test_min.txt
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
+ 
+-  propagatedBuildInputs = [ setuptools ];
++  propagatedBuildInputs = [
++    setuptools
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
 +    py
-     pytest-timeout
-     pytest-xdist
-     pytestCheckHook
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://simpy.readthedocs.io/en/${version}/";
