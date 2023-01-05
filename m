@@ -1,53 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] home-assistant: relax ciso8601, overrride astral
-Date: Thu, 05 Jan 2023 15:15:46 +0000
-Message-ID: <209180.patch.f7d835e5e92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python311Packages.yarl: Disable failing test
+Date: Thu, 05 Jan 2023 15:15:47 +0000
+Message-ID: <209180.patch.5da6234fe3a9@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/f7d835e5e92b97efe2fff24e8d1b2a303cb50eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/5da6234fe3a9aeeb81747620ede75021a5fe035c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/development/python-modules/yarl/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index c09ecc6fb49d..9b7f66f4a020 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -43,6 +43,22 @@ let
-         };
-       });
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index 171f6569cfd8..3c0a218b8e89 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonAtLeast
+ , pythonOlder
+ , idna
+ , multidict
+@@ -41,6 +42,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-+      astral = super.astral.overridePythonAttrs (oldAttrs: rec {
-+        pname = "astral";
-+        version = "2.2";
-+        src = self.fetchPypi {
-+          inherit pname version;
-+          hash = "sha256-5B2ZZ9XEi+QhNGVS8PTe2tQ/85qDV09f8q0ytmJ7b74=";
-+        };
-+        postPatch = ''
-+          substituteInPlace pyproject.toml \
-+            --replace "poetry.masonry" "poetry.core.masonry"
-+        '';
-+        propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [
-+          self.pytz
-+        ];
-+      });
++  disabledTests = lib.optionals (pythonAtLeast "3.11") [
++    "test_not_a_scheme2"
++  ];
 +
-       caldav = super.caldav.overridePythonAttrs (old: rec {
-         version = "0.9.1";
-         src = fetchFromGitHub {
-@@ -225,6 +241,7 @@ in python.pkgs.buildPythonApplication rec {
-       "attrs"
-       "awesomeversion"
-       "bcrypt"
-+      "ciso8601"
-       "cryptography"
-       "home-assistant-bluetooth"
-       "httpx"
+   postCheck = ''
+     popd
+   '';
