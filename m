@@ -1,15 +1,17 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.htop: fix build
-Date: Thu, 05 Jan 2023 01:56:41 +0000
-Message-ID: <209111.c1371650509@nixpkgs.nixlore.dev>
-In-Reply-To: <209111@nixpkgs.nixlore.dev>
-References: <209111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [22.11] doc: markdown transition fixes
+Date: Thu, 05 Jan 2023 02:03:56 +0000
+Message-ID: <209125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209111#issuecomment-1371650509
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209125
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough. Here is asciinema, fwiw: https://asciinema.org/a/dBt7RALg1QZoHRq1juc1bvG3B
+manual backport of #208407
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209125
+base-commit: 6821c47aa706a446c1771dd14ce90636ae70ea1d
