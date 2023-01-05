@@ -1,19 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: add aarch64-darwin and x86_64-darwin to platforms
-Date: Thu, 05 Jan 2023 21:00:31 +0000
-Message-ID: <209197.r1238041144@nixpkgs.nixlore.dev>
-In-Reply-To: <209197@nixpkgs.nixlore.dev>
-References: <209197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bless: 0.2.4 -> 0.2.5
+Date: Thu, 05 Jan 2023 21:02:08 +0000
+Message-ID: <209208.c1372747948@nixpkgs.nixlore.dev>
+In-Reply-To: <209208@nixpkgs.nixlore.dev>
+References: <209208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209197#pullrequestreview-1238041144
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209208#issuecomment-1372747948
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 209208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think this package can be built from source on macOS: #209224
+  2 packages built:
 
-Meanwhile, it looks good to add a qbittorrent-bin on macOS. The main reason is that Qt 6 on macOS is in a very immature state (no support for qmake in sandbox, for example), so qBittorrent might not build on darwin after the transition to Qt 6.
+- python310Packages.bless
+- python39Packages.bless
