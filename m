@@ -1,12 +1,12 @@
 From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] steamtinkerlaunch: init at 11.11
-Date: Thu, 05 Jan 2023 22:25:40 +0000
-Message-ID: <209235.r1238126357@nixpkgs.nixlore.dev>
-In-Reply-To: <209235@nixpkgs.nixlore.dev>
-References: <209235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] wordpressPackages.plugins.hkdev-maintenance-mode: init at 2.2.6
+Date: Thu, 05 Jan 2023 22:26:28 +0000
+Message-ID: <209234.r1238127028@nixpkgs.nixlore.dev>
+In-Reply-To: <209234@nixpkgs.nixlore.dev>
+References: <209234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209235#pullrequestreview-1238126357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209234#pullrequestreview-1238127028
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
