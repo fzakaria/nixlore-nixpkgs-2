@@ -1,36 +1,15 @@
-From: "John Rinehart" <johnrichardrinehart@gmail.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chore: recycle pname and version
-Date: Thu, 05 Jan 2023 14:32:29 +0000
-Message-ID: <209174.patch.6fa7b407393f@nixpkgs.nixlore.dev>
-In-Reply-To: <209174@nixpkgs.nixlore.dev>
-References: <209174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.14.0 -> 1.14.1
+Date: Thu, 05 Jan 2023 14:34:14 +0000
+Message-ID: <209161.c1372296559@nixpkgs.nixlore.dev>
+In-Reply-To: <209161@nixpkgs.nixlore.dev>
+References: <209161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209174/commits/6fa7b407393fb2f909e759eb53a097a72711db0f
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209161#issuecomment-1372296559
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 219d090ed5b1..1f84bb88c3a0 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -914,11 +914,11 @@ let
-     };
-   };
- 
--  AppSqitch = buildPerlModule {
-+  AppSqitch = buildPerlModule rec {
-     version = "1.3.1";
-     pname = "App-Sqitch";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.3.1.tar.gz";
-+      url = "mirror://cpan/authors/id/D/DW/DWHEELER/${pname}-v${version}.tar.gz";
-       hash = "sha256-9edo0pjNQEfuKuQjGXgujCzaMSc3vL2/r1gL1H7+i5Q=";
-     };
-     buildInputs = [ CaptureTiny TestDeep TestDir TestException TestFile TestFileContents TestMockModule TestMockObject TestNoWarnings TestWarn ];
+Duplicate of https://github.com/NixOS/nixpkgs/pull/208909
