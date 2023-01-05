@@ -1,22 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix on aarch64-linux by using GCC 11 and passing `-lgcc`
-Date: Thu, 05 Jan 2023 13:56:00 +0000
-Message-ID: <209113.rc1062499446@nixpkgs.nixlore.dev>
-In-Reply-To: <209113.rc1062468430@nixpkgs.nixlore.dev>
-References: <209113@nixpkgs.nixlore.dev> <209113.rc1062468430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: Name initrd-secrets by system, not by initrd
+Date: Thu, 05 Jan 2023 13:56:28 +0000
+Message-ID: <209156.rc1062499887@nixpkgs.nixlore.dev>
+In-Reply-To: <209156.rc1062484948@nixpkgs.nixlore.dev>
+References: <209156@nixpkgs.nixlore.dev> <209156.rc1062484948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209113#discussion_r1062499446
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156#discussion_r1062499887
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-> @@ -1,6 +1,8 @@
->  cargoSetupPostUnpackHook() {
->      echo "Executing cargoSetupPostUnpackHook"
+> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+> @@ -450,7 +450,8 @@ sub addEntry {
 >  
-> +    export NIX_LDFLAGS+=" @aarch64LinuxGccWorkaround@"
+>      # Include second initrd with secrets
+>      if (-e -x "$path/append-initrd-secrets") {
+> -        my $initrdName = basename($initrd);
+> +        # Name the initrd secrets after the system from which they're derived.
+> +        my $initrdName = basename(Cwd::abs_path("$path"));
 
-Background is provided both in the commit message + where this substitution is defined. I'm not sure if adding a duplicate comment is worthwhile?
+Good point, I'm updating this.
