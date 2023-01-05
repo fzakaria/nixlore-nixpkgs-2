@@ -1,55 +1,39 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {libsForQt5.kpmcore,partition-manager}: * -> 22.12.1
-Date: Thu, 05 Jan 2023 22:52:52 +0000
-Message-ID: <209243.patch.f41534c7d00a@nixpkgs.nixlore.dev>
-In-Reply-To: <209243@nixpkgs.nixlore.dev>
-References: <209243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lemmy-help: 0.10.0 -> 0.11.0
+Date: Thu, 05 Jan 2023 23:05:02 +0000
+Message-ID: <209244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209243/commits/f41534c7d00a90e05008ca71863b24b53b7dd40c
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209244
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kpmcore/default.nix | 4 ++--
- pkgs/tools/misc/partition-manager/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/kpmcore/default.nix b/pkgs/development/libraries/kpmcore/default.nix
-index 0145bcf20c5c..d5e72109ba88 100644
---- a/pkgs/development/libraries/kpmcore/default.nix
-+++ b/pkgs/development/libraries/kpmcore/default.nix
-@@ -6,11 +6,11 @@
- stdenv.mkDerivation rec {
-   pname = "kpmcore";
-   # NOTE: When changing this version, also change the version of `partition-manager`.
--  version = "22.08.0";
-+  version = "22.12.1";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/release-service/${version}/src/${pname}-${version}.tar.xz";
--    hash = "sha256-Ws20hKX2iDdke5yBBKXukVUD4OnLf1OmwlhW+jUXL24=";
-+    hash = "sha256-ZJ179jHCLEB0kFMWfCe+U6c7k7yZ3MztwqAcUd25t40=";
-   };
- 
-   patches = [
-diff --git a/pkgs/tools/misc/partition-manager/default.nix b/pkgs/tools/misc/partition-manager/default.nix
-index e4691100da08..0d566eb11b2f 100644
---- a/pkgs/tools/misc/partition-manager/default.nix
-+++ b/pkgs/tools/misc/partition-manager/default.nix
-@@ -41,11 +41,11 @@ let
- in mkDerivation rec {
-   pname = "partitionmanager";
-   # NOTE: When changing this version, also change the version of `kpmcore`.
--  version = "22.04.3";
-+  version = "22.12.1";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/release-service/${version}/src/${pname}-${version}.tar.xz";
--    hash = "sha256-wt5iQC8Ok6Ey4JJEipz8rk5UxS8kCKRmQZnQAm0WhOg=";
-+    hash = "sha256-8uI7rWkjUALZAdciGwOpmjVzGDffwM86BI9B3S0eSho=";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209244
+base-commit: 2e8c329393e70a5b99297cf717c1a0aab26df6a6
