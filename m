@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.zope.testing: 4.10 -> 5.0.1
-Date: Thu, 05 Jan 2023 15:15:16 +0000
-Message-ID: <209180.patch.2f18aa4de898@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.zope.testrunner: 5.5.1 -> 5.6
+Date: Thu, 05 Jan 2023 15:15:17 +0000
+Message-ID: <209180.patch.25198fdf61e2@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/2f18aa4de898b894f6fbad9223a4d97b86f0b7b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/25198fdf61e2db06b512b8e7f6854f5049aa6c01
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zope_testing/default.nix | 4 ++--
+ pkgs/development/python-modules/zope_testrunner/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_testing/default.nix b/pkgs/development/python-modules/zope_testing/default.nix
-index f8ea4e83b15c..773209adcdf4 100644
---- a/pkgs/development/python-modules/zope_testing/default.nix
-+++ b/pkgs/development/python-modules/zope_testing/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/zope_testrunner/default.nix b/pkgs/development/python-modules/zope_testrunner/default.nix
+index 1b838354c4cf..a1f85a9d0f36 100644
+--- a/pkgs/development/python-modules/zope_testrunner/default.nix
++++ b/pkgs/development/python-modules/zope_testrunner/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "zope.testing";
--  version = "4.10";
-+  version = "5.0.1";
+   pname = "zope.testrunner";
+-  version = "5.5.1";
++  version = "5.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-O25ZBsrd0UjCP+lY5qrj+tyKCKilP3R9l5HC2BNe5W4=";
-+    sha256 = "sha256-6HzQ2NZmVzza8TOBare5vuyAGmSoZZXBnLX+mS7z1kk=";
+-    sha256 = "sha256-ahDTg1RZ7tO8hDHyGq9gS8dU/4OSopeXzSDlqUHBQ74=";
++    sha256 = "sha256-1r1y9E6jLKpBW5bP4UFSsnhjF67xzW9IqCe2Le8Fj9Q=";
    };
  
-   doCheck = !isPyPy;
+   propagatedBuildInputs = [ zope_interface zope_exceptions zope_testing six ];
