@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.34.1 -> 1.34.2
-Date: Thu, 05 Jan 2023 12:15:06 +0000
-Message-ID: <209151.c1372143056@nixpkgs.nixlore.dev>
-In-Reply-To: <209151@nixpkgs.nixlore.dev>
-References: <209151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fuse: split outputs and clean up
+Date: Thu, 05 Jan 2023 12:16:20 +0000
+Message-ID: <209128.rc1062410715@nixpkgs.nixlore.dev>
+In-Reply-To: <209128.patch.32ddebd1e382@nixpkgs.nixlore.dev>
+References: <209128@nixpkgs.nixlore.dev> <209128.patch.32ddebd1e382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209151#issuecomment-1372143056
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128#discussion_r1062410715
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
+> @@ -43,34 +43,34 @@ in stdenv.mkDerivation rec {
+> [...]
+> +  outputs = [ "bin" "out" "dev" "man" ] ++ lib.optional isFuse3 "common";
+>  
+>    mesonFlags = lib.optionals isFuse3 [
+>      "-Dudevrulesdir=/udev/rules.d"
+>      "-Duseroot=false"
+> +    # `fuserconf_path` is pinned to `/etc/fuse.conf` in `./fuse3-install.patch`,
+> +    # we are free to modify this option now.
+> +    "-Dsysconfdir=${placeholder "common"}/etc"
 
-  1 package built:
-
-- tailscale
+shouldn't this be guarded with `isFuse3`
