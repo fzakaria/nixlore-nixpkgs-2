@@ -1,41 +1,135 @@
-From: "Kukkerem" <Kukkerem@users.noreply.github.com>
+From: "Zoltan Szabo" <kukkerem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wavebox: 4.11.3 -> 10.108.19-2
-Date: Thu, 05 Jan 2023 08:22:28 +0000
-Message-ID: <209140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wavebox: 4.11.3 -> 10.108.19-2
+Date: Thu, 05 Jan 2023 08:22:29 +0000
+Message-ID: <209140.patch.1f0a0ea3abbc@nixpkgs.nixlore.dev>
+In-Reply-To: <209140@nixpkgs.nixlore.dev>
+References: <209140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209140/commits/1f0a0ea3abbcc80f69fdc984889020d9e49cc162
 X-GitHub-Login: Kukkerem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Wavebox to [the latest version](https://github.com/wavebox/waveboxapp/releases/tag/v10.108.19-stable)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209140
-base-commit: 17b0cf40e3ce85207d180d792cddc4a37125db36
+ .../instant-messengers/wavebox/default.nix    | 64 +++++++++++++------
+ 1 file changed, 43 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+index cf6410def0d1..fc447677e9f2 100644
+--- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+@@ -1,14 +1,26 @@
+-{ alsa-lib, autoPatchelfHook, fetchurl, gtk3, libnotify
+-, makeDesktopItem, makeWrapper, nss, lib, stdenv, udev, xdg-utils
++{ alsa-lib
++, autoPatchelfHook
++, fetchurl
++, gtk3
++, gtk4
++, libnotify
++, makeDesktopItem
++, makeWrapper
++, mesa
++, nss
++, lib
++, libdrm
++, qt5
++, stdenv
++, udev
++, xdg-utils
+ , xorg
+ }:
+ 
+ with lib;
+ 
+ let
+-  bits = "x86_64";
+-
+-  version = "4.11.3";
++  version = "10.108.19-2";
+ 
+   desktopItem = makeDesktopItem rec {
+     name = "Wavebox";
+@@ -16,46 +28,56 @@ let
+     icon = "wavebox";
+     desktopName = name;
+     genericName = name;
+-    categories = [ "Network" ];
++    categories = [ "Network" "WebBrowser" ];
+   };
+ 
+-  tarball = "Wavebox_${replaceStrings ["."] ["_"] (toString version)}_linux_${bits}.tar.gz";
++  tarball = "Wavebox_${version}.tar.gz";
+ 
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   pname = "wavebox";
+   inherit version;
+   src = fetchurl {
+-    url = "https://github.com/wavebox/waveboxapp/releases/download/v${version}/${tarball}";
+-    sha256 = "0z04071lq9bfyrlg034fmvd4346swgfhxbmsnl12m7c2m2b9z784";
++    url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
++    sha256 = "sha256-VI2/qhD5EK3e00lexcsGXt72Vm6ncVNqMkUmGbDATWc=";
+   };
+ 
+   # don't remove runtime deps
+   dontPatchELF = true;
+ 
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper qt5.wrapQtAppsHook ];
+ 
+   buildInputs = with xorg; [
+-    libXdmcp libXScrnSaver libXtst
++    libXdmcp
++    libXScrnSaver
++    libXtst
++    libxshmfence
++    libXdamage
+   ] ++ [
+-    alsa-lib gtk3 nss
++    alsa-lib
++    gtk3
++    nss
++    libdrm
++    mesa
++    gtk4
++    qt5.qtbase
+   ];
+ 
+-  runtimeDependencies = [ (getLib udev) libnotify ];
++  runtimeDependencies = [ (getLib udev) libnotify gtk4 ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin $out/opt/wavebox
+     cp -r * $out/opt/wavebox
+ 
+     # provide desktop item and icon
+-    mkdir -p $out/share/applications $out/share/pixmaps
++    mkdir -p $out/share/applications $out/share/icons/hicolor/128x128/apps
+     ln -s ${desktopItem}/share/applications/* $out/share/applications
+-    ln -s $out/opt/wavebox/Wavebox-linux-x64/wavebox_icon.png $out/share/pixmaps/wavebox.png
++    ln -s $out/opt/wavebox/product_logo_128.png $out/share/icons/hicolor/128x128/apps/wavebox.png
+   '';
+ 
+   postFixup = ''
+-    # make xdg-open overrideable at runtime
+-    makeWrapper $out/opt/wavebox/Wavebox $out/bin/wavebox \
+-      --suffix PATH : ${xdg-utils}/bin
++    makeWrapper $out/opt/wavebox/wavebox-launcher $out/bin/wavebox \
++    --prefix PATH : ${xdg-utils}/bin
+   '';
+ 
+   meta = with lib; {
+@@ -63,7 +85,7 @@ in stdenv.mkDerivation {
+     homepage = "https://wavebox.io";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ rawkode ];
+-    platforms = ["x86_64-linux"];
+-    hydraPlatforms = [];
++    platforms = [ "x86_64-linux" ];
++    hydraPlatforms = [ ];
+   };
+ }
