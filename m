@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.identify: 2.5.11 -> 2.5.12
-Date: Thu, 05 Jan 2023 20:27:38 +0000
-Message-ID: <209207.patch.0dda7b0f2fb2@nixpkgs.nixlore.dev>
-In-Reply-To: <209207@nixpkgs.nixlore.dev>
-References: <209207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add nvim-ts-rainbow2 and lsp-zero-nvim
+Date: Thu, 05 Jan 2023 20:28:24 +0000
+Message-ID: <209149.c1372707558@nixpkgs.nixlore.dev>
+In-Reply-To: <209149@nixpkgs.nixlore.dev>
+References: <209149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209207/commits/0dda7b0f2fb25cc51db2b082cb8c315dbd8c66f3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209149#issuecomment-1372707558
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/identify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I think you might have accidently rebased one extra commit: [118dc43](https://github.com/NixOS/nixpkgs/commit/118dc43cf59ab4fe465af52cd0c2ba92b284d3cf)
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index d9e35db65114..cc533cbb21c8 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "identify";
--  version = "2.5.11";
-+  version = "2.5.12";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "pre-commit";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KnOPrJoHaT0XMhv2HoGKt+a6bsLHouCqZqdl1LlB+9g=";
-+    sha256 = "sha256-8hfO2gmgSdhrECsXgG2i+REBIV+OqsQeAabvqKJOU1c=";
-   };
- 
-   checkInputs = [
+yep, already on it
