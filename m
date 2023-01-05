@@ -1,25 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Octave packages: auto update script and fixes
-Date: Thu, 05 Jan 2023 13:37:24 +0000
-Message-ID: <207359.rc1062481646@nixpkgs.nixlore.dev>
-In-Reply-To: <207359.rc1059641887@nixpkgs.nixlore.dev>
-References: <207359@nixpkgs.nixlore.dev> <207359.rc1059641887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] New python packages batch
+Date: Thu, 05 Jan 2023 14:34:34 +0000
+Message-ID: <207420.r1237493261@nixpkgs.nixlore.dev>
+In-Reply-To: <207420@nixpkgs.nixlore.dev>
+References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207359#discussion_r1062481646
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#pullrequestreview-1237493261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/build-octave-package.nix b/pkgs/development/interpreters/octave/build-octave-package.nix
-> @@ -62,13 +62,18 @@ let
->    ]
->    ++ nativeBuildInputs;
->  
-> +  passthru' = {
-> +    updateScript = ../../../../maintainers/scripts/update-octave-packages;
-> +  }
-> +  ++ passthru;
+Approved.
 
-`++` doesn't work on attribute sets. This is likely wrong.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
