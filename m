@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aliyun-python-sdk-dbfs: 2.0.3 -> 2.0.4, python310Packages.aliyun-python-sdk-iot: 8.47.0 -> 8.48.0
-Date: Thu, 05 Jan 2023 19:41:59 +0000
-Message-ID: <209091.merged.1672947719@nixpkgs.nixlore.dev>
-In-Reply-To: <209091@nixpkgs.nixlore.dev>
-References: <209091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] etebase-server: 0.10.0 -> 0.11.0
+Date: Thu, 05 Jan 2023 19:42:27 +0000
+Message-ID: <209202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209091
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0af9ea8c72ab8d9ea134062936c2402f50e9a548.
+Bot-based backport to `release-22.11`, triggered by a label in #208927.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209202
+base-commit: 046e9761efe3ea84bc7388408f3db7c749747511
