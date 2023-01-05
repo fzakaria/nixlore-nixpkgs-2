@@ -1,21 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php interpreter: bumps
-Date: Thu, 05 Jan 2023 00:49:48 +0000
-Message-ID: <208928.c1371601954@nixpkgs.nixlore.dev>
-In-Reply-To: <208928@nixpkgs.nixlore.dev>
-References: <208928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darktable: 4.0.0 -> 4.2.0 & lensfun: 0.3.95 -> 0.3.3
+Date: Thu, 05 Jan 2023 00:51:34 +0000
+Message-ID: <208961.c1371603111@nixpkgs.nixlore.dev>
+In-Reply-To: <208961@nixpkgs.nixlore.dev>
+References: <208961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208928#issuecomment-1371601954
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208961#issuecomment-1371603111
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the opcache builds are failing for me on a test:
+By "it" you mean Python 3 and lxml?
 
-```
-GH-9968: Preload crash on non-linked class [tests/gh9968.phpt]
-```
-
-aarch64 and x86_64 linux
+On January 4, 2023 3:41:32 PM PST, Jan Tojnar ***@***.***> wrote:
+>@jtojnar commented on this pull request.
+>
+>
+>
+>>    '';
+> 
+>   nativeBuildInputs = [ cmake pkg-config ];
+>-  buildInputs = [ glib zlib libpng ];
+>+  buildInputs = [ glib zlib libpng python3 python3.pkgs.lxml ];
+>
+>This should go to `nativeBuildInputs` since it is executed at build time. Also please add it to a separate line and add a comment that it is for the db conversion.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/208961#pullrequestreview-1236612236
+>You are receiving this because you authored the thread.
+>
+>Message ID: ***@***.***>
