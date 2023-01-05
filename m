@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: cherry-pick patch to fix tests
-Date: Thu, 05 Jan 2023 20:01:59 +0000
-Message-ID: <209139.c1372672762@nixpkgs.nixlore.dev>
-In-Reply-To: <209139@nixpkgs.nixlore.dev>
-References: <209139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: workaround pending #192668
+Date: Thu, 05 Jan 2023 20:03:41 +0000
+Message-ID: <209148.c1372674744@nixpkgs.nixlore.dev>
+In-Reply-To: <209148@nixpkgs.nixlore.dev>
+References: <209148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209139#issuecomment-1372672762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209148#issuecomment-1372674744
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
