@@ -1,39 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.zipp: 3.10.0 -> 3.11.0
-Date: Thu, 05 Jan 2023 15:15:06 +0000
-Message-ID: <209180.patch.b4e0b24819fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.zope.copy: 4.2 -> 4.3
+Date: Thu, 05 Jan 2023 15:15:07 +0000
+Message-ID: <209180.patch.b7af636eb45e@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/b4e0b24819fb543c1843db0279e2d65860937d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/b7af636eb45e0d00622eb998010a2c304f266d88
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zipp/default.nix | 4 ++--
+ pkgs/development/python-modules/zope_copy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index cdabed860c92..5a80489e8091 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/zope_copy/default.nix b/pkgs/development/python-modules/zope_copy/default.nix
+index be4cdca72b65..ce9595ad537d 100644
+--- a/pkgs/development/python-modules/zope_copy/default.nix
++++ b/pkgs/development/python-modules/zope_copy/default.nix
+@@ -11,11 +11,11 @@
  
- let zipp = buildPythonPackage rec {
-   pname = "zipp";
--  version = "3.10.0";
-+  version = "3.11.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
+ buildPythonPackage rec {
+   pname = "zope.copy";
+-  version = "4.2";
++  version = "4.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-enJi/ZML0+NsULmmSJeuw/r/89/e7JYjriK0DpP5m7g=";
-+    sha256 = "sha256-p6IuBZKSkKZ0AUQLOWkK5lYyebztXzFGCdnQN5j1Z2Y=";
+-    sha256 = "47bb9d09ff06c600b446f220f47a742396598ac4828d738d3d85e6490629a71a";
++    sha256 = "sha256-epg2yjqX9m1WGzYPeGUBKGif4JNAddzg75ECe9xPOlc=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [ zope_interface ];
