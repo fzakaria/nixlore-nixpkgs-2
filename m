@@ -1,24 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: Generate egg-info
-Date: Thu, 05 Jan 2023 09:12:09 +0000
-Message-ID: <208522.rc1062254505@nixpkgs.nixlore.dev>
-In-Reply-To: <208522.patch.06ca784b2593@nixpkgs.nixlore.dev>
-References: <208522@nixpkgs.nixlore.dev> <208522.patch.06ca784b2593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Julia build system
+Date: Thu, 05 Jan 2023 10:39:12 +0000
+Message-ID: <208379.rc1062334584@nixpkgs.nixlore.dev>
+In-Reply-To: <208379.rc1061347655@nixpkgs.nixlore.dev>
+References: <208379@nixpkgs.nixlore.dev> <208379.rc1061347655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208522#discussion_r1062254505
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#discussion_r1062334584
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -89,6 +89,12 @@ in stdenv.mkDerivation rec {
->      sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/g' ./ThirdParty/libxml2/vtklibxml2/xpath.c
->    '';
->  
-> +  postInstall = optionalString enablePython ''
-> +    substitute ${./vtk.egg-info} \
-> +      $out/${python.sitePackages}/vtk-${version}.egg-info \
+> diff --git a/pkgs/development/compilers/julia/with-packages.nix b/pkgs/development/compilers/julia/with-packages.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +let juliaPackages = lib.recurseIntoAttrs
+> +      (callPackage ../../../top-level/julia-packages.nix { inherit julia; }).pkgs;
+> +
+> +    withPackages = nix: upstream:
+> +      let nixPackages = (nix juliaPackages);
+> +          upstreamPackages = (packagesFromUpstream upstreamPkgsList);
+> +
+> +          packagesFromUpstream = ps: builtins.map (p: upstreamPkgs."${p.pname}") ps;
 
-`pythonInterpreter` should be replaced by `python` in the whole file. Also in `python-packages.nix` please replace `pythonInterpreter = python;` with `inherit (self) python;`.
+I don't have an idea either, maybe someone more experienced like @SuperSandro2000 or @bennofs could give an opinion.
