@@ -1,33 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.thefuzz: init at 0.19.0
-Date: Thu, 05 Jan 2023 20:35:55 +0000
-Message-ID: <209085.rc1062874358@nixpkgs.nixlore.dev>
-In-Reply-To: <209085.patch.6de86d47d391@nixpkgs.nixlore.dev>
-References: <209085@nixpkgs.nixlore.dev> <209085.patch.6de86d47d391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add nvim-ts-rainbow2 and lsp-zero-nvim
+Date: Thu, 05 Jan 2023 20:36:46 +0000
+Message-ID: <209149.c1372715833@nixpkgs.nixlore.dev>
+In-Reply-To: <209149@nixpkgs.nixlore.dev>
+References: <209149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209085#discussion_r1062874358
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209149#issuecomment-1372715833
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/thefuzz/default.nix b/pkgs/development/python-modules/thefuzz/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "thefuzz";
-> +  version = "0.19.0";
-> +  format = "setuptools";
-> +
-> +  disabled = python3.pkgs.pythonOlder "3.7";
-
-why not to be consistent and
-
-```suggestion
-  disabled = pythonOlder "3.7";
-```
-
-and add it in the inputs list?
+fixed
