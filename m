@@ -1,15 +1,17 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: add missing libxcrypt dep
-Date: Thu, 05 Jan 2023 15:49:00 +0000
-Message-ID: <201848.c1372392360@nixpkgs.nixlore.dev>
-In-Reply-To: <201848@nixpkgs.nixlore.dev>
-References: <201848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
+Date: Thu, 05 Jan 2023 21:14:46 +0000
+Message-ID: <201859.r1238058181@nixpkgs.nixlore.dev>
+In-Reply-To: <201859@nixpkgs.nixlore.dev>
+References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201848#issuecomment-1372392360
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#pullrequestreview-1238058181
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this works
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
