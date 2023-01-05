@@ -1,96 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python310Packages.virtualenv: disable on older Python releases
-Date: Thu, 05 Jan 2023 15:15:32 +0000
-Message-ID: <209180.patch.aa4397fae050@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.aiohttp: Relax charset-normalizer constraint
+Date: Thu, 05 Jan 2023 15:15:33 +0000
+Message-ID: <209180.patch.4553e6237ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/aa4397fae050f001474400b961c4fb33194d7f6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/4553e6237ff3eb7ddb44897d4782d9d1314c4551
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and set format.
 ---
- .../python-modules/virtualenv/default.nix     | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/aiohttp/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index e86ec5fa7da7..cb9f8ed989bc 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -1,9 +1,8 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , buildPythonPackage
- , pythonOlder
- , isPy27
--, backports-entry-points-selectable
- , cython
- , distlib
- , fetchPypi
-@@ -18,7 +17,6 @@
- , pytest-timeout
- , pytestCheckHook
- , setuptools-scm
--, six
- }:
- 
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 9a6f14f765e5..087e87ded21e 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -30,6 +30,8 @@
  buildPythonPackage rec {
-@@ -26,6 +24,8 @@ buildPythonPackage rec {
-   version = "20.17.1";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.6";
+   pname = "aiohttp";
+   version = "3.8.3";
++  format = "pyproject";
 +
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-+LknaE78bxzCBsnbKXpXCrmtDlHBb6nkVIfTbRkFwFg=";
-@@ -36,13 +36,9 @@ buildPythonPackage rec {
-   ];
+   disabled = pythonOlder "3.6";
  
-   propagatedBuildInputs = [
--    backports-entry-points-selectable
-     distlib
-     filelock
-     platformdirs
--    six
--  ] ++ lib.optionals (pythonOlder "3.4" && !stdenv.hostPlatform.isWindows) [
--    pathlib2
-   ] ++ lib.optionals (pythonOlder "3.7") [
-     importlib-resources
-   ] ++ lib.optionals (pythonOlder "3.8") [
-@@ -66,8 +62,8 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
+   src = fetchPypi {
+@@ -39,6 +41,9 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     sed -i '/--cov/d' setup.cfg
++
++    substituteInPlace setup.cfg \
++      --replace "charset-normalizer >=2.0, < 3.0" "charset-normalizer >=2.0, < 4.0"
    '';
  
--  # Ignore tests which require network access
-   disabledTestPaths = [
-+    # Ignore tests which require network access
-     "tests/unit/create/test_creator.py"
-     "tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
-   ];
-@@ -78,16 +74,16 @@ buildPythonPackage rec {
-     "test_seed_link_via_app_data"
-     # Permission Error
-     "test_bad_exe_py_info_no_raise"
--  ] ++ lib.optionals isPy27 [
--    "test_python_via_env_var"
--    "test_python_multi_value_prefer_newline_via_env_var"
-   ];
- 
--  pythonImportsCheck = [ "virtualenv" ];
-+  pythonImportsCheck = [
-+    "virtualenv"
-+  ];
- 
-   meta = with lib; {
-     description = "A tool to create isolated Python environments";
-     homepage = "http://www.virtualenv.org";
-+    changelog = "https://github.com/pypa/virtualenv/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ goibhniu ];
-   };
+   propagatedBuildInputs = [
