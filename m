@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2023-01-05
-Date: Thu, 05 Jan 2023 18:58:00 +0000
-Message-ID: <209180.c1372610740@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 18:59:08 +0000
+Message-ID: <209180.c1372611787@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1372610740
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1372611787
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt Indeed, I just made a mistake. I meant that #209188 should be merged into master to fix ofborg errors as soon as possible, but this PR should be fine if the commit is included.
+Looks like the workflow isn't even checking out the right commit? https://github.com/NixOS/nixpkgs/actions/runs/3849505975/jobs/6558632218#step:2:549
+
+I wonder what e3117f1c587cbc4550752363ef1bdf4fac046729 is. Maybe GitHub just needs some time to update `refs/pull/<this PR>/merge` because of the large number of commits?
+
+@wegank, oh it's also broken on master? I'll make another PR then. https://github.com/NixOS/nixpkgs/pull/209199
