@@ -1,19 +1,15 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: build staticfiles with buildGoModule
-Date: Thu, 05 Jan 2023 00:54:21 +0000
-Message-ID: <208979.r1236660978@nixpkgs.nixlore.dev>
-In-Reply-To: <208979@nixpkgs.nixlore.dev>
-References: <208979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nurl: 0.3.1 -> 0.3.3
+Date: Thu, 05 Jan 2023 01:20:09 +0000
+Message-ID: <208922.merged.1672881609@nixpkgs.nixlore.dev>
+In-Reply-To: <208922@nixpkgs.nixlore.dev>
+References: <208922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208979#pullrequestreview-1236660978
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208922
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: groodt <groodt@users.noreply.github.com>
+Merged into master as b2054d3f2d900b1f37639e654624f745d4191fe6.
