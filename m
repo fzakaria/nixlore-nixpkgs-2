@@ -1,23 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iay: Fix iay package option
-Date: Thu, 05 Jan 2023 18:30:13 +0000
-Message-ID: <209188.rc1062773421@nixpkgs.nixlore.dev>
-In-Reply-To: <209188.rc1062764656@nixpkgs.nixlore.dev>
-References: <209188@nixpkgs.nixlore.dev> <209188.rc1062764656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.py-tree-sitter: unstable-2022-02-08 -> 0.20.1
+Date: Thu, 05 Jan 2023 18:30:28 +0000
+Message-ID: <209195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209188#discussion_r1062773421
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209195
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/iay.nix b/nixos/modules/programs/iay.nix
-> @@ -6,7 +6,7 @@ let
->  in {
->    options.programs.iay = {
->      enable = mkEnableOption (lib.mdDoc "iay");
-> -    package = mkPackageOption pkgs "iay" {};
-> +    package = mkPackageOption pkgs (lib.mkDoc "iay") {};
+- [x] Built and tested on `x86_64-linux`
 
-See [this](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/development/option-declarations.section.md#mkpackageoption-mkpackageoptionmd-sec-option-declarations-util-mkpackageoption).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209195
+base-commit: d374964cb3d575ced4222b912ca9d03bd45d7e3d
