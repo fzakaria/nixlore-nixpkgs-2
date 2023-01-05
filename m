@@ -1,17 +1,29 @@
 From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 3.9.3 -> 3.9.4
-Date: Thu, 05 Jan 2023 16:42:40 +0000
-Message-ID: <209169.r1237707511@nixpkgs.nixlore.dev>
-In-Reply-To: <209169@nixpkgs.nixlore.dev>
-References: <209169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.14.2 -> 2.15.1
+Date: Thu, 05 Jan 2023 16:47:17 +0000
+Message-ID: <209167.c1372464845@nixpkgs.nixlore.dev>
+In-Reply-To: <209167@nixpkgs.nixlore.dev>
+References: <209167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209169#pullrequestreview-1237707511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209167#issuecomment-1372464845
 X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 209167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: farcaller <farcaller@users.noreply.github.com>
+  11 packages built:
+
+- charliecloud
+- docker (docker_20_10)
+- docker-client
+- docker-compose
+- docker-gc
+- fn-cli
+- nvidia-docker
+- out-of-tree
+- pipework
+- python310Packages.jupyter-repo2docker
+- python39Packages.jupyter-repo2docker
