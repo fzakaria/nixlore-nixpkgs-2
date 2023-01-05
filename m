@@ -1,19 +1,20 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_arrow-cpp:_Use_minimal_aws-sdk-cpp,_reducing_cl?= =?utf-8?q?osure_1.0G_=E2=86=92_417M?=
-Date: Thu, 05 Jan 2023 22:22:53 +0000
-Message-ID: <209227.r1238124121@nixpkgs.nixlore.dev>
-In-Reply-To: <209227@nixpkgs.nixlore.dev>
-References: <209227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wordpressPackages.plugins.hkdev-maintenance-mode: init at 2.2.6
+Date: Thu, 05 Jan 2023 22:23:04 +0000
+Message-ID: <209234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209227#pullrequestreview-1238124121
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209234
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #209178.
 
-Nice improvement!
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209234
+base-commit: 046e9761efe3ea84bc7388408f3db7c749747511
