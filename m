@@ -1,17 +1,19 @@
 From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctpv: init at 1.0
-Date: Thu, 05 Jan 2023 16:54:33 +0000
-Message-ID: <209152.r1237723952@nixpkgs.nixlore.dev>
-In-Reply-To: <209152@nixpkgs.nixlore.dev>
-References: <209152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.14.0 -> 0.15.0
+Date: Thu, 05 Jan 2023 16:59:49 +0000
+Message-ID: <209136.c1372479103@nixpkgs.nixlore.dev>
+In-Reply-To: <209136@nixpkgs.nixlore.dev>
+References: <209136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209152#pullrequestreview-1237723952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209136#issuecomment-1372479103
 X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 209136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: farcaller <farcaller@users.noreply.github.com>
+  1 package built:
+
+- cargo-semver-checks
