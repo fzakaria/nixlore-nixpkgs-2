@@ -1,23 +1,24 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
-Date: Thu, 05 Jan 2023 03:08:56 +0000
-Message-ID: <208983.rc1062074909@nixpkgs.nixlore.dev>
-In-Reply-To: <208983.rc1062039055@nixpkgs.nixlore.dev>
-References: <208983@nixpkgs.nixlore.dev> <208983.rc1062039055@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 03:11:47 +0000
+Message-ID: <208983.rc1062075905@nixpkgs.nixlore.dev>
+In-Reply-To: <208983.rc1061985883@nixpkgs.nixlore.dev>
+References: <208983@nixpkgs.nixlore.dev> <208983.rc1061985883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1062074909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1062075905
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
-> @@ -66,6 +66,8 @@ in
->  
->    meta = {
->      maintainers = with lib.maintainers; [ ericsagnes ];
-> +    # Don't edit the docbook xml directly, edit the md and generate it:
-> +    # `pandoc default.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > default.xml`
+> diff --git a/nixos/modules/services/editors/emacs.xml b/nixos/modules/services/editors/emacs.xml
+> @@ -251,24 +251,19 @@ in
+>     <para>
+>      The list of available packages in the various ELPA repositories can be seen
+>      with the following commands:
+> -    <example xml:id="module-services-emacs-querying-packages">
 
-Yes, that is what I would prefer.
+In pandoc markdown, you can add `{#module-services-emacs-querying-packages}` to the code block: https://pandoc.org/MANUAL.html#extension-fenced_code_attributes
+
+But I am not sure if the DocBook and back conversion will preserve it.
