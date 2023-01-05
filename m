@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim: not reproducible
-Date: Thu, 05 Jan 2023 12:17:40 +0000
-Message-ID: <207841.closed.1672921060@nixpkgs.nixlore.dev>
-In-Reply-To: <207841@nixpkgs.nixlore.dev>
-References: <207841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netmaker: init at 0.17.1
+Date: Thu, 05 Jan 2023 12:44:09 +0000
+Message-ID: <207802.c1372169280@nixpkgs.nixlore.dev>
+In-Reply-To: <207802@nixpkgs.nixlore.dev>
+References: <207802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207841
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207802#issuecomment-1372169280
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We should probably add an option to only build the server without x and then we can add that to top-level.
