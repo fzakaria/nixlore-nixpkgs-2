@@ -1,15 +1,15 @@
-From: "dacioromero" <dacioromero@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: add support for gamemode + mangohud
-Date: Thu, 05 Jan 2023 18:36:59 +0000
-Message-ID: <209047.c1372590675@nixpkgs.nixlore.dev>
-In-Reply-To: <209047@nixpkgs.nixlore.dev>
-References: <209047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc/builder.sh: drop dead RPATH clobbering code
+Date: Thu, 05 Jan 2023 18:42:02 +0000
+Message-ID: <208859.merged.1672944122@nixpkgs.nixlore.dev>
+In-Reply-To: <208859@nixpkgs.nixlore.dev>
+References: <208859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209047#issuecomment-1372590675
-X-GitHub-Login: dacioromero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208859
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for gamemode, but not for mangohud AFAICT.
+Merged into staging as b18eedcdab9c97a20f79e45150af2c904d9cbf57.
