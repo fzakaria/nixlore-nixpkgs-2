@@ -1,40 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.wandb: 0.13.5 -> 0.13.7
-Date: Thu, 05 Jan 2023 15:14:44 +0000
-Message-ID: <209180.patch.4d1ff9f6f1f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.wasabi: 0.10.1 -> 1.1.0
+Date: Thu, 05 Jan 2023 15:14:45 +0000
+Message-ID: <209180.patch.0896e7a96db2@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/4d1ff9f6f1f9f1b54ded267ba30064359bdd0cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/0896e7a96db2ad67e8c63607c123eddead6bdd6b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wandb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wasabi/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index b649bd16880a..8925ea7f3476 100644
---- a/pkgs/development/python-modules/wandb/default.nix
-+++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -39,7 +39,7 @@
+diff --git a/pkgs/development/python-modules/wasabi/default.nix b/pkgs/development/python-modules/wasabi/default.nix
+index 2f751e8105e4..6fc0f16bec4e 100644
+--- a/pkgs/development/python-modules/wasabi/default.nix
++++ b/pkgs/development/python-modules/wasabi/default.nix
+@@ -1,23 +1,31 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytestCheckHook
+ , pythonOlder
++
++# tests
++, ipykernel
++, nbconvert
++, pytestCheckHook
++, typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "wandb";
--  version = "0.13.5";
-+  version = "0.13.7";
+   pname = "wasabi";
+-  version = "0.10.1";
++  version = "1.1.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1GoFmncG5bUWJOIUDLatopQMxCFsmlcj8aofJMGUTzQ=";
-+    hash = "sha256-o9mIGSILztnHY3Eyb0MlznUEdMbCfA1BT6ux0UlesBc=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-yONyeBvhknKUI4KxTZkxTRdVGNeCIFfLepcBDEJZ0kk=";
++    sha256 = "sha256-RaYTplXhFKsnL1rxRMNR+VT92S2ym3z6buIQuCwZeeU=";
    };
  
-   patches = [
+   checkInputs = [
++    ipykernel
++    nbconvert
++    typing-extensions
+     pytestCheckHook
+   ];
+ 
