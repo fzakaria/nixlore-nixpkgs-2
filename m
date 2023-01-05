@@ -1,23 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
-Date: Thu, 05 Jan 2023 23:41:16 +0000
-Message-ID: <208939.c1372934320@nixpkgs.nixlore.dev>
-In-Reply-To: <208939@nixpkgs.nixlore.dev>
-References: <208939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
+Date: Thu, 05 Jan 2023 23:48:53 +0000
+Message-ID: <208623.rc1062988835@nixpkgs.nixlore.dev>
+In-Reply-To: <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
+References: <208623@nixpkgs.nixlore.dev> <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#issuecomment-1372934320
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#discussion_r1062988835
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15 `orange3` fails with:
+> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+> @@ -1,16 +1,32 @@
+> -{ fetchurl, gitea, lib }:
+> +{ lib, fetchurl, gitea
+> +, pamSupport ? true
+> +, sqliteSupport ? true
+> +}:
 
-```
-test_transformation (test_transformation.TestTransformEquality) ... ok
-qt.qpa.plugin: Could not find the Qt platform plugin "cocoa" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-/nix/store/5yv43761qa1mffcx7n30167n1q9917my-setuptools-check-hook/nix-support/setup-hook: line 4: 11886 Abort trap: 6           /nix/store/fbll01zhyfffmshwrrzphmbscmnimn3f-python3-3.10.9/bin/python3.10 nix_run_setup test
+```suggestion
+{ lib
+, fetchurl
+, gitea
+, pamSupport ? true
+, sqliteSupport ? true
+}:
 ```
