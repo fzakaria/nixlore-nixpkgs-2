@@ -1,8 +1,8 @@
 From: "jackkav" <jackkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: keet
-Date: Thu, 05 Jan 2023 01:11:58 +0000
-Message-ID: <208506.closed.1672881118@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 01:12:11 +0000
+Message-ID: <208506.reopened.1672881131@nixpkgs.nixlore.dev>
 In-Reply-To: <208506@nixpkgs.nixlore.dev>
 References: <208506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Reopened.
