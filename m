@@ -1,33 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.autobahn: Stop testing with eth-abi
-Date: Thu, 05 Jan 2023 15:15:36 +0000
-Message-ID: <209180.patch.f986c13814dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.pytest-aiohttp: Disable failing tests
+Date: Thu, 05 Jan 2023 15:15:37 +0000
+Message-ID: <209180.patch.2227593660cf@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/f986c13814dc75dd6918d4fece378ca0d1dd69cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/2227593660cfbdad9d765655a46b24d6611f4e13
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dependency chain is broken on every bump and causes a major hassle
-that is just not worth it.
 ---
- pkgs/development/python-modules/autobahn/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/pytest-aiohttp/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index c18d3b2bb84f..11bcb603f909 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -83,8 +83,6 @@ buildPythonPackage rec {
-     mock
-     pytest-asyncio
+diff --git a/pkgs/development/python-modules/pytest-aiohttp/default.nix b/pkgs/development/python-modules/pytest-aiohttp/default.nix
+index 728544bd2618..a1e43a28435a 100644
+--- a/pkgs/development/python-modules/pytest-aiohttp/default.nix
++++ b/pkgs/development/python-modules/pytest-aiohttp/default.nix
+@@ -40,6 +40,12 @@ buildPythonPackage rec {
      pytestCheckHook
--    # FIXME: remove the following dependencies when web3 gets added
--    eth-account
-   ] ++ passthru.optional-dependencies.scram
-   ++ passthru.optional-dependencies.serialization
-   ++ passthru.optional-dependencies.xbr;
+   ];
+ 
++  disabledTestPaths = [
++    # pytest 7.2.0 incompatibilities
++    # https://github.com/aio-libs/pytest-aiohttp/issues/50
++    "tests/test_fixtures.py"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/aio-libs/pytest-aiohttp/";
+     changelog = "https://github.com/aio-libs/pytest-aiohttp/blob/v${version}/CHANGES.rst";
