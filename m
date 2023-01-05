@@ -1,41 +1,77 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coq_8_17: init at 8.17+rc1
-Date: Thu, 05 Jan 2023 09:59:36 +0000
-Message-ID: <209145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coq_8_17: init at 8.17+rc1
+Date: Thu, 05 Jan 2023 09:59:37 +0000
+Message-ID: <209145.patch.43a1e0ba4660@nixpkgs.nixlore.dev>
+In-Reply-To: <209145@nixpkgs.nixlore.dev>
+References: <209145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209145/commits/43a1e0ba4660ea65454056f70197729d36a41c6d
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Prepare for next release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209145
-base-commit: 19a8a0ad21f9168d358abc36dea35c3a10081fd5
+ pkgs/applications/science/logic/coq/default.nix  | 1 +
+ pkgs/development/coq-modules/bignums/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                  | 1 +
+ pkgs/top-level/coq-packages.nix                  | 2 ++
+ 4 files changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index f223763c9b60..8a40216c3ecb 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -53,6 +53,7 @@ let
+    "8.15.2".sha256     = "sha256:0qibbvzrhsvs6w3zpkhyclndp29jnr6bs9i5skjlpp431jdjjfqd";
+    "8.16.0".sha256   = "sha256-3V6kL9j2rn5FHBxq1mtmWWTZS9X5cAyvtUsS6DaM+is=";
+    "8.16.1".sha256   = "sha256-n7830+zfZeyYHEOGdUo57bH6bb2/SZs8zv8xJhV+iAc=";
++   "8.17+rc1".sha256   = "sha256-BsVgYa2fAYqRmQNSaY/YSiZhqkmwM+xbE5T4FHOEqkc=";
+   };
+   releaseRev = v: "V${v}";
+   fetched = import ../../../../build-support/coq/meta-fetch/default.nix
+diff --git a/pkgs/development/coq-modules/bignums/default.nix b/pkgs/development/coq-modules/bignums/default.nix
+index 798ea04368f8..f2e64ab2f61b 100644
+--- a/pkgs/development/coq-modules/bignums/default.nix
++++ b/pkgs/development/coq-modules/bignums/default.nix
+@@ -8,6 +8,7 @@ with lib; mkCoqDerivation {
+   defaultVersion = if versions.isGe "8.6" coq.coq-version
+     then "${coq.coq-version}.0" else null;
+ 
++  release."8.17.0".sha256 = "sha256-MXYjqN86+3O4hT2ql62U83T5H03E/8ysH8erpvC/oyw=";
+   release."8.16.0".sha256 = "sha256-DH3iWwatPlhhCVYVlgL2WLkvneSVzSXUiKo2e0+1zR4=";
+   release."8.15.0".sha256 = "093klwlhclgyrba1iv18dyz1qp5f0lwiaa7y0qwvgmai8rll5fns";
+   release."8.14.0".sha256 = "0jsgdvj0ddhkls32krprp34r64y1rb5mwxl34fgaxk2k4664yq06";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9df56d2890b7..0920fd68c571 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36132,6 +36132,7 @@ with pkgs;
+     coqPackages_8_14 coq_8_14
+     coqPackages_8_15 coq_8_15
+     coqPackages_8_16 coq_8_16
++    coqPackages_8_17 coq_8_17
+     coqPackages      coq
+   ;
+ 
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 605988b588e8..261bfb09f410 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -161,6 +161,7 @@ in rec {
+   coq_8_14 = mkCoq "8.14";
+   coq_8_15 = mkCoq "8.15";
+   coq_8_16 = mkCoq "8.16";
++  coq_8_17 = mkCoq "8.17";
+ 
+   coqPackages_8_5 = mkCoqPackages coq_8_5;
+   coqPackages_8_6 = mkCoqPackages coq_8_6;
+@@ -174,6 +175,7 @@ in rec {
+   coqPackages_8_14 = mkCoqPackages coq_8_14;
+   coqPackages_8_15 = mkCoqPackages coq_8_15;
+   coqPackages_8_16 = mkCoqPackages coq_8_16;
++  coqPackages_8_17 = mkCoqPackages coq_8_17;
+   coqPackages = recurseIntoAttrs coqPackages_8_16;
+   coq = coqPackages.coq;
+ 
