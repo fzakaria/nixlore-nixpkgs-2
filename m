@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix build on darwin
-Date: Thu, 05 Jan 2023 13:16:40 +0000
-Message-ID: <208918.c1372204825@nixpkgs.nixlore.dev>
-In-Reply-To: <208918@nixpkgs.nixlore.dev>
-References: <208918@nixpkgs.nixlore.dev>
+Subject: Re: devpi-server: add devpi-web plugin
+Date: Thu, 05 Jan 2023 13:16:43 +0000
+Message-ID: <209053.c1372204863@nixpkgs.nixlore.dev>
+In-Reply-To: <209053@nixpkgs.nixlore.dev>
+References: <209053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208918#issuecomment-1372204825
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209053#issuecomment-1372204863
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #209160 for `release-22.11`.
+Hi @tootoobeepbeep how is the plugin used/enabled for devpi server in your configuration?
