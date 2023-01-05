@@ -1,46 +1,42 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] ocamlPackages.google-drive-ocamlfuse: use dune 3
-Date: Thu, 05 Jan 2023 11:30:34 +0000
-Message-ID: <209150.patch.76a110f6357d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] ocamlPackages.gapi-ocaml: use dune 3
+Date: Thu, 05 Jan 2023 11:30:35 +0000
+Message-ID: <209150.patch.c14c57a2e7d0@nixpkgs.nixlore.dev>
 In-Reply-To: <209150@nixpkgs.nixlore.dev>
 References: <209150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209150/commits/76a110f6357d46f00bc4c38ac4f0b85dea124854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209150/commits/c14c57a2e7d07094fa07ba51f312058edad0b16d
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/google-drive-ocamlfuse/default.nix            | 5 +++--
+ pkgs/development/ocaml-modules/gapi-ocaml/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-index a61458155d0c..2367f847d107 100644
---- a/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-+++ b/pkgs/applications/networking/google-drive-ocamlfuse/default.nix
-@@ -1,12 +1,13 @@
- { lib, buildDunePackage, fetchFromGitHub
- , extlib, ocamlfuse, gapi-ocaml, ocaml_sqlite3
- , tiny_httpd
--, ounit
-+, ounit2
- }:
- 
+diff --git a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+index f9e566eb0494..837a481cf1bd 100644
+--- a/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
++++ b/pkgs/development/ocaml-modules/gapi-ocaml/default.nix
+@@ -6,8 +6,9 @@
  buildDunePackage rec {
-   pname = "google-drive-ocamlfuse";
-   version = "0.7.30";
+   pname = "gapi-ocaml";
+   version = "0.4.3";
 +  duneVersion = "3";
+ 
+-  minimalOCamlVersion = "4.02";
++  minimalOCamlVersion = "4.08";
  
    src = fetchFromGitHub {
      owner = "astrada";
-@@ -16,7 +17,7 @@ buildDunePackage rec {
-   };
+@@ -18,7 +19,7 @@ buildDunePackage rec {
  
-   doCheck = true;
--  checkInputs = [ ounit ];
-+  checkInputs = [ ounit2 ];
+   propagatedBuildInputs = [ cryptokit ocamlnet ocurl yojson ];
  
-   buildInputs = [ extlib ocamlfuse gapi-ocaml ocaml_sqlite3 tiny_httpd ];
+-  doCheck = lib.versionAtLeast ocaml.version "4.04";
++  doCheck = true;
+   checkInputs = [ ounit2 ];
  
+   meta = {
