@@ -1,15 +1,17 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Packaging request] Bluemail
-Date: Wed, 04 Jan 2023 17:57:20 +0000
-Message-ID: <154270.c1371245004@nixpkgs.nixlore.dev>
-In-Reply-To: <154270@nixpkgs.nixlore.dev>
-References: <154270@nixpkgs.nixlore.dev>
+Subject: Re: Building a NixOS system with the linux_rpi* kernels fails with `Module ... not found in directory`
+Date: Thu, 05 Jan 2023 20:05:24 +0000
+Message-ID: <154163.c1372676629@nixpkgs.nixlore.dev>
+In-Reply-To: <154163@nixpkgs.nixlore.dev>
+References: <154163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154270#issuecomment-1371245004
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154163#issuecomment-1372676629
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny ah, that makes sense. it would be nice if they offered these in a versioned way via github or something.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-raspberry-pi-no-hdmi-during-boot/23100/1
