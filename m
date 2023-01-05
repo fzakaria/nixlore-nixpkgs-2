@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liboil: unbreak on aarch64-darwin
-Date: Thu, 05 Jan 2023 01:51:57 +0000
-Message-ID: <209004.merged.1672883517@nixpkgs.nixlore.dev>
-In-Reply-To: <209004@nixpkgs.nixlore.dev>
-References: <209004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] php interpreter: bumps
+Date: Thu, 05 Jan 2023 01:56:36 +0000
+Message-ID: <208928.c1371650471@nixpkgs.nixlore.dev>
+In-Reply-To: <208928@nixpkgs.nixlore.dev>
+References: <208928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209004
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208928#issuecomment-1371650471
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 133dc3c11ba601a86583872a35dbe7d1c841f508.
+Yes, this is a known issue.
