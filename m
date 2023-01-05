@@ -1,27 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
-Date: Thu, 05 Jan 2023 21:51:41 +0000
-Message-ID: <208939.rc1062926695@nixpkgs.nixlore.dev>
-In-Reply-To: <208939.patch.b76cb1a32c60@nixpkgs.nixlore.dev>
-References: <208939@nixpkgs.nixlore.dev> <208939.patch.b76cb1a32c60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-assume-role: init at 0.3.2
+Date: Thu, 05 Jan 2023 21:53:04 +0000
+Message-ID: <208952.r1238097209@nixpkgs.nixlore.dev>
+In-Reply-To: <208952@nixpkgs.nixlore.dev>
+References: <208952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1062926695
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208952#pullrequestreview-1238097209
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  checkInputs = [
-> +    xgboost
-> +  ];
-> +
-> +  dontWrapQtApps = true;
-> +
-> +  disabledTests = [
-> +    ""
+Approved.
 
-?
+Reviewed-by: KAction <KAction@users.noreply.github.com>
