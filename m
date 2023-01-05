@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldtk: 1.1.3 -> 1.2.2
-Date: Thu, 05 Jan 2023 17:04:22 +0000
-Message-ID: <208923.c1372485128@nixpkgs.nixlore.dev>
-In-Reply-To: <208923@nixpkgs.nixlore.dev>
-References: <208923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imlib: drop
+Date: Thu, 05 Jan 2023 17:12:08 +0000
+Message-ID: <208995.merged.1672938728@nixpkgs.nixlore.dev>
+In-Reply-To: <208995@nixpkgs.nixlore.dev>
+References: <208995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208923#issuecomment-1372485128
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208995
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1661
+Merged into master as 9be23ea41a1f30d0ba36d91c9279df9f003e1e23.
