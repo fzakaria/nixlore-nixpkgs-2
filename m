@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "willemml" <willemml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vlc: add aarch64-darwin and x86_64-darwin to platforms
-Date: Thu, 05 Jan 2023 17:45:38 +0000
-Message-ID: <209086.rc1062733869@nixpkgs.nixlore.dev>
-In-Reply-To: <209086.patch.2410b9204b49@nixpkgs.nixlore.dev>
-References: <209086@nixpkgs.nixlore.dev> <209086.patch.2410b9204b49@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 17:47:03 +0000
+Message-ID: <209086.rc1062735091@nixpkgs.nixlore.dev>
+In-Reply-To: <209086.rc1062733869@nixpkgs.nixlore.dev>
+References: <209086@nixpkgs.nixlore.dev> <209086.rc1062733869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209086#discussion_r1062733869
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209086#discussion_r1062735091
+X-GitHub-Login: willemml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = platforms.linux;
 > +    platforms = with platforms; [ darwin linux ];
 
-```suggestion
-    platforms = with platforms; darwin ++ linux;
-```
+Ahh, thank you, I was just reading through the nix docs to figure out why `//` wasn't working...
