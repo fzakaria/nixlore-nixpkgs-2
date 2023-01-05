@@ -1,19 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.wordpress: iterate over versions
-Date: Thu, 05 Jan 2023 10:33:16 +0000
-Message-ID: <209127.c1372043741@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 10:33:19 +0000
+Message-ID: <209127.merged.1672914799@nixpkgs.nixlore.dev>
 In-Reply-To: <209127@nixpkgs.nixlore.dev>
 References: <209127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209127#issuecomment-1372043741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209127
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 test built:
-
-- nixosTests.wordpress
+Merged into master as 392c00aa4cc82432d3656a9c3a78369b51c76d9d.
