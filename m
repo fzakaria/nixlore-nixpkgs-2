@@ -1,41 +1,56 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-semver-checks: 0.14.0 -> 0.15.0
-Date: Thu, 05 Jan 2023 05:31:34 +0000
-Message-ID: <209136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-semver-checks: 0.14.0 -> 0.15.0
+Date: Thu, 05 Jan 2023 05:31:35 +0000
+Message-ID: <209136.patch.2270d5b2e3da@nixpkgs.nixlore.dev>
+In-Reply-To: <209136@nixpkgs.nixlore.dev>
+References: <209136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209136/commits/2270d5b2e3da065dde01f5aa4cd5b38a14620dc1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/obi1kenobi/cargo-semver-checks/compare/v0.14.0...v0.15.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209136
-base-commit: 61c48e5ed13aabcffda52426a7844588e87a0e82
+ .../tools/rust/cargo-semver-checks/default.nix         | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+index ab86d41d7c53..c5dd92d5c440 100644
+--- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
++++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-semver-checks";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "obi1kenobi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-upGVWCK3gEPH6BZ7W410AnQPIWOCeD4sawQqPLRowfw=";
++    sha256 = "sha256-hhw5jzdquehkdq6iEtQQW6Z2Cu3+J2o2p10VGPOVcCs=";
+   };
+ 
+-  cargoSha256 = "sha256-PYZe7OO/cevictnWGc+NHVpJXctU2XyejF8jPjSNp3M=";
++  cargoSha256 = "sha256-AE4yk6r02h04P3GmEh7te+GHg8k9/gQpJ+I19o9j9I0=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -31,8 +31,12 @@ rustPlatform.buildRustPackage rec {
+     # requires nightly version of cargo-rustdoc
+     "--skip=dump::tests"
+     "--skip=query::tests"
++    "--skip=verify_binary_contains_lints"
+   ];
+ 
++  # use system openssl
++  OPENSSL_NO_VENDOR = true;
++
+   meta = with lib; {
+     description = "A tool to scan your Rust crate for semver violations";
+     homepage = "https://github.com/obi1kenobi/cargo-semver-checks";
