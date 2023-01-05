@@ -1,17 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: workaround pending #192668
-Date: Thu, 05 Jan 2023 20:03:41 +0000
-Message-ID: <209148.c1372674744@nixpkgs.nixlore.dev>
-In-Reply-To: <209148@nixpkgs.nixlore.dev>
-References: <209148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiopurpleair: init at 2022.12.1
+Date: Thu, 05 Jan 2023 20:07:39 +0000
+Message-ID: <209095.c1372679252@nixpkgs.nixlore.dev>
+In-Reply-To: <209095@nixpkgs.nixlore.dev>
+References: <209095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209148#issuecomment-1372674744
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209095#issuecomment-1372679252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 209095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-darwin builders stuck again
+  3 packages built:
+
+- home-assistant-component-tests.purpleair
+- python310Packages.aiopurpleair
+- python39Packages.aiopurpleair
