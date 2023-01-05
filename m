@@ -1,40 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.xarray-einstats: 0.3.0 -> 0.4.0
-Date: Thu, 05 Jan 2023 15:14:51 +0000
-Message-ID: <209180.patch.d661aed24b3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.xcffib: 0.11.1 -> 1.1.2
+Date: Thu, 05 Jan 2023 15:14:52 +0000
+Message-ID: <209180.patch.431617b025f7@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/d661aed24b3e801fd36f03d6d0343f89eec8f138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/431617b025f7551be50e1f673b11a364cea59e04
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xarray-einstats/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xcffib/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xarray-einstats/default.nix b/pkgs/development/python-modules/xarray-einstats/default.nix
-index 244541f7d852..df8855cc7a2f 100644
---- a/pkgs/development/python-modules/xarray-einstats/default.nix
-+++ b/pkgs/development/python-modules/xarray-einstats/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/xcffib/default.nix b/pkgs/development/python-modules/xcffib/default.nix
+index cb9e1ddf921c..3f3a35edf1dc 100644
+--- a/pkgs/development/python-modules/xcffib/default.nix
++++ b/pkgs/development/python-modules/xcffib/default.nix
+@@ -3,17 +3,17 @@
+ , fetchPypi
+ , xorg
+ , cffi
+-, nose
+ , six
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "xarray-einstats";
--  version = "0.3.0";
-+  version = "0.4.0";
-   format = "pyproject";
+-  version = "0.11.1";
++  version = "1.1.2";
+   pname = "xcffib";
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "arviz-devs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-N8ievasPaqusx51FCxcl1FGIjXooyBsRqsuRU73puRM=";
-+    hash = "sha256-6Wf5pc8e36lMv1V115N6sQbmE4l3QT6kbO7izUws0zc=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "12949cfe2e68c806efd57596bb9bf3c151f399d4b53e15d1101b2e9baaa66f5a";
++    sha256 = "sha256-Wqc6wlUUUpfMeJmhEFmEf41TDz2zhLPeOqwT+GDgS6w=";
    };
  
-   nativeBuildInputs = [
+   patchPhase = ''
+@@ -25,7 +25,11 @@ buildPythonPackage rec {
+ 
+   propagatedNativeBuildInputs = [ cffi ];
+ 
+-  checkInputs = [ nose ];
++  checkInputs = [
++    pytestCheckHook
++    xorg.xeyes
++    xorg.xorgserver
++  ];
+ 
+   pythonImportsCheck = [ "xcffib" ];
+ 
