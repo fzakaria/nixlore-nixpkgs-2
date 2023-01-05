@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.griffe: 0.25.1 -> 0.25.3
-Date: Thu, 05 Jan 2023 21:04:20 +0000
-Message-ID: <209212.c1372753074@nixpkgs.nixlore.dev>
-In-Reply-To: <209212@nixpkgs.nixlore.dev>
-References: <209212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] sigi: 3.5.0 -> 3.6.0
+Date: Thu, 05 Jan 2023 21:05:24 +0000
+Message-ID: <209164.r1238046430@nixpkgs.nixlore.dev>
+In-Reply-To: <209164@nixpkgs.nixlore.dev>
+References: <209164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209212#issuecomment-1372753074
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209164#pullrequestreview-1238046430
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209212` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- griffe (python310Packages.griffe)
-- netbox
-- python310Packages.mkdocstrings-python
-- python39Packages.griffe
-- python39Packages.mkdocstrings-python
+Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>
