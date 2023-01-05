@@ -1,40 +1,65 @@
-From: "snglth" <snglth@users.noreply.github.com>
+From: "Illia Shestakov" <illia@ishestakov.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ctpv: init at 1.0
-Date: Thu, 05 Jan 2023 12:12:49 +0000
-Message-ID: <209152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ctpv: init at 1.0
+Date: Thu, 05 Jan 2023 12:12:50 +0000
+Message-ID: <209152.patch.a9583bffa375@nixpkgs.nixlore.dev>
+In-Reply-To: <209152@nixpkgs.nixlore.dev>
+References: <209152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209152/commits/a9583bffa375f693b875874d8916170fb4cd14fe
 X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NikitaIvanovV/ctpv
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209152
-base-commit: c2b75a520abb8d04f89101b74908d11b1eb92874
+ pkgs/tools/misc/ctpv/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/misc/ctpv/default.nix
+
+diff --git a/pkgs/tools/misc/ctpv/default.nix b/pkgs/tools/misc/ctpv/default.nix
+new file mode 100644
+index 000000000000..7a9b5ddf0a3e
+--- /dev/null
++++ b/pkgs/tools/misc/ctpv/default.nix
+@@ -0,0 +1,28 @@
++{ lib, stdenv, fetchurl, file, openssl, imagemagick }:
++
++stdenv.mkDerivation rec {
++  pname = "ctpv";
++  version = "1.0";
++
++  src = fetchurl {
++    url = "https://github.com/NikitaIvanovV/${pname}/archive/refs/tags/v${version}.tar.gz";
++    sha256 = "0kgrxdi3l2lf4bq9nmp7c7kwd8zbzdc0rq5jvypsm7a3yw0vn4fs";
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ctpv $out/bin/ctpv
++  '';
++
++  buildInputs = [ file openssl imagemagick ];
++
++  meta = with lib; {
++    homepage = "https://github.com/NikitaIvanovV/ctpv";
++    description = "A previewer utility for terminals";
++
++    license = licenses.mit;
++
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ snglth ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9df56d2890b7..2501a0562349 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38447,4 +38447,6 @@ with pkgs;
+   alsa-scarlett-gui = callPackage ../applications/audio/alsa-scarlett-gui { };
+ 
+   tuner = callPackage ../applications/audio/tuner { };
++
++  ctpv = callPackage ../tools/misc/ctpv { };
+ }
