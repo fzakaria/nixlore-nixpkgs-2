@@ -1,17 +1,15 @@
-From: "ggPeti" <ggPeti@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal_tables: 1.2.0 -> git-3ce22da
-Date: Thu, 05 Jan 2023 10:01:53 +0000
-Message-ID: <209072.r1237124565@nixpkgs.nixlore.dev>
-In-Reply-To: <209072@nixpkgs.nixlore.dev>
-References: <209072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.wordpress: iterate over versions
+Date: Thu, 05 Jan 2023 10:27:55 +0000
+Message-ID: <209127.c1372038360@nixpkgs.nixlore.dev>
+In-Reply-To: <209127@nixpkgs.nixlore.dev>
+References: <209127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209072#pullrequestreview-1237124565
-X-GitHub-Login: ggPeti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209127#issuecomment-1372038360
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ggPeti <ggPeti@users.noreply.github.com>
+Result of `nixpkgs-review pr 209127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
