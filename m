@@ -1,26 +1,15 @@
-From: "hugosenari" <hugosenari@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Thu, 05 Jan 2023 19:39:26 +0000
-Message-ID: <209192.rc1062830797@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aliyun-python-sdk-dbfs: 2.0.3 -> 2.0.4, python310Packages.aliyun-python-sdk-iot: 8.47.0 -> 8.48.0
+Date: Thu, 05 Jan 2023 19:41:59 +0000
+Message-ID: <209091.merged.1672947719@nixpkgs.nixlore.dev>
+In-Reply-To: <209091@nixpkgs.nixlore.dev>
+References: <209091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1062830797
-X-GitHub-Login: hugosenari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209091
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
-> @@ -0,0 +1,189 @@
-> +{ pkgs, config, lib, ... }: let
-> +  cfg = config.services.cockpit;
-> +  inherit (lib) types mkEnableOption mkOption mkIf mdDoc literalMD;
-> +in {
-> +  options = {
-> +    services.cockpit = {
-> +      enable = mkEnableOption (mdDoc "Cockpit");
-> +      package = mkOption {
-
-**❔ question:** Why not [mkPackageOptionMD](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/development/option-declarations.section.md#mkpackageoption-mkpackageoptionmd-sec-option-declarations-util-mkpackageoption)?
+Merged into master as 0af9ea8c72ab8d9ea134062936c2402f50e9a548.
