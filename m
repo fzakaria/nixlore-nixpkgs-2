@@ -1,27 +1,31 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeek: 4.2.2 -> 5.1.2
-Date: Thu, 05 Jan 2023 09:35:45 +0000
-Message-ID: <180653.rc1062275745@nixpkgs.nixlore.dev>
-In-Reply-To: <180653.rc1061759539@nixpkgs.nixlore.dev>
-References: <180653@nixpkgs.nixlore.dev> <180653.rc1061759539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: Provide an update script.
+Date: Thu, 05 Jan 2023 12:36:35 +0000
+Message-ID: <180827.rc1062426258@nixpkgs.nixlore.dev>
+In-Reply-To: <180827.patch.142ac0ba91bf@nixpkgs.nixlore.dev>
+References: <180827@nixpkgs.nixlore.dev> <180827.patch.142ac0ba91bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180653#discussion_r1062275745
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180827#discussion_r1062426258
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ids/zeek/default.nix b/pkgs/applications/networking/ids/zeek/default.nix
-> @@ -16,28 +19,37 @@
+> diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+> @@ -300,6 +304,19 @@ let
 > [...]
->    nativeBuildInputs = [
->      bison
->      cmake
->      file
->      flex
->    ];
->  
-> +  broker = callPackage ./broker { };
+> +                  PATH=${lib.makeBinPath [ common-updater-scripts curl jq ]}
+> +                  new_version=$(curl --silent "https://www.php.net/releases/active" | jq --raw-output '."${lib.versions.major version}"."${lib.versions.majorMinor version}".version')
+> +                  update-source-version "$UPDATE_NIX_ATTR_PATH.unwrapped" "$new_version" "--file=$1"
+> +                '';
+> +              in [
+> +                script
+> +                # Passed as an argument so that update.nix can ensure it does not become a store path.
+> +                ./${lib.versions.majorMinor version}.nix
 
-This is exposed on purpose. It is used to build the zeek python package. Any other tools that want to interface with zeek would also do that via broker.
+```suggestion
+                (./. + "/${lib.versions.majorMinor version}.nix")
+```
+
+To work with all supported versions of nix.
