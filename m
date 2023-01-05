@@ -1,17 +1,17 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] sigi: 3.5.0 -> 3.6.0
-Date: Thu, 05 Jan 2023 21:05:24 +0000
-Message-ID: <209164.r1238046430@nixpkgs.nixlore.dev>
-In-Reply-To: <209164@nixpkgs.nixlore.dev>
-References: <209164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinta: 2.0.2 -> 2.1
+Date: Thu, 05 Jan 2023 21:06:13 +0000
+Message-ID: <209088.r1238047232@nixpkgs.nixlore.dev>
+In-Reply-To: <209088@nixpkgs.nixlore.dev>
+References: <209088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209164#pullrequestreview-1238046430
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209088#pullrequestreview-1238047232
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
