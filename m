@@ -1,10 +1,12 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/grub: Name initrd-secrets by system, not by initrd
-Date: Thu, 05 Jan 2023 12:54:50 +0000
-Message-ID: <209156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/grub: Name initrd-secrets by system, not by initrd
+Date: Thu, 05 Jan 2023 12:54:51 +0000
+Message-ID: <209156.patch.678eed323ffd@nixpkgs.nixlore.dev>
+In-Reply-To: <209156@nixpkgs.nixlore.dev>
+References: <209156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156/commits/678eed323ffd90117472cd432ebe85dddaff07f1
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,7 +34,7 @@ Additional changes in this patch.
   is not changing the initrd. I have checked that the test fails if I
   undo my change.
 
-* Persist the useBootLoader boot disk state, similarly to other state.
+* Persist the useBootLoader disk state, similarly to other boot state.
   * I had to do this, otherwise I could not find a route to testing the
     alternate boot configuration. I did attempt a few different ways of
     testing this, including directly running install-grub.pl, but what
@@ -47,36 +49,165 @@ My change to persist the useBootLoader state could break things,
 conceptually. I need some help here discovering if that is the case,
 possibly by letting this run through a staging CI if there is one.
 
-Fixes #114594.
+Fix #114594.
 
 cc potential reviewers:
 
 @lopsided98 (original implementer) @joachifm (original reviewer),
 @wkennington (numerous fixes to grub-install.pl), @lheckemann (wrote
 original secrets test).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209156
-base-commit: 2f4e98edef02450b578574073fe686567dd4dc23
+ .../system/boot/loader/grub/install-grub.pl   |  7 ++-
+ nixos/modules/virtualisation/qemu-vm.nix      | 21 ++++++-
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/initrd-secrets-changing.nix       | 58 +++++++++++++++++++
+ 4 files changed, 81 insertions(+), 6 deletions(-)
+ create mode 100644 nixos/tests/initrd-secrets-changing.nix
+
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index d5f019423b64..54e267ecf972 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -450,8 +450,9 @@ sub addEntry {
+ 
+     # Include second initrd with secrets
+     if (-e -x "$path/append-initrd-secrets") {
+-        my $initrdName = basename($initrd);
+-        my $initrdSecretsPath = "$bootPath/kernels/$initrdName-secrets";
++        # Name the initrd secrets after the system from which they're derived.
++        my $systemName = basename(Cwd::abs_path("$path"));
++        my $initrdSecretsPath = "$bootPath/kernels/$systemName-secrets";
+ 
+         mkpath(dirname($initrdSecretsPath), 0, 0755);
+         my $oldUmask = umask;
+@@ -463,7 +464,7 @@ sub addEntry {
+         if (-e $initrdSecretsPathTemp && ! -z _) {
+             rename $initrdSecretsPathTemp, $initrdSecretsPath or die "failed to move initrd secrets into place: $!\n";
+             $copied{$initrdSecretsPath} = 1;
+-            $initrd .= " " . ($grubBoot->path eq "/" ? "" : $grubBoot->path) . "/kernels/$initrdName-secrets";
++            $initrd .= " " . ($grubBoot->path eq "/" ? "" : $grubBoot->path) . "/kernels/$systemName-secrets";
+         } else {
+             unlink $initrdSecretsPathTemp;
+             rmdir dirname($initrdSecretsPathTemp);
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index edc6dfdc15ae..1ce16281f9f9 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -152,9 +152,11 @@ let
+ 
+       ${lib.optionalString cfg.useBootLoader
+       ''
+-        # Create a writable copy/snapshot of the boot disk.
+-        # A writable boot disk can be booted from automatically.
+-        ${qemu}/bin/qemu-img create -f qcow2 -F qcow2 -b ${bootDisk}/disk.img "$TMPDIR/disk.img"
++        if ${if !cfg.persistBootDevice then "true" else "! test -e $TMPDIR/disk.img"}; then
++          # Create a writable copy/snapshot of the boot disk.
++          # A writable boot disk can be booted from automatically.
++          ${qemu}/bin/qemu-img create -f qcow2 -F qcow2 -b ${bootDisk}/disk.img "$TMPDIR/disk.img"
++        fi
+ 
+         NIX_EFI_VARS=$(readlink -f "''${NIX_EFI_VARS:-${cfg.efiVars}}")
+ 
+@@ -367,6 +369,17 @@ in
+           '';
+       };
+ 
++    virtualisation.persistBootDevice =
++      mkOption {
++        type = types.bool;
++        default = false;
++        description =
++          lib.mdDoc ''
++            If useBootLoader is specified, whether to recreate the boot device
++            on each instantiaton or allow it to persist.
++            '';
++      };
++
+     virtualisation.emptyDiskImages =
+       mkOption {
+         type = types.listOf types.ints.positive;
+@@ -835,6 +848,8 @@ in
+     # * The disks are attached in `virtualisation.qemu.drives`.
+     #   Their order makes them appear as devices `a`, `b`, etc.
+     # * `fileSystems."/boot"` is adjusted to be on device `b`.
++    # * The disk.img is recreated each time the VM is booted unless
++    #   virtualisation.persistBootDevice is set.
+ 
+     # If `useBootLoader`, GRUB goes to the second disk, see
+     # note [Disk layout with `useBootLoader`].
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 91291d2bbfec..3be68a2a9184 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -279,6 +279,7 @@ in {
+   initrd-network-ssh = handleTest ./initrd-network-ssh {};
+   initrdNetwork = handleTest ./initrd-network.nix {};
+   initrd-secrets = handleTest ./initrd-secrets.nix {};
++  initrd-secrets-changing = handleTest ./initrd-secrets-changing.nix {};
+   input-remapper = handleTest ./input-remapper.nix {};
+   inspircd = handleTest ./inspircd.nix {};
+   installer = handleTest ./installer.nix {};
+diff --git a/nixos/tests/initrd-secrets-changing.nix b/nixos/tests/initrd-secrets-changing.nix
+new file mode 100644
+index 000000000000..775c69d0142d
+--- /dev/null
++++ b/nixos/tests/initrd-secrets-changing.nix
+@@ -0,0 +1,58 @@
++{ system ? builtins.currentSystem
++, config ? {}
++, pkgs ? import ../.. { inherit system config; }
++, lib ? pkgs.lib
++, testing ? import ../lib/testing-python.nix { inherit system pkgs; }
++}:
++
++let
++  secret1InStore = pkgs.writeText "topsecret" "iamasecret1";
++  secret2InStore = pkgs.writeText "topsecret" "iamasecret2";
++in
++
++testing.makeTest {
++  name = "initrd-secrets-changing";
++
++  nodes.machine = { ... }: {
++    virtualisation.useBootLoader = true;
++    virtualisation.persistBootDevice = true;
++
++    boot.loader.grub.device = "/dev/vda";
++
++    boot.initrd.secrets = {
++      "/test" = secret1InStore;
++      "/run/keys/test" = secret1InStore;
++    };
++    boot.initrd.postMountCommands = "cp /test /mnt-root/secret-from-initramfs";
++
++    specialisation.secrets2System.configuration = {
++      boot.initrd.secrets = lib.mkForce {
++        "/test" = secret2InStore;
++        "/run/keys/test" = secret2InStore;
++      };
++    };
++  };
++
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("multi-user.target")
++    print(machine.succeed("cat /run/keys/test"))
++    machine.succeed(
++        "cmp ${secret1InStore} /secret-from-initramfs",
++        "cmp ${secret1InStore} /run/keys/test",
++    )
++    # Select the second boot entry corresponding to the specialisation secrets2System.
++    machine.succeed("grub-reboot 1")
++    machine.shutdown()
++
++    with subtest("Check that the specialisation's secrets are distinct despite identical kernels"):
++        machine.wait_for_unit("multi-user.target")
++        print(machine.succeed("cat /run/keys/test"))
++        machine.succeed(
++            "cmp ${secret2InStore} /secret-from-initramfs",
++            "cmp ${secret2InStore} /run/keys/test",
++        )
++        machine.shutdown()
++  '';
++}
