@@ -1,44 +1,125 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.wordpress: iterate over versions
-Date: Thu, 05 Jan 2023 02:41:17 +0000
-Message-ID: <209127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.wordpress: iterate over versions
+Date: Thu, 05 Jan 2023 02:41:18 +0000
+Message-ID: <209127.patch.de49ddabaea0@nixpkgs.nixlore.dev>
+In-Reply-To: <209127@nixpkgs.nixlore.dev>
+References: <209127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209127/commits/de49ddabaea028aec44225424c1a3be8279e9162
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-As a follow up to f9d1f80045d3ae01741896127837eba9f1559603, we should add the ability to test explicit versions of the wordpress derivation. Since we are currently only supporting wordpress6_1 in unstable, this change is a noop.
+As a follow up to f9d1f80045d3ae01741896127837eba9f1559603, we should
+add the ability to test explicit versions of the wordpress derivation.
+Since we are currently only supporting wordpress6_1 in unstable, this
+change is a noop.
 
 Updates #209051
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209127
-base-commit: 17b0cf40e3ce85207d180d792cddc4a37125db36
+ nixos/tests/wordpress.nix | 33 ++++++++++++++++++++++-----------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+index 416a20aa7fe8..6a460dbce354 100644
+--- a/nixos/tests/wordpress.nix
++++ b/nixos/tests/wordpress.nix
+@@ -1,6 +1,6 @@
+-import ./make-test-python.nix ({ pkgs, ... }:
++import ./make-test-python.nix ({ lib, pkgs, ... }:
+ 
+-{
++rec {
+   name = "wordpress";
+   meta = with pkgs.lib.maintainers; {
+     maintainers = [
+@@ -10,17 +10,22 @@ import ./make-test-python.nix ({ pkgs, ... }:
+     ];
+   };
+ 
+-  nodes = {
+-    wp_httpd = { ... }: {
++  nodes = lib.foldl (a: version: let
++    package = pkgs."wordpress${version}";
++  in a // {
++    "wp${version}_httpd" = _: {
+       services.httpd.adminAddr = "webmaster@site.local";
+       services.httpd.logPerVirtualHost = true;
+ 
++      services.wordpress.webserver = "httpd";
+       services.wordpress.sites = {
+         "site1.local" = {
+           database.tablePrefix = "site1_";
++          inherit package;
+         };
+         "site2.local" = {
+           database.tablePrefix = "site2_";
++          inherit package;
+         };
+       };
+ 
+@@ -28,14 +33,16 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
+     };
+ 
+-    wp_nginx = { ... }: {
++    "wp${version}_nginx" = _: {
+       services.wordpress.webserver = "nginx";
+       services.wordpress.sites = {
+         "site1.local" = {
+           database.tablePrefix = "site1_";
++          inherit package;
+         };
+         "site2.local" = {
+           database.tablePrefix = "site2_";
++          inherit package;
+         };
+       };
+ 
+@@ -43,34 +50,38 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
+     };
+ 
+-    wp_caddy = { ... }: {
++    "wp${version}_caddy" = _: {
+       services.wordpress.webserver = "caddy";
+       services.wordpress.sites = {
+         "site1.local" = {
+           database.tablePrefix = "site1_";
++          inherit package;
+         };
+         "site2.local" = {
+           database.tablePrefix = "site2_";
++          inherit package;
+         };
+       };
+ 
+       networking.firewall.allowedTCPPorts = [ 80 ];
+       networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
+     };
+-  };
++  }) {} [
++    "6_1"
++  ];
+ 
+   testScript = ''
+     import re
+ 
+     start_all()
+ 
+-    wp_httpd.wait_for_unit("httpd")
+-    wp_nginx.wait_for_unit("nginx")
+-    wp_caddy.wait_for_unit("caddy")
++    ${lib.concatStrings (lib.mapAttrsToList (name: value: ''
++      ${name}.wait_for_unit("${(value null).services.wordpress.webserver}")
++    '') nodes)}
+ 
+     site_names = ["site1.local", "site2.local"]
+ 
+-    for machine in (wp_httpd, wp_nginx, wp_caddy):
++    for machine in (${lib.concatStringsSep ", " (builtins.attrNames nodes)}):
+         for site_name in site_names:
+             machine.wait_for_unit(f"phpfpm-wordpress-{site_name}")
+ 
