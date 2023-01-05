@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.vulture: 2.5 -> 2.6
-Date: Thu, 05 Jan 2023 15:14:43 +0000
-Message-ID: <209180.patch.bbc981ec236e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.wandb: 0.13.5 -> 0.13.7
+Date: Thu, 05 Jan 2023 15:14:44 +0000
+Message-ID: <209180.patch.4d1ff9f6f1f9@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/bbc981ec236e05adc194eec578a6ed3b75821427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/4d1ff9f6f1f9f1b54ded267ba30064359bdd0cda
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vulture/default.nix | 4 ++--
+ pkgs/development/python-modules/wandb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vulture/default.nix b/pkgs/development/python-modules/vulture/default.nix
-index 0062bbd9e415..bb5d1fd31b45 100644
---- a/pkgs/development/python-modules/vulture/default.nix
-+++ b/pkgs/development/python-modules/vulture/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index b649bd16880a..8925ea7f3476 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -39,7 +39,7 @@
  
  buildPythonPackage rec {
-   pname = "vulture";
--  version = "2.5";
-+  version = "2.6";
+   pname = "wandb";
+-  version = "0.13.5";
++  version = "0.13.7";
    format = "setuptools";
  
    disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KDFpQFXrLjagnDt2gJNINxArm2wJaSBuOQLVE2Ehd8M=";
-+    hash = "sha256-JRX6hIGBAB3Ipzq6agGhoXQG9dNy8k7H9xkYZvn0mX4=";
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1GoFmncG5bUWJOIUDLatopQMxCFsmlcj8aofJMGUTzQ=";
++    hash = "sha256-o9mIGSILztnHY3Eyb0MlznUEdMbCfA1BT6ux0UlesBc=";
    };
  
-   postPatch = ''
+   patches = [
