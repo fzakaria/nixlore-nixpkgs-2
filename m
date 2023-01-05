@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_20: 1.20rc1 -> 1.20rc2
-Date: Thu, 05 Jan 2023 08:45:42 +0000
-Message-ID: <209082.merged.1672908342@nixpkgs.nixlore.dev>
-In-Reply-To: <209082@nixpkgs.nixlore.dev>
-References: <209082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: cherry-pick patch to fix tests
+Date: Thu, 05 Jan 2023 08:46:13 +0000
+Message-ID: <209139.c1371931943@nixpkgs.nixlore.dev>
+In-Reply-To: <209139@nixpkgs.nixlore.dev>
+References: <209139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209082
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209139#issuecomment-1371931943
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19a8a0ad21f9168d358abc36dea35c3a10081fd5.
+Hrm, this will need to go to staging.  One moment.
