@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nailgun: split into client and server
-Date: Thu, 05 Jan 2023 03:29:15 +0000
-Message-ID: <204732.c1371743769@nixpkgs.nixlore.dev>
-In-Reply-To: <204732@nixpkgs.nixlore.dev>
-References: <204732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd/iso-image: honor EFI boot timeout
+Date: Thu, 05 Jan 2023 17:40:38 +0000
+Message-ID: <204669.c1372529264@nixpkgs.nixlore.dev>
+In-Reply-To: <204669@nixpkgs.nixlore.dev>
+References: <204669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732#issuecomment-1371743769
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204669#issuecomment-1372529264
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1659
+Successfully created backport PR #209189 for `release-22.11`.
