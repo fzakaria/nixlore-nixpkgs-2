@@ -1,40 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.xmlschema: 1.11.3 -> 2.1.1
-Date: Thu, 05 Jan 2023 15:14:56 +0000
-Message-ID: <209180.patch.f0f59b94fea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.xxhash: 3.1.0 -> 3.2.0
+Date: Thu, 05 Jan 2023 15:14:57 +0000
+Message-ID: <209180.patch.7be5ba8e8375@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/f0f59b94fea075e62f29816cdbeb415535799b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/7be5ba8e83755c0c2bfcdebd6e3dd2457bb8dd0f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
+ pkgs/development/python-modules/xxhash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index 3dcfe8d7d026..b22f626d1a73 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
+index 658784387354..00cc42ee56c2 100644
+--- a/pkgs/development/python-modules/xxhash/default.nix
++++ b/pkgs/development/python-modules/xxhash/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "xmlschema";
--  version = "1.11.3";
-+  version = "2.1.1";
-   format = "setuptools";
+-  version = "3.1.0";
++  version = "3.2.0";
+   pname = "xxhash";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-z6VgLRDp5PHaYstdV30gt6xGVd4uifz4LkYQ2z3ayk4=";
-+    hash = "sha256-rt7QScg458ezDwktO1QRydmC3XqedX+kPpv6J+JvLzQ=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-rCGx4h3G/f7ppXtT9Hd1OdU6hPLhVGo/gC8Vn5lmvcE=";
++    sha256 = "sha256-Gv1Hr4lVxdtzD2MK1TrnmM9/rgrLZM67PPlNNcR90Ig=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
