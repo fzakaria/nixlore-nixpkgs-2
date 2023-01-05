@@ -1,27 +1,41 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-wallpapers: 6.1.0 -> 7.0.0
-Date: Thu, 05 Jan 2023 05:23:52 +0000
-Message-ID: <209126.c1371796038@nixpkgs.nixlore.dev>
-In-Reply-To: <209126@nixpkgs.nixlore.dev>
-References: <209126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-semver-checks: 0.14.0 -> 0.15.0
+Date: Thu, 05 Jan 2023 05:31:34 +0000
+Message-ID: <209136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209126#issuecomment-1371796038
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209136
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Diff: https://github.com/obi1kenobi/cargo-semver-checks/compare/v0.14.0...v0.15.0
 
-The new wallpaper:
+###### Description of changes
 
-https://user-images.githubusercontent.com/20080233/210707566-4306d149-c88d-454f-a74f-15e0297ae520.png
+###### Things done
 
-The following wallpaper is removed:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://user-images.githubusercontent.com/20080233/210707695-5fd60f4d-0324-4446-9915-be5a0d19c155.png
-
-If you use this wallpaper previously, you might get black background after upgrading, reconfigure your wallpapers in the settings.
-
-https://user-images.githubusercontent.com/20080233/210707589-98c327fd-23ec-4593-9c10-e0dc15636d3d.png
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209136
+base-commit: 61c48e5ed13aabcffda52426a7844588e87a0e82
