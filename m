@@ -1,20 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drperceptron" <drperceptron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
-Date: Wed, 04 Jan 2023 23:52:11 +0000
-Message-ID: <208983.rc1061977770@nixpkgs.nixlore.dev>
-In-Reply-To: <208983.patch.53fc887582fb@nixpkgs.nixlore.dev>
-References: <208983@nixpkgs.nixlore.dev> <208983.patch.53fc887582fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ioquake3: fix binaries installation location; bump version
+Date: Thu, 05 Jan 2023 00:02:03 +0000
+Message-ID: <209008.c1371561074@nixpkgs.nixlore.dev>
+In-Reply-To: <209008@nixpkgs.nixlore.dev>
+References: <209008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1061977770
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209008#issuecomment-1371561074
+X-GitHub-Login: drperceptron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
-> @@ -60,8 +60,8 @@
-> 
->  <programlisting>
+Adding `FULLBINEXT=` to `installFlags` removes the annoying architecture extensions on the executable file names (e.g. `ioquake3` instead of `ioquake3.x86_64`).
 
-Maybe we could start marking these `language="nix nixos-module"`. Then we could re-add those links automatically.
+However the package's documentation consistently references the packaged executables with architecture suffix (e.g. `ioquake3.x86_64.exe`) so we should follow their convention unless someone has a strong opinion to the contrary.
