@@ -1,52 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.fpyutils: 2.2.1 -> 3.0.1
-Date: Thu, 05 Jan 2023 20:55:47 +0000
-Message-ID: <209213.patch.ae5e85d2ee6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.md-toc: 8.1.6 -> 8.1.7
+Date: Thu, 05 Jan 2023 20:55:48 +0000
+Message-ID: <209213.patch.5498a34a68f2@nixpkgs.nixlore.dev>
 In-Reply-To: <209213@nixpkgs.nixlore.dev>
 References: <209213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209213/commits/ae5e85d2ee6d514d2f30c0d96358234bc9865668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209213/commits/5498a34a68f2557d3904a69049479f40945ccb5d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://blog.franco.net.eu.org/software/fpyutils-3.0.1/release.html
+Changelog: https://blog.franco.net.eu.org/software/CHANGELOG-md-toc.html
 ---
- pkgs/development/python-modules/fpyutils/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/md-toc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fpyutils/default.nix b/pkgs/development/python-modules/fpyutils/default.nix
-index bc36a5abec75..21ddae351f12 100644
---- a/pkgs/development/python-modules/fpyutils/default.nix
-+++ b/pkgs/development/python-modules/fpyutils/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/md-toc/default.nix b/pkgs/development/python-modules/md-toc/default.nix
+index 39812139300d..fca694ca19b0 100644
+--- a/pkgs/development/python-modules/md-toc/default.nix
++++ b/pkgs/development/python-modules/md-toc/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "fpyutils";
--  version = "2.2.1";
-+  version = "3.0.1";
+   pname = "md-toc";
+-  version = "8.1.6";
++  version = "8.1.7";
    format = "setuptools";
  
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "frnmst";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-5dikfR648AhQUMX/hS0igIy9gnMyxUHddp1xaxNyYCo=";
-+    hash = "sha256-cmCD8uKPX/7Ak6jAqzCvDqR1FgH09GaLfLTZdBQB+bs=";
+     rev = version;
+-    hash = "sha256-Wtb2xHBj6RYVfUkPmRMxUti7UBj1PVh9ZCDienYX4Bw=";
++    hash = "sha256-zC7//0q4jkj2yjex/Ea4fslCvPQbd8S1LmvL01kSZZk=";
    };
  
    propagatedBuildInputs = [
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Collection of useful non-standard Python functions";
-     homepage = "https://github.com/frnmst/fpyutils";
--    changelog = "https://blog.franco.net.eu.org/software/fpyutils-3.0.1/release.html";
-+    changelog = "https://blog.franco.net.eu.org/software/fpyutils-${version}/release.html";
-     license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ fab ];
-   };
