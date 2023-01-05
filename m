@@ -1,45 +1,56 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [22.11] root: 6.26.8 -> 6.26.10 , fix build on aarch64-linux, and add XRootD support
-Date: Thu, 05 Jan 2023 13:01:35 +0000
-Message-ID: <209158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] root: fix build on aarch64-linux (#203267)
+Date: Thu, 05 Jan 2023 13:01:36 +0000
+Message-ID: <209158.patch.70d36892b8a4@nixpkgs.nixlore.dev>
+In-Reply-To: <209158@nixpkgs.nixlore.dev>
+References: <209158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209158/commits/70d36892b8a49d9ffef06cc86f6180ec0510adf1
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR backports:
-*   #203267 (fix `aarch64-linux` build)
-*   #205394 (add XRootD support, 6.26.8 -> 6.26.10 and propagate `nlohmann_json`)
-
-Should we backport 682eac0d2222909f5b8914e5d66d145d1d67783d ? It merely changed the expression format of `hepmc3`, but is part of #205394.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 280b4b8279563836c8ff978605492eed6c782392)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209158
-base-commit: 1a7defec9b40184014939a6a372706956b73f059
+ pkgs/applications/science/misc/root/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                 | 2 ++
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 30ff02c1f2ca..12b181d2edd4 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -207,6 +207,8 @@ stdenv.mkDerivation rec {
+     "-Druntime_cxxmodules=OFF"
+   ];
+ 
++  NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
++
+   postInstall = ''
+     for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
+       wrapProgram "$out/bin/$prog" \
+@@ -262,9 +264,5 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = [ maintainers.veprbl ];
+     license = licenses.lgpl21;
+-
+-    # See https://github.com/NixOS/nixpkgs/pull/192581#issuecomment-1256860426
+-    # for some context on issues on aarch64.
+-    broken = stdenv.isAarch64 && stdenv.isLinux;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ba0e8e963cf..af0182819fe6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36263,6 +36263,8 @@ with pkgs;
+   root = callPackage ../applications/science/misc/root {
+     python = python3;
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreSymbolication OpenGL;
++    # https://github.com/NixOS/nixpkgs/issues/201254
++    stdenv = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc11Stdenv else stdenv;
+   };
+ 
+   root5 = lowPrio (callPackage ../applications/science/misc/root/5.nix {
