@@ -1,53 +1,51 @@
 From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] ocamlPackages.gstreamer: fix build on darwin
-Date: Thu, 05 Jan 2023 03:48:41 +0000
-Message-ID: <209132.patch.5c304acd4332@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] ocamlPackages.ffmpeg-avutil: fix build on darwin
+Date: Thu, 05 Jan 2023 03:48:42 +0000
+Message-ID: <209132.patch.9a5b1e495fdd@nixpkgs.nixlore.dev>
 In-Reply-To: <209132@nixpkgs.nixlore.dev>
 References: <209132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209132/commits/5c304acd4332e5e582572e1ef12947a563a91877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209132/commits/9a5b1e495fdd63232c1469a4f982c3e86f6ce39f
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gstreamer/default.nix | 4 ++--
- pkgs/top-level/ocaml-packages.nix                    | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix | 5 +++--
+ pkgs/top-level/ocaml-packages.nix                       | 1 +
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gstreamer/default.nix b/pkgs/development/ocaml-modules/gstreamer/default.nix
-index 4ef3e98cb75e..34407299914a 100644
---- a/pkgs/development/ocaml-modules/gstreamer/default.nix
-+++ b/pkgs/development/ocaml-modules/gstreamer/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, pkg-config, glib, gst_all_1 }:
-+{ lib, stdenv, buildDunePackage, fetchFromGitHub, dune-configurator, AppKit, Foundation, pkg-config, glib, gst_all_1 }:
- 
- buildDunePackage rec {
-   pname = "gstreamer";
-@@ -12,7 +12,7 @@ buildDunePackage rec {
-   };
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix
+index 121fb115146e..7635fb6d1218 100644
+--- a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix
++++ b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix
+@@ -1,4 +1,5 @@
+-{ lib, buildDunePackage, dune-configurator, pkg-config, fetchFromGitHub, callPackage
++{ lib, stdenv, buildDunePackage, dune-configurator, pkg-config, fetchFromGitHub, callPackage
++, AudioToolbox, VideoToolbox
+ , ffmpeg-base ? callPackage ./base.nix { }
+ , ffmpeg
+ }:
+@@ -11,7 +12,7 @@ buildDunePackage {
+   inherit (ffmpeg-base) version src useDune2;
  
    nativeBuildInputs = [ pkg-config ];
 -  buildInputs = [ dune-configurator ];
-+  buildInputs = [ dune-configurator ] ++ lib.optionals stdenv.isDarwin [ AppKit Foundation ];
-   propagatedBuildInputs = [ glib.dev gst_all_1.gstreamer.dev gst_all_1.gst-plugins-base ];
++  buildInputs = [ dune-configurator ] ++ lib.optionals stdenv.isDarwin [ AudioToolbox VideoToolbox ];
+   propagatedBuildInputs = [ ffmpeg.dev ];
  
-   CFLAGS_COMPILE = [
+   doCheck = true;
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f2816f20cbad..5e6ec1a742d3 100644
+index 5e6ec1a742d3..1e91050020a2 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -522,7 +522,9 @@ let
-       inherit (pkgs) gsl;
+@@ -448,6 +448,7 @@ let
+     ffmpeg = callPackage ../development/ocaml-modules/ffmpeg { };
+     ffmpeg-avutil = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avutil.nix {
+       inherit (pkgs) ffmpeg;
++      inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox VideoToolbox;
      };
- 
--    gstreamer = callPackage ../development/ocaml-modules/gstreamer { };
-+    gstreamer = callPackage ../development/ocaml-modules/gstreamer {
-+      inherit (pkgs.darwin.apple_sdk.frameworks) AppKit Foundation;
-+    };
- 
-     h2 = callPackage ../development/ocaml-modules/h2 { };
- 
+     ffmpeg-avcodec = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix {
+       inherit (pkgs) ffmpeg;
