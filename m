@@ -1,27 +1,20 @@
-From: "hugosenari" <hugosenari@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Thu, 05 Jan 2023 22:33:08 +0000
-Message-ID: <209192.rc1062952199@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.rc1062951898@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.rc1062951898@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_miniflux:_2.0.40_=E2=86=92?= =?utf-8?q?_2.0.41?=
+Date: Thu, 05 Jan 2023 22:34:46 +0000
+Message-ID: <209239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1062952199
-X-GitHub-Login: hugosenari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209239
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
-> @@ -0,0 +1,146 @@
-> [...]
-> +  fixupPhase = ''
-> +    patchShebangs $out/libexec/cockpit-certificate-helper
-> +    patchShebangs $out/share/cockpit/motd/update-motd
-> +    PATH=${python3Packages.python.withPackages (p: with p;[ pygobject3 ])}/bin patchShebangs $out/libexec/cockpit-client
-> +    patchShebangs $out/libexec/cockpit-desktop
-> +
-> +    wrapProgram $out/bin/cockpit-bridge \
-> +      --suffix LD_LIBRARY_PATH : /run/current-system/sw/lib \
+Bot-based backport to `release-22.11`, triggered by a label in #205541.
 
-also: trailing backslah?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209239
+base-commit: 046e9761efe3ea84bc7388408f3db7c749747511
