@@ -1,15 +1,25 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lima-bin: init binary derivation at 0.14.2
-Date: Thu, 05 Jan 2023 15:13:56 +0000
-Message-ID: <209171.c1372345949@nixpkgs.nixlore.dev>
-In-Reply-To: <209171@nixpkgs.nixlore.dev>
-References: <209171@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-01-05
+Date: Thu, 05 Jan 2023 15:14:41 +0000
+Message-ID: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209171#issuecomment-1372345949
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roblabla Yes, that is my plan.
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/205270
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209180
+base-commit: d0204585358a5488565e21fe214e45a1a7996b11
