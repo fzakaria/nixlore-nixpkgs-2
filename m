@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etebase-server: 0.10.0 -> 0.11.0
-Date: Thu, 05 Jan 2023 16:50:04 +0000
-Message-ID: <208927.c1372468062@nixpkgs.nixlore.dev>
-In-Reply-To: <208927@nixpkgs.nixlore.dev>
-References: <208927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.14.0 -> 1.14.1
+Date: Thu, 05 Jan 2023 16:51:05 +0000
+Message-ID: <208909.c1372469147@nixpkgs.nixlore.dev>
+In-Reply-To: <208909@nixpkgs.nixlore.dev>
+References: <208909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208927#issuecomment-1372468062
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208909#issuecomment-1372469147
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 208909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/774
+  1 package built:
+
+- goreleaser
