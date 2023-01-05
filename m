@@ -1,27 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] russ: init at unstable-2022-11-19
-Date: Thu, 05 Jan 2023 08:23:22 +0000
-Message-ID: <205478.rc1062212864@nixpkgs.nixlore.dev>
-In-Reply-To: <205478.rc1060765556@nixpkgs.nixlore.dev>
-References: <205478@nixpkgs.nixlore.dev> <205478.rc1060765556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.4.5 -> 4.5.0
+Date: Thu, 05 Jan 2023 09:10:29 +0000
+Message-ID: <205107.r1237053641@nixpkgs.nixlore.dev>
+In-Reply-To: <205107@nixpkgs.nixlore.dev>
+References: <205107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205478#discussion_r1062212864
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205107#pullrequestreview-1237053641
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/russ/default.nix b/pkgs/applications/networking/feedreaders/russ/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "TUI RSS reader with vim-like controls and a local-first, offline-first focus";
-> +    homepage = "https://github.com/ckampfe/russ";
-> +    changelog = "https://github.com/ckampfe/russ/blob/master/CHANGELOG.md";
-> +    license = licenses.agpl3Only;
-> +    maintainers = with maintainers; [ ];
-
-I lost interest in supporting this awaiting a review. I switched to the more common Newsboat.
+I tested this on x86_64 NixOS 22.11, both Web UI and Qt, and didn't notice any major problems (I'm not clicking 'Approve' only because I'm not on master).
