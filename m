@@ -1,22 +1,23 @@
-From: "jonknapp" <jonknapp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.fast_excel: add initial support
-Date: Thu, 05 Jan 2023 17:55:17 +0000
-Message-ID: <209186.rc1062742271@nixpkgs.nixlore.dev>
-In-Reply-To: <209186.rc1062707879@nixpkgs.nixlore.dev>
-References: <209186@nixpkgs.nixlore.dev> <209186.rc1062707879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: fix mongodb to a stable version
+Date: Thu, 05 Jan 2023 18:01:03 +0000
+Message-ID: <209175.c1372550068@nixpkgs.nixlore.dev>
+In-Reply-To: <209175@nixpkgs.nixlore.dev>
+References: <209175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209186#discussion_r1062742271
-X-GitHub-Login: jonknapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209175#issuecomment-1372550068
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -161,6 +161,10 @@ in
->    exiv2 = attrs: {
->      buildFlags = [ "--with-exiv2-lib=${exiv2}/lib" "--with-exiv2-include=${exiv2.dev}/include" ];
->    };
-> +
+> @Et7f3:
+> scons: Reading SConscript files ...
+> Mkdir("build/scons")
+> scons version: 3.1.2
+> python version: 2 7 18 'final' 0
+> ...
+> ImportError: No module named yaml
 
-Sorry about that; that's what I get for editing through the online editor :)
+Looking at the error message, I'm sure that the fix of `mongodb-4_0` (i.e. adding `python2Packages.pyyaml5` to nixpkgs) will work against #201859...
