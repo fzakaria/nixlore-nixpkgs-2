@@ -1,17 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-assume-role: init at 0.3.2
-Date: Thu, 05 Jan 2023 21:53:04 +0000
-Message-ID: <208952.r1238097209@nixpkgs.nixlore.dev>
-In-Reply-To: <208952@nixpkgs.nixlore.dev>
-References: <208952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
+Date: Thu, 05 Jan 2023 21:54:20 +0000
+Message-ID: <208939.c1372826553@nixpkgs.nixlore.dev>
+In-Reply-To: <208939@nixpkgs.nixlore.dev>
+References: <208939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208952#pullrequestreview-1238097209
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#issuecomment-1372826553
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: KAction <KAction@users.noreply.github.com>
+It's not always possible to get all test suites running, especially if they use gui functionality.
