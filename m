@@ -1,10 +1,12 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/etebase-server: Leverage $PATH
-Date: Thu, 05 Jan 2023 05:22:15 +0000
-Message-ID: <209134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/etebase-server: Leverage $PATH
+Date: Thu, 05 Jan 2023 05:22:16 +0000
+Message-ID: <209134.patch.2de6979bd90d@nixpkgs.nixlore.dev>
+In-Reply-To: <209134@nixpkgs.nixlore.dev>
+References: <209134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209134/commits/2de6979bd90d4523dd7ee49a8bfb931067808fca
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,45 @@ Content-Transfer-Encoding: 8bit
 This simplifies the existing module
 but also enables consumers to call `etebase-server`
 from custom preStart commands (i.e. user creation commands).
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [N/A] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209134
-base-commit: 61c48e5ed13aabcffda52426a7844588e87a0e82
+ nixos/modules/services/misc/etebase-server.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/etebase-server.nix b/nixos/modules/services/misc/etebase-server.nix
+index c3723d188146..045048a1a2e3 100644
+--- a/nixos/modules/services/misc/etebase-server.nix
++++ b/nixos/modules/services/misc/etebase-server.nix
+@@ -179,21 +179,21 @@ in
+       description = "An Etebase (EteSync 2.0) server";
+       after = [ "network.target" "systemd-tmpfiles-setup.service" ];
+       wantedBy = [ "multi-user.target" ];
++      path = [ pythonEnv ];
+       serviceConfig = {
+         User = cfg.user;
+         Restart = "always";
+         WorkingDirectory = cfg.dataDir;
+       };
+       environment = {
+-        PYTHONPATH = "${pythonEnv}/${pkgs.python3.sitePackages}";
+         ETEBASE_EASY_CONFIG_PATH = configIni;
+       };
+       preStart = ''
+         # Auto-migrate on first run or if the package has changed
+         versionFile="${cfg.dataDir}/src-version"
+         if [[ $(cat "$versionFile" 2>/dev/null) != ${pkgs.etebase-server} ]]; then
+-          ${pythonEnv}/bin/etebase-server migrate --no-input
+-          ${pythonEnv}/bin/etebase-server collectstatic --no-input --clear
++          etebase-server migrate --no-input
++          etebase-server collectstatic --no-input --clear
+           echo ${pkgs.etebase-server} > "$versionFile"
+         fi
+       '';
+@@ -204,7 +204,7 @@ in
+           else "-b 0.0.0.0 -p ${toString cfg.port}";
+         in ''
+           cd "${pythonEnv}/lib/etebase-server";
+-          ${pythonEnv}/bin/daphne ${networking} \
++          daphne ${networking} \
+             etebase_server.asgi:application
+         '';
+     };
