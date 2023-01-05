@@ -1,56 +1,54 @@
-From: "Aiken Cairncross" <acairncross@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onnx: 1.12.0 -> 1.13.0
-Date: Thu, 05 Jan 2023 23:37:06 +0000
-Message-ID: <209247.patch.17fe63faf9e3@nixpkgs.nixlore.dev>
-In-Reply-To: <209247@nixpkgs.nixlore.dev>
-References: <209247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
+Date: Thu, 05 Jan 2023 23:41:19 +0000
+Message-ID: <209063.rc1062985897@nixpkgs.nixlore.dev>
+In-Reply-To: <209063.rc1062977802@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev> <209063.rc1062977802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209247/commits/17fe63faf9e31ce24f2bb8f0e24069d692d3e4d2
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1062985897
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/onnx/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -284,21 +282,63 @@ in
+> [...]
+> +        patchelf perl texinfo xz;
+> +
+> +      ${localSystem.libc} = getLibc prevStage;
+> +
+> +      gcc-unwrapped =
+> +        let makeStaticLibrariesAndMark = pkg:
+> +              lib.makeOverridable (pkg.override { stdenv = self.makeStaticLibraries self.stdenv; })
+> +                .overrideAttrs (a: { pname = "${a.pname}-stage2"; });
 
-diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-index a266fb4e6b44..e85c7f10c0ab 100644
---- a/pkgs/development/python-modules/onnx/default.nix
-+++ b/pkgs/development/python-modules/onnx/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "onnx";
--  version = "1.12.0";
-+  version = "1.13.0";
-   format = "setuptools";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-E7PnfSdSO52/TzDfyclZRVhZ1eNOkhxE9xLWm4Np7/k=";
-+    sha256 = "sha256-QQs5lQNnhX+XtlCTaB/iSVouI9Y3d6is6vlsVqFtFm4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -50,9 +50,13 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     chmod +x tools/protoc-gen-mypy.sh.in
--    patchShebangs tools/protoc-gen-mypy.py
--    substituteInPlace tools/protoc-gen-mypy.sh.in \
--      --replace "/bin/bash" "${bash}/bin/bash"
-+    patchShebangs tools/protoc-gen-mypy.sh.in
-+  '';
-+
-+  # Set CMAKE_INSTALL_LIBDIR to lib explicitly, because otherwise it gets set
-+  # to lib64 and cmake incorrectly looks for the protobuf library in lib64
-+  preConfigure = ''
-+    export CMAKE_ARGS="-DCMAKE_INSTALL_LIBDIR=lib -DONNX_USE_PROTOBUF_SHARED_LIBS=ON"
-   '';
- 
-   preBuild = ''
+> List of packages with more than one build after the change:
+
+```
+$ nix-store --query ... | uniq -c | ...
+```
+
+Using `uniq -c` here is misleading.  The fact that the lists in the first comment of this PR are roughly the same length is misleading; it's the *numbers* in the first column that matter.  Try `uniq -D` instead:
+
+```
+nix-store -q --requisites $(nix-instantiate . -A stdenv) \
+| cut -b45- \
+| sort \
+| grep '\.drv$' \
+| uniq -D
+```
+
+It also matters a lot *which* packages are rebuilt.  The `bootstrap-stageX-stdenv-linux.drv` derivations are just `linkFarm`s; they are basically instantaneous.  But `gettext` takes forever (very poor internal build parallelism) and is a serialization point in the build graph.
+
+Based on a diff of the output of the command above before and after, it looks like we've added:
+
+- **two** more rebuilds of `gcc` (only *one* expected -- update the PR title?)
+- one more rebuild of `binutils`
+- one more rebuild of `gettext` :vomiting_face: 
+- **two** more rebuilds of `gmp-with-cxx`
+- **two** more rebuilds of `mpfr`
+- one more build of `libxcrypt`
+- one more build of `zlib`
+- **two** more rebuilds of `which`
