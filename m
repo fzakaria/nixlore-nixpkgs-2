@@ -1,15 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] clickhouse: 22.8.5.29 -> 22.8.11.15
-Date: Thu, 05 Jan 2023 11:50:14 +0000
-Message-ID: <209027.merged.1672919414@nixpkgs.nixlore.dev>
-In-Reply-To: <209027@nixpkgs.nixlore.dev>
-References: <209027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snore: 0.2 -> 0.3.1
+Date: Thu, 05 Jan 2023 12:02:12 +0000
+Message-ID: <208958.c1372129869@nixpkgs.nixlore.dev>
+In-Reply-To: <208958@nixpkgs.nixlore.dev>
+References: <208958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209027
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208958#issuecomment-1372129869
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 1a7defec9b40184014939a6a372706956b73f059.
+Result of `nixpkgs-review pr 208958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- snore
