@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freerdp: apply suggestions provided by upstream
-Date: Thu, 05 Jan 2023 02:31:07 +0000
-Message-ID: <208832.merged.1672885867@nixpkgs.nixlore.dev>
-In-Reply-To: <208832@nixpkgs.nixlore.dev>
-References: <208832@nixpkgs.nixlore.dev>
+Subject: Re: devpi-server: add devpi-web plugin
+Date: Thu, 05 Jan 2023 02:42:51 +0000
+Message-ID: <209053.c1371711123@nixpkgs.nixlore.dev>
+In-Reply-To: <209053@nixpkgs.nixlore.dev>
+References: <209053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208832
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209053#issuecomment-1371711123
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56f107cf7ac99c1291df7ed883f6008d26958261.
+hi, i am in favor of adding the package, however i have not been able to test it out myself - i will hopefully have some spare time tomorrow. Cheers!
