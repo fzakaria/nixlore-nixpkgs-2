@@ -1,60 +1,39 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] maintainers: clarify what fields are required
-Date: Thu, 05 Jan 2023 13:50:14 +0000
-Message-ID: <209165.patch.0288ee587fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <209165@nixpkgs.nixlore.dev>
-References: <209165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {libqalculate, qalculate-gtk, qalculate-qt}: 4.5.0 -> 4.5.1
+Date: Thu, 05 Jan 2023 13:51:59 +0000
+Message-ID: <209166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209165/commits/0288ee587fa2a977b7d7cc6c3b452a76f26b1cb7
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209166
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/tests/maintainers.nix       | 1 +
- maintainers/maintainer-list.nix | 8 ++++++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
-index cb1e9ddd5288..be1c8aaa85c5 100644
---- a/lib/tests/maintainers.nix
-+++ b/lib/tests/maintainers.nix
-@@ -1,5 +1,6 @@
- # to run these tests (and the others)
- # nix-build nixpkgs/lib/tests/release.nix
-+# These tests should stay in sync with the comment in maintainers/maintainers-list.nix
- { # The pkgs used for dependencies for the testing itself
-   pkgs ? import ../.. {}
- , lib ? pkgs.lib
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dd72cad382eb..09b3183e2f01 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3,12 +3,13 @@
-     handle = {
-       # Required
-       name = "Your name";
--      email = "address@example.org";
- 
--      # Optional
-+      # Optional, but at least one of email, matrix or githubId must be given
-+      email = "address@example.org";
-       matrix = "@user:example.org";
-       github = "GithubUsername";
-       githubId = your-github-id;
-+
-       keys = [{
-         fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
-       }];
-@@ -25,6 +26,9 @@
-     - `githubId` is your GitHub user ID, which can be found at `https://api.github.com/users/<userhandle>`,
-     - `keys` is a list of your PGP/GPG key fingerprints.
- 
-+    Specifying a GitHub account ensures that you automatically get a review request on
-+    pull requests that modify a package for which you are a maintainer.
-+
-     `handle == github` is strongly preferred whenever `github` is an acceptable attribute name and is short and convenient.
- 
-     If `github` begins with a numeral, `handle` should be prefixed with an underscore.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209166
+base-commit: eda35f193e526d557a1a9929a4141979df601337
