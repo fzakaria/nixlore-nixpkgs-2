@@ -1,73 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: make the build reproducible
-Date: Thu, 05 Jan 2023 12:42:19 +0000
-Message-ID: <208103.c1372167578@nixpkgs.nixlore.dev>
-In-Reply-To: <208103@nixpkgs.nixlore.dev>
-References: <208103@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 12:47:37 +0000
+Message-ID: <208103.rc1062437182@nixpkgs.nixlore.dev>
+In-Reply-To: <208103.rc1059689655@nixpkgs.nixlore.dev>
+References: <208103@nixpkgs.nixlore.dev> <208103.rc1059689655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208103#issuecomment-1372167578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208103#discussion_r1062437182
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> neovim tests seems to have issues on master too
+> diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+> @@ -89,7 +107,7 @@ in
+>        substituteInPlace src/nvim/version.c --replace NVIM_VERSION_CFLAGS "";
+>      '';
+>      # check that the above patching actually works
+> -    disallowedReferences = [ stdenv.cc ];
+> +    disallowedReferences = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
 
-Those should be fixed and not be ignored.
+> The condition will be wrong if the passed in lua is overwritten to  `deterministicLuajit.withPackages (ps: with ps; [ mpack lpeg ])`.
 
-```
-vimCommandCheckHook
-Executing vimCommandCheckHook
-neovimRequireCheckHook
-Executing neovimRequireCheckHook
-=11;?(B(B\documentclass(B{article}
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-~
-building '/nix/store/r7lhvfiqfsk2s0kk898lkvynssvffwja-vim-pack-dir.drv'...
-building '/nix/store/4fcynk06885h9vji4wkir851wkhzld1p-packdir-start.drv'...
-building '/nix/store/6kmz4r9afcikhfdsh5qgs4yip38v78gb-vim-pack-dir.drv'...
-building '/nix/store/87hgl10wvlxzkj5qw4bqpamkkdsgfbka-vim-pack-dir.drv'...
-created 1 symlinks in user environment
-building '/nix/store/bpi2x4apb8c5bl3wv1sa117wrwdwqxrd-vim-pack-dir.drv'...
-building '/nix/store/xmnwdkydkg03dvnsb86vcp6351715d26-neovim-0.8.2-with-opt-plugin.drv'...
-building '/nix/store/il11wb77xxkl4kvdqkvk549msdm14pv0-vim-pack-dir.drv'...
-created 1 symlinks in user environment
-created 1 symlinks in user environment
-building '/nix/store/5dz22l830afvkmjyi16s6h5z3w65yxrm-neovim-0.8.2-remote.drv'...
-building '/nix/store/whjavgk6d9l9yzhr5srcsv76mmfhak7l-neovim-0.8.2-with-plug.drv'...
-created 1 symlinks in user environment
-building '/nix/store/vvamvpgpil97gm4rz7g6xdymd423568b-neovim-0.8.2-with-plugins.drv'...
-Generating remote plugin manifest
-created 1 symlinks in user environment
-building '/nix/store/gvjk45ssi4jilk3pjz09b3dp79hvcw2s-neovim-0.8.2-via-override.drv'...
-building '/nix/store/zv2mdw7w2zscsyrz8yh9v7n33g88246v-test-neovim-0.8.2-with-opt-plugin.drv'...
-Generating remote plugin manifest
-Generating remote plugin manifest
-Generating remote plugin manifest
-building '/nix/store/hxn7zjmgpag4k8ivvkkmlvy67kqzs5n9-test-neovim-0.8.2-with-plug.drv'...
-Generating remote plugin manifest
-=11;?(BDashboard not found                                                                                
-112(B>
-=11;?(B112
-112(B>
-```
+if the passed in lua is overwritten to `deterministicLuajit.withPackages (ps: with ps; [ mpack lpeg ])` then it is expected that there is a runtime reference to that version of Lua, so in that case `disallowedReferences = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;` is correct and `disallowedReferences = [ stdenv.cc ] ++ lib.optional lua.pkgs.isLuaJIT codegenLua;` is wrong.
+
+> chaining condition on the results of other conditions is bad coding style and makes following the code more complicated. Both condition should be based on the same boolean expression.
+
+I disagree, I'd argue in some cases (like here) repeating the same boolean logic in multiple places is bad coding style, and referring to well-named variables captures the intent of the code better and makes it easier to understand, not more complicated.
