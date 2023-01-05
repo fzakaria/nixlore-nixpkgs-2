@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.skodaconnect: 1.3.0 -> 1.3.1
-Date: Thu, 05 Jan 2023 21:49:06 +0000
-Message-ID: <209226.c1372820593@nixpkgs.nixlore.dev>
-In-Reply-To: <209226@nixpkgs.nixlore.dev>
-References: <209226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
+Date: Thu, 05 Jan 2023 21:49:28 +0000
+Message-ID: <209100.c1372820972@nixpkgs.nixlore.dev>
+In-Reply-To: <209100@nixpkgs.nixlore.dev>
+References: <209100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209226#issuecomment-1372820593
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#issuecomment-1372820972
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.skodaconnect
-- python39Packages.skodaconnect
+`nixpkgs-review` happy, aarch64-linux
