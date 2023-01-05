@@ -1,20 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "dacioromero" <dacioromero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
-Date: Thu, 05 Jan 2023 07:02:08 +0000
-Message-ID: <208983.rc1062162151@nixpkgs.nixlore.dev>
-In-Reply-To: <208983.rc1061977770@nixpkgs.nixlore.dev>
-References: <208983@nixpkgs.nixlore.dev> <208983.rc1061977770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: add support for gamemode + mangohud
+Date: Thu, 05 Jan 2023 08:17:29 +0000
+Message-ID: <209047.c1371907001@nixpkgs.nixlore.dev>
+In-Reply-To: <209047@nixpkgs.nixlore.dev>
+References: <209047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1062162151
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209047#issuecomment-1371907001
+X-GitHub-Login: dacioromero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
-> @@ -60,8 +60,8 @@
-> 
->  <programlisting>
-
-for what it's worth it looks like pandoc won't let us set a double language tag without *even more* filters. and we already have way too many of those to be honest :(
+`gamemode -s` reports "gamemode is active" and my HUD works! Since reporting #208182, I switched to nixos-unstable which has Prism Launcher 6.1, so MangoHud detection worked thanks to https://github.com/PrismLauncher/PrismLauncher/pull/569.
