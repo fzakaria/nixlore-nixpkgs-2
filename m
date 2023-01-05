@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] maintainers: make email optional
-Date: Thu, 05 Jan 2023 18:24:14 +0000
-Message-ID: <209165.rc1062768515@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 18:26:42 +0000
+Message-ID: <209165.rc1062770410@nixpkgs.nixlore.dev>
 In-Reply-To: <209165.rc1062729236@nixpkgs.nixlore.dev>
 References: <209165@nixpkgs.nixlore.dev> <209165.rc1062729236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209165#discussion_r1062768515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209165#discussion_r1062770410
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          echo -e "    githubId = $id;\n"
 > +      '' ++ lib.optional (checkedAttrs.email == null && checkedAttrs.github == null && checkedAttrs.matrix == null) ''
 
-Can't you just @ them?
+Note that this change would make 62 maintainers invalid.
