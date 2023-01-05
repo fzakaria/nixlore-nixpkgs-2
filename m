@@ -1,17 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iay: Fix iay package option
-Date: Thu, 05 Jan 2023 18:31:39 +0000
-Message-ID: <209188.r1237857547@nixpkgs.nixlore.dev>
-In-Reply-To: <209188@nixpkgs.nixlore.dev>
-References: <209188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: don't block on aarch64-darwin boostrap tools
+Date: Thu, 05 Jan 2023 18:31:49 +0000
+Message-ID: <209193.c1372585104@nixpkgs.nixlore.dev>
+In-Reply-To: <209193@nixpkgs.nixlore.dev>
+References: <209193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209188#pullrequestreview-1237857547
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209193#issuecomment-1372585104
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This should rebase on master.
+- relevant: #208888
+- should be really fixed by: #202347
