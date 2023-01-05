@@ -1,63 +1,41 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keybinder: disable python bindings
-Date: Thu, 05 Jan 2023 21:58:39 +0000
-Message-ID: <209231.patch.5da27ada7059@nixpkgs.nixlore.dev>
-In-Reply-To: <209231@nixpkgs.nixlore.dev>
-References: <209231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.python-homewizard-energy: 1.3.1 -> 1.4.0
+Date: Thu, 05 Jan 2023 22:00:23 +0000
+Message-ID: <209232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209231/commits/5da27ada70594617d401e36f72cb236b6f7650eb
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209232
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/keybinder/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+Changelog: https://github.com/DCSBL/python-homewizard-energy/releases/tag/v1.4.0
 
-diff --git a/pkgs/development/libraries/keybinder/default.nix b/pkgs/development/libraries/keybinder/default.nix
-index ce38c51a7788..e4318ebe6193 100644
---- a/pkgs/development/libraries/keybinder/default.nix
-+++ b/pkgs/development/libraries/keybinder/default.nix
-@@ -1,10 +1,8 @@
- { lib, stdenv, fetchFromGitHub, autoconf, automake, libtool, pkg-config, gnome
--, gtk-doc, gtk2, python2Packages, lua, gobject-introspection
-+, gtk-doc, gtk2, lua, gobject-introspection
- }:
- 
--let
--  inherit (python2Packages) python pygtk;
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "keybinder";
-   version = "0.3.1";
- 
-@@ -16,13 +14,16 @@ in stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config autoconf automake ];
-+
-   buildInputs = [
-     libtool gnome.gnome-common gtk-doc gtk2
--    python pygtk lua gobject-introspection
-+    lua gobject-introspection
-   ];
- 
-+  configureFlags = [ "--disable-python" ];
-+
-   preConfigure = ''
--    ./autogen.sh --prefix="$out"
-+    ./autogen.sh --prefix="$out" $configureFlags
-   '';
- 
-   meta = with lib; {
-@@ -36,8 +37,6 @@ in stdenv.mkDerivation rec {
-       * A C library, ``libkeybinder``
-       * Gobject-Introspection (gir)  generated bindings
-       * Lua bindings, ``lua-keybinder``
--      * Python bindings, ``python-keybinder``
--      * An ``examples`` directory with programs in C, Lua, Python and Vala.
-     '';
-     homepage = "https://github.com/engla/keybinder/";
-     license = licenses.gpl2Plus;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209232
+base-commit: 15b85dedcbaf9997bea11832106adb2195486443
