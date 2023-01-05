@@ -1,17 +1,22 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless-ngx: fix module 1.10.2
-Date: Wed, 04 Jan 2023 19:49:06 +0000
-Message-ID: <207754.c1371349600@nixpkgs.nixlore.dev>
-In-Reply-To: <207754@nixpkgs.nixlore.dev>
-References: <207754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuifimanager: init at 2.3.4
+Date: Thu, 05 Jan 2023 00:59:46 +0000
+Message-ID: <208023.rc1062006869@nixpkgs.nixlore.dev>
+In-Reply-To: <208023.rc1061463110@nixpkgs.nixlore.dev>
+References: <208023@nixpkgs.nixlore.dev> <208023.rc1061463110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207754#issuecomment-1371349600
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023#discussion_r1062006869
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya that seems surprising, I had an issue due to the missing dependency when `nixos-rebuild switch`ing after updating my nixpkgs input.
+> diff --git a/pkgs/development/python-modules/uni-curses/default.nix b/pkgs/development/python-modules/uni-curses/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, buildPythonPackage, fetchPypi, ncurses, x256, setuptools }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "unicurses";
 
-Will have to see if it happens again in the future.
+Whoops, corrected now.
