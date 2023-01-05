@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python27: 2.7.18.5 -> 2.7.18.6
-Date: Thu, 05 Jan 2023 15:41:27 +0000
-Message-ID: <209159.merged.1672933287@nixpkgs.nixlore.dev>
-In-Reply-To: <209159@nixpkgs.nixlore.dev>
-References: <209159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.34.1 -> 1.34.2
+Date: Thu, 05 Jan 2023 15:51:42 +0000
+Message-ID: <209151.c1372395546@nixpkgs.nixlore.dev>
+In-Reply-To: <209151@nixpkgs.nixlore.dev>
+References: <209151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209159
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209151#issuecomment-1372395546
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 046e9761efe3ea84bc7388408f3db7c749747511.
+Result of `nixpkgs-review pr 209151` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tailscale
