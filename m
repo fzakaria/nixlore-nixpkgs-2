@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: markdown transition fixes
-Date: Thu, 05 Jan 2023 01:33:42 +0000
-Message-ID: <208407.c1371633975@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 03:11:25 +0000
+Message-ID: <208407.c1371735758@nixpkgs.nixlore.dev>
 In-Reply-To: <208407@nixpkgs.nixlore.dev>
 References: <208407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1371633975
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208407#issuecomment-1371735758
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+https://github.com/NixOS/nixpkgs/actions/runs/3843384881/jobs/6545596726
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-208407-to-release-22.11 origin/release-22.11
-cd .worktree/backport-208407-to-release-22.11
-git checkout -b backport-208407-to-release-22.11
-ancref=$(git merge-base c735db25e8fc3c4bb54d17db15d7049a3c593062 3c575a659f10a8564a1c4a661570ee933e31ea2e)
-git cherry-pick -x $ancref..3c575a659f10a8564a1c4a661570ee933e31ea2e
-```
+Manual checks are failing since this was merged.
