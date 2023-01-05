@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: update 2023-01-05
-Date: Thu, 05 Jan 2023 03:46:44 +0000
-Message-ID: <209129.merged.1672890404@nixpkgs.nixlore.dev>
-In-Reply-To: <209129@nixpkgs.nixlore.dev>
-References: <209129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: use mkPackageOptionMD
+Date: Thu, 05 Jan 2023 03:46:54 +0000
+Message-ID: <209130.merged.1672890414@nixpkgs.nixlore.dev>
+In-Reply-To: <209130@nixpkgs.nixlore.dev>
+References: <209130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209130
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 431b87041ac7a6809967b7f78fdd8ec28378b6d0.
+Merged into master as 3339892da9b4bb31adf67459f9a3e6ef4f113d57.
