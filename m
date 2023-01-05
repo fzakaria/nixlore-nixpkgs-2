@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.zdaemon: 4.3 -> 4.4
-Date: Thu, 05 Jan 2023 15:15:02 +0000
-Message-ID: <209180.patch.0373076e2f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.ZConfig: 3.6.0 -> 3.6.1
+Date: Thu, 05 Jan 2023 15:15:03 +0000
+Message-ID: <209180.patch.270672d8441c@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/0373076e2f8475418ea428004a82843c3c4a98e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/270672d8441c106493166d8bc06caa0517cc4d14
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zbaemon/default.nix | 4 ++--
+ pkgs/development/python-modules/zconfig/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zbaemon/default.nix b/pkgs/development/python-modules/zbaemon/default.nix
-index 23eae31057fc..738fbb075603 100644
---- a/pkgs/development/python-modules/zbaemon/default.nix
-+++ b/pkgs/development/python-modules/zbaemon/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
+index 521bca4ece8c..22e4530674f3 100644
+--- a/pkgs/development/python-modules/zconfig/default.nix
++++ b/pkgs/development/python-modules/zconfig/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "zdaemon";
--  version = "4.3";
-+  version = "4.4";
+   pname = "ZConfig";
+-  version = "3.6.0";
++  version = "3.6.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f249fc6885646d165d7d6b228a7b71f5170fc7117de9e0688271f8fb97840f72";
-+    sha256 = "sha256-SCHjvbRzh88eklWwREusQ3z3KqC1nRQHuTLjH9QyPvw=";
+-    sha256 = "sha256-oo6VoK4zV5V0fsytNbLLcI831Ex/Ml4qyyAemDMLFuU=";
++    sha256 = "sha256-RCLH1mOvdizXeVd1NmvGpnq0QKGreW6w90JbDpA08HY=";
    };
  
-   propagatedBuildInputs = [ zconfig ];
+   patches = lib.optional stdenv.hostPlatform.isMusl ./remove-setlocale-test.patch;
