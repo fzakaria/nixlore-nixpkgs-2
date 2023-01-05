@@ -1,48 +1,83 @@
-From: "Will Cohen" <willcohen@users.noreply.github.com>
+From: "jimeh" <jimeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emscripten: backport support for binaryen 111
-Date: Thu, 05 Jan 2023 01:25:04 +0000
-Message-ID: <209122.patch.275bb9b54493@nixpkgs.nixlore.dev>
-In-Reply-To: <209122@nixpkgs.nixlore.dev>
-References: <209122@nixpkgs.nixlore.dev>
+Subject: Cannot install `libgccjit` package with other `lib*` packages
+Date: Thu, 05 Jan 2023 01:33:31 +0000
+Message-ID: <209123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209122/commits/275bb9b54493a116ed4ad0f7d84861a15fdbda6a
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209123
+X-GitHub-Login: jimeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index 3daaccd7e0b3..02b1f6f03b2a 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, python3, nodejs, closurecompiler
- , jre, binaryen
- , llvmPackages
--, symlinkJoin, makeWrapper, substituteAll
-+, symlinkJoin, makeWrapper, substituteAll, fetchpatch
- , buildNpmPackage
- , emscripten
- }:
-@@ -44,6 +44,16 @@ stdenv.mkDerivation rec {
-       src = ./0001-emulate-clang-sysroot-include-logic.patch;
-       resourceDir = "${llvmEnv}/lib/clang/${llvmPackages.release_version}/";
-     })
-+    # https://github.com/emscripten-core/emscripten/pull/18219
-+    (fetchpatch {
-+      url = "https://github.com/emscripten-core/emscripten/commit/afbc14950f021513c59cbeaced8807ef8253530a.patch";
-+      sha256 = "sha256-+gJNTQJng9rWcGN3GAcMBB0YopKPnRp/r8CN9RSTClU=";
-+    })
-+    # https://github.com/emscripten-core/emscripten/pull/18220
-+    (fetchpatch {
-+      url = "https://github.com/emscripten-core/emscripten/commit/852982318f9fb692ba1dd1173f62e1eb21ae61ca.patch";
-+      sha256 = "sha256-hmIOtpRx3PD3sDAahUcreSydydqcdSqArYvyLGgUgd8=";
-+    })
-   ];
- 
-   buildPhase = ''
+When attempting to install `libgccjit` together with other packages which also expose a lib folder, it fails with the following error:
+
+```
+building '/nix/store/g70y4nsa5vnqvh7x4cyx34dkdcb94zm7-user-environment.drv'...
+error: getting status of '/nix/store/pqw86x8scj90510hgdf3arja243bcmav-libgccjit-11.3.0/lib/lib': Too many levels of symbolic links
+error: builder for '/nix/store/g70y4nsa5vnqvh7x4cyx34dkdcb94zm7-user-environment.drv' failed with exit code 1;
+       last 1 log lines:
+       > error: getting status of '/nix/store/pqw86x8scj90510hgdf3arja243bcmav-libgccjit-11.3.0/lib/lib': Too many levels of symbolic links
+       For full logs, run 'nix log /nix/store/g70y4nsa5vnqvh7x4cyx34dkdcb94zm7-user-environment.drv'.
+```
+
+The full log doesn't provide any more details:
+
+```console
+$ nix log /nix/store/g70y4nsa5vnqvh7x4cyx34dkdcb94zm7-user-environment.drv
+error: getting status of '/nix/store/pqw86x8scj90510hgdf3arja243bcmav-libgccjit-11.3.0/lib/lib': Too many levels of symbolic links
+```
+
+It looks like the issue is that `lib/lib` in the `libgccjit` package is a relative symlink to itself:
+
+```console
+$ ls -lah /nix/store/pqw86x8scj90510hgdf3arja243bcmav-libgccjit-11.3.0/lib/lib
+lrwxr-xr-x  1 root  nixbld     3B Jan  1  1970 /nix/store/pqw86x8scj90510hgdf3arja243bcmav-libgccjit-11.3.0/lib/lib -> lib
+```
+
+### Steps To Reproduce
+
+1. Start with a empty profile, or uninstall all packages with `nix-env -e '.*'`
+2. Install `libgccjit` together with `libpng`, `librsvg`, or `jansson`. For example:
+   ```
+   nix-env -iA nixpkgs.libgccjit nixpkgs.libpng
+   ```
+3. Watch the libgccjit symlink error be printed.
+4. Install just `libgccjit`, and the installation succeeds:
+   ```
+   nix-env -iA nixpkgs.libgccjit
+   ``` 
+5. Then attempt to install any of `libpng`, `librsvg`, `jansson`, or other lib packages. For example: 
+   ```
+   nix-env -iA nixpkgs.jansson
+   ```
+6. Watch the libgccjit symlink error be printed.
+
+### Expected behavior
+
+To be able to install `libgccjit` together with other lib packages.
+
+### Additional context
+
+```console
+$ nix-channel --list
+nixpkgs https://nixos.org/channels/nixpkgs-unstable
+```
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 22.2.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209123
