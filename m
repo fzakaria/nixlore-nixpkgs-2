@@ -1,19 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [22.11] root: 6.26.8 -> 6.26.10 , fix build on aarch64-linux, and add XRootD support
-Date: Thu, 05 Jan 2023 13:53:10 +0000
-Message-ID: <209158.c1372241680@nixpkgs.nixlore.dev>
-In-Reply-To: <209158@nixpkgs.nixlore.dev>
-References: <209158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: Name initrd-secrets by system, not by initrd
+Date: Thu, 05 Jan 2023 13:55:30 +0000
+Message-ID: <209156.rc1062498944@nixpkgs.nixlore.dev>
+In-Reply-To: <209156.rc1062493527@nixpkgs.nixlore.dev>
+References: <209156@nixpkgs.nixlore.dev> <209156.rc1062493527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209158#issuecomment-1372241680
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156#discussion_r1062498944
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm curious: is there is a specific reason to want 6.26.10 over 6.26.8?
+> diff --git a/nixos/tests/initrd-secrets-changing.nix b/nixos/tests/initrd-secrets-changing.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +    machine.wait_for_unit("multi-user.target")
+> +    print(machine.succeed("cat /run/keys/test"))
+> +    machine.succeed(
+> +        "cmp ${secret1InStore} /secret-from-initramfs",
+> +        "cmp ${secret1InStore} /run/keys/test",
+> +    )
+> +    machine.succeed("grub-reboot 1")
 
-Not really. Just think that it's a "patch release" in semantic versioning perspective. It can be dropped if not that appropriate to backport.
+For this I copied the pattern from the nixos-installer tests:
 
-The aarch64-linux fix is the most crucial one, and the XRootD support would also be great to have. I did the XRootD change first before the version bump in #205394 to make the former backportable without the latter version bump.
+https://github.com/NixOS/nixpkgs/blob/af0b453724a59bc8fa90fa1dfad30896cc3df529/nixos/tests/installer.nix#L243-L244
+
+You're right that I predicting the correct boot string is harder. Doable, but I figured from looking at the `grub.cfg` and knowing how the `grub.cfg` is constructed that taking the second entry would be the more straightforward and reliable approach.
