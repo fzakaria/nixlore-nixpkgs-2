@@ -1,87 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.Flask-Limiter: 2.6.2 -> 3.1.0
-Date: Thu, 05 Jan 2023 15:15:26 +0000
-Message-ID: <209180.patch.adca32766a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.python-levenshtein: drop
+Date: Thu, 05 Jan 2023 15:15:27 +0000
+Message-ID: <209180.patch.1b1a48f4b2af@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/adca32766a946870e1566cb1204ae9dfaf3fb5eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/1b1a48f4b2aff57aec3f8c69b2af4e473f1a6bbc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alisaifee/flask-limiter/releases/tag/2.6.3
-https://github.com/alisaifee/flask-limiter/releases/tag/2.7.0
-https://github.com/alisaifee/flask-limiter/releases/tag/2.8.0
-https://github.com/alisaifee/flask-limiter/releases/tag/2.8.1
-https://github.com/alisaifee/flask-limiter/releases/tag/2.9.0
-https://github.com/alisaifee/flask-limiter/releases/tag/2.9.1
-https://github.com/alisaifee/flask-limiter/releases/tag/2.9.2
-https://github.com/alisaifee/flask-limiter/releases/tag/3.0.0
-https://github.com/alisaifee/flask-limiter/releases/tag/3.1.0
+Duplicate package, the correct name is just `levenshtein`.
 ---
- .../python-modules/flask-limiter/default.nix  | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ .../python-levenshtein/default.nix            | 29 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/python-levenshtein/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
-index 275b4507fb3b..f2288c883b23 100644
---- a/pkgs/development/python-modules/flask-limiter/default.nix
-+++ b/pkgs/development/python-modules/flask-limiter/default.nix
-@@ -4,6 +4,7 @@
- 
- , flask
- , limits
-+, ordered-set
- , rich
- , typing-extensions
- 
-@@ -18,18 +19,30 @@
- 
- buildPythonPackage rec {
-   pname = "Flask-Limiter";
--  version = "2.6.2";
-+  version = "3.1.0";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "alisaifee";
-     repo = "flask-limiter";
--    rev = version;
--    sha256 = "sha256-JjksKwSMWzcslXCs977/Wlq1wDMaACxm8e6Ub+r3wPg=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-eAJRqyAH1j1NHYfagRZM2fPE6hm9+tJHD8FMqvgvMBI=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace requirements/main.txt \
-+      --replace "rich>=12,<13" "rich"
-+
-+    sed -i "/--cov/d" pytest.ini
-+
-+    # flask-restful is unmaintained and breaks regularly, don't depend on it
-+    sed -i "/import flask_restful/d" tests/test_views.py
-+  '';
-+
-   propagatedBuildInputs = [
-     flask
-     limits
-+    ordered-set
-     rich
-     typing-extensions
-   ];
-@@ -44,13 +57,6 @@ buildPythonPackage rec {
-     pymongo
-   ];
- 
--  postPatch = ''
--    sed -i "/--cov/d" pytest.ini
+diff --git a/pkgs/development/python-modules/python-levenshtein/default.nix b/pkgs/development/python-modules/python-levenshtein/default.nix
+deleted file mode 100644
+index 9795c27d9901..000000000000
+--- a/pkgs/development/python-modules/python-levenshtein/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-}:
 -
--    # flask-restful is unmaintained and breaks regularly, don't depend on it
--    sed -i "/import flask_restful/d" tests/test_views.py
--  '';
+-buildPythonPackage rec {
+-  pname = "python-levenshtein";
+-  version = "0.12.2";
+-  format = "setuptools";
 -
-   disabledTests = [
-     # flask-restful is unmaintained and breaks regularly
-     "test_flask_restful_resource"
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "dc2395fbd148a1ab31090dd113c366695934b9e85fe5a4b2a032745efd0346f6";
+-  };
+-
+-  # No tests included in archive
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "Levenshtein"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Functions for fast computation of Levenshtein distance and string similarity";
+-    homepage = "https://github.com/ztane/python-Levenshtein";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ aske ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 75f5cf537a20..697b6bca59bc 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -178,6 +178,7 @@ mapAliases ({
+   python_magic = python-magic; # added 2022-05-07
+   python_mimeparse = python-mimeparse; # added 2021-10-31
+   python-language-server = throw "python-language-server is no longer maintained, use the python-lsp-server community fork instead."; # Added 2022-08-03
++  python-Levenshtein = levenshtein;
+   python-subunit = subunit; # added 2021-09-10
+   pytest_xdist = pytest-xdist; # added 2021-01-04
+   python_simple_hipchat = python-simple-hipchat; # added 2021-07-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fc30327e2d5f..2d273ffd0c60 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9166,8 +9166,6 @@ self: super: with self; {
+ 
+   python-ldap-test = callPackage ../development/python-modules/python-ldap-test { };
+ 
+-  python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
+-
+   python-linux-procfs = callPackage ../development/python-modules/python-linux-procfs { };
+ 
+   python-logstash = callPackage ../development/python-modules/python-logstash { };
