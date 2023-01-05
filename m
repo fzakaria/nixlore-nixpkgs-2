@@ -1,121 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.mrjob: init at 0.7.4
-Date: Thu, 05 Jan 2023 15:16:18 +0000
-Message-ID: <209180.patch.bed58295659c@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] sumo: Unpin python37
+Date: Thu, 05 Jan 2023 15:16:19 +0000
+Message-ID: <209180.patch.5eb7ef5549c4@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/bed58295659c8b96b3c4e6286737862fc3370ea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/5eb7ef5549c4732b2773f55b131a1741e2af122b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency for upgrading approvaltests.
 ---
- .../python-modules/mrjob/default.nix          | 81 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/mrjob/default.nix
+ pkgs/applications/science/networking/sumo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mrjob/default.nix b/pkgs/development/python-modules/mrjob/default.nix
-new file mode 100644
-index 000000000000..f8029f9db6c8
---- /dev/null
-+++ b/pkgs/development/python-modules/mrjob/default.nix
-@@ -0,0 +1,81 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+
-+# propagates
-+, pyyaml
-+
-+# optionals
-+, boto3
-+, botocore
-+, google-cloud-dataproc
-+, google-cloud-logging
-+, google-cloud-storage
-+, python-rapidjson
-+, simplejson
-+, ujson
-+
-+
-+# tests
-+, pyspark
-+, unittestCheckHook
-+, warcio
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mrjob";
-+  version = "0.7.4";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "Yelp";
-+    repo = "mrjob";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Yp4yUx6tkyGB622I9y+AWK2AkIDVGKQPMM+LtB/M3uo=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pyyaml
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    aws = [
-+      boto3
-+      botocore
-+    ];
-+    google = [
-+      google-cloud-dataproc
-+      google-cloud-logging
-+      google-cloud-storage
-+    ];
-+    rapidjson = [
-+      python-rapidjson
-+    ];
-+    simplejson = [
-+      simplejson
-+    ];
-+    ujson = [
-+      ujson
-+    ];
-+  };
-+
-+  doCheck = false; # failing tests
-+
-+  checkInputs = [
-+    pyspark
-+    unittestCheckHook
-+    warcio
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-+  unittestFlagsArray = [
-+    "-v"
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/Yelp/mrjob/blob/v${version}/CHANGES.txt";
-+    description = "Run MapReduce jobs on Hadoop or Amazon Web Services";
-+    homepage = "https://github.com/Yelp/mrjob";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7798d2e68ce1..e3e041e8fb2e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5968,6 +5968,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/science/networking/sumo/default.nix b/pkgs/applications/science/networking/sumo/default.nix
+index 7c5794eb8e83..92f64fbfb916 100644
+--- a/pkgs/applications/science/networking/sumo/default.nix
++++ b/pkgs/applications/science/networking/sumo/default.nix
+@@ -1,7 +1,7 @@
+ { lib, bzip2, cmake, eigen, fetchFromGitHub, ffmpeg, fox_1_6, gdal,
+   git, gl2ps, gpp , gtest, jdk, libGL, libGLU, libX11, libjpeg,
+   libpng, libtiff, libxcrypt, openscenegraph , proj, python3,
+-  python37Packages, stdenv, swig, xercesc, xorg, zlib }:
++  python3Packages, stdenv, swig, xercesc, xorg, zlib }:
  
-   mpyq = callPackage ../development/python-modules/mpyq { };
- 
-+  mrjob = callPackage ../development/python-modules/mrjob { };
-+
-   mrkd = callPackage ../development/python-modules/mrkd { };
- 
-   ms-active-directory = callPackage ../development/python-modules/ms-active-directory { };
+ stdenv.mkDerivation rec {
+   pname = "sumo";
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     libxcrypt
+     openscenegraph
+     proj
+-    python37Packages.setuptools
++    python3Packages.setuptools
+     xercesc
+     zlib
+     python3
