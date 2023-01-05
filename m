@@ -1,63 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.rply: Fix tests, refactor
-Date: Thu, 05 Jan 2023 15:16:05 +0000
-Message-ID: <209180.patch.9d7973e52fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] python3Packages.smbus-cffi: Pass py into checkInputs
+Date: Thu, 05 Jan 2023 15:16:06 +0000
+Message-ID: <209180.patch.4244d1bd35db@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/9d7973e52fc8be01407af368cef1618d1beffc5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/4244d1bd35db13895496ef93b12707fdb30dabe7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rply/default.nix           | 25 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/smbus-cffi/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/rply/default.nix b/pkgs/development/python-modules/rply/default.nix
-index 33f8547496db..e05c08640ed9 100644
---- a/pkgs/development/python-modules/rply/default.nix
-+++ b/pkgs/development/python-modules/rply/default.nix
-@@ -1,21 +1,34 @@
--{ lib, pytest, fetchFromGitHub, buildPythonPackage, appdirs }:
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, appdirs
+diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
+index ffb22d1c4b42..79f177b1f945 100644
+--- a/pkgs/development/python-modules/smbus-cffi/default.nix
++++ b/pkgs/development/python-modules/smbus-cffi/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , cffi
 +, py
-+, pytestCheckHook
-+}:
+ , pytestCheckHook
+ , pyserial
+ , fetchpatch
+@@ -37,7 +38,7 @@ buildPythonPackage rec {
+   # requires hardware access
+   pytestFlagsArray = [ "--ignore=test/test_smbus_integration.py" ];
  
- buildPythonPackage rec {
-   pname = "rply";
-   version = "0.7.7";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "alex";
-     repo = "rply";
-     rev = "v${version}";
--    sha256 = "1qv37hn7hhxd388znri76g0zjxsbwhxhcaic94dvw9pq4l60vqp6";
-+    hash = "sha256-5uINDCX4Jr4bSSwqBjvkS3f5wTMnZvsRGq1DeCw8Y+M=";
-   };
- 
--  propagatedBuildInputs = [ appdirs ];
-+  propagatedBuildInputs = [
-+    appdirs
-+  ];
- 
--  checkInputs = [ pytest ];
--  checkPhase = ''
--    HOME=$(mktemp -d) py.test tests
-+  checkInputs = [
-+    py
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-   '';
+-  checkInputs = [ pytestCheckHook pyserial ];
++  checkInputs = [ py pytestCheckHook pyserial ];
  
    meta = with lib; {
+     description = "Python module for SMBus access through Linux I2C /dev interface";
