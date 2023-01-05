@@ -1,35 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luajit: add powerpc64le-linux to badPlatforms
-Date: Thu, 05 Jan 2023 08:58:14 +0000
-Message-ID: <209141.patch.ffccd54afbd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lua: use meta.availableOn to pick luajit/lua5_1
+Date: Thu, 05 Jan 2023 08:58:15 +0000
+Message-ID: <209141.patch.c20aeabddb11@nixpkgs.nixlore.dev>
 In-Reply-To: <209141@nixpkgs.nixlore.dev>
 References: <209141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209141/commits/ffccd54afbd9a15670aca141b97f21806de4cae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209141/commits/c20aeabddb112a7ebe50dcfe886afde0751dce9b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/luajit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index d1211ce0a928..de5153d1cd8a 100644
---- a/pkgs/development/interpreters/luajit/default.nix
-+++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -120,8 +120,10 @@ stdenv.mkDerivation rec {
-     homepage = "https://luajit.org/";
-     license = licenses.mit;
-     platforms = platforms.linux ++ platforms.darwin;
--    # See https://github.com/LuaJIT/LuaJIT/issues/628
--    badPlatforms = [ "riscv64-linux" "riscv64-linux" ];
-+    badPlatforms = [
-+      "riscv64-linux" "riscv64-linux" # See https://github.com/LuaJIT/LuaJIT/issues/628
-+      "powerpc64le-linux"             # `#error "No support for PPC64"`
-+    ];
-     maintainers = with maintainers; [ thoughtpolice smironov vcunat lblasc ];
-   } // extraMeta;
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9df56d2890b7..2553e8fc732e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33054,7 +33054,7 @@ with pkgs;
+   wrapNeovim = neovim-unwrapped: lib.makeOverridable (neovimUtils.legacyWrapper neovim-unwrapped);
+   neovim-unwrapped = callPackage ../applications/editors/neovim {
+     CoreServices =  darwin.apple_sdk.frameworks.CoreServices;
+-    lua = if (stdenv.hostPlatform.isRiscV64 || stdenv.hostPlatform.isRiscV64) then lua5_1 else luajit;
++    lua = if lib.meta.availableOn stdenv.hostPlatform luajit then luajit else lua5_1;
+   };
+ 
+   neovimUtils = callPackage ../applications/editors/neovim/utils.nix {
