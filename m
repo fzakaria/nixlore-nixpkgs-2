@@ -1,15 +1,28 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages.mkDerivation: make work in pkgsCross.ghcjs
-Date: Thu, 05 Jan 2023 14:47:25 +0000
-Message-ID: <209043.c1372312590@nixpkgs.nixlore.dev>
-In-Reply-To: <209043@nixpkgs.nixlore.dev>
-References: <209043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: init at 0.13.0
+Date: Thu, 05 Jan 2023 14:48:22 +0000
+Message-ID: <209034.rc1062556407@nixpkgs.nixlore.dev>
+In-Reply-To: <209034.rc1061598414@nixpkgs.nixlore.dev>
+References: <209034@nixpkgs.nixlore.dev> <209034.rc1061598414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209043#issuecomment-1372312590
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#discussion_r1062556407
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it make sense to call the cross target also ghcjs? Won‘t that confuse people? Should we maybe call it "js" "javascript" or something?
+> diff --git a/pkgs/tools/text/ov/default.nix b/pkgs/tools/text/ov/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    "tail"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Feature-rich terminal-based text viewer";
+> +    homepage = "https://noborus.github.io/ov";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux ++ platforms.darwin;
+
+`buildGoModule` has default `platforms`:
+https://github.com/NixOS/nixpkgs/blob/245eff71712fa7e157810c9278ccf4c98ced842e/pkgs/build-support/go/module.nix#L306
