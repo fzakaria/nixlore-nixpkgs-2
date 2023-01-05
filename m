@@ -1,55 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: don't solicit or accept ipv6 router advertisements if use static addresses
-Date: Thu, 05 Jan 2023 05:02:31 +0000
-Message-ID: <209045.c1371784277@nixpkgs.nixlore.dev>
-In-Reply-To: <209045@nixpkgs.nixlore.dev>
-References: <209045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
+Date: Thu, 05 Jan 2023 05:23:38 +0000
+Message-ID: <208983.rc1062118756@nixpkgs.nixlore.dev>
+In-Reply-To: <208983.rc1062039055@nixpkgs.nixlore.dev>
+References: <208983@nixpkgs.nixlore.dev> <208983.rc1062039055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209045#issuecomment-1371784277
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1062118756
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would this stop accepting router advertisements on all interfaces when one interface has a static IPv6 address set?
+> diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
+> @@ -66,6 +66,8 @@ in
+>  
+>    meta = {
+>      maintainers = with lib.maintainers; [ ericsagnes ];
+> +    # Don't edit the docbook xml directly, edit the md and generate it:
+> +    # `pandoc default.md -t docbook --top-level-division=chapter --extract-media=media -f markdown-smart --lua-filter ../../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua --lua-filter ../../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua > default.xml`
 
-Yes, it will stop accepting temporary dynamic IPv6 addresses on all interfaces.
-
-I could not write a function to generate this variant configuration:
-```
-interface eth1
-noipv6rs
-interface eth3
-noipv6rs
-```
-But in this case all parameters from `dhcpcd.extraConfig` will be applied to the last interface. Then the code should be placed below `${cfg.extraConfig}`
-
-I tried this variant, but it doesn't fit:
-```diff
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index ac5d45a65e3..a9cfdc30e7f 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -23,6 +23,8 @@ let
-     ++ concatLists (attrValues (mapAttrs (n: v: v.interfaces) config.networking.bonds))
-     ++ config.networking.dhcpcd.denyInterfaces;
-
-+  staticIPv6Addresse = map (i: i.name) (filter (i: i.ipv6.addresses != [ ]) interfaces);
-+
-   arrayAppendOrNull = a1: a2: if a1 == null && a2 == null then null
-     else if a1 == null then a2 else if a2 == null then a1
-       else a1 ++ a2;
-@@ -75,6 +77,12 @@ let
-       ''}
-
-       ${cfg.extraConfig}
-+
-+      ${optionalString (config.networking.enableIPv6 && (any (i: i.ipv6.addresses != [ ]) interfaces)) ''
-+        # Don't solicit or accept IPv6 Router Advertisements if enabled static IPv6 addresses
-+        interface ${toString staticIPv6Addresse}
-+        noipv6rs
-+      ''}
-     '';
-```
-Only works for one interface. With multiple interfaces there will be an error.
+done. the script is a bit slow, but i guess we can live with that for now. edits to module chapters seem to happen once in a blue moon
