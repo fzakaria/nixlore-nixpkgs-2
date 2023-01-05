@@ -1,40 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] sumo: Unpin python37
-Date: Thu, 05 Jan 2023 15:16:19 +0000
-Message-ID: <209180.patch.5eb7ef5549c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python311Full: init
+Date: Thu, 05 Jan 2023 15:16:20 +0000
+Message-ID: <209180.patch.50544dcce4f5@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/5eb7ef5549c4732b2773f55b131a1741e2af122b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/50544dcce4f5c06acd944805aa02c8e0673d5819
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/networking/sumo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/science/networking/sumo/default.nix b/pkgs/applications/science/networking/sumo/default.nix
-index 7c5794eb8e83..92f64fbfb916 100644
---- a/pkgs/applications/science/networking/sumo/default.nix
-+++ b/pkgs/applications/science/networking/sumo/default.nix
-@@ -1,7 +1,7 @@
- { lib, bzip2, cmake, eigen, fetchFromGitHub, ffmpeg, fox_1_6, gdal,
-   git, gl2ps, gpp , gtest, jdk, libGL, libGLU, libX11, libjpeg,
-   libpng, libtiff, libxcrypt, openscenegraph , proj, python3,
--  python37Packages, stdenv, swig, xercesc, xorg, zlib }:
-+  python3Packages, stdenv, swig, xercesc, xorg, zlib }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b15f4a7b84a6..1f52831643b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16303,6 +16303,12 @@ with pkgs;
+     bluezSupport = true;
+     x11Support = true;
+   };
++  python311Full = python310.override {
++    self = python311Full;
++    pythonAttr = "python311Full";
++    bluezSupport = true;
++    x11Support = true;
++  };
  
- stdenv.mkDerivation rec {
-   pname = "sumo";
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     libxcrypt
-     openscenegraph
-     proj
--    python37Packages.setuptools
-+    python3Packages.setuptools
-     xercesc
-     zlib
-     python3
+   pythonInterpreters = callPackage ./../development/interpreters/python { };
+   inherit (pythonInterpreters) python27 python37 python38 python39 python310 python311 python312 python3Minimal pypy27 pypy39 pypy38 pypy37 rustpython;
