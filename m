@@ -1,69 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.sphinx: 5.1.1 -> 5.3.0
-Date: Thu, 05 Jan 2023 15:15:51 +0000
-Message-ID: <209180.patch.7bd043148707@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.pyu2f: Disable tests failing with pyfakefs 5.0
+Date: Thu, 05 Jan 2023 15:15:52 +0000
+Message-ID: <209180.patch.c3bf8d1f5b73@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/7bd043148707030431c72d55d6839b73d210e4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/c3bf8d1f5b736f3d4c0c89a465e5d996037bcb5d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx/default.nix         | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ .../python-modules/pyu2f/default.nix           | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 5a27f04bd0ee..d40416019b23 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -5,6 +5,9 @@
- , fetchFromGitHub
- , fetchpatch
- 
-+# nativeBuildInputs
-+, flit-core
-+
- # propagatedBuildInputs
- , babel
- , alabaster
-@@ -34,8 +37,8 @@
- 
+diff --git a/pkgs/development/python-modules/pyu2f/default.nix b/pkgs/development/python-modules/pyu2f/default.nix
+index cf7b3eb2aeb0..41fbc08b0102 100644
+--- a/pkgs/development/python-modules/pyu2f/default.nix
++++ b/pkgs/development/python-modules/pyu2f/default.nix
+@@ -10,17 +10,29 @@
  buildPythonPackage rec {
-   pname = "sphinx";
--  version = "5.1.1";
--  format = "setuptools";
-+  version = "5.3.0";
-+  format = "pyproject";
+   pname = "pyu2f";
+   version = "0.1.5a";
++  format = "setuptools";
  
-   disabled = pythonOlder "3.6";
- 
-@@ -43,7 +46,7 @@ buildPythonPackage rec {
-     owner = "sphinx-doc";
+   src = fetchFromGitHub {
+     owner = "google";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dTgQNMRIn7ETm+1HgviOkWWOCmLX7Ez6DM9ChlI32mY=";
-+    hash = "sha256-80bVg1rfBebgSOKbWkzP84vpm39iLgM8lWlVD64nSsQ=";
-     postFetch = ''
-       cd $out
-       mv tests/roots/test-images/testimäge.png \
-@@ -52,13 +55,9 @@ buildPythonPackage rec {
-     '';
+-    rev = version;
++    rev = "refs/tags/${version}";
+     sha256 = "0mx7bn1p3n0fxyxa82wg3c719hby7vqkxv57fhf7zvhlg2zfnr0v";
    };
  
--  postPatch = ''
--    # remove impurity caused by date inclusion
--    # https://github.com/sphinx-doc/sphinx/blob/master/setup.cfg#L4-L6
--    substituteInPlace setup.cfg \
--      --replace "tag_build = .dev" "" \
--      --replace "tag_date = true" ""
--  '';
-+  nativeBuildInputs = [
-+    flit-core
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [
++    six
 +  ];
  
-   propagatedBuildInputs = [
-     babel
+-  checkInputs = [ mock pyfakefs pytestCheckHook ];
++  checkInputs = [
++    mock
++    pyfakefs
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # API breakage with pyfakefs>=5.0
++    "pyu2f/tests/hid/linux_test.py"
++  ];
+ 
+   meta = with lib; {
+     description = "U2F host library for interacting with a U2F device over USB";
