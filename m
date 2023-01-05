@@ -1,27 +1,16 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Thu, 05 Jan 2023 14:20:53 +0000
-Message-ID: <206476.rc1062525038@nixpkgs.nixlore.dev>
-In-Reply-To: <206476.rc1058691212@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev> <206476.rc1058691212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lima: 0.13.0 -> 0.14.2
+Date: Thu, 05 Jan 2023 17:00:45 +0000
+Message-ID: <206285.c1372480205@nixpkgs.nixlore.dev>
+In-Reply-To: <206285@nixpkgs.nixlore.dev>
+References: <206285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#discussion_r1062525038
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206285#issuecomment-1372480205
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
-> @@ -36,11 +36,12 @@
-> [...]
-> +        makeTest = { name, src, hash, forceGitDeps ? false }: testers.invalidateFetcherByDrvHash fetchNpmDeps
-> +          ({
-> +            inherit name hash;
->  
-> -          src = makeTestSrc { inherit name src; };
-> -        };
-> +            src = makeTestSrc { inherit name src; };
-> +          } // lib.optionalAttrs forceGitDeps { I_LOVE_JS = true; });
-
-Noting it just in the error message sounds great to me, and working on it after `buildYarnPackage` also sounds good to me
+Thanks for your help on that !
+My idea is to not try to fiddle too much with the apple sdk at the moment. As is, if the new apple sdks are added to nix, it may work automatically if I understand ?
