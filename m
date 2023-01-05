@@ -1,27 +1,27 @@
-From: "byrongibson" <byrongibson@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Yark (Youtube Archiver)
-Date: Thu, 05 Jan 2023 22:32:43 +0000
-Message-ID: <209237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: init at 284
+Date: Thu, 05 Jan 2023 22:32:57 +0000
+Message-ID: <209192.rc1062951898@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209237
-X-GitHub-Login: byrongibson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1062951898
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +  fixupPhase = ''
+> +    patchShebangs $out/libexec/cockpit-certificate-helper
+> +    patchShebangs $out/share/cockpit/motd/update-motd
+> +    PATH=${python3Packages.python.withPackages (p: with p;[ pygobject3 ])}/bin patchShebangs $out/libexec/cockpit-client
+> +    patchShebangs $out/libexec/cockpit-desktop
+> +
+> +    wrapProgram $out/bin/cockpit-bridge \
+> +      --suffix LD_LIBRARY_PATH : /run/current-system/sw/lib \
 
-Yark lets you continuously archive all videos and metadata for YouTube channels. You can also view your archive as a seamless offline website.
-
-Not a high priority request, but could be useful.
-
-**Metadata**
-
-* homepage URL:  https://github.com/Owez/yark
-* source URL:  https://github.com/Owez/yark
-* license: mit
-* platforms: unix, linux, darwin (anything with Python 3)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/209237
+**💭 thought:** would this cause impurity?
