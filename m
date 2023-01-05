@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.whois: 0.9.20 -> 0.9.21
-Date: Thu, 05 Jan 2023 21:17:13 +0000
-Message-ID: <209220.c1372781861@nixpkgs.nixlore.dev>
-In-Reply-To: <209220@nixpkgs.nixlore.dev>
-References: <209220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Thu, 05 Jan 2023 21:19:06 +0000
+Message-ID: <209200.merged.1672953546@nixpkgs.nixlore.dev>
+In-Reply-To: <209200@nixpkgs.nixlore.dev>
+References: <209200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209220#issuecomment-1372781861
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209200
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209220` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- dnstwist
-- home-assistant-component-tests.whois
-- python310Packages.whois
-- python39Packages.whois
+Merged into master as a518c77148585023ff56022f09c4b2c418a51ef5.
