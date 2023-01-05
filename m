@@ -1,19 +1,30 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-01-05
-Date: Thu, 05 Jan 2023 18:59:08 +0000
-Message-ID: <209180.c1372611787@nixpkgs.nixlore.dev>
-In-Reply-To: <209180@nixpkgs.nixlore.dev>
-References: <209180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tree-sitter: add `buildGrammar` to `passthru`
+Date: Thu, 05 Jan 2023 19:01:07 +0000
+Message-ID: <209198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1372611787
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209198
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the workflow isn't even checking out the right commit? https://github.com/NixOS/nixpkgs/actions/runs/3849505975/jobs/6558632218#step:2:549
+#### Copy of commit msg
 
-I wonder what e3117f1c587cbc4550752363ef1bdf4fac046729 is. Maybe GitHub just needs some time to update `refs/pull/<this PR>/merge` because of the large number of commits?
+`buildGrammar` is useful for building custom grammars.
 
-@wegank, oh it's also broken on master? I'll make another PR then. https://github.com/NixOS/nixpkgs/pull/209199
+Also, improve perf by moving `callPackage` out of the fn call.
+
+Use more precise var name: `change` -> `build`.
+
+#### Details
+
+Check that this PR doesn't change build outputs:
+```bash
+nix-instantiate /path/to/nixpkgs -A tree-sitter.builtGrammars -A vimPlugins.nvim-treesitter.builtGrammars | sha256sum
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209198
+base-commit: 138399d9b73fe071ebd726a83df59d5b15e30f63
