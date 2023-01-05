@@ -1,29 +1,45 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: Name initrd-secrets by system, not by initrd
-Date: Thu, 05 Jan 2023 12:58:55 +0000
-Message-ID: <209156.rc1062449414@nixpkgs.nixlore.dev>
-In-Reply-To: <209156.patch.678eed323ffd@nixpkgs.nixlore.dev>
-References: <209156@nixpkgs.nixlore.dev> <209156.patch.678eed323ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [22.11] root: 6.26.8 -> 6.26.10 , fix build on aarch64-linux, and add XRootD support
+Date: Thu, 05 Jan 2023 13:01:35 +0000
+Message-ID: <209158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156#discussion_r1062449414
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209158
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -152,9 +152,11 @@ let
-> [...]
-> -        # Create a writable copy/snapshot of the boot disk.
-> -        # A writable boot disk can be booted from automatically.
-> -        ${qemu}/bin/qemu-img create -f qcow2 -F qcow2 -b ${bootDisk}/disk.img "$TMPDIR/disk.img"
-> +        if ! test -e "$TMPDIR/disk.img"; then
-> +          # Create a writable copy/snapshot of the boot disk.
-> +          # A writable boot disk can be booted from automatically.
-> +          ${qemu}/bin/qemu-img create -f qcow2 -F qcow2 -b ${bootDisk}/disk.img "$TMPDIR/disk.img"
-> +        fi
+###### Description of changes
 
-I could use a hand determining if this breaks anything. It's necessary in order for `grub-reboot` to take effect. I could see it breaking things if there were tests existing that expected this to be fresh state every time. My view is, if there are not such tests, this makes it more consistent with the rest of the script (which uses `! test -e` to choose whether to create the other files).
+This PR backports:
+*   #203267 (fix `aarch64-linux` build)
+*   #205394 (add XRootD support, 6.26.8 -> 6.26.10 and propagate `nlohmann_json`)
 
-I would like to know if we can throw this at a CI somewhere and see if it breaks any tests, alternatively, if there is a set of tests I can reasonably run locally which would be considered good enough.
+Should we backport 682eac0d2222909f5b8914e5d66d145d1d67783d ? It merely changed the expression format of `hepmc3`, but is part of #205394.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209158
+base-commit: 1a7defec9b40184014939a6a372706956b73f059
