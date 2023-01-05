@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thexyno" <thexyno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinycc: fix for darwin
-Date: Tue, 03 Jan 2023 06:33:47 +0000
-Message-ID: <181990.closed.1672727627@nixpkgs.nixlore.dev>
-In-Reply-To: <181990@nixpkgs.nixlore.dev>
-References: <181990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installation-cd: set grub timeout via boot.loader.timeout
+Date: Thu, 05 Jan 2023 17:40:06 +0000
+Message-ID: <181594.closed.1672940406@nixpkgs.nixlore.dev>
+In-Reply-To: <181594@nixpkgs.nixlore.dev>
+References: <181594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181990
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181594
+X-GitHub-Login: thexyno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
