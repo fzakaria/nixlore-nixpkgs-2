@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Thu, 05 Jan 2023 21:14:46 +0000
-Message-ID: <201859.r1238058181@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 21:59:45 +0000
+Message-ID: <201859.c1372832363@nixpkgs.nixlore.dev>
 In-Reply-To: <201859@nixpkgs.nixlore.dev>
 References: <201859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#pullrequestreview-1238058181
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#issuecomment-1372832363
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Remove `python` bindings from `keybinder`: https://github.com/NixOS/nixpkgs/pull/209231
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Should also fix `fehlstart`.
