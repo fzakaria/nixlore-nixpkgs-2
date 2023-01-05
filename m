@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python310Packages.bless: 0.2.4 -> 0.2.5
-Date: Thu, 05 Jan 2023 21:02:08 +0000
-Message-ID: <209208.c1372747948@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 21:02:24 +0000
+Message-ID: <209208.c1372748527@nixpkgs.nixlore.dev>
 In-Reply-To: <209208@nixpkgs.nixlore.dev>
 References: <209208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209208#issuecomment-1372747948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209208#issuecomment-1372748527
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
