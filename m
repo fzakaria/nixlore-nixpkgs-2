@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_[Backport_release-22.11]_ocamlPackages.inotify:?= =?utf-8?q?_2.3_=E2=86=92_2.4.1?=
-Date: Thu, 05 Jan 2023 06:01:21 +0000
-Message-ID: <209137.merged.1672898481@nixpkgs.nixlore.dev>
-In-Reply-To: <209137@nixpkgs.nixlore.dev>
-References: <209137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.thefuzz: init at 0.19.0
+Date: Thu, 05 Jan 2023 07:05:47 +0000
+Message-ID: <209085.rc1062164993@nixpkgs.nixlore.dev>
+In-Reply-To: <209085.rc1061878746@nixpkgs.nixlore.dev>
+References: <209085@nixpkgs.nixlore.dev> <209085.rc1061878746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209137
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209085#discussion_r1062164993
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 333feefeae8ecb703180c650f8071efb21cfd7ec.
+> diff --git a/pkgs/development/python-modules/thefuzz/default.nix b/pkgs/development/python-modules/thefuzz/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  version = "0.19.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-b3Em2y8silQhKwXjp0DkX0KRxJfXXSB1Fyj2Nbt0qj0=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ python-Levenshtein ];
+
+how would one enable this optional dependency when installing the package?
