@@ -1,23 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Thu, 05 Jan 2023 20:21:12 +0000
-Message-ID: <199705.c1372700793@nixpkgs.nixlore.dev>
-In-Reply-To: <199705@nixpkgs.nixlore.dev>
-References: <199705@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 22:10:40 +0000
+Message-ID: <199705.rc1062939024@nixpkgs.nixlore.dev>
+In-Reply-To: <199705.rc1014721922@nixpkgs.nixlore.dev>
+References: <199705@nixpkgs.nixlore.dev> <199705.rc1014721922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#issuecomment-1372700793
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1062939024
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     1. Do you plan to change the default homeMode to something like 0750?
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -555,31 +558,35 @@ in {
+> [...]
+> +        input.gid = ids.gids.input;
+> +        kvm.gid = ids.gids.kvm;
+> +        render.gid = ids.gids.render;
+> +        sgx.gid = ids.gids.sgx;
+> +        shadow.gid = ids.gids.shadow;
+> +      }
+> +      # Create per-user primary groups
+> +      (lib.mapAttrs (n: v: {}) nixosConfig.users.users)
 
-I like it. But in a follow-up PR? Or do you feel it belongs in this one?
- 
->     2. How will the gid be chosen? I believe in other distros it matches the uid if possible.
+> > But this also has the problem that typos cannot be caught.
+> > {
+> > users.users.someuser.group = "someusrr"; # Oops. Implicitly created another group
+> > users.groups.someuser = { /* options... */ };
+> > }
+> 
+> I can live with that.
 
-I think that's handled by this code: https://github.com/NixOS/nixpkgs/blob/62cace13fea50b41145b77b84033e8c1728a085c/nixos/modules/config/update-users-groups.pl#L48-L60
-
-Correlating UID and GID would be nice.
+Currently we can rule this error out, but this PR would make it less checked and more fragile. I think it's better to only create implicit groups for users whose `group` is not defined explicitly. But I'm not sure if it is doable.
