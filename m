@@ -1,27 +1,41 @@
-From: "Unkn0wnCat" <Unkn0wnCat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] map-machine: init at unstable-2022-10-26
-Date: Thu, 05 Jan 2023 12:06:26 +0000
-Message-ID: <198459.rc1062403751@nixpkgs.nixlore.dev>
-In-Reply-To: <198459.rc1061766842@nixpkgs.nixlore.dev>
-References: <198459@nixpkgs.nixlore.dev> <198459.rc1061766842@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 13:34:41 +0000
+Message-ID: <198459.rc1062479242@nixpkgs.nixlore.dev>
+In-Reply-To: <198459.patch.faab4de1db01@nixpkgs.nixlore.dev>
+References: <198459@nixpkgs.nixlore.dev> <198459.patch.faab4de1db01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198459#discussion_r1062403751
-X-GitHub-Login: Unkn0wnCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198459#discussion_r1062479242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/map-machine/default.nix b/pkgs/tools/graphics/map-machine/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/portolan/default.nix b/pkgs/development/python-modules/portolan/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "enzet";
-> +    repo = pname;
-> +    rev = version;
-> +    sha512 = "sha512-VtdsI6ATIWoksLzUQGEVlcIjQ9ADrBQwfmUPPHI/DHRcC8yKKiiiKuSxF5mOphKIyWVCL065iMdnzRCccI8QLg==";
-> +  };
+> +, isPy3k
+> +, fetchFromGitHub
+> +}:
 > +
-> +  doCheck = false;
+> +buildPythonPackage rec {
+> +  pname = "portolan";
+> +  version = "1.0.1";
+> +  disabled = !isPy3k;
 
-I currently can't figure out a way to elegantly do that, as the failure occurred not in a test, but in the loading of the tests. This is due to code only being used in building the documentation using an obscure library called "moire".
+that does not look that promising. 
+```
+        'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
+        'Programming Language :: Python :: 2',
+        'Programming Language :: Python :: 2.7',
+        'Programming Language :: Python :: 3.3',
+        'Programming Language :: Python :: 3.4',
+        'Topic :: Scientific/Engineering :: Atmospheric Science',
+        'Intended Audience :: Science/Research',
+```
+
+but since we are removing python2 support entirely we can drop this
+
+```suggestion
+```
