@@ -1,56 +1,53 @@
 From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] ocamlPackages.ocaml_libvirt: fix build on darwin
-Date: Thu, 05 Jan 2023 03:48:39 +0000
-Message-ID: <209132.patch.dea24b6610be@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] ocamlPackages.labltk: fix build on darwin
+Date: Thu, 05 Jan 2023 03:48:40 +0000
+Message-ID: <209132.patch.0a29695c1f48@nixpkgs.nixlore.dev>
 In-Reply-To: <209132@nixpkgs.nixlore.dev>
 References: <209132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209132/commits/dea24b6610be436e65df7fc54ac9ad56c63d3209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209132/commits/0a29695c1f488e7d1932baa572625bf668e975aa
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocaml-libvirt/default.nix | 7 ++++++-
- pkgs/top-level/ocaml-packages.nix                        | 4 +++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/labltk/default.nix | 4 ++--
+ pkgs/top-level/ocaml-packages.nix                 | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
-index c321ca2bcb47..67741516af19 100644
---- a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
+diff --git a/pkgs/development/ocaml-modules/labltk/default.nix b/pkgs/development/ocaml-modules/labltk/default.nix
+index fd7e59424547..4d5c4ae303e8 100644
+--- a/pkgs/development/ocaml-modules/labltk/default.nix
++++ b/pkgs/development/ocaml-modules/labltk/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitLab, libvirt, autoreconfHook, pkg-config, ocaml, findlib, perl }:
-+{ lib, stdenv, fetchFromGitLab, libvirt, AppKit, Foundation, autoreconfHook, pkg-config, ocaml, findlib, perl }:
+-{ stdenv, lib, makeWrapper, fetchzip, ocaml, findlib, tcl, tk }:
++{ stdenv, lib, makeWrapper, fetchzip, Cocoa, ocaml, findlib, tcl, tk }:
  
- lib.throwIfNot (lib.versionAtLeast ocaml.version "4.02")
-   "libvirt is not available for OCaml ${ocaml.version}"
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+ let
+  params =
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-labltk";
  
-   nativeBuildInputs = [ autoreconfHook pkg-config findlib perl ocaml ];
+   nativeBuildInputs = [ ocaml findlib makeWrapper ];
+-  buildInputs = [ tcl tk ];
++  buildInputs = [ tcl tk ] ++ lib.optionals stdenv.isDarwin [ Cocoa ];
  
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    Foundation
-+    AppKit
-+  ];
-+
-   strictDeps = true;
- 
-   buildFlags = [ "all" "opt" "CPPFLAGS=-Wno-error" ];
+   configureFlags = [ "--use-findlib" "--installbindir" "$(out)/bin" ];
+   dontAddPrefix = true;
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 10bb18908ca6..09947eb4bbbc 100644
+index 09947eb4bbbc..f2816f20cbad 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -994,7 +994,9 @@ let
-     ocamlgraph = callPackage ../development/ocaml-modules/ocamlgraph { };
-     ocamlgraph_gtk = callPackage ../development/ocaml-modules/ocamlgraph/gtk.nix { };
+@@ -703,7 +703,9 @@ let
+       then callPackage ../development/ocaml-modules/lablgtk-extras { }
+       else callPackage ../development/ocaml-modules/lablgtk-extras/1.4.nix { };
  
--    ocaml_libvirt = callPackage ../development/ocaml-modules/ocaml-libvirt { };
-+    ocaml_libvirt = callPackage ../development/ocaml-modules/ocaml-libvirt {
-+      inherit (pkgs.darwin.apple_sdk.frameworks) Foundation AppKit;
+-    labltk = callPackage ../development/ocaml-modules/labltk { };
++    labltk = callPackage ../development/ocaml-modules/labltk {
++      inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
 +    };
  
-     ocamlify = callPackage ../development/tools/ocaml/ocamlify { };
+     lacaml = callPackage ../development/ocaml-modules/lacaml { };
  
