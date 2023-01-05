@@ -1,17 +1,17 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.14.0 -> 1.14.1
-Date: Thu, 05 Jan 2023 16:52:42 +0000
-Message-ID: <208909.r1237721284@nixpkgs.nixlore.dev>
-In-Reply-To: <208909@nixpkgs.nixlore.dev>
-References: <208909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldtk: 1.1.3 -> 1.2.2
+Date: Thu, 05 Jan 2023 17:04:22 +0000
+Message-ID: <208923.c1372485128@nixpkgs.nixlore.dev>
+In-Reply-To: <208923@nixpkgs.nixlore.dev>
+References: <208923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208909#pullrequestreview-1237721284
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208923#issuecomment-1372485128
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: farcaller <farcaller@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1661
