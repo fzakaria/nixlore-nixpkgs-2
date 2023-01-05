@@ -1,144 +1,39 @@
-From: "Moritz 'e1mo' Fromm" <git@e1mo.de>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokuwiki: Combine mechanism for plugins and templates
-Date: Thu, 05 Jan 2023 23:34:50 +0000
-Message-ID: <209246.patch.ee41b6b45713@nixpkgs.nixlore.dev>
-In-Reply-To: <209246@nixpkgs.nixlore.dev>
-References: <209246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.onnx: 1.12.0 -> 1.13.0
+Date: Thu, 05 Jan 2023 23:37:05 +0000
+Message-ID: <209247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209246/commits/ee41b6b45713ccd327eedc3e50d5d58580571638
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209247
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copy templates and plugins into Dokuwiki instead of linking to address
-template compatibility. As noted by @sinavir[^1], (some) templates would
-fail due to relative PHP imports.
+###### Description of changes
 
-[^1]: https://github.com/NixOS/nixpkgs/pull/208299#issuecomment-1370413116
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-apps/dokuwiki.nix | 26 ++++----------
- nixos/tests/dokuwiki.nix                     |  8 +++++
- pkgs/servers/web-apps/dokuwiki/default.nix   | 38 ++++++++++++++++++--
- 3 files changed, 50 insertions(+), 22 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-index d90dd8ace412..08eb8bdfba98 100644
---- a/nixos/modules/services/web-apps/dokuwiki.nix
-+++ b/nixos/modules/services/web-apps/dokuwiki.nix
-@@ -73,28 +73,16 @@ let
-     ${if isString pc then pc else pc_gen pc}
-   '';
- 
--  pkg = hostName: cfg: pkgs.stdenv.mkDerivation rec {
--    pname = "dokuwiki-${hostName}";
--    version = src.version;
--    src = cfg.package;
- 
--    installPhase = ''
--      mkdir -p $out
--      cp -r * $out/
-+  pkg = hostName: cfg: cfg.package.combine {
-+    inherit (cfg) plugins templates;
- 
--      # symlink the dokuwiki config
--      ln -sf ${dokuwikiLocalConfig hostName cfg} $out/share/dokuwiki/conf/local.php
-+    pname = p: "${p.pname}-${hostName}";
- 
--      # symlink plugins config
--      ln -sf ${dokuwikiPluginsLocalConfig hostName cfg} $out/share/dokuwiki/conf/plugins.local.php
--
--      # symlink acl (if needed)
--      ${optionalString (cfg.mergedConfig.useacl && cfg.acl != null) "ln -sf ${dokuwikiAclAuthConfig hostName cfg} $out/share/dokuwiki/acl.auth.php"}
--
--      # symlink additional plugin(s) and templates(s)
--      ${concatMapStringsSep "\n" (template: "ln -sf ${template} $out/share/dokuwiki/lib/tpl/${template.name}") cfg.templates}
--      ${concatMapStringsSep "\n" (plugin: "ln -sf ${plugin} $out/share/dokuwiki/lib/plugins/${plugin.name}") cfg.plugins}
--    '';
-+    basePackage = cfg.package;
-+    localConfig = dokuwikiLocalConfig hostName cfg;
-+    pluginsConfig = dokuwikiPluginsLocalConfig hostName cfg;
-+    aclConfig = if cfg.aclUse && cfg.acl != null then dokuwikiAclAuthConfig hostName cfg else null;
-   };
- 
-   aclOpts = { ... }: {
-diff --git a/nixos/tests/dokuwiki.nix b/nixos/tests/dokuwiki.nix
-index 034d6f94af29..c22e751c8c85 100644
---- a/nixos/tests/dokuwiki.nix
-+++ b/nixos/tests/dokuwiki.nix
-@@ -142,6 +142,14 @@ in {
-               "curl -sSfL 'http://site2.local/doku.php?id=plugin-list' | (! grep 'plugin:tag')",
-           )
- 
-+          # Test if theme is applied and working correctly (no weired relative PHP import errors)
-+          machine.succeed(
-+            "curl -sSfL 'http://site1.local/doku.php' | grep 'bootstrap3/images/logo.png'",
-+            "curl -sSfL 'http://site1.local/lib/exe/css.php' | grep 'bootstrap3'",
-+            "curl -sSfL 'http://site1.local/lib/tpl/bootstrap3/css.php'",
-+          )
-+
-+
-         # Just to ensure both Webserver configurations are consistent in allowing that
-         with subtest("Rewriting"):
-           machine.succeed(
-diff --git a/pkgs/servers/web-apps/dokuwiki/default.nix b/pkgs/servers/web-apps/dokuwiki/default.nix
-index e77defae33ab..b3a485113fa3 100644
---- a/pkgs/servers/web-apps/dokuwiki/default.nix
-+++ b/pkgs/servers/web-apps/dokuwiki/default.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, fetchFromGitHub, writeText, nixosTests }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, writeText
-+, nixosTests
-+, dokuwiki
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "dokuwiki";
-@@ -38,15 +44,41 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/share/dokuwiki
-     cp -r * $out/share/dokuwiki
-     cp ${preload} $out/share/dokuwiki/inc/preload.php
-     cp ${phpLocalConfig} $out/share/dokuwiki/conf/local.php
-     cp ${phpPluginsLocalConfig} $out/share/dokuwiki/conf/plugins.local.php
-+
-+    runHook postInstall
-   '';
- 
--  passthru.tests = {
--    inherit (nixosTests) dokuwiki;
-+  passthru = {
-+    combine = { basePackage ? dokuwiki
-+      , plugins ? []
-+      , templates ? []
-+      , localConfig ? null
-+      , pluginsConfig ? null
-+      , aclConfig ? null
-+      , pname ? (p: "${p.pname}-combined")
-+    }: let
-+      isNotEmpty = x: lib.optionalString (! builtins.elem x [ null "" ]);
-+    in basePackage.overrideAttrs (prev: {
-+      pname = if builtins.isFunction pname then pname prev else pname;
-+
-+      postInstall = prev.postInstall or "" + ''
-+        ${lib.concatMapStringsSep "\n" (tpl: "cp -r ${toString tpl} $out/share/dokuwiki/lib/tpl/${tpl.name}") templates}
-+        ${lib.concatMapStringsSep "\n" (plugin: "cp -r ${toString plugin} $out/share/dokuwiki/lib/plugins/${plugin.name}") plugins}
-+        ${isNotEmpty localConfig "ln -sf ${localConfig} $out/share/dokuwiki/conf/local.php" }
-+        ${isNotEmpty pluginsConfig "ln -sf ${pluginsConfig} $out/share/dokuwiki/conf/plugins.local.php" }
-+        ${isNotEmpty aclConfig "ln -sf ${aclConfig} $out/share/dokuwiki/acl.auth.php" }
-+      '';
-+    });
-+    tests = {
-+      inherit (nixosTests) dokuwiki;
-+    };
-   };
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/209247
+base-commit: 2e8c329393e70a5b99297cf717c1a0aab26df6a6
