@@ -1,58 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.vsure: 1.8.1 -> 2.6.0
-Date: Thu, 05 Jan 2023 15:14:42 +0000
-Message-ID: <209180.patch.9170e9911c03@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.vulture: 2.5 -> 2.6
+Date: Thu, 05 Jan 2023 15:14:43 +0000
+Message-ID: <209180.patch.bbc981ec236e@nixpkgs.nixlore.dev>
 In-Reply-To: <209180@nixpkgs.nixlore.dev>
 References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/9170e9911c03545764a99c231325eef29640662e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180/commits/bbc981ec236e05adc194eec578a6ed3b75821427
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/vsure/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/vulture/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vsure/default.nix b/pkgs/development/python-modules/vsure/default.nix
-index 4928c2adc40c..1551ab31183e 100644
---- a/pkgs/development/python-modules/vsure/default.nix
-+++ b/pkgs/development/python-modules/vsure/default.nix
-@@ -1,23 +1,31 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, click
- , requests
- }:
+diff --git a/pkgs/development/python-modules/vulture/default.nix b/pkgs/development/python-modules/vulture/default.nix
+index 0062bbd9e415..bb5d1fd31b45 100644
+--- a/pkgs/development/python-modules/vulture/default.nix
++++ b/pkgs/development/python-modules/vulture/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "vsure";
--  version = "1.8.1";
-+  version = "2.6.0";
-+  format = "setuptools";
+   pname = "vulture";
+-  version = "2.5";
++  version = "2.6";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-Zh83t7yjZU2NjOgCkqPUHbqvEyEWXGITRgr5d2fLtRI=";
-+    hash = "sha256-KMLW1270Xs9s2a4ROWTvwRpfr4n4RO9rIYlskNjGzFQ=";
+-    hash = "sha256-KDFpQFXrLjagnDt2gJNINxArm2wJaSBuOQLVE2Ehd8M=";
++    hash = "sha256-JRX6hIGBAB3Ipzq6agGhoXQG9dNy8k7H9xkYZvn0mX4=";
    };
  
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [
-+    click
-+    requests
-+  ];
- 
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "verisure" ];
-+
-+  pythonImportsCheck = [
-+    "verisure"
-+  ];
- 
-   meta = with lib; {
-     description = "Python library for working with verisure devices";
+   postPatch = ''
