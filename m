@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] etebase-server: 0.10.0 -> 0.11.0
-Date: Thu, 05 Jan 2023 19:41:46 +0000
-Message-ID: <208927.merged.1672947706@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 19:42:29 +0000
+Message-ID: <208927.c1372653511@nixpkgs.nixlore.dev>
 In-Reply-To: <208927@nixpkgs.nixlore.dev>
 References: <208927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208927#issuecomment-1372653511
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c497bf62f22a8d45bb7f845ab72c6fdd3ee30f91.
+Successfully created backport PR #209202 for `release-22.11`.
