@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linuxKernel.kernels: update
-Date: Thu, 05 Jan 2023 15:04:11 +0000
-Message-ID: <209050.merged.1672931051@nixpkgs.nixlore.dev>
-In-Reply-To: <209050@nixpkgs.nixlore.dev>
-References: <209050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
+Date: Thu, 05 Jan 2023 15:21:58 +0000
+Message-ID: <208793.rc1062593503@nixpkgs.nixlore.dev>
+In-Reply-To: <208793.rc1062157677@nixpkgs.nixlore.dev>
+References: <208793@nixpkgs.nixlore.dev> <208793.rc1062157677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209050
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1062593503
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ebdfd53b6179443bf01bd9c829e751ff30da64c.
+> diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+> @@ -138,11 +138,157 @@ pkgs.mkShell rec {
+> [...]
+> +      fi
+> +      touch $out
+> +    '';
+> +
+> +    sdkmanager-packages-test = pkgs.runCommand "sdkmanager-packages-test" {
+> +      buildInputs = [ androidSdk jdk ];
+> +    } ''
+> +      output=$(sdkmanager --list)
+
+fixed on [a39b895](https://github.com/NixOS/nixpkgs/pull/208793/commits/a39b895f77668a0b58b53702729b9d5d7101963d)
