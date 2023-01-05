@@ -1,43 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-homewizard-energy: 1.3.1 -> 1.7.0
-Date: Thu, 05 Jan 2023 22:00:24 +0000
-Message-ID: <209232.patch.69d57f767bde@nixpkgs.nixlore.dev>
-In-Reply-To: <209232@nixpkgs.nixlore.dev>
-References: <209232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: make email optional
+Date: Thu, 05 Jan 2023 22:02:10 +0000
+Message-ID: <209165.rc1062933943@nixpkgs.nixlore.dev>
+In-Reply-To: <209165.rc1062729236@nixpkgs.nixlore.dev>
+References: <209165@nixpkgs.nixlore.dev> <209165.rc1062729236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209232/commits/69d57f767bde7f6c1aa0f016c8436c663c559249
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209165#discussion_r1062933943
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DCSBL/python-homewizard-energy/compare/refs/tags/v1.3.1...v1.7.0
+> diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
+> @@ -20,16 +20,20 @@ let
+> [...]
+>          echo ${lib.escapeShellArg (lib.showOption prefix)}': If `github` is specified, `githubId` must be too.'
+>          # Calling this too often would hit non-authenticated API limits, but this
+>          # shouldn't happen since such errors will get fixed rather quickly
+>          info=$(curl -sS https://api.github.com/users/${checkedAttrs.github})
+>          id=$(jq -r '.id' <<< "$info")
+>          echo "The GitHub ID for GitHub user ${checkedAttrs.github} is $id:"
+>          echo -e "    githubId = $id;\n"
+> +      '' ++ lib.optional (checkedAttrs.email == null && checkedAttrs.github == null && checkedAttrs.matrix == null) ''
 
-Changelog: https://github.com/DCSBL/python-homewizard-energy/releases/tag/v1.7.0
----
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Do we want nixpkgs maintainers to be contactable privately?
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 21d4f07a7c36..79b15f8ed118 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "1.3.1";
-+  version = "1.7.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rj3WTDj2ey8unOxXkD4zbqwd0FDcyHPzsDrjtX7myj4=";
-+    hash = "sha256-g2I9J7Exm8tVv4WN9Nv2IdCiCXj2jgdSX9jcD66mlzo=";
-   };
- 
-   nativeBuildInputs = [
+Hell no. We already have a [security team](https://nixos.org/community/teams/security.html) for disclosures.
+
+> How about just requiring them to have a GitHub account instead
+
+I'm kinda :| on that. Ideally you should be able to submit patches to nixpkgs by email. I guess there's little sense in having only a matrix ID specified though.
