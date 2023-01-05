@@ -1,54 +1,270 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cockpit: init at 284
-Date: Thu, 05 Jan 2023 18:26:57 +0000
-Message-ID: <209192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/cockpit: init
+Date: Thu, 05 Jan 2023 18:26:58 +0000
+Message-ID: <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
+In-Reply-To: <209192@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192/commits/c0d9f21f50a90a5706214c09760a3ae9abfcfcf0
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module for [cockpit](https://github.com/cockpit-project/cockpit).
-
-Closes #38161
-
-What is tested and working here:
-- [x] It starts
-- [x] Login - normal users
-- [ ] Login - LDAP
-- [x] systemd unit listing
-- [x] Logs
-- [x] Remote access through firewall (had some problems at first but it was my router acting funny)
-- [x] User and group listing
-- [x] Tests (make pytest)
-- [x] Terminal
-- [x] Use machine A with cockpit to connect to machine B to achieve quick switching
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209192
-base-commit: 695a83030fa42cf02f8cd106b00718c45c82d671
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/monitoring/cockpit.nix | 231 ++++++++++++++++++
+ 2 files changed, 232 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/cockpit.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 82eec40ecf10..4d29662e61a3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -696,6 +696,7 @@
+   ./services/monitoring/arbtt.nix
+   ./services/monitoring/bosun.nix
+   ./services/monitoring/cadvisor.nix
++  ./services/monitoring/cockpit.nix
+   ./services/monitoring/collectd.nix
+   ./services/monitoring/das_watchdog.nix
+   ./services/monitoring/datadog-agent.nix
+diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
+new file mode 100644
+index 000000000000..2947b4d80120
+--- /dev/null
++++ b/nixos/modules/services/monitoring/cockpit.nix
+@@ -0,0 +1,231 @@
++{ pkgs, config, lib, ... }:
++
++let
++  cfg = config.services.cockpit;
++  inherit (lib) types mkEnableOption mkOption mkIf mdDoc literalMD mkPackageOptionMD;
++  settingsFormat = pkgs.formats.ini {};
++in {
++  options = {
++    services.cockpit = {
++      enable = mkEnableOption (mdDoc "Cockpit");
++
++      package = mkPackageOptionMD pkgs "Cockpit" {
++        default = [ "cockpit" ];
++      };
++
++      settings = lib.mkOption {
++        type = settingsFormat.type;
++
++        default = {};
++
++        description = mdDoc ''
++          Settings for cockpit that will be saved in /etc/cockpit/cockpit.conf.
++
++          See the [documentation](https://cockpit-project.org/guide/latest/cockpit.conf.5.html), that is also available with `man cockpit.conf.5` for details.
++        '';
++      };
++
++      port = mkOption {
++        description = mdDoc "Port where cockpit will listen.";
++        type = types.port;
++        default = 9090;
++      };
++
++      openFirewall = mkOption {
++        description = mdDoc "Open port for cockpit.";
++        type = types.bool;
++        default = false;
++      };
++    };
++  };
++  config = mkIf cfg.enable {
++
++    # expose cockpit-bridge system-wide
++    environment.systemPackages = [ cfg.package ];
++
++    # allow cockpit to find its plugins
++    environment.pathsToLink = [ "/share/cockpit" ];
++
++    # generate cockpit settings
++    environment.etc."cockpit/cockpit.conf".source = settingsFormat.generate "cockpit.conf" cfg.settings;
++
++    security.pam.services.cockpit = {};
++
++    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
++
++    # units are in reverse sort order if you ls $out/lib/systemd/system
++    # all these units are basically verbatim translated from upstream
++
++    # Translation from $out/lib/systemd/system/systemd-cockpithttps.slice
++    systemd.slices.system-cockpithttps = {
++      description = "Resource limits for all cockpit-ws-https@.service instances";
++      sliceConfig = {
++        TasksMax = 200;
++        MemoryHigh = "75%";
++        MemoryMax = "90%";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https@.socket
++    systemd.sockets."cockpit-wsinstance-https@" = {
++      unitConfig = {
++        Description = "Socket for Cockpit Web Service https instance %I";
++        BindsTo = [ "cockpit.service" "cockpit-wsinstance-https@%i.service" ];
++        # clean up the socket after the service exits, to prevent fd leak
++        # this also effectively prevents a DoS by starting arbitrarily many sockets, as
++        # the services are resource-limited by system-cockpithttps.slice
++        Documentation = "man:cockpit-ws(8)";
++      };
++      socketConfig = {
++        ListenStream = "/run/cockpit/wsinstance/https@%i.sock";
++        SocketUser = "root";
++        SocketMode = "0600";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https@.service
++    systemd.services."cockpit-wsinstance-https@" = {
++      description = "Cockpit Web Service https instance %I";
++      bindsTo = [ "cockpit.service"];
++      path = [ cfg.package ];
++      documentation = [ "man:cockpit-ws(8)" ];
++      serviceConfig = {
++        Slice = "system-cockpithttps.slice";
++        ExecStart = "${cfg.package}/libexec/cockpit-ws --for-tls-proxy --port=0";
++        User = "root";
++        Group = "";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-wsinstance-http.socket
++    systemd.sockets.cockpit-wsinstance-http = {
++      unitConfig = {
++        Description = "Socket for Cockpit Web Service http instance";
++        BindsTo = "cockpit.service";
++        Documentation = "man:cockpit-ws(8)";
++      };
++      socketConfig = {
++        ListenStream = "/run/cockpit/wsinstance/http.sock";
++        SocketUser = "root";
++        SocketMode = "0600";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https-factory.socket
++    systemd.sockets.cockpit-wsinstance-https-factory = {
++      unitConfig = {
++        Description = "Socket for Cockpit Web Service https instance factory";
++        BindsTo = "cockpit.service";
++        Documentation = "man:cockpit-ws(8)";
++      };
++      socketConfig = {
++        ListenStream = "/run/cockpit/wsinstance/https-factory.sock";
++        Accept = true;
++        SocketUser = "root";
++        SocketMode = "0600";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https-factory@.service
++    systemd.services."cockpit-wsinstance-https-factory@" = {
++      description = "Cockpit Web Service https instance factory";
++      documentation = [ "man:cockpit-ws(8)" ];
++      path = [ cfg.package ];
++      serviceConfig = {
++        ExecStart = "${cfg.package}/libexec/cockpit-wsinstance-factory";
++        User = "root";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-wsinstance-http.service
++    systemd.services."cockpit-wsinstance-http" = {
++      description = "Cockpit Web Service http instance";
++      bindsTo = [ "cockpit.service" ];
++      path = [ cfg.package ];
++      documentation = [ "man:cockpit-ws(8)" ];
++      serviceConfig = {
++        ExecStart = "${cfg.package}/libexec/cockpit-ws --no-tls --port=0";
++        User = "root";
++        Group = "";
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit.socket
++    systemd.sockets."cockpit" = {
++      unitConfig = {
++        Description = "Cockpit Web Service Socket";
++        Documentation = "man:cockpit-ws(8)";
++        Wants = "cockpit-motd.service";
++      };
++      socketConfig = {
++        ListenStream = cfg.port;
++        ExecStartPost = [
++          "-${cfg.package}/share/cockpit/motd/update-motd \"\" localhost"
++          "-${pkgs.coreutils}/bin/ln -snf active.motd /run/cockpit/motd"
++        ];
++        ExecStopPost = "-${pkgs.coreutils}/bin/ln -snf inactive.motd /run/cockpit/motd";
++      };
++      wantedBy = [ "sockets.target" ];
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit.service
++    systemd.services."cockpit" = {
++      description = "Cockpit Web Service";
++      documentation = [ "man:cockpit-ws(8)" ];
++      restartIfChanged = true;
++      path = with pkgs; [ coreutils cfg.package ];
++      requires = [ "cockpit.socket" "cockpit-wsinstance-http.socket" "cockpit-wsinstance-https-factory.socket" ];
++      after = [ "cockpit-wsinstance-http.socket" "cockpit-wsinstance-https-factory.socket" ];
++      environment = {
++        G_MESSAGES_DEBUG = "cockpit-ws,cockpit-bridge";
++      };
++      serviceConfig = {
++        RuntimeDirectory="cockpit/tls";
++        ExecStartPre = [
++          # cockpit-tls runs in a more constrained environment, these + means that these commands
++          # will run with full privilege instead of inside that constrained environment
++          # See https://www.freedesktop.org/software/systemd/man/systemd.service.html#ExecStart= for details
++          "+${cfg.package}/libexec/cockpit-certificate-ensure --for-cockpit-tls"
++        ];
++        ExecStart = "${cfg.package}/libexec/cockpit-tls";
++        User = "root";
++        Group = "";
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        MemoryDenyWriteExecute = true;
++      };
++    };
++
++    # Translation from $out/lib/systemd/system/cockpit-motd.service
++    # This part basically implements a motd state machine:
++    # - If cockpit.socket is enabled then /run/cockpit/motd points to /run/cockpit/active.motd
++    # - If cockpit.socket is disabled then /run/cockpit/motd points to /run/cockpit/inactive.motd
++    # - As cockpit.socket is disabled by default, /run/cockpit/motd points to /run/cockpit/inactive.motd
++    # /run/cockpit/active.motd is generated dynamically by cockpit-motd.service
++    systemd.services."cockpit-motd" = {
++      path = with pkgs; [ nettools ];
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${cfg.package}/share/cockpit/motd/update-motd";
++      };
++      description = "Cockpit motd updater service";
++      documentation = [ "man:cockpit-ws(8)" ];
++      wants = [ "network.target" ];
++      after = [ "network.target" "cockpit.socket" ];
++    };
++
++    systemd.tmpfiles.rules = [ # From $out/lib/tmpfiles.d/cockpit-tmpfiles.conf
++      "C /run/cockpit/inactive.motd 0640 root root - ${cfg.package}/share/cockpit/motd/inactive.motd"
++      "f /run/cockpit/active.motd   0640 root root -"
++      "L+ /run/cockpit/motd - - - - inactive.motd"
++      "d /etc/cockpit/ws-certs.d 0600 root root 0"
++    ];
++  };
++
++  meta.maintainers = pkgs.cockpit.meta.maintainers;
++}
