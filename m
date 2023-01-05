@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] haskellPackages.mkDerivation: make work in pkgsCross.ghcjs
-Date: Thu, 05 Jan 2023 21:11:08 +0000
-Message-ID: <209043.merged.1672953068@nixpkgs.nixlore.dev>
-In-Reply-To: <209043@nixpkgs.nixlore.dev>
-References: <209043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixops_unstable: 2022-10-07 -> 2023-01-03
+Date: Thu, 05 Jan 2023 21:15:35 +0000
+Message-ID: <208896.r1238058936@nixpkgs.nixlore.dev>
+In-Reply-To: <208896@nixpkgs.nixlore.dev>
+References: <208896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209043
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208896#pullrequestreview-1238058936
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as bd2b5435376b9442f0100e6d7974d99ab3b1c6db.
+Approved.
+
+Reviewed-by: AmineChikhaoui <AmineChikhaoui@users.noreply.github.com>
