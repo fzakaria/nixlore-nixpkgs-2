@@ -1,33 +1,33 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eventstore: 22.6.0 -> 22.10.0
-Date: Thu, 05 Jan 2023 17:39:30 +0000
-Message-ID: <202571.c1372528167@nixpkgs.nixlore.dev>
-In-Reply-To: <202571@nixpkgs.nixlore.dev>
-References: <202571@nixpkgs.nixlore.dev>
+Subject: Re: dotnet 3.1 is EOL
+Date: Thu, 05 Jan 2023 22:35:21 +0000
+Message-ID: <202572.c1372879442@nixpkgs.nixlore.dev>
+In-Reply-To: <202572@nixpkgs.nixlore.dev>
+References: <202572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202571#issuecomment-1372528167
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1372879442
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202571` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> The replacement for `python-language-server` is [`python-lsp-server`](https://github.com/python-lsp/python-lsp-server).
+> 
+> There are currently 2 packages that depend on `python-langauge-server` in nixpkgs:
+> 
+> * [`pyls-mypy`](https://github.com/tomv564/pyls-mypy)
+> * [`pyls-black`](https://github.com/rupert/pyls-black)
+> 
+> Both of those packages currently have upstream PRs to migrate from `python-language-server` to `python-lsp-server`:
+> 
+> * [Depend on python-lsp-server tomv564/pyls-mypy#52](https://github.com/tomv564/pyls-mypy/pull/52)
+> * [Move to pylsp rupert/pyls-black#37](https://github.com/rupert/pyls-black/pull/37)
+> 
+> Once those PRs are merged, and they are updated in nixpkgs, we can remove `python-language-server`. 
 
-  1 package marked as broken and skipped:
+Looking into pyls-mypy and pyls-black, both seem to be unmaintained (former having the most recent commit in 2020 and latter in 2021).
 
-- msbuild
+Don't know if we should put much hope in having them move over to the maintained LSP.
 
-  2 packages failed to build:
-
-- jellyfin
-- netcoredbg
-
-  6 packages built:
-
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- formula
-- jackett
-- nbxplorer
-- omnisharp-roslyn
+UPDATE: Both seem to depend on [palantir's language server](https://github.com/palantir/python-language-server) which is Python-only, not microsoft's.
