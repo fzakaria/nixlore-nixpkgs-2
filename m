@@ -1,39 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcotp: 1.2.6 -> 1.2.7
-Date: Thu, 05 Jan 2023 13:32:37 +0000
-Message-ID: <209162.patch.1d885d66cbd8@nixpkgs.nixlore.dev>
-In-Reply-To: <209162@nixpkgs.nixlore.dev>
-References: <209162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fuse: split outputs and clean up
+Date: Thu, 05 Jan 2023 13:34:32 +0000
+Message-ID: <209128.rc1062479105@nixpkgs.nixlore.dev>
+In-Reply-To: <209128@nixpkgs.nixlore.dev>
+References: <209128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209162/commits/1d885d66cbd8817963fd188802ae5999c9855a5d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128#discussion_r1062479105
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paolostivanin/libcotp/compare/v1.2.6...v1.2.7
----
- pkgs/development/libraries/libcotp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -8416,7 +8416,7 @@ self: {
+>         libraryHaskellDepends = [ base bytestring unix ];
+>         librarySystemDepends = [ fuse ];
+>         preConfigure = ''
+> -         sed -i -e "s@  Extra-Lib-Dirs:         /usr/local/lib@  Extra-Lib-Dirs:         ${fuse}/lib@" HFuse.cabal
+> +         sed -i -e "s@  Extra-Lib-Dirs:         /usr/local/lib@  Extra-Lib-Dirs:         ${lib.getLib fuse}/lib@" HFuse.cabal
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
-index 6fb7b3879c20..1d3be35988fd 100644
---- a/pkgs/development/libraries/libcotp/default.nix
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcotp";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-AMLnUFLDL592zcbVN8yaQeOJQWDLUUG+6aKh4paPGlE=";
-+    sha256 = "sha256-eONo88l7DtecPuAIDWee9Tj9iQ8xz5p8mDNgkacHA9U=";
-   };
- 
-   buildInputs = [ libbaseencode libgcrypt ];
+This is a generated file and the change will be rolled back. The change needs to be made here: https://github.com/NixOS/cabal2nix/blob/master/cabal2nix/src/Distribution/Nixpkgs/Haskell/FromCabal/PostProcess.hs#L243
