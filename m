@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
-Date: Thu, 05 Jan 2023 23:24:34 +0000
-Message-ID: <209063.rc1062977802@nixpkgs.nixlore.dev>
-In-Reply-To: <209063.patch.03da08b24d68@nixpkgs.nixlore.dev>
-References: <209063@nixpkgs.nixlore.dev> <209063.patch.03da08b24d68@nixpkgs.nixlore.dev>
+Date: Thu, 05 Jan 2023 23:26:22 +0000
+Message-ID: <209063.rc1062978625@nixpkgs.nixlore.dev>
+In-Reply-To: <209063.rc1062977802@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev> <209063.rc1062977802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1062977802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1062978625
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,17 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              lib.makeOverridable (pkg.override { stdenv = self.makeStaticLibraries self.stdenv; })
 > +                .overrideAttrs (a: { pname = "${a.pname}-stage2"; });
 
-I'm seeing a whole lot of packages being rebuilt an extra time with this PR -- `binutils`, `gettext`, and others.
+FWIW this is one of the reasons why we *don't* build gcc twice.  Everything depends on gcc, so an extra rebuild of gcc means an extra rebuild of all of its dependencies.
 
-Please mark the extra builds with `-stageX` in their `pname` like above so we can tell them apart, and so we can understand the rebuild impact of this PR.  Right now we don't have a good handle on it.
-
-For example:
-
-```shell
-# before this PR
-$ nix-store -q --requisites $(nix-instantiate . -A stdenv --argstr system powerpc64le-linux) | grep binutils-2.39.drv | wc -l
-3
-# with this PR
-$ nix-store -q --requisites $(nix-instantiate . -A stdenv --argstr system powerpc64le-linux) | grep binutils-2.39.drv | wc -l
-4
-```
+I think avoiding this mass-rebuild may have been the motivation for the `lib{mpfr,mpc,gmp,isl}.a` hack, which has been part of `stdenv` for over a decade.
