@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SharkLava" <SharkLava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.6.8 -> 0.7.0
-Date: Fri, 06 Jan 2023 17:07:30 +0000
-Message-ID: <209294.merged.1673024850@nixpkgs.nixlore.dev>
-In-Reply-To: <209294@nixpkgs.nixlore.dev>
-References: <209294@nixpkgs.nixlore.dev>
+Subject: Packaging request: Mirdorph
+Date: Fri, 06 Jan 2023 17:12:35 +0000
+Message-ID: <209342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209294
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209342
+X-GitHub-Login: SharkLava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da5457163cb0ed3e2ecdf2ffe75b245e54a9e327.
+**Project description**
+Open source GTK client for Discord
+
+**Metadata**
+
+* homepage URL: https://gitlab.gnome.org/ranchester/mirdorph
+* source URL: https://gitlab.gnome.org/ranchester/mirdorph
+* license: GPL3
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209342
