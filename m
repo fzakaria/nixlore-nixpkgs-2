@@ -1,27 +1,19 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: isoalloc
-Date: Fri, 06 Jan 2023 19:29:52 +0000
-Message-ID: <209361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
+Date: Fri, 06 Jan 2023 19:29:57 +0000
+Message-ID: <209100.c1374037723@nixpkgs.nixlore.dev>
+In-Reply-To: <209100@nixpkgs.nixlore.dev>
+References: <209100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209361
-X-GitHub-Login: zzywysm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#issuecomment-1374037723
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-isoalloc is another heap memory allocator, specifically focused on security.
+> While `nix-build -A pypy39 --argstr system "x86_64-darwin"` seems to build fine.
 
-It appears that to add support for isoalloc, a package for it will need to be created in `pkgs/development/libraries`, and then a corresponding entry created in `nixos/modules/config/malloc.nix`.
+Going to mark it as broken in `aarch64-darwin` them.
 
-`**Metadata**
-
-* homepage URL: https://github.com/struct/isoalloc/
-* source URL: https://github.com/struct/isoalloc/
-* license: Apache 2.0
-* platforms: Linux, Darwin
-* documentation reference: https://struct.github.io/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/209361
+BTW, do `pythonInterpreters.pypy27_prebuilt` works at least?
