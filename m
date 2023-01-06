@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.classInt: add libiconv dependency to fix build on darwin
-Date: Fri, 06 Jan 2023 12:09:21 +0000
-Message-ID: <209297.c1373550950@nixpkgs.nixlore.dev>
-In-Reply-To: <209297@nixpkgs.nixlore.dev>
-References: <209297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.gsasl: fix build
+Date: Fri, 06 Jan 2023 12:14:10 +0000
+Message-ID: <209256.c1373554881@nixpkgs.nixlore.dev>
+In-Reply-To: <209256@nixpkgs.nixlore.dev>
+References: <209256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209297#issuecomment-1373550950
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209256#issuecomment-1373554881
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'll probably patch musl. Give me some time to rebuild it.
 
-https://discourse.nixos.org/t/guidance-to-get-r-package-sf-built-on-macbook-aarch64/22114/3
+Nevermind. Rebuilding musl too complicated. I'll just add comment to gsal.
