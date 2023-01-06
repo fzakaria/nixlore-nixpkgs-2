@@ -1,45 +1,92 @@
-From: "keegandahm" <keegandahm@users.noreply.github.com>
+From: "Keegan Dahm" <kdahm@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fixed protobuf override
-Date: Fri, 06 Jan 2023 23:38:17 +0000
-Message-ID: <209396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf: fix uses of .override
+Date: Fri, 06 Jan 2023 23:38:18 +0000
+Message-ID: <209396.patch.90901235c571@nixpkgs.nixlore.dev>
+In-Reply-To: <209396@nixpkgs.nixlore.dev>
+References: <209396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209396/commits/90901235c571c53cc79b983c954f5581619495e7
 X-GitHub-Login: keegandahm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR ensures that the arguments given to `protobuf.override { ... }` actually make it through to the resulting derivation. Currently, override arguments given to all protobuf versions are ignored.
-
-I've tested, and with my changes, the derivation hashes for all versions of protobuf are identical, so this does not change the default derivations.
-
-This addresses Issue #209395
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209396
-base-commit: b326f62dcf5713f1d10b4c03da36dfa06ee7a72d
+ pkgs/development/libraries/protobuf/3.17.nix | 6 +++---
+ pkgs/development/libraries/protobuf/3.19.nix | 6 +++---
+ pkgs/development/libraries/protobuf/3.20.nix | 6 +++---
+ pkgs/development/libraries/protobuf/3.21.nix | 6 +++---
+ pkgs/development/libraries/protobuf/3.8.nix  | 6 +++---
+ 5 files changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobuf/3.17.nix b/pkgs/development/libraries/protobuf/3.17.nix
+index d869b9ce76ef..36198b5d337b 100644
+--- a/pkgs/development/libraries/protobuf/3.17.nix
++++ b/pkgs/development/libraries/protobuf/3.17.nix
+@@ -1,6 +1,6 @@
+-{ callPackage, ... }:
++{ callPackage, ... } @ args:
+ 
+-callPackage ./generic-v3.nix {
++callPackage ./generic-v3.nix ({
+   version = "3.17.3";
+   sha256 = "08644kaxhpjs38q5q4fp01yr0wakg1ijha4g3lzp2ifg7y3c465d";
+-}
++} // args)
+diff --git a/pkgs/development/libraries/protobuf/3.19.nix b/pkgs/development/libraries/protobuf/3.19.nix
+index c62e4d46ce8b..7ee378d8ed3b 100644
+--- a/pkgs/development/libraries/protobuf/3.19.nix
++++ b/pkgs/development/libraries/protobuf/3.19.nix
+@@ -1,6 +1,6 @@
+-{ callPackage, ... }:
++{ callPackage, ... } @ args:
+ 
+-callPackage ./generic-v3.nix {
++callPackage ./generic-v3.nix ({
+   version = "3.19.6";
+   sha256 = "sha256-+ul9F8tyrwk2p25Dd9ragqwpYzdxdeGjpXhLAwKYWfM=";
+-}
++} // args)
+diff --git a/pkgs/development/libraries/protobuf/3.20.nix b/pkgs/development/libraries/protobuf/3.20.nix
+index 818e65639e57..bae3550f8f05 100644
+--- a/pkgs/development/libraries/protobuf/3.20.nix
++++ b/pkgs/development/libraries/protobuf/3.20.nix
+@@ -1,6 +1,6 @@
+-{ callPackage, abseil-cpp, ... }:
++{ callPackage, ... } @ args:
+ 
+-callPackage ./generic-v3.nix {
++callPackage ./generic-v3.nix ({
+   version = "3.20.3";
+   sha256 = "sha256-u/1Yb8+mnDzc3OwirpGESuhjkuKPgqDAvlgo3uuzbbk=";
+-}
++} // args)
+diff --git a/pkgs/development/libraries/protobuf/3.21.nix b/pkgs/development/libraries/protobuf/3.21.nix
+index 6ba9ca31aba6..1892ac2ea0e7 100644
+--- a/pkgs/development/libraries/protobuf/3.21.nix
++++ b/pkgs/development/libraries/protobuf/3.21.nix
+@@ -1,6 +1,6 @@
+-{ callPackage, abseil-cpp, ... }:
++{ callPackage, ... } @ args:
+ 
+-callPackage ./generic-v3-cmake.nix {
++callPackage ./generic-v3-cmake.nix ({
+   version = "3.21.8";
+   sha256 = "sha256-cSNHX18CvMmydpYWqfe6WWk9rGxIlFfY/85rfSyznU4=";
+-}
++} // args)
+diff --git a/pkgs/development/libraries/protobuf/3.8.nix b/pkgs/development/libraries/protobuf/3.8.nix
+index 2ea03643b3ae..fe5ad4b4e02f 100644
+--- a/pkgs/development/libraries/protobuf/3.8.nix
++++ b/pkgs/development/libraries/protobuf/3.8.nix
+@@ -1,6 +1,6 @@
+-{ callPackage, ... }:
++{ callPackage, ... } @ args:
+ 
+-callPackage ./generic-v3.nix {
++callPackage ./generic-v3.nix ({
+   version = "3.8.0";
+   sha256 = "0vll02a6k46k720wfh25sl4hdai0130s3ix2l1wh6j1lm9pi7bm8";
+-}
++} // args)
