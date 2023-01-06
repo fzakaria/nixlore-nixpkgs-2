@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Fri, 06 Jan 2023 19:03:54 +0000
-Message-ID: <209192.rc1063704824@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-dotnet-module: avoid `/run/user` for downloading packages
+Date: Fri, 06 Jan 2023 19:06:24 +0000
+Message-ID: <209357.c1374018702@nixpkgs.nixlore.dev>
+In-Reply-To: <209357@nixpkgs.nixlore.dev>
+References: <209357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1063704824
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209357#issuecomment-1374018702
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/cockpit/fix-makefiles.patch b/pkgs/servers/monitoring/cockpit/fix-makefiles.patch
-> @@ -0,0 +1,34 @@
-> [...]
-> + 
-> + # Automake: 'Variables using ... ‘sysconf’ ... are installed by install-exec.'
-> + install-exec-hook::
-> +-	mkdir -p $(DESTDIR)$(sysconfdir)/motd.d
-> +-	ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/motd.d/cockpit
-> +-	mkdir -p $(DESTDIR)$(sysconfdir)/issue.d
-> +-	ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/issue.d/cockpit.issue
-> ++	mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/motd.d
+>  Like, is it common to use /tmp explicitly for large things?
 
-This should be sent to upstream too.
+Yes, exactly. POSIX guarantees that `/tmp` exists. `TMPDIR` can't be relied on for very large files.
