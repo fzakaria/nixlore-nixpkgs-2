@@ -1,18 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-dotnet-module: avoid `/run/user` for downloading packages
-Date: Fri, 06 Jan 2023 19:23:18 +0000
-Message-ID: <209357.c1374032403@nixpkgs.nixlore.dev>
-In-Reply-To: <209357@nixpkgs.nixlore.dev>
-References: <209357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: init at 284
+Date: Fri, 06 Jan 2023 19:23:29 +0000
+Message-ID: <209192.rc1063718256@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.rc1063703707@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.rc1063703707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209357#issuecomment-1374032403
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1063718256
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but this is an obscure edge case. These users either have huge amounts of RAM or will know how to help themselves with a mount namespace.
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -0,0 +1,152 @@
+> [...]
+> +
+> +    wrapProgram $out/bin/cockpit-bridge \
+> +      --suffix LD_LIBRARY_PATH : /run/current-system/sw/lib
+> +
+> +    wrapProgram $out/libexec/cockpit-certificate-helper \
+> +      --prefix PATH : ${lib.makeBinPath [ coreutils ]} \
+> +      --run 'cd $(mktemp -d)' \
+> +      --prefix PATH : ${lib.makeBinPath [ coreutils openssl ]}
 
-User frustration due to filled up RAM is far more frequent. I just spent an annoying amount of time debugging this, because this issue only appears inside `nix-shell`. And calling the deps fetcher inside `nix-shell` is probably a frequent use case.
-I think switching to `/tmp` is the most pragmatic solution here.
+well, mktemp is in coreutils
