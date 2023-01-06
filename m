@@ -1,55 +1,85 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] home-assistant: 2023.1.0 -> 2023.1.1
-Date: Fri, 06 Jan 2023 13:35:39 +0000
-Message-ID: <209310.patch.156d07c86df5@nixpkgs.nixlore.dev>
-In-Reply-To: <209310@nixpkgs.nixlore.dev>
-References: <209310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11_production: 525.60.11 -> 525.78.01
+Date: Fri, 06 Jan 2023 13:35:47 +0000
+Message-ID: <209262.c1373632516@nixpkgs.nixlore.dev>
+In-Reply-To: <209262@nixpkgs.nixlore.dev>
+References: <209262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/156d07c86df5396f88e66e9fc9f2940f01f30a0b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209262#issuecomment-1373632516
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.1.1
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 209262` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index eff6b8916943..332d3ebe9658 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2023.1.0";
-+  version = "2023.1.1";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index bc7fc267dafa..6d54d6087e00 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -195,7 +195,7 @@ let
-   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2023.1.0";
-+  hassVersion = "2023.1.1";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -213,7 +213,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-uYQnymJQ893F5fX/yi8S3OZL4LkT5z7QNOzkoedXllM=";
-+    hash = "sha256-qgrUVPh/lSOwRm0FIU6kLuj591XdtNCtA2IMOfhKw/0=";
-   };
- 
-   # leave this in, so users don't have to constantly update their downstream patch handling
+  12 packages marked as broken and skipped:
+
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11_beta
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11_beta_open
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11_production
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11_production_open
+- linuxKernel.packages.hardkernel_4_14.nvidia_x11_stable_open
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- linuxPackages_hardkernel_latest.nvidia_x11_beta_open
+- linuxPackages_hardkernel_latest.nvidia_x11_production
+- linuxPackages_hardkernel_latest.nvidia_x11_production_open
+- linuxPackages_hardkernel_latest.nvidia_x11_stable_open
+
+  52 packages built:
+
+- bottles
+- bottles-unwrapped
+- bumblebee
+- geekbench (geekbench5)
+- geekbench4
+- gl-gsync-demo
+- gwe
+- heroic
+- linuxKernel.packages.linux_4_14.nvidia_x11 (linuxKernel.packages.linux_4_14.nvidia_x11_beta ,linuxKernel.packages.linux_4_14.nvidia_x11_production)
+- linuxKernel.packages.linux_4_14.nvidia_x11_beta_open (linuxKernel.packages.linux_4_14.nvidia_x11_production_open ,linuxKernel.packages.linux_4_14.nvidia_x11_stable_open)
+- linuxPackages_4_14_hardened.nvidia_x11 (linuxKernel.packages.linux_4_14_hardened.nvidia_x11 ,linuxPackages_4_14_hardened.nvidia_x11_beta ,linuxPackages_4_14_hardened.nvidia_x11_production)
+- linuxPackages_4_14_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_4_14_hardened.nvidia_x11_beta_open ,linuxPackages_4_14_hardened.nvidia_x11_production_open ,linuxPackages_4_14_hardened.nvidia_x11_stable_open)
+- linuxKernel.packages.linux_4_19.nvidia_x11 (linuxKernel.packages.linux_4_19.nvidia_x11_beta ,linuxKernel.packages.linux_4_19.nvidia_x11_production)
+- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open (linuxKernel.packages.linux_4_19.nvidia_x11_production_open ,linuxKernel.packages.linux_4_19.nvidia_x11_stable_open)
+- linuxPackages_4_19_hardened.nvidia_x11 (linuxKernel.packages.linux_4_19_hardened.nvidia_x11 ,linuxPackages_4_19_hardened.nvidia_x11_beta ,linuxPackages_4_19_hardened.nvidia_x11_production)
+- linuxPackages_4_19_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open ,linuxPackages_4_19_hardened.nvidia_x11_production_open ,linuxPackages_4_19_hardened.nvidia_x11_stable_open)
+- linuxKernel.packages.linux_5_10.nvidia_x11 (linuxKernel.packages.linux_5_10.nvidia_x11_beta ,linuxKernel.packages.linux_5_10.nvidia_x11_production)
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open (linuxKernel.packages.linux_5_10.nvidia_x11_production_open ,linuxKernel.packages.linux_5_10.nvidia_x11_stable_open)
+- linuxPackages_5_10_hardened.nvidia_x11 (linuxKernel.packages.linux_5_10_hardened.nvidia_x11 ,linuxPackages_5_10_hardened.nvidia_x11_beta ,linuxPackages_5_10_hardened.nvidia_x11_production)
+- linuxPackages_5_10_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open ,linuxPackages_5_10_hardened.nvidia_x11_production_open ,linuxPackages_5_10_hardened.nvidia_x11_stable_open)
+- linuxPackages.nvidia_x11 (linuxKernel.packages.linux_5_15.nvidia_x11 ,linuxPackages.nvidia_x11_beta ,linuxPackages.nvidia_x11_production)
+- linuxPackages.nvidia_x11_beta_open (linuxKernel.packages.linux_5_15.nvidia_x11_beta_open ,linuxPackages.nvidia_x11_production_open ,linuxPackages.nvidia_x11_stable_open)
+- linuxPackages_hardened.nvidia_x11 (linuxPackages_5_15_hardened.nvidia_x11 ,linuxPackages_hardened.nvidia_x11_beta ,linuxPackages_hardened.nvidia_x11_production)
+- linuxPackages_hardened.nvidia_x11_beta_open (linuxPackages_5_15_hardened.nvidia_x11_beta_open ,linuxPackages_hardened.nvidia_x11_production_open ,linuxPackages_hardened.nvidia_x11_stable_open)
+- linuxKernel.packages.linux_5_4.nvidia_x11 (linuxKernel.packages.linux_5_4.nvidia_x11_beta ,linuxKernel.packages.linux_5_4.nvidia_x11_production)
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open (linuxKernel.packages.linux_5_4.nvidia_x11_production_open ,linuxKernel.packages.linux_5_4.nvidia_x11_stable_open)
+- linuxKernel.packages.linux_6_0.nvidia_x11 (linuxKernel.packages.linux_6_0.nvidia_x11_beta ,linuxKernel.packages.linux_6_0.nvidia_x11_production)
+- linuxKernel.packages.linux_6_0.nvidia_x11_beta_open (linuxKernel.packages.linux_6_0.nvidia_x11_production_open ,linuxKernel.packages.linux_6_0.nvidia_x11_stable_open)
+- linuxKernel.packages.linux_6_0_hardened.nvidia_x11 (linuxKernel.packages.linux_6_0_hardened.nvidia_x11_beta ,linuxKernel.packages.linux_6_0_hardened.nvidia_x11_production)
+- linuxKernel.packages.linux_6_0_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_0_hardened.nvidia_x11_production_open ,linuxKernel.packages.linux_6_0_hardened.nvidia_x11_stable_open)
+- linuxPackages_latest.nvidia_x11 (linuxKernel.packages.linux_6_1.nvidia_x11 ,linuxPackages_latest.nvidia_x11_beta ,linuxPackages_latest.nvidia_x11_production)
+- linuxPackages_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_6_1.nvidia_x11_beta_open ,linuxPackages_latest.nvidia_x11_production_open ,linuxPackages_latest.nvidia_x11_stable_open)
+- linuxPackages_latest-libre.nvidia_x11 (linuxKernel.packages.linux_latest_libre.nvidia_x11 ,linuxPackages_latest-libre.nvidia_x11_beta ,linuxPackages_latest-libre.nvidia_x11_production)
+- linuxPackages_latest-libre.nvidia_x11_beta_open (linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open ,linuxPackages_latest-libre.nvidia_x11_production_open ,linuxPackages_latest-libre.nvidia_x11_stable_open)
+- linuxPackages-libre.nvidia_x11 (linuxKernel.packages.linux_libre.nvidia_x11 ,linuxPackages-libre.nvidia_x11_beta ,linuxPackages-libre.nvidia_x11_production)
+- linuxPackages-libre.nvidia_x11_beta_open (linuxKernel.packages.linux_libre.nvidia_x11_beta_open ,linuxPackages-libre.nvidia_x11_production_open ,linuxPackages-libre.nvidia_x11_stable_open)
+- linuxPackages_lqx.nvidia_x11 (linuxKernel.packages.linux_lqx.nvidia_x11 ,linuxPackages_lqx.nvidia_x11_beta ,linuxPackages_lqx.nvidia_x11_production)
+- linuxPackages_lqx.nvidia_x11_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_beta_open ,linuxPackages_lqx.nvidia_x11_production_open ,linuxPackages_lqx.nvidia_x11_stable_open)
+- linuxPackages_testing_bcachefs.nvidia_x11 (linuxKernel.packages.linux_testing_bcachefs.nvidia_x11 ,linuxPackages_testing_bcachefs.nvidia_x11_beta ,linuxPackages_testing_bcachefs.nvidia_x11_production)
+- linuxPackages_testing_bcachefs.nvidia_x11_beta_open (linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_beta_open ,linuxPackages_testing_bcachefs.nvidia_x11_production_open ,linuxPackages_testing_bcachefs.nvidia_x11_stable_open)
+- linuxPackages_xanmod.nvidia_x11 (linuxKernel.packages.linux_xanmod.nvidia_x11 ,linuxPackages_xanmod.nvidia_x11_beta ,linuxPackages_xanmod.nvidia_x11_production)
+- linuxPackages_xanmod.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open ,linuxPackages_xanmod.nvidia_x11_production_open ,linuxPackages_xanmod.nvidia_x11_stable_open)
+- linuxPackages_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11 ,linuxPackages_xanmod_latest.nvidia_x11_beta ,linuxPackages_xanmod_latest.nvidia_x11_production ,linuxPackages_xanmod_stable.nvidia_x11 ,linuxPackages_xanmod_stable.nvidia_x11_beta ,linuxPackages_xanmod_stable.nvidia_x11_production)
+- linuxPackages_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open ,linuxPackages_xanmod_latest.nvidia_x11_production_open ,linuxPackages_xanmod_latest.nvidia_x11_stable_open ,linuxPackages_xanmod_stable.nvidia_x11_beta_open ,linuxPackages_xanmod_stable.nvidia_x11_production_open ,linuxPackages_xanmod_stable.nvidia_x11_stable_open)
+- linuxPackages_zen.nvidia_x11 (linuxKernel.packages.linux_zen.nvidia_x11 ,linuxPackages_zen.nvidia_x11_beta ,linuxPackages_zen.nvidia_x11_production)
+- linuxPackages_zen.nvidia_x11_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_beta_open ,linuxPackages_zen.nvidia_x11_production_open ,linuxPackages_zen.nvidia_x11_stable_open)
+- mangohud
+- monitor
+- nvfancontrol
+- primus
+- psensor
+- xpraWithNvenc
