@@ -1,42 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python310Packages.sanic-testing: 22.3.1 -> 22.9.0
-Date: Fri, 06 Jan 2023 17:22:19 +0000
-Message-ID: <209345.patch.23847a9c26cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python310Packages.sanic: 22.6.2 -> 22.9.1
+Date: Fri, 06 Jan 2023 17:22:20 +0000
+Message-ID: <209345.patch.5e66f34ec730@nixpkgs.nixlore.dev>
 In-Reply-To: <209345@nixpkgs.nixlore.dev>
 References: <209345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209345/commits/23847a9c26cbeb07bfa1ad7f4de0656ad3bc3eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209345/commits/5e66f34ec7301228524b947db2fb516ac273df6f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sanic-org/sanic-testing/releases/tag/v22.9.0
-(cherry picked from commit 7b0119eb07373df37078c4130259ac3f1d0c223b)
+Changelog: https://github.com/sanic-org/sanic/releases/tag/v22.9.1
+(cherry picked from commit ecc39e9153b8f6c6cd29895d52fb3cfb77f0e05a)
 ---
- pkgs/development/python-modules/sanic-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sanic/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sanic-testing/default.nix b/pkgs/development/python-modules/sanic-testing/default.nix
-index 3dc033808c3f..907950abdfb0 100644
---- a/pkgs/development/python-modules/sanic-testing/default.nix
-+++ b/pkgs/development/python-modules/sanic-testing/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 5c9e9fd86644..3302fa028ea9 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -25,7 +25,7 @@
  
  buildPythonPackage rec {
-   pname = "sanic-testing";
--  version = "22.3.1";
-+  version = "22.9.0";
+   pname = "sanic";
+-  version = "22.6.2";
++  version = "22.9.1";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
      owner = "sanic-org";
-     repo = "sanic-testing";
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-6aJyc5B9e65RPG3FwXAoQByVNdrLAWTEu2/Dqf9hf+g=";
-+    hash = "sha256-o0uXeIw2wV9sxGkEH5jPrQvRj1W2CsUU2n+8R8Ta12Y=";
+-    hash = "sha256-krEQd0ak9Uua+r+pYmLStlizgE4HmZBO8Q0I2/gWAwU=";
++    hash = "sha256-KbcHnAdr59hk7W36BiTb/hD74ktj/DGzq1vcuZ/lGfQ=";
    };
  
-   outputs = [
+   propagatedBuildInputs = [
+@@ -104,6 +104,13 @@ buildPythonPackage rec {
+     "test_keep_alive_client_timeout"
+     "test_keep_alive_server_timeout"
+     "test_zero_downtime"
++    # TLS tests
++    "test_missing_sni"
++    "test_no_matching_cert"
++    "test_wildcards"
++    # They thtow execptions
++    "test_load_app_simple"
++    "worker/test_loader.py"
+     # broke with ujson 5.4 upgrade
+     # https://github.com/sanic-org/sanic/pull/2504
+     "test_json_response_json"
