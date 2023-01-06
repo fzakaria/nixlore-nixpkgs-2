@@ -1,29 +1,25 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: make `either` expose submodules
-Date: Fri, 06 Jan 2023 19:37:22 +0000
-Message-ID: <208227.rc1063727642@nixpkgs.nixlore.dev>
-In-Reply-To: <208227.rc1059158371@nixpkgs.nixlore.dev>
-References: <208227@nixpkgs.nixlore.dev> <208227.rc1059158371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blender: 3.3.1 -> 3.4.1
+Date: Fri, 06 Jan 2023 19:43:09 +0000
+Message-ID: <208434.c1374049186@nixpkgs.nixlore.dev>
+In-Reply-To: <208434@nixpkgs.nixlore.dev>
+References: <208434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208227#discussion_r1063727642
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208434#issuecomment-1374049186
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -829,6 +829,17 @@ rec {
-> [...]
->            else mergeOneOption loc defs;
-> +      getSubOptions = prefix: t2.getSubOptions prefix // t1.getSubOptions prefix;
-> +      getSubModules =
-> +        if t1.getSubModules == null && t2.getSubModules == null then null
-> +        else if t1.getSubModules == null then t2.getSubModules
-> +        # FIXME If both t1 and t2 have submodules, we should return the concatenation of both lists;
-> +        # however this causes "option is already defined" errors seemingly due to `fixupOptionType`
-> +        # for types of the form `either someSubmodule (listOf someSubmodule)`.
+Well, setting `-DWITH_USD=OFF` lets it get further, to show it having problems finding `libharu` now:
 
-Maybe this is all a bit silly though, since `either (submodule a) (submodule b)` will always try to treat values as submodule `a`, because the `check` is not specific. In fact there's no way to set `services.postgrey.socket.addr` right now...
-
-But I guess we should assume that this gets fixed eventually, and we can still do things like `either (submodule a) (listOf (submodule b))` right now.
+```
+CMake Error at /nix/store/89yf6kmmlkij79p7nzh145x12bad8hc9-cmake-3.24.3/share/cmake-3.24/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
+  Could NOT find Haru (missing: HARU_LIBRARY)
+Call Stack (most recent call first):
+  /nix/store/89yf6kmmlkij79p7nzh145x12bad8hc9-cmake-3.24.3/share/cmake-3.24/Modules/FindPackageHandleStandardArgs.cmake:594 (_FPHSA_FAILURE_MESSAGE)
+  build_files/cmake/Modules/FindHaru.cmake:50 (find_package_handle_standard_args)
+  build_files/cmake/platform/platform_apple.cmake:355 (find_package)
+  CMakeLists.txt:1079 (include)
+```
