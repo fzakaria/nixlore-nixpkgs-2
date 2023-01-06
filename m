@@ -1,27 +1,17 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/goeland: init
-Date: Fri, 06 Jan 2023 09:59:47 +0000
-Message-ID: <206099.rc1063294447@nixpkgs.nixlore.dev>
-In-Reply-To: <206099.patch.dbbb062d479e@nixpkgs.nixlore.dev>
-References: <206099@nixpkgs.nixlore.dev> <206099.patch.dbbb062d479e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-public-api: 0.24.1 -> 0.26.0
+Date: Fri, 06 Jan 2023 14:01:07 +0000
+Message-ID: <206365.c1373683988@nixpkgs.nixlore.dev>
+In-Reply-To: <206365@nixpkgs.nixlore.dev>
+References: <206365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#discussion_r1063294447
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206365#issuecomment-1373683988
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/goeland.nix b/nixos/modules/services/mail/goeland.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.tmpfiles.rules = [ "d ${cfg.databaseDirectory} 0750 goeland goeland -" ];
-> +
-> +    services.goeland.settings.database = "${cfg.databaseDirectory}/goeland.db";
-> +
-> +    systemd.services.goeland = {
+The darwin build fails and it is a regression, I imagine *conditionally* adding `darwin.apple_sdk.frameworks.Security` to `buildInputs` can fix the build (I don't have darwin machine right now, maybe more stuff are needed, you can follow the advice from ofborg for what is missing).
 
-I think you have to explicitly ask systemd for a `StateDirectory=goeland` for it to manage the /var/lib/goeland permissions.
+Note that due to [some cross-compilation issue](//github.com/NixOS/nixpkgs/issues/204303), there is [ongoing](//github.com/NixOS/nixpkgs/pull/205703) "remove inherit (darwin)s from all-packages.nix".
