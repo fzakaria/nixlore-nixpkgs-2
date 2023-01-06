@@ -1,37 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
-Date: Fri, 06 Jan 2023 09:56:07 +0000
-Message-ID: <208623.rc1063291700@nixpkgs.nixlore.dev>
-In-Reply-To: <208623.rc1062991160@nixpkgs.nixlore.dev>
-References: <208623@nixpkgs.nixlore.dev> <208623.rc1062991160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t: set as `broken`
+Date: Fri, 06 Jan 2023 10:11:47 +0000
+Message-ID: <209044.c1373430855@nixpkgs.nixlore.dev>
+In-Reply-To: <209044@nixpkgs.nixlore.dev>
+References: <209044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#discussion_r1063291700
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209044#issuecomment-1373430855
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
-> @@ -1,16 +1,32 @@
-> [...]
-> +      tagsString = lib.concatStringsSep " " tags;
-> +    in
-> +    ''
-> +      export buildFlagsArray=(
-> +        -tags="${tagsString}"
-> +        -ldflags='-X "main.Version=${version}" -X "main.Tags=${tagsString}"'
-> +      )
-> +    '';
+Please do provide some background info (like in the PR description) either in the commit message or in a comment above the broken mark. Otherwise context might get lost.
 
-Error build:
-```
-error: cannot coerce a list to a string
-
-           20|     "-X main.Version=${version}"
-           21|     "-X main.Tags=${lib.concatStringsSep " " tags}"
-             |                     ^
-           22|   ];
-(use '--show-trace' to show detailed location information)
-
-```
+Another option is to remove the package altogether and put in a throw in aliases.nix, since it seems unlikely this will be fixed at all.
