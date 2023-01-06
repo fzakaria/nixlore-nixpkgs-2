@@ -1,41 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.bimmer-connected: 0.10.4 -> 0.12.0
-Date: Fri, 06 Jan 2023 13:35:32 +0000
-Message-ID: <209310.patch.dd9ef620fa09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.bthome-ble: 2.4.0 -> 2.4.1
+Date: Fri, 06 Jan 2023 13:35:33 +0000
+Message-ID: <209310.patch.744030f87cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <209310@nixpkgs.nixlore.dev>
 References: <209310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/dd9ef620fa096464f7a207fb1e27cb9044bf56a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/744030f87cfc5329fec8aeabd80b2acd01ba65c2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bimmerconnected/bimmer_connected/compare/refs/tags/0.10.4...0.12.0
+Changelog: https://github.com/bluetooth-devices/bthome-ble/blob/v2.4.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
+ pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 4af50c6fdb45..7435eb6cfcfd 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
+index 8e25f403a5e8..363912854569 100644
+--- a/pkgs/development/python-modules/bthome-ble/default.nix
++++ b/pkgs/development/python-modules/bthome-ble/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.10.4";
-+  version = "0.12.0";
-   format = "setuptools";
+   pname = "bthome-ble";
+-  version = "2.4.0";
++  version = "2.4.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = "refs/tags/${version}";
--    hash = "sha256-o4h84WM/p4gVrxv7YDNgwDpyBYu7Aileagwc8PXNwPs=";
-+    hash = "sha256-Efa3Z4pWn+TkpA61COQTFCl+gOc5IGqYv6ZHTqiTC2c=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BLRXoKZkSWgzGIztwmO8El8pF25QBrTEX05FWXZrHxc=";
++    hash = "sha256-BGUqvlikvlZbGB5pNo03QIfG1BBRZFl3/MKymQ/yBxM=";
    };
  
    nativeBuildInputs = [
