@@ -1,29 +1,50 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzip: make reproducible when GZIP_NO_TIMESTAMPS is set
-Date: Fri, 06 Jan 2023 20:43:25 +0000
-Message-ID: <209371.c1374110605@nixpkgs.nixlore.dev>
-In-Reply-To: <209371@nixpkgs.nixlore.dev>
-References: <209371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] lib.path.difference: init
+Date: Fri, 06 Jan 2023 20:50:04 +0000
+Message-ID: <209375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#issuecomment-1374110605
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209375
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure this is the best way to do this. Perhaps a bash alias in stdenv might be more appropriate? OTOH This also applies to non-bash use-cases.
+###### Description of changes
 
-aliases won't be enough. see https://github.com/NixOS/nixpkgs/issues/86348
+Calculates the difference between a set of paths, meaning the common ancestor and the individual subpaths of them. Example:
 
-this is just converting the setup hook which uses a deprecated value to a more resilient wrapper
+```nix
+path.difference { x = /a/b/c/d; y = /a/b/u/v; }
 
-even upstream recommends a wrapper https://www.gnu.org/software/gzip/manual/html_node/Environment.html
-
-
-> You can use an alias or script instead. For example, if gzip is in the directory ‘/usr/bin’ you can prepend $HOME/bin to your PATH and create an executable script $HOME/bin/gzip containing the following:
+-> { commonPrefix = /a/b; suffix = { x = "./c/d"; y = "./u/v"; }; }
 ```
-#! /bin/sh
-export PATH=/usr/bin
-exec gzip -9 "$@"
+
+Notably this implementation doesn't rely on calling `toString` on paths, which makes the implementation rather tricky. This implementation also ensures that the given paths have a matching filesystem root, otherwise it throws an error. The [lazy trees PR](https://github.com/NixOS/nix/pull/6530) is the only known case where this could happen:
+
+```nix
+let
+  lazyPath = (fetchTree { url = ./.; type = "git"; }).outPath;
+in (import ./. {}).lib.path.difference {
+  x = ./.;
+  y = lazyPath;
+}
 ```
+
+```
+error: lib.path.difference: Path x = /home/tweagysil/antithesis/nixpkgs (root /) has a different filesystem
+  root than path y = /home/tweagysil/antithesis/nixpkgs/ (root /home/tweagysil/antithesis/nixpkgs/
+```
+
+Originally implemented in #200718. Relates to other work in [the path library effort](https://github.com/NixOS/nixpkgs/issues/210426).
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles: 
+
+###### Things done
+
+- [ ] Documentation
+- [ ] Tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209375
+base-commit: c1de216863330045c4fb5e51a957ad0d8fe812ea
