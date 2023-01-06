@@ -1,52 +1,40 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [22.11] Unbreak python3Packages.sanic
-Date: Fri, 06 Jan 2023 17:22:14 +0000
-Message-ID: <209345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python310Packages.sanic: add changelog to meta
+Date: Fri, 06 Jan 2023 17:22:15 +0000
+Message-ID: <209345.patch.7838ce8419ae@nixpkgs.nixlore.dev>
+In-Reply-To: <209345@nixpkgs.nixlore.dev>
+References: <209345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209345/commits/7838ce8419ae743ee904f50bc52ecd7d124d08fc
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport fixes from master to unbreak python3Packages.sanic:
-
-- python310Packages.sanic: add changelog to meta
-- python310Packages.sanic-routing: add changelog to meta
-- python310Packages.sanic-testing: add changelog to meta
-- python310Packages.sanic-routing: 22.3.0 -> 22.8.0
-- python310Packages.sanic-testing: 22.3.1 -> 22.9.0
-- python310Packages.sanic: 22.6.2 -> 22.9.1
-- python310Packages.sanic-testing: 22.9.0 -> 22.12.0
-- python310Packages.sanic: 22.9.1 -> 22.12.0
-
-Fixes https://github.com/NixOS/nixpkgs/issues/209183
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 11b455593fc974c78559c45f347773ec147a8f37)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209345
-base-commit: e4ddb962be28423343a5c691bf8ebc774e18971b
+ pkgs/development/python-modules/sanic/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index e1559e1ec432..5c9e9fd86644 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "sanic-org";
+     repo = pname;
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-krEQd0ak9Uua+r+pYmLStlizgE4HmZBO8Q0I2/gWAwU=";
+   };
+ 
+@@ -129,6 +129,7 @@ buildPythonPackage rec {
+     broken = stdenv.isDarwin;
+     description = "Web server and web framework";
+     homepage = "https://github.com/sanic-org/sanic/";
++    changelog = "https://github.com/sanic-org/sanic/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ costrouc AluisioASG ];
+   };
