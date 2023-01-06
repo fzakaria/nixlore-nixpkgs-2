@@ -1,15 +1,15 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] haskellPackages: update stackage and hackage
-Date: Fri, 06 Jan 2023 23:21:15 +0000
-Message-ID: <209112.c1374248646@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jan 2023 23:24:14 +0000
+Message-ID: <209112.c1374250419@nixpkgs.nixlore.dev>
 In-Reply-To: <209112@nixpkgs.nixlore.dev>
 References: <209112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112#issuecomment-1374248646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112#issuecomment-1374250419
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Player-205
+https://github.com/Gabriella439/nix-diff/issues/72
