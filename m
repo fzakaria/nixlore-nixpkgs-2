@@ -1,41 +1,70 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] globulation2: migrate to scons_latest
-Date: Fri, 06 Jan 2023 13:56:30 +0000
-Message-ID: <209314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] globulation2: migrate to scons_latest
+Date: Fri, 06 Jan 2023 13:56:31 +0000
+Message-ID: <209314.patch.930bc69b28f9@nixpkgs.nixlore.dev>
+In-Reply-To: <209314@nixpkgs.nixlore.dev>
+References: <209314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209314/commits/930bc69b28f925a5477cb543cff24ff93036b135
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#201859
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209314
-base-commit: 5f902ae769594aaeaf326e8623a48482eeacfe89
+ pkgs/games/globulation/default.nix | 18 +++++++++++++++++-
+ pkgs/top-level/all-packages.nix    |  4 +---
+ 2 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/globulation/default.nix b/pkgs/games/globulation/default.nix
+index 9150541afd08..226e04aa1b73 100644
+--- a/pkgs/games/globulation/default.nix
++++ b/pkgs/games/globulation/default.nix
+@@ -24,6 +24,22 @@ stdenv.mkDerivation rec {
+       url = "https://bitbucket.org/giszmo/glob2/commits/c9dc715624318e4fea4abb24e04f0ebdd9cd8d2a/raw";
+       sha256 = "0017xg5agj3dy0hx71ijdcrxb72bjqv7x6aq7c9zxzyyw0mkxj0k";
+     })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/10_pthread_underlinkage.patch";
++      sha256 = "sha256-L9POADlkgQbUQEUmx4s3dxXG9tS0w2IefpRGuQNRMI0=";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/link-boost-system.patch";
++      sha256 = "sha256-ne6F2ZowB+TUmg3ePuUoPNxXI0ZJC6HEol3oQQHJTy4=";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/scons.patch";
++      sha256 = "sha256-Gah7SoVcd/Aljs0Nqo3YF0lZImUWtrGM4HbbQ4yrhHU=";
++    })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/g/glob2/0.9.4.4-6/debian/patches/boost-1.69.patch";
++      sha256 = "sha256-D7agFR4uyIHxQz690Q8EHPF+rTEoiGUpgkm7r5cL5SI=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -32,7 +48,7 @@ stdenv.mkDerivation rec {
+     sed -i -e "s@env = Environment()@env = Environment( ENV = os.environ )@" SConstruct
+   '';
+ 
+-  nativeBuildInputs = [ sconsPackages.scons_3_0_1 ];
++  nativeBuildInputs = [ sconsPackages.scons_latest ];
+   buildInputs = [ libGLU libGL SDL SDL_ttf SDL_image zlib SDL_net speex libvorbis libogg boost fribidi bsdiff ];
+ 
+   postConfigure = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 104f8eef991a..b989558fbcbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34554,9 +34554,7 @@ with pkgs;
+ 
+   gl117 = callPackage ../games/gl-117 { };
+ 
+-  globulation2 = callPackage ../games/globulation {
+-    boost = boost168; # breaks with >= boost169
+-  };
++  globulation2 = callPackage ../games/globulation { };
+ 
+   gltron = callPackage ../games/gltron { };
+ 
