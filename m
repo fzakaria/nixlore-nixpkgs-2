@@ -1,41 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python310Packages.pyeconet: 0.1.17 -> 0.1.18
-Date: Fri, 06 Jan 2023 13:35:36 +0000
-Message-ID: <209310.patch.e38be6bba245@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.pyswitchbot: 0.36.1 -> 0.36.2
+Date: Fri, 06 Jan 2023 13:35:37 +0000
+Message-ID: <209310.patch.bd336147d91e@nixpkgs.nixlore.dev>
 In-Reply-To: <209310@nixpkgs.nixlore.dev>
 References: <209310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/e38be6bba245c9d93222f0bbfc1c1bd290cc149d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/bd336147d91eac9c416cfbf84c89765bc21eb3f3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/w1ll1am23/pyeconet/releases/tag/v0.1.18
+Diff: https://github.com/Danielhiversen/pySwitchbot/compare/refs/tags/0.36.1...0.36.2
+
+Changelog: https://github.com/Danielhiversen/pySwitchbot/releases/tag/0.36.2
 ---
- pkgs/development/python-modules/pyeconet/default.nix | 4 ++--
+ pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
-index a3fead1c76c9..c12720305590 100644
---- a/pkgs/development/python-modules/pyeconet/default.nix
-+++ b/pkgs/development/python-modules/pyeconet/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
+index df5cf9d79607..485dec0413fd 100644
+--- a/pkgs/development/python-modules/pyswitchbot/default.nix
++++ b/pkgs/development/python-modules/pyswitchbot/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pyeconet";
--  version = "0.1.17";
-+  version = "0.1.18";
-   format = "pyproject";
+   pname = "pyswitchbot";
+-  version = "0.36.1";
++  version = "0.36.2";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "w1ll1am23";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ntxITedoJOt5d7V9TSFQHg0oqBEw8jNGeDLM00RRWHI=";
-+    hash = "sha256-nKXYjv1a6nEuy8X0HnLSrvQDV2XVQhQuEm/gqnEVaoY=";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pySwitchbot";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-eXCHmtdizRJJdwFeZU0yLi8NWwMqbET6ZItQQClYVI4=";
++    hash = "sha256-I+OnxSQ/984aoloe/1673JDaVzG6yKOSrDvGuupAnkc=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
