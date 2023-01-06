@@ -1,13 +1,13 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] starspace: fix build on aarch64-darwin
-Date: Fri, 06 Jan 2023 22:27:54 +0000
-Message-ID: <208721.rc1063851381@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jan 2023 22:30:56 +0000
+Message-ID: <208721.rc1063852630@nixpkgs.nixlore.dev>
 In-Reply-To: <208721.rc1061011205@nixpkgs.nixlore.dev>
 References: <208721@nixpkgs.nixlore.dev> <208721.rc1061011205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208721#discussion_r1063851381
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208721#discussion_r1063852630
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "unstable-2021-01-17";
 > +  version = "unstable-2019-12-13";
 
-Fair enough. Though I'd say put it in a separate commit at least?
+Done.
