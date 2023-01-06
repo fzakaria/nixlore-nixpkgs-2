@@ -1,39 +1,19 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] signal-desktop: add missing wayland lib as runtime dependency
-Date: Fri, 06 Jan 2023 18:08:44 +0000
-Message-ID: <209351.patch.16aa0c9bbf8d@nixpkgs.nixlore.dev>
-In-Reply-To: <209351@nixpkgs.nixlore.dev>
-References: <209351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxus: migrate to scons_latest
+Date: Fri, 06 Jan 2023 18:14:02 +0000
+Message-ID: <209317.c1373975376@nixpkgs.nixlore.dev>
+In-Reply-To: <209317@nixpkgs.nixlore.dev>
+References: <209317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209351/commits/16aa0c9bbf8db7eae7e91d9918e6128a77c4c7fe
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209317#issuecomment-1373975376
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 639401568bbd77055af6e32e817cb880d2f28074)
----
- .../networking/instant-messengers/signal-desktop/generic.nix    | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 209317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index a0384895d507..ee1d6b8aed1f 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -47,6 +47,7 @@
- , libdbusmenu
- , libpulseaudio
- , xdg-utils
-+, wayland
- }:
- 
- stdenv.mkDerivation rec {
-@@ -112,6 +113,7 @@ stdenv.mkDerivation rec {
-     libnotify
-     libdbusmenu
-     xdg-utils
-+    wayland
-   ];
- 
-   unpackPhase = "dpkg-deb -x $src .";
+  1 package built:
+
+- fluxus
