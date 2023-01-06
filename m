@@ -1,29 +1,22 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Fri, 06 Jan 2023 13:52:48 +0000
-Message-ID: <209192.rc1063451516@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.rc1062951898@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.rc1062951898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
+Date: Fri, 06 Jan 2023 13:53:01 +0000
+Message-ID: <209100.c1373666691@nixpkgs.nixlore.dev>
+In-Reply-To: <209100@nixpkgs.nixlore.dev>
+References: <209100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1063451516
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#issuecomment-1373666691
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
-> @@ -0,0 +1,146 @@
-> [...]
-> +  fixupPhase = ''
-> +    patchShebangs $out/libexec/cockpit-certificate-helper
-> +    patchShebangs $out/share/cockpit/motd/update-motd
-> +    PATH=${python3Packages.python.withPackages (p: with p;[ pygobject3 ])}/bin patchShebangs $out/libexec/cockpit-client
-> +    patchShebangs $out/libexec/cockpit-desktop
-> +
-> +    wrapProgram $out/bin/cockpit-bridge \
-> +      --suffix LD_LIBRARY_PATH : /run/current-system/sw/lib \
+Result of `nixpkgs-review pr 209100` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-cockpit-bridge is the payload of cockpit
+  4 packages built:
 
-it needs access to the system utilities to do diagnostics and things like that
+- cvs2svn
+- pypy
+- pypy3
+- pypy38
