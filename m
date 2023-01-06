@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python310Packages.hatasmota: 0.6.1 -> 0.6.2
-Date: Fri, 06 Jan 2023 13:35:35 +0000
-Message-ID: <209310.patch.495e8c892638@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python310Packages.pyeconet: 0.1.17 -> 0.1.18
+Date: Fri, 06 Jan 2023 13:35:36 +0000
+Message-ID: <209310.patch.e38be6bba245@nixpkgs.nixlore.dev>
 In-Reply-To: <209310@nixpkgs.nixlore.dev>
 References: <209310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/495e8c892638cf271b2754f27d4d8cc022226bc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209310/commits/e38be6bba245c9d93222f0bbfc1c1bd290cc149d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/emontnemery/hatasmota/releases/tag/0.6.2
+Changelog: https://github.com/w1ll1am23/pyeconet/releases/tag/v0.1.18
 ---
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
+ pkgs/development/python-modules/pyeconet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index 0900f7088ea8..8370619142f0 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
+index a3fead1c76c9..c12720305590 100644
+--- a/pkgs/development/python-modules/pyeconet/default.nix
++++ b/pkgs/development/python-modules/pyeconet/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.6.1";
-+  version = "0.6.2";
-   format = "setuptools";
+   pname = "pyeconet";
+-  version = "0.1.17";
++  version = "0.1.18";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "emontnemery";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "w1ll1am23";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-8B3xdSvvxmbjpPk6aWHQTraf2J1oCBvP0/UxTxaN0jY=";
-+    hash = "sha256-viMqtrqyM+O2VEwHp4FJRlJcfj58GjSD37gtv01/sOo=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ntxITedoJOt5d7V9TSFQHg0oqBEw8jNGeDLM00RRWHI=";
++    hash = "sha256-nKXYjv1a6nEuy8X0HnLSrvQDV2XVQhQuEm/gqnEVaoY=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
