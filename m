@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: enable parallel building
-Date: Fri, 06 Jan 2023 14:49:39 +0000
-Message-ID: <209176.c1373730573@nixpkgs.nixlore.dev>
-In-Reply-To: <209176@nixpkgs.nixlore.dev>
-References: <209176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coq_8_17: init at 8.17+rc1
+Date: Fri, 06 Jan 2023 14:51:50 +0000
+Message-ID: <209145.merged.1673016710@nixpkgs.nixlore.dev>
+In-Reply-To: <209145@nixpkgs.nixlore.dev>
+References: <209145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209176#issuecomment-1373730573
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209145
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried with --shuffle in makeFlags to see if there are any issues with parallel building?
+Merged into master as cc1d830b2a5eaca4f9c665ff2184b85f572e7761.
