@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
-Date: Fri, 06 Jan 2023 19:31:00 +0000
-Message-ID: <209100.c1374038482@nixpkgs.nixlore.dev>
-In-Reply-To: <209100@nixpkgs.nixlore.dev>
-References: <209100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer-bin: move it to osu-lazer directory, add source.metaProvenance
+Date: Fri, 06 Jan 2023 19:32:15 +0000
+Message-ID: <209354.merged.1673033535@nixpkgs.nixlore.dev>
+In-Reply-To: <209354@nixpkgs.nixlore.dev>
+References: <209354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#issuecomment-1374038482
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209354
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+Merged into master as 75ce40970bdbf94aff669c02b5aeb2015e86f0fe.
