@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] drone-runner-docker: 1.8.1 -> 1.8.2
-Date: Fri, 06 Jan 2023 12:37:09 +0000
-Message-ID: <207889.c1373571485@nixpkgs.nixlore.dev>
-In-Reply-To: <207889@nixpkgs.nixlore.dev>
-References: <207889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] borgbackup: 1.2.2 -> 1.2.3
+Date: Fri, 06 Jan 2023 13:20:29 +0000
+Message-ID: <207631.rc1063429383@nixpkgs.nixlore.dev>
+In-Reply-To: <207631.rc1063084143@nixpkgs.nixlore.dev>
+References: <207631@nixpkgs.nixlore.dev> <207631.rc1063084143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207889#issuecomment-1373571485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631#discussion_r1063429383
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+> @@ -7,21 +7,37 @@
+> [...]
+> +      hash = "sha256-NORv1XAmM39hXOz4AxbByzydZ5Zn3NbiWJeZHmLb0hI=";
+> +      revert = true;
+> +    })
+> +    (fetchpatch {
+> +      url = "https://github.com/borgbackup/borg/commit/cc0ad321dc32b78ce2f2f625ae91040fddf3fd8c.patch";
+> +      hash = "sha256-kM9TfjMJkmGr3XZGB85HpcwuBJV8Y/vHEGnlDMUhKso=";
+> +      revert = true;
+> +    })
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1666
+The failure is a race condition. The actual fix would be to to call `flush()` and `fsync()` before trying to stat the size..
