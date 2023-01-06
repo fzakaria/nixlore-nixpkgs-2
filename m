@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: update
-Date: Fri, 06 Jan 2023 17:13:43 +0000
-Message-ID: <208247.c1373909474@nixpkgs.nixlore.dev>
-In-Reply-To: <208247@nixpkgs.nixlore.dev>
-References: <208247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] privacyidea: 3.7.4 -> 3.8
+Date: Fri, 06 Jan 2023 17:18:56 +0000
+Message-ID: <208289.c1373914423@nixpkgs.nixlore.dev>
+In-Reply-To: <208289@nixpkgs.nixlore.dev>
+References: <208289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208247#issuecomment-1373909474
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208289#issuecomment-1373914423
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+Opened https://github.com/privacyidea/privacyidea/issues/3447 for that.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-208247-to-release-22.11 origin/release-22.11
-cd .worktree/backport-208247-to-release-22.11
-git checkout -b backport-208247-to-release-22.11
-ancref=$(git merge-base 0dcf2ad93d93d0cba20f8517689267abc33014a6 2a31c36f3e01a2fbb4bd4cd2ef2ad442a376b891)
-git cherry-pick -x $ancref..2a31c36f3e01a2fbb4bd4cd2ef2ad442a376b891
-```
+Alternatively we could just patch the problematic migration script to skip the addition of the sequence in question (or skip it if it already exists).
+
+For now a draft, don't expect activity from me here soon, will be on vacation starting tomorrow.
