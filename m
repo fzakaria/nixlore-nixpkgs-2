@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
-Date: Fri, 06 Jan 2023 17:11:29 +0000
-Message-ID: <208006.rc1063621468@nixpkgs.nixlore.dev>
-In-Reply-To: <208006.rc1058627639@nixpkgs.nixlore.dev>
-References: <208006@nixpkgs.nixlore.dev> <208006.rc1058627639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepgit: init at 4.3
+Date: Fri, 06 Jan 2023 17:55:22 +0000
+Message-ID: <207812.rc1063654326@nixpkgs.nixlore.dev>
+In-Reply-To: <207812.rc1061003402@nixpkgs.nixlore.dev>
+References: <207812@nixpkgs.nixlore.dev> <207812.rc1061003402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006#discussion_r1063621468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207812#discussion_r1063654326
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
-> @@ -13,15 +15,20 @@ python3.pkgs.buildPythonApplication rec {
+> diff --git a/pkgs/applications/version-management/deepgit/default.nix b/pkgs/applications/version-management/deepgit/default.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> -    sed -i '/pylint/d' pyproject.toml
-> -  '';
-> +  pythonRelaxDeps = [
-> +    "aiorun"
-> +    "aiosqlite"
-> +    "click"
-> +    "pyunifiprotect"
+> +    gnome.adwaita-icon-theme
+> +    gtk3
+> +    jre
 > +  ];
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ glib gtk3 ]}
 
-The output looked ok but it got me thinking about if I was using the hook in the wrong way in the past.
+I follow the abstract consequences you are describing. but am still unclear how this would be resolved, open to patches
