@@ -1,15 +1,27 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepgit: init at 4.3
-Date: Fri, 06 Jan 2023 16:49:04 +0000
-Message-ID: <207812.r1239102422@nixpkgs.nixlore.dev>
-In-Reply-To: <207812@nixpkgs.nixlore.dev>
-References: <207812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
+Date: Fri, 06 Jan 2023 17:11:29 +0000
+Message-ID: <208006.rc1063621468@nixpkgs.nixlore.dev>
+In-Reply-To: <208006.rc1058627639@nixpkgs.nixlore.dev>
+References: <208006@nixpkgs.nixlore.dev> <208006.rc1058627639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207812#pullrequestreview-1239102422
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006#discussion_r1063621468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
+> @@ -13,15 +15,20 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -    sed -i '/pylint/d' pyproject.toml
+> -  '';
+> +  pythonRelaxDeps = [
+> +    "aiorun"
+> +    "aiosqlite"
+> +    "click"
+> +    "pyunifiprotect"
+> +  ];
+
+The output looked ok but it got me thinking about if I was using the hook in the wrong way in the past.
