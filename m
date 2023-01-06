@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scmrepo: 0.1.5 -> 0.1.6
-Date: Fri, 06 Jan 2023 20:05:37 +0000
-Message-ID: <209365.c1374070986@nixpkgs.nixlore.dev>
-In-Reply-To: <209365@nixpkgs.nixlore.dev>
-References: <209365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-dotnet-module: avoid `/run/user` for downloading packages
+Date: Fri, 06 Jan 2023 20:09:25 +0000
+Message-ID: <209357.c1374075021@nixpkgs.nixlore.dev>
+In-Reply-To: <209357@nixpkgs.nixlore.dev>
+References: <209357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209365#issuecomment-1374070986
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209357#issuecomment-1374075021
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It does seem like a better choice based on the standard, but it's not used as much as /tmp in nixpkgs.  In fact, most of the references are stopping things from using it.  This seems like a pretty general question, and I'm not sure I'm the right person to answer it just because I worked on these packages recently.
 
-  4 packages built:
-
-- dvc
-- dvc-with-remotes
-- python310Packages.scmrepo
-- python39Packages.scmrepo
+There's some interesting discussion branching off from [this issue](https://github.com/NixOS/nixpkgs/issues/54707).
