@@ -1,16 +1,27 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: Overhaul for structured settings
-Date: Fri, 06 Jan 2023 21:38:48 +0000
-Message-ID: <208299.c1374164429@nixpkgs.nixlore.dev>
-In-Reply-To: <208299@nixpkgs.nixlore.dev>
-References: <208299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
+Date: Fri, 06 Jan 2023 21:40:28 +0000
+Message-ID: <208338.rc1063824677@nixpkgs.nixlore.dev>
+In-Reply-To: <208338.rc1063817271@nixpkgs.nixlore.dev>
+References: <208338@nixpkgs.nixlore.dev> <208338.rc1063817271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208299#issuecomment-1374164429
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#discussion_r1063824677
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's hope I didn't brick anything in between three rebases :sweat_smile:
-Oh an one more thing, how would it be in terms of me becoming a co-maintainer of the module and/or tests? After having touched (what at least feels like) a very seizable portion of the module I'd be kinda interested in taking on some sort of "responsibility" (at least for my fresh bugs). I didn't find some process / documentation so I thought i would just ask ^^
+> diff --git a/pkgs/applications/system/zxfer/default.nix b/pkgs/applications/system/zxfer/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "zxfer";
+> +  version = "1.1.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "allanjude";
+> +    repo = pname;
+
+I actually find it to be very helpful at reducing typos
