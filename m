@@ -1,48 +1,45 @@
 From: "keegandahm" <keegandahm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: protobuf ignores arguments passed via override
-Date: Fri, 06 Jan 2023 23:37:54 +0000
-Message-ID: <209395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixed protobuf override
+Date: Fri, 06 Jan 2023 23:38:17 +0000
+Message-ID: <209396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209396
 X-GitHub-Login: keegandahm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`protobuf.override` ignores any arguments given to it, because all versions of it (e.g.: [3.21](https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/development/libraries/protobuf/3.21.nix)) accept arguments that they don't pass to `callPackage`.
+###### Description of changes
 
-See my PR #209396 which fixes this.
+This PR ensures that the arguments given to `protobuf.override { ... }` actually make it through to the resulting derivation. Currently, override arguments given to all protobuf versions are ignored.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Attempt to override protobuf: e.g. `protobuf.override { abseil-cpp = pkgs.abseil-cpp_202206; }`
-2. Using `nix-store -q --tree`, observe that the given versions of overridden inputs are not used
+I've tested, and with my changes, the derivation hashes for all versions of protobuf are identical, so this does not change the default derivations.
 
-### Expected behavior
-Overridden arguments should be used.
+This addresses Issue #209395
 
-### Additional context
-I have an open PR #209396 to address this.
+###### Things done
 
-### Notify maintainers
-
-@jonringer
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.86, NixOS, 22.11 (Raccoon), 22.11.20230104.e9ade2c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(kdahm): `""`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/209395
+GitHub: https://github.com/NixOS/nixpkgs/pull/209396
+base-commit: b326f62dcf5713f1d10b4c03da36dfa06ee7a72d
