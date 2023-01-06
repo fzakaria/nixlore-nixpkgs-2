@@ -1,15 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "nat-418" <nat-418@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nagelfar: init at 1.3.3
-Date: Fri, 06 Jan 2023 16:11:17 +0000
-Message-ID: <199106.c1373847845@nixpkgs.nixlore.dev>
-In-Reply-To: <199106@nixpkgs.nixlore.dev>
-References: <199106@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jan 2023 20:30:55 +0000
+Message-ID: <199106.rc1063772670@nixpkgs.nixlore.dev>
+In-Reply-To: <199106.rc1063546877@nixpkgs.nixlore.dev>
+References: <199106@nixpkgs.nixlore.dev> <199106.rc1063546877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#issuecomment-1373847845
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#discussion_r1063772670
+X-GitHub-Login: nat-418
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199106` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9540,6 +9540,12 @@
+>        fingerprint = "7A10 AB8E 0BEC 566B 090C  9BE3 D812 6E55 9CE7 C35D";
+>      }];
+>    };
+> +  nat-418 = {
+
+done
