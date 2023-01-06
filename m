@@ -1,28 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fuse: split outputs and clean up
-Date: Fri, 06 Jan 2023 20:51:22 +0000
-Message-ID: <209128.rc1063789208@nixpkgs.nixlore.dev>
-In-Reply-To: <209128.rc1062435593@nixpkgs.nixlore.dev>
-References: <209128@nixpkgs.nixlore.dev> <209128.rc1062435593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: make reproducible when GZIP_NO_TIMESTAMPS is set
+Date: Fri, 06 Jan 2023 20:53:55 +0000
+Message-ID: <209371.c1374119927@nixpkgs.nixlore.dev>
+In-Reply-To: <209371@nixpkgs.nixlore.dev>
+References: <209371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128#discussion_r1063789208
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#issuecomment-1374119927
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-> @@ -43,34 +43,34 @@ in stdenv.mkDerivation rec {
-> [...]
-> +  '' + lib.optionalString (!isFuse3) ''
-> +    export MOUNT_FUSE_PATH=$bin/bin
-> +
-> +    # Ignored for fuse2, see preFixup.
-> +    export INIT_D_PATH=$TMPDIR/etc/init.d
-> +    export UDEV_RULES_PATH=$TMPDIR/etc/udev/rules.d
-> +
-> +    substituteInPlace util/mount.fuse.c --replace '"su"' '"${shadow.su}/bin/su"'
+Alright.
 
-the line was added in https://github.com/NixOS/nixpkgs/pull/119562
-@symphorien
+I think I'd prefer regular gzip to still be fully unwrapped though.
