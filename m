@@ -1,54 +1,23 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libversion: 3.0.1 -> 3.0.2
-Date: Fri, 06 Jan 2023 04:49:12 +0000
-Message-ID: <209269.patch.b442eab8e92c@nixpkgs.nixlore.dev>
-In-Reply-To: <209269@nixpkgs.nixlore.dev>
-References: <209269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
+Date: Fri, 06 Jan 2023 04:52:15 +0000
+Message-ID: <209063.rc1063098146@nixpkgs.nixlore.dev>
+In-Reply-To: <209063.rc1062973605@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev> <209063.rc1062973605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209269/commits/b442eab8e92c780bcc3aacea86efef80addeeef5
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1063098146
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libversion/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -9,14 +9,11 @@
+>  # is used to build all other packages (including the bootstrapFiles).
+>  #
+>  # Goals of the bootstrap process:
 
-diff --git a/pkgs/development/libraries/libversion/default.nix b/pkgs/development/libraries/libversion/default.nix
-index c8af82d04917..14d56c4d8ca2 100644
---- a/pkgs/development/libraries/libversion/default.nix
-+++ b/pkgs/development/libraries/libversion/default.nix
-@@ -2,19 +2,28 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libversion";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "repology";
-     repo = "libversion";
-     rev = version;
--    sha256 = "13x5djdpv6aryxsbw6a3b6vwzi9f4aa3gn9dqb7axzppggayawyk";
-+    hash = "sha256-P/ykRy+LgcfWls4Zw8noel/K9mh/PnKy3smoQtuSi00=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
--  doCheck = true;
-+  cmakeFlags = [
-+    # https://github.com/NixOS/nixpkgs/issues/144170
-+    # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
-+    # (setting it to an absolute path causes include files to go to $out/$out/include,
-+    #  because the absolute path is interpreted with root at $out).
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+  ];
-+
-   checkTarget = "test";
-+  doCheck = true;
- 
-   meta = with lib; {
-     description = "Advanced version string comparison library";
+I plan to explore `--disable-bootstrap` for `gcc` builds when `stdenv.cc.cc` and built `gcc` are of the same versions. But there are extra caveats to consider that might break non-bootstrap form of it. That should shave off 0.5 of gcc build time.
+
+Splitting `gcc`'s build system into a multiple derivations is a very big project. Looking at a smaller scale `binutils` / `libbfd` split `nixpkgs` has I would say it's a maintenance nightmare. Testing it in bootstrap is another level of footgun. Adding support for it upstream would make me less nervous :)
