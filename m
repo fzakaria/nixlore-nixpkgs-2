@@ -1,17 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bupstash, httm, rustpython: unbreak on x86_64-darwin
-Date: Fri, 06 Jan 2023 22:01:16 +0000
-Message-ID: <209065.c1374184632@nixpkgs.nixlore.dev>
-In-Reply-To: <209065@nixpkgs.nixlore.dev>
-References: <209065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] mediawiki: 1.38.4 -> 1.38.5
+Date: Fri, 06 Jan 2023 22:01:21 +0000
+Message-ID: <209382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209065#issuecomment-1374184632
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209382
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the length falls between `#define ARG_MAX (256 * 1024)` on macOS 10.15 and `#define ARG_MAX (1024 * 1024)` on macOS 11+, and it seems like `ARG_MAX` [can't be changed](https://stackoverflow.com/questions/48014798/raise-command-line-argument-string-size-limit-arg-max-mac-osx). What a pity.
+###### Description of changes
 
-And also, linking to the meta issue at #41340.
+Fixes CVE-2022-47927 (https://phabricator.wikimedia.org/T322637).
+
+https://www.mediawiki.org/wiki/Release_notes/1.38
+
+`master` change: #208517
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209382
+base-commit: 320719212ff46a990a794f10c050e1720dfe166c
