@@ -1,40 +1,27 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/freshrss: fix permissions and add database test
-Date: Fri, 06 Jan 2023 13:00:30 +0000
-Message-ID: <209254.rc1063416955@nixpkgs.nixlore.dev>
-In-Reply-To: <209254.patch.0e2787884e7d@nixpkgs.nixlore.dev>
-References: <209254@nixpkgs.nixlore.dev> <209254.patch.0e2787884e7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nova-filters: migrate to scons_latest
+Date: Fri, 06 Jan 2023 13:01:58 +0000
+Message-ID: <209248.rc1063417947@nixpkgs.nixlore.dev>
+In-Reply-To: <209248.patch.6bab6fb6f911@nixpkgs.nixlore.dev>
+References: <209248@nixpkgs.nixlore.dev> <209248.patch.6bab6fb6f911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209254#discussion_r1063416955
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209248#discussion_r1063417947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -116,12 +116,18 @@ in
+> diff --git a/pkgs/applications/audio/nova-filters/default.nix b/pkgs/applications/audio/nova-filters/default.nix
+> @@ -9,20 +9,22 @@ stdenv.mkDerivation {
 > [...]
-> +    };
-> +  };
->  
->    config =
->      let
-> -      systemd-hardening = {
-> +      defaultServiceConfig = {
-> +        ReadWritePaths = "$(cfg.dataDir)";
+> -    # remove TERM:
+> -    sed -i -e '4d' SConstruct
+> -    sed -i "s@mfpmath=sse@mfpmath=sse -I ${boost.dev}/include@g" SConstruct
+> -    sed -i "s@ladspa.h@${ladspaH}/include/ladspa.h@g" filters.cpp
+> -    sed -i "s@LADSPA_HINT_SAMPLE_RATE, 0, 0.5@LADSPA_HINT_SAMPLE_RATE, 0.0001, 0.5@g" filters.cpp
+> -    sed -i "s/= check/= detail::filter_base<internal_type, checked>::check/" nova/source/dsp/filter.hpp
+> +    # remove TERM and Options:
+> +    sed -i -e '4d;7,17d' SConstruct
 
-```suggestion
-        ReadWritePaths = "${cfg.dataDir}";
-```
-
-
-As is:
-
-```
-Jan 06 21:54:29 futaba systemd[1]: /etc/systemd/system/freshrss-updater.service:33: ReadWritePaths= path is not absolute, ignoring: $(cfg.dataDir)
-Jan 06 21:54:29 futaba systemd[1]: /etc/systemd/system/freshrss-config.service:32: ReadWritePaths= path is not absolute, ignoring: $(cfg.dataDir)
-
-$ grep ReadWritePaths /etc/systemd/system/freshrss-updater.service
-ReadWritePaths=$(cfg.dataDir)
-```
+Can we do a patch instead? This could easily break with the next update.
