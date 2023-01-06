@@ -1,41 +1,29 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] setup-hooks/strip.sh: redirect stdout to dev/null
-Date: Fri, 06 Jan 2023 01:03:25 +0000
-Message-ID: <209255.patch.033ec059603d@nixpkgs.nixlore.dev>
-In-Reply-To: <209255@nixpkgs.nixlore.dev>
-References: <209255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic.gsasl: fix build
+Date: Fri, 06 Jan 2023 01:18:34 +0000
+Message-ID: <209256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209255/commits/033ec059603d268663c1fc0394f3268478033331
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209256
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to not unnecessarily print
 
-```
-hello> ++ type -f strip
-hello> strip is /nix/store/xzqzq99kbbkad23s2bf4bbrjppg6x0vj-bootstrap-stage2-gcc-wrapper-/bin/strip
-```
+GNU libc and Musl libc have different ideas what
 
-printing what the strip command is is already done in stripDirs
+    strverscmp("UNKNOWN", "2.2.0")
 
-`echo "stripping (with command $cmd and flags $stripFlags) in $paths"`
+should return. Upstream of gsasl naturally relies on GNU libc behaviour, so I
+patch-out this test for musl builds.
+
+According to Musl maintainer, this is bug on musl side.
+=> https://www.openwall.com/lists/musl/2022/11/06/2
+
+maintainers: @rbvermaa @relrod @SuperSandro2000
+build log on x86_64 NixOS: https://gist.github.com/247d9e9081144b3d2c3bae1f7564b002
+
 ---
- pkgs/build-support/setup-hooks/strip.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
-index 104b5515b3db..f5e3bdced699 100644
---- a/pkgs/build-support/setup-hooks/strip.sh
-+++ b/pkgs/build-support/setup-hooks/strip.sh
-@@ -36,7 +36,7 @@ _doStrip() {
-         local -n ranlibCmd="${ranlibCmds[$i]}"
- 
-         # `dontStrip` disables them all
--        if [[ "${dontStrip-}" || "${flag-}" ]] || ! type -f "${stripCmd-}" 2>/dev/null
-+        if [[ "${dontStrip-}" || "${flag-}" ]] || ! type -f "${stripCmd-}" 2>/dev/null 1>&2
-         then continue; fi
- 
-         stripDirs "$stripCmd" "$ranlibCmd" "$debugDirList" "${stripDebugFlags[*]:--S}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/209256
+base-commit: 3d378c4439f1cd9b7d7d092d48a56dc374baaec1
