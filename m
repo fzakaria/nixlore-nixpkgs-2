@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fishPlugins.grc error regarding cat
-Date: Fri, 06 Jan 2023 11:46:17 +0000
-Message-ID: <208597.c1373530307@nixpkgs.nixlore.dev>
-In-Reply-To: <208597@nixpkgs.nixlore.dev>
-References: <208597@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.biniou:_1.2.1_=E2=86=92_1.2.2?=
+Date: Fri, 06 Jan 2023 12:38:56 +0000
+Message-ID: <208852.rc1063404439@nixpkgs.nixlore.dev>
+In-Reply-To: <208852.rc1062036652@nixpkgs.nixlore.dev>
+References: <208852@nixpkgs.nixlore.dev> <208852.rc1062036652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208597#issuecomment-1373530307
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208852#discussion_r1063404439
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll have a look, thank you for reporting the issue! I'm still using this plugin but not sure what the error is here
+> diff --git a/pkgs/development/ocaml-modules/biniou/default.nix b/pkgs/development/ocaml-modules/biniou/default.nix
+> @@ -1,29 +1,21 @@
+> [...]
+> +{ lib, fetchurl, buildDunePackage, camlp-streams, easy-format }:
+>  
+>  buildDunePackage rec {
+>    pname = "biniou";
+> -  version = "1.2.1";
+> +  version = "1.2.2";
+>  
+> -  useDune2 = true;
+
+Rationale?
