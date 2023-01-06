@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "minfrin" <minfrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-generate-config: include new device ID for virtio_scsi
-Date: Thu, 01 Dec 2022 14:58:21 +0000
-Message-ID: <123357.c1333892600@nixpkgs.nixlore.dev>
-In-Reply-To: <123357@nixpkgs.nixlore.dev>
-References: <123357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retry: init at 1.04
+Date: Fri, 06 Jan 2023 12:42:46 +0000
+Message-ID: <123413.c1373575869@nixpkgs.nixlore.dev>
+In-Reply-To: <123413@nixpkgs.nixlore.dev>
+References: <123413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123357#issuecomment-1333892600
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123413#issuecomment-1373575869
+X-GitHub-Login: minfrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I do something to help getting the "semantic" version of this merged?
+Not sure if you monitor for new releases. v1.0.5 is available:
+
+https://github.com/minfrin/retry/releases/tag/retry-1.0.5
