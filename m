@@ -1,15 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyafaray: remove boost from dependencies
-Date: Fri, 06 Jan 2023 19:39:20 +0000
-Message-ID: <208667.merged.1673033960@nixpkgs.nixlore.dev>
-In-Reply-To: <208667@nixpkgs.nixlore.dev>
-References: <208667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtommath: unbreak on aarch64-darwin
+Date: Fri, 06 Jan 2023 19:40:01 +0000
+Message-ID: <209012.c1374046389@nixpkgs.nixlore.dev>
+In-Reply-To: <209012@nixpkgs.nixlore.dev>
+References: <209012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209012#issuecomment-1374046389
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5947344587d182512a4a1e31abcc1dd42a99476d.
+Cool :) I marked them all broken for your convenience 😜
