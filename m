@@ -1,43 +1,75 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "evilmav" <evilmav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scmrepo: 0.1.5 -> 0.1.6
-Date: Fri, 06 Jan 2023 19:59:35 +0000
-Message-ID: <209365.patch.c7ce5dbe1579@nixpkgs.nixlore.dev>
-In-Reply-To: <209365@nixpkgs.nixlore.dev>
-References: <209365@nixpkgs.nixlore.dev>
+Subject: Flax: missing runtime dependency
+Date: Fri, 06 Jan 2023 20:01:57 +0000
+Message-ID: <209366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209365/commits/c7ce5dbe157969321c0533c506dcd3bf098bc953
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209366
+X-GitHub-Login: evilmav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/scmrepo/compare/refs/tags/0.1.5...0.1.6
+### Describe the bug
 
-Changelog: https://github.com/iterative/scmrepo/releases/tag/0.1.6
+In python, `flax.linen` can not be imported due to `ModuleNotFoundError: No module named 'yaml'`. Adding `pyyaml` to the python environment fixes the issue.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a `python.withPackages` containing `flax`.
+2. Run IPython and import `flax`
+3. Observe the failure
+
+### Expected behavior
+Flax should have pyyaml in the propagatedBuildInputs. 
+
+Looking at [setup.py of flax](https://github.com/google/flax/blob/main/setup.py), more dependencies might be missing:
+```python
+install_requires = [
+    "numpy>=1.12",
+    "jax>=0.3.16",
+    "matplotlib",  # only needed for tensorboard export
+    "msgpack",
+    "optax",
+    "orbax",
+    "tensorstore",
+    "rich>=11.1",
+    "typing_extensions>=4.1.1",
+    "PyYAML>=5.4.1",
+]
+```
+vs
+```nix
+propagatedBuildInputs = [
+    jax
+    matplotlib
+    msgpack
+    numpy
+    optax
+    rich
+  ];
+```
+
+### Notify maintainers
+@ndl 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                                                                                                                                                                                      
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/c7kyh9x7vkbc2vx3l2rkj8xlfn952448-nix-info
+copying path '/nix/store/c7kyh9x7vkbc2vx3l2rkj8xlfn952448-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.2-arch1-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(maverick): `"nixgl, nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/evilmav/channels/nixpkgs`
+
+```
+
 ---
- pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
-index 38f76b962a97..f40f0f5b6f36 100644
---- a/pkgs/development/python-modules/scmrepo/default.nix
-+++ b/pkgs/development/python-modules/scmrepo/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "scmrepo";
--  version = "0.1.5";
-+  version = "0.1.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-CYKyaDROKILgHcS/26ipWLKHqxUnhUm6bti5SxphLdo=";
-+    hash = "sha256-qSD8FsaJ0wZ8h0mO6qge3Q5fKIbMrONvJraprKVoNDE=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/209366
