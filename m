@@ -1,27 +1,15 @@
-From: "Unkn0wnCat" <Unkn0wnCat@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] map-machine: init at unstable-2022-10-26
-Date: Thu, 05 Jan 2023 14:05:47 +0000
-Message-ID: <198459.rc1062508713@nixpkgs.nixlore.dev>
-In-Reply-To: <198459.rc1062479355@nixpkgs.nixlore.dev>
-References: <198459@nixpkgs.nixlore.dev> <198459.rc1062479355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zap: 2.11.1 -> 2.12.0
+Date: Fri, 06 Jan 2023 21:36:50 +0000
+Message-ID: <198186.c1374162294@nixpkgs.nixlore.dev>
+In-Reply-To: <198186@nixpkgs.nixlore.dev>
+References: <198186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198459#discussion_r1062508713
-X-GitHub-Login: Unkn0wnCat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198186#issuecomment-1374162294
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/portolan/default.nix b/pkgs/development/python-modules/portolan/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  pname = "portolan";
-> +  version = "1.0.1";
-> +  disabled = !isPy3k;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "fitnr";
-> +    repo = pname;
-> +    rev = "v"+version;
-
-Staged, will push as soon as everything is ready.
+@drupol Shouldn't we change version_tag ? 20012000
