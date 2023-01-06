@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.meross-iot: 0.4.5.4 -> 0.4.5.7
-Date: Fri, 06 Jan 2023 14:58:21 +0000
-Message-ID: <209205.merged.1673017101@nixpkgs.nixlore.dev>
-In-Reply-To: <209205@nixpkgs.nixlore.dev>
-References: <209205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ldtk: 1.1.3 -> 1.2.2
+Date: Fri, 06 Jan 2023 14:58:35 +0000
+Message-ID: <209321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209321
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4d3784b3b8a97def87b9c0303091a4410e9b35d.
+Bot-based backport to `release-22.11`, triggered by a label in #208923.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209321
+base-commit: e4ddb962be28423343a5c691bf8ebc774e18971b
