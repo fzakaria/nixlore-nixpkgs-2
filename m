@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] etebase-server: 0.10.0 -> 0.11.0
-Date: Fri, 06 Jan 2023 18:50:13 +0000
-Message-ID: <209202.c1374004049@nixpkgs.nixlore.dev>
-In-Reply-To: <209202@nixpkgs.nixlore.dev>
-References: <209202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.oxocarbon-nvim: init at 2023-01-03
+Date: Fri, 06 Jan 2023 18:50:18 +0000
+Message-ID: <209355.c1374004119@nixpkgs.nixlore.dev>
+In-Reply-To: <209355@nixpkgs.nixlore.dev>
+References: <209355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209202#issuecomment-1374004049
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209355#issuecomment-1374004119
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/778
+@ofborg eval
