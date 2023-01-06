@@ -1,19 +1,23 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tut: 1.0.26 -> 1.0.30
-Date: Fri, 06 Jan 2023 02:07:18 +0000
-Message-ID: <207768.r1238247891@nixpkgs.nixlore.dev>
-In-Reply-To: <207768@nixpkgs.nixlore.dev>
-References: <207768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.aiosqlite: 0.17.0 -> 0.18.0
+Date: Fri, 06 Jan 2023 02:29:45 +0000
+Message-ID: <208006.r1238259526@nixpkgs.nixlore.dev>
+In-Reply-To: <208006@nixpkgs.nixlore.dev>
+References: <208006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207768#pullrequestreview-1238247891
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208006#pullrequestreview-1238259526
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Changes looks good to me :heavy_check_mark: 
 
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Build & test pass for unifi-protected-backup and python310Packages.aiosqlite on x86_64-linux
+
+(However too much package rebuilds to run an nixpkgs-review on this PR on my laptop)
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
