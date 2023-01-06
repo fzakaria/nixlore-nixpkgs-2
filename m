@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvs2svn: drop
-Date: Fri, 06 Jan 2023 14:16:25 +0000
-Message-ID: <208782.closed.1673014585@nixpkgs.nixlore.dev>
-In-Reply-To: <208782@nixpkgs.nixlore.dev>
-References: <208782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
+Date: Fri, 06 Jan 2023 14:31:36 +0000
+Message-ID: <208623.c1373713717@nixpkgs.nixlore.dev>
+In-Reply-To: <208623@nixpkgs.nixlore.dev>
+References: <208623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#issuecomment-1373713717
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated PR.
