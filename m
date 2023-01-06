@@ -1,15 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: 3.24.35 -> 3.24.36
-Date: Fri, 06 Jan 2023 21:40:56 +0000
-Message-ID: <208973.c1374166322@nixpkgs.nixlore.dev>
-In-Reply-To: <208973@nixpkgs.nixlore.dev>
-References: <208973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-full: add libopenmpt
+Date: Fri, 06 Jan 2023 22:16:08 +0000
+Message-ID: <208673.r1239478260@nixpkgs.nixlore.dev>
+In-Reply-To: <208673@nixpkgs.nixlore.dev>
+References: <208673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208973#issuecomment-1374166322
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208673#pullrequestreview-1239478260
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
