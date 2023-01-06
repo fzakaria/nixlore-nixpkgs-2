@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] cloud-hypervisor: 28.0 -> 28.1
-Date: Fri, 06 Jan 2023 20:55:10 +0000
-Message-ID: <209373.r1239396350@nixpkgs.nixlore.dev>
-In-Reply-To: <209373@nixpkgs.nixlore.dev>
-References: <209373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: make reproducible when GZIP_NO_TIMESTAMPS is set
+Date: Fri, 06 Jan 2023 20:56:55 +0000
+Message-ID: <209371.c1374122390@nixpkgs.nixlore.dev>
+In-Reply-To: <209371@nixpkgs.nixlore.dev>
+References: <209371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209373#pullrequestreview-1239396350
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#issuecomment-1374122390
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Why? i don't see why a nix build should output a timestamped .gz
