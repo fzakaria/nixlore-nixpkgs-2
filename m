@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release-cross.nix: add Hydra jobs for pkgsCross.platform.nixStatic
-Date: Wed, 04 Jan 2023 06:54:10 +0000
-Message-ID: <181151.c1370546412@nixpkgs.nixlore.dev>
-In-Reply-To: <181151@nixpkgs.nixlore.dev>
-References: <181151@nixpkgs.nixlore.dev>
+Subject: Re: An infinite recursion in `nix.settings`
+Date: Fri, 06 Jan 2023 21:35:44 +0000
+Message-ID: <181427.c1374161212@nixpkgs.nixlore.dev>
+In-Reply-To: <181427@nixpkgs.nixlore.dev>
+References: <181427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181151#issuecomment-1370546412
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181427#issuecomment-1374161212
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for following up with a fix and reporting back here! Great that it works.
+> cc @infinisil did we document this behavior and a solution?
+
+Yeah there's a note [in a manual section](https://nixos.org/manual/nixos/stable/index.html#sec-freeform-modules) recommending to declare options
