@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strip-nondeterminism: 1.0.0 -> 1.13.0
-Date: Fri, 06 Jan 2023 19:40:45 +0000
-Message-ID: <209363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strip-nondeterminism: 1.0.0 -> 1.13.0
+Date: Fri, 06 Jan 2023 19:40:46 +0000
+Message-ID: <209363.patch.d5febb8d7a68@nixpkgs.nixlore.dev>
+In-Reply-To: <209363@nixpkgs.nixlore.dev>
+References: <209363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209363/commits/d5febb8d7a68a9b1aac6385d63974408d46ecbe2
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,87 @@ Content-Transfer-Encoding: 8bit
 
 https://salsa.debian.org/reproducible-builds/strip-nondeterminism/-/tags/1.13.0
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+move shortenPerlShebang to postBuild to fix tests
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209363
-base-commit: 9ede79d58b475acfbcca7700fb3a9077a98700c8
+ .../strip-nondeterminism/default.nix          | 49 +++++++++++++------
+ 1 file changed, 35 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
+index ba2134d1b971..d2b28afd612f 100644
+--- a/pkgs/development/perl-modules/strip-nondeterminism/default.nix
++++ b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
+@@ -1,8 +1,17 @@
+-{ lib, stdenv, file, fetchFromGitLab, buildPerlPackage, ArchiveZip, ArchiveCpio, shortenPerlShebang }:
++{ lib
++, stdenv
++, file
++, fetchFromGitLab
++, buildPerlPackage
++, ArchiveZip
++, ArchiveCpio
++, SubOverride
++, shortenPerlShebang
++}:
+ 
+ buildPerlPackage rec {
+   pname = "strip-nondeterminism";
+-  version = "1.0.0";
++  version = "1.13.0";
+ 
+   outputs = [ "out" "dev" ]; # no "devdoc"
+ 
+@@ -11,30 +20,42 @@ buildPerlPackage rec {
+     repo = "strip-nondeterminism";
+     domain = "salsa.debian.org";
+     rev = version;
+-    sha256 = "1pwar1fyadqxmvb7x4zyw2iawbi5lsfjcg0ps9n9rdjb6an7vv64";
++    sha256 = "sha256-KZQeoJYBPJzUvz4wlUZbiGODbpCp7/52dsg5OemKDkI=";
+   };
+ 
+-  # stray test failure
+-  doCheck = false;
+-
++  strictDeps = true;
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [ shortenPerlShebang ];
+-  buildInputs = [ ArchiveZip ArchiveCpio ];
+-  propagatedNativeBuildInputs = [ file ];
++  buildInputs = [
++    ArchiveZip
++    ArchiveCpio
++  ];
++
++  checkInputs = [ SubOverride ];
++
++  postPatch = ''
++    substituteInPlace lib/File/StripNondeterminism.pm \
++      --replace "exec('file'" "exec('${lib.getExe file}'"
++  '';
+ 
+-  perlPostHook = ''
++
++  postBuild = ''
++    patchShebangs ./bin
++  '' + lib.optionalString stdenv.isDarwin ''
++    shortenPerlShebang bin/strip-nondeterminism
++  '';
++
++  postInstall = ''
+     # we don’t need the debhelper script
+     rm $out/bin/dh_strip_nondeterminism
+-    rm $out/share/man/man1/dh_strip_nondeterminism.1.gz
++    rm $out/share/man/man1/dh_strip_nondeterminism.1
+   '';
+ 
+-  postInstall = lib.optionalString stdenv.isDarwin ''
+-    shortenPerlShebang $out/bin/strip-nondeterminism
+-  '';
++  doCheck = true;
+ 
+   meta = with lib; {
+     description = "A Perl module for stripping bits of non-deterministic information";
+     homepage = "https://reproducible-builds.org/";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ pSub ];
++    maintainers = with maintainers; [ pSub artturin ];
+   };
+ }
