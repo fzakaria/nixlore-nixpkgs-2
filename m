@@ -1,19 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] privacyidea: 3.7.4 -> 3.8
-Date: Fri, 06 Jan 2023 17:18:56 +0000
-Message-ID: <208289.c1373914423@nixpkgs.nixlore.dev>
-In-Reply-To: <208289@nixpkgs.nixlore.dev>
-References: <208289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanchego: init at 1.9.7
+Date: Fri, 06 Jan 2023 17:28:22 +0000
+Message-ID: <208376.rc1063633915@nixpkgs.nixlore.dev>
+In-Reply-To: <208376.patch.f2c75f068dad@nixpkgs.nixlore.dev>
+References: <208376@nixpkgs.nixlore.dev> <208376.patch.f2c75f068dad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208289#issuecomment-1373914423
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208376#discussion_r1063633915
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/privacyidea/privacyidea/issues/3447 for that.
+> diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
+> +
+> +  # patch zondax/hid dependency manually on darwin
+> +  patches = [(fetchpatch {
+> +    url = "https://github.com/ava-labs/avalanchego/pull/1194.patch";
+> +    name = "update-zondax-hid.patch";
+> +    hash = "";
+> +  })];
 
-Alternatively we could just patch the problematic migration script to skip the addition of the sequence in question (or skip it if it already exists).
+```suggestion
+  patches = lib.optionals stdenv.isDarwin [
+    (fetchpatch {
+      url = "https://github.com/ava-labs/avalanchego/pull/1194.patch";
+      name = "update-zondax-hid.patch";
+      hash = "sha256-ylL++zrXG9flGzMvSC6CgaXO4+Lnwi7AU3Zt3QFfZEo=";
+    })
+  ];
+```
 
-For now a draft, don't expect activity from me here soon, will be on vacation starting tomorrow.
+Only apply patch on darwin.
