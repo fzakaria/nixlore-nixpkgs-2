@@ -1,17 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
-Date: Fri, 06 Jan 2023 13:13:34 +0000
-Message-ID: <209100.c1373606574@nixpkgs.nixlore.dev>
-In-Reply-To: <209100@nixpkgs.nixlore.dev>
-References: <209100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-4_0: drop
+Date: Fri, 06 Jan 2023 13:19:54 +0000
+Message-ID: <209191.rc1063429025@nixpkgs.nixlore.dev>
+In-Reply-To: <209191.rc1063418820@nixpkgs.nixlore.dev>
+References: <209191@nixpkgs.nixlore.dev> <209191.rc1063418820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#issuecomment-1373606574
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209191#discussion_r1063429025
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added support for `{aarch64,x86_64}-darwin`. Now we have platform parity with `master`.
+> diff --git a/nixos/modules/services/video/unifi-video.nix b/nixos/modules/services/video/unifi-video.nix
+> @@ -123,7 +123,7 @@ in
+>  
+>      mongodbPackage = mkOption {
+>        type = types.package;
+> -      default = pkgs.mongodb-4_0;
+> +      default = pkgs.mongodb-4_2;
 
-CC @risicle can you test `aarch64-darwin`?
+Updating a MongoDB instance from 4.0 to 4.2 is officially supported, so this should be fine.
