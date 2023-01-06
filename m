@@ -1,42 +1,60 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idris: unbreak
-Date: Fri, 06 Jan 2023 10:38:56 +0000
-Message-ID: <209284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idris: unbreak
+Date: Fri, 06 Jan 2023 10:38:57 +0000
+Message-ID: <209284.patch.b2cee1749bd8@nixpkgs.nixlore.dev>
+In-Reply-To: <209284@nixpkgs.nixlore.dev>
+References: <209284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209284/commits/b2cee1749bd8c40df3b4a3bead083a1bb7d305a3
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Applied the upstream patch to relax the requirement of `libffi`. https://github.com/idris-lang/Idris-dev/pull/4920
-It builds now. REPL and compiler work for me.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209284
-base-commit: 66d03df5d498dbc6c318852a344ef0fbfc130ced
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 ++++-
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix        | 1 -
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 797c2d7d498a..8ae37b6ce935 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -663,7 +663,10 @@ self: super: {
+   #   removed when the next idris release (1.3.4 probably) comes
+   #   around.
+   idris = self.generateOptparseApplicativeCompletions [ "idris" ]
+-    (doJailbreak (dontCheck super.idris));
++    (appendPatch (fetchpatch {
++      url = "https://github.com/idris-lang/Idris-dev/pull/4920/commits/6d6017f906c5aa95594dba0fd75e7a512f87883a.patch";
++      hash = "sha256-wyLjqCyLh5quHMOwLM5/XjlhylVC7UuahAM79D8+uls=";
++    }) (doJailbreak (dontCheck super.idris)));
+ 
+   # Too strict bound on hspec
+   # https://github.com/lspitzner/multistate/issues/9#issuecomment-1367853016
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 7ecd847ddf64..5d035ac683a5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -2660,7 +2660,6 @@ broken-packages:
+   - identifiers
+   - idiii
+   - idna2008
+-  - idris
+   - IDynamic
+   - ieee-utils
+   - iexcloud
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index abe79ed19883..ec5d4915b00e 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -158264,7 +158264,6 @@ self: {
+        description = "Functional Programming Language with Dependent Types";
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {inherit (pkgs) gmp;};
+ 
+   "ieee" = callPackage
