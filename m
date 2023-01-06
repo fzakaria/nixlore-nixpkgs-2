@@ -1,18 +1,29 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: add `buildGrammar` to `passthru`
-Date: Fri, 06 Jan 2023 12:01:17 +0000
-Message-ID: <209198.c1373542767@nixpkgs.nixlore.dev>
-In-Reply-To: <209198@nixpkgs.nixlore.dev>
-References: <209198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.htop: fix build
+Date: Fri, 06 Jan 2023 12:02:19 +0000
+Message-ID: <209111.rc1063383836@nixpkgs.nixlore.dev>
+In-Reply-To: <209111.rc1062000770@nixpkgs.nixlore.dev>
+References: <209111@nixpkgs.nixlore.dev> <209111.rc1062000770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209198#issuecomment-1373542767
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209111#discussion_r1063383836
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxalica: I think exposing the parsers is generally useful:
-To access a parser, you can grab any `tree-sitter` binding, load a parser from `builtGrammars` (or use `buildGrammar`), done.
+> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+> @@ -33,8 +34,7 @@ stdenv.mkDerivation rec {
+>    postFixup =
+>      let
+>        optionalPatch = pred: so: lib.optionalString pred "patchelf --add-needed ${so} $out/bin/htop";
+> -    in
+> -    ''
+> +    in lib.optionalString (!stdenv.hostPlatform.isStatic) ''
 
-Or do you want to change the format of the parser derivation output?
+I think this code is correct as is. Note that there are two layers of conditionals.
+
+Outer one, which says that `patchelf` only applies to dynamic systems.
+Inner one, embedded into `optionalPatch` that says that you patch only library you built.
+
+Honestly, I don't understand why `patchelf` is needed in first place, but that it exercise for another day. Point is that my patch is not making things worse.
