@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jpegoptim: 1.5.0 -> 1.5.1
-Date: Fri, 06 Jan 2023 22:34:07 +0000
-Message-ID: <209387.patch.913ac1f243af@nixpkgs.nixlore.dev>
-In-Reply-To: <209387@nixpkgs.nixlore.dev>
-References: <209387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.attrsets: Add genAttrs'
+Date: Fri, 06 Jan 2023 22:35:01 +0000
+Message-ID: <209376.c1374211582@nixpkgs.nixlore.dev>
+In-Reply-To: <209376@nixpkgs.nixlore.dev>
+References: <209376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209387/commits/913ac1f243afcb902515cd4f556a916499b38b09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209376#issuecomment-1374211582
+X-GitHub-Login: cyntheticfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/jpegoptim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I always did find "`genAttrs`" to be a rather vague name... I think `mapListToAttrs` would be much clearer.
 
-diff --git a/pkgs/applications/graphics/jpegoptim/default.nix b/pkgs/applications/graphics/jpegoptim/default.nix
-index d4582280079e..951bb9d7d894 100644
---- a/pkgs/applications/graphics/jpegoptim/default.nix
-+++ b/pkgs/applications/graphics/jpegoptim/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, libjpeg }:
- 
- stdenv.mkDerivation rec {
--  version = "1.5.0";
-+  version = "1.5.1";
-   pname = "jpegoptim";
- 
-   src = fetchFromGitHub {
-     owner = "tjko";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fTtNDjswxHv2kHU55RCzz9tdlXw+RUCSoe3qF4hQ7u4=";
-+    sha256 = "sha256-QPipwBk+BS/u3YxB8ACeFXQSuoW1aynEyG3tEMrhcaE=";
-   };
- 
-   # There are no checks, it seems.
+Would it then be best to rename the existing `genAttrs` function to such and this additional function to `mapListToAttrs'`, since this is a variant of the former?
+
+EDIT: Actually, could even be a good idea to leave the existing `genAttrs` function and mark it as deprecated or alias it to some form of swapped `mapListToAttrs` function, so as to prevent breakage while introducing a better interface.
+
+EDIT 2: `lib.trivial.flip` is the "swap" function I was thinking of
