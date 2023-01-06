@@ -1,43 +1,16 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] powertop: format with nixpkgs-fmt
-Date: Fri, 06 Jan 2023 03:52:34 +0000
-Message-ID: <209265.patch.1b28b9c555bb@nixpkgs.nixlore.dev>
-In-Reply-To: <209265@nixpkgs.nixlore.dev>
-References: <209265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iputils: 20211215 -> 20221126
+Date: Fri, 06 Jan 2023 03:56:27 +0000
+Message-ID: <209264.c1373111511@nixpkgs.nixlore.dev>
+In-Reply-To: <209264@nixpkgs.nixlore.dev>
+References: <209264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209265/commits/1b28b9c555bbddbc6b9594cff67f3d8a7524ef06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209264#issuecomment-1373111511
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/powertop/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
-index f353067094b0..02c2851177a7 100644
---- a/pkgs/os-specific/linux/powertop/default.nix
-+++ b/pkgs/os-specific/linux/powertop/default.nix
-@@ -1,5 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, gettext, libnl, ncurses, pciutils
--, pkg-config, zlib, autoreconfHook, autoconf-archive, nix-update-script, testers, powertop }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, gettext
-+, libnl
-+, ncurses
-+, pciutils
-+, pkg-config
-+, zlib
-+, autoreconfHook
-+, autoconf-archive
-+, nix-update-script
-+, testers
-+, powertop
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "powertop";
+501+ rebuilds, let's target staging then.
+EDIT: Done
