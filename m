@@ -1,31 +1,21 @@
-From: "Oliver Kopp" <kopp.dev@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix license of JabRef
-Date: Fri, 06 Jan 2023 16:45:49 +0000
-Message-ID: <209336.patch.6685484be168@nixpkgs.nixlore.dev>
-In-Reply-To: <209336@nixpkgs.nixlore.dev>
-References: <209336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: add `buildGrammar` to `passthru`
+Date: Fri, 06 Jan 2023 16:46:47 +0000
+Message-ID: <209198.r1239099675@nixpkgs.nixlore.dev>
+In-Reply-To: <209198@nixpkgs.nixlore.dev>
+References: <209198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209336/commits/6685484be168aee8d97987c8993ce16b83038dc5
-X-GitHub-Login: koppor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209198#pullrequestreview-1239099675
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/jabref/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
-index a7b5a39d72f6..4f6ef33caec5 100644
---- a/pkgs/applications/office/jabref/default.nix
-+++ b/pkgs/applications/office/jabref/default.nix
-@@ -141,7 +141,7 @@ stdenv.mkDerivation rec {
-       binaryBytecode # source bundles dependencies as jars
-       binaryNativeCode # source bundles dependencies as jars
-     ];
--    license = licenses.gpl2;
-+    license = licenses.mit;
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     maintainers = with maintainers; [ gebner linsui ];
-   };
+changes lgtm, I like the `source` -> `src` change
+
+I would still wait for a response from profpatsch, but if we don't get one, I think we can merge this
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
