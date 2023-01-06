@@ -1,36 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhdhomerun: 20220303 -> 20231214
-Date: Fri, 06 Jan 2023 11:06:10 +0000
-Message-ID: <209288.patch.897c2c62fa5d@nixpkgs.nixlore.dev>
-In-Reply-To: <209288@nixpkgs.nixlore.dev>
-References: <209288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openimageio: default to openimageio2, rename 1.x to openimageio_1
+Date: Fri, 06 Jan 2023 11:06:12 +0000
+Message-ID: <209104.r1238689597@nixpkgs.nixlore.dev>
+In-Reply-To: <209104@nixpkgs.nixlore.dev>
+References: <209104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209288/commits/897c2c62fa5daec7fe1336c3f3dd2279288aa56a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209104#pullrequestreview-1238689597
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhdhomerun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libhdhomerun/default.nix b/pkgs/development/libraries/libhdhomerun/default.nix
-index 96b8e3c02937..c6fb327d0d2a 100644
---- a/pkgs/development/libraries/libhdhomerun/default.nix
-+++ b/pkgs/development/libraries/libhdhomerun/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libhdhomerun";
--  version = "20220303";
-+  version = "20231214";
- 
-   src = fetchurl {
-     url = "https://download.silicondust.com/hdhomerun/libhdhomerun_${version}.tgz";
--    sha256 = "sha256-HlT/78LUiTkRUB2jHmYrnQY+bBiv4stcZlMyUnelSpc=";
-+    sha256 = "sha256-VSoQLoqiq8xBYJDewvb4DaWfl/kfV5aOnp17PcAF268=";
-   };
- 
-   postPatch = lib.optionalString stdenv.isDarwin ''
+Result of `nixpkgs-review pr 209104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- luxcorerender
+- openimageio_1
+
+  7 packages built:
+
+- blender
+- blender-hip
+- embree
+- embree2
+- openimageio
+- python310Packages.bpycv
+- python39Packages.bpycv
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
