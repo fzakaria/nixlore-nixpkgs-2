@@ -1,39 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.netutils: add changelog to meta
-Date: Fri, 06 Jan 2023 16:30:15 +0000
-Message-ID: <209330.patch.8f012dd0d83e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.netutils: 1.3.0 -> 1.4.0
+Date: Fri, 06 Jan 2023 16:30:16 +0000
+Message-ID: <209330.patch.711cc15a3299@nixpkgs.nixlore.dev>
 In-Reply-To: <209330@nixpkgs.nixlore.dev>
 References: <209330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209330/commits/8f012dd0d83e0ac90e50b4603d5e8616f9753f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209330/commits/711cc15a3299546f201f921eeb5f61144a5ebb6b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/networktocode/netutils/compare/refs/tags/v1.3.0...v1.4.0
+
+Changelog: https://github.com/networktocode/netutils/releases/tag/v1.4.0
 ---
- pkgs/development/python-modules/netutils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/netutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/netutils/default.nix b/pkgs/development/python-modules/netutils/default.nix
-index 7bb23f3f6410..0192739e0bbd 100644
+index 0192739e0bbd..25e22581509e 100644
 --- a/pkgs/development/python-modules/netutils/default.nix
 +++ b/pkgs/development/python-modules/netutils/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "netutils";
+-  version = "1.3.0";
++  version = "1.4.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "networktocode";
      repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-3c44ZJIEBhKggtqs77gt2fY3tI00ZGmFGLIGR8LF6aE=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3c44ZJIEBhKggtqs77gt2fY3tI00ZGmFGLIGR8LF6aE=";
++    hash = "sha256-RT6KAliRlH285sEx2fbIXJNwe1gcyH6CrQ8pXKgY/hQ=";
    };
  
-@@ -51,6 +51,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library that is a collection of objects for common network automation tasks";
-     homepage = "https://github.com/networktocode/netutils";
-+    changelog = "https://github.com/networktocode/netutils/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-     broken = stdenv.isDarwin;
+   nativeBuildInputs = [
