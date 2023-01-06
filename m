@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.hatasmota: 0.6.1 -> 0.6.2
-Date: Fri, 06 Jan 2023 13:32:14 +0000
-Message-ID: <209204.merged.1673011934@nixpkgs.nixlore.dev>
-In-Reply-To: <209204@nixpkgs.nixlore.dev>
-References: <209204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyeconet: 0.1.17 -> 0.1.18
+Date: Fri, 06 Jan 2023 13:32:46 +0000
+Message-ID: <209229.merged.1673011966@nixpkgs.nixlore.dev>
+In-Reply-To: <209229@nixpkgs.nixlore.dev>
+References: <209229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209229
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 495e8c892638cf271b2754f27d4d8cc022226bc2.
+Merged into home-assistant as e38be6bba245c9d93222f0bbfc1c1bd290cc149d.
