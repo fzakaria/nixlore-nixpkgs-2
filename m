@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission leaks memory
-Date: Fri, 06 Jan 2023 17:19:42 +0000
-Message-ID: <207047.c1373915106@nixpkgs.nixlore.dev>
-In-Reply-To: <207047@nixpkgs.nixlore.dev>
-References: <207047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal: add missing wayland lib as runtime dependency
+Date: Fri, 06 Jan 2023 17:59:07 +0000
+Message-ID: <206737.c1373960821@nixpkgs.nixlore.dev>
+In-Reply-To: <206737@nixpkgs.nixlore.dev>
+References: <206737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207047#issuecomment-1373915106
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206737#issuecomment-1373960821
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #209341 for `openssl_legacy`.
+looks like we never backported any of the `signal-desktop-beta` work; I will submit a big batch change to try and get everything
 
-Also, I left a comment [here](https://bugs.launchpad.net/ubuntu/+source/transmission/+bug/1946215) asking the Ubuntu people if they might also want to look into this.
+EDIT: @Mic92 can you name such changes `signal-desktop: ` so they match pname and are easier to grep for
