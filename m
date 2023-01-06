@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 3.9.3 -> 3.9.4
-Date: Fri, 06 Jan 2023 15:17:03 +0000
-Message-ID: <209169.merged.1673018223@nixpkgs.nixlore.dev>
-In-Reply-To: <209169@nixpkgs.nixlore.dev>
-References: <209169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrift: migrate to scons_latest
+Date: Fri, 06 Jan 2023 15:17:54 +0000
+Message-ID: <209320.rc1063522525@nixpkgs.nixlore.dev>
+In-Reply-To: <209320.patch.cc671d5f329e@nixpkgs.nixlore.dev>
+References: <209320@nixpkgs.nixlore.dev> <209320.patch.cc671d5f329e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209169
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209320#discussion_r1063522525
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c74b5348ccc529dca3128f7ccd60f15fb89694d5.
+> diff --git a/pkgs/games/vdrift/default.nix b/pkgs/games/vdrift/default.nix
+> @@ -33,10 +34,22 @@ let
+> [...]
+> +        url = "https://github.com/VDrift/vdrift/commit/2f1f72f2a7ce992b0aad30dc55509b966d1bb63d.patch";
+> +        sha256 = "sha256-gpIB95b1s+wpThbNMFXyftBPXkZs9SIjuCcvt068uR8=";
+> +      })
+> +      (fetchpatch {
+> +        name = "sconstruct-python-3-fix.patch";
+> +        url = "https://github.com/VDrift/vdrift/commit/7d04c723a165109e015204642f4984a1a4452ccb.patch";
+> +        sha256 = "sha256-ASEV46HnR90HXqI9SgHmkH2bPy5Y+vWN57vEN4hJMts=";
+> +      })
+
+Shouldn't we just bump it to the latest version instead?
