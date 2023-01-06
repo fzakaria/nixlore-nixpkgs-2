@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreth: init at 0.11.5
-Date: Fri, 06 Jan 2023 06:35:11 +0000
-Message-ID: <208387.c1373200069@nixpkgs.nixlore.dev>
-In-Reply-To: <208387@nixpkgs.nixlore.dev>
-References: <208387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: 4.0-beta3 -> 4.0-beta10
+Date: Fri, 06 Jan 2023 08:00:28 +0000
+Message-ID: <208160.merged.1672992028@nixpkgs.nixlore.dev>
+In-Reply-To: <208160@nixpkgs.nixlore.dev>
+References: <208160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208387#issuecomment-1373200069
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208160
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1663
+Merged into master as ed4559ad576838b3d387f134833e378acd767dc7.
