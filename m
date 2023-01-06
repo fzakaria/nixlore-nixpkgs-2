@@ -1,44 +1,121 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iputils: 20211215 -> 20221126
-Date: Fri, 06 Jan 2023 03:30:57 +0000
-Message-ID: <209264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iputils: 20211215 -> 20221126
+Date: Fri, 06 Jan 2023 03:30:58 +0000
+Message-ID: <209264.patch.d4c1e368e1ee@nixpkgs.nixlore.dev>
+In-Reply-To: <209264@nixpkgs.nixlore.dev>
+References: <209264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209264/commits/d4c1e368e1ee945f75a2fb13e3166aa4d2f8c414
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See https://github.com/iputils/iputils/releases/tag/20221126
-
-* Added documentation describing removed tools from the last iputils version
-* Remove Sun Microsystems License (is no longer "a dependency" with the 3 removed tools)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209264
-base-commit: b7ceddd0a140bf805002067f118971918ac01e6b
+ .../from_md/release-notes/rl-2305.section.xml | 11 ++++++++
+ .../manual/release-notes/rl-2305.section.md   |  5 ++++
+ pkgs/os-specific/linux/iputils/default.nix    | 26 ++++++-------------
+ 3 files changed, 24 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index d6dea111b97b..654683685fad 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -290,6 +290,17 @@
+           <literal>freetype</literal> and others.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The iputils package, which is installed by default, no longer
++          provides the <literal>ninfod</literal>,
++          <literal>rarpd</literal> and <literal>rdisc</literal> tools.
++          See
++          <link xlink:href="https://github.com/iputils/iputils/releases/tag/20221126">upstream’s
++          release notes</link> for more details and available
++          replacements.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-23.05-notable-changes">
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index beffe19c2ea7..134c8a81f0b2 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -75,6 +75,11 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - Deprecated `xlibsWrapper` transitional package has been removed in favour of direct use of its constitutents: `xorg.libX11`, `freetype` and others.
+ 
++- The iputils package, which is installed by default, no longer provides the
++  `ninfod`, `rarpd` and `rdisc` tools. See
++  [upstream's release notes](https://github.com/iputils/iputils/releases/tag/20221126)
++  for more details and available replacements.
++
+ ## Other Notable Changes {#sec-release-23.05-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
+index 0ca6d8aa187f..80500ceedac6 100644
+--- a/pkgs/os-specific/linux/iputils/default.nix
++++ b/pkgs/os-specific/linux/iputils/default.nix
+@@ -5,21 +5,15 @@
+ , apparmorRulesFromClosure
+ }:
+ 
+-let
+-  version = "20211215";
+-  sunAsIsLicense = {
+-    fullName = "AS-IS, SUN MICROSYSTEMS license";
+-    url = "https://github.com/iputils/iputils/blob/s${version}/rdisc.c";
+-  };
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "iputils";
+-  inherit version;
++  version = "20221126";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "1vzdch1xi2x2j8mvnsr4wwwh7kdkgf926xafw5kkb74yy1wac5qv";
++    hash = "sha256-XVoQhdjBmEK8TbCpaKLjebPw7ZT8iEvyLJDTCkzezeE=";
+   };
+ 
+   outputs = ["out" "apparmor"];
+@@ -29,7 +23,6 @@ in stdenv.mkDerivation rec {
+   doCheck = false;
+ 
+   mesonFlags = [
+-    "-DBUILD_RARPD=true"
+     "-DNO_SETCAP_OR_SUID=true"
+     "-Dsystemdunitdir=etc/systemd/system"
+     "-DINSTALL_SYSTEMD_UNITS=true"
+@@ -68,20 +61,17 @@ in stdenv.mkDerivation rec {
+     description = "A set of small useful utilities for Linux networking";
+     inherit (src.meta) homepage;
+     changelog = "https://github.com/iputils/iputils/releases/tag/s${version}";
+-    license = with licenses; [ gpl2Plus bsd3 sunAsIsLicense ];
++    license = with licenses; [ gpl2Plus bsd3 ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ primeos lheckemann ];
+ 
+     longDescription = ''
+       A set of small useful utilities for Linux networking including:
+ 
+-      arping
+-      clockdiff
+-      ninfod
+-      ping
+-      rarpd
+-      rdisc
+-      tracepath
++      - arping: send ARP REQUEST to a neighbour host
++      - clockdiff: measure clock difference between hosts
++      - ping: send ICMP ECHO_REQUEST to network hosts
++      - tracepath: traces path to a network host discovering MTU along this path
+     '';
+   };
+ }
