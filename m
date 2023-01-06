@@ -1,41 +1,66 @@
-From: "piousdeer" <piousdeer@users.noreply.github.com>
+From: "piousdeer" <31318219+piousdeer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.pano: patch missing dependencies
-Date: Fri, 06 Jan 2023 22:33:22 +0000
-Message-ID: <209386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.pano: patch missing dependencies
+Date: Fri, 06 Jan 2023 22:33:23 +0000
+Message-ID: <209386.patch.9729c49162d8@nixpkgs.nixlore.dev>
+In-Reply-To: <209386@nixpkgs.nixlore.dev>
+References: <209386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209386/commits/9729c49162d88ff9b3b17b7a1c930782ddfa0bef
 X-GitHub-Login: piousdeer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #189091, resolves #188736.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209386
-base-commit: cff8fd9c6cfefadd5ceea6717c03c66fdee235f8
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 11 +++++++++++
+ .../extensionOverridesPatches/pano_at_elhan.io.patch  | 10 ++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
+
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index b1c762a018f4..81622db59c1e 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -3,7 +3,9 @@
+ , gjs
+ , gnome
+ , gobject-introspection
++, gsound
+ , hddtemp
++, libgda
+ , liquidctl
+ , lm_sensors
+ , netcat-gnu
+@@ -79,6 +81,15 @@ super: lib.trivial.pipe super [
+     '';
+   }))
+ 
++  (patchExtension "pano@elhan.io" (old: {
++    patches = [
++      (substituteAll {
++        src = ./extensionOverridesPatches/pano_at_elhan.io.patch;
++        inherit gsound libgda;
++      })
++    ];
++  }))
++
+   (patchExtension "screen-autorotate@kosmospredanie.yandex.ru" (old: {
+     # Requires gjs
+     # https://github.com/NixOS/nixpkgs/issues/164865
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
+new file mode 100644
+index 000000000000..448418d573ca
+--- /dev/null
++++ b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/pano_at_elhan.io.patch
+@@ -0,0 +1,10 @@
++diff --git a/extension.js b/extension.js
++index 26561f2..01209e7 100644
++--- a/extension.js
+++++ b/extension.js
++@@ -1,3 +1,5 @@
+++imports.gi.GIRepository.Repository.prepend_search_path('@gsound@/lib/girepository-1.0')
+++imports.gi.GIRepository.Repository.prepend_search_path('@libgda@/lib/girepository-1.0')
++ 
++ try {
++ 
