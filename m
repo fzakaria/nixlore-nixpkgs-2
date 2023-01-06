@@ -1,16 +1,17 @@
-From: "Xyz00777" <Xyz00777@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freshrss installation is not working
-Date: Fri, 06 Jan 2023 11:11:18 +0000
-Message-ID: <207728.c1373481996@nixpkgs.nixlore.dev>
-In-Reply-To: <207728@nixpkgs.nixlore.dev>
-References: <207728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] drone-runner-docker: 1.8.1 -> 1.8.2
+Date: Fri, 06 Jan 2023 12:37:09 +0000
+Message-ID: <207889.c1373571485@nixpkgs.nixlore.dev>
+In-Reply-To: <207889@nixpkgs.nixlore.dev>
+References: <207889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207728#issuecomment-1373481996
-X-GitHub-Login: Xyz00777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207889#issuecomment-1373571485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice to hear that :)
-I will first be able to test that next week :/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1666
