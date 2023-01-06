@@ -1,15 +1,31 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] emacs: build pgtk variant with full image support
-Date: Fri, 06 Jan 2023 21:52:14 +0000
-Message-ID: <207347.c1374176645@nixpkgs.nixlore.dev>
-In-Reply-To: <207347@nixpkgs.nixlore.dev>
-References: <207347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Fri, 06 Jan 2023 21:54:19 +0000
+Message-ID: <207308.rc1063835211@nixpkgs.nixlore.dev>
+In-Reply-To: <207308.patch.7157bd797b11@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev> <207308.patch.7157bd797b11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207347#issuecomment-1374176645
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1063835211
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here. It would be nice to fix also for the current stable release [22.11]
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -23,104 +23,133 @@ rec {
+> [...]
+> +              ''
+> +                mkdir -pv $out/lib/gradle/
+> +                cp -rv lib/ $out/lib/gradle/
+> +
+> +                gradle_launcher_jar=$(echo $out/lib/gradle/lib/gradle-launcher-*.jar)
+> +                test -f $gradle_launcher_jar
+> +                echo '${propDefs}' > $out/lib/gradle/gradle.properties
+> +                makeWrapper ${java}/bin/java $out/bin/gradle \
+
+```suggestion
+                test -f "$gradle_launcher_jar"
+                echo '${propDefs}' > $out/lib/gradle/gradle.properties
+                makeWrapper "${java}"/bin/java $out/bin/gradle \
+```
