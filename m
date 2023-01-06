@@ -1,43 +1,56 @@
-From: "shivak" <shivak@users.noreply.github.com>
+From: "Shiva Kaul" <shiva.kaul@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/spiped: remove broken chmod's from preStart
-Date: Fri, 06 Jan 2023 20:19:49 +0000
-Message-ID: <209368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/spiped: remove broken chmod's from preStart
+Date: Fri, 06 Jan 2023 20:19:50 +0000
+Message-ID: <209368.patch.7734ba138e5f@nixpkgs.nixlore.dev>
+In-Reply-To: <209368@nixpkgs.nixlore.dev>
+References: <209368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209368/commits/7734ba138e5fe22384299732aab74217dbe63dac
 X-GitHub-Login: shivak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module currently creates `/var/lib/spiped` and assumes the user is storing private keys there. If the directory is empty, `chmod -R 0660 *` fails within it.
-
-Rather than replacing * with . to fix the `chmod`, it is preferable to leave secret management entirely to the user. Indeed, the static secret management espoused by the module is no longer considered good practice; there are now multiple ways to securely deploy secrets by storing them encrypted, within the Nix store, as part of the configuration.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove `chmod`s which were (1) broken and (2) no longer considered good Nix practice.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209368
-base-commit: c8739dd43c6cf4e7d0be7d23443003805b421474
+ nixos/modules/services/networking/spiped.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/modules/services/networking/spiped.nix b/nixos/modules/services/networking/spiped.nix
+index 3e01ace54ad1..81df3044e3f4 100644
+--- a/nixos/modules/services/networking/spiped.nix
++++ b/nixos/modules/services/networking/spiped.nix
+@@ -64,9 +64,10 @@ in
+                 description = lib.mdDoc ''
+                   Name of a file containing the spiped key. As the
+                   daemon runs as the `spiped` user, the
+-                  key file must be somewhere owned by that user. By
+-                  default, we recommend putting the keys for any spipe
+-                  services in `/var/lib/spiped`.
++                  key file must be somewhere owned by that user. To
++                  securely manage within your configuration, rather
++                  than referencing static files, consider a tool such
++                  as agenix or sops-nix.
+                 '';
+               };
+ 
+@@ -188,18 +189,10 @@ in
+         PermissionsStartOnly = true;
+       };
+ 
+-      preStart  = ''
+-        cd /var/lib/spiped
+-        chmod -R 0660 *
+-        chown -R spiped:spiped *
+-      '';
+       scriptArgs = "%i";
+       script = "exec ${pkgs.spiped}/bin/spiped -F `cat /etc/spiped/$1.spec`";
+     };
+ 
+-    system.activationScripts.spiped = optionalString (cfg.config != {})
+-      "mkdir -p /var/lib/spiped";
+-
+     # Setup spiped config files
+     environment.etc = mapAttrs' (name: cfg: nameValuePair "spiped/${name}.spec"
+       { text = concatStringsSep " "
