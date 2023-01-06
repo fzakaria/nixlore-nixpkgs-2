@@ -1,15 +1,17 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netmaker-full: init at 0.17.1
-Date: Fri, 06 Jan 2023 00:06:44 +0000
-Message-ID: <209251.c1372954114@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jan 2023 00:08:31 +0000
+Message-ID: <209251.c1372955769@nixpkgs.nixlore.dev>
 In-Reply-To: <209251@nixpkgs.nixlore.dev>
 References: <209251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209251#issuecomment-1372954114
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209251#issuecomment-1372955769
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @shakor0
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1663
