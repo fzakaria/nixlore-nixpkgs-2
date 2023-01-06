@@ -1,41 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zigbee2mqtt: 1.29.0 -> 1.29.1
-Date: Fri, 06 Jan 2023 13:29:12 +0000
-Message-ID: <209308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zigbee2mqtt: 1.29.0 -> 1.29.1
+Date: Fri, 06 Jan 2023 13:29:13 +0000
+Message-ID: <209308.patch.9cafc3a1f364@nixpkgs.nixlore.dev>
+In-Reply-To: <209308@nixpkgs.nixlore.dev>
+References: <209308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209308/commits/9cafc3a1f3640d44913bb2f21ff7fd3d76f1938d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.29.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209308
-base-commit: 5f902ae769594aaeaf326e8623a48482eeacfe89
+ pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+index 8aacff0d58e4..f94feb4918d0 100644
+--- a/pkgs/servers/zigbee2mqtt/default.nix
++++ b/pkgs/servers/zigbee2mqtt/default.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "zigbee2mqtt";
+-  version = "1.29.0";
++  version = "1.29.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Koenkk";
+     repo = "zigbee2mqtt";
+     rev = version;
+-    hash = "sha256-WN8dLqHbx/NydGwYeksrfSHs9kpRWj1FY/t+/Noux+g=";
++    hash = "sha256-ZfJR8n4hPExi7x1lcQ3WDLYm4+AO4HMpMfKS110csR4=";
+   };
+ 
+-  npmDepsHash = "sha256-PAUdNCZ5YgEyz72rjUz3gdUkjDxLTC3yh3kv4Vtix3Q=";
++  npmDepsHash = "sha256-Hr4jcPORHEp4U26MK1WtcaLcP7kIal0yzcHS7DzPENI=";
+ 
+   nativeBuildInputs = [
+     python3
