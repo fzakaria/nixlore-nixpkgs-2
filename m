@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: get rid of `with lib;` and friends
-Date: Fri, 06 Jan 2023 20:36:56 +0000
-Message-ID: <209325.c1374104543@nixpkgs.nixlore.dev>
-In-Reply-To: <209325@nixpkgs.nixlore.dev>
-References: <209325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] cloud-hypervisor: 28.0 -> 28.1
+Date: Fri, 06 Jan 2023 20:41:16 +0000
+Message-ID: <209373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209325#issuecomment-1374104543
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209373
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am cogitating if it is better to split this per file.
+Bot-based backport to `release-22.11`, triggered by a label in #193685.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209373
+base-commit: d0edf3b145429a97e1d01dfb74441945fcfa389e
