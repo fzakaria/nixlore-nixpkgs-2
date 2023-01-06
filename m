@@ -1,15 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: 2021.0 -> 2022.4
-Date: Fri, 06 Jan 2023 13:48:04 +0000
-Message-ID: <204643.closed.1673012884@nixpkgs.nixlore.dev>
-In-Reply-To: <204643@nixpkgs.nixlore.dev>
-References: <204643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nailgun: split into client and server
+Date: Fri, 06 Jan 2023 15:09:43 +0000
+Message-ID: <204732.rc1063514079@nixpkgs.nixlore.dev>
+In-Reply-To: <204732.patch.3c70b00f18e9@nixpkgs.nixlore.dev>
+References: <204732@nixpkgs.nixlore.dev> <204732.patch.3c70b00f18e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204643
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732#discussion_r1063514079
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/nailgun/default.nix b/pkgs/development/tools/nailgun/default.nix
+> @@ -8,33 +8,56 @@ let
+> [...]
+> -  };
+> +  license = lib.licenses.asl20;
+> +  homepage = "http://www.martiansoftware.com/nailgun/";
+> +  platforms = lib.platforms.linux;
+> +  maintainers = with lib.maintainers; [ ];
+>  
+> -  makeFlags = [ "PREFIX=$(out)" ];
+> +  server = runCommand "nailgun-server-${version}" {
+
+This should use mkDerivation
