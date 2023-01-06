@@ -1,12 +1,12 @@
 From: "puetzk" <puetzk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] borgbackup: 1.2.2 -> 1.2.3
-Date: Fri, 06 Jan 2023 04:28:28 +0000
-Message-ID: <207631.rc1063084143@nixpkgs.nixlore.dev>
-In-Reply-To: <207631.patch.71ab3109f28e@nixpkgs.nixlore.dev>
-References: <207631@nixpkgs.nixlore.dev> <207631.patch.71ab3109f28e@nixpkgs.nixlore.dev>
+Date: Fri, 06 Jan 2023 04:30:41 +0000
+Message-ID: <207631.rc1063084827@nixpkgs.nixlore.dev>
+In-Reply-To: <207631.rc1063084143@nixpkgs.nixlore.dev>
+References: <207631@nixpkgs.nixlore.dev> <207631.rc1063084143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631#discussion_r1063084143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631#discussion_r1063084827
 X-GitHub-Login: puetzk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      revert = true;
 > +    })
 
-i.e. to revert this change using the commit from the (1.2-maint) branch rather than the similar one from 2.0.0b4
-
-```suggestion
-    (fetchpatch {
-      url = "https://github.com/borgbackup/borg/commit/8ddfd94f0904449175151faed67f9640710b6454.patch";
-      hash = "sha256-+6ELPrvCTb21my6WanpqbPl2Sl1oxhb/z1zpo1KbMhc=";
-      revert = true;
-    })
-```
+but I don't see any pytest failure to begin with, even with that change left in (i.e. no patching)
