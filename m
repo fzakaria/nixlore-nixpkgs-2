@@ -1,17 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-dotnet-module: avoid `/run/user` for downloading packages
-Date: Fri, 06 Jan 2023 20:09:25 +0000
-Message-ID: <209357.c1374075021@nixpkgs.nixlore.dev>
-In-Reply-To: <209357@nixpkgs.nixlore.dev>
-References: <209357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.dokuwiki: Deduplicate node configuration
+Date: Fri, 06 Jan 2023 20:10:45 +0000
+Message-ID: <209316.c1374076261@nixpkgs.nixlore.dev>
+In-Reply-To: <209316@nixpkgs.nixlore.dev>
+References: <209316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209357#issuecomment-1374075021
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209316#issuecomment-1374076261
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem like a better choice based on the standard, but it's not used as much as /tmp in nixpkgs.  In fact, most of the references are stopping things from using it.  This seems like a pretty general question, and I'm not sure I'm the right person to answer it just because I worked on these packages recently.
+Result of `nixpkgs-review pr 209316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-There's some interesting discussion branching off from [this issue](https://github.com/NixOS/nixpkgs/issues/54707).
+  1 test built:
+
+- nixosTests.dokuwiki
