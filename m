@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waydroid: 1.3.3 -> 1.3.4
-Date: Fri, 06 Jan 2023 14:21:29 +0000
-Message-ID: <206833.c1373704351@nixpkgs.nixlore.dev>
-In-Reply-To: <206833@nixpkgs.nixlore.dev>
-References: <206833@nixpkgs.nixlore.dev>
+Subject: Re: transmission leaks memory
+Date: Fri, 06 Jan 2023 16:52:12 +0000
+Message-ID: <207047.c1373888175@nixpkgs.nixlore.dev>
+In-Reply-To: <207047@nixpkgs.nixlore.dev>
+References: <207047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206833#issuecomment-1373704351
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207047#issuecomment-1373888175
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay, fine, we can add it back with a short comment.
+My [trivial attempt at version 4](https://github.com/NixOS/nixpkgs/compare/master...vcunat:nixpkgs:p/transmission-4) fails with `error: 'dht_callback_t' has not been declared`.
+
+So I don't know... perhaps the working variant with `openssl_legacy` for now.
