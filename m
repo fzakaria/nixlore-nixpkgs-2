@@ -1,32 +1,31 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanchego: init at 1.9.7
-Date: Fri, 06 Jan 2023 11:25:59 +0000
-Message-ID: <208376.rc1063360112@nixpkgs.nixlore.dev>
-In-Reply-To: <208376.patch.f2c75f068dad@nixpkgs.nixlore.dev>
-References: <208376@nixpkgs.nixlore.dev> <208376.patch.f2c75f068dad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
+Date: Fri, 06 Jan 2023 11:28:42 +0000
+Message-ID: <208338.rc1063363727@nixpkgs.nixlore.dev>
+In-Reply-To: <208338.patch.72d43ddf5280@nixpkgs.nixlore.dev>
+References: <208338@nixpkgs.nixlore.dev> <208338.patch.72d43ddf5280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208376#discussion_r1063360112
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#discussion_r1063363727
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/applications/system/zxfer/default.nix b/pkgs/applications/system/zxfer/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ava-labs";
 > +    repo = pname;
 > +    rev = "v${version}";
-> +    hash = "sha256-Uim2Q3LvNEV0C5/gFdAiXKy2oKbhhc/ifRyz5BIh6zE=";
+> +    hash = "sha256-11SQJcD3GqPYBIgaycyKkc62/diVKPuuj2Or97j+NZY=";
 > +  };
 > +
+> +  nativeBuildInputs = [ installShellFiles makeWrapper ];
+> +
+> +  installPhase = ''
 
 ```suggestion
-buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
+  installPhase = ''
+    runHook preInstall
 
 ```
-
-Use IOKit in buildInputs
