@@ -1,15 +1,27 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] blender: 3.3.1 -> 3.4.1
-Date: Fri, 06 Jan 2023 15:28:11 +0000
-Message-ID: <208434.c1373781745@nixpkgs.nixlore.dev>
-In-Reply-To: <208434@nixpkgs.nixlore.dev>
-References: <208434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
+Date: Fri, 06 Jan 2023 15:28:33 +0000
+Message-ID: <208338.rc1063533356@nixpkgs.nixlore.dev>
+In-Reply-To: <208338.rc1059488485@nixpkgs.nixlore.dev>
+References: <208338@nixpkgs.nixlore.dev> <208338.rc1059488485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208434#issuecomment-1373781745
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#discussion_r1063533356
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if it is better to enable or disable USD. I now went with enabling it. Could you try again?
+> diff --git a/pkgs/applications/system/zxfer/default.nix b/pkgs/applications/system/zxfer/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  installPhase = ''
+> +    installManPage zxfer.1m zxfer.8
+> +    install -Dm755 ${pname} -t $out/bin/
+> +    wrapProgram $out/bin/${pname} --prefix PATH : ${lib.makeBinPath [
+> +      coreutils
+> +      gawk
+> +      gnugrep
+> +      gnused
+
+can you point me to a listing of these "base installed tools"?
