@@ -1,29 +1,43 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
-Date: Fri, 06 Jan 2023 04:48:17 +0000
-Message-ID: <209063.rc1063095582@nixpkgs.nixlore.dev>
-In-Reply-To: <209063.rc1062968882@nixpkgs.nixlore.dev>
-References: <209063@nixpkgs.nixlore.dev> <209063.rc1062968882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libversion: 3.0.1 -> 3.0.2
+Date: Fri, 06 Jan 2023 04:49:11 +0000
+Message-ID: <209269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1063095582
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209269
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -284,21 +282,63 @@ in
-> [...]
-> +        mpfr = makeStaticLibrariesAndMark super.mpfr;
-> +        libmpc = makeStaticLibrariesAndMark super.libmpc;
-> +        isl = makeStaticLibrariesAndMark super.isl_0_20;
-> +        # Use a deterministically built compiler
-> +        # see https://github.com/NixOS/nixpkgs/issues/108475 for context
-> +        reproducibleBuild = true;
-> +        profiledCompiler = false;
-> +      };
+###### Description of changes
 
-I don't quite understand the reason for building static libraries in the first place, thus cargo-culted it as is in both places. My vague understanding is that we do it to not confuse `nixpkgs` variants of the libraries with `bootstrapTools` variants of the same libraries.
+* new version
+* applied fixes for .pc problems from https://github.com/NixOS/nixpkgs/issues/144170
+* applied nixpkgs-hammering advice
 
-I would like to clean it up separately (probably outside this PR, as it's already quite big) and remove the need for static builds entirely. I think we can do it in a similar fashion we sorted `libstdc++.so` clash in this PR: remove unversioned .so files completely and possibly move out versioned `.so` or `.a` files to a private directory. But I need to make sure those libraries are not used for linking anywhere before gcc.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209269
+base-commit: e23d2314a73c2b43b727e85b77d384f34ad21179
