@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.gassist-text: init at 0.0.7
-Date: Fri, 06 Jan 2023 01:43:24 +0000
-Message-ID: <209097.c1373027626@nixpkgs.nixlore.dev>
-In-Reply-To: <209097@nixpkgs.nixlore.dev>
-References: <209097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.playground: fix missing dependency
+Date: Fri, 06 Jan 2023 01:57:09 +0000
+Message-ID: <209257.r1238243437@nixpkgs.nixlore.dev>
+In-Reply-To: <209257@nixpkgs.nixlore.dev>
+References: <209257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209097#issuecomment-1373027626
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209257#pullrequestreview-1238243437
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The component tests fail.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
