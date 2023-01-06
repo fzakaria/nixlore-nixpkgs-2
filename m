@@ -1,43 +1,54 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libversion: 3.0.1 -> 3.0.2
-Date: Fri, 06 Jan 2023 04:49:11 +0000
-Message-ID: <209269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libversion: 3.0.1 -> 3.0.2
+Date: Fri, 06 Jan 2023 04:49:12 +0000
+Message-ID: <209269.patch.b442eab8e92c@nixpkgs.nixlore.dev>
+In-Reply-To: <209269@nixpkgs.nixlore.dev>
+References: <209269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209269/commits/b442eab8e92c780bcc3aacea86efef80addeeef5
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* new version
-* applied fixes for .pc problems from https://github.com/NixOS/nixpkgs/issues/144170
-* applied nixpkgs-hammering advice
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209269
-base-commit: e23d2314a73c2b43b727e85b77d384f34ad21179
+ pkgs/development/libraries/libversion/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libversion/default.nix b/pkgs/development/libraries/libversion/default.nix
+index c8af82d04917..14d56c4d8ca2 100644
+--- a/pkgs/development/libraries/libversion/default.nix
++++ b/pkgs/development/libraries/libversion/default.nix
+@@ -2,19 +2,28 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libversion";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "repology";
+     repo = "libversion";
+     rev = version;
+-    sha256 = "13x5djdpv6aryxsbw6a3b6vwzi9f4aa3gn9dqb7axzppggayawyk";
++    hash = "sha256-P/ykRy+LgcfWls4Zw8noel/K9mh/PnKy3smoQtuSi00=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  doCheck = true;
++  cmakeFlags = [
++    # https://github.com/NixOS/nixpkgs/issues/144170
++    # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
++    # (setting it to an absolute path causes include files to go to $out/$out/include,
++    #  because the absolute path is interpreted with root at $out).
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
++
+   checkTarget = "test";
++  doCheck = true;
+ 
+   meta = with lib; {
+     description = "Advanced version string comparison library";
