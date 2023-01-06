@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_arrow-cpp:_Use_minimal_aws-sdk-cpp,_reducing_cl?= =?utf-8?q?osure_1.0G_=E2=86=92_417M?=
-Date: Fri, 06 Jan 2023 18:04:22 +0000
-Message-ID: <209227.r1239196365@nixpkgs.nixlore.dev>
-In-Reply-To: <209227@nixpkgs.nixlore.dev>
-References: <209227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttercup-desktop: 2.17.0 -> 2.18.0
+Date: Fri, 06 Jan 2023 18:05:35 +0000
+Message-ID: <209350.closed.1673028335@nixpkgs.nixlore.dev>
+In-Reply-To: <209350@nixpkgs.nixlore.dev>
+References: <209350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209227#pullrequestreview-1239196365
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209350
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Closed without merging.
