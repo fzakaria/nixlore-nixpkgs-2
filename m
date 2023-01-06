@@ -1,70 +1,35 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] Add tests
-Date: Fri, 06 Jan 2023 20:50:12 +0000
-Message-ID: <209375.patch.44032d8e57db@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] Address review
+Date: Fri, 06 Jan 2023 20:50:13 +0000
+Message-ID: <209375.patch.090b1f1cfbed@nixpkgs.nixlore.dev>
 In-Reply-To: <209375@nixpkgs.nixlore.dev>
 References: <209375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209375/commits/44032d8e57dbaa6d07daa30ca7580e84dbd1000a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209375/commits/090b1f1cfbedf060c96e690ecd64d8250f78b830
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/path/tests/unit.nix | 34 +++++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ lib/path/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/path/tests/unit.nix b/lib/path/tests/unit.nix
-index 61c4ab4d6f2e..3a00767aa415 100644
---- a/lib/path/tests/unit.nix
-+++ b/lib/path/tests/unit.nix
-@@ -3,7 +3,7 @@
- { libpath }:
- let
-   lib = import libpath;
--  inherit (lib.path) append subpath;
-+  inherit (lib.path) append difference subpath;
+diff --git a/lib/path/default.nix b/lib/path/default.nix
+index fff12facbff7..ec19f513cfae 100644
+--- a/lib/path/default.nix
++++ b/lib/path/default.nix
+@@ -175,9 +175,9 @@ in /* No rec! Add dependencies on this file at the top. */ {
+   /* Determine the difference between multiple paths, including the longest
+     common prefix and the individual suffixes between them
  
-   cases = lib.runTests {
-     # Test examples from the lib.path.append documentation
-@@ -40,6 +40,38 @@ let
-       expected = false;
-     };
+-    The input is an attribute set of paths, where the keys are only for naming
+-    and can be picked arbitrarily. The returned attribute set contains two
+-    attributes:
++    The input is an attribute set of paths, where the keys are only for user
++    convenience and can be chosen arbitrarily. The returned attribute set
++    contains two attributes:
  
-+    # Test examples from the documentation
-+    testDifferenceExample1 = {
-+      expr = difference { foo = ./foo; bar = ./bar; };
-+      expected = { commonPrefix = ./.; suffix = { foo = "./foo"; bar = "./bar"; }; };
-+    };
-+    testDifferenceExample2 = {
-+      expr = difference { foo = ./foo; bar = ./.; };
-+      expected = { commonPrefix = ./.; suffix = { foo = "./foo"; bar = "./."; }; };
-+    };
-+    testDifferenceExample3 = {
-+      expr = difference { foo = ./foo; bar = ./foo; };
-+      expected = { commonPrefix = ./foo; suffix = { foo = "./."; bar = "./."; }; };
-+    };
-+    testDifferenceExample4 = {
-+      expr = difference { foo = ./foo; bar = ./foo/bar; };
-+      expected = { commonPrefix = ./foo; suffix = { foo = "./."; bar = "./bar"; }; };
-+    };
-+    # Test that the invalid cases cause throws
-+    testDifferenceNonAttrset = {
-+      expr = (builtins.tryEval (difference 10).commonPrefix).success;
-+      expected = false;
-+    };
-+    testDifferenceEmpty = {
-+      expr = (builtins.tryEval (difference { }).commonPrefix).success;
-+      expected = false;
-+    };
-+    testDifferenceNonPath = {
-+      expr = (builtins.tryEval (difference { a = 10; }).commonPrefix).success;
-+      expected = false;
-+    };
-+    # We can't test for multiple roots with the current Nix version though
-+
-     # Test examples from the lib.path.subpath.isValid documentation
-     testSubpathIsValidExample1 = {
-       expr = subpath.isValid null;
+     - `commonPrefix`: A path value containing the common prefix between all the
+       given paths.
