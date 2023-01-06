@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Meme-Gawd" <Meme-Gawd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python3Packages.orange3: init at 3.34.0
-Date: Thu, 05 Jan 2023 23:55:33 +0000
-Message-ID: <208939.rc1062991463@nixpkgs.nixlore.dev>
-In-Reply-To: <208939.rc1062926695@nixpkgs.nixlore.dev>
-References: <208939@nixpkgs.nixlore.dev> <208939.rc1062926695@nixpkgs.nixlore.dev>
+Subject: Re: Discord (ordinary) with openasar doesn't work
+Date: Fri, 06 Jan 2023 00:40:15 +0000
+Message-ID: <208749.c1372981639@nixpkgs.nixlore.dev>
+In-Reply-To: <208749@nixpkgs.nixlore.dev>
+References: <208749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208939#discussion_r1062991463
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208749#issuecomment-1372981639
+X-GitHub-Login: Meme-Gawd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  checkInputs = [
-> +    xgboost
-> +  ];
-> +
-> +  dontWrapQtApps = true;
-> +
-> +  disabledTests = [
-> +    ""
-
-Also I don't think `disabledTests` does anything without `pytestCheckHook`
+Run ordinary Discord once (without OpenAsar) so it downloads its main files, then it should run fine with OpenAsar
