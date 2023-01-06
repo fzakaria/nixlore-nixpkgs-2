@@ -1,48 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-hypervisor: 28.0 -> 28.1
-Date: Fri, 06 Jan 2023 20:41:17 +0000
-Message-ID: <209373.patch.cc5d6f6d7f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <209373@nixpkgs.nixlore.dev>
-References: <209373@nixpkgs.nixlore.dev>
+Subject: doc: base installed tools should not be wrapped
+Date: Fri, 06 Jan 2023 20:42:58 +0000
+Message-ID: <209374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209373/commits/cc5d6f6d7f9cb05faebb376ca98b80d701d95955
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209374
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80d069d00cd9e825dd6e5103037e8a07eb55d501)
----
- .../virtualization/cloud-hypervisor/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It is unreasonable amounts of work to add those packages to all packages that require them. The simpler and better to maintain solution for nixpkgs maintainers is to add those packages on systems that do not ship them.
 
-diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-index b14ae35f5fa5..cc07505abd0b 100644
---- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-+++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cloud-hypervisor";
--  version = "28.0";
-+  version = "28.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloud-hypervisor";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-gl8LgR2Sz0DxPAYeyfTvLJg4Esotg/eBfCjbdgEUfRI=";
-+    sha256 = "sha256-cAQWtud38TtDxxcb7eGpbtBDuvlSTYCk8jjgeZWo5QY=";
-   };
- 
-   separateDebugInfo = true;
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optional stdenv.isAarch64 dtc;
- 
--  cargoSha256 = "sha256-qPlk8MHuXnfmtQSqIiFBYQK7TgHun1CxLqVOz/DDvrs=";
-+  cargoSha256 = "sha256-lo5FxiKGpJpDiai+n31K52VDGjA1d+RDjgtUW999Oag=";
- 
-   OPENSSL_NO_VENDOR = true;
- 
+> And PATH has a size limit. It cannot be expanded indefinitely and if every program adds the same or similar entries without deduping them some badly written programs will crash.
+
+_Originally posted by @SuperSandro2000 in https://github.com/NixOS/nixpkgs/pull/208333#discussion_r1063508244_
+
+this notion of "not wrapping base tools" is novel, and does not appear documented in the manual or other nixpkgs usage. should we add something so that other maintainers are not also confused?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209374
