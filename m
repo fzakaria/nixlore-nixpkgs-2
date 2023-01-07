@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.0.4 -> 4.1.0
-Date: Sat, 07 Jan 2023 21:30:24 +0000
-Message-ID: <207663.r1239707513@nixpkgs.nixlore.dev>
-In-Reply-To: <207663@nixpkgs.nixlore.dev>
-References: <207663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wiki-js: Add git and openssh to the wiki-js service path to enable git backups.
+Date: Sat, 07 Jan 2023 21:53:44 +0000
+Message-ID: <207748.c1374625511@nixpkgs.nixlore.dev>
+In-Reply-To: <207748@nixpkgs.nixlore.dev>
+References: <207748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207663#pullrequestreview-1239707513
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207748#issuecomment-1374625511
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This builds and runs fine on my machine (NixOS).
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Checking on this to see if anyone is reviewing this, or wants to.
