@@ -1,27 +1,56 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_7.0: 7.0.100 -> 7.0.101
-Date: Sat, 07 Jan 2023 00:16:23 +0000
-Message-ID: <206768.c1374287921@nixpkgs.nixlore.dev>
-In-Reply-To: <206768@nixpkgs.nixlore.dev>
-References: <206768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_6.0: 6.0.403 -> 6.0.405
+Date: Sat, 07 Jan 2023 00:48:23 +0000
+Message-ID: <206767.c1374316132@nixpkgs.nixlore.dev>
+In-Reply-To: <206767@nixpkgs.nixlore.dev>
+References: <206767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206768#issuecomment-1374287921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206767#issuecomment-1374316132
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BeatsaberModManager defines .NET 7.0:
+Result of `nixpkgs-review pr 206767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/3ad7b8a7e8c2da367d661df6c3742168c53913fa/pkgs/games/BeatSaberModManager/default.nix#L41-L42
+  1 package blacklisted:
 
-And this matches upstream:
+- tests.writers
 
-https://github.com/affederaffe/BeatSaberModManager/blob/755bf9d3a0ff8c19965a92f216f711a2a52e1c4d/BeatSaberModManager/BeatSaberModManager.csproj#L4
+  3 packages failed to build:
 
-But upstream also vendors a dependencies `BSIPA-Linux` which specifies .NET 6.0
+- jackett
+- msbuild
+- roslyn
 
-https://github.com/geefr/BSIPA-Linux/blob/81788f58b75f0510a2c534ebe34f11827e167e07/IPA-bin/IPA-bin.csproj#L5
+  28 packages built:
 
-I think it's an issue with the package, not with this change.
+- ArchiSteamFarm
+- boogie (dotnetPackages.Boogie)
+- btcpayserver
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore (dotnet-aspnetcore_6 ,dotnetCorePackages.aspnetcore_6_0)
+- dotnet-runtime (dotnet-runtime_6 ,dotnetCorePackages.runtime_6_0)
+- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
+- formula
+- galaxy-buds-client
+- github-runner
+- jellyfin
+- jetbrains.rider
+- lidarr
+- nbxplorer
+- netcoredbg
+- nuget-to-nix
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- pinta
+- pre-commit
+- prowlarr
+- ps3-disc-dumper
+- radarr
+- scarab
+- wasabiwallet
+- xivlauncher
