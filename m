@@ -1,20 +1,20 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-dotnet-module: avoid `/run/user` for downloading packages
-Date: Sat, 07 Jan 2023 13:40:08 +0000
-Message-ID: <209357.c1374485249@nixpkgs.nixlore.dev>
-In-Reply-To: <209357@nixpkgs.nixlore.dev>
-References: <209357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uasm: 2.55 -> 2.56.2
+Date: Sat, 07 Jan 2023 13:40:58 +0000
+Message-ID: <209479.c1374485506@nixpkgs.nixlore.dev>
+In-Reply-To: <209479@nixpkgs.nixlore.dev>
+References: <209479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209357#issuecomment-1374485249
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209479#issuecomment-1374485506
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> most of the references are stopping things from using it
+Result of `nixpkgs-review pr 209479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This only pertains to apps that should run in Nix builders, where `/var` doesn't exist.
-It's common for package update scripts to use Unix features that are unavailable in builders, like `/usr/bin/env`.
+  2 packages built:
 
-@prusnak, any ideas how to proceed from here?
+- _7zz
+- uasm
