@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sat, 07 Jan 2023 14:44:23 +0000
-Message-ID: <209192.rc1064011700@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jan 2023 14:45:43 +0000
+Message-ID: <209192.rc1064011816@nixpkgs.nixlore.dev>
 In-Reply-To: <209192.rc1062951898@nixpkgs.nixlore.dev>
 References: <209192@nixpkgs.nixlore.dev> <209192.rc1062951898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064011700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064011816
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/cockpit-bridge \
 > +      --suffix LD_LIBRARY_PATH : /run/current-system/sw/lib \
 
-it's not required, removed the wrapper
+I added that because at first I packaged it as python library because of the pyproject.toml file but now I realized that the wrapper is not necessary.
