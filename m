@@ -1,41 +1,67 @@
-From: "felipeqq2" <felipeqq2@users.noreply.github.com>
+From: "Felipe Silva" <hey@felipeqq2.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] storj-uplink: init at 1.68.2
-Date: Sat, 07 Jan 2023 19:53:09 +0000
-Message-ID: <209548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] storj-uplink: init at 1.85.1
+Date: Sat, 07 Jan 2023 19:53:10 +0000
+Message-ID: <209548.patch.d7ee877f3e55@nixpkgs.nixlore.dev>
+In-Reply-To: <209548@nixpkgs.nixlore.dev>
+References: <209548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209548/commits/d7ee877f3e55a25470db9cf4ae945458579ddd37
 X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Uplink](https://docs.storj.io/dcs/downloads/download-uplink-cli) is a command-line tool to interact with the [Storj](https://storj.io) Decentralized Cloud Storage.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209548
-base-commit: 432f8cb2e590e30569e45aea33ec60ef9dac3d63
+ .../networking/sync/storj-uplink/default.nix  | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/networking/sync/storj-uplink/default.nix
+
+diff --git a/pkgs/applications/networking/sync/storj-uplink/default.nix b/pkgs/applications/networking/sync/storj-uplink/default.nix
+new file mode 100644
+index 000000000000..c88e86c529fd
+--- /dev/null
++++ b/pkgs/applications/networking/sync/storj-uplink/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "storj-uplink";
++  version = "1.85.1";
++
++  src = fetchFromGitHub {
++    owner = "storj";
++    repo = "storj";
++    rev = "v${version}";
++    hash = "sha256-WfV7n4AgZoD8rOd6UVBFRqOz9qs1frjSGLUhjxqTG08=";
++  };
++
++  subPackages = [ "cmd/uplink" ];
++
++  vendorHash = "sha256-EkB8GjWtOO3Yi0PFFE8G8swwzYmw6D6LDO24vnSrkLs=";
++
++  meta = with lib; {
++    description = "Command-line tool for Storj";
++    homepage = "https://storj.io";
++    license = licenses.agpl3Only;
++    mainProgram = "uplink";
++    maintainers = with maintainers; [ felipeqq2 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2639afba28ae..d5c605e0ea90 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33955,6 +33955,8 @@ with pkgs;
+ 
+   songrec = callPackage ../applications/audio/songrec { };
+ 
++  storj-uplink = callPackage ../applications/networking/sync/storj-uplink {};
++
+   storrent = callPackage ../applications/networking/p2p/storrent { };
+ 
+   speedread = callPackage ../applications/misc/speedread { };
