@@ -1,24 +1,17 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: glaxnimate
-Date: Sat, 07 Jan 2023 18:35:51 +0000
-Message-ID: <208707.c1374568286@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jan 2023 18:37:54 +0000
+Message-ID: <208707.c1374568984@nixpkgs.nixlore.dev>
 In-Reply-To: <208707@nixpkgs.nixlore.dev>
 References: <208707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208707#issuecomment-1374568286
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208707#issuecomment-1374568984
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`kdenlive` shows 
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-Missing MLT module: glaxnimate
-required to load Lottie animations
-```
-
-on Nixos 22.11. It still works but it would be nice to have glaxnimate available.
-
-@turion Is it possible to package `glaxnimate` and include it in `kdenlive`?
+https://discourse.nixos.org/t/kdenlive-missing-mlt-module-glaxnimate/24486/3
