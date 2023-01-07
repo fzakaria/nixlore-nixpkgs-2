@@ -1,17 +1,29 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 12.26.2 -> 12.34.5
-Date: Sat, 07 Jan 2023 04:47:32 +0000
-Message-ID: <209414.r1239604806@nixpkgs.nixlore.dev>
-In-Reply-To: <209414@nixpkgs.nixlore.dev>
-References: <209414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qemacs: fix cross-compilation
+Date: Sat, 07 Jan 2023 04:52:48 +0000
+Message-ID: <209417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209414#pullrequestreview-1239604806
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209417
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+This fixes cross-compilation for qemacs.  It also adds enableX11 parameter.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] powerpc64le-linux
+  - [x] aarch64-linux
+  - [x] mips64el-linux (cross from powerpc64le-linux)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209417
+base-commit: eecef8985ed8965fa62290e5a25ee028630fb870
