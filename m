@@ -1,27 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sat, 07 Jan 2023 17:33:42 +0000
-Message-ID: <209192.rc1064028083@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.rc1063482747@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.rc1063482747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-options-doc: skip re-escaping literal expressions
+Date: Sat, 07 Jan 2023 17:34:51 +0000
+Message-ID: <209501.c1374546661@nixpkgs.nixlore.dev>
+In-Reply-To: <209501@nixpkgs.nixlore.dev>
+References: <209501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064028083
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501#issuecomment-1374546661
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/cockpit/nerf-node-modules.patch b/pkgs/servers/monitoring/cockpit/nerf-node-modules.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 518875d..72b51e0 100755
-> +--- a/tools/node-modules
-> ++++ b/tools/node-modules
-> +@@ -7,6 +7,7 @@ V="${V-0}" # default to friendly messages
-> + 
-> + set -eu
-> + cd "${0%/*}/.."
-> ++exit 0
+I should probably move the object hook logic into the encoder.
 
-done
+Update: combined and simplified 👍
