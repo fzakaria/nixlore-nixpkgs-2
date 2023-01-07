@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pyduke-energy: 1.0.2 -> 1.0.5
-Date: Sat, 07 Jan 2023 22:29:29 +0000
-Message-ID: <209401.merged.1673130569@nixpkgs.nixlore.dev>
-In-Reply-To: <209401@nixpkgs.nixlore.dev>
-References: <209401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star-history: 1.0.8 -> 1.0.9
+Date: Sat, 07 Jan 2023 22:39:07 +0000
+Message-ID: <209388.merged.1673131147@nixpkgs.nixlore.dev>
+In-Reply-To: <209388@nixpkgs.nixlore.dev>
+References: <209388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209401
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209388
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecaed7ca407add0dc17d630e271237923e657063.
+Merged into master as 41e988069424c71102ff0f8b5cd60dccf49ee591.
