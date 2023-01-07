@@ -1,41 +1,21 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencolorio_1: fix output references
-Date: Sat, 07 Jan 2023 17:43:02 +0000
-Message-ID: <209519.patch.d13876e0eabe@nixpkgs.nixlore.dev>
-In-Reply-To: <209519@nixpkgs.nixlore.dev>
-References: <209519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: init at 2.5.7
+Date: Sat, 07 Jan 2023 17:45:33 +0000
+Message-ID: <209203.c1374548614@nixpkgs.nixlore.dev>
+In-Reply-To: <209203@nixpkgs.nixlore.dev>
+References: <209203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209519/commits/d13876e0eabee5dfbc60ed11b0fd3708e9535387
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#issuecomment-1374548614
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cmake files belong in the dev output, and need to have their
-references to binaries appropriately changed to the equivalent
-paths in the bin output
+@thecodrr Hi! I'm the person from Discord that @j0lol was quoting. I think it got a little mangled in translation, but specifically https://github.com/thecodrr/localForage-getItems does not have a package-lock.json in its repo, only a yarn.lock
 
-(cherry picked from commit df3673d17bebacdbb4dfba3a0554d1047aaf5ed7)
----
- pkgs/development/libraries/opencolorio/1.x.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+We would like to support that case eventually (since it is still reproducible with a yarn.lock), but for now in `buildNpmPackage` we can only deal with git deps that have a package-lock.json file (it only matters because pacote/npm runs install scripts for git deps, which requires dev dependencies that aren't locked in the downstream dependent package-lock.json, only the upstream one -- for registry deps, install scripts aren't run so it's not a problem there iirc)
 
-diff --git a/pkgs/development/libraries/opencolorio/1.x.nix b/pkgs/development/libraries/opencolorio/1.x.nix
-index 7622ebbe43eb..8f05f962a08e 100644
---- a/pkgs/development/libraries/opencolorio/1.x.nix
-+++ b/pkgs/development/libraries/opencolorio/1.x.nix
-@@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
-     ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) "-DCMAKE_OSX_ARCHITECTURES=arm64";
- 
-   postInstall = ''
--    mkdir -p $bin/bin; mv $out/bin $bin/
-+    moveToOutput bin "$bin"
-+    moveToOutput cmake "$dev"
-+    moveToOutput OpenColorIOConfig.cmake "$dev"
-+
-+    substituteInPlace "$dev/cmake/OpenColorIO-release.cmake" \
-+      --replace "$out/bin" "$bin/bin"
-   '';
- 
-   meta = with lib; {
+So the options that could make it immediately supported for a from-source build via `buildNpmPackage` would be to either upload it to the registry or add a package-lock.json to that repository (since it does appear to be yours)
+
+Thanks for chiming in on this PR and trying to assist :)
