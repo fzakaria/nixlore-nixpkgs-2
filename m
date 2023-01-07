@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyper: 3.3.0 -> 3.4.1
-Date: Sat, 07 Jan 2023 14:39:10 +0000
-Message-ID: <209491.patch.d208683cdf5f@nixpkgs.nixlore.dev>
-In-Reply-To: <209491@nixpkgs.nixlore.dev>
-References: <209491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: init at 284
+Date: Sat, 07 Jan 2023 14:44:23 +0000
+Message-ID: <209192.rc1064011700@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.rc1062951898@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.rc1062951898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209491/commits/d208683cdf5f0b4ee2472c0d5cd5596f4e7e20f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064011700
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/hyper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +  fixupPhase = ''
+> +    patchShebangs $out/libexec/cockpit-certificate-helper
+> +    patchShebangs $out/share/cockpit/motd/update-motd
+> +    PATH=${python3Packages.python.withPackages (p: with p;[ pygobject3 ])}/bin patchShebangs $out/libexec/cockpit-client
+> +    patchShebangs $out/libexec/cockpit-desktop
+> +
+> +    wrapProgram $out/bin/cockpit-bridge \
+> +      --suffix LD_LIBRARY_PATH : /run/current-system/sw/lib \
 
-diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
-index 06c819d4bb1b..6873558830be 100644
---- a/pkgs/applications/terminal-emulators/hyper/default.nix
-+++ b/pkgs/applications/terminal-emulators/hyper/default.nix
-@@ -15,11 +15,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "hyper";
--  version = "3.3.0";
-+  version = "3.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/vercel/hyper/releases/download/v${version}/hyper_${version}_amd64.deb";
--    sha256 = "sha256-VJAFa4I5nHuS/aXhiiXztUh2MjCq5zdwCtK0oSsOrGQ=";
-+    sha256 = "sha256-jEzZ6MWFaNXBS8CAzfn/ufMPpWcua9HhBFzetWMlH1Y=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+it's not required, removed the wrapper
