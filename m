@@ -1,31 +1,21 @@
-From: "figsoda" <figsoda@pm.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs: prefer `maintainers: add` commits to be in the same pull request
-Date: Sat, 07 Jan 2023 22:02:33 +0000
-Message-ID: <209569.patch.3d1afabefcec@nixpkgs.nixlore.dev>
-In-Reply-To: <209569@nixpkgs.nixlore.dev>
-References: <209569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_jackline:_2021-12-28_=E2=86=92_2022-05-27?=
+Date: Sat, 07 Jan 2023 22:17:16 +0000
+Message-ID: <209565.c1374632986@nixpkgs.nixlore.dev>
+In-Reply-To: <209565@nixpkgs.nixlore.dev>
+References: <209565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209569/commits/3d1afabefcecb7fbc89ea0378c9b19f6c544b803
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209565#issuecomment-1374632986
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/meta.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+FTR encountered some
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index 46114dacb458..1fca829aa597 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -66,7 +66,7 @@ For details, see [Licenses](#sec-meta-license).
- 
- ### `maintainers` {#var-meta-maintainers}
- 
--A list of the maintainers of this Nix expression. Maintainers are defined in [`nixpkgs/maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled “maintainers: add alice”, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
-+A list of the maintainers of this Nix expression. Maintainers are defined in [`nixpkgs/maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled “maintainers: add alice” in the same pull request, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
- 
- ### `mainProgram` {#var-meta-mainProgram}
- 
+```
+23:16:48 * async error * XMPP.Make(M)(XmlParser)(IDCallback).StreamError(_)
+```
+
+but seems to be an upstream issue, as I can't make them appear consistently.
