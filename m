@@ -1,177 +1,61 @@
-From: "Vincent Haupert" <vincent@yaxi.tech>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-kyocera: build reversed `rastertokpsl` from source, add models
-Date: Sat, 07 Jan 2023 21:17:53 +0000
-Message-ID: <209561.patch.db77ed08e036@nixpkgs.nixlore.dev>
-In-Reply-To: <209561@nixpkgs.nixlore.dev>
-References: <209561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: pass dependencies as environment variables
+Date: Sat, 07 Jan 2023 21:23:04 +0000
+Message-ID: <209562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209561/commits/db77ed08e0361ab3d7af91c08df80089770ca911
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209562
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bundled binary `rastertokpsl` started to segfault when invoked by
-CUPS. Someone [1] took the effort and reversed it to provide a free and
-working replacement. The commit switches to this implementation.
+###### Description of changes
 
-Additionally, the commit now fetches the PPD files from another source
-(which I maintain, although there's hardly anything to maintain). This
-adds support for additional KPSL printers.
+This makes it much easier to override components of the Mastodon derivation to e.g. use a fork. With this change, one can use something like the following to install a fork (with the appropriate files):
 
-Tested using FS-1061DN.
+    let
+      src = callPackage ./source.nix { };
+    in
+      (mastodon.override {
+        pname = "hometown";
+        version = import ./version.nix;
+        srcOverride = src;
+        dependenciesDir = ./.;
+      }).overrideAttrs (oldAttrs: rec {
+        yarnOfflineCache = fetchYarnDeps {
+          yarnLock = "${src}/yarn.lock";
+          sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        };
+        mastodonModules = oldAttrs.mastodonModules.overrideAttrs (oldModuleAttrs: {
+          inherit yarnOfflineCache;
+        });
+      });
 
-[1] https://github.com/sv99/rastertokpsl-re
+A spiritual successor to f949de4fbb5c5adb7f3ec085206f48a2efdd1d9a
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/cups/drivers/kyocera/default.nix    | 68 ++++++++++---------
- .../cups/drivers/kyocera/rastertokpsl.nix     | 42 ++++++++++++
- 2 files changed, 77 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/misc/cups/drivers/kyocera/rastertokpsl.nix
-
-diff --git a/pkgs/misc/cups/drivers/kyocera/default.nix b/pkgs/misc/cups/drivers/kyocera/default.nix
-index cd435bc49662..d9d598e9b9a6 100644
---- a/pkgs/misc/cups/drivers/kyocera/default.nix
-+++ b/pkgs/misc/cups/drivers/kyocera/default.nix
-@@ -1,46 +1,34 @@
--{ lib
--, stdenv
--, cups
--, fetchzip
-+{ stdenv
-+, lib
-+, fetchFromGitHub
- , patchPpdFilesHook
-+, callPackage
- }:
--
- let
--  platform =
--    if stdenv.hostPlatform.system == "x86_64-linux" then "64bit"
--    else if stdenv.hostPlatform.system == "i686-linux" then "32bit"
--         else throw "Unsupported system: ${stdenv.hostPlatform.system}";
--
--  libPath = lib.makeLibraryPath [ cups ];
-+  rastertokpsl = callPackage ./rastertokpsl.nix { };
- in
--
- stdenv.mkDerivation {
-   pname = "cups-kyocera";
--  version = "1.1203";
--
--  dontPatchELF = true;
--  dontStrip = true;
-+  version = "1.1203"; # version found in PPDs
- 
--  src = fetchzip {
--    url = "https://web.archive.org/web/20220709011705/https://cdn.kyostatics.net/dlc/ru/driver/all/linuxdrv_1_1203_fs-1x2xmfp.-downloadcenteritem-Single-File.downloadcenteritem.tmp/LinuxDrv_1.1203_FS-1x2xMFP.zip";
--    sha256 = "0z1pbgidkibv4j21z0ys8cq1lafc6687syqa07qij2qd8zp15wiz";
-+  src = fetchFromGitHub {
-+    owner = "veehaitch";
-+    repo = "kyocera-fs-1xxx";
-+    rev = "6f730d95b60b9249b02375525e9a58291ee89133";
-+    hash = "sha256-wcY4/J2nhVnVWPzBUXSiM4shw8hL7+thbd7FVvxvEPE=";
-   };
- 
-   nativeBuildInputs = [ patchPpdFilesHook ];
- 
-+  buildInputs = [ rastertokpsl ];
-+
-+  dontBuild = true;
-+
-   installPhase = ''
-     runHook preInstall
- 
--    tar -xvf ${platform}/Global/English.tar.gz
--    install -Dm755 English/rastertokpsl $out/lib/cups/filter/rastertokpsl
--    patchelf \
--      --set-rpath ${libPath} \
--      --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
--      $out/lib/cups/filter/rastertokpsl
--
--    mkdir -p $out/share/cups/model/Kyocera
--    cd English
--    cp *.ppd $out/share/cups/model/Kyocera
-+    mkdir -p "$out/share/cups/model/Kyocera"
-+    install *.ppd "$out/share/cups/model/Kyocera/"
- 
-     runHook postInstall
-   '';
-@@ -48,11 +36,25 @@ stdenv.mkDerivation {
-   ppdFileCommands = [ "rastertokpsl" ];
- 
-   meta = with lib; {
--    description = "CUPS drivers for several Kyocera FS-{1020,1025,1040,1060,1120,1125} printers";
--    homepage = "https://www.kyoceradocumentsolutions.ru/index/service_support/download_center.false.driver.FS1040._.EN.html#";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    description = "CUPS drivers for several Kyocera FS-1xxx KPSL GDI printers";
-+    longDescription = ''
-+      Supported models include:
-+      - FS-1020MFP
-+      - FS-1025MFP
-+      - FS-1040
-+      - FS-1041
-+      - FS-1060DN
-+      - FS-1061DN
-+      - FS-1120MFP
-+      - FS-1125MFP
-+      - FS-1220MFP
-+      - FS-1320MFP
-+      - FS-1325MFP
-+    '';
-+    homepage = "https://global.kyocera.com";
-+    # Kyocera allows unmodified redistribution of the PPDs but we patch them
-     license = licenses.unfree;
--    maintainers = [ maintainers.vanzef ];
-+    maintainers = with maintainers; [ vanzef veehaitch ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/misc/cups/drivers/kyocera/rastertokpsl.nix b/pkgs/misc/cups/drivers/kyocera/rastertokpsl.nix
-new file mode 100644
-index 000000000000..5f9eff5ba4e1
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/kyocera/rastertokpsl.nix
-@@ -0,0 +1,42 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, cups
-+}:
-+stdenv.mkDerivation {
-+  pname = "rastertokpsl";
-+  version = "2019-12-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "sv99";
-+    repo = "rastertokpsl-re";
-+    rev = "84dcb2bc0d9a6797eedcd56f2e603dde2fbbf290";
-+    hash = "sha256-qPBZ0qKnY14rTaNa6vjyVB8c0aaXDSewia4n1a6xoyg=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ cups ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    pushd ..
-+
-+    install -d "$out/bin"
-+    install -m 755 bin/rastertokpsl-re "$out/bin/rastertokpsl"
-+
-+    popd
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Reverse-engineered Kyocera KPSL CUPS filter for various GDI printers";
-+    homepage = "https://github.com/sv99/rastertokpsl-re";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.veehaitch ];
-+    platforms = platforms.linux;
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/209562
+base-commit: da3aa835878a53d5c598fc7b0e7016c65980f08c
