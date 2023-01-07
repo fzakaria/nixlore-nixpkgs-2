@@ -1,30 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rescrobbled: init at 0.4.0
-Date: Sat, 03 Dec 2022 08:12:29 +0000
-Message-ID: <153392.rc1038747830@nixpkgs.nixlore.dev>
-In-Reply-To: <153392.patch.bd33b3a467c2@nixpkgs.nixlore.dev>
-References: <153392@nixpkgs.nixlore.dev> <153392.patch.bd33b3a467c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unidecode.src: fix sha
+Date: Sat, 07 Jan 2023 02:59:57 +0000
+Message-ID: <153554.c1374360058@nixpkgs.nixlore.dev>
+In-Reply-To: <153554@nixpkgs.nixlore.dev>
+References: <153554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153392#discussion_r1038747830
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153554#issuecomment-1374360058
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/rescrobbled/default.nix b/pkgs/tools/audio/rescrobbled/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "InputUsername";
-> +    repo = "rescrobbled";
-> +    rev = "v${version}";
-> +    sha256 = "stz0mrXEFDGx+XLxMttb2XXR5n7cpw86USZQiUaagSw=";
-> +  };
-> +
-> +  cargoSha256 = "IxlhLIIHvEFBd+PghLsRq4PIxFwnHBJd0+79pxelzi4=";
-
-nit
-```suggestion
-  cargoHash = "IxlhLIIHvEFBd+PghLsRq4PIxFwnHBJd0+79pxelzi4=";
-```
+fixed in d07a5a33496d00d3e432c0b05c74d0dc781b9110
