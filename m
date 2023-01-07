@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sound often muted on gnome+pipewire
-Date: Sat, 07 Jan 2023 10:47:30 +0000
-Message-ID: <209155.c1374436610@nixpkgs.nixlore.dev>
-In-Reply-To: <209155@nixpkgs.nixlore.dev>
-References: <209155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [nixos 22.11] mediawiki: 1.38.4 -> 1.38.5
+Date: Sat, 07 Jan 2023 10:49:45 +0000
+Message-ID: <209407.c1374436892@nixpkgs.nixlore.dev>
+In-Reply-To: <209407@nixpkgs.nixlore.dev>
+References: <209407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209155#issuecomment-1374436610
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209407#issuecomment-1374436892
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debugging it a bit more, I noticed that restarting the wireplumber service fixes the issue
+Done in #209382
