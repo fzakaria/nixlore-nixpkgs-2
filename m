@@ -1,30 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "davidwilemski" <davidwilemski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mastodon: remove duplicated shebang
-Date: Sat, 07 Jan 2023 17:07:09 +0000
-Message-ID: <209515.patch.3071db258bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <209515@nixpkgs.nixlore.dev>
-References: <209515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pynvml: Add patch for finding libnvidia-ml.so.1 on NixOS
+Date: Sat, 07 Jan 2023 17:07:10 +0000
+Message-ID: <209505.rc1064025581@nixpkgs.nixlore.dev>
+In-Reply-To: <209505.rc1064019186@nixpkgs.nixlore.dev>
+References: <209505@nixpkgs.nixlore.dev> <209505.rc1064019186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209515/commits/3071db258bf92a0630482907ecbf877b0faa29ab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209505#discussion_r1064025581
+X-GitHub-Login: davidwilemski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mastodon.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch b/pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch
+> @@ -0,0 +1,17 @@
+> [...]
+> +                     else:
+> +                         # assume linux
+> +-                        nvmlLib = CDLL("libnvidia-ml.so.1")
+> ++                        try:
+> ++                            nvmlLib = CDLL("libnvidia-ml.so.1")
+> ++                        except OSError:
+> ++                            # assume NixOS
+> ++                            nvmlLib = CDLL("/run/opengl-driver/lib/libnvidia-ml.so.1")
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index b6e2309555f2..cc30896c80bd 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -95,7 +95,6 @@ let
-     ) env))));
- 
-   mastodonTootctl = pkgs.writeShellScriptBin "mastodon-tootctl" ''
--    #! ${pkgs.runtimeShell}
-     set -a
-     export RAILS_ROOT="${cfg.package}"
-     source "${envFile}"
+🤦 I had that change made but didn't stage it for commit.
