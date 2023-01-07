@@ -1,36 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SharkLava" <SharkLava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediawiki: 1.38.4 -> 1.38.5
-Date: Sat, 07 Jan 2023 03:10:41 +0000
-Message-ID: <209407.patch.672a5afc5ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <209407@nixpkgs.nixlore.dev>
-References: <209407@nixpkgs.nixlore.dev>
+Subject: Lutris doesn't use Nvidia GPU in dual graphics laptop
+Date: Sat, 07 Jan 2023 03:12:45 +0000
+Message-ID: <209408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209407/commits/672a5afc5ad016f14e14abfc600475622cdd7635
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209408
+X-GitHub-Login: SharkLava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Lutris does not use the discrete GPU on my laptop even if I run it with `nvidia-offload`, it instead uses my integrated AMD graphics. Adding `nvidia-offload` to the Command Prefix in the game configuration doesn't help either.
 
-diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
-index 1e0fe00c4974..81f461cb1026 100644
---- a/pkgs/servers/web-apps/mediawiki/default.nix
-+++ b/pkgs/servers/web-apps/mediawiki/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.38.4";
-+  version = "1.38.5";
- 
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    sha256 = "sha256-0rOjLUKkHrZYOPwwh4MH99YzA8NKfoYkEQVag7UCtJc=";
-+    sha256 = "sha256-YPxh/OzDP/Xaj7aokqtfCCr6yuI07LFj81RzMa+hGSM=";
-   };
- 
-   postPatch = ''
+### Steps To Reproduce
+1. Install lutris
+2. Run it from the terminal using `nvidia-offload lutris`
+3. Run a game
+
+### Expected behavior
+`nvidia-smi` should show GPU usage by the game however that is not the case.
+
+### Additional context
+`nvidia-offload` seems to work with other applications but it doesn't behave as expected with lutris or any games launched from it.
+I should also mention that I am quite new to the Nix ecosystem so I might be missing something very obvious.
+### Notify maintainers
+@Madouura 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.2, NixOS, 22.11 (Raccoon), 22.11.1421.e9ade2c8240`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - channels(shark): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209408
