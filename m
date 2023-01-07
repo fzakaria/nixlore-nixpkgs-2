@@ -1,29 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fix desktop file and icon for variants
-Date: Sat, 07 Jan 2023 16:45:16 +0000
-Message-ID: <208315.rc1064023445@nixpkgs.nixlore.dev>
-In-Reply-To: <208315.patch.645253e62fdc@nixpkgs.nixlore.dev>
-References: <208315@nixpkgs.nixlore.dev> <208315.patch.645253e62fdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio_1: fix output references
+Date: Sat, 07 Jan 2023 17:42:02 +0000
+Message-ID: <208429.rc1064028903@nixpkgs.nixlore.dev>
+In-Reply-To: <208429.rc1061587825@nixpkgs.nixlore.dev>
+References: <208429@nixpkgs.nixlore.dev> <208429.rc1061587825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208315#discussion_r1064023445
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208429#discussion_r1064028903
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -166,10 +166,10 @@ let
+> diff --git a/pkgs/development/libraries/opencolorio/1.x.nix b/pkgs/development/libraries/opencolorio/1.x.nix
+> @@ -33,7 +33,12 @@ stdenv.mkDerivation rec {
 > [...]
->        desktopItem = makeDesktopItem ({
-> -        name = applicationName;
-> -        exec = "${launcherName} %U";
-> +        name = launcherName;
-> +        exec = "${launcherName} --name ${wmClass} %U";
->          inherit icon;
-> -        desktopName = "${desktopName}${nameSuffix}";
-> +        desktopName = "${desktopName}";
+>    postInstall = ''
+> -    mkdir -p $bin/bin; mv $out/bin $bin/
+> +    moveToOutput bin "$bin"
+> +    moveToOutput cmake "$dev"
+> +    moveToOutput OpenColorIOConfig.cmake "$dev"
+> +
+> +    substituteInPlace "$dev/cmake/OpenColorIO-release.cmake" \
+> +      --replace "$out/bin" "$bin/bin"
 
-```suggestion
-        inherit desktopName;
-```
+:shrug:
