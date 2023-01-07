@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.12.37 -> 1.13.1
-Date: Sat, 07 Jan 2023 09:55:53 +0000
-Message-ID: <207740.merged.1673085353@nixpkgs.nixlore.dev>
-In-Reply-To: <207740@nixpkgs.nixlore.dev>
-References: <207740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.11] python3Packages.torch, torch-bin: add patch for CVE-2022-45907
+Date: Sat, 07 Jan 2023 10:27:03 +0000
+Message-ID: <207621.rc1063987133@nixpkgs.nixlore.dev>
+In-Reply-To: <207621.patch.fdf125db2a6d@nixpkgs.nixlore.dev>
+References: <207621@nixpkgs.nixlore.dev> <207621.patch.fdf125db2a6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207740
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207621#discussion_r1063987133
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd08c5186af2837cae1301fe0e2d21c32afebd1c.
+> diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+> @@ -33,9 +36,42 @@ in buildPythonPackage {
+> [...]
+> +      # python file provided as source in the wheel, so
+> +      # we can patch it despite this nominally being a
+> +      # binary package
+> +      includes = [ "torch/jit/annotations.py" ];
+> +      sha256 = "sha256-KpLeuyF06hSeFeTncoYStIWsB8qv1b1X/ntPR59Xr1g=";
+> +    })
+> +  ];
+> +  # extract wheel, run normal patch phase, repack wheel.
+
+Nice trick
