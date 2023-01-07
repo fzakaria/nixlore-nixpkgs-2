@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediaelch: switch from qt5 to qt6
-Date: Fri, 06 Jan 2023 15:58:28 +0000
-Message-ID: <202042.c1373831848@nixpkgs.nixlore.dev>
-In-Reply-To: <202042@nixpkgs.nixlore.dev>
-References: <202042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains: update IDEs to latest release
+Date: Sat, 07 Jan 2023 08:58:40 +0000
+Message-ID: <201931.c1374419924@nixpkgs.nixlore.dev>
+In-Reply-To: <201931@nixpkgs.nixlore.dev>
+References: <201931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202042#issuecomment-1373831848
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201931#issuecomment-1374419924
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Qt6 applications do not look great under KDE.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We should have added a short comment with that information otherwise the next person is suggesting to remove it.
-
-But according to the next comment they look the same. So we can remove the qt5 version.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/781
