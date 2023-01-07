@@ -1,22 +1,21 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "wsx-udscbt" <wsx-udscbt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zoneminder, nixos/zoneminder: 1.36.28 -> 1.36.31, fix issues relating to upgrade
-Date: Sat, 07 Jan 2023 17:07:24 +0000
-Message-ID: <199729.c1374541493@nixpkgs.nixlore.dev>
-In-Reply-To: <199729@nixpkgs.nixlore.dev>
-References: <199729@nixpkgs.nixlore.dev>
+Subject: Re: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
+Date: Sat, 07 Jan 2023 22:29:59 +0000
+Message-ID: <199563.c1374636238@nixpkgs.nixlore.dev>
+In-Reply-To: <199563@nixpkgs.nixlore.dev>
+References: <199563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729#issuecomment-1374541493
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1374636238
+X-GitHub-Login: wsx-udscbt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the moment the resulting binary seems to be missing a runpath for libmariadb?
+Hi, I just turned every components in https://github.com/pop-os/cosmic-epoch into flakes (see for example https://github.com/pop-os/cosmic-comp/pull/53) and hopefully this can be a first step in integrating the new COSMIC environment.
+Currently all the components are Rust projects and hence I use `crane` in the flakes to package them.
+I'm not sure if this adheres to the Rust packaging practices in `nixpkgs`, but maybe can be used as a starting point.
+Also, much more work needs to be done on combining all the packaged components and nicely integrating the entire COSMIC environment into NixOS (a NixOS module or home-manager module?)
 
-```
-$ ldd /nix/store/7404x3bgi3ig6vs8y06pmsgg6ph2cjjl-zoneminder-1.36.32/bin/zmc | grep 'not found'
-        libmariadb.so.3 => not found
-```
-
-And this seems to happen when I upgrade my machine to 22.11. Looking into this issue...
+I am pretty new to all of those, and it would be great if someone more experienced can help with this effort.
+Thank you!
