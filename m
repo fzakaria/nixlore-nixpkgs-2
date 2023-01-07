@@ -1,17 +1,29 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: perl: warning: Setting locale failed after migration to nixos-22.11 channel
-Date: Sat, 07 Jan 2023 13:08:36 +0000
-Message-ID: <208080.c1374476191@nixpkgs.nixlore.dev>
-In-Reply-To: <208080@nixpkgs.nixlore.dev>
-References: <208080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix desktop file and icon for variants
+Date: Sat, 07 Jan 2023 16:45:16 +0000
+Message-ID: <208315.rc1064023445@nixpkgs.nixlore.dev>
+In-Reply-To: <208315.patch.645253e62fdc@nixpkgs.nixlore.dev>
+References: <208315@nixpkgs.nixlore.dev> <208315.patch.645253e62fdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208080#issuecomment-1374476191
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208315#discussion_r1064023445
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you reopen this? This is IMO a breaking bug in the 22.11 release, and the entry in the release notes really isn't anywhere near clear enough about the potential for breakage.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -166,10 +166,10 @@ let
+> [...]
+>        desktopItem = makeDesktopItem ({
+> -        name = applicationName;
+> -        exec = "${launcherName} %U";
+> +        name = launcherName;
+> +        exec = "${launcherName} --name ${wmClass} %U";
+>          inherit icon;
+> -        desktopName = "${desktopName}${nameSuffix}";
+> +        desktopName = "${desktopName}";
 
-Edit: In my case, manually adding the relevant locales to supportedLocales did not fix it. I had to add the "all" entry instead.
+```suggestion
+        inherit desktopName;
+```
