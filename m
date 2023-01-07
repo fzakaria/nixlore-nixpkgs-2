@@ -1,21 +1,15 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mayavi: 4.8.0 -> 4.8.1, add darwin support
-Date: Sat, 07 Jan 2023 06:24:01 +0000
-Message-ID: <208223.r1239612041@nixpkgs.nixlore.dev>
-In-Reply-To: <208223@nixpkgs.nixlore.dev>
-References: <208223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: Generate egg-info
+Date: Sat, 07 Jan 2023 06:42:56 +0000
+Message-ID: <208522.c1374393288@nixpkgs.nixlore.dev>
+In-Reply-To: <208522@nixpkgs.nixlore.dev>
+References: <208522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208223#pullrequestreview-1239612041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208522#issuecomment-1374393288
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM and nixos-review happy on x64-NixOS.
-
-Thanks!
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+@ofborg build python310Packages.mayavi
