@@ -1,40 +1,110 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.sqlalchemy-continuum: add changelog
-Date: Sat, 07 Jan 2023 09:23:51 +0000
-Message-ID: <209437.patch.65ea52793a8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.sqlalchemy-continuum: normalize pname
+Date: Sat, 07 Jan 2023 09:23:52 +0000
+Message-ID: <209437.patch.3b898e7270df@nixpkgs.nixlore.dev>
 In-Reply-To: <209437@nixpkgs.nixlore.dev>
 References: <209437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209437/commits/65ea52793a8f0afde364f64f321a0e343229cb11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209437/commits/3b898e7270dfd75c434d85f713e533ebebd8330a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- move to optional-dependencies
 ---
- .../python-modules/sqlalchemy-continuum/default.nix           | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../sqlalchemy-continuum/default.nix          | 54 ++++++++++++++-----
+ 1 file changed, 42 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-index 1d7191a1828f..2fe47baf4fe1 100644
+index 2fe47baf4fe1..4338763d65dd 100644
 --- a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
 +++ b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -1,22 +1,29 @@
+ { lib
+-, fetchPypi
+ , buildPythonPackage
++, fetchPypi
+ , flask
+ , flask-login
+ , flask-sqlalchemy
+ , flexmock
++, psycopg2
++, pymysql
+ , pytestCheckHook
++, pythonOlder
+ , sqlalchemy
+-, sqlalchemy-utils
+ , sqlalchemy-i18n
++, sqlalchemy-utils
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "SQLAlchemy-Continuum";
++  pname = "sqlalchemy-continuum";
+   version = "1.3.14";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1+k/lx6R8tW9gM3M2kqaVEwpmx8cMhDXeqCjyd8O2hM=";
-+    hash = "sha256-1+k/lx6R8tW9gM3M2kqaVEwpmx8cMhDXeqCjyd8O2hM=";
+-    inherit pname version;
++    pname = "SQLAlchemy-Continuum";
++    inherit version;
+     hash = "sha256-1+k/lx6R8tW9gM3M2kqaVEwpmx8cMhDXeqCjyd8O2hM=";
    };
  
-   propagatedBuildInputs = [
-@@ -40,6 +40,8 @@ buildPythonPackage rec {
+@@ -25,21 +32,44 @@ buildPythonPackage rec {
+     sqlalchemy-utils
+   ];
+ 
+-  # indicate tests that we don't have a database server at hand
+-  DB = "sqlite";
++  passthru.optional-dependencies = {
++    flask = [
++      flask
++    ];
++    flask-login = [
++      flask-login
++    ];
++    flask-sqlalchemy = [
++      flask-sqlalchemy
++    ];
++    flexmock = [
++      flexmock
++    ];
++    i18n = [
++      sqlalchemy-i18n
++    ];
++  };
+ 
+   checkInputs = [
++    psycopg2
++    pymysql
+     pytestCheckHook
+-    sqlalchemy-i18n
+-    flask
+-    flask-login
+-    flask-sqlalchemy
+-    flexmock
++  ] ++ passthru.optional-dependencies.flask
++  ++ passthru.optional-dependencies.flask-login
++  ++ passthru.optional-dependencies.flask-sqlalchemy
++  ++ passthru.optional-dependencies.flexmock
++  ++ passthru.optional-dependencies.i18n;
++
++  # indicate tests that we don't have a database server at hand
++  DB = "sqlite";
++
++  pythonImportsCheck = [
++    "sqlalchemy_continuum"
+   ];
+ 
    meta = with lib; {
-     homepage = "https://github.com/kvesteri/sqlalchemy-continuum/";
+-    homepage = "https://github.com/kvesteri/sqlalchemy-continuum/";
      description = "Versioning and auditing extension for SQLAlchemy";
-+    changelog = "https://github.com/kvesteri/sqlalchemy-continuum/blob/${version}/CHANGES.rst";
++    homepage = "https://github.com/kvesteri/sqlalchemy-continuum/";
+     changelog = "https://github.com/kvesteri/sqlalchemy-continuum/blob/${version}/CHANGES.rst";
      license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-   };
- }
+     maintainers = with maintainers; [ ];
