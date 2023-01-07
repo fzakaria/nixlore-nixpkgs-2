@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unzip: apply patch for CVE-2022-0529 and CVE-2022-0530
-Date: Sat, 07 Jan 2023 12:09:12 +0000
-Message-ID: <209367.c1374459846@nixpkgs.nixlore.dev>
-In-Reply-To: <209367@nixpkgs.nixlore.dev>
-References: <209367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [22.11] Unbreak python3Packages.sanic
+Date: Sat, 07 Jan 2023 12:10:17 +0000
+Message-ID: <209345.c1374460151@nixpkgs.nixlore.dev>
+In-Reply-To: <209345@nixpkgs.nixlore.dev>
+References: <209345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209367#issuecomment-1374459846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209345#issuecomment-1374460151
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+`nixpkgs-review` happy, aarch64-linux
