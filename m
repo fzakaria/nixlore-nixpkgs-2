@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gtk3: remove obsolete gobject-introspection from buildInputs
-Date: Sat, 07 Jan 2023 12:47:33 +0000
-Message-ID: <208945.merged.1673095653@nixpkgs.nixlore.dev>
-In-Reply-To: <208945@nixpkgs.nixlore.dev>
-References: <208945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
+Date: Sat, 07 Jan 2023 13:02:52 +0000
+Message-ID: <208964.rc1064001765@nixpkgs.nixlore.dev>
+In-Reply-To: <208964.patch.e2e55f8075c2@nixpkgs.nixlore.dev>
+References: <208964@nixpkgs.nixlore.dev> <208964.patch.e2e55f8075c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208945
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#discussion_r1064001765
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 80db805444703faba338db58a94bcd18a0479fef.
+> diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    npm run build
+> +
+> +    runHook postBuild
+> +  '';
+
+Isn't this the default?
