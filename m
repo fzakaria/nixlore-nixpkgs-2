@@ -1,43 +1,62 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: exec Finance::Quote helpers directly
-Date: Sat, 07 Jan 2023 17:58:26 +0000
-Message-ID: <209521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: exec Finance::Quote helpers directly
+Date: Sat, 07 Jan 2023 17:58:27 +0000
+Message-ID: <209521.patch.2b86dd96768d@nixpkgs.nixlore.dev>
+In-Reply-To: <209521@nixpkgs.nixlore.dev>
+References: <209521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209521/commits/2b86dd96768dee4c246006cdf67cfcc59e2a0a40
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Patch to exec the Finance::Quote helper scripts directly instead of through `perl`. Currently, these scripts are executed as `["perl" "-w" "$script"]`, but this fails as the scripts are wrapped with binaries.
-
-Fixes #176230
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209521
-base-commit: 716cab14032dde128e5ef08c3ba31066d7802e51
+ .../office/gnucash/0004-exec-fq-helpers.patch | 23 +++++++++++++++++++
+ pkgs/applications/office/gnucash/default.nix  |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/office/gnucash/0004-exec-fq-helpers.patch
+
+diff --git a/pkgs/applications/office/gnucash/0004-exec-fq-helpers.patch b/pkgs/applications/office/gnucash/0004-exec-fq-helpers.patch
+new file mode 100644
+index 000000000000..289822365490
+--- /dev/null
++++ b/pkgs/applications/office/gnucash/0004-exec-fq-helpers.patch
+@@ -0,0 +1,23 @@
++diff --git a/gnucash/price-quotes.scm b/gnucash/price-quotes.scm
++index 8e3ff255f..a6b805fa5 100644
++--- a/gnucash/price-quotes.scm
+++++ b/gnucash/price-quotes.scm
++@@ -44,7 +44,7 @@
++     (define (start-program)
++       (set! program
++         (gnc-spawn-process-async
++-         (list "perl" "-w" gnc:*finance-quote-check*) #t)))
+++         (list gnc:*finance-quote-check*) #t)))
++ 
++     (define (get-sources)
++       (when program
++@@ -119,7 +119,7 @@
++ 
++     (define (start-quoter)
++       (set! quoter
++-        (gnc-spawn-process-async (list "perl" "-w" gnc:*finance-quote-helper*) #t)))
+++        (gnc-spawn-process-async (list gnc:*finance-quote-helper*) #t)))
++ 
++     (define (get-quotes)
++       (when quoter
++
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index 9e5294c4b00d..700a94429964 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -72,6 +72,8 @@ stdenv.mkDerivation rec {
+     ./0002-disable-gnc-fq-update.patch
+     # this patch prevents the building of gnucash-valgrind
+     ./0003-remove-valgrind.patch
++    # this patch makes gnucash exec the Finance::Quote helpers directly
++    ./0004-exec-fq-helpers.patch
+   ];
+ 
+   # this needs to be an environment variable and not a cmake flag to suppress
