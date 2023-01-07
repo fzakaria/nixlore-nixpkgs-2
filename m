@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm*-ce: add meta.{sourceProvenance,mainProgram}
-Date: Sat, 07 Jan 2023 16:48:26 +0000
-Message-ID: <209492.merged.1673110106@nixpkgs.nixlore.dev>
-In-Reply-To: <209492@nixpkgs.nixlore.dev>
-References: <209492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
+Date: Sat, 07 Jan 2023 16:52:02 +0000
+Message-ID: <209506.rc1064024036@nixpkgs.nixlore.dev>
+In-Reply-To: <209506.rc1064019653@nixpkgs.nixlore.dev>
+References: <209506@nixpkgs.nixlore.dev> <209506.rc1064019653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209492
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#discussion_r1064024036
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcfc29ff5049478cb306be0ea39eb4f7da0b6e37.
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -208,7 +210,7 @@ in
+>          wants = [ "network.target" ];
+>          before = [ "network-online.target" ];
+>  
+> -        restartTriggers = [ exitHook ];
+> +        restartTriggers = optional (config.services.ntp.enable || config.services.openntpd.enable || config.services.chrony.enable || cfg.runHook != "") [ exitHook ];
+
+That's not what `restartTriggers` does.
