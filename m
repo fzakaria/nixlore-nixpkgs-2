@@ -1,31 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet 3.1 is EOL
-Date: Sat, 07 Jan 2023 00:32:47 +0000
-Message-ID: <202572.c1374306458@nixpkgs.nixlore.dev>
-In-Reply-To: <202572@nixpkgs.nixlore.dev>
-References: <202572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 0.7.1 -> 0.9.0
+Date: Sat, 07 Jan 2023 04:49:06 +0000
+Message-ID: <202559.r1239604908@nixpkgs.nixlore.dev>
+In-Reply-To: <202559@nixpkgs.nixlore.dev>
+References: <202559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202572#issuecomment-1374306458
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202559#pullrequestreview-1239604908
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking into pyls-mypy and pyls-black, both seem to be unmaintained (former having the most recent commit in 2020 and latter in 2021).
-> 
-> Don't know if we should put much hope in having them move over to the maintained LSP.
-> 
-> UPDATE: Both seem to depend on [palantir's language server](https://github.com/palantir/python-language-server) which is Python-only, not microsoft's.
+Changes requested.
 
-Lets replace them with their maintained forks
-
-- [`pyls-mypy`][1] with [`pylsp-mypy`][2]
-- [`pyls-black`][3] with [`python-lsp-black`][4]
-
-Then remove `python-language-server` as it's unmaintained, and won't have any dependencies on it anymore.
-
-[1]: https://github.com/tomv564/pyls-mypy
-[2]: https://github.com/python-lsp/pylsp-mypy
-[3]: https://github.com/rupert/pyls-black
-[4]: https://github.com/python-lsp/python-lsp-black
+@AlekSi Let me know if you want me to help you with changing the hashes as mentioned in the previous review.
