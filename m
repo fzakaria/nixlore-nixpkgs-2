@@ -1,17 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Fix cross compilation of derivations defined in NixOS via pkgs
-Date: Thu, 05 Jan 2023 14:01:50 +0000
-Message-ID: <190358.c1372251554@nixpkgs.nixlore.dev>
-In-Reply-To: <190358@nixpkgs.nixlore.dev>
-References: <190358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeezelite: add gpio support
+Date: Sat, 07 Jan 2023 04:28:57 +0000
+Message-ID: <190378.c1374374890@nixpkgs.nixlore.dev>
+In-Reply-To: <190378@nixpkgs.nixlore.dev>
+References: <190378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190358#issuecomment-1372251554
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190378#issuecomment-1374374890
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I see now, normally packages are obtained via `callPackage ({ hello, ... }: ...)` which takes care of the splicing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Is there a reason that `import nixpkgs { ... }` does not return the spliced packages by default? Does this affect performance?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1668
