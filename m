@@ -1,15 +1,17 @@
-From: "glensc" <glensc@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: remove darwin from supported platforms
-Date: Wed, 04 Jan 2023 22:27:26 +0000
-Message-ID: <196350.c1371501831@nixpkgs.nixlore.dev>
-In-Reply-To: <196350@nixpkgs.nixlore.dev>
-References: <196350@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Intune Portal
+Date: Sat, 07 Jan 2023 08:26:21 +0000
+Message-ID: <196237.c1374414886@nixpkgs.nixlore.dev>
+In-Reply-To: <196237@nixpkgs.nixlore.dev>
+References: <196237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196350#issuecomment-1371501831
-X-GitHub-Login: glensc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196237#issuecomment-1374414886
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream doesn't plan to support macos < 13. read the notes from the upstream issue link
+I am working on `microsoft-identity-broker` package and initial `intune` module, but currently stuck with dbus permissions when running the service.
+
+https://github.com/JamieMagee/nix-config/tree/intune
