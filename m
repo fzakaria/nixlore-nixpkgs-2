@@ -1,78 +1,47 @@
-From: "figsoda" <figsoda@pm.me>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pw-viz: 0.1.0 -> 0.2.0
-Date: Sat, 07 Jan 2023 23:21:39 +0000
-Message-ID: <209590.patch.b41cc7cfba20@nixpkgs.nixlore.dev>
-In-Reply-To: <209590@nixpkgs.nixlore.dev>
-References: <209590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] paperless-ngx: 1.10.2 -> 1.11.3
+Date: Sat, 07 Jan 2023 23:22:52 +0000
+Message-ID: <209591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209590/commits/b41cc7cfba205ba8aec7f75942ee30e73ed74527
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209591
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ax9d/pw-viz/compare/v0.1.0...v0.2.0
----
- pkgs/applications/misc/pw-viz/default.nix | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/pw-viz/default.nix b/pkgs/applications/misc/pw-viz/default.nix
-index f56993247553..a52fc08d9983 100644
---- a/pkgs/applications/misc/pw-viz/default.nix
-+++ b/pkgs/applications/misc/pw-viz/default.nix
-@@ -2,38 +2,49 @@
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
-+, expat
-+, fontconfig
-+, freetype
- , libGL
-+, libxkbcommon
- , pipewire
-+, wayland
- , xorg
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pw-viz";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "ax9d";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1d46m7w6rzzjpxc2fxwka9xbz49szbfrl63kxlv6kw4lknrladjn";
-+    sha256 = "sha256-lw4whdh8tNoS5XUlamQCq8f8z8K59uD90PSSo3skeyo=";
-   };
- 
--  cargoSha256 = "sha256-jx1mUP6ezpwUhmDD9tCJBhHCHU8fEMlB738yYfB1psc=";
-+  cargoSha256 = "sha256-XmvM5tr6ToYi0UrFnLju1wmp/0VEEP/O7T9Bx0YyFW4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-+    expat
-+    fontconfig
-+    freetype
-     libGL
-+    libxkbcommon
-     pipewire
-     rustPlatform.bindgenHook
-+    wayland
-     xorg.libX11
-     xorg.libXcursor
-     xorg.libXi
--    xorg.libxcb
-+    xorg.libXrandr
-   ];
- 
-   postFixup = ''
--    patchelf $out/bin/pw-viz --add-rpath ${lib.makeLibraryPath [ libGL xorg.libXrandr ]}
-+    patchelf $out/bin/pw-viz \
-+      --add-rpath ${lib.makeLibraryPath [ libGL libxkbcommon wayland ]}
-   '';
- 
-   meta = with lib; {
+paperless-ngx 1.11.0
+> Notable Changes
+> - Feature: frontend paperless mail
+> - Feature: Ability to consume mails and eml files
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v1.11.0
+
+Other changes seem to mostly consist of bug-fixes or minor improvements. See <https://github.com/paperless-ngx/paperless-ngx/releases> for a full list.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209591
+base-commit: cbde1fec469b3607c77bdf186e136346dfd14c71
