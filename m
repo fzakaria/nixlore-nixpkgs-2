@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.26.4 -> 5.26.5
-Date: Sat, 07 Jan 2023 16:46:10 +0000
-Message-ID: <209433.merged.1673109970@nixpkgs.nixlore.dev>
-In-Reply-To: <209433@nixpkgs.nixlore.dev>
-References: <209433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-dotnet-module: avoid `/run/user` for downloading packages
+Date: Sat, 07 Jan 2023 16:46:17 +0000
+Message-ID: <209357.c1374537577@nixpkgs.nixlore.dev>
+In-Reply-To: <209357@nixpkgs.nixlore.dev>
+References: <209357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209357#issuecomment-1374537577
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 505955711ae93ccc326a2ed0d9c55a9f7c42fe29.
+Done. Now `TMPDIR` is  unset when `TMPDIR == /run/user/*`.
+This should cover the most important use cases.
