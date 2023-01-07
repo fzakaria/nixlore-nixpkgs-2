@@ -1,23 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aarch64: enable rebootstrap, upgrade to gcc11
-Date: Sat, 07 Jan 2023 13:36:23 +0000
-Message-ID: <209462.c1374484257@nixpkgs.nixlore.dev>
-In-Reply-To: <209462@nixpkgs.nixlore.dev>
-References: <209462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uasm: 2.55 -> 2.56.2
+Date: Sat, 07 Jan 2023 13:37:59 +0000
+Message-ID: <209479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209462#issuecomment-1374484257
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209479
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The extra gcc build is because glibc can't do static linking. So the bootstrap busybox is built with musl, which gets its own build of gcc.
-> 
-> It's easy to avoid by copying the statically-linked `busybox` from the old bootstrap files to the new one. I am too tired to add this tonight, I will do it in the morning.
+###### Description of changes
 
-Heh, that will make it `notQuiteFreshBootstrapTools`.
+###### Things done
 
-Presence of `busybox` means that `busybox` update will trigger world rebuild on `aarch64` while previously it was mostly `nix` and it's reverse dependencies. `maintainers/scripts/rebuild-amount.sh` says it was affecting 134 packages.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It also might actually make pulling in patches as derivations slightly more significant: `curl` gets pulled in for the similar reason. Don't know if it's actually needed to be built if fixed output derivation is already present in local store. And it's not very important as `curl` update triggers large rebuilds anyway. But will make `curl` update tests more annoying on `aarch64-linux`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209479
+base-commit: c967528f857e428a033ae9218319f3d2cb738ed4
