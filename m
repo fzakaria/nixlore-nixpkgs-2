@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dokuwiki: Overhaul for structured settings
-Date: Fri, 06 Jan 2023 22:27:33 +0000
-Message-ID: <208299.c1374206268@nixpkgs.nixlore.dev>
-In-Reply-To: <208299@nixpkgs.nixlore.dev>
-References: <208299@nixpkgs.nixlore.dev>
+Subject: Re: StumpWM is outdated and broken
+Date: Sat, 07 Jan 2023 02:45:07 +0000
+Message-ID: <208198.c1374357658@nixpkgs.nixlore.dev>
+In-Reply-To: <208198@nixpkgs.nixlore.dev>
+References: <208198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208299#issuecomment-1374206268
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208198#issuecomment-1374357658
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could add yourself as a maintainer in a separate PR if you want :)
+https://github.com/NixOS/nixpkgs/pull/209405
