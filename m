@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift-im: drop
-Date: Sat, 07 Jan 2023 13:13:27 +0000
-Message-ID: <209369.merged.1673097207@nixpkgs.nixlore.dev>
-In-Reply-To: <209369@nixpkgs.nixlore.dev>
-References: <209369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tellico: 3.4.4 -> 3.4.5
+Date: Sat, 07 Jan 2023 13:16:03 +0000
+Message-ID: <209458.r1239669683@nixpkgs.nixlore.dev>
+In-Reply-To: <209458@nixpkgs.nixlore.dev>
+References: <209458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209369
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209458#pullrequestreview-1239669683
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d208ef596a0e980163fb72395f90a949cd8ca0b2.
+Approved.
+
+Reviewed-by: numkem <numkem@users.noreply.github.com>
