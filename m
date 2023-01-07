@@ -1,15 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/freshrss: fix permissions and add database test
-Date: Sat, 07 Jan 2023 18:13:30 +0000
-Message-ID: <209254.merged.1673115210@nixpkgs.nixlore.dev>
-In-Reply-To: <209254@nixpkgs.nixlore.dev>
-References: <209254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/freshrss: fix permissions and add database test
+Date: Sat, 07 Jan 2023 18:14:05 +0000
+Message-ID: <209526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209254
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209526
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4eb1b11bce6d3f0104b97585f7d275d13ec8843.
+Bot-based backport to `release-22.11`, triggered by a label in #209254.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209526
+base-commit: 9f11a2df77cb945c115ae2a65f53f38121597d73
