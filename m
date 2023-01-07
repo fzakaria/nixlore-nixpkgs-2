@@ -1,16 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.aiohue: 4.5.0 -> 4.6.1
-Date: Sat, 07 Jan 2023 22:59:02 +0000
-Message-ID: <209584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyls-black: remove
+Date: Sat, 07 Jan 2023 23:01:00 +0000
+Message-ID: <209585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209585
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
+
+Remove `pyls-black`
+
+[`pyls-black`](https://github.com/rupert/pyls-black) depends on the deprecated [`palantir/python-language-server`](https://github.com/palantir/python-language-server). nixpkgs doesn't package the `palantir` version, instead we package [`microsoft/python-language-server`](https://github.com/microsoft/python-language-server). I don't know if they are interchangable, but regardless, `pyls-mypy`, `palantir/python-language-server`, and `microsoft/python-language-server` are all deprecated.
+
+The replacement for `palantir/python-language-server` and `microsoft/python-language-server` is [`python-lsp-server`](https://github.com/python-lsp/python-lsp-server) which is [already in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/python-lsp-server/default.nix). The replacement for `pyls-mypy` is [`python-lsp-black`](https://github.com/python-lsp/python-lsp-black) and [is also already available in nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/python-lsp-black/default.nix)
+
+Related to #209582
 
 ###### Things done
 
@@ -35,5 +43,5 @@ Content-Transfer-Encoding: 8bit
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209584
-base-commit: cbf0e2e659bae13a30e7e54457bc97b86d5ecd6e
+GitHub: https://github.com/NixOS/nixpkgs/pull/209585
+base-commit: b1b9f482ed0788684290d5c5bf24bd2f67f293b8
