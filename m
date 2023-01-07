@@ -1,25 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nova-filters: migrate to scons; sconsPackages.scons_3_0_1: drop
-Date: Sat, 07 Jan 2023 12:53:49 +0000
-Message-ID: <209470.rc1064000878@nixpkgs.nixlore.dev>
-In-Reply-To: <209470.patch.e8908bccf1db@nixpkgs.nixlore.dev>
-References: <209470@nixpkgs.nixlore.dev> <209470.patch.e8908bccf1db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma: 5.26.4 -> 5.26.5
+Date: Sat, 07 Jan 2023 12:58:29 +0000
+Message-ID: <209433.r1239668241@nixpkgs.nixlore.dev>
+In-Reply-To: <209433@nixpkgs.nixlore.dev>
+References: <209433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209470#discussion_r1064000878
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209433#pullrequestreview-1239668241
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-> @@ -5,10 +5,6 @@ let
->      python = python3;
->    };
->  in {
-> -  scons_3_0_1 = (mkScons {
-> -    version = "3.0.1";
-> -    sha256 = "0wzid419mlwqw9llrg8gsx4nkzhqy16m4m40r0xnh6cwscw5wir4";
-> -  }).override { python = python2; };
+Approved.
 
-Removing without throwing or adding an alias, because the package was not exposed in `all-packages.nix`.
+Reviewed-by: drupol <drupol@users.noreply.github.com>
