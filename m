@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphviz: 7.0.2 -> 7.1.0
-Date: Sat, 07 Jan 2023 11:36:51 +0000
-Message-ID: <209461.patch.c70c35601a43@nixpkgs.nixlore.dev>
-In-Reply-To: <209461@nixpkgs.nixlore.dev>
-References: <209461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asyauth: 0.0.9 -> 0.0.10
+Date: Sat, 07 Jan 2023 11:37:05 +0000
+Message-ID: <209460.c1374450698@nixpkgs.nixlore.dev>
+In-Reply-To: <209460@nixpkgs.nixlore.dev>
+References: <209460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209461/commits/c70c35601a4396959bbef428dfcb703555f5a4ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209460#issuecomment-1374450698
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graphviz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 209460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/graphviz/default.nix b/pkgs/tools/graphics/graphviz/default.nix
-index 98d2c63d1bfd..ee7350fbc9db 100644
---- a/pkgs/tools/graphics/graphviz/default.nix
-+++ b/pkgs/tools/graphics/graphviz/default.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "graphviz";
--  version = "7.0.2";
-+  version = "7.1.0";
- 
-   src = fetchFromGitLab {
-     owner = "graphviz";
-     repo = "graphviz";
-     rev = version;
--    hash = "sha256-iCpIKTGXZ1R3mbpbwv5ztdtjY7p9/NsJlA6u5lfpgdY=";
-+    hash = "sha256-y91YiBJT45slK266UGfow7MFdrdMXZQm3FYBWs1YuuE=";
-   };
- 
-   nativeBuildInputs = [
+  11 packages built:
+
+- crackmapexec
+- python310Packages.aiosmb
+- python310Packages.asyauth
+- python310Packages.lsassy
+- python310Packages.msldap
+- python310Packages.pypykatz
+- python39Packages.aiosmb
+- python39Packages.asyauth
+- python39Packages.lsassy
+- python39Packages.msldap
+- python39Packages.pypykatz
