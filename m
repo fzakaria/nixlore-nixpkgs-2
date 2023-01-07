@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_openafs:_1.8.8.1_=E2=86=92_1.8.9?=
-Date: Sat, 07 Jan 2023 19:47:43 +0000
-Message-ID: <206653.rc1064040182@nixpkgs.nixlore.dev>
-In-Reply-To: <206653.rc1057346304@nixpkgs.nixlore.dev>
-References: <206653@nixpkgs.nixlore.dev> <206653.rc1057346304@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jan 2023 19:48:11 +0000
+Message-ID: <206653.merged.1673120891@nixpkgs.nixlore.dev>
+In-Reply-To: <206653@nixpkgs.nixlore.dev>
+References: <206653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206653#discussion_r1064040182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206653
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-> @@ -37,63 +37,7 @@ stdenv.mkDerivation {
-> [...]
-> -    })
-> -    # Use autoconf-archive m4 from src/external
-> -    (fetchBase64Patch {
-> -      url = "https://gerrit.openafs.org/changes/14944/revisions/ea2a0e128d71802f61b8da2e44de3c6325c5f328/patch";
-> -      hash = "sha256-PAUk/MXL5p8xwhn40/UGmo3UIhvl1PB2FwgqhmqsjJ4=";
-> -    })
-> -    # cf: Use common macro to test compiler flags
-> -    (fetchpatch {
-
-missed that, sorry
+Merged into master as 532ad194aab209855b2b73c4d41a3f4f08278dab.
