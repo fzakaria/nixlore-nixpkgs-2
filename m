@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime-merge-dev: 2078 -> 2081
-Date: Sat, 07 Jan 2023 16:05:56 +0000
-Message-ID: <209508.patch.c6313c6a0827@nixpkgs.nixlore.dev>
-In-Reply-To: <209508@nixpkgs.nixlore.dev>
-References: <209508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
+Date: Sat, 07 Jan 2023 16:07:49 +0000
+Message-ID: <209506.rc1064019884@nixpkgs.nixlore.dev>
+In-Reply-To: <209506.rc1064019653@nixpkgs.nixlore.dev>
+References: <209506@nixpkgs.nixlore.dev> <209506.rc1064019653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209508/commits/c6313c6a082749f70f5eb83c026960ce8abe25c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#discussion_r1064019884
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/sublime-merge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+> @@ -208,7 +210,7 @@ in
+>          wants = [ "network.target" ];
+>          before = [ "network-online.target" ];
+>  
+> -        restartTriggers = [ exitHook ];
+> +        restartTriggers = optional (config.services.ntp.enable || config.services.openntpd.enable || config.services.chrony.enable || cfg.runHook != "") [ exitHook ];
 
-diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index 87ad6a287667..ceee5d6b4886 100644
---- a/pkgs/applications/version-management/sublime-merge/default.nix
-+++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -9,8 +9,8 @@ in {
-   } {};
- 
-   sublime-merge-dev = common {
--    buildVersion = "2078";
--    x64sha256 = "33oJOnsOUr9W+OGMetafaGtXUa+CHxxLjmtDoZliw0k=";
-+    buildVersion = "2081";
-+    x64sha256 = "QzJP25KxczmrR5PZ9ujRSM3V+TrKqiH82plo1bTv48s=";
-     dev = true;
-   } {};
- }
+In this case an empty file will be executed
