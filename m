@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "thecodrr" <thecodrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] leiningen: 2.9.10 -> 2.10.0
-Date: Sat, 07 Jan 2023 14:15:02 +0000
-Message-ID: <209489.c1374495199@nixpkgs.nixlore.dev>
-In-Reply-To: <209489@nixpkgs.nixlore.dev>
-References: <209489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: init at 2.5.7
+Date: Sat, 07 Jan 2023 14:17:12 +0000
+Message-ID: <209203.c1374495777@nixpkgs.nixlore.dev>
+In-Reply-To: <209203@nixpkgs.nixlore.dev>
+References: <209203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209489#issuecomment-1374495199
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#issuecomment-1374495777
+X-GitHub-Login: thecodrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @ericdallo @jlesquembre.
+@j0lol 
+
+https://github.com/streetwriters/notesnook/blob/c0bc7866693a8f20eea20fbc9f87a2945c77b648/apps/web/package-lock.json#L26058
+
+https://github.com/streetwriters/notesnook/blob/c0bc7866693a8f20eea20fbc9f87a2945c77b648/apps/web/package-lock.json#L12209
