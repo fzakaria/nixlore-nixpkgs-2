@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 6.0.2 -> 6.1.2
-Date: Sat, 07 Jan 2023 15:49:46 +0000
-Message-ID: <207372.merged.1673106586@nixpkgs.nixlore.dev>
-In-Reply-To: <207372@nixpkgs.nixlore.dev>
-References: <207372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
+Date: Sat, 07 Jan 2023 18:40:40 +0000
+Message-ID: <207135.c1374569829@nixpkgs.nixlore.dev>
+In-Reply-To: <207135@nixpkgs.nixlore.dev>
+References: <207135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207372
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#issuecomment-1374569829
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95e04f77cf1af722f0b23926d0dcde22dee94c95.
+Thanks for the additional context. That probably explains why we haven't seen this issue on other architectures.
