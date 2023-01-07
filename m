@@ -1,140 +1,139 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] gcc: add common/checksum.nix
-Date: Sat, 07 Jan 2023 11:27:10 +0000
-Message-ID: <209459.patch.dbf00e64d3db@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] pkgs/test/stdenv/default.nix: add gcc-stageCompare
+Date: Sat, 07 Jan 2023 11:27:11 +0000
+Message-ID: <209459.patch.b22d0d43f3af@nixpkgs.nixlore.dev>
 In-Reply-To: <209459@nixpkgs.nixlore.dev>
 References: <209459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209459/commits/dbf00e64d3dbbbae486368fb7b00aca2750f5b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209459/commits/b22d0d43f3af18e8d9fff99e40a67d73c739dcb9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds `gcc/common/checksum.nix`, which contains code
-common to both gcc11 and gcc12, implementing the `enableChecksum`
-feature.
+This commit adds a derivation `gcc-stageCompare` to
+`pkgs/test/stdenv/default.nix`.
 
-When gcc's built-in bootstrap (`--enable-bootstrap`) is used, gcc
-compiles itself three times and compares a hash of the unlinked `.o`
-files from the second and third compilation.  The
-`enableChecksum=true` parameter performs the same comparison as part
-of the `postInstall` phase.
+It is important to always build this derivation whenever building
+`stdenv`!  Because we are using a Nix-driven bootstrap instead of
+gcc's built-in `--enable-bootstrap`, the `gcc` derivation no longer
+performs the post-self-compilation sanity check.  You must build
+this derivation in order to perform that sanity check.
 
-Notably, `enableChecksum=true` can be used with `enableBootstrap=false`.
+The major benefit of this new approach is that the sanity check
+(which involves a third compilation of gcc) can be performed
+*concurrently* with all packages that depend on `stdenv`, rather
+than serially.  Since `stdenv` has very little derivation-level
+parallelism it cannot take advantage of more than one or perhaps two
+builders.  If you have three or more builders this commit will
+reduce the time-to-rebuild-stdenv by around 20% (one of three gcc
+rebuilds is removed from the critical path, and stdenv's build time
+is dominated by roughly 3*gcc + 1*binutils + 1*bison-test-suite).
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/compilers/gcc/11/default.nix |  3 ++
- pkgs/development/compilers/gcc/12/default.nix |  4 ++
- .../compilers/gcc/common/checksum.nix         | 39 +++++++++++++++++++
- pkgs/stdenv/linux/default.nix                 |  2 -
- 4 files changed, 46 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/compilers/gcc/common/checksum.nix
+ nixos/release-small.nix                       |  4 ++-
+ .../compilers/gcc/common/checksum.nix         |  1 +
+ pkgs/test/stdenv/gcc-stageCompare.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/release-small.nix              |  2 +-
+ 5 files changed, 39 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/test/stdenv/gcc-stageCompare.nix
 
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index b003a1c30fd9..323e68e8691a 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -28,6 +28,8 @@
- , buildPackages
- , libxcrypt
- , disableGdbPlugin ? !enablePlugin
-+, nukeReferences
-+, callPackage
- }:
+diff --git a/nixos/release-small.nix b/nixos/release-small.nix
+index 7be300bbcf3b..7659d61709ac 100644
+--- a/nixos/release-small.nix
++++ b/nixos/release-small.nix
+@@ -81,7 +81,8 @@ in rec {
+       stdenv
+       subversion
+       tarball
+-      vim;
++      vim
++      tests-stdenv-gcc-stageCompare;
+   };
  
- # Make sure we get GNU sed.
-@@ -312,4 +314,5 @@ lib.pipe (stdenv.mkDerivation ({
- ))
- [
-   (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
-+  (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index 5c622593c244..d782eedcbea8 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -29,6 +29,8 @@
- , buildPackages
- , libxcrypt
- , disableGdbPlugin ? !enablePlugin
-+, nukeReferences
-+, callPackage
- }:
- 
- # Make sure we get GNU sed.
-@@ -177,6 +179,7 @@ let majorVersion = "12";
-         mpfr
-         name
-         noSysDirs
-+        nukeReferences
-         patchelf
-         perl
-         profiledCompiler
-@@ -347,5 +350,6 @@ lib.pipe (stdenv.mkDerivation ({
- ))
- [
-   (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
-+  (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
- 
+   tested = let
+@@ -131,6 +132,7 @@ in rec {
+         "nixos.tests.proxy"
+         "nixos.tests.simple"
+         "nixpkgs.jdk"
++        "nixpkgs.tests-stdenv-gcc-stageCompare"
+       ])
+     ];
+   };
 diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
-new file mode 100644
-index 000000000000..5251f40105c6
---- /dev/null
+index 5251f40105c6..b3e387b107ba 100644
+--- a/pkgs/development/compilers/gcc/common/checksum.nix
 +++ b/pkgs/development/compilers/gcc/common/checksum.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, stdenv
-+, nukeReferences
-+, langC
-+, langCC
+@@ -3,6 +3,7 @@
+ , nukeReferences
+ , langC
+ , langCC
++, runtimeShell
+ }:
+ 
+ let
+diff --git a/pkgs/test/stdenv/gcc-stageCompare.nix b/pkgs/test/stdenv/gcc-stageCompare.nix
+new file mode 100644
+index 000000000000..e5c2ed5921b3
+--- /dev/null
++++ b/pkgs/test/stdenv/gcc-stageCompare.nix
+@@ -0,0 +1,32 @@
++# This test *must* be run prior to releasing any build of either stdenv or the
++# gcc that it exports!  This check should also be part of CI for any PR that
++# causes a rebuild of `stdenv.cc`.
++#
++# When we used gcc's internal bootstrap it did this check as part of (and
++# serially with) the gcc derivation.  Now that we bootstrap externally this
++# check can be done in parallel with any/all of stdenv's referrers.  But we
++# must remember to do the check.
++#
++
++{ stdenv
++, pkgs
++, lib
 +}:
 +
-+let
-+  enableChecksum = (with stdenv; buildPlatform == hostPlatform && hostPlatform == targetPlatform) && langC && langCC;
-+in
-+(pkg: pkg.overrideAttrs (previousAttrs: lib.optionalAttrs enableChecksum {
-+  outputs = previousAttrs.outputs ++ lib.optionals enableChecksum [ "checksum" ];
-+  # This is a separate phase because gcc assembles its phase scripts
-+  # in bash instead of nix (we should fix that).
-+  preFixupPhases = (previousAttrs.preFixupPhases or []) ++ [ "postInstallSaveChecksumPhase" ];
-+  #
-+  # gcc uses an auxiliary utility `genchecksum` to md5-hash (most of) its
-+  # `.o` and `.a` files prior to linking (in case the linker is
-+  # nondeterministic).  Since we want to compare across gccs built from two
-+  # separate derivations, we wrap `genchecksum` with a `nuke-references`
-+  # call.  We also stash copies of the inputs to `genchecksum` in
-+  # `$checksum/inputs/` -- this is extremely helpful for debugging since
-+  # it's hard to get Nix to not delete the $NIX_BUILD_TOP of a successful
-+  # build.
-+  #
-+  postInstallSaveChecksumPhase = ''
-+    mv gcc/build/genchecksum gcc/build/.genchecksum-wrapped
-+    cat > gcc/build/genchecksum <<\EOF
-+    #!${runtimeShell}
-+    ${nukeReferences}/bin/nuke-refs $@
-+    for INPUT in "$@"; do install -Dt $INPUT $checksum/inputs/; done
-+    exec build/.genchecksum-wrapped $@
-+    EOF
-+    chmod +x gcc/build/genchecksum
-+    rm gcc/*-checksum.*
-+    make -C gcc cc1-checksum.o cc1plus-checksum.o
-+    install -Dt $checksum/checksums/ gcc/cc*-checksum.o
-+  '';
-+}))
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index d48545335f5a..506ef9e4b2c9 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -331,8 +331,6 @@ in
-         gmp      = prev.gmp.override { cxx = false; };
-         gcc-unwrapped =
-           (prev.gcc-unwrapped.override (commonGccOverrides // {
--            enablePlugins = false;
++assert stdenv.cc.isGNU;
++with pkgs;
++# rebuild gcc using the "final" stdenv
++let gcc-stageCompare = (gcc-unwrapped.override {
++      reproducibleBuild = true;
++      profiledCompiler = false;
++      stdenv = overrideCC stdenv (wrapCCWith {
++        cc = stdenv.cc;
++      });
++    }).overrideAttrs(_: {
++      NIX_OUTPATH_USED_AS_RANDOM_SEED = stdenv.cc.cc.out;
++    });
++in (runCommand "gcc-stageCompare" {} ''
++  diff -sr ${pkgs.gcc-unwrapped.checksum}/checksums ${gcc-stageCompare.checksum}/checksums && touch $out
++'').overrideAttrs (a: {
++  meta = (a.meta or { }) // { platforms = lib.platforms.linux; };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43e63c611916..c5749c18f55c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33898,6 +33898,8 @@ with pkgs;
+ 
+   testssl = callPackage ../applications/networking/testssl { };
+ 
++  tests-stdenv-gcc-stageCompare = callPackage ../test/stdenv/gcc-stageCompare.nix { };
++
+   lavalauncher = callPackage ../applications/misc/lavalauncher { };
+ 
+   t-rec = callPackage ../misc/t-rec {
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 7bf4a234bb65..333e285cef0a 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -150,5 +150,5 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   xfsprogs = linux;
+   xkeyboard_config = linux;
+   zip = all;
 -
-             # The most logical name for this package would be something like
-             # "gcc-stage1".  Unfortunately "stage" is already reserved for the
-             # layers of stdenv, so using "stage" in the name of this package
++  tests-stdenv-gcc-stageCompare = all;
+ } ))
