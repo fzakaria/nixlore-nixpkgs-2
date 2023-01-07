@@ -1,105 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma: 5.26.4 -> 5.26.5
-Date: Sat, 07 Jan 2023 08:46:14 +0000
-Message-ID: <209433.c1374418070@nixpkgs.nixlore.dev>
-In-Reply-To: <209433@nixpkgs.nixlore.dev>
-References: <209433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: add darwin support
+Date: Sat, 07 Jan 2023 08:47:39 +0000
+Message-ID: <209434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209433#issuecomment-1374418070
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209434
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  87 packages built:
+Please merge #208752 instead!
 
-- digikam
-- goverlay
-- haruna
-- kde-rounded-corners
-- libsForQt5.applet-window-buttons
-- libsForQt5.aura-browser
-- libsForQt5.bismuth
-- libsForQt5.bluedevil
-- libsForQt5.breeze-grub
-- libsForQt5.breeze-gtk
-- libsForQt5.breeze-plymouth
-- libsForQt5.breeze-qt5
-- libsForQt5.buho
-- libsForQt5.clip
-- libsForQt5.communicator
-- libsForQt5.discover
-- libsForQt5.kactivitymanagerd
-- libsForQt5.kde-cli-tools
-- libsForQt5.kde-gtk-config
-- libsForQt5.kde2-decoration
-- libsForQt5.kdecoration
-- libsForQt5.kdenlive
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.kgamma5
-- libsForQt5.khotkeys
-- libsForQt5.kinfocenter
-- libsForQt5.kmenuedit
-- libsForQt5.kpipewire
-- libsForQt5.krohnkite
-- libsForQt5.kscreen
-- libsForQt5.kscreenlocker
-- libsForQt5.ksshaskpass
-- libsForQt5.ksystemstats
-- libsForQt5.kwallet-pam
-- libsForQt5.kwayland-integration
-- libsForQt5.kwin
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kwrited
-- libsForQt5.kzones
-- libsForQt5.layer-shell-qt
-- libsForQt5.libkscreen
-- libsForQt5.libksysguard
-- libsForQt5.lightly
-- libsForQt5.milou
-- libsForQt5.nota
-- libsForQt5.oxygen
-- libsForQt5.oxygen-sounds
-- libsForQt5.parachute
-- libsForQt5.pix
-- libsForQt5.plank-player
-- libsForQt5.plasma-bigscreen
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-disks
-- libsForQt5.plasma-integration
-- libsForQt5.plasma-mobile
-- libsForQt5.plasma-nano
-- libsForQt5.plasma-nm
-- libsForQt5.plasma-pa
-- libsForQt5.plasma-remotecontrollers
-- libsForQt5.plasma-sdk
-- libsForQt5.plasma-systemmonitor
-- libsForQt5.plasma-thunderbolt
-- libsForQt5.plasma-vault
-- libsForQt5.plasma-workspace
-- libsForQt5.plasma-workspace-wallpapers
-- libsForQt5.polkit-kde-agent
-- libsForQt5.powerdevil
-- libsForQt5.qqc2-breeze-style
-- libsForQt5.sddm-kcm
-- libsForQt5.shelf
-- libsForQt5.spectacle
-- libsForQt5.systemsettings
-- libsForQt5.vvave
-- libsForQt5.xdg-desktop-portal-kde
-- lightly-qt
-- lxqt.lxqt-config
-- material-kwin-decoration
-- maui-shell
-- plasma-applet-volumewin7mixer
-- sierra-breeze-enhanced
-- wacomtablet
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209434
+base-commit: d9603b6a0411cb4c9fb750792948bd72f94a9ce5
