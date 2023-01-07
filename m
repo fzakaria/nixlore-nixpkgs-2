@@ -1,18 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pkgsi686Linux.haskellPackages.tasty:_pull_missing_u?= =?utf-8?q?nbounded-delays_pa=E2=80=A6?=
-Date: Sat, 07 Jan 2023 19:11:05 +0000
-Message-ID: <209543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsi686Linux.haskellPackages.tasty: pull missing unbounded-delays package
+Date: Sat, 07 Jan 2023 19:11:06 +0000
+Message-ID: <209543.patch.6d724cfb0a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <209543@nixpkgs.nixlore.dev>
+References: <209543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209543/commits/6d724cfb0a2d5dbb5ef28bcac488d5e28b0c5b72
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ckage
-
-The package is needed by tasty on a sunset of architectures. Quoting upstream `.cabal` file:
+The package is needed by tasty on a subset of architectures. Quoting
+upstream `.cabal` file:
 
   if(!arch(x86_64) && !arch(aarch64))
     build-depends:
@@ -23,32 +24,32 @@ This fails the build on i686 (a wine depend via shellcheck):
     Setup: Encountered missing or private dependencies:
       unbounded-delays >=0.1
 
-The change pulls unbounded-delays unconditionally as it's a small depend.
+The change pulls unbounded-delays for mentioned targets.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: sternenseemann <sternenseemann@systemli.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209543
-base-commit: 5224a40d9265e0b2d674502ae80ffa2afe5348f2
+ .../development/haskell-modules/configuration-nix.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index f3ca49b18719..ea2c592ca75d 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -359,6 +359,17 @@ self: super: builtins.intersectAttrs super {
+     preCheck = ''export PATH="$PWD/dist/build/ghcide:$PATH"'';
+   }) super.ghcide;
+ 
++  # At least on 1.3.4 version on 32-bit architectures tasty requires
++  # unbounded-delays via .cabal file conditions.
++  tasty = overrideCabal (drv: {
++    libraryHaskellDepends =
++      (drv.libraryHaskellDepends or [])
++      ++ lib.optionals (!(pkgs.stdenv.hostPlatform.isAarch64
++                          || pkgs.stdenv.hostPlatform.isx86_64)) [
++        self.unbounded-delays
++      ];
++  }) super.tasty;
++
+   tasty-discover = overrideCabal (drv: {
+     # Depends on itself for testing
+     preBuild = ''
