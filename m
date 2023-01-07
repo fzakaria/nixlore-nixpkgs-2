@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "voidzero" <voidzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgsi686Linux.haskellPackages.tasty:_pull_missi?= =?utf-8?q?ng_unbounded-delays_pa=E2=80=A6?=
-Date: Sat, 07 Jan 2023 20:39:58 +0000
-Message-ID: <209543.c1374604967@nixpkgs.nixlore.dev>
-In-Reply-To: <209543@nixpkgs.nixlore.dev>
-References: <209543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: add bat.vim syntax highlighting colorscheme
+Date: Sat, 07 Jan 2023 20:54:41 +0000
+Message-ID: <209535.c1374609179@nixpkgs.nixlore.dev>
+In-Reply-To: <209535@nixpkgs.nixlore.dev>
+References: <209535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209543#issuecomment-1374604967
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209535#issuecomment-1374609179
+X-GitHub-Login: voidzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase on haskell-updates.
-
-Done.
+@figsoda tyvm. Can this also be added to 22.11?
