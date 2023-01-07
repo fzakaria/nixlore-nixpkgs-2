@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] haskellPackages: update stackage and hackage
-Date: Sat, 07 Jan 2023 16:47:22 +0000
-Message-ID: <209112.c1374537743@nixpkgs.nixlore.dev>
-In-Reply-To: <209112@nixpkgs.nixlore.dev>
-References: <209112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm*-ce: add meta.{sourceProvenance,mainProgram}
+Date: Sat, 07 Jan 2023 16:48:26 +0000
+Message-ID: <209492.merged.1673110106@nixpkgs.nixlore.dev>
+In-Reply-To: <209492@nixpkgs.nixlore.dev>
+References: <209492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209112#issuecomment-1374537743
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209492
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like the last broken build is [ghcjs on darwin](https://hydra.nixos.org/build/204343438).
-
-That's not ghcjs! Seems like a GHC configure bug on darwin, we'll see. Not a regression, so not a blocker.
-
-Edit: Have a fix for aarch64-linux (likely), darwin remains a mystery…
+Merged into master as bcfc29ff5049478cb306be0ea39eb4f7da0b6e37.
