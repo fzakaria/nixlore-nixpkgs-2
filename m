@@ -1,27 +1,29 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
-Date: Sat, 07 Jan 2023 21:14:18 +0000
-Message-ID: <208657.rc1064047827@nixpkgs.nixlore.dev>
-In-Reply-To: <208657.rc1064044337@nixpkgs.nixlore.dev>
-References: <208657@nixpkgs.nixlore.dev> <208657.rc1064044337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/activation-script: add option to diff system on user activation
+Date: Sat, 07 Jan 2023 21:26:27 +0000
+Message-ID: <208902.rc1064048933@nixpkgs.nixlore.dev>
+In-Reply-To: <208902.rc1060844851@nixpkgs.nixlore.dev>
+References: <208902@nixpkgs.nixlore.dev> <208902.rc1060844851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#discussion_r1064047827
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208902#discussion_r1064048933
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/simavr/setup-hook-darwin.sh b/pkgs/development/tools/simavr/setup-hook-darwin.sh
-> @@ -0,0 +1,31 @@
-> [...]
-> +    export NIX_LDFLAGS=""
-> +}
-> +
-> +# This is pretty hacky, but this hook _must_ run after `linkSystemCoreFoundationFramework`.
-> +function runFixupCFlagsForDarwinLast() {
-> +    preConfigureHooks+=(fixupCFlagsForDarwin)
-> +}
-> +postUnpackHooks+=(runFixupCFlagsForDarwinLast)
+> diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+> @@ -200,6 +206,11 @@ in
+>    config = {
+>      system.activationScripts.stdio = ""; # obsolete
+>  
+> +    system.activationScripts.diff = lib.mkIf config.system.showSystemDiffOnRebuild ''
+> +      if [[ -e /run/current-system ]]; then
 
-Can you clarify what you mean by `this`? AFAIK these flags need to be present for the compiler which builds simavr and targets darwin, but the problem is the compiler which builds the test firmware and targets avr rejects the flags. This hook splits the flags so the avr compiler does not see flags it does not like. If the flags are missing completely, simavr probably will not build.
+> The activation script is run every time the system boots, but this diff only makes sense when you do an actual switch which is what `switch-to-configuration.pl` is for.
+
+I actually did a copy paste mistake. This should be userActivationScript.
+
+I don't want add more code to switch-to-configuration because it is already 1000 lines long and having this in the module system is nicer.
+
+The command is fully atomic. It does not change anything and I added ``|| true`` for good measure because it does not matter if it succeeds or not for the activation of the system.
