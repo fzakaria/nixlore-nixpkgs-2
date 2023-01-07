@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sat, 07 Jan 2023 20:10:43 +0000
-Message-ID: <209192.rc1064042214@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jan 2023 20:11:20 +0000
+Message-ID: <209192.rc1064042303@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064042214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064042303
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
-> @@ -0,0 +1,168 @@
+> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
+> @@ -0,0 +1,225 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "cockpit-project";
-> +    repo = "cockpit";
-> +    rev = "83d2ca1295a47c4d2c5a2904a27f8087d2641657";
-> +    sha256 = "sha256-R3IMga5/j1tmUcXaZpzo3VhgPmsn03yI7aZUnxJouVU=";
-> +    leaveDotGit = true;
-> +    fetchSubmodules = true;
-> +    deepClone = true;
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        ExecStart = "${cfg.package}/share/cockpit/motd/update-motd";
+> +      };
+> +      description = "Cockpit motd updater service";
+> +      documentation = [ "man:cockpit-ws(8)" ];
+> +      wants = [ "network-online.target" ];
+> +      after = [ "network-online.target" "cockpit.socket" ];
 
-Is this really required?
+```suggestion
+      wants = [ "network.target" ];
+      after = [ "network.target" "cockpit.socket" ];
+```
