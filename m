@@ -1,93 +1,59 @@
 From: "Boey Maun Suang" <account-at-github@boeyms.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] cc-wrapper: Wrap/link all other GNAT commands
-Date: Sat, 07 Jan 2023 07:25:11 +0000
-Message-ID: <209423.patch.a584587beac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] gnat12: Fix GNAT Darwin dylib install names
+Date: Sat, 07 Jan 2023 07:25:12 +0000
+Message-ID: <209423.patch.c7ce0c86a69f@nixpkgs.nixlore.dev>
 In-Reply-To: <209423@nixpkgs.nixlore.dev>
 References: <209423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209423/commits/a584587beac2116ef8da470d1e2a04827f86007c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209423/commits/c7ce0c86a69f976b7dfb5f80221f02a18d15c706
 X-GitHub-Login: boeyms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/default.nix     | 11 +++--
- pkgs/build-support/cc-wrapper/gnat-wrapper.sh | 40 ++++++++++++-------
- 2 files changed, 34 insertions(+), 17 deletions(-)
+ pkgs/development/compilers/gcc/12/default.nix |  3 +++
+ .../gcc/gnat-darwin-dylib-install-name.patch  | 19 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/gnat-darwin-dylib-install-name.patch
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 7473b866d64f..e5087931b413 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -236,10 +236,15 @@ stdenv.mkDerivation {
-       fi
-     ''
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 1a4af0ab2869..4287e4d67d45 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -112,6 +112,9 @@ let majorVersion = "12";
+       # Fix detection of bootstrap compiler Ada support (cctools as) on Nix Darwin
+       ++ optional (stdenv.isDarwin && langAda) ../ada-cctools-as-detection-configure.patch
  
-+    # No need to wrap gnat, gnatkr, gnatname or gnatprep; we can just symlink them in
-     + optionalString cc.langAda or false ''
--      wrap ${targetPrefix}gnatmake ${./gnat-wrapper.sh} $ccPath/${targetPrefix}gnatmake
--      wrap ${targetPrefix}gnatbind ${./gnat-wrapper.sh} $ccPath/${targetPrefix}gnatbind
--      wrap ${targetPrefix}gnatlink ${./gnat-wrapper.sh} $ccPath/${targetPrefix}gnatlink
-+      for cmd in gnatbind gnatchop gnatclean gnatlink gnatls gnatmake; do
-+        wrap ${targetPrefix}$cmd ${./gnat-wrapper.sh} $ccPath/${targetPrefix}$cmd
-+      done
++      # Use absolute path in GNAT dylib install names on Darwin
++      ++ optional (stdenv.isDarwin && langAda) ../gnat-darwin-dylib-install-name.patch
 +
-+      for cmd in gnat gnatkr gnatname gnatprep; do
-+        ln -s $ccPath/${targetPrefix}$cmd $out/bin/${targetPrefix}$cmd
-+      done
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+       ++ optional (!crossStageStatic && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch;
  
-       # this symlink points to the unwrapped gnat's output "out". It is used by
-       # our custom gprconfig compiler description to find GNAT's ada runtime. See
-diff --git a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-index 1d0a97c7604c..e75eb3eb1ebf 100644
---- a/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/gnat-wrapper.sh
-@@ -127,20 +127,32 @@ if [ "$NIX_ENFORCE_NO_NATIVE_@suffixSalt@" = 1 ]; then
-     params=(${rest+"${rest[@]}"})
- fi
- 
--if [ "$(basename $0)x" = "gnatmakex" ]; then
--    extraBefore=("--GNATBIND=@out@/bin/gnatbind" "--GNATLINK=@out@/bin/gnatlink")
--    extraAfter=($NIX_GNATFLAGS_COMPILE_@suffixSalt@ -cargs $NIX_GNATMAKE_CARGS_@suffixSalt@)
--fi
--
--if [ "$(basename $0)x" = "gnatbindx" ]; then
--    extraBefore=()
--    extraAfter=($NIX_GNATFLAGS_COMPILE_@suffixSalt@)
--fi
--
--if [ "$(basename $0)x" = "gnatlinkx" ]; then
--    extraBefore=()
--    extraAfter=("--GCC=@out@/bin/gcc")
--fi
-+case "$(basename $0)x" in
-+    "gnatbindx")
-+        extraBefore=()
-+        extraAfter=($NIX_GNATFLAGS_COMPILE_@suffixSalt@)
-+        ;;
-+    "gnatchopx")
-+        extraBefore=("--GCC=@out@/bin/gcc")
-+        extraAfter=()
-+        ;;
-+    "gnatcleanx")
-+        extraBefore=($NIX_GNATFLAGS_COMPILE_@suffixSalt@)
-+        extraAfter=()
-+        ;;
-+    "gnatlinkx")
-+        extraBefore=()
-+        extraAfter=("--GCC=@out@/bin/gcc")
-+        ;;
-+    "gnatlsx")
-+        extraBefore=()
-+        extraAfter=($NIX_GNATFLAGS_COMPILE_@suffixSalt@)
-+        ;;
-+    "gnatmakex")
-+        extraBefore=("--GNATBIND=@out@/bin/gnatbind" "--GNATLINK=@out@/bin/gnatlink")
-+        extraAfter=($NIX_GNATFLAGS_COMPILE_@suffixSalt@ -cargs $NIX_GNATMAKE_CARGS_@suffixSalt@)
-+        ;;
-+esac
- 
- # As a very special hack, if the arguments are just `-v', then don't
- # add anything.  This is to prevent `gcc -v' (which normally prints
+diff --git a/pkgs/development/compilers/gcc/gnat-darwin-dylib-install-name.patch b/pkgs/development/compilers/gcc/gnat-darwin-dylib-install-name.patch
+new file mode 100644
+index 000000000000..01e5de86a438
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/gnat-darwin-dylib-install-name.patch
+@@ -0,0 +1,19 @@
++--- a/gcc/ada/gcc-interface/Makefile.in	2022-08-19 18:09:52.000000000 +1000
+++++ b/gcc/ada/gcc-interface/Makefile.in	2023-01-11 01:54:06.000000000 +1100
++@@ -795,14 +795,14 @@
++ 		-o libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(GNATRTL_NONTASKING_OBJS) $(LIBGNAT_OBJS) \
++ 		$(SO_OPTS) \
++-		-Wl,-install_name,@rpath/libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
+++		-Wl,-install_name,$(ADA_RTL_DSO_DIR)/libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(MISCLIB)
++ 	cd $(RTSDIR); `echo "$(GCC_FOR_TARGET)" \
++                 | sed -e 's,\./xgcc,../../xgcc,' -e 's,-B\./,-B../../,'` -dynamiclib $(PICFLAG_FOR_TARGET) \
++ 		-o libgnarl$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(GNATRTL_TASKING_OBJS) \
++ 		$(SO_OPTS) \
++-		-Wl,-install_name,@rpath/libgnarl$(hyphen)$(LIBRARY_VERSION)$(soext) \
+++		-Wl,-install_name,$(ADA_RTL_DSO_DIR)/libgnarl$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(THREADSLIB) -Wl,libgnat$(hyphen)$(LIBRARY_VERSION)$(soext)
++ 	cd $(RTSDIR); $(LN_S) libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		libgnat$(soext)
