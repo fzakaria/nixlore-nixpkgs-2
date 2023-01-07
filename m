@@ -1,27 +1,15 @@
-From: "davidwilemski" <davidwilemski@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynvml: Add patch for finding libnvidia-ml.so.1 on NixOS
-Date: Sat, 07 Jan 2023 17:07:10 +0000
-Message-ID: <209505.rc1064025581@nixpkgs.nixlore.dev>
-In-Reply-To: <209505.rc1064019186@nixpkgs.nixlore.dev>
-References: <209505@nixpkgs.nixlore.dev> <209505.rc1064019186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_armcord:_3.0.8_=E2=86=92_3.1.4?=
+Date: Sat, 07 Jan 2023 17:08:07 +0000
+Message-ID: <209074.merged.1673111287@nixpkgs.nixlore.dev>
+In-Reply-To: <209074@nixpkgs.nixlore.dev>
+References: <209074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209505#discussion_r1064025581
-X-GitHub-Login: davidwilemski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209074
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch b/pkgs/development/python-modules/pynvml/0001-locate-libnvidia-ml.so.1-on-NixOS.patch
-> @@ -0,0 +1,17 @@
-> [...]
-> +                     else:
-> +                         # assume linux
-> +-                        nvmlLib = CDLL("libnvidia-ml.so.1")
-> ++                        try:
-> ++                            nvmlLib = CDLL("libnvidia-ml.so.1")
-> ++                        except OSError:
-> ++                            # assume NixOS
-> ++                            nvmlLib = CDLL("/run/opengl-driver/lib/libnvidia-ml.so.1")
-
-🤦 I had that change made but didn't stage it for commit.
+Merged into master as 4b7f40b4eede50c671b047aca1ea4aef13409b82.
