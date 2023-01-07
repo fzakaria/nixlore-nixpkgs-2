@@ -1,41 +1,80 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh-markdown-preview: init at 1.4.0
-Date: Sat, 07 Jan 2023 19:00:20 +0000
-Message-ID: <209542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh-markdown-preview: init at 1.4.0
+Date: Sat, 07 Jan 2023 19:00:21 +0000
+Message-ID: <209542.patch.7f444d342e38@nixpkgs.nixlore.dev>
+In-Reply-To: <209542@nixpkgs.nixlore.dev>
+References: <209542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209542/commits/7f444d342e38bf8899db9c86405ba056eb147e41
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/yusukebe/gh-markdown-preview
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209542
-base-commit: 690eb0d43e51ec138454c2d6b689d7b697a3399f
+ .../misc/gh-markdown-preview/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/misc/gh-markdown-preview/default.nix
+
+diff --git a/pkgs/tools/misc/gh-markdown-preview/default.nix b/pkgs/tools/misc/gh-markdown-preview/default.nix
+new file mode 100644
+index 000000000000..036e91b371ff
+--- /dev/null
++++ b/pkgs/tools/misc/gh-markdown-preview/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++, gh-markdown-preview
++, testers
++}:
++
++buildGoModule rec {
++  pname = "gh-markdown-preview";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "yusukebe";
++    repo = "gh-markdown-preview";
++    rev = "v${version}";
++    hash = "sha256-WAKGtwz0CNqx86YOeLKWwfJiFcRAm1+X5kJOfsPgtjY=";
++  };
++
++  vendorHash = "sha256-O6Q9h5zcYAoKLjuzGu7f7UZY0Y5rL2INqFyJT2QZJ/E=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/yusukebe/gh-markdown-preview/cmd.Version=${version}"
++  ];
++
++  # Tests need network
++  doCheck = false;
++
++  passthru.tests = {
++    version = testers.testVersion { package = gh-markdown-preview; };
++  };
++
++  meta = {
++    description = "gh extension to preview Markdown looking like on GitHub";
++    homepage = "https://github.com/yusukebe/gh-markdown-preview";
++    changelog = "https://github.com/yusukebe/gh-markdown-preview/releases/tag/${src.rev}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ amesgen ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b15a51fbcb9a..ddb270c035ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1375,6 +1375,8 @@ with pkgs;
+ 
+   gh-eco = callPackage ../tools/misc/gh-eco { };
+ 
++  gh-markdown-preview = callPackage ../tools/misc/gh-markdown-preview { };
++
+   ghostie = callPackage ../tools/misc/ghostie { };
+ 
+   glooctl = callPackage ../applications/networking/cluster/glooctl { };
