@@ -1,30 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python310Packages.pysigma-pipeline-windows: add changelog to meta
-Date: Sat, 07 Jan 2023 23:11:59 +0000
-Message-ID: <209588.patch.182f5cd35ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python310Packages.pysigma: add changelog to meta
+Date: Sat, 07 Jan 2023 23:12:00 +0000
+Message-ID: <209588.patch.08f1a3ee4044@nixpkgs.nixlore.dev>
 In-Reply-To: <209588@nixpkgs.nixlore.dev>
 References: <209588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209588/commits/182f5cd35ed3a1596c8f71054d99b70d047fad43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209588/commits/08f1a3ee4044ebe8b6e89629c406a82ed6feabfe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-pipeline-windows/default.nix          | 1 +
+ pkgs/development/python-modules/pysigma/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-index 905f1575dcf0..88e10b35b831 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
+index 82fde07aef48..4a44f59255f9 100644
+--- a/pkgs/development/python-modules/pysigma/default.nix
++++ b/pkgs/development/python-modules/pysigma/default.nix
+@@ -43,6 +43,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Library to support Windows service pipeline for pySigma";
-     homepage = "https://github.com/SigmaHQ/pySigma-pipeline-windows";
-+    changelog = "https://github.com/SigmaHQ/pySigma-pipeline-windows/releases/tag/v${version}";
+     description = "Library to parse and convert Sigma rules into queries";
+     homepage = "https://github.com/SigmaHQ/pySigma";
++    changelog = "https://github.com/SigmaHQ/pySigma/releases/tag/v${version}";
      license = with licenses; [ lgpl21Only ];
      maintainers = with maintainers; [ fab ];
    };
