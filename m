@@ -1,15 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the-legend-of-edgar: 1.35 -> 1.36
-Date: Sat, 07 Jan 2023 20:36:40 +0000
-Message-ID: <209552.merged.1673123800@nixpkgs.nixlore.dev>
-In-Reply-To: <209552@nixpkgs.nixlore.dev>
-References: <209552@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.9.3_=E2=86=92_5.9.4?=
+Date: Sat, 07 Jan 2023 20:39:19 +0000
+Message-ID: <209121.rc1064044689@nixpkgs.nixlore.dev>
+In-Reply-To: <209121.rc1064040484@nixpkgs.nixlore.dev>
+References: <209121@nixpkgs.nixlore.dev> <209121.rc1064040484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209552
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209121#discussion_r1064044689
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60b767bba4ad85f9ef714f5666a9aedd23adb8a4.
+> diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
+> @@ -5,12 +5,12 @@
+>  
+>  let
+>    pname = "zulip";
+> -  version = "5.9.3";
+> +  version = "5.9.4";
+>    name = "${pname}-${version}";
+
+Opened #209557 for that followup.
