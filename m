@@ -1,15 +1,15 @@
-From: "jpetrucciani" <jpetrucciani@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boddle: init at 0.2.9
-Date: Tue, 03 Jan 2023 21:29:39 +0000
-Message-ID: <188832.closed.1672781379@nixpkgs.nixlore.dev>
-In-Reply-To: <188832@nixpkgs.nixlore.dev>
-References: <188832@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] Pano
+Date: Sat, 07 Jan 2023 10:10:10 +0000
+Message-ID: <188736.closed.1673086210@nixpkgs.nixlore.dev>
+In-Reply-To: <188736@nixpkgs.nixlore.dev>
+References: <188736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188832
-X-GitHub-Login: jpetrucciani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188736
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
