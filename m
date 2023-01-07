@@ -1,17 +1,17 @@
-From: "nat-418" <nat-418@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nagelfar: init at 1.3.3
-Date: Fri, 06 Jan 2023 21:14:58 +0000
-Message-ID: <199106.c1374140072@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jan 2023 23:53:20 +0000
+Message-ID: <199106.c1374658365@nixpkgs.nixlore.dev>
 In-Reply-To: <199106@nixpkgs.nixlore.dev>
 References: <199106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#issuecomment-1374140072
-X-GitHub-Login: nat-418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#issuecomment-1374658365
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 199106` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+That nothing was built, neither on x86-64 nor on aarch64.
 
-What does this mean?
+Thanks for asking, wouldn't have realized otherwise that there is still something missing in your PR.
