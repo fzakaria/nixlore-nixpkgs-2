@@ -1,24 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mat2: 0.13.0 -> 0.13.1
-Date: Sat, 07 Jan 2023 20:29:31 +0000
-Message-ID: <209546.rc1064043938@nixpkgs.nixlore.dev>
-In-Reply-To: <209546.rc1064043310@nixpkgs.nixlore.dev>
-References: <209546@nixpkgs.nixlore.dev> <209546.rc1064043310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
+Date: Sat, 07 Jan 2023 20:35:27 +0000
+Message-ID: <209100.rc1064044408@nixpkgs.nixlore.dev>
+In-Reply-To: <209100.patch.aa0c474f4bf0@nixpkgs.nixlore.dev>
+References: <209100@nixpkgs.nixlore.dev> <209100.patch.aa0c474f4bf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209546#discussion_r1064043938
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#discussion_r1064044408
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-> @@ -49,16 +49,6 @@ buildPythonPackage rec {
->      ./executable-name.patch
->      # hardcode path to mat2 executable
->      ./tests.patch
-> -    # fix gobject-introspection typelib path for Nautilus extension
-> -    (substituteAll {
-> -      src = ./fix_poppler.patch;
+> diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+> @@ -173,7 +173,8 @@ in with passthru; stdenv.mkDerivation rec {
+>      homepage = "http://pypy.org/";
+>      description = "Fast, compliant alternative implementation of the Python language (${pythonVersion})";
+>      license = licenses.mit;
+> -    platforms = [ "aarch64-linux" "i686-linux" "x86_64-linux" "x86_64-darwin" ];
+> +    platforms = [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
+> +    broken = (stdenv.isDarwin && stdenv.isAarch64);
 
-nevermind the extension got removed. But please remove the patch-file `./fix_poppler.patch`.
+nit
+```suggestion
+    broken = stdenv.isDarwin && stdenv.isAarch64;
+```
