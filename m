@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
-Date: Sat, 07 Jan 2023 20:36:31 +0000
-Message-ID: <209100.r1239704174@nixpkgs.nixlore.dev>
-In-Reply-To: <209100@nixpkgs.nixlore.dev>
-References: <209100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] the-legend-of-edgar: 1.35 -> 1.36
+Date: Sat, 07 Jan 2023 20:36:40 +0000
+Message-ID: <209552.merged.1673123800@nixpkgs.nixlore.dev>
+In-Reply-To: <209552@nixpkgs.nixlore.dev>
+References: <209552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#pullrequestreview-1239704174
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209552
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Didn't test running it and I am undecided if relying on a binary is better or worse but codewise this looks good to me.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 60b767bba4ad85f9ef714f5666a9aedd23adb8a4.
