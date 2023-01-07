@@ -1,27 +1,24 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: apply security patches
-Date: Sat, 07 Jan 2023 14:01:25 +0000
-Message-ID: <208614.c1374491284@nixpkgs.nixlore.dev>
-In-Reply-To: <208614@nixpkgs.nixlore.dev>
-References: <208614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitcoin-abc, dogecoin, vertcoin: migrate to boost17x
+Date: Sat, 07 Jan 2023 14:17:29 +0000
+Message-ID: <208671.c1374495850@nixpkgs.nixlore.dev>
+In-Reply-To: <208671@nixpkgs.nixlore.dev>
+References: <208671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208614#issuecomment-1374491284
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208671#issuecomment-1374495850
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 208671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  9 packages built:
+  6 packages built:
 
-- grub2 (grub2_full ,grub2_light)
-- grub2_efi
-- grub2_pvgrub_image
-- grub2_xen
-- os-prober
-- tests.testers.nixosTest-example
-- timeshift
-- woeusb
-- woeusb-ng
+- bitcoin-abc
+- bitcoind-abc
+- dogecoin
+- dogecoind
+- vertcoin
+- vertcoind
