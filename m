@@ -1,139 +1,90 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] pkgs/test/stdenv/default.nix: add gcc-stageCompare
-Date: Sat, 07 Jan 2023 11:27:11 +0000
-Message-ID: <209459.patch.b22d0d43f3af@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] emacs: path fixes resulting from libgccjit changes
+Date: Sat, 07 Jan 2023 11:27:12 +0000
+Message-ID: <209459.patch.83d1f18bea46@nixpkgs.nixlore.dev>
 In-Reply-To: <209459@nixpkgs.nixlore.dev>
 References: <209459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209459/commits/b22d0d43f3af18e8d9fff99e40a67d73c739dcb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209459/commits/83d1f18bea460bb8973ee309edd05681a5bff7fc
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds a derivation `gcc-stageCompare` to
-`pkgs/test/stdenv/default.nix`.
+The Nix-driven bootstrap of gcc resulted in some changes to the
+structure of the `libgccjit` outpaths, and also added an additional
+output (`libgcc`) to `gcc`.
 
-It is important to always build this derivation whenever building
-`stdenv`!  Because we are using a Nix-driven bootstrap instead of
-gcc's built-in `--enable-bootstrap`, the `gcc` derivation no longer
-performs the post-self-compilation sanity check.  You must build
-this derivation in order to perform that sanity check.
+This commit makes the corresponding changes in the `emacs`
+derivation in order to not break emacs.
 
-The major benefit of this new approach is that the sanity check
-(which involves a third compilation of gcc) can be performed
-*concurrently* with all packages that depend on `stdenv`, rather
-than serially.  Since `stdenv` has very little derivation-level
-parallelism it cannot take advantage of more than one or perhaps two
-builders.  If you have three or more builders this commit will
-reduce the time-to-rebuild-stdenv by around 20% (one of three gcc
-rebuilds is removed from the critical path, and stdenv's build time
-is dominated by roughly 3*gcc + 1*binutils + 1*bison-test-suite).
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Emacs is the only user of `libgccjit` in nixpkgs at the moment.
 ---
- nixos/release-small.nix                       |  4 ++-
- .../compilers/gcc/common/checksum.nix         |  1 +
- pkgs/test/stdenv/gcc-stageCompare.nix         | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/release-small.nix              |  2 +-
- 5 files changed, 39 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/test/stdenv/gcc-stageCompare.nix
+ pkgs/applications/editors/emacs/generic.nix | 18 ++++++++++++------
+ pkgs/build-support/emacs/wrapper.nix        |  6 ++++--
+ 2 files changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index 7be300bbcf3b..7659d61709ac 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -81,7 +81,8 @@ in rec {
-       stdenv
-       subversion
-       tarball
--      vim;
-+      vim
-+      tests-stdenv-gcc-stageCompare;
-   };
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 7b71fccd6b8a..4cad0f12cffe 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -62,9 +62,17 @@ assert withXwidgets -> withGTK3 && webkitgtk != null;
+ assert withTreeSitter -> tree-sitter != null;
  
-   tested = let
-@@ -131,6 +132,7 @@ in rec {
-         "nixos.tests.proxy"
-         "nixos.tests.simple"
-         "nixpkgs.jdk"
-+        "nixpkgs.tests-stdenv-gcc-stageCompare"
-       ])
-     ];
-   };
-diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
-index 5251f40105c6..b3e387b107ba 100644
---- a/pkgs/development/compilers/gcc/common/checksum.nix
-+++ b/pkgs/development/compilers/gcc/common/checksum.nix
-@@ -3,6 +3,7 @@
- , nukeReferences
- , langC
- , langCC
-+, runtimeShell
- }:
  
- let
-diff --git a/pkgs/test/stdenv/gcc-stageCompare.nix b/pkgs/test/stdenv/gcc-stageCompare.nix
-new file mode 100644
-index 000000000000..e5c2ed5921b3
---- /dev/null
-+++ b/pkgs/test/stdenv/gcc-stageCompare.nix
-@@ -0,0 +1,32 @@
-+# This test *must* be run prior to releasing any build of either stdenv or the
-+# gcc that it exports!  This check should also be part of CI for any PR that
-+# causes a rebuild of `stdenv.cc`.
-+#
-+# When we used gcc's internal bootstrap it did this check as part of (and
-+# serially with) the gcc derivation.  Now that we bootstrap externally this
-+# check can be done in parallel with any/all of stdenv's referrers.  But we
-+# must remember to do the check.
-+#
-+
-+{ stdenv
-+, pkgs
-+, lib
-+}:
-+
-+assert stdenv.cc.isGNU;
-+with pkgs;
-+# rebuild gcc using the "final" stdenv
-+let gcc-stageCompare = (gcc-unwrapped.override {
-+      reproducibleBuild = true;
-+      profiledCompiler = false;
-+      stdenv = overrideCC stdenv (wrapCCWith {
-+        cc = stdenv.cc;
-+      });
-+    }).overrideAttrs(_: {
-+      NIX_OUTPATH_USED_AS_RANDOM_SEED = stdenv.cc.cc.out;
-+    });
-+in (runCommand "gcc-stageCompare" {} ''
-+  diff -sr ${pkgs.gcc-unwrapped.checksum}/checksums ${gcc-stageCompare.checksum}/checksums && touch $out
-+'').overrideAttrs (a: {
-+  meta = (a.meta or { }) // { platforms = lib.platforms.linux; };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43e63c611916..c5749c18f55c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33898,6 +33898,8 @@ with pkgs;
- 
-   testssl = callPackage ../applications/networking/testssl { };
- 
-+  tests-stdenv-gcc-stageCompare = callPackage ../test/stdenv/gcc-stageCompare.nix { };
-+
-   lavalauncher = callPackage ../applications/misc/lavalauncher { };
- 
-   t-rec = callPackage ../misc/t-rec {
-diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
-index 7bf4a234bb65..333e285cef0a 100644
---- a/pkgs/top-level/release-small.nix
-+++ b/pkgs/top-level/release-small.nix
-@@ -150,5 +150,5 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
-   xfsprogs = linux;
-   xkeyboard_config = linux;
-   zip = all;
++let
++  libGccJitLibraryPaths = [
++    "${lib.getLib libgccjit}/lib/gcc"
++    "${lib.getLib stdenv.cc.libc}/lib"
++  ] ++ lib.optionals (stdenv.cc?cc.libgcc) [
++    "${lib.getLib stdenv.cc.cc.libgcc}/lib"
++  ];
++in
+ (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation (finalAttrs: (lib.optionalAttrs nativeComp {
+   NATIVE_FULL_AOT = "1";
+-  LIBRARY_PATH = "${lib.getLib stdenv.cc.libc}/lib";
++  LIBRARY_PATH = lib.concatStringsSep ":" libGccJitLibraryPaths;
+ } // {
+   pname = pname + lib.optionalString ( !withX && !withNS && !withMacport && !withGTK2 && !withGTK3 ) "-nox";
+   inherit version;
+@@ -75,17 +83,15 @@ assert withTreeSitter -> tree-sitter != null;
+             then ./native-comp-driver-options-28.patch
+             else ./native-comp-driver-options.patch;
+       backendPath = (lib.concatStringsSep " "
+-        (builtins.map (x: ''"-B${x}"'') [
++        (builtins.map (x: ''"-B${x}"'') ([
+           # Paths necessary so the JIT compiler finds its libraries:
+           "${lib.getLib libgccjit}/lib"
+-          "${lib.getLib libgccjit}/lib/gcc"
+-          "${lib.getLib stdenv.cc.libc}/lib"
 -
-+  tests-stdenv-gcc-stageCompare = all;
- } ))
++        ] ++ libGccJitLibraryPaths ++ [
+           # Executable paths necessary for compilation (ld, as):
+           "${lib.getBin stdenv.cc.cc}/bin"
+           "${lib.getBin stdenv.cc.bintools}/bin"
+           "${lib.getBin stdenv.cc.bintools.bintools}/bin"
+-        ]));
++        ])));
+     })
+   ];
+ 
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index 3f6a224fa6cd..bd7702ebb916 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -67,10 +67,12 @@ runCommand
+     # Store all paths we want to add to emacs here, so that we only need to add
+     # one path to the load lists
+     deps = runCommand "emacs-packages-deps"
+-      {
++      ({
+         inherit explicitRequires lndir emacs;
+         nativeBuildInputs = lib.optional nativeComp gcc;
+-      }
++      } // lib.optionalAttrs nativeComp {
++        inherit (emacs) LIBRARY_PATH;
++      })
+       ''
+         findInputsOld() {
+           local pkg="$1"; shift
