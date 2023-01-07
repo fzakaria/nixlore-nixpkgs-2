@@ -1,43 +1,98 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "sandydoo" <hey@sandydoo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/make-options-doc: skip re-escaping literal expressions
-Date: Sat, 07 Jan 2023 15:34:42 +0000
-Message-ID: <209501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/make-options-doc: skip re-escaping strings
+Date: Sat, 07 Jan 2023 15:34:43 +0000
+Message-ID: <209501.patch.18df33f5bc99@nixpkgs.nixlore.dev>
+In-Reply-To: <209501@nixpkgs.nixlore.dev>
+References: <209501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501/commits/18df33f5bc99d32e1312439cf670f0f4c580290b
 X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Modifies the CommonMark and AsciiDoc generators to not re-escape literal expressions and other literal types. These strings are escaped when serialized to JSON and should just be unpacked.
-
-@domenkozar
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209501
-base-commit: d61e6ec71c78c04a3be871a58f5b7df6af20f2bf
+ nixos/lib/make-options-doc/generateDoc.py | 32 +++++++++++++----------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/lib/make-options-doc/generateDoc.py b/nixos/lib/make-options-doc/generateDoc.py
+index 1fe4eb0253ad..07884ed657e4 100644
+--- a/nixos/lib/make-options-doc/generateDoc.py
++++ b/nixos/lib/make-options-doc/generateDoc.py
+@@ -21,18 +21,22 @@ parser.add_argument(
+ 
+ args = parser.parse_args()
+ 
+-# Pretty-print certain Nix types, like literal expressions.
+-def render_types(obj):
+-    if '_type' not in obj: return obj
++class OptionsEncoder(json.JSONEncoder):
++    def encode(self, obj):
++        # Unpack literal expressions and other Nix types.
++        # Don't escape the strings: they were escaped when initially serialized to JSON.
++        if isinstance(obj, dict):
++            _type = obj.get('_type')
++            if _type is not None:
++                if _type == 'literalExpression' or _type == 'literalDocBook':
++                    return obj['text']
+ 
+-    _type = obj['_type']
+-    if _type == 'literalExpression' or _type == 'literalDocBook':
+-        return obj['text']
++                if _type == 'derivation':
++                    return obj['name']
+ 
+-    if _type == 'derivation':
+-        return obj['name']
++                raise Exception(f'Unexpected type `{_type}` in {json.dumps(obj)}')
+ 
+-    raise Exception(f'Unexpected type `{_type}` in {json.dumps(obj)}')
++        return super().encode(obj)
+ 
+ def generate_commonmark(options):
+     for (name, value) in options.items():
+@@ -49,14 +53,14 @@ def generate_commonmark(options):
+         if 'default' in value:
+             print('*_Default_*')
+             print('```')
+-            print(json.dumps(value['default'], ensure_ascii=False, separators=(',', ':')))
++            print(json.dumps(value['default'], cls=OptionsEncoder, ensure_ascii=False, separators=(',', ':')))
+             print('```')
+         print()
+         print()
+         if 'example' in value:
+             print('*_Example_*')
+             print('```')
+-            print(json.dumps(value['example'], ensure_ascii=False, separators=(',', ':')))
++            print(json.dumps(value['example'], cls=OptionsEncoder, ensure_ascii=False, separators=(',', ':')))
+             print('```')
+         print()
+         print()
+@@ -76,7 +80,7 @@ def generate_asciidoc(options):
+             print('Default::')
+             print('+')
+             print('----')
+-            print(json.dumps(value['default'], ensure_ascii=False, separators=(',', ':')))
++            print(json.dumps(value['default'], cls=OptionsEncoder, ensure_ascii=False, separators=(',', ':')))
+             print('----')
+             print()
+         else:
+@@ -89,7 +93,7 @@ def generate_asciidoc(options):
+             print('Example::')
+             print('+')
+             print('----')
+-            print(json.dumps(value['example'], ensure_ascii=False, separators=(',', ':')))
++            print(json.dumps(value['example'], cls=OptionsEncoder, ensure_ascii=False, separators=(',', ':')))
+             print('----')
+             print()
+         else:
+@@ -97,7 +101,7 @@ def generate_asciidoc(options):
+         print()
+ 
+ with open(args.nix_options_path) as nix_options_json:
+-    options = json.load(nix_options_json, object_hook=render_types)
++    options = json.load(nix_options_json)
+ 
+     if args.format == 'commonmark':
+         generate_commonmark(options)
