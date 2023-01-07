@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.aiortm: 0.5.0 -> 0.6.0
-Date: Sat, 07 Jan 2023 10:17:17 +0000
-Message-ID: <209444.patch.e273a92e474e@nixpkgs.nixlore.dev>
-In-Reply-To: <209444@nixpkgs.nixlore.dev>
-References: <209444@nixpkgs.nixlore.dev>
+Subject: Re: Sound often muted on gnome+pipewire
+Date: Sat, 07 Jan 2023 10:17:25 +0000
+Message-ID: <209155.c1374432229@nixpkgs.nixlore.dev>
+In-Reply-To: <209155@nixpkgs.nixlore.dev>
+References: <209155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209444/commits/e273a92e474ea7fc82cce686d4790ceafcb85e41
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209155#issuecomment-1374432229
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiortm/compare/v0.5.0...v0.6.0
+I'm having the same issue with latest nixos-unstable (latest commit https://github.com/NixOS/nixpkgs/commit/a518c77148585023ff56022f09c4b2c418a51ef5)
 
-Changelog: https://github.com/MartinHjelmare/aiortm/blob/v0.6.0/CHANGELOG.md
----
- pkgs/development/python-modules/aiortm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sound works after (re)starting pipewire, but randomly stops working. As long as the application producing sound doesn't stops/pauses, there is sound, but it randomly stops when I switch between applications. There is no sound, but pavucontrol doesn't report any output device as muted.
 
-diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
-index 17644b8c06c8..538f02c3b2c8 100644
---- a/pkgs/development/python-modules/aiortm/default.nix
-+++ b/pkgs/development/python-modules/aiortm/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiortm";
--  version = "0.5.0";
-+  version = "0.6.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-O3BfG2JRFiebO2knhNgdJfGQp+nqv0scUCmm87v5S00=";
-+    hash = "sha256-OOmcJB1o0cmAFj1n2obr0lxZxT5fYs2awftHQ6VMLUs=";
-   };
- 
-   nativeBuildInputs = [
+In my case, I only have pulse support enabled (no jack nor alsa), and I use Sway (no gnome)
+
+With latest nixos 22.05 I don't see the error, but I can reproduce it with some of previous versions in the 22.11 branch.
