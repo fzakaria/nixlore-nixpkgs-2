@@ -1,15 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] punes: 0.109 -> 0.110, add Qt6 variant
-Date: Sat, 07 Jan 2023 14:58:27 +0000
-Message-ID: <209485.c1374507190@nixpkgs.nixlore.dev>
-In-Reply-To: <209485@nixpkgs.nixlore.dev>
-References: <209485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcsh: 6.24.06 -> 6.24.07
+Date: Sat, 07 Jan 2023 15:07:13 +0000
+Message-ID: <209435.r1239679122@nixpkgs.nixlore.dev>
+In-Reply-To: <209435@nixpkgs.nixlore.dev>
+References: <209435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209485#issuecomment-1374507190
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209435#pullrequestreview-1239679122
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to remove some stuff & looking into aarch64-linux failure.
+Approved.
+
+Sometimes I ask why the bots don't capture this.
+
+Thanks!
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
