@@ -1,15 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] libreoffice-bin: 7.3.3 -> 7.3.7
-Date: Sat, 07 Jan 2023 11:02:16 +0000
-Message-ID: <209385.merged.1673089336@nixpkgs.nixlore.dev>
-In-Reply-To: <209385@nixpkgs.nixlore.dev>
-References: <209385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pypy{27,38,39}: 7.3.9 -> 7.3.11
+Date: Sat, 07 Jan 2023 11:03:19 +0000
+Message-ID: <209100.c1374440109@nixpkgs.nixlore.dev>
+In-Reply-To: <209100@nixpkgs.nixlore.dev>
+References: <209100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209385
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209100#issuecomment-1374440109
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as ed29b4016549201ed16fdbd54f7492fab83ed992.
+Result of `nixpkgs-review pr 209100` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- cvs2svn
+- pypy
+- pypy3
+- pypy38
