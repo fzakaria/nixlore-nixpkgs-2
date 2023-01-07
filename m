@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2022-12-29
-Date: Sat, 07 Jan 2023 22:28:29 +0000
-Message-ID: <208232.c1374635876@nixpkgs.nixlore.dev>
-In-Reply-To: <208232@nixpkgs.nixlore.dev>
-References: <208232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: Support automatic classifier
+Date: Sat, 07 Jan 2023 23:23:55 +0000
+Message-ID: <208261.c1374650923@nixpkgs.nixlore.dev>
+In-Reply-To: <208261@nixpkgs.nixlore.dev>
+References: <208261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232#issuecomment-1374635876
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208261#issuecomment-1374650923
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi et al., got a patch from upstream: https://github.com/NixOS/nixpkgs/pull/209570
+Closing in favor of #209591
