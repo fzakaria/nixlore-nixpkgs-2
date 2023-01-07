@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt-extras: 2022-11-11 -> 2023-01-05
-Date: Sat, 07 Jan 2023 08:33:13 +0000
-Message-ID: <209432.patch.ea66dab585d0@nixpkgs.nixlore.dev>
-In-Reply-To: <209432@nixpkgs.nixlore.dev>
-References: <209432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
+Date: Sat, 07 Jan 2023 08:41:56 +0000
+Message-ID: <209063.rc1063976930@nixpkgs.nixlore.dev>
+In-Reply-To: <209063.rc1063975917@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev> <209063.rc1063975917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209432/commits/ea66dab585d0e41f7a0df526a243f48ba55dd3b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1063976930
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/build-managers/sbt-extras/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -109,12 +106,13 @@ let
+> [...]
+> -  # coreutils, GCC, etc.
+> -
+> +  # The bootstrap process proceeds in several steps. Our high-level plan
+> +  # is the following:
+> +  #
+> +  # - build binutils with bootstrapTools
+> +  # - build gcc with bootstrapTools
+> +  # - build glibc with bootstrapTools + gcc from nixpkgs (embed libgcc_s.so.1)
 
-diff --git a/pkgs/development/tools/build-managers/sbt-extras/default.nix b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-index aa7f997d1935..81f6c8dcff67 100644
---- a/pkgs/development/tools/build-managers/sbt-extras/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt-extras/default.nix
-@@ -3,14 +3,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbt-extras";
--  rev = "5eeee846642c8226931263ed758ef80f077cadaf";
--  version = "2022-11-11";
-+  rev = "32c96866364964b3e2f7272e0f9ef3e1a76ea7d7";
-+  version = "2023-01-05";
- 
-   src = fetchFromGitHub {
-     owner = "paulp";
-     repo = "sbt-extras";
-     inherit rev;
--    sha256 = "2eUGQa0SdfnENbnjy9ZDxd0lKhUrzmTyDLB4fupqVIs=";
-+    sha256 = "AgwqWmNkUkyQDu6R8LO86/JYJJHI6ZjEhPglt/jWBRY=";
-   };
- 
-   dontBuild = true;
+It's not about ARMv8.1+ atomics per se. What's happening here is:
+
+* GCC 11 adds multiple symbols related to aarch64 atomics to libgcc_s, which our bootstrap GCC 9 libgcc_s does not have
+* which means applications built with GCC 11 expect those symbols to be there, and crash when they aren't
+* which means we can't use GCC 11 on aarch64 without patching things to link the correct libgcc_s
+* which is starting to hold back a lot of things that need C++17
+
+For some examples of that, see #209113 (rustc), #201485 (llvm), https://github.com/NixOS/nixpkgs/blob/45ccf597070d2321be4984d2f653e75f5099e4ae/pkgs/desktops/plasma-5/kwin/0001-Revert-x11-Refactor-output-updates.patch (kwin).
+
+"Just update bootstrap-tools" also comes with its own issues as seen in #207135.
+
+I think it's worth building towards a correct solution here, so we don't have to deal with that again.
