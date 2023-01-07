@@ -1,19 +1,17 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fix replaceStdenv evaluation: avoid infinite recursion
-Date: Fri, 06 Jan 2023 20:37:10 +0000
-Message-ID: <144747.c1374104787@nixpkgs.nixlore.dev>
+Date: Sat, 07 Jan 2023 03:48:07 +0000
+Message-ID: <144747.c1374368030@nixpkgs.nixlore.dev>
 In-Reply-To: <144747@nixpkgs.nixlore.dev>
 References: <144747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#issuecomment-1374104787
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144747#issuecomment-1374368030
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also use this patch to build shared library for ubuntu with older glibc, and can confirm it works.
-Here is the overlay: https://github.com/CertainLach/VivePro2-Linux-Driver/blob/master/nix/oldGlibc.nix
+Thanks for confirming it works for you. I'm inclined to just try it and see how far we get at this point.
 
-If nixpkgs is switched to original one here: https://github.com/CertainLach/VivePro2-Linux-Driver/blob/master/flake.nix#L4
-Then `nix build .#driver-proxy-release` will fail with the inifinite recursion error
+@trofi @tpwrules would you happen to have any comments on this?
