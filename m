@@ -1,41 +1,85 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arubaotp-seed-extractor: init at unstable-22-12-2022
-Date: Sat, 07 Jan 2023 15:37:05 +0000
-Message-ID: <209502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arubaotp-seed-extractor: init at unstable-22-12-2022
+Date: Sat, 07 Jan 2023 15:37:06 +0000
+Message-ID: <209502.patch.37455d156a81@nixpkgs.nixlore.dev>
+In-Reply-To: <209502@nixpkgs.nixlore.dev>
+References: <209502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209502/commits/37455d156a813601a8eb324dc20b30f864963658
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/andry08/ArubaOTP-seed-extractor
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209502
-base-commit: d726ea1e12dec66801e498f94eae5d1fa8a0584a
+ .../arubaotp-seed-extractor/default.nix       | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/security/arubaotp-seed-extractor/default.nix
+
+diff --git a/pkgs/tools/security/arubaotp-seed-extractor/default.nix b/pkgs/tools/security/arubaotp-seed-extractor/default.nix
+new file mode 100644
+index 000000000000..a1ab0fd9f290
+--- /dev/null
++++ b/pkgs/tools/security/arubaotp-seed-extractor/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++}:
++
++python3Packages.buildPythonApplication {
++  pname = "arubaotp-seed-extractor";
++  version = "unstable-22-12-2022";
++
++  src = fetchFromGitHub {
++    owner = "andry08";
++    repo = "ArubaOTP-seed-extractor";
++    rev = "534f78bb71594d5806fd2d7a8eade109b0e1d402";
++    hash = "sha256-1pv88OClskQOPtJaP7g0duXMe/X3M6Tk+ituZ9UxoIE=";
++  };
++
++  format = "other";
++
++  nativeBuildInputs = [
++    python3Packages.wrapPython
++  ];
++
++  pythonPath = with python3Packages; [
++    pycryptodome
++    pyotp
++    qrcode
++    requests
++  ];
++
++  installPhase = ''
++    libdir="$out/lib/${python3Packages.python.libPrefix}/site-packages/arubaotp-seed-extractor"
++    mkdir -p "$libdir"
++    cp scripts/* "$libdir"
++    chmod +x "$libdir/main.py"
++    wrapPythonProgramsIn "$libdir" "$pythonPath"
++    mkdir -p $out/bin
++    ln -s "$libdir/main.py" $out/bin/arubaotp-seed-extractor
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/andry08/ArubaOTP-seed-extractor";
++    description = "Extract TOTP seed instead of using ArubaOTP app";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d260b44f76ac..818664503c2e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1317,6 +1317,8 @@ with pkgs;
+ 
+   arch-install-scripts = callPackage ../tools/misc/arch-install-scripts {};
+ 
++  arubaotp-seed-extractor = callPackage ../tools/security/arubaotp-seed-extractor { };
++
+   audible-cli = callPackage ../tools/misc/audible-cli { };
+ 
+   auditwheel = callPackage ../tools/package-management/auditwheel { };
