@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi-protect-backup: 0.8.7 -> 0.8.8
-Date: Sat, 07 Jan 2023 15:40:24 +0000
-Message-ID: <209503.patch.68cee09bbe38@nixpkgs.nixlore.dev>
-In-Reply-To: <209503@nixpkgs.nixlore.dev>
-References: <209503@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.9.3_=E2=86=92_5.9.4?=
+Date: Sat, 07 Jan 2023 15:43:11 +0000
+Message-ID: <209121.merged.1673106191@nixpkgs.nixlore.dev>
+In-Reply-To: <209121@nixpkgs.nixlore.dev>
+References: <209121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209503/commits/68cee09bbe381e2dd69be0267b815e91e8caa365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209121
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/backup/unifi-protect-backup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
-index 410ff23a4624..16169e98b1ff 100644
---- a/pkgs/applications/backup/unifi-protect-backup/default.nix
-+++ b/pkgs/applications/backup/unifi-protect-backup/default.nix
-@@ -2,7 +2,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "unifi-protect-backup";
--  version = "0.8.7";
-+  version = "0.8.8";
- 
-   format = "pyproject";
- 
-@@ -10,7 +10,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "ep1cman";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VIA7/jWMuAWYle3tBDgKU5PJ9wkHChEjNns8lhYr1K8=";
-+    hash = "sha256-Z8qK7LprMyXl5irx9Xrs/RgqvNcFVBqLBSljovr6oiE=";
-   };
- 
-   preBuild = ''
+Merged into master as 13b3fa84dc31155f3af1968b760180c677e4a703.
