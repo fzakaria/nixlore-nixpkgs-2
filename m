@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmpc: 1.2.1 -> 1.3.1
-Date: Sun, 08 Jan 2023 17:29:21 +0000
-Message-ID: <209285.merged.1673198961@nixpkgs.nixlore.dev>
-In-Reply-To: <209285@nixpkgs.nixlore.dev>
-References: <209285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add gnat12 package for x86_64-darwin
+Date: Sun, 08 Jan 2023 17:43:45 +0000
+Message-ID: <209423.c1374889504@nixpkgs.nixlore.dev>
+In-Reply-To: <209423@nixpkgs.nixlore.dev>
+References: <209423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209285
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209423#issuecomment-1374889504
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9eddb091f593c9520e5ebfaa069778cb759b3eb2.
+Can confirm all the same packages build for me on macos 10.15
