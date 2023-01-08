@@ -1,18 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qownnotes: add darwin support
-Date: Sun, 08 Jan 2023 12:42:03 +0000
-Message-ID: <208752.c1374827065@nixpkgs.nixlore.dev>
-In-Reply-To: <208752@nixpkgs.nixlore.dev>
-References: <208752@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 12:43:32 +0000
+Message-ID: <208752.rc1064136722@nixpkgs.nixlore.dev>
+In-Reply-To: <208752.patch.6d934670db8a@nixpkgs.nixlore.dev>
+References: <208752@nixpkgs.nixlore.dev> <208752.patch.6d934670db8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752#issuecomment-1374827065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752#discussion_r1064136722
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the information, that it build fine for you. However, I don't get why we would need another PR.
-> I also refactored a bit and added some bits and pieces that would be nice to have, so please let's stick to this PR.
+> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+> @@ -1,29 +1,69 @@
+> [...]
+> -  nativeBuildInputs = [ qmake qttools ];
+> +  dontWrapQtApps = true;
+> 
+> -  buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
+> -    ++ lib.optionals stdenv.isLinux [ qtwayland ];
+> +  preFixup = ''
+> +      wrapQtApp "$out/bin/${appname}"
+> +  '';
 
-The PR was about adding `qownnotes-bin`, whereas it is not now. I think the description of this PR should be modified.
+Is this a negative effect of the extra symlink?
