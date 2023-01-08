@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build
-Date: Sun, 08 Jan 2023 14:43:55 +0000
-Message-ID: <209081.merged.1673189035@nixpkgs.nixlore.dev>
-In-Reply-To: <209081@nixpkgs.nixlore.dev>
-References: <209081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-options-doc: skip re-escaping literal expressions
+Date: Sun, 08 Jan 2023 14:51:57 +0000
+Message-ID: <209501.c1374854320@nixpkgs.nixlore.dev>
+In-Reply-To: <209501@nixpkgs.nixlore.dev>
+References: <209501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209081
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501#issuecomment-1374854320
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d1c16912b5aa34d4df804c012d9973b2b3cf82.
+Yes, that looks like the place to do it. It would be nice if we could make ofborg could pick that up...
