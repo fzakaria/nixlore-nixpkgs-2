@@ -1,75 +1,91 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] make-bootstrap-tools: take coreutilsMinimal, cpio from pkgs
-Date: Sun, 08 Jan 2023 00:58:26 +0000
-Message-ID: <209601.patch.8d0d8e7297bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] stdenv: add minimal flag
+Date: Sun, 08 Jan 2023 00:58:27 +0000
+Message-ID: <209601.patch.77c21730c6ce@nixpkgs.nixlore.dev>
 In-Reply-To: <209601@nixpkgs.nixlore.dev>
 References: <209601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209601/commits/8d0d8e7297bc0237b8cd10d3fc20b68c5b6359c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209601/commits/77c21730c6ce6a0476803978c3e3781112b850e5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 14 +++++---------
- pkgs/top-level/all-packages.nix            |  7 +++++++
- 2 files changed, 12 insertions(+), 9 deletions(-)
+ pkgs/stdenv/linux/default.nix | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index ef8e525ff3e0..4f9d65e8f118 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -14,20 +14,16 @@
-     '';
-   }}/bin/busybox"
- , bootGCC ? pkgs.gcc.cc.override { enableLTO = false; }
-+, nukeReferences ? pkgs.buildPackages.nukeReferences
-+, cpio ? pkgs.buildPackages.cpio
-+, rebootstrap ? false
- }:
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 6fcea6db14b9..5eb03f3dd8d4 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -67,6 +67,8 @@
+ #   https://bugzilla.redhat.com/show_bug.cgi?id=1830472
+ , rebootstrap ? localSystem.isAarch64
  
- let
-   libc = pkgs.stdenv.cc.libc;
- in with pkgs; rec {
++, minimal ? false
++
+ , bootstrapFiles ?
+   let table = {
+     glibc = {
+@@ -198,7 +200,19 @@ in
  
--
--  coreutilsMinimal = coreutils.override (args: {
--    # We want coreutils without ACL/attr support.
--    aclSupport = false;
--    attrSupport = false;
--    # Our tooling currently can't handle scripts in bin/, only ELFs and symlinks.
--    singleBinary = "symlinks";
--  });
-+  inherit (pkgs) coreutilsMinimal;
+ # when rebootstrapping, we first prepend a copy of the stdenv stages
+ # that use the fetched bootstrapFiles:
+-lib.optionals rebootstrap (import ./. (args // { rebootstrap = false; })) ++
++lib.optionals rebootstrap (import ./. (args // {
++  rebootstrap = false;
++  minimal = true;
++  overlays = overlays ++ [ (final: prev: {
++    gettext = null;
++    help2man = null;
++    texinfo = null;
++    python3Minimal = null;
++    python3 = null;
++    libxcrypt = null;
++    coreutils = prev.coreutilsMinimal;
++  }) ];
++})) ++
  
-   tarMinimal = gnutar.override { acl = null; };
+ [
+   (prevStage: {
+@@ -218,6 +232,7 @@ lib.optionals rebootstrap (import ./. (args // { rebootstrap = false; })) ++
+            busyboxMinimal = prevStage.stdenv.bootstrapFiles.busybox;
+            # don't rebuild a custom compiler
+            bootGCC = prevStage.gcc.cc;
++           nukeReferences = prevStage.nukeReferences.override { perl = prevStage.stdenv.bootstrapTools; };
+          }).bootstrapFiles else bootstrapFiles);
+   })
  
-@@ -50,7 +46,7 @@ in with pkgs; rec {
-         schedulingPriority = 200;
+@@ -267,6 +282,8 @@ lib.optionals rebootstrap (import ./. (args // { rebootstrap = false; })) ++
        };
+       coreutils = bootstrapTools;
+       gnugrep = bootstrapTools;
++    } // lib.optionalAttrs minimal {
++      nukeReferences = prevStage.nukeReferences.override { perl = prevStage.bootstrapTools; };
+     };
+   })
  
--      nativeBuildInputs = [ buildPackages.nukeReferences buildPackages.cpio ];
-+      nativeBuildInputs = [ nukeReferences cpio ];
+@@ -303,7 +320,7 @@ lib.optionals rebootstrap (import ./. (args // { rebootstrap = false; })) ++
+       # This is not an issue for the final stdenv, because this perl
+       # won't be included in the final stdenv and won't be exported to
+       # top-level pkgs as an override either.
+-      perl = super.perl.override { enableThreading = false; enableCrypt = false; };
++      perl = if minimal then prevStage.bootstrapTools else super.perl.override { enableThreading = false; enableCrypt = false; };
+     };
+   })
  
-       buildCommand = ''
-         set -x
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c49af2dfcb39..b4f0ce16e292 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6139,6 +6139,13 @@ with pkgs;
-   coreutils =  callPackage ../tools/misc/coreutils { };
-   coreutils-full = coreutils.override { minimal = false; };
-   coreutils-prefixed = coreutils.override { withPrefix = true; singleBinary = false; };
-+  coreutilsMinimal = callPackage ../tools/misc/coreutils {  # this is for the bootstrapFiles
-+    # We want coreutils without ACL/attr support.
-+    aclSupport = false;
-+    attrSupport = false;
-+    # Our tooling currently can't handle scripts in bin/, only ELFs and symlinks.
-+    singleBinary = "symlinks";
-+  };
+@@ -568,7 +585,12 @@ lib.optionals rebootstrap (import ./. (args // { rebootstrap = false; })) ++
+           inherit (self) stdenv runCommandLocal patchelf libunistring;
+         };
  
-   corkscrew = callPackage ../tools/networking/corkscrew { };
- 
++      } // lib.optionalAttrs (!minimal) {
+         gnumake = super.gnumake.override { inBootstrap = false; };
++      } // lib.optionalAttrs minimal {
++        fetchurl = prevStage.stdenv.fetchurlBoot;
++        cpio = prevStage.bootstrapTools;
++        nukeReferences = prevStage.nukeReferences.override { perl = prevStage.bootstrapTools; };
+       } // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
+         # Need to get rid of these when cross-compiling.
+         inherit (prevStage) binutils binutils-unwrapped;
