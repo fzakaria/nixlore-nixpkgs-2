@@ -1,41 +1,219 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] stdenv: add minimal flag
-Date: Sun, 08 Jan 2023 00:58:17 +0000
-Message-ID: <209601@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] stdenv: add rebootstrap parameter
+Date: Sun, 08 Jan 2023 00:58:18 +0000
+Message-ID: <209601.patch.1a0bdc0de1ba@nixpkgs.nixlore.dev>
+In-Reply-To: <209601@nixpkgs.nixlore.dev>
+References: <209601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209601/commits/1a0bdc0de1bad45adb17f1706f34bda6c8abdf06
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is #209462, plus optimizations to reduce the number of rebuilds on aarch64.  The complexity/benefit tradeoff here is up for debate.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209601
-base-commit: 410c7fca50b878417fae4d323235dfeda0940df2
+ pkgs/stdenv/cross/default.nix   |  3 +++
+ pkgs/stdenv/custom/default.nix  |  3 +++
+ pkgs/stdenv/darwin/default.nix  |  2 ++
+ pkgs/stdenv/default.nix         |  7 +++++++
+ pkgs/stdenv/freebsd/default.nix |  3 +++
+ pkgs/stdenv/linux/default.nix   | 32 ++++++++++++++++++++------------
+ pkgs/stdenv/native/default.nix  |  2 ++
+ 7 files changed, 40 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index bf410ec0a684..ddafa3d2c9ae 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -1,7 +1,10 @@
+ { lib
+ , localSystem, crossSystem, config, overlays, crossOverlays ? []
++, rebootstrap ? false
+ }:
+ 
++assert rebootstrap -> throw "bootstrapping is irrelevant to stdenv/cross";
++
+ let
+   bootStages = import ../. {
+     inherit lib localSystem overlays;
+diff --git a/pkgs/stdenv/custom/default.nix b/pkgs/stdenv/custom/default.nix
+index 4c7380118f7d..9fc4a069f0c6 100644
+--- a/pkgs/stdenv/custom/default.nix
++++ b/pkgs/stdenv/custom/default.nix
+@@ -1,7 +1,10 @@
+ { lib
+ , localSystem, crossSystem, config, overlays, crossOverlays ? []
++, rebootstrap ? false
+ }:
+ 
++assert rebootstrap -> throw "bootstrapping is not relevant to stdenv/custom";
++
+ assert crossSystem == localSystem;
+ 
+ let
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 76c44870f4ad..aad704f324d2 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -34,9 +34,11 @@
+       cpio = fetch { file = "cpio"; sha256 = "sha256-SWkwvLaFyV44kLKL2nx720SvcL4ej/p2V/bX3uqAGO0="; };
+       tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "sha256-kRC/bhCmlD4L7KAvJQgcukk7AinkMz4IwmG1rqlh5tA="; executable = false; };
+     }
++, rebootstrap ? false
+ }:
+ 
+ assert crossSystem == localSystem;
++assert rebootstrap -> throw "darwin does not yet support automatic rebootstrapping";
+ 
+ let
+   inherit (localSystem) system;
+diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+index 7a2ad665e09d..ccee907f8bb6 100644
+--- a/pkgs/stdenv/default.nix
++++ b/pkgs/stdenv/default.nix
+@@ -8,6 +8,13 @@
+   lib
+   # Args to pass on to the pkgset builder, too
+ , localSystem, crossSystem, config, overlays, crossOverlays ? []
++
++# If true, the bootstrapFiles will be rebuilt, resulting in a stdenv
++# built by the same compiler as its bootstrap tools.  Turning this
++# feature on will considerably increase the rebuild cycle, but may
++# help with troubleshooting the bootstrap.
++, rebootstrap ? false
++
+ } @ args:
+ 
+ let
+diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
+index de6608587605..3eafa152302c 100644
+--- a/pkgs/stdenv/freebsd/default.nix
++++ b/pkgs/stdenv/freebsd/default.nix
+@@ -1,7 +1,10 @@
+ { lib
+ , localSystem, crossSystem, config, overlays, crossOverlays ? []
++, rebootstrap ? false
+ }:
+ 
++assert rebootstrap -> throw "stdenv/freebsd does not yet support automatic rebootstrapping";
++
+ assert crossSystem == localSystem;
+ let inherit (localSystem) system;
+     fetchURL = import <nix/fetchurl.nix>;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 870fb04c3883..d1d8475d0227 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -58,7 +58,7 @@
+ #     $ nix-tree --derivation $(nix-instantiate -A stdenv)
+ { lib
+ , localSystem, crossSystem, config, overlays, crossOverlays ? []
+-
++, rebootstrap ? false
+ , bootstrapFiles ?
+   let table = {
+     glibc = {
+@@ -93,7 +93,7 @@
+   files = archLookupTable.${localSystem.system} or (if getCompatibleTools != null then getCompatibleTools
+     else (abort "unsupported platform for the pure Linux stdenv"));
+   in files
+-}:
++} @args:
+ 
+ assert crossSystem == localSystem;
+ 
+@@ -117,7 +117,7 @@ let
+ 
+ 
+   # Download and unpack the bootstrap tools (coreutils, GCC, Glibc, ...).
+-  bootstrapTools = import (if localSystem.libc == "musl" then ./bootstrap-tools-musl else ./bootstrap-tools) {
++  unpackBootstrapTools = bootstrapFiles: import (if localSystem.libc == "musl" then ./bootstrap-tools-musl else ./bootstrap-tools) {
+     inherit system bootstrapFiles;
+     extraAttrs = lib.optionalAttrs
+       config.contentAddressedByDefault
+@@ -135,10 +135,9 @@ let
+   # the bootstrap.  In all stages, we build an stdenv and the package
+   # set that can be built with that stdenv.
+   stageFun = prevStage:
+-    { name, overrides ? (self: super: {}), extraNativeBuildInputs ? [] }:
++    { name, overrides ? (self: super: {}), extraNativeBuildInputs ? [], bootstrapTools ? prevStage.bootstrapTools }:
+ 
+     let
+-
+       thisStdenv = import ../generic {
+         name = "${name}-stdenv-linux";
+         buildPlatform = localSystem;
+@@ -177,9 +176,11 @@ let
+           stdenvNoCC = prevStage.ccWrapperStdenv;
+         };
+ 
+-        overrides = self: super: (overrides self super) // { fetchurl = thisStdenv.fetchurlBoot; };
++        overrides = self: super: (overrides self super) // {
++          fetchurl = thisStdenv.fetchurlBoot;
++          inherit bootstrapTools;
++        };
+       };
+-
+     in {
+       inherit config overlays;
+       stdenv = thisStdenv;
+@@ -187,15 +188,22 @@ let
+ 
+ in
+ 
+-[
++# when rebootstrapping, we first prepend a copy of the stdenv stages
++# that use the fetched bootstrapFiles:
++lib.optionals rebootstrap (import ./. (args // { rebootstrap = false; })) ++
+ 
+-  ({}: {
++[
++  (prevStage: {
+     __raw = true;
+-
+     gcc-unwrapped = null;
+     binutils = null;
+     coreutils = null;
+     gnugrep = null;
++    bootstrapTools =
++      unpackBootstrapTools
++        (if   rebootstrap
++         then prevStage.freshBootstrapTools.bootstrapFiles
++         else bootstrapFiles);
+   })
+ 
+   # Build a dummy stdenv with no GCC or working fetchurl.  This is
+@@ -203,7 +211,7 @@ in
+   #
+   # resulting stage0 stdenv:
+   # - coreutils, binutils, glibc, gcc: from bootstrapFiles
+-  (prevStage: stageFun prevStage {
++  ({ bootstrapTools, ...}@prevStage: stageFun prevStage {
+     name = "bootstrap-stage0";
+ 
+     overrides = self: super: {
+@@ -477,7 +485,7 @@ in
+   #        and the bootstrapTools-built, statically-linked
+   #        lib{mpfr,mpc,gmp,isl}.a which are linked into the final gcc
+   #        (see commit cfde88976ba4cddd01b1bb28b40afd12ea93a11d).
+-  (prevStage: {
++  ({ bootstrapTools, ...}@prevStage: {
+     inherit config overlays;
+     stdenv = import ../generic rec {
+       name = "stdenv-linux";
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index 87862b84bc1b..c50799db1e51 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -1,8 +1,10 @@
+ { lib
+ , localSystem, crossSystem, config, overlays, crossOverlays ? []
++, rebootstrap
+ }:
+ 
+ assert crossSystem == localSystem;
++assert rebootstrap -> throw "stdenv/native does not yet support automatic rebootstrapping";
+ 
+ let
+   inherit (localSystem) system;
