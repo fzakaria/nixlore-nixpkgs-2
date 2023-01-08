@@ -1,82 +1,21 @@
-From: "Akhil Indurti" <aindurti@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calcium: init at 0.4.1
-Date: Sun, 08 Jan 2023 08:24:26 +0000
-Message-ID: <209645.patch.fc63c84bbf44@nixpkgs.nixlore.dev>
-In-Reply-To: <209645@nixpkgs.nixlore.dev>
-References: <209645@nixpkgs.nixlore.dev>
+Subject: Re: Request: Document "Hacking" in CONTRIBUTING.md
+Date: Sun, 08 Jan 2023 08:27:34 +0000
+Message-ID: <209635.c1374757251@nixpkgs.nixlore.dev>
+In-Reply-To: <209635@nixpkgs.nixlore.dev>
+References: <209635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209645/commits/fc63c84bbf446344935e826af840364d04529ae6
-X-GitHub-Login: smasher164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209635#issuecomment-1374757251
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/calcium/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/libraries/calcium/default.nix
+I still think that if you are contributing a package to Nixpkgs, it is best to add an attribute to the appropriate package set. Then you will be able to just use e.g. `nix-build -A ocamlPackages.ocaml_expat`:
 
-diff --git a/pkgs/development/libraries/calcium/default.nix b/pkgs/development/libraries/calcium/default.nix
-new file mode 100644
-index 000000000000..f73ee91b4f77
---- /dev/null
-+++ b/pkgs/development/libraries/calcium/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, mpir
-+, gmp
-+, mpfr
-+, flint
-+, arb
-+, antic
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "calcium";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "fredrik-johansson";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-Ony2FGMnWyNqD7adGeiDtysHNZ4ClMvQ1ijVPSHJmyc=";
-+  };
-+
-+  buildInputs = [ mpir gmp mpfr flint arb antic ];
-+
-+  configureFlags = [
-+    "--with-gmp=${gmp}"
-+    "--with-mpir=${mpir}"
-+    "--with-mpfr=${mpfr}"
-+    "--with-flint=${flint}"
-+    "--with-arb=${arb}"
-+    "--with-antic=${antic}"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "A C library for exact computation with real and complex numbers";
-+    homepage = "https://fredrikj.net/calcium/";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ smasher164 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f50f92d1994d..14753d024955 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18794,6 +18794,8 @@ with pkgs;
-     };
-   });
- 
-+  calcium = callPackage ../development/libraries/calcium {};
-+
-   cubeb = callPackage ../development/libraries/audio/cubeb {
-     inherit (darwin.apple_sdk.frameworks) AudioUnit CoreAudio CoreServices;
-   };
+https://github.com/NixOS/nixpkgs/blob/e9857feb1d4c30e0ac9e7b8d94a165c30f6c9ad3/pkgs/top-level/ocaml-packages.nix#L981-L984
+
+Looks like the [OCaml section of the manual](https://nixos.org/manual/nixpkgs/stable/#sec-language-ocaml) does not mention that OCaml packages are defined in `pkgs/top-level/ocaml-packages.nix`. There should probably be a paragraph about it like in the [Octave section](https://nixos.org/manual/nixpkgs/stable/#ssec-octave-packaging):
+
+> All Octave packages are defined in [pkgs/top-level/octave-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/octave-packages.nix) rather than `pkgs/all-packages.nix` . Each package is defined in their own file in the [pkgs/development/octave-modules](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/octave-modules) directory. Octave packages are made available through `all-packages.nix` through both the attribute `octavePackages` and `octave.pkgs` . You can test building an Octave package as follows:
