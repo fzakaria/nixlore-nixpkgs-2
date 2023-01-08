@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoxide: 0.8.3 -> 0.9.0
-Date: Sun, 08 Jan 2023 03:39:29 +0000
-Message-ID: <209605.merged.1673149169@nixpkgs.nixlore.dev>
-In-Reply-To: <209605@nixpkgs.nixlore.dev>
-References: <209605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karmor: 0.11.1 -> 0.11.4
+Date: Sun, 08 Jan 2023 03:44:45 +0000
+Message-ID: <209603.r1239728891@nixpkgs.nixlore.dev>
+In-Reply-To: <209603@nixpkgs.nixlore.dev>
+References: <209603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209605
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209603#pullrequestreview-1239728891
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3279887b97859099481cb658bdfd51cb70487554.
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
