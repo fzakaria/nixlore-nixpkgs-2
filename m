@@ -1,19 +1,94 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch: add qtbase/spirv-tools as deps
+Subject: [PATCH 7/8] python3.pkgs.sphinx-tabs: init at 3.4.1
 Date: Sun, 08 Jan 2023 14:00:54 +0000
-Message-ID: <209599.r1239787192@nixpkgs.nixlore.dev>
-In-Reply-To: <209599@nixpkgs.nixlore.dev>
-References: <209599@nixpkgs.nixlore.dev>
+Message-ID: <209696.patch.7cb6798bf1e4@nixpkgs.nixlore.dev>
+In-Reply-To: <209696@nixpkgs.nixlore.dev>
+References: <209696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209599#pullrequestreview-1239787192
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209696/commits/7cb6798bf1e48523ac75f047a9492a9b6ad3fa76
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ .../python-modules/sphinx-tabs/default.nix    | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-tabs/default.nix
 
-Nit: I would like to see the rationale for the change in the commit message. (Currently it's only seen in the PR message, but that's not stored in git.)
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/sphinx-tabs/default.nix b/pkgs/development/python-modules/sphinx-tabs/default.nix
+new file mode 100644
+index 000000000000..9627dbaea4a7
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx-tabs/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonImportsCheckHook
++# documentation build dependencies
++, sphinxHook
++# runtime dependencies
++, sphinx
++, pygments
++, docutils
++# test dependencies
++, pytest
++, beautifulsoup4
++}:
++
++buildPythonPackage rec {
++  pname = "sphinx-tabs";
++  version = "3.4.1";
++  outputs = [ "out" "doc" ];
++
++  src = fetchFromGitHub {
++    owner = "executablebooks";
++    repo = "sphinx-tabs";
++    rev = "v${version}";
++    hash = "sha256-5lpo7NRCksXJOdbLSFjDxQV/BsxRBb93lA6tavz6YEs=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace 'docutils~=0.18.0' 'docutils'
++  '';
++
++  nativeBuildInputs = [
++    pythonImportsCheckHook
++    sphinxHook
++  ];
++
++  propagatedBuildInputs = [
++    sphinx
++    pygments
++    docutils
++  ];
++
++  checkInputs = [ pytest
++    beautifulsoup4
++  ];
++
++  pythonImportsCheck = [ "sphinx_tabs" ];
++
++  meta = with lib; {
++    description = "A sphinx extension for creating tabbed content when building HTML.";
++    homepage = "https://github.com/executablebooks/sphinx-tabs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kaction ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 11130816c87b..d8c0dd30cadf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10680,6 +10680,8 @@ self: super: with self; {
+ 
+   sphinx-thebe = callPackage ../development/python-modules/sphinx-thebe { };
+ 
++  sphinx-tabs = callPackage ../development/python-modules/sphinx-tabs { };
++
+   sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
+ 
+   sphinxcontrib-actdiag = callPackage ../development/python-modules/sphinxcontrib-actdiag { };
