@@ -1,32 +1,33 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nodejs-14_x: 14.21.1 -> 14.21.2
-Date: Sun, 08 Jan 2023 22:06:20 +0000
-Message-ID: <209766.patch.275ddaec5318@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nodejs-16_x: 16.18.1 -> 16.19.0
+Date: Sun, 08 Jan 2023 22:06:21 +0000
+Message-ID: <209766.patch.920bb038e9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <209766@nixpkgs.nixlore.dev>
 References: <209766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209766/commits/275ddaec5318819e9b911855d1f6b818e8ead43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209766/commits/920bb038e9f0ef9fa5b44814340437a156ba9587
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/v14.nix | 4 ++--
+ pkgs/development/web/nodejs/v16.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index 86358be5bcf0..4563dd7a045a 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -8,7 +8,7 @@ let
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index 8483e7251b4e..c8241ababc0d 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -10,8 +10,8 @@ let
  in
    buildNodejs {
      inherit enableNpm;
--    version = "14.21.1";
--    sha256 = "sha256-PbldbKcolXvwkLYwGnqdLYBxSyoG2Jih22XG5Csdp6w=";
-+    version = "14.21.2";
-+    sha256 = "00zzl43iis8mr8x48hww5ncj8mj5dmpn05rq7ihpffkp2q7rmw6q";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+-    version = "16.18.1";
+-    sha256 = "sha256-H4BRqI+G9CBk9EFf56mA5ZsKUC7Mje9YP2MDvE1EUjg=";
++    version = "16.19.0";
++    sha256 = "01k72p0hp4lhlpz1syd9cbkm2gpfww0hn10xdpmzd4i3x8dfq7sg";
+     patches = [
+       ./disable-darwin-v8-system-instrumentation.patch
+       ./bypass-darwin-xcrun-node16.patch
