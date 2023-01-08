@@ -1,35 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokemon-colorscripts-mac: init at stable=2021-08-10
-Date: Sun, 08 Jan 2023 18:32:57 +0000
-Message-ID: <186455.rc1064184740@nixpkgs.nixlore.dev>
-In-Reply-To: <186455.patch.940f5a5b7277@nixpkgs.nixlore.dev>
-References: <186455@nixpkgs.nixlore.dev> <186455.patch.940f5a5b7277@nixpkgs.nixlore.dev>
+Subject: Re: Building polars fails with cmake dependency error
+Date: Sun, 08 Jan 2023 20:10:51 +0000
+Message-ID: <186245.c1374917580@nixpkgs.nixlore.dev>
+In-Reply-To: <186245@nixpkgs.nixlore.dev>
+References: <186245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186455#discussion_r1064184740
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186245#issuecomment-1374917580
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pokemon-colorscripts-mac/default.nix b/pkgs/applications/misc/pokemon-colorscripts-mac/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +    substituteInPlace install.sh --replace /usr/local $out
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/opt
-> +    mkdir -p $out/bin
-> +    ./install.sh
-
-```suggestion
-    runHook preInstall
-
-    mkdir -p $out/opt
-    mkdir -p $out/bin
-    ./install.sh
-    
-    runHook postInstall    
-```
+Rustc_bootstrap = 1 is basically the equivalent of using nightly. Thats not ideal, but if we can get the package for now, then there js a chance we can get rid of it later. I would just add a comment above it to revisit the decision to keep this on every new rust version. The nightly api they are using will surely stabilize at some point. Are you interested in doing a PR ?
