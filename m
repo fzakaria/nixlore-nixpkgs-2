@@ -1,39 +1,20 @@
-From: "Tobias Bora" <tobias.bora@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/11]_Fix_editorconfig-checker=E2=80=A6_really_annoying?= =?utf-8?q?_on_trailing_whitespace?=
-Date: Sun, 08 Jan 2023 10:59:16 +0000
-Message-ID: <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
-In-Reply-To: <209669@nixpkgs.nixlore.dev>
-References: <209669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] warzone2100: 4.3.2 -> 4.3.3
+Date: Sun, 08 Jan 2023 11:00:46 +0000
+Message-ID: <209670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669/commits/113aa06023509a9f005ee63cf3b6844c9d67734c
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209670
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/glaxnimate/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #208767.
 
-diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
-index c3cba5858ead..2fdb82869f3b 100644
---- a/pkgs/applications/video/glaxnimate/default.nix
-+++ b/pkgs/applications/video/glaxnimate/default.nix
-@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
-     cmake
-     wrapQtAppsHook
-   ];
-+
-   buildInputs = [
-     zlib
-     potrace
-@@ -65,7 +66,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   qtWrapperArgs = [ ''--prefix PATH : ${python3WithLibs}/bin'' ];
--  
-+
-   passthru.tests.version = testers.testVersion {
-     package = glaxnimate;
-     command = "${xvfb-run}/bin/xvfb-run glaxnimate --version";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209670
+base-commit: 8c54d842d9544361aac5f5b212ba04e4089e8efe
