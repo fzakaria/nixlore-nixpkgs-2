@@ -1,17 +1,22 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "fmarl" <fmarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxker: 0.1.10 -> 0.1.11
-Date: Sun, 08 Jan 2023 11:52:53 +0000
-Message-ID: <209677.r1239770603@nixpkgs.nixlore.dev>
-In-Reply-To: <209677@nixpkgs.nixlore.dev>
-References: <209677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lsp-bridge: init at 20230104
+Date: Sun, 08 Jan 2023 11:58:02 +0000
+Message-ID: <209652.rc1064129881@nixpkgs.nixlore.dev>
+In-Reply-To: <209652.rc1064124808@nixpkgs.nixlore.dev>
+References: <209652@nixpkgs.nixlore.dev> <209652.rc1064124808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209677#pullrequestreview-1239770603
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209652#discussion_r1064129881
+X-GitHub-Login: fmarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+> @@ -0,0 +1,78 @@
+> +{ lib
+> +, trivialBuild
+> +, fetchFromGitHub
+> +, python310Packages
 
-Reviewed-by: siph <siph@users.noreply.github.com>
+Thanks for the hint, done that.
