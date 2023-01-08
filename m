@@ -1,39 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] atftp: 0.7.5 -> 0.8.0
-Date: Sun, 08 Jan 2023 17:29:40 +0000
-Message-ID: <209726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] atftp: update meta
+Date: Sun, 08 Jan 2023 17:29:41 +0000
+Message-ID: <209726.patch.d458a6b57204@nixpkgs.nixlore.dev>
+In-Reply-To: <209726@nixpkgs.nixlore.dev>
+References: <209726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209726/commits/d458a6b57204715bd375f967f7b8cf0ef5361500
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209726
-base-commit: 186a0b45757c69e2408c6ed239e517695ec6a303
+ pkgs/tools/networking/atftp/default.nix | 38 +++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/atftp/default.nix b/pkgs/tools/networking/atftp/default.nix
+index ca06afe7bdbf..30da8a699450 100644
+--- a/pkgs/tools/networking/atftp/default.nix
++++ b/pkgs/tools/networking/atftp/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchurl, readline, tcp_wrappers, pcre, makeWrapper, gcc, ps }:
++{ lib
++, stdenv
++, fetchurl
++, gcc
++, makeWrapper
++, pcre
++, ps
++, readline
++, tcp_wrappers
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "atftp";
+@@ -14,19 +23,32 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ readline tcp_wrappers pcre gcc ];
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildInputs = [
++    gcc
++    pcre
++    readline
++    tcp_wrappers
++  ];
++
++  checkInputs = [
++    ps
++  ];
+ 
+   # Expects pre-GCC5 inline semantics
+   NIX_CFLAGS_COMPILE = "-std=gnu89";
+ 
+   doCheck = true;
+-  checkInputs = [ ps ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Advanced tftp tools";
+-    maintainers = [ lib.maintainers.raskin ];
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl2Plus;
++    changelog = "https://sourceforge.net/p/atftp/code/ci/v${version}/tree/Changelog";
++    homepage = "https://sourceforge.net/projects/atftp/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ raskin ];
++    platforms = platforms.linux;
+   };
+ }
