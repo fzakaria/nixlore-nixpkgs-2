@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] emacs: build pgtk variant with full image support
-Date: Sun, 08 Jan 2023 14:39:35 +0000
-Message-ID: <207347.merged.1673188775@nixpkgs.nixlore.dev>
-In-Reply-To: <207347@nixpkgs.nixlore.dev>
-References: <207347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chuck: 1.4.1.0 -> 1.4.1.1, unbreak on aarch64-darwin
+Date: Sun, 08 Jan 2023 14:54:00 +0000
+Message-ID: <207296.r1239794415@nixpkgs.nixlore.dev>
+In-Reply-To: <207296@nixpkgs.nixlore.dev>
+References: <207296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207347
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207296#pullrequestreview-1239794415
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 5fe241c17b0091510e2758ff4e32a1b11028e9af.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
