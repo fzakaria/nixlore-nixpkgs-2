@@ -1,21 +1,17 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 1.10.2 -> 1.11.3
-Date: Sun, 08 Jan 2023 09:49:26 +0000
-Message-ID: <209591.c1374780933@nixpkgs.nixlore.dev>
-In-Reply-To: <209591@nixpkgs.nixlore.dev>
-References: <209591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmacct: 1.7.7 -> 1.7.8
+Date: Sun, 08 Jan 2023 09:50:45 +0000
+Message-ID: <209656.r1239756278@nixpkgs.nixlore.dev>
+In-Reply-To: <209656@nixpkgs.nixlore.dev>
+References: <209656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209591#issuecomment-1374780933
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209656#pullrequestreview-1239756278
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixosTests.paperless:
-> 
-> Package is missing a meta section. If the package is using runCommand please make sure to inherit or create a meta section.
+Approved.
 
-A meta section seems to be present when looking at https://github.com/NixOS/nixpkgs/blob/37c6a32f8078d6dd795debadd89e9dc869f28845/nixos/tests/paperless.nix#L3
-
-Could this be some sort of mistake within `nixpkgs-review-checks`?
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
