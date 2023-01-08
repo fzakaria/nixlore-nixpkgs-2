@@ -1,28 +1,21 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qownnotes: add darwin support
-Date: Sun, 08 Jan 2023 15:23:36 +0000
-Message-ID: <208752.rc1064160581@nixpkgs.nixlore.dev>
-In-Reply-To: <208752.rc1064136722@nixpkgs.nixlore.dev>
-References: <208752@nixpkgs.nixlore.dev> <208752.rc1064136722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
+Date: Sun, 08 Jan 2023 15:28:26 +0000
+Message-ID: <208657.c1374862347@nixpkgs.nixlore.dev>
+In-Reply-To: <208657@nixpkgs.nixlore.dev>
+References: <208657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752#discussion_r1064160581
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#issuecomment-1374862347
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -1,29 +1,69 @@
-> [...]
-> -  nativeBuildInputs = [ qmake qttools ];
-> +  dontWrapQtApps = true;
-> 
-> -  buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
-> -    ++ lib.optionals stdenv.isLinux [ qtwayland ];
-> +  preFixup = ''
-> +      wrapQtApp "$out/bin/${appname}"
-> +  '';
+Result of `nixpkgs-review pr 208657` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@wegank No, this is needed anyways.
-Does it build on darwin?
+  3 packages built:
+
+- qmk
+- simavr
+- tinygo
