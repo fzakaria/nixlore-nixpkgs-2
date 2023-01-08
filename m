@@ -1,21 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ropper: 1.13.7 -> 1.13.8
-Date: Sun, 08 Jan 2023 18:25:01 +0000
-Message-ID: <209732.c1374897333@nixpkgs.nixlore.dev>
-In-Reply-To: <209732@nixpkgs.nixlore.dev>
-References: <209732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
+Date: Sun, 08 Jan 2023 18:30:44 +0000
+Message-ID: <209725.rc1064184503@nixpkgs.nixlore.dev>
+In-Reply-To: <209725.patch.e01bab08ad7a@nixpkgs.nixlore.dev>
+References: <209725@nixpkgs.nixlore.dev> <209725.patch.e01bab08ad7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209732#issuecomment-1374897333
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1064184503
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/cookbook.nix b/nixos/modules/services/web-apps/cookbook.nix
+> @@ -0,0 +1,116 @@
+> +{ config, lib, pkgs, utils, ... }:
+> +with lib;
 
-  3 packages built:
+```suggestion
+```
 
-- gef
-- python310Packages.ropper
-- python39Packages.ropper
+Instead, use explicit `inherit (lib) ...`
