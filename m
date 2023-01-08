@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-auth-oauthlib: fix build on darwin
-Date: Sun, 08 Jan 2023 23:50:12 +0000
-Message-ID: <204589.c1374963059@nixpkgs.nixlore.dev>
-In-Reply-To: <204589@nixpkgs.nixlore.dev>
-References: <204589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: add Darwin support
+Date: Sun, 08 Jan 2023 23:50:13 +0000
+Message-ID: <204995.c1374963060@nixpkgs.nixlore.dev>
+In-Reply-To: <204995@nixpkgs.nixlore.dev>
+References: <204995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204589#issuecomment-1374963059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204995#issuecomment-1374963060
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
