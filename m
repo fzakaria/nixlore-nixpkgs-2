@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scikit-hep-testdata: 0.4.25 -> 0.4.28
-Date: Sun, 08 Jan 2023 23:44:45 +0000
-Message-ID: <209775.patch.3a924804c60a@nixpkgs.nixlore.dev>
-In-Reply-To: <209775@nixpkgs.nixlore.dev>
-References: <209775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pw-viz: 0.1.0 -> 0.2.0
+Date: Sun, 08 Jan 2023 23:47:35 +0000
+Message-ID: <209590.c1374962594@nixpkgs.nixlore.dev>
+In-Reply-To: <209590@nixpkgs.nixlore.dev>
+References: <209590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209775/commits/3a924804c60ab0ff64fe28d96069cb4d2d021d2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209590#issuecomment-1374962594
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikit-hep-testdata/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-index 1e8b6263b8a0..a07eab22f689 100644
---- a/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-hep-testdata";
--  version = "0.4.25";
-+  version = "0.4.28";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JiQaGyvoECylcJHWR2xm8ob5fA+0FmIEQpTuxxysvlw=";
-+    hash = "sha256-RpjjN26zxX1VSm3G/4GMOSUbnDk3mhOSIcpzexGPuUs=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+going to merge this since I don't think it was working on wayland before the update, and it at least starts up now
