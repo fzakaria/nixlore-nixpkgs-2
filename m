@@ -1,49 +1,96 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/mate: init
-Date: Sun, 08 Jan 2023 16:05:16 +0000
-Message-ID: <209709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/mate: init
+Date: Sun, 08 Jan 2023 16:05:17 +0000
+Message-ID: <209709.patch.76c0fad164cf@nixpkgs.nixlore.dev>
+In-Reply-To: <209709@nixpkgs.nixlore.dev>
+References: <209709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209709/commits/76c0fad164cf8fc96eb4d46f553b50910ccf6563
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I found it really useful to have tests for every desktops, though I do rebuild my laptop to test things, calling `@ofborg test foo` sometimes really helps in finding stupid mistakes :upside_down_face:
-
-"MATE session components" are defined as below:
-```
-$ gsettings list-recursively org.mate.session.required-components 
-org.mate.session.required-components dock ''
-org.mate.session.required-components filemanager 'caja'
-org.mate.session.required-components panel 'mate-panel'
-org.mate.session.required-components windowmanager 'marco'
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209709
-base-commit: c5522a6a842c92973dbe0b628d06ded1b90c46d1
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/mate.nix      | 58 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 nixos/tests/mate.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 83ad7c48a089..356edd8c93a7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -376,6 +376,7 @@ in {
+   man = handleTest ./man.nix {};
+   mariadb-galera = handleTest ./mysql/mariadb-galera.nix {};
+   mastodon = discoverTests (import ./web-apps/mastodon { inherit handleTestOn; });
++  mate = handleTest ./mate.nix {};
+   matomo = handleTest ./matomo.nix {};
+   matrix-appservice-irc = handleTest ./matrix/appservice-irc.nix {};
+   matrix-conduit = handleTest ./matrix/conduit.nix {};
+diff --git a/nixos/tests/mate.nix b/nixos/tests/mate.nix
+new file mode 100644
+index 000000000000..78ba59c5fc20
+--- /dev/null
++++ b/nixos/tests/mate.nix
+@@ -0,0 +1,58 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "mate";
++
++  meta = {
++    maintainers = lib.teams.mate.members;
++  };
++
++  nodes.machine = { ... }: {
++    imports = [
++      ./common/user-account.nix
++    ];
++
++    services.xserver.enable = true;
++
++    services.xserver.displayManager = {
++      lightdm.enable = true;
++      autoLogin = {
++        enable = true;
++        user = "alice";
++      };
++    };
++
++    services.xserver.desktopManager.mate.enable = true;
++
++    # Silence log spam due to no sound drivers loaded:
++    # ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
++    hardware.pulseaudio.enable = true;
++  };
++
++  testScript = { nodes, ... }:
++    let
++      user = nodes.machine.users.users.alice;
++    in
++    ''
++      with subtest("Wait for login"):
++          machine.wait_for_x()
++          machine.wait_for_file("${user.home}/.Xauthority")
++          machine.succeed("xauth merge ${user.home}/.Xauthority")
++
++      with subtest("Check that logging in has given the user ownership of devices"):
++          machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
++
++      with subtest("Check if MATE session components actually start"):
++          machine.wait_until_succeeds("pgrep marco")
++          machine.wait_for_window("marco")
++          machine.wait_until_succeeds("pgrep mate-panel")
++          machine.wait_for_window("Top Panel")
++          machine.wait_for_window("Bottom Panel")
++          machine.wait_until_succeeds("pgrep caja")
++          machine.wait_for_window("Caja")
++
++      with subtest("Open MATE terminal"):
++          machine.succeed("su - ${user.name} -c 'DISPLAY=:0.0 mate-terminal >&2 &'")
++          machine.wait_for_window("Terminal")
++          machine.sleep(20)
++          machine.screenshot("screen")
++    '';
++})
