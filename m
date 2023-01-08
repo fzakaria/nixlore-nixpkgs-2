@@ -1,26 +1,53 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow use ld-nix.so.conf
-Date: Sun, 08 Jan 2023 21:16:47 +0000
-Message-ID: <209753.c1374929312@nixpkgs.nixlore.dev>
-In-Reply-To: <209753@nixpkgs.nixlore.dev>
-References: <209753@nixpkgs.nixlore.dev>
+Subject: cardinal: Cannot save or export patch
+Date: Sun, 08 Jan 2023 21:19:40 +0000
+Message-ID: <209754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209753#issuecomment-1374929312
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209754
+X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`NixOS` allows presence of multiple `glibc` versions at the same time by running programs right out of store.
+### Describe the bug
 
-Writing library paths into `/etc/ld-nix.so.conf` will likely refer specific `libc.so` (and what not) via `RUNPATH` that does not match environment programs were built. Typical example is a:
+Using Cardinal 22.11 from nixpkgs unstable, none of the export/save functionality seems to work (nothing happens, not even an error log).
 
-- build system against nixpkgs.v1, glibc.v1, libs.v1, populate `/etc/ld-nix.so.conf`
-- check out nixpkgs.v2 and start a program from there, glibc.v2, libs.v2, worst case it's not compatible with nixpkgs.v1 from previous step
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Launch Cardinal
+2. File > Save as / Export...
+3. Nothing happens
 
-Other nixpkgs mechanisms plagued by this are `GIO_EXTRA_MODULES`, QT plugins and opengl escape hatch via `/run/opengl-driver`. They all have this annoying property.
+### Expected behavior
 
-That usually causes libc load load failures of sorts with missing symbol errors (good, easy to diagnose). Worst case you get SIGSEGVs for simently broken ABI (bad, hard to debug). Things are a lot worse when programs load libraries a while after they start. Don't know if anything tries to load NSS as soon as possible at start. I would guess no, it's lazy. Otherwise every program in system would pay the cost of NSS.
+A file prompt to save/export the patch
 
-Would anything prevent `/etc/ld-nix.so.conf` from being plagued by this scenario?
+### Screenshots
+
+![image](https://user-images.githubusercontent.com/21345269/211219488-4df2e7b1-7cd2-41eb-9d73-743910938559.png)
+
+### Additional context
+
+Same happens with `Export uncompressed json...`
+
+### Notify maintainers
+@magnetophon 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.81-xanmod1, NixOS, 23.05 (Stoat), 23.05pre439146.0fc9fca9c8d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"home-manager, nixos"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209754
