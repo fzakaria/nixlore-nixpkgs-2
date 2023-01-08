@@ -1,92 +1,33 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aarch64: enable rebootstrap, upgrade to gcc11
-Date: Sun, 08 Jan 2023 01:09:53 +0000
-Message-ID: <209462.c1374677399@nixpkgs.nixlore.dev>
-In-Reply-To: <209462@nixpkgs.nixlore.dev>
-References: <209462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
+Date: Sun, 08 Jan 2023 01:21:44 +0000
+Message-ID: <209063.rc1064067562@nixpkgs.nixlore.dev>
+In-Reply-To: <209063.rc1062973605@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev> <209063.rc1062973605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209462#issuecomment-1374677399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1064067562
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed a few bugs in the [compare.sh](https://github.com/NixOS/nixpkgs/pull/209462#issuecomment-1374609543) script.
+> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+> @@ -9,14 +9,11 @@
+>  # is used to build all other packages (including the bootstrapFiles).
+>  #
+>  # Goals of the bootstrap process:
 
-Here are the build diffs of #209063 vs #209601 (this PR plus rebuild optimizations).
+> The other changes do not need to be rolled back and are quality-of-life improvements.
 
-Personally I think focusing on added aarch64 rebuilds, while ignoring added rebuilds on all other platforms is just kooky.  That's why I kept the rebuild optimizations separate from this PR.
+Great!  Please break those out into a standalone PR and let's get them merged.  I have no problems with any of those.  I would be happy to immediately approve a PR with those three commits.
 
-Lines starting with a `-` are rebuilds that happen in #209063 but do not happen in the optimized version of this PR.  Lines starting with a `+` are rebuilds that are added by the optimized version of this PR.
+> 39 lines of well isolated change.
 
-Bottom line is that it's the same number of `gcc` builds (two removed, two added), one fewer `gettext` build, one extra `binutils` build, and a bunch of tiny stuff.
+No, they're not well-isolated.  Also, 6e67eab46ff503bbb99bf51801dd0cd9c4027ae8 is more than 39 lines of changes.
 
-Frankly I think the fixation on rebuilds (and only aarch64 rebuilds, ignoring all other platforms) is pretty silly.  But I will play along.
+It's very easy for external code to become dependent upon the existence of the extra stage due to laziness and evaluation order.  Since you're making this change *globally* across all non-aarch64 platforms nobody will be using the pre-PR codepath, so we will never know if it breaks.  This is my main objection.
 
-```
-+acl-2.3.1.drv
-+attr-2.5.1.drv
-+autoconf-2.71.drv
-+autoconf-2.71.drv
-+automake-1.16.5.drv
-+automake-1.16.5.drv
-+bash-5.2-p15.drv
-+bash-5.2-p15.drv
-+bash-5.2-p15.drv
-+binutils-2.39.drv
-+bison-3.8.2.drv
-+bzip2-1.0.8.drv
-+coreutils-9.1.drv
-+coreutils-9.1.drv
-+diffutils-3.8.drv
-+ed-1.18.drv
-+file-5.43.drv
-+file-5.43.drv
-+findutils-4.9.0.drv
--gcc-9.5.0.drv
--gcc-9.5.0.drv
--gettext-0.21.drv
-+gawk-5.2.1.drv
-+gcc-11.3.0.drv
-+gcc-11.3.0.drv
-+glibc-2.35-224.drv
-+glibc-iconv-2.35.drv
-+gmp-with-cxx-6.2.1.drv
--gmp-with-cxx-stage2-6.2.1.drv
-+gmp-with-cxx-stage3-6.2.1.drv
-+gmp-with-cxx-stage4-6.2.1.drv
-+gnugrep-3.7.drv
-+gnum4-1.4.19.drv
-+gnum4-1.4.19.drv
-+gnumake-4.4.drv
-+gnumake-4.4.drv
-+gnused-4.9.drv
-+gnutar-1.34.drv
-+gnutar-1.34.drv
-+gzip-1.12.drv
--isl-stage2-0.20.drv
-+isl-stage3-0.20.drv
--libmpc-stage2-1.2.1.drv
-+libidn2-2.3.2.drv
-+libmpc-1.2.1.drv
-+libmpc-stage3-1.2.1.drv
-+libtool-2.4.7.drv
-+libtool-2.4.7.drv
-+libunistring-1.0.drv
-+libxcrypt-4.4.33.drv
-+lzip-1.23.drv
--mpfr-stage2-4.1.1.drv
-+mpfr-4.1.1.drv
-+mpfr-stage3-4.1.1.drv
-+patch-2.7.6.drv
-+patchelf-0.15.0.drv
-+patchelf-0.15.0.drv
-+pcre-8.45.drv
-+perl-5.36.0.drv
-+texinfo-6.8.drv
-+xz-5.4.0.drv
-+xz-5.4.0.drv
-+xz-5.4.0.drv
-+zlib-1.2.13.drv
-```
+If 6e67eab46ff503bbb99bf51801dd0cd9c4027ae8 is truly "well isolated" it should be easy to make them conditional and enabled **only on aarch64**.  This way we will be constantly testing our ability to revert this change (every x86_64 rebuild will verify that).  If you did that -- make *all* the changes in 6e67eab46ff503bbb99bf51801dd0cd9c4027ae8 conditional on `isAarch64` -- I would would be a lot less worried about this approach.
+
+My smaller concern is the fact that you're copy-and-pasting large blocks of code (which you [admit you don't understand!](https://github.com/NixOS/nixpkgs/pull/209063/commits/6e67eab46ff503bbb99bf51801dd0cd9c4027ae8#r1063095582)) instead of at the very least factoring out the common expression.  **I mean... come on, do you want to work on a codebase where people do stuff like that?  Nixpkgs is a pleasure to work on because it doesn't have any of that.**  Maybe in the "leaf packages", but definitely not in stdenv or lib.
