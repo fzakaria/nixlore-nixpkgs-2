@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fmarl" <fmarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswan: 5.9.8 -> 5.9.10
-Date: Sun, 08 Jan 2023 13:29:32 +0000
-Message-ID: <209695.patch.a86756d8d986@nixpkgs.nixlore.dev>
-In-Reply-To: <209695@nixpkgs.nixlore.dev>
-References: <209695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lsp-bridge: init at 20230104
+Date: Sun, 08 Jan 2023 13:45:06 +0000
+Message-ID: <209652.rc1064145464@nixpkgs.nixlore.dev>
+In-Reply-To: <209652.rc1064125086@nixpkgs.nixlore.dev>
+References: <209652@nixpkgs.nixlore.dev> <209652.rc1064125086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209695/commits/a86756d8d986354bbc75afe6b304c717a22b87f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209652#discussion_r1064145464
+X-GitHub-Login: fmarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/strongswan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +
+> +  postInstall = with python310Packages; ''
+> +          wrapProgram $out/share/emacs/site-lisp/lsp_bridge.py \
+> +              --prefix PYTHONPATH : "${python310}" \
+> +              --prefix PYTHONPATH : "${epc}" \
+> +              --prefix PYTHONPATH : "${orjson}" \
+> +              --prefix PYTHONPATH : "${sexpdata}" \
+> +              --prefix PYTHONPATH : "${six}";
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 40d2b68c449d..ab1a0f9c2bf3 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strongswan";
--  version = "5.9.8"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
-+  version = "5.9.10"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
- 
-   src = fetchFromGitHub {
-     owner = "strongswan";
-     repo = "strongswan";
-     rev = version;
--    sha256 = "sha256-RRvMQhDVoXF3Uok/Huq20RhqSsMnAsXHKOWfrXypDOk=";
-+    sha256 = "sha256-vYM3RVS6/yDNbY6X8lZT0GK0dczjw8hs3NplFEzq0fg=";
-   };
- 
-   dontPatchELF = true;
+This works like a charm. Thanks for your great support! :)
