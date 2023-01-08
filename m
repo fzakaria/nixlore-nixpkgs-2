@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thanos: 0.29.0 -> 0.30.1
+Subject: [PATCH 1/1] pulseview: fix hash of the patch
 Date: Sun, 08 Jan 2023 16:15:56 +0000
-Message-ID: <209713.patch.165474c5fdb2@nixpkgs.nixlore.dev>
-In-Reply-To: <209713@nixpkgs.nixlore.dev>
-References: <209713@nixpkgs.nixlore.dev>
+Message-ID: <209714.patch.effb2bfdf35b@nixpkgs.nixlore.dev>
+In-Reply-To: <209714@nixpkgs.nixlore.dev>
+References: <209714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209713/commits/165474c5fdb2eb9f20019a350d1ce2c361b5f348
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209714/commits/effb2bfdf35b4ea7223be0e7cf5c45722b381bed
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The patch introduced in 475e7fa8027530682bd19d8b97f1a2f29b848eea have an
+incorrect hash. OfBorg was already complaining about it in the PR
+checks.
 ---
- pkgs/servers/monitoring/thanos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/electronics/pulseview/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/thanos/default.nix b/pkgs/servers/monitoring/thanos/default.nix
-index beb0aca4dcfb..969292d6700b 100644
---- a/pkgs/servers/monitoring/thanos/default.nix
-+++ b/pkgs/servers/monitoring/thanos/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "thanos";
--  version = "0.29.0";
-+  version = "0.30.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "thanos-io";
-     repo = "thanos";
--    sha256 = "sha256-hGIhjv3q9zovEqPlC/xHg9Df2VxTL7QvC5ve6kodsks=";
-+    sha256 = "sha256-fCH1smkgqDqs6N3ibBob5R1wsltwC3HV1elI37nfq0g=";
-   };
- 
--  vendorSha256 = "sha256-5Zj3m8RYFci0nTTeWP5mW5fGTN1hJ5R+ZblKuozACfs=";
-+  vendorHash = "sha256-OEOlyExgJoEUY2qygBbrxKRkh26sXDX/gAKReeA6Du4=";
- 
-   doCheck = false;
+diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
+index 3bc4133a222c..7f001e73cf7b 100644
+--- a/pkgs/applications/science/electronics/pulseview/default.nix
++++ b/pkgs/applications/science/electronics/pulseview/default.nix
+@@ -30,7 +30,7 @@ mkDerivation rec {
+     # Fixes replaced/obsolete Qt methods
+     (fetchpatch {
+        url = "https://github.com/sigrokproject/pulseview/commit/ae726b70a7ada9a4be5808e00f0c951318479684.patch";
+-       sha256 = "1rg8azin2b7gmp68bn3z398swqlg15ddyp4xynrz49wj44cgxsdv";
++       sha256 = "sha256-6bFXFAnTO+MBUmslw55gWWSCCPwnejqKGpHeJOoH0e8=";
+      })
+   ];
  
