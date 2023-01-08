@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] squeezelite: add gpio support
-Date: Sat, 07 Jan 2023 19:51:54 +0000
-Message-ID: <190378.rc1064040566@nixpkgs.nixlore.dev>
-In-Reply-To: <190378.patch.029c0a92881a@nixpkgs.nixlore.dev>
-References: <190378@nixpkgs.nixlore.dev> <190378.patch.029c0a92881a@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 01:22:54 +0000
+Message-ID: <190378.rc1064067636@nixpkgs.nixlore.dev>
+In-Reply-To: <190378.rc1064040566@nixpkgs.nixlore.dev>
+References: <190378@nixpkgs.nixlore.dev> <190378.rc1064040566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190378#discussion_r1064040566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190378#discussion_r1064067636
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ optional sslSupport "-DUSE_SSL"
 > +    ++ optional gpioSupport "-DGPIO";
 
-Why not turn this always on without an option? It does not need an extra dependency and the binary size is not increasing significantly, right?
+Correct, no extra dependencies and minimal change in binary size. I've updated the PR to reflect this suggestion.
