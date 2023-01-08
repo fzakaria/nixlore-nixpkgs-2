@@ -1,24 +1,19 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
-Date: Sun, 08 Jan 2023 21:52:11 +0000
-Message-ID: <209725.rc1064207662@nixpkgs.nixlore.dev>
-In-Reply-To: <209725.rc1064184743@nixpkgs.nixlore.dev>
-References: <209725@nixpkgs.nixlore.dev> <209725.rc1064184743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.5.1 -> 3.6.0
+Date: Sun, 08 Jan 2023 21:52:19 +0000
+Message-ID: <209564.r1239839429@nixpkgs.nixlore.dev>
+In-Reply-To: <209564@nixpkgs.nixlore.dev>
+References: <209564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1064207662
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209564#pullrequestreview-1239839429
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/cookbook/default.nix b/pkgs/servers/cookbook/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, fetchFromGitHub, pythonPackages, buildPythonPackage }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "cookbook";
-> +  version = "1.0.0";
-> +  src = fetchFromGitHub {
+Approved.
 
-Done
+LGTM, though some tests fail on sandboxed Darwin. (Probably wasn't introduced in this release, but figured I'd mention it.)
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
