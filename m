@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.cpu: unstable-2021-12-15 -> unstable-2023-01-06
-Date: Sun, 08 Jan 2023 00:38:56 +0000
-Message-ID: <209360.c1374671818@nixpkgs.nixlore.dev>
-In-Reply-To: <209360@nixpkgs.nixlore.dev>
-References: <209360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.3.1 -> 6.3.2
+Date: Sun, 08 Jan 2023 00:41:23 +0000
+Message-ID: <209059.merged.1673138483@nixpkgs.nixlore.dev>
+In-Reply-To: <209059@nixpkgs.nixlore.dev>
+References: <209059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209360#issuecomment-1374671818
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209059
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1669
+Merged into master as 5d503c081010465e85e359786ab7b0e19317e7c9.
