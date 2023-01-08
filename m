@@ -1,51 +1,90 @@
-From: "chriswarbo" <chriswarbo@users.noreply.github.com>
+From: "Chris Warburton" <chris@zipabout.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchMavenArtifact: add support for arbitrary "type" (file extension)
-Date: Sun, 08 Jan 2023 16:12:28 +0000
-Message-ID: <209711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchMavenArtifact: add support for arbitrary "type" (file extension)
+Date: Sun, 08 Jan 2023 16:12:29 +0000
+Message-ID: <209711.patch.9999b87650cf@nixpkgs.nixlore.dev>
+In-Reply-To: <209711@nixpkgs.nixlore.dev>
+References: <209711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209711/commits/9999b87650cf39a123d3e2616e491466f649aa32
 X-GitHub-Login: chriswarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchMavenArtifact` was hard-coded to fetch `.jar` files, but most Maven projects also provide `.pom` files (XML metadata), and some provide others like `.war`, etc.
+fetchMavenArtifact was hard-coded to fetch .jar files, but most Maven projects
+also provide .pom files (XML metadata), and some provide others like .war, etc.
 
-Maven terminology calls these 'types', so this commit adds a `type` argument to `fetchMavenArtifact`; defaulting to `"jar"` to preserve existing behaviour.
-
-Tested by building the `nailgun` package, which uses `fetchMavenArtifact` for its .jar. We can test the ability to fetch a POM by using the same call, but give `type = "pom";` and update the hash:
-```
-nix-repl> :b ((import ./. {}).fetchMavenArtifact {
-    groupId = "com.facebook";
-    artifactId = "nailgun-server";
-    version = "1.0.0";
-    sha256 = "sha256-p6USWrqi1sx8afXJT1b3BoRizjonAzGPt91YN0IADyU=";
-    type = "pom";
-  }).pom
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Maven terminology calls these 'types', so this commit adds a 'type' argument to
+fetchMavenArtifact; defaulting to "jar" to preserve existing behaviour.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209711
-base-commit: 4abd1a9ecdd21cc033df0c6529292dfa4b2a2b4f
+ .../fetchmavenartifact/default.nix            | 30 +++++++++++--------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/build-support/fetchmavenartifact/default.nix b/pkgs/build-support/fetchmavenartifact/default.nix
+index efdbd0decf95..7b6398e7c31e 100644
+--- a/pkgs/build-support/fetchmavenartifact/default.nix
++++ b/pkgs/build-support/fetchmavenartifact/default.nix
+@@ -19,10 +19,12 @@ args@
+   version
+ , # Example: "jdk11"
+   classifier ? null
++, # Example: "pom"
++  type ? "jar"
+ , # List of maven repositories from where to fetch the artifact.
+   # Example: [ http://oss.sonatype.org/content/repositories/public ].
+   repos ? defaultRepos
+-  # The `url` and `urls` parameters, if specified should point to the JAR
++  # The `url` and `urls` parameters, if specified should point to the artifact
+   # file and will take precedence over the `repos` parameter. Only one of `url`
+   # and `urls` can be specified, not both.
+ , url ? ""
+@@ -43,34 +45,36 @@ let
+       (lib.replaceStrings ["."] ["_"] artifactId) "-"
+       version
+     ];
+-  mkJarUrl = repoUrl:
++  mkArtifactUrl = repoUrl:
+     lib.concatStringsSep "/" [
+       (lib.removeSuffix "/" repoUrl)
+       (lib.replaceStrings ["."] ["/"] groupId)
+       artifactId
+       version
+-      "${artifactId}-${version}${lib.optionalString (!isNull classifier) "-${classifier}"}.jar"
++      "${artifactId}-${version}${
++        lib.optionalString (!isNull classifier) "-${classifier}"
++      }.${type}"
+     ];
+   urls_ =
+     if url != "" then [url]
+     else if urls != [] then urls
+-    else map mkJarUrl repos;
+-  jar =
++    else map mkArtifactUrl repos;
++  artifact =
+     fetchurl (
+-      builtins.removeAttrs args ["groupId" "artifactId" "version" "classifier" "repos" "url" ]
+-        // { urls = urls_; name = "${name_}.jar"; }
++      builtins.removeAttrs args
++        ["groupId" "artifactId" "version" "classifier" "repos" "type" "url"]
++        // { urls = urls_; name = "${name_}.${type}"; }
+     );
+ in
+   stdenv.mkDerivation {
+     name = name_;
+     phases = "installPhase fixupPhase";
+-    # By moving the jar to $out/share/java we make it discoverable by java
+-    # packages packages that mention this derivation in their buildInputs.
++    # By moving the artifact to $out/share/java we make it discoverable by java
++    # packages that mention this derivation in their buildInputs.
+     installPhase = ''
+       mkdir -p $out/share/java
+-      ln -s ${jar} $out/share/java/${artifactId}-${version}.jar
++      ln -s ${artifact} $out/share/java/${artifactId}-${version}.${type}
+     '';
+-    # We also add a `jar` attribute that can be used to easily obtain the path
+-    # to the downloaded jar file.
+-    passthru.jar = jar;
++    # We also add an attribute to easily obtain the path to the artifact
++    passthru."${type}" = artifact;
+   }
