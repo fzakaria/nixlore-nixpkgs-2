@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.duckdb-engine: 0.6.6 -> 0.6.7
-Date: Sun, 08 Jan 2023 15:53:31 +0000
-Message-ID: <209705.patch.3ab9ffedbd7a@nixpkgs.nixlore.dev>
-In-Reply-To: <209705@nixpkgs.nixlore.dev>
-References: <209705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: init at 0.0.4
+Date: Sun, 08 Jan 2023 15:54:29 +0000
+Message-ID: <209617.rc1064165037@nixpkgs.nixlore.dev>
+In-Reply-To: <209617.patch.9245a1823677@nixpkgs.nixlore.dev>
+References: <209617@nixpkgs.nixlore.dev> <209617.patch.9245a1823677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209705/commits/3ab9ffedbd7a88ce97ab3a09194d4aaac0a64a48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209617#discussion_r1064165037
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duckdb-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/youki/default.nix b/pkgs/applications/virtualization/youki/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    owner = "containers";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-XwapCfu6Me0xSe+qFz9BFRYpQvG+ztb6QyhGejYRPb4=";
+> +  };
+> +
+> +  buildInputs = [ dbus libseccomp systemd ];
+> +  nativeBuildInputs = [ pkg-config installShellFiles ];
 
-diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
-index ff995c7ac1e5..04c0c84315fa 100644
---- a/pkgs/development/python-modules/duckdb-engine/default.nix
-+++ b/pkgs/development/python-modules/duckdb-engine/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "duckdb-engine";
--  version = "0.6.6";
-+  version = "0.6.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     repo = "duckdb_engine";
-     owner = "Mause";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OpVkMkZt5h4Rp615wx42cR/NFbv6dwsklqM8/xRswtw=";
-+    hash = "sha256-ZbdrqR1apeZMnJb2hzvPyCKWl+0A9ROMZJXIshPVGW0=";
-   };
- 
-   nativeBuildInputs = [
+doesn't really matter but usually `nativeBuildInputs` comes before `buildInputs`
+```suggestion
+  nativeBuildInputs = [ pkg-config installShellFiles ];
+
+  buildInputs = [ dbus libseccomp systemd ];
+```
