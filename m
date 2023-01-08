@@ -1,90 +1,66 @@
 From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3.pkgs.sphinx-notfound-page: init at 0.8.3
-Date: Sun, 08 Jan 2023 14:00:52 +0000
-Message-ID: <209696.patch.b0f61a839b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3.pkgs.sphinx-prompt: init at 1.5.0
+Date: Sun, 08 Jan 2023 14:00:53 +0000
+Message-ID: <209696.patch.c6a90a593d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <209696@nixpkgs.nixlore.dev>
 References: <209696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209696/commits/b0f61a839b6f042b661e86918ae8eca5cfb9483d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209696/commits/c6a90a593d5db47c686a5b53c5592712313f0136
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-notfound-page/default.nix          | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-notfound-page/default.nix
+ .../python-modules/sphinx-prompt/default.nix  | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-prompt/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-notfound-page/default.nix b/pkgs/development/python-modules/sphinx-notfound-page/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-prompt/default.nix b/pkgs/development/python-modules/sphinx-prompt/default.nix
 new file mode 100644
-index 000000000000..dd2efe81fd15
+index 000000000000..cc5d5f0b2eca
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-notfound-page/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/sphinx-prompt/default.nix
+@@ -0,0 +1,27 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, flit-core
-+, pythonImportsCheckHook
-+# documentation build dependencies
 +, sphinxHook
-+, sphinx-prompt
-+, sphinx-rtd-theme
-+, sphinx-tabs
-+, sphinxcontrib-autoapi
-+, sphinxemoji
-+# runtime dependencies
 +, sphinx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-notfound-page";
-+  version = "0.8.3";
-+  format = "flit";
-+  outputs = [ "out" "doc" ];
++  pname = "sphinx-prompt";
++  version = "1.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "readthedocs";
-+    repo = "sphinx-notfound-page";
++    owner = "sbrunner";
++    repo = "sphinx-prompt";
 +    rev = version;
-+    hash = "sha256-9iP6X2dqtMC3+CIrNI3fGDLL8xyXVAWNhN90DlMa9JU=";
++    hash = "sha256-ClUPAIyPrROJw4GXeakA8U443Vlhy3P/2vFnAtyrPHU=";
 +  };
-+
-+  nativeBuildInputs = [
-+    flit-core
-+    pythonImportsCheckHook
-+    sphinxHook
-+    sphinx-prompt
-+    sphinx-rtd-theme
-+    sphinx-tabs
-+    sphinxcontrib-autoapi
-+    sphinxemoji
-+  ];
 +
 +  propagatedBuildInputs = [ sphinx ];
 +
-+  pythonImportsCheck = [ "notfound" ];
-+
 +  meta = with lib; {
-+    description = "A sphinx extension to create a custom 404 page with absolute URLs hardcoded";
-+    homepage = "https://github.com/readthedocs/sphinx-notfound-page";
-+    license = licenses.mit;
++    description = "A sphinx extension for creating unselectable prompt";
++    homepage = "https://github.com/sbrunner/sphinx-prompt";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ kaction ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8987256dc525..2c78802f738a 100644
+index 2c78802f738a..11130816c87b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10672,6 +10672,8 @@ self: super: with self; {
+@@ -10676,6 +10676,8 @@ self: super: with self; {
  
-   sphinx-multitoc-numbering = callPackage ../development/python-modules/sphinx-multitoc-numbering { };
- 
-+  sphinx-notfound-page = callPackage ../development/python-modules/sphinx-notfound-page { };
-+
    sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
  
++  sphinx-prompt = callPackage ../development/python-modules/sphinx-prompt { };
++
    sphinx-thebe = callPackage ../development/python-modules/sphinx-thebe { };
+ 
+   sphinx-togglebutton = callPackage ../development/python-modules/sphinx-togglebutton { };
