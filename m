@@ -1,55 +1,65 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/update-users-groups: let hashedPassword take precedence over initialHashedPassword
-Date: Sun, 08 Jan 2023 01:58:54 +0000
-Message-ID: <209606.patch.8fb3fda0051d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/shadow: ensure hashedPassword takes precedence over initialHashedPassword
+Date: Sun, 08 Jan 2023 01:58:55 +0000
+Message-ID: <209606.patch.e3d3fe5aabc0@nixpkgs.nixlore.dev>
 In-Reply-To: <209606@nixpkgs.nixlore.dev>
 References: <209606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209606/commits/8fb3fda0051df59b63252c7232c0eada95efb81a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209606/commits/e3d3fe5aabc021a28580c892955ac5214cb92c24
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, users that have both `initialHashedPassword` and
-`hashedPassword` set will have `initialHashedPassword` take precedence,
-but only for the first time `/etc/passwd` is generated. After that,
-`hashedPassword` takes precedence. This is surprising behavior as it
-would generally be expected for `hashedPassword` to win if both are set.
-
-This wouldn't be a noticeable problem (and an assert could just be made
-instead) if the users-groups module did not default the
-`root.intialHashedPassword` value to `!`, to prevent login by default.
-That means that users who set `root.hashedPassword` and use an ephemeral
-rootfs (i.e. `/etc/passwd` is created every boot) are not able to log in
-to the root account by default, unless they switch to a new generation
-during the same boot (i.e. `/etc/passwd` already exists and
-`hashedPassword` is used instead of `initialHashedPassword`) or they set
-`root.initialHashedPassword = null` (which is unintuitive and seems
-redundant).
 ---
- nixos/modules/config/update-users-groups.pl | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ nixos/tests/shadow.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-index 4368ec24ea9e..54352a517a24 100644
---- a/nixos/modules/config/update-users-groups.pl
-+++ b/nixos/modules/config/update-users-groups.pl
-@@ -215,10 +215,12 @@ foreach my $u (@{$spec->{users}}) {
-     } else {
-         $u->{uid} = allocUid($name, $u->{isSystemUser}) if !defined $u->{uid};
+diff --git a/nixos/tests/shadow.nix b/nixos/tests/shadow.nix
+index baa2e5945c05..c9a04088e870 100644
+--- a/nixos/tests/shadow.nix
++++ b/nixos/tests/shadow.nix
+@@ -5,6 +5,7 @@ let
+   password4 = "asdf123";
+   hashed_bcrypt = "$2b$05$8xIEflrk2RxQtcVXbGIxs.Vl0x7dF1/JSv3cyX6JJt0npzkTCWvxK"; # fnord
+   hashed_yeshash = "$y$j9T$d8Z4EAf8P1SvM/aDFbxMS0$VnTXMp/Hnc7QdCBEaLTq5ZFOAFo2/PM0/xEAFuOE88."; # fnord
++  hashed_sha512crypt = "$6$ymzs8WINZ5wGwQcV$VC2S0cQiX8NVukOLymysTPn4v1zJoJp3NGyhnqyv/dAf4NWZsBWYveQcj6gEJr4ZUjRBRjM0Pj1L8TCQ8hUUp0"; # meow
+ in import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "shadow";
+   meta = with pkgs.lib.maintainers; { maintainers = [ nequissimus ]; };
+@@ -39,6 +40,12 @@ in import ./make-test-python.nix ({ pkgs, ... }: {
+         hashedPassword = hashed_yeshash;
+         shell = pkgs.bash;
+       };
++      users.leo = {
++        isNormalUser = true;
++        initialHashedPassword = "!";
++        hashedPassword = hashed_sha512crypt; # should take precedence over initialHashedPassword
++        shell = pkgs.bash;
++      };
+     };
+   };
  
--        if (defined $u->{initialPassword}) {
--            $u->{hashedPassword} = hashPassword($u->{initialPassword});
--        } elsif (defined $u->{initialHashedPassword}) {
--            $u->{hashedPassword} = $u->{initialHashedPassword};
-+        if (!defined $u->{hashedPassword}) {
-+            if (defined $u->{initialPassword}) {
-+                $u->{hashedPassword} = hashPassword($u->{initialPassword});
-+            } elsif (defined $u->{initialHashedPassword}) {
-+                $u->{hashedPassword} = $u->{initialHashedPassword};
-+            }
-         }
-     }
- 
+@@ -145,5 +152,21 @@ in import ./make-test-python.nix ({ pkgs, ... }: {
+             print(shadow.succeed(f"cat /tmp/{u}"))
+             assert u in shadow.succeed(f"cat /tmp/{u}")
+             shadow.send_chars("logout\n")
++
++    with subtest("Ensure hashedPassword does not get overridden by initialHashedPassword"):
++        shadow.send_key("alt-f6")
++        shadow.wait_until_succeeds("[ $(fgconsole) = 6 ]")
++        shadow.wait_for_unit("getty@tty6.service")
++        shadow.wait_until_succeeds("pgrep -f 'agetty.*tty6'")
++        shadow.wait_until_tty_matches("6", "login: ")
++        shadow.send_chars("leo\n")
++        shadow.wait_until_tty_matches("6", "login: leo")
++        shadow.wait_until_succeeds("pgrep login")
++        shadow.sleep(2)
++        shadow.send_chars("meow\n")
++        shadow.send_chars("whoami > /tmp/leo\n")
++        shadow.wait_for_file("/tmp/leo")
++        assert "leo" in shadow.succeed("cat /tmp/leo")
++        shadow.send_chars("logout\n")
+   '';
+ })
