@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trivy: 0.36.0 -> 0.36.1
-Date: Sun, 08 Jan 2023 18:02:44 +0000
-Message-ID: <209730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trivy: 0.36.0 -> 0.36.1
+Date: Sun, 08 Jan 2023 18:02:45 +0000
+Message-ID: <209730.patch.4d609d714597@nixpkgs.nixlore.dev>
+In-Reply-To: <209730@nixpkgs.nixlore.dev>
+References: <209730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209730/commits/4d609d714597c48f395b0073943f801c13a91901
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/aquasecurity/trivy/compare/v0.36.0...v0.36.1
 
 Changelog: https://github.com/aquasecurity/trivy/releases/tag/v0.36.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209730
-base-commit: 87ebf1654e1f1345b8abfb5c4410e3671208d3be
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 14e62fa0612e..c162521870ba 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -5,17 +5,17 @@
+ 
+ buildGoModule rec {
+   pname = "trivy";
+-  version = "0.36.0";
++  version = "0.36.1";
+ 
+   src = fetchFromGitHub {
+     owner = "aquasecurity";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-5yAfF/iRAbCJFXEcdhg7vqiMTpw7NNixFaQU93uSv6I=";
++    sha256 = "sha256-V6x7xILG2/mg95S3qv8pM6ZVXWmh1iHMvDVEfidHau4=";
+   };
+   # hash missmatch on across linux and darwin
+   proxyVendor = true;
+-  vendorSha256 = "sha256-9oG6xJ0D6SulN6ErC/F5Ycmly4wp+GCF8lftu+xoagE=";
++  vendorSha256 = "sha256-qTtx8+D288RT3wOdmvUXVeHx4GwIyCyCnO/sQW0blIU=";
+ 
+   excludedPackages = "misc";
+ 
