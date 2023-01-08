@@ -1,22 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pypy{27,38,39}: refactor derivation
-Date: Sun, 08 Jan 2023 12:28:41 +0000
-Message-ID: <209675.c1374824391@nixpkgs.nixlore.dev>
-In-Reply-To: <209675@nixpkgs.nixlore.dev>
-References: <209675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n: 0.209.3 -> 0.210.1, disable telemetry
+Date: Sun, 08 Jan 2023 12:29:26 +0000
+Message-ID: <209678.merged.1673180966@nixpkgs.nixlore.dev>
+In-Reply-To: <209678@nixpkgs.nixlore.dev>
+References: <209678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209675#issuecomment-1374824391
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209678
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- cvs2svn
-- pypy
-- pypy3
-- pypy38
+Merged into master as 0c9aadc8eff6daaa5149d2df9e6c49baaf44161c.
