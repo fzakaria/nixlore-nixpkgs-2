@@ -1,15 +1,22 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ants: 2.4.2 -> 2.4.3
-Date: Sun, 08 Jan 2023 18:31:27 +0000
-Message-ID: <209691.c1374898574@nixpkgs.nixlore.dev>
-In-Reply-To: <209691@nixpkgs.nixlore.dev>
-References: <209691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
+Date: Sun, 08 Jan 2023 18:32:11 +0000
+Message-ID: <209725.rc1064184677@nixpkgs.nixlore.dev>
+In-Reply-To: <209725.patch.de4f4f711c6d@nixpkgs.nixlore.dev>
+References: <209725@nixpkgs.nixlore.dev> <209725.patch.de4f4f711c6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209691#issuecomment-1374898574
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1064184677
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mrtrix
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1979,6 +1979,8 @@ self: super: with self; {
+>  
+>    convertdate = callPackage ../development/python-modules/convertdate { };
+>  
+> +  cookbook = callPackage ../servers/cookbook { };
+
+Is this a mere Python lib, or it also runs from command line?
