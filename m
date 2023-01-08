@@ -1,17 +1,17 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: init at 4.1.1
-Date: Sun, 08 Jan 2023 10:35:32 +0000
-Message-ID: <204031.c1374795205@nixpkgs.nixlore.dev>
-In-Reply-To: <204031@nixpkgs.nixlore.dev>
-References: <204031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cagebreak: 1.8.1 -> 1.9.1
+Date: Sun, 08 Jan 2023 15:17:53 +0000
+Message-ID: <203747.r1239797673@nixpkgs.nixlore.dev>
+In-Reply-To: <203747@nixpkgs.nixlore.dev>
+References: <203747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204031#issuecomment-1374795205
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203747#pullrequestreview-1239797673
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can anyone on Wayland confirm that the new update has not broke voice chat and screenshare?
+Approved.
 
-I can give it a go Monday or Wednesday.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
