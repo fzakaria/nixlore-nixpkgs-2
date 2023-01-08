@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "aquada" <aquada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pypy{27,38,39}: refactor derivation
-Date: Sun, 08 Jan 2023 18:41:55 +0000
-Message-ID: <209675.c1374900436@nixpkgs.nixlore.dev>
-In-Reply-To: <209675@nixpkgs.nixlore.dev>
-References: <209675@nixpkgs.nixlore.dev>
+Subject: Room Arranger
+Date: Sun, 08 Jan 2023 18:44:57 +0000
+Message-ID: <209735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209675#issuecomment-1374900436
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209735
+X-GitHub-Login: aquada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pypy27 pypy38 pypy39
+**Project description**
+3D room planner
+
+
+**Metadata**
+
+* homepage URL: https://www.roomarranger.com/
+* source URL: https://f000.backblazeb2.com/file/rooarr/rooarr973-linux64.tar.gz
+* license: https://www.roomarranger.com/wiki/doku.php?id=licensing
+* platforms: Windows, Mac, Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209735
