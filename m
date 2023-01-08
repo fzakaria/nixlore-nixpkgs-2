@@ -1,27 +1,15 @@
-From: "cyntheticfox" <cyntheticfox@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.attrsets: Add genAttrs'
-Date: Sun, 08 Jan 2023 23:15:56 +0000
-Message-ID: <209376.rc1064218571@nixpkgs.nixlore.dev>
-In-Reply-To: <209376.rc1064204293@nixpkgs.nixlore.dev>
-References: <209376@nixpkgs.nixlore.dev> <209376.rc1064204293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poetry: don't use poetry2nix
+Date: Sun, 08 Jan 2023 23:15:59 +0000
+Message-ID: <209534.c1374956037@nixpkgs.nixlore.dev>
+In-Reply-To: <209534@nixpkgs.nixlore.dev>
+References: <209534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209376#discussion_r1064218571
-X-GitHub-Login: cyntheticfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209534#issuecomment-1374956037
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -534,23 +534,42 @@ rec {
-> [...]
-> -       genAttrs [ "foo" "bar" ] (name: "x_" + name)
-> -       => { foo = "x_foo"; bar = "x_bar"; }
-> +       mapListToAttrs [ "foo" "bar" ] (name: "x_" + name)
-> +       => { bar = "x_bar"; foo = "x_foo"; }
->  
->       Type:
-> -       genAttrs :: [ String ] -> (String -> Any) -> AttrSet
-> +       mapListToAttrs :: [String] -> (String -> Any) -> AttrSet
-
-Fixed in 195c0a4
+We should probably move `poetry` out of `python-modules` and patch everything to use `poetry-core`. That way we can use `packageOverrides` to be more agile with poetrys dependencies.
