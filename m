@@ -1,58 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] traceroute: add changelog to meta
-Date: Sun, 08 Jan 2023 17:00:37 +0000
-Message-ID: <209720.patch.29942b608f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] traceroute: 2.1.0 -> 2.1.1
+Date: Sun, 08 Jan 2023 17:00:38 +0000
+Message-ID: <209720.patch.f5086c8c5118@nixpkgs.nixlore.dev>
 In-Reply-To: <209720@nixpkgs.nixlore.dev>
 References: <209720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209720/commits/29942b608f1d0d4cb2176d5f8d3c6b00407f27a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209720/commits/f5086c8c511840237eca278a75f1eb64233088fa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://sourceforge.net/projects/traceroute/files/traceroute/traceroute-2.1.1/
 ---
- pkgs/tools/networking/traceroute/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/traceroute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/traceroute/default.nix b/pkgs/tools/networking/traceroute/default.nix
-index eeb96936aeab..637ca7ccd335 100644
+index 637ca7ccd335..46a52b11b961 100644
 --- a/pkgs/tools/networking/traceroute/default.nix
 +++ b/pkgs/tools/networking/traceroute/default.nix
-@@ -1,4 +1,7 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
    pname = "traceroute";
-@@ -9,17 +12,22 @@ stdenv.mkDerivation rec {
-     sha256 = "3669d22a34d3f38ed50caba18cd525ba55c5c00d5465f2d20d7472e5d81603b6";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/traceroute/${pname}-${version}.tar.gz";
+-    sha256 = "3669d22a34d3f38ed50caba18cd525ba55c5c00d5465f2d20d7472e5d81603b6";
++    sha256 = "sha256-j8jVBG6FXXWIYHuzGfW4LjuhPpHV1GNoYyYuY4a7r3Y=";
    };
  
--  makeFlags = [ "prefix=$(out)" "LDFLAGS=-lm" "env=yes" ];
-+  makeFlags = [
-+    "prefix=$(out)"
-+    "LDFLAGS=-lm"
-+    "env=yes"
-+  ];
- 
-   preConfigure = ''
-     sed -i 's@LIBS := \(.*\) -lm \(.*\)@LIBS := \1 \2@' Make.rules
-   '';
- 
-   meta = with lib; {
--    homepage = "http://traceroute.sourceforge.net/";
-     description = "Tracks the route taken by packets over an IP network";
--    license = lib.licenses.gpl2;
--    maintainers = [ maintainers.koral ];
-+    homepage = "http://traceroute.sourceforge.net/";
-+    changelog = "https://sourceforge.net/projects/traceroute/files/traceroute/traceroute-${version}/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ koral ];
-     platforms = platforms.linux;
-   };
- }
+   makeFlags = [
