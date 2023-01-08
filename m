@@ -1,18 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Block on aarch64 darwin
-Date: Sun, 08 Jan 2023 21:35:32 +0000
-Message-ID: <208888.c1374932843@nixpkgs.nixlore.dev>
-In-Reply-To: <208888@nixpkgs.nixlore.dev>
-References: <208888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
+Date: Sun, 08 Jan 2023 21:36:15 +0000
+Message-ID: <208657.r1239837789@nixpkgs.nixlore.dev>
+In-Reply-To: <208657@nixpkgs.nixlore.dev>
+References: <208657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208888#issuecomment-1374932843
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#pullrequestreview-1239837789
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, but how does it relate to the support tiers?
+Approved.
 
-Also I'm surprised that the tiers aren't in the manual.
- - https://github.com/NixOS/nixpkgs/issues/180492
+Reviewed-by: wegank <wegank@users.noreply.github.com>
