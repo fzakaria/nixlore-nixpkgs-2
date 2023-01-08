@@ -1,22 +1,20 @@
-From: "fmarl" <fmarl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lsp-bridge: init at 20230104
-Date: Sun, 08 Jan 2023 11:58:02 +0000
-Message-ID: <209652.rc1064129881@nixpkgs.nixlore.dev>
-In-Reply-To: <209652.rc1064124808@nixpkgs.nixlore.dev>
-References: <209652@nixpkgs.nixlore.dev> <209652.rc1064124808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-qt, csound-qt: python2 -> python3
+Date: Sun, 08 Jan 2023 11:58:47 +0000
+Message-ID: <209575.c1374818615@nixpkgs.nixlore.dev>
+In-Reply-To: <209575@nixpkgs.nixlore.dev>
+References: <209575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209652#discussion_r1064129881
-X-GitHub-Login: fmarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209575#issuecomment-1374818615
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-> @@ -0,0 +1,78 @@
-> +{ lib
-> +, trivialBuild
-> +, fetchFromGitHub
-> +, python310Packages
+Result of `nixpkgs-review pr 209575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the hint, done that.
+  2 packages built:
+
+- csound-qt
+- python-qt
