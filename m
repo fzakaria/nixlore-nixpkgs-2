@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.4.3 -> 1.4.4
-Date: Sun, 08 Jan 2023 11:16:00 +0000
-Message-ID: <209672.c1374806938@nixpkgs.nixlore.dev>
-In-Reply-To: <209672@nixpkgs.nixlore.dev>
-References: <209672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] gotify-server: 2.1.4 -> 2.2.2
+Date: Sun, 08 Jan 2023 11:16:03 +0000
+Message-ID: <209673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209672#issuecomment-1374806938
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209673
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #209473.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- crowdsec
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209673
+base-commit: 8c54d842d9544361aac5f5b212ba04e4089e8efe
