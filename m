@@ -1,13 +1,13 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Sun, 08 Jan 2023 06:49:04 +0000
-Message-ID: <207115.rc1064091054@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 06:53:10 +0000
+Message-ID: <207115.rc1064091453@nixpkgs.nixlore.dev>
 In-Reply-To: <207115.rc1056341492@nixpkgs.nixlore.dev>
 References: <207115@nixpkgs.nixlore.dev> <207115.rc1056341492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1064091054
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1064091453
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace ipaplatform/setup.py \
 > +      --replace 'ipaplatform.debian' 'ipaplatform.nixos'
 
-@Mindavi @benley Do I need to make changes?
+(IMHO it's fine as-is -- we can always improve later if we know of something better then.)
