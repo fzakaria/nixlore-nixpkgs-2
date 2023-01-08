@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pypy{27,38,39}: refactor derivation
-Date: Sun, 08 Jan 2023 21:45:36 +0000
-Message-ID: <209675.c1374934710@nixpkgs.nixlore.dev>
-In-Reply-To: <209675@nixpkgs.nixlore.dev>
-References: <209675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
+Date: Sun, 08 Jan 2023 21:51:57 +0000
+Message-ID: <209725.rc1064207608@nixpkgs.nixlore.dev>
+In-Reply-To: <209725.rc1064185027@nixpkgs.nixlore.dev>
+References: <209725@nixpkgs.nixlore.dev> <209725.rc1064185027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209675#issuecomment-1374934710
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1064207608
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good on ofborg.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13455,6 +13455,12 @@
+>      githubId = 48666;
+>      name = "Matthew \"strager\" Glazar";
+>    };
+> +  strangeglyph = {
+
+Done
