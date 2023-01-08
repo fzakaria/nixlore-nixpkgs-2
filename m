@@ -1,47 +1,17 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoxide: 0.8.3 -> 0.9.0
-Date: Sun, 08 Jan 2023 01:30:31 +0000
-Message-ID: <209605.patch.f9f90b4b8876@nixpkgs.nixlore.dev>
-In-Reply-To: <209605@nixpkgs.nixlore.dev>
-References: <209605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smiley-sans: 1.1.0 -> 1.1.1
+Date: Sun, 08 Jan 2023 01:46:48 +0000
+Message-ID: <209604.r1239721972@nixpkgs.nixlore.dev>
+In-Reply-To: <209604@nixpkgs.nixlore.dev>
+References: <209604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209605/commits/f9f90b4b88763e9c113ae9ce194e7568a3688a80
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209604#pullrequestreview-1239721972
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/zoxide/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 572d8f0ea209..8aacd258820a 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "0.8.3";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
-     rev = "v${version}";
--    sha256 = "sha256-ivzsVP+Mm2TX9addxUKMoOWqXPKvDtfPAT5Gu+E++4Y=";
-+    sha256 = "sha256-easHqXEHMrRqLmD7GMudoMGRnFOLsnRrgivVaYfQn8k=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoSha256 = "sha256-G4EnjOuqx3k8HnKjDAz34f+kthOWFeXZdgWrXkvFWqk=";
-+  cargoSha256 = "sha256-6SGzMEYQIGDabIlCUmHky34wGMrAkOrweF7VTzzrUPE=";
- 
-   postInstall = ''
-     installManPage man/man*/*
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
