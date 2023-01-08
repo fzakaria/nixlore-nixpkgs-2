@@ -1,38 +1,17 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-icon-theme: 2022-11-17 -> 2023-01-08
-Date: Sun, 08 Jan 2023 10:27:12 +0000
-Message-ID: <209663.patch.86be413cb1cb@nixpkgs.nixlore.dev>
-In-Reply-To: <209663@nixpkgs.nixlore.dev>
-References: <209663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.5.1 -> 3.6.0
+Date: Sun, 08 Jan 2023 10:28:00 +0000
+Message-ID: <209564.r1239761091@nixpkgs.nixlore.dev>
+In-Reply-To: <209564@nixpkgs.nixlore.dev>
+References: <209564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209663/commits/86be413cb1cb36d6d03055c8f81d00808051dfdd
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209564#pullrequestreview-1239761091
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/whitesur-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
-index d665c9f2b0d7..8733d20e9fab 100644
---- a/pkgs/data/icons/whitesur-icon-theme/default.nix
-+++ b/pkgs/data/icons/whitesur-icon-theme/default.nix
-@@ -27,13 +27,13 @@ lib.checkListOfEnum "${pname}: theme variants" [
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2022-11-17";
-+  version = "2023-01-08";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-crZ6JQeXeSjTHGIBptioNiFZas7MksJcjaKGlMP4fo0=";
-+    hash = "sha256-xqKGZPlGl8kNZ4AQYZWAywL+6UxwGzYOZ9WvB85JKZk=";
-   };
- 
-   nativeBuildInputs = [ gtk3 jdupes ];
+Reviewed-by: trofi <trofi@users.noreply.github.com>
