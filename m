@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elinks: 0.15.1 -> 0.16.0 (fixes #207718)
-Date: Sun, 08 Jan 2023 10:58:17 +0000
-Message-ID: <207959.r1239764381@nixpkgs.nixlore.dev>
-In-Reply-To: <207959@nixpkgs.nixlore.dev>
-References: <207959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gccgo: wrap go binary
+Date: Sun, 08 Jan 2023 12:05:13 +0000
+Message-ID: <207670.c1374820145@nixpkgs.nixlore.dev>
+In-Reply-To: <207670@nixpkgs.nixlore.dev>
+References: <207670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207959#pullrequestreview-1239764381
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207670#issuecomment-1374820145
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Edit: Context: this was in reply to a comment that has been deleted by the author
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+I don't really appreciate it when people express an urgency about something that is done by others in their free time, but themselves don't put much effort into solving the problem.
