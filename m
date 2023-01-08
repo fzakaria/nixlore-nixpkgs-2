@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelfStable: 0.15.0 -> 0.17.2
-Date: Sun, 08 Jan 2023 20:51:55 +0000
-Message-ID: <204490.r1239833335@nixpkgs.nixlore.dev>
-In-Reply-To: <204490@nixpkgs.nixlore.dev>
-References: <204490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
+Date: Sun, 08 Jan 2023 21:16:57 +0000
+Message-ID: <204198.rc1064203604@nixpkgs.nixlore.dev>
+In-Reply-To: <204198.rc1064159827@nixpkgs.nixlore.dev>
+References: <204198@nixpkgs.nixlore.dev> <204198.rc1064159827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204490#pullrequestreview-1239833335
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1064203604
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -212,9 +656,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -    maintainers = with maintainers; [ ];
+> +    license = with licenses; [ lgpl21Plus ]
+> +      ++ optional withGPL gpl2Plus
+> +      ++ optional withGPLv3 gpl3Plus
+> +      ++ optional withUnfree unfreeRedistributable;
+>      platforms = platforms.all;
+> -    inherit branch knownVulnerabilities;
+> +    maintainers = with maintainers; [ codyopel atemu ];
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+@codyopel
