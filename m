@@ -1,32 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixpkgs.config.allowUnfreePredicate does not work with flakes
-Date: Thu, 05 Jan 2023 12:44:46 +0000
-Message-ID: <118115.c1372169802@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 13:54:00 +0000
+Message-ID: <118115.c1374842013@nixpkgs.nixlore.dev>
 In-Reply-To: <118115@nixpkgs.nixlore.dev>
 References: <118115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-1372169802
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118115#issuecomment-1374842013
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `error: attribute 'system' missing`
+> You should use `pkgs.system` or `config.nixpkgs.system` instead.
 
-Your module takes a `system` argument, but nothing sets that. You should use `pkgs.system` ~or `config.nixpkgs.system`~ instead.
+Not `config.nixpkgs.system` because it's also ignored when `pkgs` is set directly. Furthermore it is ill-defined in the context of cross compilation. `pkgs.stdenv.hostPlatform.system` will always give you the `system` for the final host.
 
-----------------
+`pkgs.system` should be equivalent, but I think someone wanted to deprecate that.
 
-> ```nix
-> pkgs-nixos-20-09 = import nixpkgs-nixos-20-09 config.nixpkgs;
-> ```
+> add a warning
 
-You want
-```nix
-import nixpkgs-nixos-20-09 { inherit (config.nixpkgs) localSystem crossSystem config overlays; }
-```
-
--------------
-
-I think we might want to add a warning in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/nixpkgs.nix if both `nixpkgs.pkgs` and `nixpkgs.config` are set, to make it clear that the latter is ignored. cc @roberth
+sgtm
