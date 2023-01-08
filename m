@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "panda2134" <panda2134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhdhomerun: unbreak on aarch64-darwin
-Date: Sun, 08 Jan 2023 12:12:09 +0000
-Message-ID: <208999.merged.1673179929@nixpkgs.nixlore.dev>
-In-Reply-To: <208999@nixpkgs.nixlore.dev>
-References: <208999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
+Date: Sun, 08 Jan 2023 12:22:48 +0000
+Message-ID: <208657.c1374823342@nixpkgs.nixlore.dev>
+In-Reply-To: <208657@nixpkgs.nixlore.dev>
+References: <208657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208999
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#issuecomment-1374823342
+X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c109fe7e80390ebe9b55913646ecb6f621c1ddd2.
+`simavr` builds successfully on my Macbook Pro 2019.
