@@ -1,15 +1,27 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
-Date: Sun, 08 Jan 2023 12:22:48 +0000
-Message-ID: <208657.c1374823342@nixpkgs.nixlore.dev>
-In-Reply-To: <208657@nixpkgs.nixlore.dev>
-References: <208657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qownnotes: add darwin support
+Date: Sun, 08 Jan 2023 12:23:15 +0000
+Message-ID: <208752.rc1064133779@nixpkgs.nixlore.dev>
+In-Reply-To: <208752.patch.6d934670db8a@nixpkgs.nixlore.dev>
+References: <208752@nixpkgs.nixlore.dev> <208752.patch.6d934670db8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#issuecomment-1374823342
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752#discussion_r1064133779
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`simavr` builds successfully on my Macbook Pro 2019.
+> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+> @@ -1,29 +1,69 @@
+> [...]
+> +, qtdeclarative
+> +, qtsvg
+> +, qtwayland
+> +, qtwebsockets
+> +, qtx11extras
+> +, qtxmlpatterns
+> +, makeWrapper
+> +, wrapQtAppsHook
+
+The reformatting (in the whole file) is unnecessary.
