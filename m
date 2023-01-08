@@ -1,52 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 5.12.9.367 -> 5.13.4.711
-Date: Sun, 08 Jan 2023 09:13:07 +0000
-Message-ID: <209649.patch.fd2796778d7c@nixpkgs.nixlore.dev>
-In-Reply-To: <209649@nixpkgs.nixlore.dev>
-References: <209649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goaccess: 1.6.5 -> 1.7
+Date: Sun, 08 Jan 2023 09:15:05 +0000
+Message-ID: <209650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209649/commits/fd2796778d7cf6c010fd2d91550d9ddfca3136dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/zoom-us/default.nix           | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/allinurl/goaccess/compare/v1.6.5...v1.7
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 10f06393bfc5..b8892113900f 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -47,23 +47,23 @@ let
-   # and often with different versions.  We write them on three lines
-   # like this (rather than using {}) so that the updater script can
-   # find where to edit them.
--  versions.aarch64-darwin = "5.12.9.13190";
--  versions.x86_64-darwin = "5.12.9.13190";
--  versions.x86_64-linux = "5.12.9.367";
-+  versions.aarch64-darwin = "5.13.4.14461";
-+  versions.x86_64-darwin = "5.13.4.14461";
-+  versions.x86_64-linux = "5.13.4.711";
- 
-   srcs = {
-     aarch64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
-       name = "zoomusInstallerFull.pkg";
--      hash = "sha256-Htug/hmp0OjysUY4q8RO1oqjSsa2sgpqiAERr6ahBuw=";
-+      hash = "sha256-gNlY7Cocv6t406o1biZj6UAiP5fwF+g/G2P2uN5bF7I=";
-     };
-     x86_64-darwin = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
--      hash = "sha256-nl+hrAZECaC5uceK8OZ/em3rY9pK4VrtezT6qCNmbCA=";
-+      hash = "sha256-T5s8ERMNkdvIzsBq8ZtOUKu084/8uBjIoYgopkM09cI=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
--      hash = "sha256-7B9wS0myf6QkDq4ooqWen03s/36BeF7cSsOzjDdIw8g=";
-+      hash = "sha256-sQk5fS/bS7e0T0IJ7+UB956XmCAbeMYfS8BVwncpoy0=";
-     };
-   };
- 
+Changelog: https://github.com/allinurl/goaccess/raw/v1.7/ChangeLog
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209650
+base-commit: ec741f253629ab81c9c65a043f0bff2263cc82c2
