@@ -1,29 +1,22 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
-Date: Sun, 08 Jan 2023 12:28:20 +0000
-Message-ID: <209669.rc1064134548@nixpkgs.nixlore.dev>
-In-Reply-To: <209669.rc1064129024@nixpkgs.nixlore.dev>
-References: <209669@nixpkgs.nixlore.dev> <209669.rc1064129024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pypy{27,38,39}: refactor derivation
+Date: Sun, 08 Jan 2023 12:28:41 +0000
+Message-ID: <209675.c1374824391@nixpkgs.nixlore.dev>
+In-Reply-To: <209675@nixpkgs.nixlore.dev>
+References: <209675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#discussion_r1064134548
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209675#issuecomment-1374824391
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://gitlab.com/mattbas/glaxnimate";
-> +    description = "Simple vector animation program.";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ tobiasBora ];
-> +    platforms = platforms.linux;
+Result of `nixpkgs-review pr 209675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You could add a simple integration test, then ofborg can test it.
+  4 packages built:
 
-I wouldn't want to be maintainer. I use kdenlive, but have never used glaxnimate, nor do I intend to.
+- cvs2svn
+- pypy
+- pypy3
+- pypy38
