@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gajim:_1.5.4_=E2=86=92_1.6.0;_pythonPackages.nb?= =?utf-8?q?xmpp:_3.2.5_=E2=86=92_4.0.0?=
-Date: Sun, 08 Jan 2023 13:17:46 +0000
-Message-ID: <209657.r1239781572@nixpkgs.nixlore.dev>
-In-Reply-To: <209657@nixpkgs.nixlore.dev>
-References: <209657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
+Date: Sun, 08 Jan 2023 13:18:40 +0000
+Message-ID: <209669.rc1064141530@nixpkgs.nixlore.dev>
+In-Reply-To: <209669.rc1064136885@nixpkgs.nixlore.dev>
+References: <209669@nixpkgs.nixlore.dev> <209669.rc1064136885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209657#pullrequestreview-1239781572
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#discussion_r1064141530
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +  buildInputs = [
+> +    zlib
+> +    potrace
+> +    ffmpeg
+> +    # gst_all_1.gst-libav # Note that since gst-libav-1.6, libav is actually ffmpeg
+> +    libarchive
+> +    python3
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+I'd imagine that `python3` is needed at runtime for scripting.
