@@ -1,17 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspg: 5.6.4 -> 5.7.1
-Date: Sun, 08 Jan 2023 10:50:55 +0000
-Message-ID: <207963.r1239763545@nixpkgs.nixlore.dev>
-In-Reply-To: <207963@nixpkgs.nixlore.dev>
-References: <207963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elinks: 0.15.1 -> 0.16.0 (fixes #207718)
+Date: Sun, 08 Jan 2023 10:57:16 +0000
+Message-ID: <207959.c1374801160@nixpkgs.nixlore.dev>
+In-Reply-To: <207959@nixpkgs.nixlore.dev>
+References: <207959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207963#pullrequestreview-1239763545
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207959#issuecomment-1374801160
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 207959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
+  1 package built:
+
+- elinks
