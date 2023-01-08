@@ -1,27 +1,17 @@
-From: "COLAMAroro" <COLAMAroro@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vlang: 2022.20 -> 2023.01
-Date: Sun, 08 Jan 2023 23:01:14 +0000
-Message-ID: <208787.rc1064216617@nixpkgs.nixlore.dev>
-In-Reply-To: <208787.rc1064186176@nixpkgs.nixlore.dev>
-References: <208787@nixpkgs.nixlore.dev> <208787.rc1064186176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: enable udisks2
+Date: Sun, 08 Jan 2023 23:04:29 +0000
+Message-ID: <208864.c1374952100@nixpkgs.nixlore.dev>
+In-Reply-To: <208864@nixpkgs.nixlore.dev>
+References: <208864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208787#discussion_r1064216617
-X-GitHub-Login: COLAMAroro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208864#issuecomment-1374952100
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-> @@ -76,12 +96,32 @@ stdenv.mkDerivation rec {
-> [...]
-> +  /* Details concerning features:
-> +    If you want to use `-compress`, you need to add `upx` in your build inputs.
-> +    If you want to build x11 apps (like examples/2048.v) you will need:
-> +    - `xorg.libX11.dev`
-> +    - `xorg.libXi.dev`
-> +    - `xorg.libXcursor.dev`
-> +    - `libGL.dev`
-> +    - `freetype`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Fixed in https://github.com/COLAMAroro/nixpkgs/blob/dcaed354bd52104677eb30460088e627ce74e465/pkgs/development/compilers/vlang/default.nix#L54
+https://discourse.nixos.org/t/prs-already-reviewed/2617/786
