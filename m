@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nailgun: split into client and server
-Date: Sat, 07 Jan 2023 21:16:11 +0000
-Message-ID: <204732.rc1064047991@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 00:27:20 +0000
+Message-ID: <204732.rc1064063740@nixpkgs.nixlore.dev>
 In-Reply-To: <204732.rc1063515067@nixpkgs.nixlore.dev>
 References: <204732@nixpkgs.nixlore.dev> <204732.rc1063515067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732#discussion_r1064047991
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204732#discussion_r1064063740
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "nailgun";
 > +  inherit client server version;
 
-The package is only a few days old. It's fine to break compatibility here.
+... What? It was [added in 2017](https://github.com/NixOS/nixpkgs/commit/649a036dccfd2f23179582c3b995046833bd0b26).
