@@ -1,17 +1,19 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
-Date: Sun, 08 Jan 2023 18:15:21 +0000
-Message-ID: <208964.c1374895486@nixpkgs.nixlore.dev>
-In-Reply-To: <208964@nixpkgs.nixlore.dev>
-References: <208964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctpv: init at v1.0
+Date: Sun, 08 Jan 2023 18:26:26 +0000
+Message-ID: <208559.c1374897583@nixpkgs.nixlore.dev>
+In-Reply-To: <208559@nixpkgs.nixlore.dev>
+References: <208559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#issuecomment-1374895486
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208559#issuecomment-1374897583
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can, see [here](https://github.com/NixOS/nixpkgs/blob/186a0b45757c69e2408c6ed239e517695ec6a303/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix#L37).
+Result of `nixpkgs-review pr 208559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- ctpv
