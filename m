@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add llvm packages 15
-Date: Sun, 08 Jan 2023 10:49:27 +0000
-Message-ID: <209536.rc1064121037@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 10:54:15 +0000
+Message-ID: <209536.rc1064121570@nixpkgs.nixlore.dev>
 In-Reply-To: <209536.rc1064118248@nixpkgs.nixlore.dev>
 References: <209536@nixpkgs.nixlore.dev> <209536.rc1064118248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#discussion_r1064121037
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#discussion_r1064121570
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +    targetLlvmLibraries = targetPackages.llvmPackages_15.libraries or llvmPackages_15.libraries;
 > +    stdenv = llvmPackages_13.stdenv;
 
-Related: https://github.com/NixOS/nixpkgs/pull/184408
+They dropped support for clang12 and I tested on macos so stdenv is llvm)
+Let me find the line with this info
