@@ -1,22 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: get rid of `with lib;` and friends
-Date: Sun, 08 Jan 2023 17:04:36 +0000
-Message-ID: <209325.rc1064174189@nixpkgs.nixlore.dev>
-In-Reply-To: <209325.rc1064139791@nixpkgs.nixlore.dev>
-References: <209325@nixpkgs.nixlore.dev> <209325.rc1064139791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylock: 0.4.2 -> 0.5.0
+Date: Sun, 08 Jan 2023 17:11:38 +0000
+Message-ID: <209537.c1374883563@nixpkgs.nixlore.dev>
+In-Reply-To: <209537@nixpkgs.nixlore.dev>
+References: <209537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209325#discussion_r1064174189
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209537#issuecomment-1374883563
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix b/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
-> @@ -2,8 +2,6 @@
->  
->  { config, lib, pkgs, ... }:
->  
-> -with lib;
+Since it hasn't been merged yet, could line 41 be tweaked to address https://github.com/NixOS/nixpkgs/issues/185665?
 
-Good idea.
+The general approach taken by many packages right now seem to be to add `-Dcpu=baseline` (although I have some doubts[0]).
+
+[0] - https://github.com/NixOS/nixpkgs/issues/185665#issuecomment-1328295046
