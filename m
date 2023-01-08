@@ -1,67 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fmarl" <fmarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] driftnet: 1.3.0 -> 1.4.0
-Date: Sun, 08 Jan 2023 09:25:26 +0000
-Message-ID: <209651.patch.4f21c44a98f8@nixpkgs.nixlore.dev>
-In-Reply-To: <209651@nixpkgs.nixlore.dev>
-References: <209651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] lsp-bridge: init at 20230104
+Date: Sun, 08 Jan 2023 09:26:26 +0000
+Message-ID: <209652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209651/commits/4f21c44a98f81db7220abb4340926ca88da97555
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209652
+X-GitHub-Login: fmarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/driftnet/default.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/driftnet/default.nix b/pkgs/tools/networking/driftnet/default.nix
-index c5c6b857bbbe..4f077a4bc95e 100644
---- a/pkgs/tools/networking/driftnet/default.nix
-+++ b/pkgs/tools/networking/driftnet/default.nix
-@@ -11,33 +11,22 @@
- , libpng
- , libuv
- , libwebsockets
-+, libwebp
- , openssl
- , pkg-config
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "driftnet";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "deiv";
-     repo = "driftnet";
-     rev = "refs/tags/v${version}";
--    sha256 = "0kd22aqb25kf54jjv3ml8wy8xm7lmbf0xz1wfp31m08cbzsbizib";
-+    hash = "sha256-szmezYnszlRanq8pMD0CIGA+zTYGSwSHcDaZ2Gx1KCA=";
-   };
- 
--  # https://github.com/deiv/driftnet/pull/33
--  # remove on version bump from 1.3.0
--  patches = [
--    (fetchpatch {
--      name = "fix-darwin-build";
--      url = "https://github.com/deiv/driftnet/pull/33/commits/bef5f3509ab5710161e9e21ea960a997eada534f.patch";
--      sha256 = "1b7p9fkgp7dxv965l7q7y632s80h3nnrkaqnak2h0hakwv0i4pvm";
--    })
--    # https://github.com/deiv/driftnet/issues/37
--    ./libwebsockets-4.3.0.patch
--  ];
--
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [
-@@ -55,6 +44,7 @@ stdenv.mkDerivation rec {
-     libpng
-     libuv
-     libwebsockets
-+    libwebp
-     openssl
-   ];
- 
+Lsp-bridge's goal is to become the fastest LSP client in Emacs.
+Lsp-bridge uses python's threading technology to build caches that bridge Emacs and LSP server. Lsp-bridge will provide smooth completion experience without compromise to slow down emacs' performance.
+So it is an alternative to the well known lsp-mode. Unfortunately there is no melpa/elpa package yet and to manage it in a reasonable way under NixOS I decided to write a package for it. The source code is available on [github](https://github.com/manateelazycat/lsp-bridge).
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I am new and this is my first package. I hope I have fulfilled all requirements so far and I would have liked to enter myself as maintainer under meta, unfortunately nixpkgs-review threw an error. How do I become a maintainer?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209652
+base-commit: 81a2b31ead7d14dce053ab709bef4205620c9af9
