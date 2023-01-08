@@ -1,15 +1,19 @@
-From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litemdview: init at 0.0.32
-Date: Sun, 08 Jan 2023 23:37:19 +0000
-Message-ID: <209770.c1374960759@nixpkgs.nixlore.dev>
-In-Reply-To: <209770@nixpkgs.nixlore.dev>
-References: <209770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lukesmithxyz-bible-kjv: init at unstable-2022-06-01
+Date: Sun, 08 Jan 2023 23:40:58 +0000
+Message-ID: <209738.r1239853017@nixpkgs.nixlore.dev>
+In-Reply-To: <209738@nixpkgs.nixlore.dev>
+References: <209738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#issuecomment-1374960759
-X-GitHub-Login: WhiteBlackGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209738#pullrequestreview-1239853017
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Apparently there *is* a version, I just never noticed it. Took into account all your comments, hopefully
+Approved.
+
+LGTM + Tested on aarch64-darwin.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
