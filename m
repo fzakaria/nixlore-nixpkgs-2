@@ -1,40 +1,39 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/flexget: add package option
-Date: Sun, 08 Jan 2023 20:31:51 +0000
-Message-ID: <209747.patch.882003182d1e@nixpkgs.nixlore.dev>
-In-Reply-To: <209747@nixpkgs.nixlore.dev>
-References: <209747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfsprogs: fix src url
+Date: Sun, 08 Jan 2023 20:36:38 +0000
+Message-ID: <209748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209747/commits/882003182d1ecdf799a7e6917ca7d101c21d76e0
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209748
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/flexget.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
+they fixed the filename
 
-diff --git a/nixos/modules/services/torrent/flexget.nix b/nixos/modules/services/torrent/flexget.nix
-index 2a9ffac18d9b..1b971838b32e 100644
---- a/nixos/modules/services/torrent/flexget.nix
-+++ b/nixos/modules/services/torrent/flexget.nix
-@@ -4,7 +4,7 @@ with lib;
- 
- let
-   cfg = config.services.flexget;
--  pkg = pkgs.flexget;
-+  pkg = cfg.package;
-   ymlFile = pkgs.writeText "flexget.yml" ''
-     ${cfg.config}
- 
-@@ -16,6 +16,8 @@ in {
-     services.flexget = {
-       enable = mkEnableOption (lib.mdDoc "Run FlexGet Daemon");
- 
-+      package = mkPackageOptionMD pkgs "flexget" {};
-+
-       user = mkOption {
-         default = "deluge";
-         example = "some_user";
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209748
+base-commit: 082e0c7ca78adce1cb25f7f984199af226bdff0d
