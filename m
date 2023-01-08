@@ -1,43 +1,68 @@
-From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
+From: "Wesley Jr" <dev@wesleyjrz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lukesmithxyz-bible-grb: init at unstable-2022-06-01
-Date: Sun, 08 Jan 2023 19:45:46 +0000
-Message-ID: <209744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lukesmithxyz-bible-grb: init at unstable-2022-06-01
+Date: Sun, 08 Jan 2023 19:45:47 +0000
+Message-ID: <209744.patch.e28c891e77f3@nixpkgs.nixlore.dev>
+In-Reply-To: <209744@nixpkgs.nixlore.dev>
+References: <209744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209744/commits/e28c891e77f308f27e91801610759292b897677b
 X-GitHub-Login: wesleyjrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Same as #209738, but in Greek.
-
-![screenshot-20230108-164032](https://user-images.githubusercontent.com/60184588/211215714-639f3d03-e328-467a-b9ae-a8b92c2dfb90.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209744
-base-commit: 1e3ac956ba2ce2dc387859b37c6e936f926249d4
+ .../misc/lukesmithxyz-bible/grb.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/lukesmithxyz-bible/grb.nix
+
+diff --git a/pkgs/applications/misc/lukesmithxyz-bible/grb.nix b/pkgs/applications/misc/lukesmithxyz-bible/grb.nix
+new file mode 100644
+index 000000000000..90427ed89204
+--- /dev/null
++++ b/pkgs/applications/misc/lukesmithxyz-bible/grb.nix
+@@ -0,0 +1,29 @@
++{ lib
++, gawk
++, stdenv
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lukesmithxyz-bible-grb";
++  version = "unstable-2022-06-01";
++
++  src = fetchFromGitHub {
++    owner = "lukesmithxyz";
++    repo = "grb";
++    rev = "35a5353ab147b930c39e1ccd369791cc4c27f0df";
++    hash = "sha256-hQ21DXnkBJVCgGXQKDR+DjaDC3RXS2pNmSLDoHvHA4E=";
++  };
++
++  buildInputs = [ gawk ];
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    description = "Read the Word of God in Greek from your terminal.";
++    homepage = "https://lukesmith.xyz/articles/command-line-bibles";
++    license = licenses.unlicense;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.wesleyjrz ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5b5fe5baf6fc..198535586df9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3322,6 +3322,8 @@ with pkgs;
+ 
+   kjv = callPackage ../applications/misc/kjv { };
+ 
++  lukesmithxyz-bible-grb = callPackage ../applications/misc/lukesmithxyz-bible/grb.nix { };
++
+   luigi = callPackage ../applications/networking/cluster/luigi { };
+ 
+   m-cli = callPackage ../os-specific/darwin/m-cli { };
