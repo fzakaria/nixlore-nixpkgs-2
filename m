@@ -1,22 +1,35 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
-Date: Sat, 07 Jan 2023 10:25:07 +0000
-Message-ID: <186276.c1374433359@nixpkgs.nixlore.dev>
-In-Reply-To: <186276@nixpkgs.nixlore.dev>
-References: <186276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokemon-colorscripts-mac: init at stable=2021-08-10
+Date: Sun, 08 Jan 2023 18:32:57 +0000
+Message-ID: <186455.rc1064184740@nixpkgs.nixlore.dev>
+In-Reply-To: <186455.patch.940f5a5b7277@nixpkgs.nixlore.dev>
+References: <186455@nixpkgs.nixlore.dev> <186455.patch.940f5a5b7277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#issuecomment-1374433359
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186455#discussion_r1064184740
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000
-@marsam 
+> diff --git a/pkgs/applications/misc/pokemon-colorscripts-mac/default.nix b/pkgs/applications/misc/pokemon-colorscripts-mac/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +    substituteInPlace install.sh --replace /usr/local $out
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/opt
+> +    mkdir -p $out/bin
+> +    ./install.sh
 
-Updated to 1.13.1 so cargo-pgx 0.5.4 isn't needed any more.
+```suggestion
+    runHook preInstall
 
-This is open now for quite some time.
-What do I need to change, so it can be merge?
-Can it be merged at all?
+    mkdir -p $out/opt
+    mkdir -p $out/bin
+    ./install.sh
+    
+    runHook postInstall    
+```
