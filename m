@@ -1,52 +1,44 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-hakari: 0.9.17 -> 0.9.18
-Date: Sun, 08 Jan 2023 23:30:39 +0000
-Message-ID: <209774.patch.1d06489f0075@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-guppy: unstable-2022-12-05 -> unstable-2023-01-08
+Date: Sun, 08 Jan 2023 23:30:40 +0000
+Message-ID: <209774.patch.c72e9d22e50f@nixpkgs.nixlore.dev>
 In-Reply-To: <209774@nixpkgs.nixlore.dev>
 References: <209774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209774/commits/1d06489f0075fc1ccfca69db18decf219628b27b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209774/commits/c72e9d22e50f557a1a909df5e9303b83c7d2ca22
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/guppy-rs/guppy/compare/cargo-hakari-0.9.17...cargo-hakari-0.9.18
-
-Changelog: https://github.com/guppy-rs/guppy/blob/cargo-hakari-0.9.18/tools/cargo-hakari/CHANGELOG.md
+Diff: https://github.com/guppy-rs/guppy/compare/4dad33053d3047293da35ade33158b709fe8bb23...81753212702ca2b11b65ac8b98db6c9e4f4d278f
 ---
- .../tools/rust/cargo-hakari/default.nix         | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/tools/rust/cargo-guppy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-hakari/default.nix b/pkgs/development/tools/rust/cargo-hakari/default.nix
-index c596e61586c4..c8d3f360da29 100644
---- a/pkgs/development/tools/rust/cargo-hakari/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hakari/default.nix
-@@ -1,15 +1,20 @@
--{ lib, rustPlatform, fetchCrate }:
-+{ lib, rustPlatform, fetchFromGitHub }:
+diff --git a/pkgs/development/tools/rust/cargo-guppy/default.nix b/pkgs/development/tools/rust/cargo-guppy/default.nix
+index 479c5d6cef7c..e484f930c1eb 100644
+--- a/pkgs/development/tools/rust/cargo-guppy/default.nix
++++ b/pkgs/development/tools/rust/cargo-guppy/default.nix
+@@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-hakari";
--  version = "0.9.17";
-+  version = "0.9.18";
+   pname = "cargo-guppy";
+-  version = "unstable-2022-12-05";
++  version = "unstable-2023-01-08";
  
--  src = fetchCrate {
--    inherit pname version;
--    sha256 = "sha256-FgG9sdXZhSlX4p3I9WL5ORN7FCg4Zgt/Y+GRCWhIoP8=";
-+  src = fetchFromGitHub {
-+    owner = "guppy-rs";
-+    repo = "guppy";
-+    rev = "cargo-hakari-${version}";
-+    sha256 = "sha256-ZjU+0e0GmLCC9cha1RcTV0vEbuRi/SmU9qaNONIB7nI=";
+   src = fetchFromGitHub {
+     owner = "guppy-rs";
+     repo = "guppy";
+-    rev = "4dad33053d3047293da35ade33158b709fe8bb23";
+-    sha256 = "sha256-CWyXNBBo+yyF2s6BT6FFu6CI7xId38vsyg0uSezsusc=";
++    rev = "81753212702ca2b11b65ac8b98db6c9e4f4d278f";
++    sha256 = "sha256-fCZlnE+/U+Z+X9n6x6qWHxODH5ESV0cM+hwxeyUZs6c=";
    };
  
--  cargoHash = "sha256-pYjjiQUnBfZ9wQgXhm4c+A7zMAF9k/Mzl5ccPX407/A=";
-+  cargoHash = "sha256-/KH+h+4xfU2fitWv+IrLkwgiQ8tVjm41DiZtbrerRZ4=";
-+
-+  cargoBuildFlags = [ "-p" "cargo-hakari" ];
-+  cargoTestFlags = [ "-p" "cargo-hakari" ];
+-  cargoSha256 = "sha256-jwfZ5FH2qlzmxKT9LTXkmvwL5fhKljUPYwYXXqDRDXc=";
++  cargoSha256 = "sha256-H2voc37Ywmi8oy15UY9J3hW6sbqc3RZuelxWJxrwZKg=";
  
-   meta = with lib; {
-     description = "Manage workspace-hack packages to speed up builds in large workspaces.";
+   nativeBuildInputs = [ pkg-config ];
+ 
