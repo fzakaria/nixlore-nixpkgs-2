@@ -1,66 +1,19 @@
-From: "Thomas Chabaud" <chabaud.thomas@imsa.msa.fr>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stylish: fix issue NixOS#209708 missing dependencies
-Date: Sun, 08 Jan 2023 17:36:30 +0000
-Message-ID: <209728.patch.c750dc1a80b3@nixpkgs.nixlore.dev>
-In-Reply-To: <209728@nixpkgs.nixlore.dev>
-References: <209728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pw-viz: 0.1.0 -> 0.2.0
+Date: Sun, 08 Jan 2023 17:38:40 +0000
+Message-ID: <209590.c1374888593@nixpkgs.nixlore.dev>
+In-Reply-To: <209590@nixpkgs.nixlore.dev>
+References: <209590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209728/commits/c750dc1a80b31bc1d5af22c844a2b1a7d9777a27
-X-GitHub-Login: t-chab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209590#issuecomment-1374888593
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/stylish/default.nix | 28 ++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+> I added libxkbcommon, hopefully it will work now
 
-diff --git a/pkgs/applications/misc/stylish/default.nix b/pkgs/applications/misc/stylish/default.nix
-index 43fcc0bb1934..b1fed22b7ffe 100644
---- a/pkgs/applications/misc/stylish/default.nix
-+++ b/pkgs/applications/misc/stylish/default.nix
-@@ -1,12 +1,21 @@
--{ lib
--, stdenvNoCC
--, fetchFromGitHub
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  curl,
-+  feh,
-+  file,
-+  jq,
-+  util-linux,
-+  wget,
- }:
--
- stdenvNoCC.mkDerivation rec {
-   pname = "stylish";
-   version = "unstable-2022-12-05";
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   src = fetchFromGitHub {
-     owner = "thevinter";
-     repo = "styli.sh";
-@@ -22,6 +31,17 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  postInstall = ''
-+    wrapProgram $out/bin/styli.sh --prefix PATH : ${lib.makeBinPath [
-+      curl
-+      feh
-+      file
-+      jq
-+      util-linux
-+      wget
-+    ]}
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/thevinter/styli.sh";
-     description = "A shell script to manage wallpapers";
+It works, now thanks!
+For some reason it spams hundred of times `[winit::platform_impl::platform::wayland::seat::pointer] Failed to set cursor to Default`.
+Probably related to this: https://github.com/rust-windowing/winit/issues/1988
