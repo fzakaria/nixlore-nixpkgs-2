@@ -1,34 +1,35 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tcb: shadow hardening
-Date: Wed, 04 Jan 2023 20:29:05 +0000
-Message-ID: <109457.c1371386736@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 08:57:44 +0000
+Message-ID: <109457.c1374765745@nixpkgs.nixlore.dev>
 In-Reply-To: <109457@nixpkgs.nixlore.dev>
 References: <109457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109457#issuecomment-1371386736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109457#issuecomment-1374765745
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli rechecking with `system.nssModules` - not working:
-```diff
-diff --git a/nixos/modules/security/tcb.nix b/nixos/modules/security/tcb.nix
-index 1c1b550f417..8e28ac5da22 100644
---- a/nixos/modules/security/tcb.nix
-+++ b/nixos/modules/security/tcb.nix
-@@ -12,7 +12,9 @@ in {
-   };
-
-   config = lib.mkIf cfg.enable {
--    environment.systemPackages = [ pkgs.tcb.bin pkgs.tcb.out ];
-+    environment.systemPackages = [ pkgs.tcb.bin ];
-+
-+    system.nssModules = [ pkgs.tcb.out ];
-
-     security.wrappers = {
-       tcb_chkpwd = {
+Debug with `LD_DEBUG`:
 ```
-
-Need to find a way to load the libnss module.
+LD_DEBUG=all passwd
+...
+    224612:     file=libnss_tcb.so.2 [0];  dynamically loaded by /nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/lib/libc.so.6 [0]
+    224612:     find library=libnss_tcb.so.2 [0]; searching
+    224612:      search cache=/nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/etc/ld.so.cache
+    224612:      search path=/nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/lib             (system search path)
+    224612:       trying file=/nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/lib/libnss_tcb.so.2
+    224612:
+    224611:
+    224611:     file=libnss_tcb.so.2 [0];  dynamically loaded by /nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/lib/libc.so.6 [0]
+    224611:     find library=libnss_tcb.so.2 [0]; searching
+    224611:      search cache=/nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/etc/ld.so.cache
+    224611:      search path=/nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/lib             (system search path)
+    224611:       trying file=/nix/store/1xczacg4m01bgcqhdkh11b96cdbhim5l-glibc-2.35-224/lib/libnss_tcb.so.2
+    224611:
+passwd: Permission denied
+passwd: пароль не изменён
+...
+```
