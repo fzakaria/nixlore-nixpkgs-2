@@ -1,37 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pastescript: 3.2.1 -> 3.3.0
-Date: Sun, 08 Jan 2023 03:07:27 +0000
-Message-ID: <209612.patch.fad243ffd27b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pastescript: disable on unsupported Python releases
+Date: Sun, 08 Jan 2023 03:07:28 +0000
+Message-ID: <209612.patch.6448ff1db204@nixpkgs.nixlore.dev>
 In-Reply-To: <209612@nixpkgs.nixlore.dev>
 References: <209612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209612/commits/fad243ffd27bcbcec9ad17ca6dcd657acad9632c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209612/commits/6448ff1db20494605888cda350b4f666768cab70
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pastescript/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pastescript/default.nix       | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
-index 244b51f3f844..4d4e9df7d070 100644
+index 4d4e9df7d070..ab99f7e5852e 100644
 --- a/pkgs/development/python-modules/pastescript/default.nix
 +++ b/pkgs/development/python-modules/pastescript/default.nix
-@@ -11,12 +11,12 @@
+@@ -7,16 +7,20 @@
+ , six
+ , paste
+ , pastedeploy
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "pastescript";
--  version = "3.2.1";
-+  version = "3.3.0";
+   version = "3.3.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      pname = "PasteScript";
      inherit version;
--    sha256 = "f3ef819785e1b284e6fc108a131bce7e740b18255d96cd2e99ee3f00fd452468";
-+    sha256 = "sha256-3eyAGhOsZn4JTt3ij5AhLN6nvcmhjUNxsI9abvfS66I=";
+-    sha256 = "sha256-3eyAGhOsZn4JTt3ij5AhLN6nvcmhjUNxsI9abvfS66I=";
++    hash = "sha256-3eyAGhOsZn4JTt3ij5AhLN6nvcmhjUNxsI9abvfS66I=";
    };
  
    propagatedBuildInputs = [
+@@ -27,9 +31,15 @@ buildPythonPackage rec {
+ 
+   # test suite seems to unset PYTHONPATH
+   doCheck = false;
+-  checkInputs = [ nose pytestCheckHook ];
+ 
+-  pythonNamespaces = [ "paste" ];
++  checkInputs = [
++    nose
++    pytestCheckHook
++  ];
++
++  pythonNamespaces = [
++    "paste"
++  ];
+ 
+   disabledTestPaths = [
+     "appsetup/testfiles"
