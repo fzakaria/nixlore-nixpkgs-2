@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
-Date: Sun, 08 Jan 2023 14:17:21 +0000
-Message-ID: <204198.rc1064150633@nixpkgs.nixlore.dev>
-In-Reply-To: <204198.rc1063892289@nixpkgs.nixlore.dev>
-References: <204198@nixpkgs.nixlore.dev> <204198.rc1063892289@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 14:18:50 +0000
+Message-ID: <204198.rc1064150836@nixpkgs.nixlore.dev>
+In-Reply-To: <204198.rc1063891806@nixpkgs.nixlore.dev>
+References: <204198@nixpkgs.nixlore.dev> <204198.rc1063891806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1064150633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1064150836
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
 > @@ -1,205 +1,486 @@
 > [...]
-> +assert avformatLibrary -> avcodecLibrary && avutilLibrary; # configure flag since 0.6
-> +assert postprocLibrary -> avutilLibrary;
-> +assert swresampleLibrary -> soxr != null;
-> +assert swscaleLibrary -> avutilLibrary;
+> -    url = "https://www.ffmpeg.org/releases/${pname}-${version}.tar.bz2";
+> -    inherit sha256;
+> -  };
 > +/*
-> + *  External libraries
+> + *  Licensing dependencies
 > + */
-> +#assert decklinkExtlib -> blackmagic-design-desktop-video != null
+> +assert version3Licensing -> gplLicensing;
+> +assert nonfreeLicensing -> gplLicensing && version3Licensing;
 
-Yeah, original ffmpeg-full was a mess. They've all been removed since.
+These were carried over from ffmpeg-full. I threw out a bunch of asserts already.
+
+This one likely represents assertions inside the configure scripts. I'll take a look.
