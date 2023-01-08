@@ -1,32 +1,33 @@
 From: "Tobias Bora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] Update pkgs/applications/video/glaxnimate/default.nix
-Date: Sun, 08 Jan 2023 10:59:12 +0000
-Message-ID: <209669.patch.d876e38ae24d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] Update pkgs/applications/video/glaxnimate/default.nix
+Date: Sun, 08 Jan 2023 10:59:13 +0000
+Message-ID: <209669.patch.c1e026bdc52e@nixpkgs.nixlore.dev>
 In-Reply-To: <209669@nixpkgs.nixlore.dev>
 References: <209669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669/commits/d876e38ae24db38e8588c65fd3c3e72ad70fbbde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669/commits/c1e026bdc52eef14afc1f9a297ff9483978ad701
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: tricktron <tgagnaux@gmail.com>
+Co-authored-by: Manuel Bärenz <programming@manuelbaerenz.de>
 ---
- pkgs/applications/video/glaxnimate/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/video/glaxnimate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
-index b81ed92c95ca..143c2cbec46e 100644
+index 143c2cbec46e..7d42156b8977 100644
 --- a/pkgs/applications/video/glaxnimate/default.nix
 +++ b/pkgs/applications/video/glaxnimate/default.nix
-@@ -10,6 +10,8 @@
- , qtbase
- , qttools
- , wrapQtAppsHook
-+, testers
-+, glaxnimate
- }:
- 
- stdenv.mkDerivation rec {
+@@ -33,8 +33,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     zlib
+     potrace
++    # Upstream asks for libav dependency, which is fulfilled by ffmpeg
+     ffmpeg
+-    # gst_all_1.gst-libav # Note that since gst-libav-1.6, libav is actually ffmpeg
+     libarchive
+     python3
+     qtbase
