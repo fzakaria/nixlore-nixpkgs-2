@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: build with pcre2
-Date: Sun, 08 Jan 2023 11:02:22 +0000
-Message-ID: <207232.merged.1673175742@nixpkgs.nixlore.dev>
-In-Reply-To: <207232@nixpkgs.nixlore.dev>
-References: <207232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow load libnss tcb module
+Date: Sun, 08 Jan 2023 11:16:54 +0000
+Message-ID: <207547.c1374807194@nixpkgs.nixlore.dev>
+In-Reply-To: <207547@nixpkgs.nixlore.dev>
+References: <207547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207232
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207547#issuecomment-1374807194
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7644ca8c198bec48eac03860c4adc9b6902de91.
+Sounds a little better, but I would still prefer the cleaner nscd approach, I could imagine these ad-hoc fixes causing a lot of headache later.
