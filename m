@@ -1,27 +1,30 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
-Date: Sun, 08 Jan 2023 02:35:06 +0000
-Message-ID: <208338.rc1064072706@nixpkgs.nixlore.dev>
-In-Reply-To: <208338.rc1059488485@nixpkgs.nixlore.dev>
-References: <208338@nixpkgs.nixlore.dev> <208338.rc1059488485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: init at 0.1.10
+Date: Sun, 08 Jan 2023 02:38:25 +0000
+Message-ID: <208333.rc1064072893@nixpkgs.nixlore.dev>
+In-Reply-To: <208333.patch.deead5ccfa24@nixpkgs.nixlore.dev>
+References: <208333@nixpkgs.nixlore.dev> <208333.patch.deead5ccfa24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#discussion_r1064072706
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208333#discussion_r1064072893
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/zxfer/default.nix b/pkgs/applications/system/zxfer/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
+> +      --replace '$conf_dir/countries.txt' "$out/share/countries.txt" \
+> +      --replace '$conf_dir/countries_iso31662.txt' "$out/share/countries_iso31662.txt"
+> +  '';
+> +
+> +  dontBuild = true;
+> +
 > +  installPhase = ''
-> +    installManPage zxfer.1m zxfer.8
-> +    install -Dm755 ${pname} -t $out/bin/
-> +    wrapProgram $out/bin/${pname} --prefix PATH : ${lib.makeBinPath [
-> +      coreutils
-> +      gawk
-> +      gnugrep
-> +      gnused
+> +    install -Dm755 wgnord -t $out/bin/
 
-I have stolen the approach from #208333, so this is probably moot, but I would be keen to get a link to those tools in #209374 as I do not know what to look for in `./nixos`
+```suggestion
+    install -Dm 755 wgnord -t $out/bin/
+```
+Yeah?
