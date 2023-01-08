@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
-Date: Sun, 08 Jan 2023 16:38:03 +0000
-Message-ID: <204198.rc1064170946@nixpkgs.nixlore.dev>
-In-Reply-To: <204198.rc1063891269@nixpkgs.nixlore.dev>
-References: <204198@nixpkgs.nixlore.dev> <204198.rc1063891269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchelfStable: 0.15.0 -> 0.17.2
+Date: Sun, 08 Jan 2023 20:51:55 +0000
+Message-ID: <204490.r1239833335@nixpkgs.nixlore.dev>
+In-Reply-To: <204490@nixpkgs.nixlore.dev>
+References: <204490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1064170946
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204490#pullrequestreview-1239833335
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -1,205 +1,486 @@
-> [...]
-> +, htmlpagesDocumentation ? false # HTML documentation pages
-> +, manpagesDocumentation ? true # Man documentation pages
-> +, podpagesDocumentation ? false # POD documentation pages
-> +, txtpagesDocumentation ? false # Text documentation pages
-> +/*
-> + *  External libraries options
-> + */
-> +, alsa-lib ? null # Alsa in/output support
+Approved.
 
-This is strange, because I was looking for the "changes from all commits". Maybe some heisenbug of Firefox...
+Reviewed-by: trofi <trofi@users.noreply.github.com>
