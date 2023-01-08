@@ -1,26 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add llvm packages 15
-Date: Sun, 08 Jan 2023 10:57:43 +0000
-Message-ID: <209536.rc1064122045@nixpkgs.nixlore.dev>
-In-Reply-To: <209536.rc1064118248@nixpkgs.nixlore.dev>
-References: <209536@nixpkgs.nixlore.dev> <209536.rc1064118248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/make-options-doc: skip re-escaping literal expressions
+Date: Sun, 08 Jan 2023 11:14:57 +0000
+Message-ID: <209501.merged.1673176497@nixpkgs.nixlore.dev>
+In-Reply-To: <209501@nixpkgs.nixlore.dev>
+References: <209501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#discussion_r1064122045
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15036,6 +15044,13 @@ with pkgs;
->      targetLlvm = targetPackages.llvmPackages_14.llvm or llvmPackages_14.llvm;
->    }));
->  
-> +  llvmPackages_15 = recurseIntoAttrs (callPackage ../development/compilers/llvm/15 ({
-> +    inherit (stdenvAdapters) overrideCC;
-> +    buildLlvmTools = buildPackages.llvmPackages_15.tools;
-> +    targetLlvmLibraries = targetPackages.llvmPackages_15.libraries or llvmPackages_15.libraries;
-> +    stdenv = llvmPackages_13.stdenv;
-
-It probably should be under `isDarwin` condition since gcc is used to build llvm on Linux.
+Merged into master as dce3b02d44b081f4648261ff79be5c32e1356509.
