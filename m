@@ -1,38 +1,63 @@
 From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add leifhelm
-Date: Sun, 08 Jan 2023 10:36:57 +0000
-Message-ID: <209665.patch.45229cf6c72a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cfonts: init at 1.1.0
+Date: Sun, 08 Jan 2023 10:36:58 +0000
+Message-ID: <209665.patch.de4dccffbf6f@nixpkgs.nixlore.dev>
 In-Reply-To: <209665@nixpkgs.nixlore.dev>
 References: <209665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209665/commits/45229cf6c72a6358eddfa6afa3f4691b19aa57ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209665/commits/de4dccffbf6fe3930c0fd902f3d2539dc0587fe3
 X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/misc/cfonts/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/cfonts/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a8888b9cc74f..61e1f484a498 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8012,6 +8012,15 @@
-       fingerprint = "CC50 F82C 985D 2679 0703  AF15 19B0 82B3 DEFE 5451";
-     }];
-   };
-+  leifhelm = {
-+    email = "jakob.leifhelm@gmail.com";
-+    github = "leifhelm";
-+    githubId = 31693262;
-+    name = "Jakob Leifhelm";
-+    keys =[{
-+      fingerprint = "4A82 F68D AC07 9FFD 8BF0  89C4 6817 AA02 3810 0822";
-+    }];
+diff --git a/pkgs/tools/misc/cfonts/default.nix b/pkgs/tools/misc/cfonts/default.nix
+new file mode 100644
+index 000000000000..d04e88bded84
+--- /dev/null
++++ b/pkgs/tools/misc/cfonts/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchCrate
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "cfonts";
++  version = "1.1.0";
++
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-STeLEHgggshhyLCfqiJmDcmwxqQ1AOGHj2ATliEY+DA=";
 +  };
-   leixb = {
-     email = "abone9999+nixpkgs@gmail.com";
-     matrix = "@leix_b:matrix.org";
++
++  cargoHash = "sha256-GGi4OduO9FPIWllxlx4tK3lix36zF0FNDyptzftV0GY=";
++
++  meta = with lib; {
++    homepage = "https://github.com/dominikwilkowski/cfonts";
++    description =
++      "A silly little command line tool for sexy ANSI fonts in the console";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ leifhelm ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d2827699754..b9d84999fbfc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1329,6 +1329,8 @@ with pkgs;
+ 
+   cf-vault = callPackage ../tools/admin/cf-vault { };
+ 
++  cfonts = callPackage ../tools/misc/cfonts { };
++
+   bikeshed = python3Packages.callPackage ../applications/misc/bikeshed { };
+ 
+   cie-middleware-linux = callPackage ../tools/security/cie-middleware-linux { };
