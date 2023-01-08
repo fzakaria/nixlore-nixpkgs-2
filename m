@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.1.4 -> 0.1.5
-Date: Sun, 08 Jan 2023 14:23:09 +0000
-Message-ID: <209688.r1239790344@nixpkgs.nixlore.dev>
-In-Reply-To: <209688@nixpkgs.nixlore.dev>
-References: <209688@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_gopass:_1.15.2_=E2=86=92_1.15.3?=
+Date: Sun, 08 Jan 2023 14:30:17 +0000
+Message-ID: <209698.merged.1673188217@nixpkgs.nixlore.dev>
+In-Reply-To: <209698@nixpkgs.nixlore.dev>
+References: <209698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209688#pullrequestreview-1239790344
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209698
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+Merged into master as 0f538a65499f3668d04e4723040b716319ceb0db.
