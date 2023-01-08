@@ -1,17 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Consider moving user supplied PipeWire config to a separate file.
-Date: Sun, 08 Jan 2023 13:49:24 +0000
-Message-ID: <205289.c1374841041@nixpkgs.nixlore.dev>
-In-Reply-To: <205289@nixpkgs.nixlore.dev>
-References: <205289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: add xdg-utils build dependency
+Date: Sun, 08 Jan 2023 17:36:07 +0000
+Message-ID: <205543.rc1064177877@nixpkgs.nixlore.dev>
+In-Reply-To: <205543.rc1064130176@nixpkgs.nixlore.dev>
+References: <205543@nixpkgs.nixlore.dev> <205543.rc1064130176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205289#issuecomment-1374841041
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205543#discussion_r1064177877
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_Lists of submodules_ are definitely something to avoid, because they allow no customization. (Also lists of anything in general, but the more complicated the list item is, the more likely it is you'll want to override it.)
+> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
+> @@ -15,6 +15,8 @@
+>  , zlib
+>  , vpnc-scripts
+>  , PCSC
+> +, useDefaultExternalBrowser ? lib.versionAtLeast version "9.00"
 
-In this case it seems that the list is part of a mapped format. Perhaps we could add an option outside `services.pipewire.config` to generate a module list. That's what I did for [metricbeat modules](https://search.nixos.org/options?channel=unstable&show=services.metricbeat.modules&from=0&size=50&sort=relevance&type=packages&query=metricbeat). Maybe add an `enable = mkOption { default = true }` option if you need users to be able to disable system-provided default modules.
+Users could overlay a version less than 9.00 right? That said, not sure it's a huge deal having xdg-utils as an unused dependency in that scenario.
