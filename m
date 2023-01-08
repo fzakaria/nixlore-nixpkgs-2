@@ -1,15 +1,17 @@
-From: "zookatron" <zookatron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime-merge-dev: 2078 -> 2081
-Date: Sun, 08 Jan 2023 23:28:00 +0000
-Message-ID: <209508.c1374958750@nixpkgs.nixlore.dev>
-In-Reply-To: <209508@nixpkgs.nixlore.dev>
-References: <209508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-01-05
+Date: Sun, 08 Jan 2023 23:30:41 +0000
+Message-ID: <209180.c1374959289@nixpkgs.nixlore.dev>
+In-Reply-To: <209180@nixpkgs.nixlore.dev>
+References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209508#issuecomment-1374958750
-X-GitHub-Login: zookatron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1374959289
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built these changes locally on nixos 22.11 and tested the application out with a few repos, everything seems to be working properly 👍
+> Maybe `dejagnu` maintainer could have a look? @vrthra
+
+Last contribution to nixpkgs >5y ago.
