@@ -1,17 +1,17 @@
-From: "ChengduLittleA" <ChengduLittleA@users.noreply.github.com>
+From: "vivlim" <vivlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Our Paint
-Date: Sun, 08 Jan 2023 04:23:18 +0000
-Message-ID: <208940.c1374705433@nixpkgs.nixlore.dev>
-In-Reply-To: <208940@nixpkgs.nixlore.dev>
-References: <208940@nixpkgs.nixlore.dev>
+Subject: Re: Distrobox and GUI apps
+Date: Sun, 08 Jan 2023 07:38:10 +0000
+Message-ID: <208817.c1374742894@nixpkgs.nixlore.dev>
+In-Reply-To: <208817@nixpkgs.nixlore.dev>
+References: <208817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208940#issuecomment-1374705433
-X-GitHub-Login: ChengduLittleA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208817#issuecomment-1374742894
+X-GitHub-Login: vivlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonascarpay Any idea you could give me the stack trace on where it crashed? I think laGUI should not crash if there's at least one font that's loaded, so the crash might be other issue like graphics. (I later found out there's a typo in monospace font loader...)
+I hit this too, in my case the issue was X blocking access from the container.
 
-@fgaz I updated CMake list to install fonts into a prefix if the variable is not manually set. Default is `LAGUI_FONT_CUSTOM_PATH=$ENV{HOME}/.local/share/fonts/lagui` . Go check out the latest code on my repo.
+distrobox [suggests using](https://github.com/89luca89/distrobox/blob/main/docs/compatibility.md#compatibility-notes) `xhost +si:localuser:$USER` on the host to grant access. I'm not sure if this is the best way to grant access to the container, but it seems to work for me.
