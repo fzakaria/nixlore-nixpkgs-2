@@ -1,41 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.21.0 -> 3.23.1
-Date: Sun, 08 Jan 2023 18:08:27 +0000
-Message-ID: <209731.patch.530426cc06cb@nixpkgs.nixlore.dev>
-In-Reply-To: <209731@nixpkgs.nixlore.dev>
-References: <209731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pypy{27,38,39}: refactor derivation
+Date: Sun, 08 Jan 2023 18:09:25 +0000
+Message-ID: <209675.rc1064182112@nixpkgs.nixlore.dev>
+In-Reply-To: <209675.patch.4b74c3c3d1cb@nixpkgs.nixlore.dev>
+References: <209675@nixpkgs.nixlore.dev> <209675.patch.4b74c3c3d1cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209731/commits/530426cc06cb58d7e817c8fa376b758e05a68cc4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209675#discussion_r1064182112
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.21.0...v3.23.1
+> diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+> @@ -96,14 +92,43 @@ in with passthru; stdenv.mkDerivation rec {
+> [...]
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,include,lib,${executable}-c}
+> +
+> +    cp -R {include,lib_pypy,lib-python,${executable}-c} $out/${executable}-c
+> +    cp lib${executable}-c${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/
+> +    ln -s $out/${executable}-c/${executable}-c $out/bin/${executable}
+> +    ${lib.optionalString isPy39OrNewer "ln -s $out/bin/${executable}-c $out/bin/pypy3"}
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.23.1
----
- pkgs/tools/security/trufflehog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+While debugging #209699, I observed that this symlink is not created in pypy39 on aarch64-darwin. Maybe there is a typo?
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 76ccda498b47..39cd2d2f6c6f 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.21.0";
-+  version = "3.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rse5uyQ7EUBhs0IyC92B/Z7YCeNIXTlZEqrlcjFekgA=";
-+    hash = "sha256-dCjFMcLFOoAiOXRp0jhBTqYembLLsvDWMetGjRF083k=";
-   };
- 
-   vendorHash = "sha256-KyyJ7hUWF29L8oB9GkJ918/BQoLMsz+tStT2T9Azunk=";
+```suggestion
+    ${lib.optionalString isPy39OrNewer "ln -s $out/bin/${executable} $out/bin/pypy3"}
+```
