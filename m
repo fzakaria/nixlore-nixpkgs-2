@@ -1,29 +1,29 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sun, 08 Jan 2023 19:32:55 +0000
-Message-ID: <209192.rc1064191672@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.rc1064042649@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.rc1064042649@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 19:34:48 +0000
+Message-ID: <209192.rc1064191941@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.rc1064042214@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.rc1064042214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064191672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1064191941
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
-> @@ -0,0 +1,225 @@
+> diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
+> @@ -0,0 +1,168 @@
 > [...]
-> +          "-${cfg.package}/share/cockpit/motd/update-motd \"\" localhost"
-> +          "-${pkgs.coreutils}/bin/ln -snf active.motd /run/cockpit/motd"
-> +        ];
-> +        ExecStopPost="-${pkgs.coreutils}/bin/ln -snf inactive.motd /run/cockpit/motd";
-> +      };
-> +      wantedBy = [ "sockets.target" ];
-> +    };
-> +    # Translation from $out/lib/systemd/system/cockpit.service
+> +  src = fetchFromGitHub {
+> +    owner = "cockpit-project";
+> +    repo = "cockpit";
+> +    rev = "83d2ca1295a47c4d2c5a2904a27f8087d2641657";
+> +    sha256 = "sha256-R3IMga5/j1tmUcXaZpzo3VhgPmsn03yI7aZUnxJouVU=";
+> +    leaveDotGit = true;
+> +    fetchSubmodules = true;
+> +    deepClone = true;
 
-Easier to monkey patch if needed
+No
 
-(I already had a problem that I needed to monkey patch a unit)
+Removed
