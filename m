@@ -1,50 +1,43 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] raspberrypiWirelessFirmware: 2021-12-06 -> 2022-07-06
-Date: Sun, 08 Jan 2023 19:35:56 +0000
-Message-ID: <209742.patch.2a404e1d3c36@nixpkgs.nixlore.dev>
-In-Reply-To: <209742@nixpkgs.nixlore.dev>
-References: <209742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lukesmithxyz-bible-vul: init at unstable-2022-06-01
+Date: Sun, 08 Jan 2023 19:37:11 +0000
+Message-ID: <209743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209742/commits/2a404e1d3c3603e371343f4487e2b733aff3872d
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209743
+X-GitHub-Login: wesleyjrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/raspberrypi-wireless/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-index 730e839bd457..987eb357109c 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi-wireless/default.nix
-@@ -2,22 +2,22 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "raspberrypi-wireless-firmware";
--  version = "2021-12-06";
-+  version = "2022-07-06";
- 
-   srcs = [
-     (fetchFromGitHub {
-       name = "bluez-firmware";
-       owner = "RPi-Distro";
-       repo = "bluez-firmware";
--      rev = "e7fd166981ab4bb9a36c2d1500205a078a35714d";
--      hash = "sha256-6xBdXwAGA1N42k1KKYrEgtsxtFAtrwhKdIrYY39Fb7Y=";
-+      rev = "dd840d991939f5046959b8c564596c7228f9d41d";
-+      hash = "sha512-XvF6IHDoKBJkSs0Wyt8O1vcCMpSNS9WSYopn0+EyCr4btABGsHWTkgxb4nQbd+VbE6Ls2dcKr+c+X6aw/y1jhQ==";
-     })
-     (fetchFromGitHub {
-       name = "firmware-nonfree";
-       owner = "RPi-Distro";
-       repo = "firmware-nonfree";
--      rev = "99d5c588e95ec9c9b86d7e88d3cf85b4f729d2bc";
--      hash = "sha256-xg6fYQvg7t2ikyLI8/XfpiNaNTf7CNFQlAzpTldTz10=";
-+      rev = "541e5a05d152e7e6f0d9be45622e4a3741e51c02";
-+      hash = "sha512-0erVWiFom0V5AMu+XlolJnY9Q5/RCFlZwUovMBMNdEPb+L5rHcCdrA7zehDX1oRNe8DPb4S5gjny0iG/G7G6NQ==";
-     })
-   ];
- 
+Same as #209738, but in Latin Vulgate.
+
+![screenshot-20230108-162906](https://user-images.githubusercontent.com/60184588/211215339-b0fc628e-01a4-4d37-ae35-d3ad58051552.png)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209743
+base-commit: 25f57d5b23aebcfbedd356fa0271452eec601e95
