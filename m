@@ -1,17 +1,26 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: move cmake file to correct place
-Date: Sun, 08 Jan 2023 10:43:50 +0000
-Message-ID: <209550.r1239762867@nixpkgs.nixlore.dev>
-In-Reply-To: <209550@nixpkgs.nixlore.dev>
-References: <209550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add llvm packages 15
+Date: Sun, 08 Jan 2023 10:49:27 +0000
+Message-ID: <209536.rc1064121037@nixpkgs.nixlore.dev>
+In-Reply-To: <209536.rc1064118248@nixpkgs.nixlore.dev>
+References: <209536@nixpkgs.nixlore.dev> <209536.rc1064118248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209550#pullrequestreview-1239762867
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#discussion_r1064121037
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15036,6 +15044,13 @@ with pkgs;
+>      targetLlvm = targetPackages.llvmPackages_14.llvm or llvmPackages_14.llvm;
+>    }));
+>  
+> +  llvmPackages_15 = recurseIntoAttrs (callPackage ../development/compilers/llvm/15 ({
+> +    inherit (stdenvAdapters) overrideCC;
+> +    buildLlvmTools = buildPackages.llvmPackages_15.tools;
+> +    targetLlvmLibraries = targetPackages.llvmPackages_15.libraries or llvmPackages_15.libraries;
+> +    stdenv = llvmPackages_13.stdenv;
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Related: https://github.com/NixOS/nixpkgs/pull/184408
