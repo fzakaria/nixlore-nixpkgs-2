@@ -1,52 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php80Extensions.datadog_trace: 0.70.0 -> 0.82.0
-Date: Sun, 08 Jan 2023 19:55:58 +0000
-Message-ID: <209745.patch.77031e53097b@nixpkgs.nixlore.dev>
-In-Reply-To: <209745@nixpkgs.nixlore.dev>
-References: <209745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
+Date: Sun, 08 Jan 2023 19:57:03 +0000
+Message-ID: <209669.rc1064194334@nixpkgs.nixlore.dev>
+In-Reply-To: <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
+References: <209669@nixpkgs.nixlore.dev> <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209745/commits/77031e53097b75bd6078c9549b219a0b275fac96
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#discussion_r1064194334
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build with PHP 8.2 and 8.0
+> diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, zlib
+> +, potrace
+> +, ffmpeg
+> +, libarchive
+> +, python3
+> +, qtbase
+> +, qttools
+> +, wrapQtAppsHook
 
-https://github.com/DataDog/dd-trace-php/releases/tag/0.82.0
-https://github.com/DataDog/dd-trace-php/releases/tag/0.81.1
-https://github.com/DataDog/dd-trace-php/releases/tag/0.81.0
-https://github.com/DataDog/dd-trace-php/releases/tag/0.80.0
-https://github.com/DataDog/dd-trace-php/releases/tag/0.79.0
-https://github.com/DataDog/dd-trace-php/releases/tag/0.78.0
----
- pkgs/development/php-packages/datadog_trace/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-index 4138be3f0651..8a9447525bba 100644
---- a/pkgs/development/php-packages/datadog_trace/default.nix
-+++ b/pkgs/development/php-packages/datadog_trace/default.nix
-@@ -2,19 +2,18 @@
- 
- buildPecl rec {
-   pname = "ddtrace";
--  version = "0.70.0";
-+  version = "0.82.0";
- 
-   src = fetchFromGitHub {
-     owner = "DataDog";
-     repo = "dd-trace-php";
-     rev = version;
--    sha256 = "sha256-AYRBzE0Detg/IHXYutZUfPRMtfthxdkSjqD0M+VcTpY=";
-+    sha256 = "sha256-QTqZRHh57mRkg0HT9qQS13emGobB0IRqM+mdImAPgtE=";
-   };
- 
-   buildInputs = [ curl pcre2 ];
- 
-   meta = with lib; {
--    broken = lib.versionOlder php.version "8.1"; # Broken on PHP older than 8.1.
-     description = "Datadog Tracing PHP Client";
-     homepage = "https://github.com/DataDog/dd-trace-php";
-     license = licenses.apsl20;
+```suggestion
+, wrapQtAppsHook
+, testers
+, glaxnimate
+```
