@@ -1,26 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add llvm packages 15
-Date: Sun, 08 Jan 2023 10:25:47 +0000
-Message-ID: <209536.rc1064118248@nixpkgs.nixlore.dev>
-In-Reply-To: <209536.patch.c0dd5bbb2fee@nixpkgs.nixlore.dev>
-References: <209536@nixpkgs.nixlore.dev> <209536.patch.c0dd5bbb2fee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tinyssh: 20220801 -> 20230101
+Date: Sun, 08 Jan 2023 10:27:51 +0000
+Message-ID: <209280.merged.1673173671@nixpkgs.nixlore.dev>
+In-Reply-To: <209280@nixpkgs.nixlore.dev>
+References: <209280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#discussion_r1064118248
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209280
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15036,6 +15044,13 @@ with pkgs;
->      targetLlvm = targetPackages.llvmPackages_14.llvm or llvmPackages_14.llvm;
->    }));
->  
-> +  llvmPackages_15 = recurseIntoAttrs (callPackage ../development/compilers/llvm/15 ({
-> +    inherit (stdenvAdapters) overrideCC;
-> +    buildLlvmTools = buildPackages.llvmPackages_15.tools;
-> +    targetLlvmLibraries = targetPackages.llvmPackages_15.libraries or llvmPackages_15.libraries;
-> +    stdenv = llvmPackages_13.stdenv;
-
-Why does it need stdenv from llvm 13?
+Merged into master as bcb0831a1c8289118f79b5d65d6d1f373fd5ff4f.
