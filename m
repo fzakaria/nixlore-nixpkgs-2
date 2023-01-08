@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qownnotes: add darwin support
-Date: Sun, 08 Jan 2023 12:43:32 +0000
-Message-ID: <208752.rc1064136722@nixpkgs.nixlore.dev>
-In-Reply-To: <208752.patch.6d934670db8a@nixpkgs.nixlore.dev>
-References: <208752@nixpkgs.nixlore.dev> <208752.patch.6d934670db8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
+Date: Sun, 08 Jan 2023 12:59:54 +0000
+Message-ID: <208964.c1374830774@nixpkgs.nixlore.dev>
+In-Reply-To: <208964@nixpkgs.nixlore.dev>
+References: <208964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208752#discussion_r1064136722
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#issuecomment-1374830774
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-> @@ -1,29 +1,69 @@
-> [...]
-> -  nativeBuildInputs = [ qmake qttools ];
-> +  dontWrapQtApps = true;
-> 
-> -  buildInputs = [ qtbase qtsvg qtdeclarative qtxmlpatterns qtwebsockets qtx11extras ]
-> -    ++ lib.optionals stdenv.isLinux [ qtwayland ];
-> +  preFixup = ''
-> +      wrapQtApp "$out/bin/${appname}"
-> +  '';
-
-Is this a negative effect of the extra symlink?
+Now that I did
+```nix
+ESBUILD_BINARY_PATH = "${lib.getExe esbuild}";
+```
+, the build is failing because Node.js wants a different version of esbuild. You can't specify an earlier version, right?
