@@ -1,17 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: glaxnimate
-Date: Sun, 08 Jan 2023 11:01:22 +0000
-Message-ID: <208707.c1374802438@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 11:05:49 +0000
+Message-ID: <208707.c1374803982@nixpkgs.nixlore.dev>
 In-Reply-To: <208707@nixpkgs.nixlore.dev>
 References: <208707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208707#issuecomment-1374802438
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208707#issuecomment-1374803982
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: for adding `glaxnimate`. It looks like a sane program that can be packaged without headaches.
+Qtwebkis just go added because I used qtfull instead of manually adding the libraries one by one.
 
-It's weird that `qtwebkit` is pulled in here. `qtwebkit` is insecure afaik and shouldn't be used anymore. See https://github.com/NixOS/nixpkgs/issues/53079. And it seems to me that `glaxnimate`  doesn't need `qtwebkit`, so it's added as a transitive dependency somehow.
+But please test the program in https://github.com/NixOS/nixpkgs/pull/209669 as I don't know how to test it beside runnig it. In particular the python stuff might need some wrapping but no idea/time how to test it.
