@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/make-options-doc: skip re-escaping literal expressions
-Date: Sun, 08 Jan 2023 13:02:34 +0000
-Message-ID: <209501.c1374831387@nixpkgs.nixlore.dev>
-In-Reply-To: <209501@nixpkgs.nixlore.dev>
-References: <209501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kluctl: 2.16.1 -> 2.18.3
+Date: Sun, 08 Jan 2023 13:03:53 +0000
+Message-ID: <209553.merged.1673183033@nixpkgs.nixlore.dev>
+In-Reply-To: <209553@nixpkgs.nixlore.dev>
+References: <209553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501#issuecomment-1374831387
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209553
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ncfavier because I have no idea whether this impacts search.nixos.org.
+Merged into master as 2fdd26851313d4008bcc3a22434e8f7b1afdce92.
