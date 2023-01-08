@@ -1,75 +1,90 @@
 From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3.pkgs.sphinx-jquery: init at 3.0.0
-Date: Sun, 08 Jan 2023 14:00:51 +0000
-Message-ID: <209696.patch.2dd58c8e9f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3.pkgs.sphinx-notfound-page: init at 0.8.3
+Date: Sun, 08 Jan 2023 14:00:52 +0000
+Message-ID: <209696.patch.b0f61a839b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <209696@nixpkgs.nixlore.dev>
 References: <209696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209696/commits/2dd58c8e9f6ef316bf20c5f44260d4b00dc2bd74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209696/commits/b0f61a839b6f042b661e86918ae8eca5cfb9483d
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-jquery/default.nix  | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-jquery/default.nix
+ .../sphinx-notfound-page/default.nix          | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-notfound-page/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-jquery/default.nix b/pkgs/development/python-modules/sphinx-jquery/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-notfound-page/default.nix b/pkgs/development/python-modules/sphinx-notfound-page/default.nix
 new file mode 100644
-index 000000000000..6bbf8687f5a1
+index 000000000000..dd2efe81fd15
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-jquery/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/sphinx-notfound-page/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
 +, pythonImportsCheckHook
++# documentation build dependencies
++, sphinxHook
++, sphinx-prompt
++, sphinx-rtd-theme
++, sphinx-tabs
++, sphinxcontrib-autoapi
++, sphinxemoji
++# runtime dependencies
 +, sphinx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-jquery";
-+  version = "3.0.0";
++  pname = "sphinx-notfound-page";
++  version = "0.8.3";
 +  format = "flit";
++  outputs = [ "out" "doc" ];
 +
 +  src = fetchFromGitHub {
-+    owner = "sphinx-contrib";
-+    repo = "jquery";
-+    rev = "v${version}";
-+    hash = "sha256-argG+jMUqLiWo4lKWAmHmUxotHl+ddJuJZ/zcUl9u5Q=";
++    owner = "readthedocs";
++    repo = "sphinx-notfound-page";
++    rev = version;
++    hash = "sha256-9iP6X2dqtMC3+CIrNI3fGDLL8xyXVAWNhN90DlMa9JU=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pythonImportsCheckHook
 +    flit-core
++    pythonImportsCheckHook
++    sphinxHook
++    sphinx-prompt
++    sphinx-rtd-theme
++    sphinx-tabs
++    sphinxcontrib-autoapi
++    sphinxemoji
 +  ];
 +
 +  propagatedBuildInputs = [ sphinx ];
 +
-+  pythonImportsCheck = [ "sphinxcontrib.jquery" ];
++  pythonImportsCheck = [ "notfound" ];
 +
 +  meta = with lib; {
-+    description = "A sphinx extension that ensures that jQuery is installed for use in Sphinx themes or extensions";
-+    homepage = "https://github.com/sphinx-contrib/jquery";
-+    license = licenses.bsd0;
++    description = "A sphinx extension to create a custom 404 page with absolute URLs hardcoded";
++    homepage = "https://github.com/readthedocs/sphinx-notfound-page";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ kaction ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0288aca73e8..8987256dc525 100644
+index 8987256dc525..2c78802f738a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10744,6 +10744,8 @@ self: super: with self; {
+@@ -10672,6 +10672,8 @@ self: super: with self; {
  
-   sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
+   sphinx-multitoc-numbering = callPackage ../development/python-modules/sphinx-multitoc-numbering { };
  
-+  sphinx-jquery = callPackage ../development/python-modules/sphinx-jquery { };
++  sphinx-notfound-page = callPackage ../development/python-modules/sphinx-notfound-page { };
 +
-   sphinx-autobuild = callPackage ../development/python-modules/sphinx-autobuild { };
+   sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
  
-   sphinx-autodoc-typehints = callPackage ../development/python-modules/sphinx-autodoc-typehints { };
+   sphinx-thebe = callPackage ../development/python-modules/sphinx-thebe { };
