@@ -1,15 +1,17 @@
-From: "jrgiacone" <jrgiacone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] polychromatic: 0.7.3 -> 0.8.0
-Date: Sat, 07 Jan 2023 19:37:19 +0000
-Message-ID: <206347.c1374586590@nixpkgs.nixlore.dev>
-In-Reply-To: <206347@nixpkgs.nixlore.dev>
-References: <206347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.embrace: 4.1.0 -> 4.2.0
+Date: Sun, 08 Jan 2023 00:38:57 +0000
+Message-ID: <206077.c1374671821@nixpkgs.nixlore.dev>
+In-Reply-To: <206077@nixpkgs.nixlore.dev>
+References: <206077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206347#issuecomment-1374586590
-X-GitHub-Login: jrgiacone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206077#issuecomment-1374671821
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @evanjs is there anything I am missing from this PR that is preventing it from going through?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1669
