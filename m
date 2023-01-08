@@ -1,31 +1,31 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
-Date: Sun, 08 Jan 2023 18:48:57 +0000
-Message-ID: <209669.rc1064186498@nixpkgs.nixlore.dev>
-In-Reply-To: <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
-References: <209669@nixpkgs.nixlore.dev> <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaxtomp3: use resholve not PATH
+Date: Sun, 08 Jan 2023 18:49:32 +0000
+Message-ID: <209620.rc1064186570@nixpkgs.nixlore.dev>
+In-Reply-To: <209620.patch.3cff1da83480@nixpkgs.nixlore.dev>
+References: <209620@nixpkgs.nixlore.dev> <209620.patch.3cff1da83480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#discussion_r1064186498
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209620#discussion_r1064186570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/applications/audio/aaxtomp3/default.nix b/pkgs/applications/audio/aaxtomp3/default.nix
+> @@ -36,17 +27,51 @@ stdenv.mkDerivation rec {
 > [...]
-> +    cmake
-> +    wrapQtAppsHook
-> +  ];
-> +  buildInputs = [
-> +    zlib
-> +    potrace
-> +    ffmpeg
-> +    # gst_all_1.gst-libav # Note that since gst-libav-1.6, libav is actually ffmpeg
+>    };
+>  
+> -  dontBuild = false;
+> +  # use whitespace to show osh arithmetic is not file redirection
+> +  patches = [./osh.patch];
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  buildPhase = ''
 
 ```suggestion
-    # Upstream asks for libav dependency, which is fulfilled by ffmpeg
-    ffmpeg
+  postPatch = ''
 ```
-(Or a more aptly worded comment)
+
+patching is always done in patchPhase. Please disable buildPhase again if there is nothing to build.
