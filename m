@@ -1,27 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.nocturne: init at unstable-2022-10-15
-Date: Sun, 08 Jan 2023 20:16:42 +0000
-Message-ID: <208847.rc1064196403@nixpkgs.nixlore.dev>
-In-Reply-To: <208847.rc1064077136@nixpkgs.nixlore.dev>
-References: <208847@nixpkgs.nixlore.dev> <208847.rc1064077136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
+Date: Sun, 08 Jan 2023 20:20:02 +0000
+Message-ID: <208657.rc1064196786@nixpkgs.nixlore.dev>
+In-Reply-To: <208657.rc1064044337@nixpkgs.nixlore.dev>
+References: <208657@nixpkgs.nixlore.dev> <208657.rc1064044337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208847#discussion_r1064196403
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#discussion_r1064196786
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nocturne/default.nix b/pkgs/development/python-modules/nocturne/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/tools/simavr/setup-hook-darwin.sh b/pkgs/development/tools/simavr/setup-hook-darwin.sh
+> @@ -0,0 +1,31 @@
 > [...]
-> +, sfml
-> +, substituteAll
-> +}:
+> +    export NIX_LDFLAGS=""
+> +}
 > +
-> +buildPythonPackage rec {
-> +  pname = "nocturne";
-> +  version = "unstable-2022-10-15";
-> +  format = "setuptools";
+> +# This is pretty hacky, but this hook _must_ run after `linkSystemCoreFoundationFramework`.
+> +function runFixupCFlagsForDarwinLast() {
+> +    preConfigureHooks+=(fixupCFlagsForDarwin)
+> +}
+> +postUnpackHooks+=(runFixupCFlagsForDarwinLast)
 
-AFAICT nocturne does not specify a minimum python version, so I'd like to keep this unspecified for now. We can always add a `disabled = pythonOlder "..."` if version issues come up in the future
+The setup hook should only ever run in `simavr`'s derivation. It won't get propagated beyond that if I understand correctly. Therefore I believe it can be disabled simply by removing it from the build inputs.
