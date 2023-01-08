@@ -1,15 +1,29 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix: fix build on darwin
-Date: Sun, 08 Jan 2023 12:27:06 +0000
-Message-ID: <209685.merged.1673180826@nixpkgs.nixlore.dev>
-In-Reply-To: <209685@nixpkgs.nixlore.dev>
-References: <209685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
+Date: Sun, 08 Jan 2023 12:28:20 +0000
+Message-ID: <209669.rc1064134548@nixpkgs.nixlore.dev>
+In-Reply-To: <209669.rc1064129024@nixpkgs.nixlore.dev>
+References: <209669@nixpkgs.nixlore.dev> <209669.rc1064129024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209685
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#discussion_r1064134548
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f187109a4af870ad2aa4608bf2b88d83137716a6.
+> diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.com/mattbas/glaxnimate";
+> +    description = "Simple vector animation program.";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ tobiasBora ];
+> +    platforms = platforms.linux;
+
+You could add a simple integration test, then ofborg can test it.
+
+I wouldn't want to be maintainer. I use kdenlive, but have never used glaxnimate, nor do I intend to.
