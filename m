@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] youki: init at 0.0.4
-Date: Sun, 08 Jan 2023 15:57:48 +0000
-Message-ID: <209617.rc1064165503@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 15:58:01 +0000
+Message-ID: <209617.rc1064165525@nixpkgs.nixlore.dev>
 In-Reply-To: <209617.patch.9245a1823677@nixpkgs.nixlore.dev>
 References: <209617@nixpkgs.nixlore.dev> <209617.patch.9245a1823677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209617#discussion_r1064165503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209617#discussion_r1064165525
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/virtualization/youki/default.nix b/pkgs/applications/virtualization/youki/default.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +    sha256 = "sha256-XwapCfu6Me0xSe+qFz9BFRYpQvG+ztb6QyhGejYRPb4=";
-> +  };
+> +      --bash <($out/bin/youki completion -s bash) \
+> +      --fish <($out/bin/youki completion -s fish) \
+> +      --zsh <($out/bin/youki completion -s zsh)
+> +  '';
 > +
-> +  buildInputs = [ dbus libseccomp systemd ];
-> +  nativeBuildInputs = [ pkg-config installShellFiles ];
+> +  cargoSha256 = "sha256-PT1kVo4gQFH9sIprEoAioNvDL/soMHcA2utEiQJPS/0=";
 > +
-> +  postInstall = ''
-> +    rm $out/bin/integration_test $out/bin/runtimetest
+> +  doCheck = false;
 
-we should probably avoid the extra compilation by doing this instead
-```nix
-  cargoBuildFlags = [ "-p" "youki" ];
-  cargoTestFlags = [ "-p" "youki" ];
-```
+please add a comment on why this is disabled
