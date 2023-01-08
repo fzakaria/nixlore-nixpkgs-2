@@ -1,15 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.youtube: 6.8.23+matrix.1 -> 6.8.24+matrix.1
-Date: Sun, 08 Jan 2023 16:13:48 +0000
-Message-ID: <209504.merged.1673194428@nixpkgs.nixlore.dev>
-In-Reply-To: <209504@nixpkgs.nixlore.dev>
-References: <209504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add llvm packages 15
+Date: Sun, 08 Jan 2023 16:21:53 +0000
+Message-ID: <209536.c1374873667@nixpkgs.nixlore.dev>
+In-Reply-To: <209536@nixpkgs.nixlore.dev>
+References: <209536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209504
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#issuecomment-1374873667
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f3094332a85fd8718a95e4ff18a76a9b44a5af.
+`llvmPackages_15.compiler-rt-libc` also fails to build
+```
+/build/compiler-rt-src-15.0.6/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.cpp:180:10: fatal error: crypt.h: No such file or directory
+  180 | #include <crypt.h>
+      |          ^~~~~~~~~
+compilation terminated.
+```
