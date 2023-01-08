@@ -1,17 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/make-options-doc: skip re-escaping literal expressions
-Date: Sun, 08 Jan 2023 13:05:21 +0000
-Message-ID: <209501.c1374831942@nixpkgs.nixlore.dev>
-In-Reply-To: <209501@nixpkgs.nixlore.dev>
-References: <209501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pynvml: Add patch for finding libnvidia-ml.so.1 on NixOS
+Date: Sun, 08 Jan 2023 13:14:31 +0000
+Message-ID: <209505.r1239781119@nixpkgs.nixlore.dev>
+In-Reply-To: <209505@nixpkgs.nixlore.dev>
+References: <209505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209501#issuecomment-1374831942
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209505#pullrequestreview-1239781119
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @ncfavier because I have no idea whether this impacts search.nixos.org.
+Approved.
 
-Nope, we don't use the MD/AD generators, only optionsJSON.
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
