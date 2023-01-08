@@ -1,65 +1,59 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsboat: run parallel build for 'make' commands
-Date: Sun, 08 Jan 2023 10:06:48 +0000
-Message-ID: <209659.patch.ef91c7bcd88b@nixpkgs.nixlore.dev>
-In-Reply-To: <209659@nixpkgs.nixlore.dev>
-References: <209659@nixpkgs.nixlore.dev>
+Subject: Racket FFI can't find external libraries
+Date: Sun, 08 Jan 2023 10:07:43 +0000
+Message-ID: <209660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209659/commits/ef91c7bcd88b05d9c21916f7df9a4761dc370008
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209660
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`newsboat` contains quite a bit of C++ code built by custom Makefile.
-`rust` code and tests already get build in parallel. The change enables
-build parallelism for custom Makefile as well.
+### Describe the bug
 
-The effect on my machine is 78% build time reduction (4.5x speedup):
+When running a racket program that depends on e.g. portaudio (in a shell that contains portaudio), racket reports an FFI error.
 
-Before the change:
+### Steps To Reproduce
+```console
+$ nix-shell -p racket portaudio pkgconfig
+$ raco pkg install portaudio  # say yes to all the dependencies
+$ echo "#lang racket
+(require rsound)" > foo.rkt
+$ racket foo.rkt
+```
+### Expected behavior
 
-    $ time nix build -f. newsboat --rebuild
-    real    6m20,904s
-    user    0m0,345s
-    sys     0m0,167s
+The program runs without error. Instead, I get this error:
+```console
+$ racket foo.rkt
+rsound: Note: on Linux/unix, you need to install the libportaudio library yourself. Underlying error message: ffi-lib: could not load foreign library
+  path: libportaudio.so.2
+  system error: libportaudio.so.2: cannot open shared object file: No such file or directory
+  context...:
+   /nix/store/vk9ai7qwvn59m2nmx76z22g8hv4jyzwb-racket-8.5/share/racket/collects/racket/private/more-scheme.rkt:163:2: select-handler/no-breaks
+   body of "/home/munksgaard/.local/share/racket/8.5/pkgs/portaudio/portaudio/portaudio.rkt"
+```
+If I supply the correct `LD_LIBRARY_PATH`, everything works as expected, so I'm guessing racket needs to be aware of where Nix puts shared libraries:
 
-After the change:
+### Notify maintainers
 
-    $ time nix build -f. newsboat
-    ...
-    real    1m23,592s
-    user    0m0,277s
-    sys     0m0,097s
+@henrytill @vrthra
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.20221107.667e558`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nix2105-21.05, nixos, nixos-unstable"`
+ - channels(munksgaard): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Originally reported in https://github.com/soegaard/sketching/issues/92
+
 ---
- .../networking/feedreaders/newsboat/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-index 7e06a7595903..a93391bbbb1b 100644
---- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage rec {
-     ++ lib.optionals stdenv.isDarwin [ Security Foundation libiconv gettext ];
- 
-   postBuild = ''
--    make prefix="$out"
-+    make -j $NIX_BUILD_CORES prefix="$out"
-   '';
- 
-   # https://github.com/NixOS/nixpkgs/pull/98471#issuecomment-703100014 . We set
-@@ -44,11 +44,11 @@ rustPlatform.buildRustPackage rec {
-   doCheck = true;
- 
-   preCheck = ''
--    make test
-+    make -j $NIX_BUILD_CORES test
-   '';
- 
-   postInstall = ''
--    make prefix="$out" install
-+    make -j $NIX_BUILD_CORES prefix="$out" install
-   '' + lib.optionalString stdenv.isDarwin ''
-     for prog in $out/bin/*; do
-       wrapProgram "$prog" --prefix DYLD_LIBRARY_PATH : "${stfl}/lib"
+GitHub: https://github.com/NixOS/nixpkgs/issues/209660
