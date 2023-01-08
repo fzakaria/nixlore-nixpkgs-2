@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rav1e: 0.6.1 -> 0.6.3
-Date: Sun, 08 Jan 2023 11:50:38 +0000
-Message-ID: <209679.patch.d7c81d6c7314@nixpkgs.nixlore.dev>
-In-Reply-To: <209679@nixpkgs.nixlore.dev>
-References: <209679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
+Date: Sun, 08 Jan 2023 11:51:49 +0000
+Message-ID: <209669.rc1064129024@nixpkgs.nixlore.dev>
+In-Reply-To: <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
+References: <209669@nixpkgs.nixlore.dev> <209669.patch.113aa0602350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209679/commits/d7c81d6c7314d04beaa44b020bf3308864c2f9bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#discussion_r1064129024
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/rav1e/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://gitlab.com/mattbas/glaxnimate";
+> +    description = "Simple vector animation program.";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ tobiasBora ];
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/tools/video/rav1e/default.nix b/pkgs/tools/video/rav1e/default.nix
-index f75c38111a57..b448bf5786fc 100644
---- a/pkgs/tools/video/rav1e/default.nix
-+++ b/pkgs/tools/video/rav1e/default.nix
-@@ -13,14 +13,14 @@ let
-   rustTargetPlatformSpec = rust.toRustTargetSpec stdenv.hostPlatform;
- in rustPlatform.buildRustPackage rec {
-   pname = "rav1e";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-70O9/QRADaEYVvZjEfuBOxPF8lCZ138L2fbFWpj3VUw=";
-+    sha256 = "sha256-XaxxakVwogJlqyZGL275jGSZDLoRLl8SAAg8V+X4cmQ=";
-   };
- 
--  cargoHash = "sha256-iHOmItooNsGq6iTIb9M5IPXMwYh2nQ03qfjomkgCdgw=";
-+  cargoHash = "sha256-66mVkoqMl+KNCXWsGUbu8nBrazgHP+5dTaT2Ye0btWY=";
- 
-   auditable = true; # TODO: remove when this is the default
- 
+Sure it doesn't build on darwin? There are installation instructions for macOS: https://gitlab.com/mattbas/glaxnimate#macos Maybe it works with some simple darwin-specific CMAKE flags?
