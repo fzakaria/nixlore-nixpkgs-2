@@ -1,47 +1,153 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <vincent@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/github-runners: use `mkMerge` for `serviceConfig`
-Date: Sun, 08 Jan 2023 13:01:35 +0000
-Message-ID: <209692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/github-runners: use `mkMerge` for `serviceConfig`
+Date: Sun, 08 Jan 2023 13:01:36 +0000
+Message-ID: <209692.patch.66dbf9b1990c@nixpkgs.nixlore.dev>
+In-Reply-To: <209692@nixpkgs.nixlore.dev>
+References: <209692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209692/commits/66dbf9b1990ce531ac3dfce48318c1c13ece2714
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The `serviceOverrides` module option is commonly used to loosen the
+systemd unit's hardening. This commit merges the `serviceConfig` with
+`mkMerge` instead of using the update operator `//` which discards all
+existing values on conflict. To avoid a breaking change which requires
+defining each option with a higher priority (e.g., through `mkForce`),
+this commit prefixes hardening values with `mkDefault`.
 
-The `serviceOverrides` module option is commonly used to loosen the systemd unit's hardening. This commit merges the `serviceConfig` with `mkMerge` instead of using the update operator `//` which discards all existing values on conflict. To avoid a breaking change which requires defining each option with a higher priority (e.g., through `mkForce`), this commit prefixes hardening values with `mkDefault`.
-
-Notable exceptions are list hardening options which use `mkBefore` instead of `mkDefault`. This allows for easy extension of the existing settings. Resetting redefinitions are still possible through `mkForce`.
-
-Also add `meta.maintainers` to the `github-runner` and the `github-runners` module.
-
-**I added an additional commit for the reformatting to make it easier to review the actual changes of this PR.**
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Notable exceptions are list hardening options which use `mkBefore`
+instead of `mkDefault`. This allows for easy extension of the existing
+settings. Resetting redefinitions are still possible through `mkForce`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209692
-base-commit: ee014dbc8f3556736ea66824bd1c60a19fc0efcf
+ .../github-runner/options.nix                 |  3 +-
+ .../github-runner/service.nix                 | 66 +++++++++----------
+ 2 files changed, 35 insertions(+), 34 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
+index fd9d8ebbda88..6ce08aaaece8 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/options.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/options.nix
+@@ -127,10 +127,11 @@ with lib;
+   serviceOverrides = mkOption {
+     type = types.attrs;
+     description = lib.mdDoc ''
+-      Overrides for the systemd service. Can be used to adjust the sandboxing options.
++      Modify the systemd service. Can be used to, e.g., adjust the sandboxing options.
+     '';
+     example = {
+       ProtectHome = false;
++      RestrictAddressFamilies = [ "AF_PACKET" ];
+     };
+     default = {};
+   };
+diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
+index 7ce97e04f376..22194d46e4cf 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/service.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/service.nix
+@@ -45,7 +45,7 @@ in
+     config.nix.package
+   ] ++ cfg.extraPackages;
+ 
+-  serviceConfig = {
++  serviceConfig = mkMerge [{
+     ExecStart = "${cfg.package}/bin/Runner.Listener run --startuptype service";
+ 
+     # Does the following, sequentially:
+@@ -202,30 +202,30 @@ in
+     # Hardening (may overlap with DynamicUser=)
+     # The following options are only for optimizing:
+     # systemd-analyze security github-runner
+-    AmbientCapabilities = "";
+-    CapabilityBoundingSet = "";
++    AmbientCapabilities = mkBefore [ "" ];
++    CapabilityBoundingSet = mkBefore [ "" ];
+     # ProtectClock= adds DeviceAllow=char-rtc r
+-    DeviceAllow = "";
+-    NoNewPrivileges = true;
+-    PrivateDevices = true;
+-    PrivateMounts = true;
+-    PrivateTmp = true;
+-    PrivateUsers = true;
+-    ProtectClock = true;
+-    ProtectControlGroups = true;
+-    ProtectHome = true;
+-    ProtectHostname = true;
+-    ProtectKernelLogs = true;
+-    ProtectKernelModules = true;
+-    ProtectKernelTunables = true;
+-    ProtectSystem = "strict";
+-    RemoveIPC = true;
+-    RestrictNamespaces = true;
+-    RestrictRealtime = true;
+-    RestrictSUIDSGID = true;
+-    UMask = "0066";
+-    ProtectProc = "invisible";
+-    SystemCallFilter = [
++    DeviceAllow = mkBefore [ "" ];
++    NoNewPrivileges = mkDefault true;
++    PrivateDevices = mkDefault true;
++    PrivateMounts = mkDefault true;
++    PrivateTmp = mkDefault true;
++    PrivateUsers = mkDefault true;
++    ProtectClock = mkDefault true;
++    ProtectControlGroups = mkDefault true;
++    ProtectHome = mkDefault true;
++    ProtectHostname = mkDefault true;
++    ProtectKernelLogs = mkDefault true;
++    ProtectKernelModules = mkDefault true;
++    ProtectKernelTunables = mkDefault true;
++    ProtectSystem = mkDefault "strict";
++    RemoveIPC = mkDefault true;
++    RestrictNamespaces = mkDefault true;
++    RestrictRealtime = mkDefault true;
++    RestrictSUIDSGID = mkDefault true;
++    UMask = mkDefault "0066";
++    ProtectProc = mkDefault "invisible";
++    SystemCallFilter = mkBefore [
+       "~@clock"
+       "~@cpu-emulation"
+       "~@module"
+@@ -237,30 +237,30 @@ in
+       "~setdomainname"
+       "~sethostname"
+     ];
+-    RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
++    RestrictAddressFamilies = mkBefore [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
+ 
+     BindPaths = lib.optionals (cfg.workDir != null) [ cfg.workDir ];
+ 
+     # Needs network access
+-    PrivateNetwork = false;
++    PrivateNetwork = mkDefault false;
+     # Cannot be true due to Node
+-    MemoryDenyWriteExecute = false;
++    MemoryDenyWriteExecute = mkDefault false;
+ 
+     # The more restrictive "pid" option makes `nix` commands in CI emit
+     # "GC Warning: Couldn't read /proc/stat"
+     # You may want to set this to "pid" if not using `nix` commands
+-    ProcSubset = "all";
++    ProcSubset = mkDefault "all";
+     # Coverage programs for compiled code such as `cargo-tarpaulin` disable
+     # ASLR (address space layout randomization) which requires the
+     # `personality` syscall
+     # You may want to set this to `true` if not using coverage tooling on
+     # compiled code
+-    LockPersonality = false;
++    LockPersonality = mkDefault false;
+ 
+     # Note that this has some interactions with the User setting; so you may
+     # want to consult the systemd docs if using both.
+-    DynamicUser = true;
+-  } // (
+-    lib.optionalAttrs (cfg.user != null) { User = cfg.user; }
+-  ) // cfg.serviceOverrides;
++    DynamicUser = mkDefault true;
++  }
++    (mkIf (cfg.user != null) { User = cfg.user; })
++    cfg.serviceOverrides];
+ }
