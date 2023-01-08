@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcron: 1.0.6 -> 1.2.1
-Date: Sun, 08 Jan 2023 21:52:32 +0000
-Message-ID: <206300.c1374936015@nixpkgs.nixlore.dev>
-In-Reply-To: <206300@nixpkgs.nixlore.dev>
-References: <206300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-shepherd: 0.8.1 -> 0.9.3
+Date: Sun, 08 Jan 2023 21:52:33 +0000
+Message-ID: <206317.c1374936019@nixpkgs.nixlore.dev>
+In-Reply-To: <206317@nixpkgs.nixlore.dev>
+References: <206317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206300#issuecomment-1374936015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206317#issuecomment-1374936019
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
