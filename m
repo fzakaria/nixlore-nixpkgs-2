@@ -1,18 +1,17 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 8.9.1 -> 9.0.0
-Date: Sun, 08 Jan 2023 21:34:01 +0000
-Message-ID: <206240.c1374932605@nixpkgs.nixlore.dev>
-In-Reply-To: <206240@nixpkgs.nixlore.dev>
-References: <206240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcron: 1.0.6 -> 1.2.1
+Date: Sun, 08 Jan 2023 21:52:32 +0000
+Message-ID: <206300.c1374936015@nixpkgs.nixlore.dev>
+In-Reply-To: <206300@nixpkgs.nixlore.dev>
+References: <206300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206240#issuecomment-1374932605
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206300#issuecomment-1374936015
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm, I am getting the same error and additionally `Gtk-Message: Failed to load module "appmenu-gtk-module"`. Here is an strace. After the `fork_and_spawn` error even the strace hangs.
-[strace.txt](https://github.com/NixOS/nixpkgs/files/10369545/strace.txt)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Some GTK modules seem to be accessed from `/run/current-system` and others are simply not found. But I am not sure if this is noise or part of the actual problem.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1675
