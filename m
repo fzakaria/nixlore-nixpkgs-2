@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: 4.3.2 -> 4.3.3
-Date: Sun, 08 Jan 2023 11:00:49 +0000
-Message-ID: <208767.c1374802266@nixpkgs.nixlore.dev>
-In-Reply-To: <208767@nixpkgs.nixlore.dev>
-References: <208767@nixpkgs.nixlore.dev>
+Subject: Re: glaxnimate
+Date: Sun, 08 Jan 2023 11:01:22 +0000
+Message-ID: <208707.c1374802438@nixpkgs.nixlore.dev>
+In-Reply-To: <208707@nixpkgs.nixlore.dev>
+References: <208707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208767#issuecomment-1374802266
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208707#issuecomment-1374802438
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #209670 for `release-22.11`.
+:+1: for adding `glaxnimate`. It looks like a sane program that can be packaged without headaches.
+
+It's weird that `qtwebkit` is pulled in here. `qtwebkit` is insecure afaik and shouldn't be used anymore. See https://github.com/NixOS/nixpkgs/issues/53079. And it seems to me that `glaxnimate`  doesn't need `qtwebkit`, so it's added as a transitive dependency somehow.
