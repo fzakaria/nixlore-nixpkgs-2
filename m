@@ -1,25 +1,43 @@
-From: "abhillman" <abhillman@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Document "Hacking" in CONTRIBUTING.md
-Date: Sun, 08 Jan 2023 08:36:01 +0000
-Message-ID: <209635.c1374759641@nixpkgs.nixlore.dev>
-In-Reply-To: <209635@nixpkgs.nixlore.dev>
-References: <209635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luau: 0.555 -> 0.558
+Date: Sun, 08 Jan 2023 08:43:42 +0000
+Message-ID: <209646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209635#issuecomment-1374759641
-X-GitHub-Login: abhillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209646
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still think that if you are contributing a package to Nixpkgs, it is best to add an attribute to the appropriate package set. Then you will be able to just use e.g. `nix-build -A ocamlPackages.ocaml_expat`:
-> 
-> https://github.com/NixOS/nixpkgs/blob/e9857feb1d4c30e0ac9e7b8d94a165c30f6c9ad3/pkgs/top-level/ocaml-packages.nix#L981-L984
-> 
-> Looks like the [OCaml section of the manual](https://nixos.org/manual/nixpkgs/stable/#sec-language-ocaml) does not mention that OCaml packages are defined in `pkgs/top-level/ocaml-packages.nix`. There should probably be a paragraph about it like in the [Octave section](https://nixos.org/manual/nixpkgs/stable/#ssec-octave-packaging):
-> 
-> > All Octave packages are defined in [pkgs/top-level/octave-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/octave-packages.nix) rather than `pkgs/all-packages.nix` . Each package is defined in their own file in the [pkgs/development/octave-modules](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/octave-modules) directory. Octave packages are made available through `all-packages.nix` through both the attribute `octavePackages` and `octave.pkgs` . You can test building an Octave package as follows:
 
-This very much makes sense to me; so the documentation could be oriented around, say the very example I was working on (attempting to make a modification to an OCaml library). And point out that when making edits, calling from the top-level (i.e. `ocaml-packages.nix` in this case) is most effective for iterating.
+###### Description of changes
 
-Are there good guidelines on acceptance criteria for documentation and any "owners" in that domain for `nixpkgs`? Would love to help.
+https://github.com/Roblox/luau/releases/tag/0.556
+https://github.com/Roblox/luau/releases/tag/0.557
+https://github.com/Roblox/luau/releases/tag/0.558
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209646
+base-commit: e9857feb1d4c30e0ac9e7b8d94a165c30f6c9ad3
