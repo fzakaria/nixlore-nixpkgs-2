@@ -1,15 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pax-utils: 1.3.5 -> 1.3.6
-Date: Sun, 08 Jan 2023 20:57:06 +0000
-Message-ID: <209431.merged.1673211426@nixpkgs.nixlore.dev>
-In-Reply-To: <209431@nixpkgs.nixlore.dev>
-References: <209431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.attrsets: Add genAttrs'
+Date: Sun, 08 Jan 2023 21:15:02 +0000
+Message-ID: <209376.rc1064203351@nixpkgs.nixlore.dev>
+In-Reply-To: <209376.patch.195c0a418fbc@nixpkgs.nixlore.dev>
+References: <209376@nixpkgs.nixlore.dev> <209376.patch.195c0a418fbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209431
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209376#discussion_r1064203351
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5e04db86f9e06c8268cb448c56985c084f93c84.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -534,23 +534,42 @@ rec {
+> [...]
+> +    f:
+> +    # The list of strings to map
+> +    list:
+> +    listToAttrs (map (n: nameValuePair n (f n)) list);
+> +
+> +  # DEPRECATED
+> +  genAttrs = lib.warn
+> +    "lib.genAttrs is deprecated, use lib.mapListToAttrs instead" (flip mapListToAttrs);
+
+This is an old, widespread function.
+Deprecating `genAttrs` now would cause third-party library maintainers to migrate and therefore break with previous nixpkgs versions, among which is the 22.11 installer.
+I doubt that it should be deprecated at all because it is widespread, and because having the values and the variable name close together is nice.
