@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option "restrictNetwork"
-Date: Sun, 08 Jan 2023 00:38:58 +0000
-Message-ID: <200225.c1374671822@nixpkgs.nixlore.dev>
+Date: Sun, 08 Jan 2023 13:09:04 +0000
+Message-ID: <200225.r1239780413@nixpkgs.nixlore.dev>
 In-Reply-To: <200225@nixpkgs.nixlore.dev>
 References: <200225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200225#issuecomment-1374671822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200225#pullrequestreview-1239780413
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1669
+Could you add a vm test with three nodes, for example
+ - `client`
+ - `server`
+ - `restricted`
+
+`client` and `restricted` should execute the same code, but on `client` it succeeds, whereas on `restricted` it does not.
