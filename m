@@ -1,41 +1,74 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperview: init at unstable-2020-09-22
-Date: Sun, 08 Jan 2023 05:04:02 +0000
-Message-ID: <209624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperview: init at unstable-2020-09-22
+Date: Sun, 08 Jan 2023 05:04:03 +0000
+Message-ID: <209624.patch.0614908d6268@nixpkgs.nixlore.dev>
+In-Reply-To: <209624@nixpkgs.nixlore.dev>
+References: <209624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209624/commits/0614908d626863e8547d5346cfff416c866938f5
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Paperview](https://github.com/glouw/paperview) is a high performance animated desktop background setter for Linux and X11.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209624
-base-commit: 405919c6c9eafd5efab75910acddb4f757d9d51c
+ pkgs/tools/X11/paperview/default.nix | 35 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/X11/paperview/default.nix
+
+diff --git a/pkgs/tools/X11/paperview/default.nix b/pkgs/tools/X11/paperview/default.nix
+new file mode 100644
+index 000000000000..790eaed53ab5
+--- /dev/null
++++ b/pkgs/tools/X11/paperview/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, libX11
++, SDL2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "paperview";
++  version = "unstable-2020-09-22";
++
++  src = fetchFromGitHub {
++    owner = "glouw";
++    repo = "paperview";
++    rev = "40162fb76566fec8163c338c169c2fcd9df6ef42";
++    hash = "sha256-rvf89vMIT274+Hva+N4KFu1iT2XE6fq5Bi4kOQg2M0g=";
++  };
++
++  buildInputs = [
++    SDL2
++    libX11
++  ];
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  meta = with lib; {
++    description = "A high performance X11 animated wallpaper setter";
++    homepage = "https://github.com/glouw/paperview";
++    platforms = platforms.linux;
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ _3JlOy-PYCCKUi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c8d00d31611a..e193c92e79c3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1435,6 +1435,8 @@ with pkgs;
+ 
+   ocs-url = libsForQt5.callPackage ../tools/misc/ocs-url { };
+ 
++  paperview = callPackage ../tools/X11/paperview { };
++
+   pferd = callPackage ../tools/misc/pferd {};
+ 
+   proycon-wayout = callPackage ../tools/wayland/proycon-wayout {};
