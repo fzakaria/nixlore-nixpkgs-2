@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.16.13 -> 0.16.15
-Date: Sun, 08 Jan 2023 12:49:09 +0000
-Message-ID: <209642.merged.1673182149@nixpkgs.nixlore.dev>
-In-Reply-To: <209642@nixpkgs.nixlore.dev>
-References: <209642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus-open-any-terminal: update to gnome 43
+Date: Sun, 08 Jan 2023 12:49:27 +0000
+Message-ID: <209559.rc1064137599@nixpkgs.nixlore.dev>
+In-Reply-To: <209559.rc1064100120@nixpkgs.nixlore.dev>
+References: <209559@nixpkgs.nixlore.dev> <209559.rc1064100120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209642
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209559#discussion_r1064137599
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3de64cb68fadab85dc76ace05b50c57b3c913aff.
+> diff --git a/pkgs/tools/misc/nautilus-open-any-terminal/default.nix b/pkgs/tools/misc/nautilus-open-any-terminal/default.nix
+> @@ -52,7 +52,7 @@ python3.pkgs.buildPythonPackage rec {
+>      glib-compile-schemas "$out/share/glib-2.0/schemas"
+>    '';
+>  
+> -  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-3.0";
+> +  PKG_CONFIG_LIBNAUTILUS_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/lib/nautilus/extensions-4";
+
+Ideally, we would remove this line completely.
