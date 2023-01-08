@@ -1,35 +1,36 @@
 From: "LoveIsGrief" <loveisgrief@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/licenses add Fair license
-Date: Sun, 08 Jan 2023 22:42:06 +0000
-Message-ID: <209769.patch.346b939a0957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: Add loveisgrief
+Date: Sun, 08 Jan 2023 22:42:07 +0000
+Message-ID: <209769.patch.7df27f13ee41@nixpkgs.nixlore.dev>
 In-Reply-To: <209769@nixpkgs.nixlore.dev>
 References: <209769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769/commits/346b939a095793430d847f9dfc5d136bba982936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769/commits/7df27f13ee4177ebd2ee59a7ca89306addbfa63e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 52956e52afa6..e88054134a3d 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -558,6 +558,12 @@ in mkLicense lset) ({
-     redistributable = false;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 169663a2f573..13bd7ada0d9f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8346,6 +8346,13 @@
+     githubId = 4969294;
+     name = "Louis Tim Larsen";
    };
- 
-+  fair = {
-+    fullName = "Fair License";
-+    spdxId = "Fair";
-+    free = true;
++  loveisgrief = {
++    name = "LoveIsGrief";
++    email = "loveisgrief@tuta.io";
++    keys = [{
++      fingerprint = "9847 4F48 18C6 4E0A F0C5  3529 E96D 1EDF A053 45EB";
++    }];
 +  };
-+
-   issl = {
-     fullName = "Intel Simplified Software License";
-     url = "https://software.intel.com/en-us/license/intel-simplified-software-license";
+   lovek323 = {
+     email = "jason@oconal.id.au";
+     github = "lovek323";
