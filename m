@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] safeeyes: 2.1.4 -> 2.1.5
-Date: Mon, 09 Jan 2023 03:23:40 +0000
-Message-ID: <209817.patch.a2fd5f800db2@nixpkgs.nixlore.dev>
-In-Reply-To: <209817@nixpkgs.nixlore.dev>
-References: <209817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaxtomp3: use resholve not PATH
+Date: Mon, 09 Jan 2023 03:25:07 +0000
+Message-ID: <209620.c1375062986@nixpkgs.nixlore.dev>
+In-Reply-To: <209620@nixpkgs.nixlore.dev>
+References: <209620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209817/commits/a2fd5f800db2434d2d6e8c581d147d7bcad5ea96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209620#issuecomment-1375062986
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/safeeyes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@urandom2 Have you tested out the `$call` behavior in the interactive script? At a glance I'm not sure it will work right.  If it doesn't, here's a commit with an alt approach for that one (plus the same concept applied to the other patched variables--but those aren't essential): https://github.com/abathur/nixpkgs/commit/e43e5b36c8b937ae0488a3ccb0eba8e515ff107e
 
-diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
-index e7a21fab1f41..9506825a2ffa 100644
---- a/pkgs/applications/misc/safeeyes/default.nix
-+++ b/pkgs/applications/misc/safeeyes/default.nix
-@@ -15,11 +15,11 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "safeeyes";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-SsZRyODeYRQk2pVspKzfJbSRX/zjD+M+aaK+YXPu6CE=";
-+    sha256 = "sha256-IjFDhkqtMitdcQORerRqwty3ZMP8jamPtb9oMHdre4I=";
-   };
- 
-   nativeBuildInputs = [
+Edit: ack; not reading closely enough; mine won't be right, either. The script is building up the `$call` variable statefully, and my linked commit would stomp all over that. I'll leave it as-is for now and wait for your word on whether the interactive script is finding `aaxtomp3`. The initial declaration for that one may actually need to get patched/substituted. We could also use a prelude to inject a PATH with resholve. IDK. :)
