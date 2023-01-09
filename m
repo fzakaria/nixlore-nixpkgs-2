@@ -1,39 +1,85 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cubicle: 1.1.2 -> 1.2.0
-Date: Mon, 09 Jan 2023 15:24:37 +0000
-Message-ID: <209888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cubicle: 1.1.2 -> 1.2.0
+Date: Mon, 09 Jan 2023 15:24:38 +0000
+Message-ID: <209888.patch.140052d2df94@nixpkgs.nixlore.dev>
+In-Reply-To: <209888@nixpkgs.nixlore.dev>
+References: <209888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209888/commits/140052d2df941f359b01a630961edd4eea9ada16
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209888
-base-commit: c59842acd90c865de059246181ab06d36b4c0c67
+ .../science/logic/cubicle/default.nix         | 34 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 29 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/cubicle/default.nix b/pkgs/applications/science/logic/cubicle/default.nix
+index aa3fba635ffc..4719a69c0128 100644
+--- a/pkgs/applications/science/logic/cubicle/default.nix
++++ b/pkgs/applications/science/logic/cubicle/default.nix
+@@ -1,18 +1,40 @@
+-{ lib, stdenv, fetchurl, ocamlPackages }:
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, which
++, ocamlPackages
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cubicle";
+-  version = "1.1.2";
++  version = "1.2.0";
+   src = fetchurl {
+-    url = "http://cubicle.lri.fr/cubicle-${version}.tar.gz";
+-    sha256 = "10kk80jdmpdvql88sdjsh7vqzlpaphd8vip2lp47aarxjkwjlz1q";
++    url = "https://github.com/cubicle-model-checker/cubicle/archive/refs/tags/${version}.tar.gz";
++    hash = "sha256-/EtbXpyXqRm0jGcMfGLAEwdr92061edjFys1V7/w6/Y=";
+   };
+ 
++  # https://github.com/cubicle-model-checker/cubicle/issues/1
+   postPatch = ''
+-    substituteInPlace Makefile.in --replace "\\n" ""
++    substituteInPlace Makefile.in \
++      --replace "@OCAMLC@" "ocamlfind ocamlc -package num" \
++      --replace "@OCAMLOPT@" "ocamlfind ocamlopt -package num"
+   '';
+ 
+-  buildInputs = with ocamlPackages; [ ocaml findlib functory ];
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    which
++  ] ++ (with ocamlPackages; [
++    findlib
++    ocaml
++  ]);
++
++  buildInputs = with ocamlPackages; [
++    functory
++    num
++  ];
+ 
+   meta = with lib; {
+     description = "An open source model checker for verifying safety properties of array-based systems";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7424cf7bff19..724b9f2cacbc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36143,9 +36143,7 @@ with pkgs;
+ 
+   crypto-org-wallet = callPackage ../applications/blockchains/crypto-org-wallet { };
+ 
+-  cubicle = callPackage ../applications/science/logic/cubicle {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
+-  };
++  cubicle = callPackage ../applications/science/logic/cubicle { };
+ 
+   cvc3 = callPackage ../applications/science/logic/cvc3 {
+     gmp = lib.overrideDerivation gmp (_: { dontDisableStatic = true; });
