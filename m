@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-open-on-gh: 2.2.0 -> 2.3.0
-Date: Mon, 09 Jan 2023 14:34:11 +0000
-Message-ID: <200161.rc1064706187@nixpkgs.nixlore.dev>
-In-Reply-To: <200161.rc1058681613@nixpkgs.nixlore.dev>
-References: <200161@nixpkgs.nixlore.dev> <200161.rc1058681613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] MariaDB: 10.9.4, 10.8.6, 10.6.11, 10.5.18 and 10.4.27
+Date: Mon, 09 Jan 2023 19:11:27 +0000
+Message-ID: <200197.c1376149019@nixpkgs.nixlore.dev>
+In-Reply-To: <200197@nixpkgs.nixlore.dev>
+References: <200197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200161#discussion_r1064706187
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197#issuecomment-1376149019
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mdbook-open-on-gh/default.nix b/pkgs/tools/text/mdbook-open-on-gh/default.nix
-> @@ -2,25 +2,16 @@
-> [...]
-> -    hash = "sha256-x7ESuXoF5dYnJZpgDyYliVixCG4w/VX/Vhm3VqxsiEI=";
-> +    rev = version;
-> +    hash = "sha256-omQTyJ7XKRBjX8jyWLONajAYnwr93nElrwDLdvs2MxM=";
->    };
->  
-> -  cargoPatches = [
-> -    # https://github.com/badboy/mdbook-open-on-gh/pull/7
-> -    (fetchpatch {
-
-We should fix this before merging
+Will merge this at the end of the week
