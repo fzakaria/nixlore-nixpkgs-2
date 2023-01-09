@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
-Date: Mon, 09 Jan 2023 09:19:29 +0000
-Message-ID: <209506.rc1064420094@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 09:30:29 +0000
+Message-ID: <209506.rc1064430211@nixpkgs.nixlore.dev>
 In-Reply-To: <209506.rc1064210388@nixpkgs.nixlore.dev>
 References: <209506@nixpkgs.nixlore.dev> <209506.rc1064210388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#discussion_r1064420094
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#discussion_r1064430211
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,10 @@ Content-Transfer-Encoding: 8bit
 > +  exitHook = pkgs.writeText "dhcpcd.exit-hook" ''
 > +    ${optionalString (config.services.ntp.enable || config.services.openntpd.enable || config.services.chrony.enable) ''
 
-Tried to simplify the script.
+> In this case, by default, the following script will be generated with an empty action.
+
+Yes. And I think this is completely fine. :) If you are bothered by the empty `if` statement, you can just leave a comment  in it:
+
+```nix
+# Restart NTP daemons. If there is nothing here, no NTP servers are enabled in the system configuration.
+```
