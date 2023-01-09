@@ -1,40 +1,60 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] ccache-links: inherit version to keep cc-wrapper happy
-Date: Mon, 09 Jan 2023 12:14:12 +0000
-Message-ID: <209870.patch.87225ff54dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] stdenv/linux: factor out commonGccOverrides
+Date: Mon, 09 Jan 2023 12:14:13 +0000
+Message-ID: <209870.patch.70d34589bd7b@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/87225ff54dd632653480a68cb4223eb24d972d35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/70d34589bd7b890afc1eeafa0eb739fbf6676df0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Nix-driven bootstrap of gcc expects that `stdenv.cc.cc` has a
-`version` attribute, except if `stdenv.cc` is the `bootstrapFiles`.
-
-This commit causes `ccache-links`'s `cc-wrapper` to `inherit
-version` in order to satisfy that requirement.  Without this commit,
-ofborg CI will fail.
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+This commit has no effect on eval.  It simply factors out a common
+subexpression.
 ---
- pkgs/development/tools/misc/ccache/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/stdenv/linux/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
-index df12d6c2c72c..ef498f6f6e08 100644
---- a/pkgs/development/tools/misc/ccache/default.nix
-+++ b/pkgs/development/tools/misc/ccache/default.nix
-@@ -74,7 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
-     # A derivation that provides gcc and g++ commands, but that
-     # will end up calling ccache for the given cacheDir
-     links = { unwrappedCC, extraConfig }: stdenv.mkDerivation {
--      name = "ccache-links";
-+      pname = "ccache-links";
-+      inherit (finalAttrs) version;
-       passthru = {
-         isClang = unwrappedCC.isClang or false;
-         isGNU = unwrappedCC.isGNU or false;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 51f217f03b27..1ce284f65601 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -111,6 +111,13 @@ let
+   isBuiltByBootstrapFilesCompiler =
+     pkg: isFromNixpkgs pkg && isFromBootstrapFiles pkg.stdenv.cc.cc;
+ 
++  commonGccOverrides = {
++    # Use a deterministically built compiler
++    # see https://github.com/NixOS/nixpkgs/issues/108475 for context
++    reproducibleBuild = true;
++    profiledCompiler = false;
++  };
++
+   commonPreHook =
+     ''
+       export NIX_ENFORCE_PURITY="''${NIX_ENFORCE_PURITY-1}"
+@@ -396,7 +403,7 @@ in
+         let makeStaticLibrariesAndMark = pkg:
+               lib.makeOverridable (pkg.override { stdenv = self.makeStaticLibraries self.stdenv; })
+                 .overrideAttrs (a: { pname = "${a.pname}-stage3"; });
+-        in super.gcc-unwrapped.override {
++        in super.gcc-unwrapped.override (commonGccOverrides // {
+         # Link GCC statically against GMP etc.  This makes sense because
+         # these builds of the libraries are only used by GCC, so it
+         # reduces the size of the stdenv closure.
+@@ -404,11 +411,7 @@ in
+         mpfr = makeStaticLibrariesAndMark super.mpfr;
+         libmpc = makeStaticLibrariesAndMark super.libmpc;
+         isl = makeStaticLibrariesAndMark super.isl_0_20;
+-        # Use a deterministically built compiler
+-        # see https://github.com/NixOS/nixpkgs/issues/108475 for context
+-        reproducibleBuild = true;
+-        profiledCompiler = false;
+-      };
++        });
+     };
+     extraNativeBuildInputs = [ prevStage.patchelf ] ++
+       # Many tarballs come with obsolete config.sub/config.guess that don't recognize aarch64.
