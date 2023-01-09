@@ -1,31 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ath9k-htc-blobless-firmware: init at 1.4.0
-Date: Mon, 09 Jan 2023 19:32:41 +0000
-Message-ID: <208685.rc1065032202@nixpkgs.nixlore.dev>
-In-Reply-To: <208685.rc1063675913@nixpkgs.nixlore.dev>
-References: <208685@nixpkgs.nixlore.dev> <208685.rc1063675913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudlog: init at 2.3
+Date: Mon, 09 Jan 2023 20:31:58 +0000
+Message-ID: <208712.rc1065080605@nixpkgs.nixlore.dev>
+In-Reply-To: <208712.rc1064215660@nixpkgs.nixlore.dev>
+References: <208712@nixpkgs.nixlore.dev> <208712.rc1064215660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208685#discussion_r1065032202
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712#discussion_r1065080605
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
-> @@ -0,0 +1,145 @@
+> diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
+> @@ -0,0 +1,395 @@
 > [...]
-> +        make --dry-run --print-data-base -f ${finalAttrs.src}/Makefile download \
-> +          | egrep    '^[A-Z]+_(VER|URL|SUM|DIR) = ' \
-> +          | sed 's_\([^ ]*\) = \(.*\)_\1 = "\2\";_' \
-> +          | tr \( \{ \
-> +          | tr \) \}
-> +      ''
-> +      # sha256 checksums were not added to upstream's Makefile until after the 1.4.0 release
-> +      + lib.optionalString (finalAttrs.version == "1.4.0") ''
+> +              ${mysql} ${cfg.database.name} < ${pkgs.cloudlog}/install/assets/install.sql
+> +            fi
+> +        '';
+> +        };
+> +        cloudlog-upload-lotw = {
+> +          description = "Upload QSOs to LoTW if certs have been provided";
+> +          enable = true;
+> +          script = "${pkgs.curl}/bin/curl -s ${cfg.settings.base_url}/lotw/lotw_upload";
 
-the comment makes me think that the string is only needed for versions above 1.4.0
-
-i think a better comment would be `remove after updating to 1.4.1`
-
-also fixup the commits
+Agreed, but it's how the upstream project recommends they are run. Those endpoints are implemented by CodeIgniter controllers that as far as I can tell we can't access directly. Might be possible to create wrapper scripts around them, although that would likely be uglier.
