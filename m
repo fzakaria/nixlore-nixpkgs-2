@@ -1,49 +1,36 @@
-From: "r17x" <r17x@users.noreply.github.com>
+From: "r17x" <ri7nz@evilfactory.id>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xbar: init at 2.1.7-beta
-Date: Mon, 09 Jan 2023 01:20:39 +0000
-Message-ID: <209794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add r17x
+Date: Mon, 09 Jan 2023 01:20:40 +0000
+Message-ID: <209794.patch.d65d45c669bd@nixpkgs.nixlore.dev>
+In-Reply-To: <209794@nixpkgs.nixlore.dev>
+References: <209794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794/commits/d65d45c669bd548f0cdfb7cacba808b1d40410be
 X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-> Put the output from any script or program into your macOS Menu Bar (the BitBar reboot)
-https://xbarapp.com/
-
-###### Tested Compilations
-```console
-1 package added:
-xbar (init at 2.1.7-beta)
-
-1 package built:
-xbar
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209794
-base-commit: ae725bafb39b7e96c39e9769f32600d0081e1361
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fdd7825291e2..8c057feaa75a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17966,6 +17966,13 @@
+     matrix = "@qyriad:katesiria.org";
+     name = "Qyriad";
+   };
++  r17x = {
++    email = "hi@rin.rocks";
++    github = "r17x";
++    githubId = 16365952;
++    name = "Rin";
++    keys = [ { fingerprint = "476A F55D 6378 F878 0709  848A 18F9 F516 1CC0 576C"; } ];
++  };
+   r3dl3g = {
+     email = "redleg@rothfuss-web.de";
+     github = "r3dl3g";
