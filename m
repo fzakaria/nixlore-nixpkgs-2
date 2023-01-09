@@ -1,24 +1,15 @@
-From: "judemille" <judemille@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package iDRAC Service Module
-Date: Mon, 09 Jan 2023 21:11:35 +0000
-Message-ID: <209944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.motioneye-client: 0.3.14 -> 0.3.14
+Date: Mon, 09 Jan 2023 21:11:38 +0000
+Message-ID: <209857.merged.1673298698@nixpkgs.nixlore.dev>
+In-Reply-To: <209857@nixpkgs.nixlore.dev>
+References: <209857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209944
-X-GitHub-Login: judemille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209857
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Daemon/utility to interface between the OS and a Dell PowerEdge server's Integrated Dell Remote Access Controller automatically. Provides OS-related info to iDRAC, allows Lifecycle Controller event replication into OS log, iDRAC SNMP alerts via the OS, hard resetting the iDRAC via the OS, and "remote full Power Cycle".
-
-**Metadata**
-
-* homepage URL: https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=2pk7t
-* source URL: no source
-* license: proprietary
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/209944
+Merged into master as 22f5d6c4c4e44ab94e4cd94fc87943d6a02c505e.
