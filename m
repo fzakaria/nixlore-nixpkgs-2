@@ -1,47 +1,51 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] test-defaultPkgConfigPackages.nix: filter out recurseForDerivations
-Date: Mon, 09 Jan 2023 12:14:10 +0000
-Message-ID: <209870.patch.410271448ca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] cc-wrapper: if isClang, add -L${gccForLibs.libgcc}/lib
+Date: Mon, 09 Jan 2023 12:14:11 +0000
+Message-ID: <209870.patch.39c7885cd90e@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/410271448ca70e68ce013f6f10935d5a76ff6a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/39c7885cd90ebca1541a1e0b1a26b7d44238d986
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The command at the top of this file fails to evaluate:
+When wrapping `clang` and using a `gccForLibs` whose `libgcc` is in
+its own output (rather than the `lib` output), this commit will adds
+`-L${gccForLibs.libgcc}/lib` to `cc-ldflags`.
 
-```
-$ nix-build -A tests.pkg-config.defaultPkgConfigPackages
-in job ‘nixpkgs.tests.pkg-config.defaultPkgConfigPackages.tests-combined.x86_64-linux’:
-error: pkg-config module `recurseForDerivations` is not defined to be a derivation. Please check the attribute value for `recurseForDerivations` in `pkgs/top-level/pkg-config-packages.nix` in Nixpkgs.
-```
-
-This is also causing eval errors on Hydra:
-
-  https://hydra.nixos.org/jobset/nixos/pr-209870-gcc-external-bootstrap#tabs-errors
-
-Let's filter out `recurseForDerivations=true` from the attrset,
-since it exists mainly as a flag to signal special handling when
-recursing.
+If that flag is not added, `firefox` will fail to compile because it
+invokes `clang-wrapper` with `-fuse-ld=lld` and passes `-lgcc_s` to
+`lld`, but does not tell `lld` where to find `libgcc_s.so`.  In that
+situation, firefox will fail to link.
 ---
- pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/build-support/cc-wrapper/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix b/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
-index 37687117987d..108a2b67504f 100644
---- a/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
-+++ b/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
-@@ -4,7 +4,8 @@
- let
-   inherit (lib.strings) escapeNixIdentifier;
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 96fd8b66bb42..f6fb7bd001cd 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -319,7 +319,7 @@ stdenv.mkDerivation {
+                       && targetPlatform.isLinux
+                       && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
+                       && !(stdenv.targetPlatform.useLLVM or false)
+-                      && gccForLibs != null) ''
++                      && gccForLibs != null) (''
+       echo "--gcc-toolchain=${gccForLibs}" >> $out/nix-support/cc-cflags
  
--  allTests = lib.mapAttrs (k: v: if v == null then null else makePkgConfigTestMaybe k v) defaultPkgConfigPackages;
-+  allTests = lib.mapAttrs (k: v: if v == null then null else makePkgConfigTestMaybe k v)
-+    (builtins.removeAttrs defaultPkgConfigPackages ["recurseForDerivations"]);
+       # Pull in 'cc.out' target to get 'libstdc++fs.a'. It should be in
+@@ -327,6 +327,11 @@ stdenv.mkDerivation {
+       # TODO(trofi): remove once gcc is fixed to move libraries to .lib output.
+       echo "-L${gccForLibs}/${optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}"}/lib" >> $out/nix-support/cc-ldflags
+     ''
++    # this ensures that when clang passes -lgcc_s to lld (as it does
++    # when building e.g. firefox), lld is able to find libgcc_s.so
++    + lib.optionalString (gccForLibs?libgcc) ''
++      echo "-L${gccForLibs.libgcc}/lib" >> $out/nix-support/cc-ldflags
++    '')
  
-   # nix-build rejects attribute names with periods
-   # This will build those regardless.
+     ##
+     ## General libc support
