@@ -1,43 +1,19 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Man caches updating after the tiniest changes due to `nixos-version` implementation
-Date: Mon, 09 Jan 2023 06:48:57 +0000
-Message-ID: <209835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
+Date: Mon, 09 Jan 2023 06:48:59 +0000
+Message-ID: <209725.rc1064321800@nixpkgs.nixlore.dev>
+In-Reply-To: <209725.rc1064216471@nixpkgs.nixlore.dev>
+References: <209725@nixpkgs.nixlore.dev> <209725.rc1064216471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209835
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1064321800
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Man caches are updated unnecessarily, taking an annoying amount of time during rebuilds.
+> diff --git a/nixos/modules/services/web-apps/cookbook.nix b/nixos/modules/services/web-apps/cookbook.nix
+> @@ -0,0 +1,116 @@
+> +{ config, lib, pkgs, utils, ... }:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be using a flake config
-1. Set `documentation.man.generateCaches = true;` (or `programs.fish.enable = true;` which sets the same option indirectly)
-2. Set `system.configurationRevision = mkIf (self ? rev) self.rev;`
-3. Commit and rebuild
-4. Add a comment in your config
-5. Commit and rebuild, and note the man caches being regenerated, despite absolutely nothing of any consequence changing.
-
-### Expected behavior
-I would expect the system path not to need to be rebuilt for such a minor change, given that man caches take nontrivial work to generate.
-
-### Additional context
-This is clearly because `nixos-version` is created with the `system.configurationRevision` baked into the script itself. It could be fixed by placing the changing information in a fixed location under `/run/current-system` and having the `nixos-version` command read that file to get the data to return.
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.20221208.04a75b2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/etc/nix/path/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/209835
+[a collection utilities](https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/utils.nix) that doesn't seem to be used here, eg `escapeSystemdExecArgs`
