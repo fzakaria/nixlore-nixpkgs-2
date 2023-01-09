@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sketchybar: 2.8.2 -> 2.12.3
-Date: Mon, 09 Jan 2023 06:13:09 +0000
-Message-ID: <209260.c1375149651@nixpkgs.nixlore.dev>
-In-Reply-To: <209260@nixpkgs.nixlore.dev>
-References: <209260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: provide both native and cross forms of gcc.libs libraries
+Date: Mon, 09 Jan 2023 07:27:59 +0000
+Message-ID: <209153.r1240028337@nixpkgs.nixlore.dev>
+In-Reply-To: <209153@nixpkgs.nixlore.dev>
+References: <209153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209260#issuecomment-1375149651
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209153#pullrequestreview-1240028337
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1678
+LGTM.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
