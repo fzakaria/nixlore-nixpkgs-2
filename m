@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-22.11] php interpreter: bumps
-Date: Mon, 09 Jan 2023 07:27:09 +0000
-Message-ID: <209840.r1240027720@nixpkgs.nixlore.dev>
-In-Reply-To: <209840@nixpkgs.nixlore.dev>
-References: <209840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow use ld-nix.so.conf
+Date: Mon, 09 Jan 2023 07:29:42 +0000
+Message-ID: <209753.c1375205629@nixpkgs.nixlore.dev>
+In-Reply-To: <209753@nixpkgs.nixlore.dev>
+References: <209753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209840#pullrequestreview-1240027720
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209753#issuecomment-1375205629
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Which variable can be used to pull the path to package?
