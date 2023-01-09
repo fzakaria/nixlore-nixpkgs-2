@@ -1,39 +1,17 @@
-From: "Lucas Hoffmann" <lucc@posteo.de>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] dictdDBs.wordnet: fix integer devision in python3
-Date: Mon, 09 Jan 2023 19:50:52 +0000
-Message-ID: <209929.patch.01d76ca6c1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <209929@nixpkgs.nixlore.dev>
-References: <209929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teyjus: 2.1 -> unstable-2019-07-26
+Date: Mon, 09 Jan 2023 20:03:26 +0000
+Message-ID: <209920.r1241128461@nixpkgs.nixlore.dev>
+In-Reply-To: <209920@nixpkgs.nixlore.dev>
+References: <209920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209929/commits/01d76ca6c1f2f71d6078551b84fb00d40df9844b
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209920#pullrequestreview-1241128461
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dict/wordnet_structures.py | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/dict/wordnet_structures.py b/pkgs/servers/dict/wordnet_structures.py
-index bfb07c53dc6e..e5c80b968fc2 100755
---- a/pkgs/servers/dict/wordnet_structures.py
-+++ b/pkgs/servers/dict/wordnet_structures.py
-@@ -26,6 +26,7 @@
- # written.
- 
- import datetime
-+import math
- from textwrap import TextWrapper
- 
- CAT_ADJECTIVE = 0
-@@ -227,7 +228,7 @@ original version.\n\n
-       rv = ''
-       while (e > 0):
-          e -= 1
--         d = (i / 64**e)
-+         d = math.floor(i / 64**e)
-          rv += cls.base64_map[d]
-          i = i % (64**e)
-       return rv
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
