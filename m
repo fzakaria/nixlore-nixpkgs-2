@@ -1,27 +1,20 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litemdview: init at 0.0.32
-Date: Mon, 09 Jan 2023 07:23:28 +0000
-Message-ID: <209770.rc1064338679@nixpkgs.nixlore.dev>
-In-Reply-To: <209770.patch.a6cb255f9194@nixpkgs.nixlore.dev>
-References: <209770@nixpkgs.nixlore.dev> <209770.patch.a6cb255f9194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-22.11] php interpreter: bumps
+Date: Mon, 09 Jan 2023 07:24:02 +0000
+Message-ID: <209840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#discussion_r1064338679
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209840
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/litemdview/default.nix b/pkgs/applications/graphics/litemdview/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    automake
-> +    pkg-config
-> +    libtool
-> +    cairo
-> +  ];
-> +
-> +  buildPhase = "
-> +    ./bootstrap
+Bot-based backport to `release-22.11`, triggered by a label in #208928.
 
-`./bootstrap` should go in `preConfigure`, then you can let stdenv's normal phases take it from there.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209840
+base-commit: 7300dca340ad08729891f843284bd385a1fac7fb
