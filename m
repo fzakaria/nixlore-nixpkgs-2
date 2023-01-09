@@ -1,15 +1,15 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Racket FFI can't find external libraries
-Date: Mon, 09 Jan 2023 15:01:21 +0000
-Message-ID: <209660.c1375752300@nixpkgs.nixlore.dev>
-In-Reply-To: <209660@nixpkgs.nixlore.dev>
-References: <209660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.0.3 -> 1.1.9
+Date: Mon, 09 Jan 2023 15:01:35 +0000
+Message-ID: <209868.c1375752652@nixpkgs.nixlore.dev>
+In-Reply-To: <209868@nixpkgs.nixlore.dev>
+References: <209868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209660#issuecomment-1375752300
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209868#issuecomment-1375752652
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps! I'll give it a try later. I also found this blog post which seems to have useful information: https://raimonster.com/post/2020-07-05-racket-and-nix/
+Sorry, I should have checked for the existence of a PR before opening one.
