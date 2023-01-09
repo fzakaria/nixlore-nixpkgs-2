@@ -1,19 +1,27 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add option to control how pam_unix hashes passwords
-Date: Mon, 09 Jan 2023 02:55:13 +0000
-Message-ID: <208603.r1239896521@nixpkgs.nixlore.dev>
-In-Reply-To: <208603@nixpkgs.nixlore.dev>
-References: <208603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avr-gcc, simavr: fix build on Darwin
+Date: Mon, 09 Jan 2023 05:01:57 +0000
+Message-ID: <208657.rc1064286106@nixpkgs.nixlore.dev>
+In-Reply-To: <208657.rc1064044337@nixpkgs.nixlore.dev>
+References: <208657@nixpkgs.nixlore.dev> <208657.rc1064044337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208603#pullrequestreview-1239896521
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208657#discussion_r1064286106
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/simavr/setup-hook-darwin.sh b/pkgs/development/tools/simavr/setup-hook-darwin.sh
+> @@ -0,0 +1,31 @@
+> [...]
+> +    export NIX_LDFLAGS=""
+> +}
+> +
+> +# This is pretty hacky, but this hook _must_ run after `linkSystemCoreFoundationFramework`.
+> +function runFixupCFlagsForDarwinLast() {
+> +    preConfigureHooks+=(fixupCFlagsForDarwin)
+> +}
+> +postUnpackHooks+=(runFixupCFlagsForDarwinLast)
 
-Tested on NixOS x86_64 and aarch64
-
-Reviewed-by: aneeshusa <aneeshusa@users.noreply.github.com>
+Added an option to disable just in case.
