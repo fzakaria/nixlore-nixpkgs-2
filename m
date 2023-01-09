@@ -1,26 +1,22 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_acpica-tools:_20220331_=E2=86=92_20221020?=
-Date: Mon, 09 Jan 2023 02:17:09 +0000
-Message-ID: <209739.rc1064246250@nixpkgs.nixlore.dev>
-In-Reply-To: <209739.rc1064217166@nixpkgs.nixlore.dev>
-References: <209739@nixpkgs.nixlore.dev> <209739.rc1064217166@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_assimp:_5.1.3_=E2=86=92_5.2.5?=
+Date: Mon, 09 Jan 2023 02:18:03 +0000
+Message-ID: <209740.c1375029131@nixpkgs.nixlore.dev>
+In-Reply-To: <209740@nixpkgs.nixlore.dev>
+References: <209740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209739#discussion_r1064246250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209740#issuecomment-1375029131
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-> @@ -27,7 +29,10 @@ stdenv.mkDerivation rec {
->      "iasl"
->    ];
->  
-> -  NIX_CFLAGS_COMPILE = "-O3";
-> +  NIX_CFLAGS_COMPILE = [
-> +    "-Wno-dangling-pointer"
+> Result of `nixpkgs-review pr 209740` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 2 packages built:
+> 
+> While this builds, the `assimp` binary is no longer there. The `lib` output is fine, but the `out` output is empty. Is that expected / also the case on Linux?
 
-Apologies, extracting some version bumps from https://github.com/NixOS/nixpkgs/pull/206907 and forgot to remove gcc12 specific changes.
+Unsure, it was a version bump due to https://github.com/NixOS/nixpkgs/pull/206907 and only checked compilation.
 
-Removed that flag addition from this merge request.
+Removed the flag changes, could you check if this still has the issue you noticed?
