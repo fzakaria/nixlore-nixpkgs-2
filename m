@@ -1,45 +1,129 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "nviets" <nathan.viets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rWrapper and rstudioWrapper: adding .site files
-Date: Mon, 09 Jan 2023 06:10:24 +0000
-Message-ID: <209833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] added arguments to set Rprofite.site and Renviron.site in rWrapper and rstudioWrapper
+Date: Mon, 09 Jan 2023 06:10:25 +0000
+Message-ID: <209833.patch.612b71e98a45@nixpkgs.nixlore.dev>
+In-Reply-To: <209833@nixpkgs.nixlore.dev>
+References: <209833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209833/commits/612b71e98a454350b8118dbb011a9a872ce640b1
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added arguments to set Rprofite.site and Renviron.site in rWrapper and rstudioWrapper. These files are used in the R initialization process to control the behavior of R sessions. See:
- - [Initialization at Start of an R Session](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html)
- - [Managing R](https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf)
-
-@cfhammill, @alexvorobiev, @jbedo
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209833
-base-commit: 21b9c3cee5fa202659c07ca0071706f4ea2f14df
+ .../development/r-modules/wrapper-rstudio.nix | 26 ++++++++++++++++++-
+ pkgs/development/r-modules/wrapper.nix        | 24 ++++++++++++++++-
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 3 files changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
+index b20b61d6c58d..eaf8914e4536 100644
+--- a/pkgs/development/r-modules/wrapper-rstudio.nix
++++ b/pkgs/development/r-modules/wrapper-rstudio.nix
+@@ -4,11 +4,32 @@
+ , rstudio
+ , makeWrapper
+ , wrapQtAppsHook
++, writeTextDir
++, symlinkJoin
+ , recommendedPackages
+ , packages
+ , fontconfig
++, rprofileSite
++, renvironSite
+ }:
+-
++let
++  rprofile-site = writeTextDir "Rprofile.site" ''
++      # Rprofile.site
++      # See https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html
++      # See https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf
++      ${rprofileSite}
++    '';
++  renviron-site = writeTextDir "Renviron.site" ''
++      # Renviron.site
++      # See https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html
++      # See https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf
++      ${renvironSite}
++    '';
++  rsetup = symlinkJoin {
++    name = "r-initialization";
++    paths = [ rprofile-site renviron-site ];
++  };
++in
+ runCommand (rstudio.name + "-wrapper")
+ {
+   preferLocalBuild = true;
+@@ -38,6 +59,9 @@ runCommand (rstudio.name + "-wrapper")
+       echo -n $R_LIBS_SITE | sed -e 's/:/", "/g' >> $out/$fixLibsR
+       echo -n "\"))" >> $out/$fixLibsR
+       echo >> $out/$fixLibsR
++      makeWrapper "${R}/bin/R" "$out/bin/R" \
++        --set "R_PROFILE" "${rsetup}/Rprofile.site" \
++        --set "R_ENVIRON" "${rsetup}/Renviron.site"
+     '' +
+     (if
+       rstudio.server then ''
+diff --git a/pkgs/development/r-modules/wrapper.nix b/pkgs/development/r-modules/wrapper.nix
+index 12704149666c..60a1b1a26f85 100644
+--- a/pkgs/development/r-modules/wrapper.nix
++++ b/pkgs/development/r-modules/wrapper.nix
+@@ -1,4 +1,22 @@
+-{ symlinkJoin, R, makeWrapper, recommendedPackages, packages }:
++{ symlinkJoin, R, writeTextDir, makeWrapper, recommendedPackages, packages, rprofileSite, renvironSite }:
++let
++  rprofile-site = writeTextDir "Rprofile.site" ''
++      # Rprofile.site
++      # See https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html
++      # See https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf
++      ${rprofileSite}
++    '';
++  renviron-site = writeTextDir "Renviron.site" ''
++      # Renviron.site
++      # See https://stat.ethz.ch/R-manual/R-devel/library/base/html/Startup.html
++      # See https://support.posit.co/hc/en-us/articles/360047157094-Managing-R-with-Rprofile-Renviron-Rprofile-site-Renviron-site-rsession-conf-and-repos-conf
++      ${renvironSite}
++    '';
++  rsetup = symlinkJoin {
++    name = "r-initialization";
++    paths = [ rprofile-site renviron-site ];
++  };
++in
+ symlinkJoin {
+   name = R.name + "-wrapper";
+   preferLocalBuild = true;
+@@ -17,6 +35,10 @@ symlinkJoin {
+       makeWrapper "${R}/bin/$exe" "$out/bin/$exe" \
+         --prefix "R_LIBS_SITE" ":" "$R_LIBS_SITE"
+     done
++
++    makeWrapper "${R}/bin/R" "$out/bin/R" \
++      --set "R_PROFILE" "${rsetup}/Rprofile.site" \
++      --set "R_ENVIRON" "${rsetup}/Renviron.site"
+   '';
+ 
+   # Make the list of recommended R packages accessible to other packages such as rpy2
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f06f9954184..a181890348a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23716,6 +23716,8 @@ with pkgs;
+     ];
+     # Override this attribute to register additional libraries.
+     packages = [];
++    rprofileSite = "";
++    renvironSite = "";
+   };
+ 
+   rstudioWrapper = libsForQt5.callPackage ../development/r-modules/wrapper-rstudio.nix {
+@@ -23725,6 +23727,8 @@ with pkgs;
+     ];
+     # Override this attribute to register additional libraries.
+     packages = [];
++    rprofileSite = "";
++    renvironSite = "";
+   };
+ 
+   rstudioServerWrapper = rstudioWrapper.override { rstudio = rstudio-server; };
