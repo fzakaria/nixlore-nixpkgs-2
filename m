@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.5.2 -> 0.5.4
-Date: Mon, 09 Jan 2023 14:36:10 +0000
-Message-ID: <206233.merged.1673274970@nixpkgs.nixlore.dev>
-In-Reply-To: <206233@nixpkgs.nixlore.dev>
-References: <206233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lima: 0.13.0 -> 0.14.2
+Date: Mon, 09 Jan 2023 14:44:11 +0000
+Message-ID: <206285.c1375729071@nixpkgs.nixlore.dev>
+In-Reply-To: <206285@nixpkgs.nixlore.dev>
+References: <206285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206233
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206285#issuecomment-1375729071
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83458290b096ab698cd50b5458e1869d739a5c99.
+@SuperSandro2000, I think this is ready to merge.
