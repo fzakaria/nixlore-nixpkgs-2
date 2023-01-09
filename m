@@ -1,17 +1,15 @@
-From: "fossimprove" <fossimprove@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: unstable-2022-08-30 -> 2.0.0
-Date: Mon, 09 Jan 2023 16:13:18 +0000
-Message-ID: <206432.c1375886289@nixpkgs.nixlore.dev>
-In-Reply-To: <206432@nixpkgs.nixlore.dev>
-References: <206432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] morgen: Don't depend on an unsupported electron version
+Date: Mon, 09 Jan 2023 21:48:39 +0000
+Message-ID: <206215.c1376374202@nixpkgs.nixlore.dev>
+In-Reply-To: <206215@nixpkgs.nixlore.dev>
+References: <206215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206432#issuecomment-1375886289
-X-GitHub-Login: fossimprove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206215#issuecomment-1376374202
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@foo-dogsquared Thank you for explaining it well for me!
-
-Cool to know more on Nix.
+Apparently you aren't supposed to just reference `electron`: https://github.com/NixOS/nixpkgs/pull/201768#issuecomment-1320158496
