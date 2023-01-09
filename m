@@ -1,39 +1,86 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teyjus: 2.1 -> unstable-2019-07-26
-Date: Mon, 09 Jan 2023 18:20:21 +0000
-Message-ID: <209920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teyjus: 2.1 -> unstable-2019-07-26
+Date: Mon, 09 Jan 2023 18:20:22 +0000
+Message-ID: <209920.patch.3e15a7a463a3@nixpkgs.nixlore.dev>
+In-Reply-To: <209920@nixpkgs.nixlore.dev>
+References: <209920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209920/commits/3e15a7a463a3e051302c66fb12a40ef65ccd8e5e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209920
-base-commit: b326f62dcf5713f1d10b4c03da36dfa06ee7a72d
+ pkgs/development/compilers/teyjus/default.nix | 23 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  6 +----
+ 2 files changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/teyjus/default.nix b/pkgs/development/compilers/teyjus/default.nix
+index ac1a2f8abd53..d165b347c60a 100644
+--- a/pkgs/development/compilers/teyjus/default.nix
++++ b/pkgs/development/compilers/teyjus/default.nix
+@@ -2,21 +2,32 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teyjus";
+-  version = "2.1";
++  version = "unstable-2019-07-26";
+ 
+   src = fetchFromGitHub {
+     owner = "teyjus";
+     repo = "teyjus";
+-    rev = "v${version}";
+-    sha256 = "sha256-nz7jZ+GdF6mZQPzBrVD9K/RtoeuVRuhfs7vej4zDkhg=";
++    rev = "e63f40aa9f1d0ea5e7bac41aae5e479c3616545c";
++    sha256 = "sha256-gaAWKd5/DZrIPaaQzx9l0KtCMW9LPw17vvNPsnopZA0=";
+   };
+ 
+-  patches = [ ./fix-lex-to-flex.patch ];
++  patches = [
++    ./fix-lex-to-flex.patch
++  ];
+ 
+-  buildInputs = [ omake ocaml flex bison ];
++  postPatch = ''
++    sed -i "/TST/d" source/OMakefile
++    rm -rf source/front/caml
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ omake ocaml flex bison ];
+ 
+   hardeningDisable = [ "format" ];
+ 
++  NIX_CFLAGS_COMPILE = "-I${ocaml}/include";
++
+   buildPhase = "omake all";
+ 
+   checkPhase = "omake check";
+@@ -28,6 +39,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/teyjus/teyjus";
+     license = lib.licenses.gpl3;
+     maintainers = [ maintainers.bcdarwin ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7424cf7bff19..24267668e433 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15687,11 +15687,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
+   };
+ 
+-  teyjus = callPackage ../development/compilers/teyjus (
+-    with ocaml-ng.ocamlPackages_4_02; {
+-      inherit ocaml;
+-      omake = omake_rc1;
+-  });
++  teyjus = callPackage ../development/compilers/teyjus { };
+ 
+   thrust = callPackage ../development/tools/thrust {
+     gconf = gnome2.GConf;
