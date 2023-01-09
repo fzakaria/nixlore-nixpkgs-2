@@ -1,34 +1,43 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] .github/labeler.yml: label LXQt pull requests
-Date: Mon, 09 Jan 2023 20:57:17 +0000
-Message-ID: <209940.patch.8e6809a200b8@nixpkgs.nixlore.dev>
-In-Reply-To: <209940@nixpkgs.nixlore.dev>
-References: <209940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
+Date: Mon, 09 Jan 2023 20:57:23 +0000
+Message-ID: <209941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209940/commits/8e6809a200b8812cc352777563d02cd82ddf9988
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/labeler.yml | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Description of changes
 
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 8d011a4c90a4..44e5dcbf657d 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -73,6 +73,11 @@
- "6.topic: Lumina DE":
-   - nixos/modules/services/x11/desktop-managers/lumina.nix
-   - pkgs/desktops/lumina/**/*
-+
-+"6.topic: LXQt":
-+  - nixos/modules/services/x11/desktop-managers/lxqt.nix
-+  - pkgs/desktops/lxqt/**/*
-+
- "6.topic: mate":
-   - nixos/modules/services/x11/desktop-managers/mate.nix
-   - nixos/tests/mate.nix
+Fix https://github.com/NixOS/nixpkgs/issues/209923
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@turion @goibhniu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209941
+base-commit: 6a2724e5acba62d1b5f511ff318c4ead2b2fdfaa
