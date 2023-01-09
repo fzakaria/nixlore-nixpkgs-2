@@ -1,53 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bmon: unbreak on aarch64-darwin
-Date: Mon, 09 Jan 2023 01:15:49 +0000
-Message-ID: <209793.patch.78d738b40e9f@nixpkgs.nixlore.dev>
-In-Reply-To: <209793@nixpkgs.nixlore.dev>
-References: <209793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xbar: init at 2.1.7-beta
+Date: Mon, 09 Jan 2023 01:20:39 +0000
+Message-ID: <209794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209793/commits/78d738b40e9f91bd34083d43f6f23ee2166f33eb
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209794
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bmon/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Description of changes
+> Put the output from any script or program into your macOS Menu Bar (the BitBar reboot)
+https://xbarapp.com/
 
-diff --git a/pkgs/tools/misc/bmon/default.nix b/pkgs/tools/misc/bmon/default.nix
-index 52c066132965..e85c2b96bd34 100644
---- a/pkgs/tools/misc/bmon/default.nix
-+++ b/pkgs/tools/misc/bmon/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, ncurses, libconfuse
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, ncurses, libconfuse
- , libnl }:
- 
- stdenv.mkDerivation rec {
-@@ -12,6 +12,16 @@ stdenv.mkDerivation rec {
-     sha256 = "1ilba872c09mnlvylslv4hqv6c9cz36l76q74rr99jvis1dg69gf";
-   };
- 
-+  # The source code defines `__unused__`, which is a reserved name
-+  # https://github.com/tgraf/bmon/issues/89
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/macports/macports-ports/raw/6d1dd5e9c8fae608bd22f3ede21e576f29c6358c/net/bmon/files/patch-fix__unused.diff";
-+      extraPrefix = "";
-+      sha256 = "sha256-UYIiJZzipsx9a0xabrKfyj8TWNW7IM77oXnVnSPkQkc=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [ ncurses libconfuse ] ++ lib.optional stdenv.isLinux libnl;
-@@ -30,7 +40,5 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd2;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ bjornfor pSub ];
--    # never built on aarch64-darwin since first introduction in nixpkgs
--    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+###### Tested Compilations
+```console
+1 package added:
+xbar (init at 2.1.7-beta)
+
+1 package built:
+xbar
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209794
+base-commit: ae725bafb39b7e96c39e9769f32600d0081e1361
