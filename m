@@ -1,95 +1,45 @@
-From: "Tobias Bora" <tobias.bora@gmail.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Mon, 09 Jan 2023 20:53:08 +0000
-Message-ID: <209938.patch.b9faaaef97c7@nixpkgs.nixlore.dev>
-In-Reply-To: <209938@nixpkgs.nixlore.dev>
-References: <209938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/documentation.man.mandb: Add skipPackages option, and include nixos-version
+Date: Mon, 09 Jan 2023 20:53:25 +0000
+Message-ID: <209939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209938/commits/b9faaaef97c7f3109a70b242aa5a9949b8fbd143
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209939
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kdenlive/default.nix |  6 +++++-
- pkgs/development/libraries/mlt/qt-5.nix    | 13 ++++++++++---
- 2 files changed, 15 insertions(+), 4 deletions(-)
+prevents unnecessary recreation of man caches
 
-diff --git a/pkgs/applications/kde/kdenlive/default.nix b/pkgs/applications/kde/kdenlive/default.nix
-index 885b1c1d8cc4..0fad761cebb1 100644
---- a/pkgs/applications/kde/kdenlive/default.nix
-+++ b/pkgs/applications/kde/kdenlive/default.nix
-@@ -33,6 +33,9 @@
- , kpurpose
- , kdeclarative
- , wrapGAppsHook
-+, mediainfo
-+, glaxnimate
-+, enableGlaxnimate ? true
- }:
- 
- mkDerivation {
-@@ -73,6 +76,7 @@ mkDerivation {
-     kpurpose
-     kdeclarative
-     wrapGAppsHook
-+    glaxnimate
-   ];
-   # Both MLT and FFMpeg paths must be set or Kdenlive will complain that it
-   # doesn't find them. See:
-@@ -94,7 +98,7 @@ mkDerivation {
-   # https://github.com/NixOS/nixpkgs/issues/29614#issuecomment-488849325
-   qtWrapperArgs = [
-     "--set FREI0R_PATH ${frei0r}/lib/frei0r-1"
--  ];
-+  ] ++ lib.optional enableGlaxnimate "--prefix PATH : ${lib.makeBinPath [ mediainfo glaxnimate ]}";
- 
-   preFixup = ''
-     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-index c2d4e6aa56d8..2947f505495f 100644
---- a/pkgs/development/libraries/mlt/qt-5.nix
-+++ b/pkgs/development/libraries/mlt/qt-5.nix
-@@ -23,6 +23,8 @@
- , rubberband
- , mkDerivation
- , which
-+, glaxnimate
-+, enableGlaxnimate ? true
- }:
- 
- mkDerivation rec {
-@@ -33,7 +35,8 @@ mkDerivation rec {
-     owner = "mltframework";
-     repo = "mlt";
-     rev = "v${version}";
--    sha256 = "sha256-Y7lbfwA0lkQB3PjYQIQaQ0BeXGcgyCmMnDqqZJ8zUaA=";
-+    sha256 = "sha256-rio8HpSa3CpyyrrbaaEmHzM+xJgCl1CCAlVs/9IXq9U=";
-+    fetchSubmodules = true; # For now only contains glaxnimate… not sure how/if it's possible to use directly the packaged glaxnimate.
-   };
- 
-   buildInputs = [
-@@ -55,7 +58,11 @@ mkDerivation rec {
-     ladspa-sdk
-     ladspaPlugins
-     rubberband
--  ];
-+  ] ++ lib.optionals enableGlaxnimate ([
-+    # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
-+    glaxnimate
-+    # Not sure why, but mlt needs to compile itself glaxinate, instead of picking the parent project (that, admitingly, only contains the binary)
-+  ] ++ glaxnimate.buildInputs);
- 
-   nativeBuildInputs = [ cmake which pkg-config ];
- 
-@@ -65,7 +72,7 @@ mkDerivation rec {
-     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
-     "-DCMAKE_SKIP_BUILD_RPATH=ON"
-     "-DMOD_OPENCV=ON"
--  ];
-+  ] ++ lib.optional enableGlaxnimate "-DMOD_GLAXNIMATE=ON"; # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
- 
-   qtWrapperArgs = [
-     "--prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1"
+Fixes #209835
+
+###### Description of changes
+
+Implemented proposed solution to #209835 by making `nixos-version` source `/run/current-system/nixos-version.sh`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209939
+base-commit: 7875a11bd6ed9b70de960a70724c1a4f90dc1ea8
