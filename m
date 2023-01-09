@@ -1,24 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.path.append: init
-Date: Mon, 09 Jan 2023 21:59:54 +0000
-Message-ID: <208887.rc1065145911@nixpkgs.nixlore.dev>
-In-Reply-To: <208887.rc1064149759@nixpkgs.nixlore.dev>
-References: <208887@nixpkgs.nixlore.dev> <208887.rc1064149759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc-toolkit: 0.1.5 -> 0.2.1
+Date: Mon, 09 Jan 2023 22:01:33 +0000
+Message-ID: <208828.c1376386892@nixpkgs.nixlore.dev>
+In-Reply-To: <208828@nixpkgs.nixlore.dev>
+References: <208828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208887#discussion_r1065145911
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208828#issuecomment-1376386892
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -94,6 +95,47 @@ let
-> 
->  in /* No rec! Add dependencies on this file at the top. */ {
-> 
-> +  /* Append a subpath string to an absolute path value, the result is an absolute path value.
-> +
-> +    Like `<path> + ("/" + <string>)` but safer, because it errors for potentially unexpected results.
-
-I changed it to just `path + ("/" + string)` now, I think that's nicer
+The patch does seem a tad large to backport. As far as I can tell, `pipewire` releases pretty [regularly](https://gitlab.freedesktop.org/pipewire/pipewire/-/tags) so I think it would be fine just to wait.
