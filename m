@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Mon, 09 Jan 2023 07:47:33 +0000
-Message-ID: <207115.rc1064351910@nixpkgs.nixlore.dev>
-In-Reply-To: <207115.patch.6d299334b0ca@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev> <207115.patch.6d299334b0ca@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 07:48:44 +0000
+Message-ID: <207115.rc1064352570@nixpkgs.nixlore.dev>
+In-Reply-To: <207115.rc1064351910@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev> <207115.rc1064351910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1064351910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#discussion_r1064352570
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              rm -f /etc/ipa/ca.crt
 > +              cp ${cfg.certificate} /etc/ipa/ca.crt
 
-Would it be a good idea to update the file atomically (`cp src tmp && mv tmp final`)?
+The indent level of the activation script string seems excessive.
