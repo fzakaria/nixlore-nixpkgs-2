@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] MIDIVisualizer: Add Darwin support
-Date: Sun, 08 Jan 2023 23:50:13 +0000
-Message-ID: <206003.c1374963063@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 00:00:24 +0000
+Message-ID: <206003.merged.1673222424@nixpkgs.nixlore.dev>
 In-Reply-To: <206003@nixpkgs.nixlore.dev>
 References: <206003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206003#issuecomment-1374963063
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/787
+Merged into master as bc9a00ed26b554b904128b65a66a49d6a06f23ba.
