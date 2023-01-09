@@ -1,17 +1,27 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] litemdview: init at 0.0.32
-Date: Mon, 09 Jan 2023 07:23:22 +0000
-Message-ID: <209770.c1375201068@nixpkgs.nixlore.dev>
-In-Reply-To: <209770@nixpkgs.nixlore.dev>
-References: <209770@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 07:23:28 +0000
+Message-ID: <209770.rc1064338679@nixpkgs.nixlore.dev>
+In-Reply-To: <209770.patch.a6cb255f9194@nixpkgs.nixlore.dev>
+References: <209770@nixpkgs.nixlore.dev> <209770.patch.a6cb255f9194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#issuecomment-1375201068
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#discussion_r1064338679
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, and just realising, if it is inspired by suckless, is it also "configure through patches"?
+> diff --git a/pkgs/applications/graphics/litemdview/default.nix b/pkgs/applications/graphics/litemdview/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    automake
+> +    pkg-config
+> +    libtool
+> +    cairo
+> +  ];
+> +
+> +  buildPhase = "
+> +    ./bootstrap
 
-In this case an overridable `patches ? []` would make sense.
+`./bootstrap` should go in `preConfigure`, then you can let stdenv's normal phases take it from there.
