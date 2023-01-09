@@ -1,21 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openai: 0.25.0 -> 0.26.1
-Date: Mon, 09 Jan 2023 20:47:01 +0000
-Message-ID: <209934.c1376293956@nixpkgs.nixlore.dev>
-In-Reply-To: <209934@nixpkgs.nixlore.dev>
-References: <209934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.36.0 -> 0.36.1
+Date: Mon, 09 Jan 2023 20:48:10 +0000
+Message-ID: <209730.c1376294971@nixpkgs.nixlore.dev>
+In-Reply-To: <209730@nixpkgs.nixlore.dev>
+References: <209730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209934#issuecomment-1376293956
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209730#issuecomment-1376294971
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209934` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- openai
-- python310Packages.openai
-- python39Packages.openai
+Thanks guys, for the input on darwin.
