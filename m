@@ -1,15 +1,20 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.datadog_trace: 0.70.0 -> 0.82.0
-Date: Mon, 09 Jan 2023 07:17:26 +0000
-Message-ID: <209745.merged.1673248646@nixpkgs.nixlore.dev>
-In-Reply-To: <209745@nixpkgs.nixlore.dev>
-References: <209745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] phpExtensions.datadog_trace: 0.70.0 -> 0.82.0
+Date: Mon, 09 Jan 2023 07:18:04 +0000
+Message-ID: <209838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209745
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209838
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc40cc718c782114321f9686ba14993c0e324375.
+Bot-based backport to `release-22.11`, triggered by a label in #209745.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209838
+base-commit: 7300dca340ad08729891f843284bd385a1fac7fb
