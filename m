@@ -1,39 +1,56 @@
-From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
+From: "DavidCromp" <davidcrompton1192@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] d2lang: Init 0.1.4
-Date: Mon, 09 Jan 2023 21:45:10 +0000
-Message-ID: <209951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] d2lang: Init 0.1.4
+Date: Mon, 09 Jan 2023 21:45:11 +0000
+Message-ID: <209951.patch.4efa29835e7a@nixpkgs.nixlore.dev>
+In-Reply-To: <209951@nixpkgs.nixlore.dev>
+References: <209951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209951/commits/4efa29835e7a2f446010c7f6c62667a1abc28492
 X-GitHub-Login: CyborgPotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209951
-base-commit: d1b1b0d1b036d7c7147c156fdf7176653ac42c00
+ pkgs/development/d2lang/default.nix | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/d2lang/default.nix
+
+diff --git a/pkgs/development/d2lang/default.nix b/pkgs/development/d2lang/default.nix
+new file mode 100644
+index 000000000000..022bbb18c091
+--- /dev/null
++++ b/pkgs/development/d2lang/default.nix
+@@ -0,0 +1,17 @@
++{ fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "d2lang";
++  # 0.1.4 is broken w/ Dagre
++  version = "0.1.4-2023-01-05";
++  src = fetchFromGitHub {
++    owner = "terrastruct";
++    repo = "d2";
++    rev = "80892f9ff9317b709d7176a6bffbbd4ca92bf9a3";
++    sha256 = "nG4elO7yA58XXCs74Y1CPulYcr7OfeaEA9N7Bfa/X0Y=";
++  };
++  vendorHash = "sha256-t94xCNteYRpbV2GzrD4ppD8xfUV1HTJPkipEzr36CaM=";
++  doCheck = false;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c217d816e51..c4f34b843764 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6798,6 +6798,8 @@ with pkgs;
+ 
+   d2 = callPackage ../tools/text/d2 { };
+ 
++  d2lang = callPackage ../development/d2lang { };
++
+   easeprobe = callPackage ../tools/misc/easeprobe { };
+ 
+   emscripten = callPackage ../development/compilers/emscripten {
