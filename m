@@ -1,15 +1,17 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.13.0 -> 1.13.6
-Date: Mon, 09 Jan 2023 06:58:28 +0000
-Message-ID: <209727.c1375178581@nixpkgs.nixlore.dev>
-In-Reply-To: <209727@nixpkgs.nixlore.dev>
-References: <209727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: deprecate toplevel {build,host,target}Platform
+Date: Mon, 09 Jan 2023 07:00:55 +0000
+Message-ID: <209816.r1240002786@nixpkgs.nixlore.dev>
+In-Reply-To: <209816@nixpkgs.nixlore.dev>
+References: <209816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209727#issuecomment-1375178581
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209816#pullrequestreview-1240002786
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of this!
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
