@@ -1,15 +1,17 @@
-From: "javier-lopez" <javier-lopez@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Mon, 09 Jan 2023 01:06:43 +0000
-Message-ID: <209769.c1374989908@nixpkgs.nixlore.dev>
-In-Reply-To: <209769@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tut: 1.0.30 -> 1.0.34
+Date: Mon, 09 Jan 2023 01:06:50 +0000
+Message-ID: <209781.r1239866528@nixpkgs.nixlore.dev>
+In-Reply-To: <209781@nixpkgs.nixlore.dev>
+References: <209781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#issuecomment-1374989908
-X-GitHub-Login: javier-lopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209781#pullrequestreview-1239866528
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've licenced the script with the https://en.wikipedia.org/wiki/Fair_License , I hope this makes clear and easy the inclusion of the file, happy new year 🍻 , https://github.com/javier-lopez/learn/blob/master/sh/tools/simple-dlna-browser#L9
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
