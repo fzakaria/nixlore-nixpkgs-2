@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.graphtage: 0.2.6 -> 0.2.7
-Date: Mon, 09 Jan 2023 20:44:51 +0000
-Message-ID: <209904.merged.1673297091@nixpkgs.nixlore.dev>
-In-Reply-To: <209904@nixpkgs.nixlore.dev>
-References: <209904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 1.0.0 to 1.0.1
+Date: Mon, 09 Jan 2023 20:45:05 +0000
+Message-ID: <209866.merged.1673297105@nixpkgs.nixlore.dev>
+In-Reply-To: <209866@nixpkgs.nixlore.dev>
+References: <209866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209904
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209866
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af706e3510b1a02f10e5ec90fff8f423a746d05d.
+Merged into master as 656548c44a4252ace3d43a351f772c2513c98cca.
