@@ -1,58 +1,174 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: override python-telegram-bot
-Date: Mon, 09 Jan 2023 20:42:33 +0000
-Message-ID: <209935.patch.9d7845b4ac2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.python-telegram-bot: 13.15 -> 20.0
+Date: Mon, 09 Jan 2023 20:42:34 +0000
+Message-ID: <209935.patch.bedece9c7dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <209935@nixpkgs.nixlore.dev>
 References: <209935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209935/commits/9d7845b4ac2bf2042702de9b64f38bbd9abe877f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209935/commits/bedece9c7dccc9eae5753b81aefe22795708af58
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 29 +++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ .../python-telegram-bot/default.nix           | 123 +++++++++++++-----
+ 1 file changed, 92 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 420bc78690ba..78c3b288e130 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -115,6 +115,35 @@ let
-         };
-       });
+diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+index f9154729bdb3..11ad4e25d7ba 100644
+--- a/pkgs/development/python-modules/python-telegram-bot/default.nix
++++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
+@@ -1,59 +1,120 @@
+ { lib
++, aiolimiter
+ , APScheduler
++, beautifulsoup4
+ , buildPythonPackage
+ , cachetools
+-, certifi
+-, decorator
+-, fetchPypi
+-, future
+-, tornado
+-, urllib3
++, cryptography
++, fetchFromGitHub
++, flaky
++, httpx
++, pytest-asyncio
++, pytest-timeout
++, pytest-xdist
++, pytestCheckHook
+ , pythonOlder
++, pytz
++, tornado
+ }:
  
-+      python-telegram-bot = super.python-telegram-bot.overridePythonAttrs (oldAttrs: rec {
-+        version = "13.15";
-+        src = fetchFromGitHub {
-+          owner = "python-telegram-bot";
-+          repo = "python-telegram-bot";
-+          rev = "v${version}";
-+          hash = "sha256-EViSjr/nnuJIDTwV8j/O50hJkWV3M5aTNnWyzrinoyg=";
-+        };
-+        propagatedBuildInputs = [
-+          self.APScheduler
-+          self.cachetools
-+          self.certifi
-+          self.cryptography
-+          self.decorator
-+          self.future
-+          self.tornado
-+          self.urllib3
-+        ];
-+        setupPyGlobalFlags = [ "--with-upstream-urllib3" ];
-+        postPatch = ''
-+          rm -r telegram/vendor
-+          substituteInPlace requirements.txt \
-+            --replace "APScheduler==3.6.3" "APScheduler" \
-+            --replace "cachetools==4.2.2" "cachetools" \
-+            --replace "tornado==6.1" "tornado"
-+        '';
-+        doCheck = false;
-+      });
+ buildPythonPackage rec {
+   pname = "python-telegram-bot";
+-  version = "13.15";
++  version = "20.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-tAR2BrgIG2K71qo2H3yh7+h/qPGIHsnZMtNYRL9XoVQ=";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-34Apzy7id+fDxTN935hPT0HeZNZMEdQqZ0aiV0trAxE=";
+   };
+ 
+   propagatedBuildInputs = [
++    aiolimiter
+     APScheduler
+     cachetools
+-    certifi
+-    decorator
+-    future
+-    tornado
+-    urllib3
+-  ];
+-
+-  # --with-upstream-urllib3 is not working properly
+-  postPatch = ''
+-    rm -r telegram/vendor
++    cryptography
++    httpx
++    pytz
++  ] ++ httpx.optional-dependencies.socks;
+ 
+-    substituteInPlace requirements.txt \
+-      --replace "APScheduler==3.6.3" "APScheduler" \
+-      --replace "cachetools==4.2.2" "cachetools" \
+-      --replace "tornado==6.1" "tornado"
+-  '';
+-
+-  setupPyGlobalFlags = [
+-    "--with-upstream-urllib3"
++  checkInputs = [
++    beautifulsoup4
++    flaky
++    pytest-asyncio
++    pytest-timeout
++    pytest-xdist
++    pytestCheckHook
++    tornado
+   ];
+ 
+-  # Tests not included with release
+-  doCheck = false;
+-
+   pythonImportsCheck = [
+     "telegram"
+   ];
+ 
++  disabledTests = [
++    # Tests require network access
++    "TestAIO"
++    "TestAnimation"
++    "TestApplication"
++    "TestAudio"
++    "TestBase"
++    "TestBot"
++    "TestCallback"
++    "TestChat"
++    "TestChosenInlineResult"
++    "TestCommandHandler"
++    "TestConstants"
++    "TestContact"
++    "TestConversationHandler"
++    "TestDice"
++    "TestDict"
++    "TestDocument"
++    "TestFile"
++    "TestForceReply"
++    "TestForum"
++    "TestGame"
++    "TestGet"
++    "TestHTTP"
++    "TestInline"
++    "TestInput"
++    "TestInvoice"
++    "TestJob"
++    "TestKeyboard"
++    "TestLocation"
++    "TestMask"
++    "TestMenu"
++    "TestMessage"
++    "TestMeta"
++    "TestOrder"
++    "TestPassport"
++    "TestPhoto"
++    "TestPickle"
++    "TestPoll"
++    "TestPre"
++    "TestPrefix"
++    "TestProximity"
++    "TestReply"
++    "TestRequest"
++    "TestSend"
++    "TestSent"
++    "TestShipping"
++    "TestSlot"
++    "TestSticker"
++    "TestString"
++    "TestSuccess"
++    "TestTelegram"
++    "TestType"
++    "TestUpdate"
++    "TestUser"
++    "TestVenue"
++    "TestVideo"
++    "TestVoice"
++    "TestWeb"
++  ];
 +
-       pytradfri = super.pytradfri.overridePythonAttrs (oldAttrs: rec {
-         version = "9.0.0";
-         src = fetchFromGitHub {
+   meta = with lib; {
+     description = "Python library to interface with the Telegram Bot API";
+     homepage = "https://python-telegram-bot.org";
