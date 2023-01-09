@@ -1,31 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] init labplot, cantor and supporting libraries
-Date: Sun, 08 Jan 2023 19:16:59 +0000
-Message-ID: <179752.rc1064189839@nixpkgs.nixlore.dev>
-In-Reply-To: <179752.rc911446044@nixpkgs.nixlore.dev>
-References: <179752@nixpkgs.nixlore.dev> <179752.rc911446044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.youtube-quality: replace with mpvScripts.quality-menu v3.0.1
+Date: Mon, 09 Jan 2023 15:36:42 +0000
+Message-ID: <179743.c1375811889@nixpkgs.nixlore.dev>
+In-Reply-To: <179743@nixpkgs.nixlore.dev>
+References: <179743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179752#discussion_r1064189839
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179743#issuecomment-1375811889
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/cantor.nix b/pkgs/applications/kde/cantor.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +  # optional
-> +  # analitza,
-> +  # julia_17-bin,
-> +  # libqalculate,
-> +  # luajit,
-> +  # python3,
-> +  # R,
-> +  # sage,
-
-Currently cantor startup screen shows the following
-![Screenshot from 2023-01-08 15-14-03](https://user-images.githubusercontent.com/53281855/211214496-2f97e2a2-afd1-4e76-a131-950847a536d1.png)
-
-If I comment all of the backends out in the `buildInputs` list, I have the following
-![Screenshot from 2023-01-08 15-15-23](https://user-images.githubusercontent.com/53281855/211214547-0ee6383a-d63f-426b-9c82-424b9b1f0134.png)
+hopping this get merged soon
