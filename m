@@ -1,31 +1,36 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sharing: init at 1.2.2
-Date: Mon, 09 Jan 2023 00:08:18 +0000
-Message-ID: <209632.rc1064225107@nixpkgs.nixlore.dev>
-In-Reply-To: <209632.patch.2706f704fded@nixpkgs.nixlore.dev>
-References: <209632@nixpkgs.nixlore.dev> <209632.patch.2706f704fded@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaxtomp3: use resholve not PATH
+Date: Mon, 09 Jan 2023 00:13:02 +0000
+Message-ID: <209620.rc1064225721@nixpkgs.nixlore.dev>
+In-Reply-To: <209620.rc1064186745@nixpkgs.nixlore.dev>
+References: <209620@nixpkgs.nixlore.dev> <209620.rc1064186745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209632#discussion_r1064225107
-X-GitHub-Login: fee1-dead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209620#discussion_r1064225721
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sharing/default.nix b/pkgs/servers/sharing/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  # The prepack script runs the build script, which we'd rather do in the build phase.
-> +  npmPackFlags = [ "--ignore-scripts" ];
-> +
-> +  NODE_OPTIONS = "--openssl-legacy-provider";
-> +
-> +  meta = with lib; {
-> +    description = "Sharing is a command-line tool to share directories and files from the CLI to iOS and Android devices without the need of an extra client app.";
+> diff --git a/pkgs/applications/audio/aaxtomp3/default.nix b/pkgs/applications/audio/aaxtomp3/default.nix
+> @@ -36,17 +27,51 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-7a9ZVvobWH/gPxa3cFiPL+vlu8h1Dxtcq0trm3HzlQg=";
+>    };
+>  
+> -  dontBuild = false;
+> +  # use whitespace to show osh arithmetic is not file redirection
 
-Per [contributing.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), the description should not start with a package name and should not end in a period.
+Might be able to do something like `nix-shell -p oil --command "osh -n AAXtoMP3"`?
 
-```suggestion
-    description = "Command-line tool to share directories and files to mobile devices";
+Edit: If that *doesn't* trigger it, it may be a sign that this has been fixed in a more recent oil release than resholve currently uses.
+
+Edit2: Was this the same error?
+```console
+$ curl https://raw.githubusercontent.com/KrumpetPirate/AAXtoMP3/master/AAXtoMP3 > AAXtoMP3
+...
+
+$ nix-shell -p oil --command "osh -n AAXtoMP3"
+    for (( n=0; n<(20-(percentage/5)); n++ )) ; do progressbar="$progressbar "; done
+                      ^
+AAXtoMP3:204: Unexpected left paren (might need a space before it)
 ```
