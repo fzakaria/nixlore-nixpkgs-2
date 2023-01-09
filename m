@@ -1,25 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rossng" <rossng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
-Date: Mon, 09 Jan 2023 09:35:52 +0000
-Message-ID: <209506.rc1064435382@nixpkgs.nixlore.dev>
-In-Reply-To: <209506.rc1064210388@nixpkgs.nixlore.dev>
-References: <209506@nixpkgs.nixlore.dev> <209506.rc1064210388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: fix spelling
+Date: Mon, 09 Jan 2023 10:05:57 +0000
+Message-ID: <209282.c1375368922@nixpkgs.nixlore.dev>
+In-Reply-To: <209282@nixpkgs.nixlore.dev>
+References: <209282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#discussion_r1064435382
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209282#issuecomment-1375368922
+X-GitHub-Login: rossng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-> @@ -77,20 +77,21 @@ let
->        ${cfg.extraConfig}
->      '';
->  
-> -  exitHook = pkgs.writeText "dhcpcd.exit-hook"
-> -    ''
-> +  exitHook = pkgs.writeText "dhcpcd.exit-hook" ''
-> +    ${optionalString (config.services.ntp.enable || config.services.openntpd.enable || config.services.chrony.enable) ''
-
-Updated.
+Done
