@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libquotient: 0.6.11 -> 0.7.0
-Date: Mon, 09 Jan 2023 14:33:43 +0000
-Message-ID: <207558.merged.1673274823@nixpkgs.nixlore.dev>
-In-Reply-To: <207558@nixpkgs.nixlore.dev>
-References: <207558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xastir: add support for ax25 interfaces
+Date: Mon, 09 Jan 2023 15:47:26 +0000
+Message-ID: <207571.rc1064790373@nixpkgs.nixlore.dev>
+In-Reply-To: <207571.rc1063562272@nixpkgs.nixlore.dev>
+References: <207571@nixpkgs.nixlore.dev> <207571.rc1063562272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207571#discussion_r1064790373
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52fcfb1de2e4d00175b0fded79a112c3cf518e4e.
+> diff --git a/nixos/modules/programs/xastir.nix b/nixos/modules/programs/xastir.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +let
+> +  cfg = config.programs.xastir;
+> +in {
+> +  meta.maintainers = with maintainers; [ melling ];
+> +
+> +  options.programs.xastir = {
+> +    enable = mkEnableOption (mdDoc "Enable Xastir Graphical APRS client");
+
+Yeah, that would be nice
