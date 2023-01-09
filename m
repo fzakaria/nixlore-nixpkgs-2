@@ -1,19 +1,24 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.40.0 -> 0.41.0
-Date: Mon, 09 Jan 2023 06:18:46 +0000
-Message-ID: <209806.c1375153919@nixpkgs.nixlore.dev>
-In-Reply-To: <209806@nixpkgs.nixlore.dev>
-References: <209806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
+Date: Mon, 09 Jan 2023 06:19:53 +0000
+Message-ID: <209725.rc1064310102@nixpkgs.nixlore.dev>
+In-Reply-To: <209725.patch.e01bab08ad7a@nixpkgs.nixlore.dev>
+References: <209725@nixpkgs.nixlore.dev> <209725.patch.e01bab08ad7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209806#issuecomment-1375153919
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1064310102
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209806` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/cookbook.nix b/nixos/modules/services/web-apps/cookbook.nix
+> @@ -0,0 +1,116 @@
+> +{ config, lib, pkgs, utils, ... }:
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.cookbook;
+> +  cookbook-config-file = pkgs.writeText "config.json" (builtins.toJSON {
 
-  1 package built:
-
-- difftastic
+prefer `pkgs.formats.json`. formats produce much more readable files (if that should matter), and come with associated module types that can be used for free-form `settings` options.
