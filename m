@@ -1,19 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lima-bin: init binary derivation at 0.14.2
-Date: Mon, 09 Jan 2023 14:58:02 +0000
-Message-ID: <209171.c1375747600@nixpkgs.nixlore.dev>
-In-Reply-To: <209171@nixpkgs.nixlore.dev>
-References: <209171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] process-compose: 0.29.1 -> 0.29.7
+Date: Mon, 09 Jan 2023 15:00:56 +0000
+Message-ID: <209287.c1375751630@nixpkgs.nixlore.dev>
+In-Reply-To: <209287@nixpkgs.nixlore.dev>
+References: <209287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209171#issuecomment-1375747600
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209287#issuecomment-1375751630
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lima is complaining to not have the vz entitlements:
-
-```
-{"level":"fatal","msg":"Error Domain=VZErrorDomain Code=2 Description=\"Invalid virtual machine configuration. The process doesn’t have the “com.apple.security.virtualization” entitlement.\" UserInfo={\n    NSLocalizedFailure = \"Invalid virtual machine configuration.\";\n    NSLocalizedFailureReason = \"The process doesn\\U2019t have the \\U201ccom.apple.security.virtualization\\U201d entitlement.\";\n}","time":"2023-01-09T15:56:52+01:00"}
-```
+Given the severity of the fix of the https://github.com/F1bonacc1/process-compose/issues/38 bug, I propose this gets backported to the latest stable channel.
