@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btcpayserver: 1.7.2 -> 1.7.3
-Date: Mon, 09 Jan 2023 19:08:30 +0000
-Message-ID: <207414.merged.1673291310@nixpkgs.nixlore.dev>
-In-Reply-To: <207414@nixpkgs.nixlore.dev>
-References: <207414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-3_4, mongodb-3_6: drop
+Date: Mon, 09 Jan 2023 21:22:20 +0000
+Message-ID: <207382.c1376335580@nixpkgs.nixlore.dev>
+In-Reply-To: <207382@nixpkgs.nixlore.dev>
+References: <207382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207414
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207382#issuecomment-1376335580
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b326f62dcf5713f1d10b4c03da36dfa06ee7a72d.
+This needs a release note and upgrade instructions if needed
