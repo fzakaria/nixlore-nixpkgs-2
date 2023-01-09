@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.apple_sdk_11_0.libpm: init
-Date: Sun, 08 Jan 2023 22:13:43 +0000
-Message-ID: <207512.c1374940966@nixpkgs.nixlore.dev>
-In-Reply-To: <207512@nixpkgs.nixlore.dev>
-References: <207512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
+Date: Mon, 09 Jan 2023 05:18:25 +0000
+Message-ID: <207115.c1375120606@nixpkgs.nixlore.dev>
+In-Reply-To: <207115@nixpkgs.nixlore.dev>
+References: <207115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207512#issuecomment-1374940966
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#issuecomment-1375120606
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1676
+Squashed.
