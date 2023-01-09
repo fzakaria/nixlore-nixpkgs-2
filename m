@@ -1,17 +1,24 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "a6smile" <a6smile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 12.26.2 -> 12.35.2
-Date: Mon, 09 Jan 2023 00:32:12 +0000
-Message-ID: <209783.r1239860663@nixpkgs.nixlore.dev>
-In-Reply-To: <209783@nixpkgs.nixlore.dev>
-References: <209783@nixpkgs.nixlore.dev>
+Subject: Spotify Adblock
+Date: Mon, 09 Jan 2023 00:37:26 +0000
+Message-ID: <209784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209783#pullrequestreview-1239860663
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209784
+X-GitHub-Login: a6smile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Spotify adblocker for Linux (macOS untested) that works by wrapping getaddrinfo and cef_urlrequest_create. It blocks requests to domains that are not on the allowlist, as well as URLs that are on the denylist.
 
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/abba23/spotify-adblock
+* source URL: https://github.com/abba23/spotify-adblock.git
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/209784
