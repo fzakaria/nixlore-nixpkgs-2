@@ -1,27 +1,37 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "0z13" <0z13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudlog: init at 2.3
-Date: Mon, 09 Jan 2023 21:20:40 +0000
-Message-ID: <208712.rc1065117756@nixpkgs.nixlore.dev>
-In-Reply-To: <208712.rc1064215672@nixpkgs.nixlore.dev>
-References: <208712@nixpkgs.nixlore.dev> <208712.rc1064215672@nixpkgs.nixlore.dev>
+Subject: Re: devpi-server: add devpi-web plugin
+Date: Mon, 09 Jan 2023 21:51:50 +0000
+Message-ID: <209053.c1376377208@nixpkgs.nixlore.dev>
+In-Reply-To: <209053@nixpkgs.nixlore.dev>
+References: <209053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712#discussion_r1065117756
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209053#issuecomment-1376377208
+X-GitHub-Login: 0z13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
-> @@ -0,0 +1,395 @@
-> [...]
-> +        cloudlog-setup-database = mkIf cfg.database.createLocally {
-> +          description = "Set up cloudlog database";
-> +          serviceConfig = {
-> +            Type = "oneshot";
-> +            RemainAfterExit = true;
-> +          };
-> +          wantedBy = [ "phpfpm-cloudlog.service" ];
-> +          after = [ "mysql.service" ];
+Hi,
 
-Cloudlog supports only MySQL.
+So currently i'm running devpi-web in an overlay like so:
+
+```
+self: super: 
+	devpi-server = super.devpi-server.overrideAttrs (oa: rec {
+	    propagatedBuildInputs = oa.propagatedBuildInputs ++ [ self.devpi-web ];
+	});
+
+	devpi-web = self.python3Packages.callPackage ./development/devpi-web {
+	    # break loop by using unaltered (super) devpi-server
+	    devpi-server = super.devpi-server;
+	};
+```
+
+I'm adding devpi-web to devpi-servers propagatedBuildInputs so 
+the package is discovered by setuptool's calling hooks. Now devpi-server and devpi-web's dependencies are circular, and won't build. So I refer to the old package
+in my overlay.
+
+Now I'm still learning nix/nixpkgs, and the way i'm getting this package to work now, admittedly is a bit to clunky to warrant merging it. But perhaps there's a more appropriate way to package this?
+
+Anyway, really appreciate the response :)
