@@ -1,49 +1,25 @@
-From: "Mahmoud Ayman" <mahmoudk1000@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki-bin: 2.1.55 -> 2.1.56
-Date: Mon, 09 Jan 2023 17:00:17 +0000
-Message-ID: <209905.patch.87be5b0e9bed@nixpkgs.nixlore.dev>
-In-Reply-To: <209905@nixpkgs.nixlore.dev>
-References: <209905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 3.5.1 -> 3.6.0
+Date: Mon, 09 Jan 2023 17:01:07 +0000
+Message-ID: <209564.rc1064867857@nixpkgs.nixlore.dev>
+In-Reply-To: <209564.rc1064708914@nixpkgs.nixlore.dev>
+References: <209564@nixpkgs.nixlore.dev> <209564.rc1064708914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209905/commits/87be5b0e9bed1e7c1ae76c808a4d5ee013d31796
-X-GitHub-Login: mahmoudk1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209564#discussion_r1064867857
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+> @@ -145,7 +145,7 @@ let
+>        # --version`), as well as the local documentation for all builtins (and
+>        # maybe other things).
+>        url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
+> -      sha256 = "sha256-ptRbPcWkXdMXcuf439/sq8BjmG6PZ9YL18pgzIHbaSg=";
+> +      hash = "sha512-oR6nYa2s4C73+IsliTMoAFzvB/ktNi+8eUVA3KJunPyXCHjQMSyuvRnWRIPp88PiStbCffziZNF3+T1lx+9plg==";
 
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index cdec20572bd9..9523a228f878 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -3,22 +3,22 @@
- let
-   pname = "anki-bin";
-   # Update hashes for both Linux and Darwin!
--  version = "2.1.55";
-+  version = "2.1.56";
- 
-   sources = {
-     linux = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-qt6.tar.zst";
--      sha256 = "sha256-fi7efWBZZnqOEztVOhOsfspcTBDxqw2Rr/eAGMFYbAU=";
-+      sha256 = "sha256-bois8+W/Jvte0HqC6Vi8WcXzrc8y8fKoW3ttbPb/v14=";
-     };
- 
-     # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
-     darwin-x86_64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel-qt6.dmg";
--      sha256 = "sha256-+Ceo03bMNnDQWgDmF1MIlrTQyHaJUKG8gF1/+ZEFCYw=";
-+      sha256 = "sha256-xd96wG+dElf6kSJ3jtdwfDhxJIv2r/o/JF2RcIwaZkg=";
-     };
-     darwin-aarch64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple-qt6.dmg";
--      sha256 = "sha256-3ppE+APPUJ6H/ud67KNwfQJnFCa7g7Hdxx4oZD0ip6E=";
-+      sha256 = "sha256-dYYgKEN6ytZ1CIH2+hK7H7xs3ISMbZGDv3w+Ie+ISlw=";
-     };
-   };
- 
+I have a small script that does `nix-prefetch-url --type sha512 https://... | xargs nix hash to-sri --type sha512`.
+
+It's mostly force of habit from Arch Linux. They prefer the strongest hash: blake2 > sha512 > sha384 > sha256 > sha1 > md5 > crc32. I didn't find any documentation for nixpkgs, so I kept the same habit.
