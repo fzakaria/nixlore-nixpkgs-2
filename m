@@ -1,41 +1,26 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/steam: Add fonts to /usr/share/fonts in the FHS
-Date: Tue, 03 Jan 2023 22:26:27 +0000
-Message-ID: <195521.c1370287525@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 00:36:28 +0000
+Message-ID: <195521.r1239861286@nixpkgs.nixlore.dev>
 In-Reply-To: <195521@nixpkgs.nixlore.dev>
 References: <195521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195521#issuecomment-1370287525
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195521#pullrequestreview-1239861286
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i came around here by random and noticed that this PR fixes the font issues i had with some steam games for a longer time and no one could help me. 
-As a "workaround" for personal flake its enough to have something like
+Changes requested.
 
-```
-let 
-  fontsPkg = pkgs: (pkgs.runCommand "share-fonts" { preferLocalBuild = true; } ''
-    mkdir -p "$out/share/fonts"
-    font_regexp='.*\.\(ttf\|ttc\|otf\|pcf\|pfa\|pfb\|bdf\)\(\.gz\)?'
-    find ${toString (config.fonts.fonts)} -regex "$font_regexp" \
-      -exec ln -sf -t "$out/share/fonts" '{}' \;
-  '');
-in
-{
-  nixpkgs.config.packageOverrides = pkgs: {
-    steam = pkgs.steam.override {
-      extraPkgs = pkgs: with pkgs; [
-        (fontsPkg pkgs)
-      ];
-    };
-  };
-}
-```
+Hi again! I see we are still using `config.fonts.fonts` for the PR, but that is problematic as its based off your nixos configuration and will not build in a pure context.
 
-But as its a manual step and getting the fonts into the FHS at the right place that would drastically improve the UX for unity games.
-The game where i recognized that the most was Universim which was basically unplayable due half of the texts were missing.
+This is since `config.fonts.fonts` is only set if you build it together with a NixOS configuration whose enabled `config.fonts.enableDefaultFonts`, `config.services.xserver.enable`, or set up by yourself.[^1]
 
-If a separate list for the games (like it was suggested) or relying on the font config is a better solution is a bit above my knowledge here, but would be sad if the PR/Fix gets stale, as its fixing issues which resulted in a very bad UX.
+If there is a font missing, for example if liberation fonts were required for a game, adding `pkgs.liberation_ttf` into the packages could work. It would require testing and naming the game which that fixes. I am unsure if adding fonts into the fhs is best practice, but it is better than relying on `config.fonts.fonts`.
+
+Also reading online about this issue, it may be an issue with some Unity games relying on non-free Microsoft fonts only?[^2] If so, installing `corefonts` through wine or winetricks could be the fix for these specific games. Again, testing which fonts a game needs, then naming the game that needed them is of much help with how we can go forwards with this PR.
+
+[^1]: https://github.com/NixOS/nixpkgs/blob/2e751c0772b9d48ff6923569adfa661b030ab6a2/nixos/modules/config/fonts/fonts.nix#L76-L79
+[^2]: https://www.reddit.com/r/wine_gaming/comments/tlp3st/issue_with_unity_games/
