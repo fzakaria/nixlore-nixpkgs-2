@@ -1,50 +1,36 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] make-bootstrap-tools.nix: use a patchelf built with -static-{libgcc,libstdc++}
-Date: Mon, 09 Jan 2023 12:14:18 +0000
-Message-ID: <209870.patch.d7fe0a554841@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] unpack-bootstrap-tools.sh: patchelf libgcc_s.so.1
+Date: Mon, 09 Jan 2023 12:14:19 +0000
+Message-ID: <209870.patch.fed2300bea5e@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/d7fe0a5548413fedb2c23d8b7d9864c99350e226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/fed2300bea5e0451c6fe55535f0a8f471a5d8c35
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our bootstrap-files unpacker has always relied on a lot of unstated
-assumptions, one of them being that every library has a DT_NEEDED
-for librt.so, so patchelf'ing something into the RUNPATH into
-librt.so means that it will be searched for every library load in
-all of the bootstrap-files.
-
-Unfortunately that assumption is not true for libgcc.
-
-This causes problems, because patchelf links against libgcc (and
-against libstdc++, which links against libgcc).  So we can't use
-patchelf on libgcc, because it needs libgcc, so patchelf doesn't
-work until libgcc is patchelfed.
-
-The robust solution here is to use static linking for the copy of
-patchelf that is shipped with the bootstrap-files.  We don't have to
-go all the way to a statically linked libc; just -static-libgcc and
--static-libstdc++ are enough to break the circular dependency.
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../bootstrap-tools/scripts/unpack-bootstrap-tools.sh      | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 107e4c43a9fa..091130ebf93a 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -2,6 +2,10 @@
+diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+index 5b5677eef136..09bf25f52153 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
++++ b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
+@@ -30,6 +30,13 @@ LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/mv $out/lib/libstdc++.* $LIBSTDCXX_
+ # use a copy of patchelf.
+ LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
  
- let
-   libc = pkgs.stdenv.cc.libc;
-+  patchelf = pkgs.patchelf.overrideAttrs(previousAttrs: {
-+    NIX_CFLAGS_COMPILE = (previousAttrs.NIX_CFLAGS_COMPILE or []) ++ [ "-static-libgcc" "-static-libstdc++" ];
-+    NIX_CFLAGS_LINK = (previousAttrs.NIX_CFLAGS_LINK or []) ++ [ "-static-libgcc" "-static-libstdc++" ];
-+  });
- in with pkgs; rec {
- 
- 
++# Older versions of the bootstrap-files did not compile their
++# patchelf with -static-libgcc, so we have to be very careful not to
++# run patchelf on the same copy of libgcc_s that it links against.
++LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/lib/libgcc_s.so.1 .
++LD_LIBRARY_PATH=.:$out/lib:$LIBSTDCXX_SO_DIR $LD_BINARY \
++  ./patchelf --set-rpath $out/lib --force-rpath $out/lib/libgcc_s.so.1
++
+ for i in $out/bin/* $out/libexec/gcc/*/*/*; do
+     if [ -L "$i" ]; then continue; fi
+     if [ -z "${i##*/liblto*}" ]; then continue; fi
