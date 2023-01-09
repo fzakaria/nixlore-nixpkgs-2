@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] poetry: don't use poetry2nix
-Date: Mon, 09 Jan 2023 15:37:23 +0000
-Message-ID: <209534.c1375813705@nixpkgs.nixlore.dev>
-In-Reply-To: <209534@nixpkgs.nixlore.dev>
-References: <209534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lima-bin: init binary derivation at 0.14.2
+Date: Mon, 09 Jan 2023 15:39:19 +0000
+Message-ID: <209171.c1375818573@nixpkgs.nixlore.dev>
+In-Reply-To: <209171@nixpkgs.nixlore.dev>
+References: <209171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209534#issuecomment-1375813705
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209171#issuecomment-1375818573
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt beancount-ing-diba was the only remaining package using poetry instead of poetry-core
+@roblabla Great catch. I could reproduce it and disabled the stripping to fix it.
+
+Thank you for the precise testing!
