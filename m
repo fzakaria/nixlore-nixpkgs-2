@@ -1,8 +1,8 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: glaxnimate
-Date: Mon, 09 Jan 2023 12:05:14 +0000
-Message-ID: <208707.reopened.1673265914@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 12:05:25 +0000
+Message-ID: <208707.closed.1673265925@nixpkgs.nixlore.dev>
 In-Reply-To: <208707@nixpkgs.nixlore.dev>
 References: <208707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
