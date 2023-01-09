@@ -1,15 +1,21 @@
-From: "maddiemort" <maddiemort@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sound often muted on gnome+pipewire
-Date: Mon, 09 Jan 2023 15:09:58 +0000
-Message-ID: <209155.c1375766200@nixpkgs.nixlore.dev>
-In-Reply-To: <209155@nixpkgs.nixlore.dev>
-References: <209155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lima-bin: init binary derivation at 0.14.2
+Date: Mon, 09 Jan 2023 15:11:54 +0000
+Message-ID: <209171.c1375769597@nixpkgs.nixlore.dev>
+In-Reply-To: <209171@nixpkgs.nixlore.dev>
+References: <209171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209155#issuecomment-1375766200
-X-GitHub-Login: maddiemort
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209171#issuecomment-1375769597
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also having this problem.
+> @roblabla What command did you run?
+
+`limactl start colima`
+
+------
+
+I think I've found the source of the problem. If I add `dontStrip = true;` to the derivation, it works. I suppose strip is removing the entitlements from the binary.
