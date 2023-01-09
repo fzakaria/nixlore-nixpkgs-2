@@ -1,15 +1,19 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Frequent Firefox crashes: error marshalling arguments for activate (signature so): null value passed for arg 1
-Date: Mon, 09 Jan 2023 15:27:06 +0000
-Message-ID: <207121.c1375794387@nixpkgs.nixlore.dev>
-In-Reply-To: <207121@nixpkgs.nixlore.dev>
-References: <207121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btcpayserver: 1.7.2 -> 1.7.3
+Date: Mon, 09 Jan 2023 16:13:51 +0000
+Message-ID: <207414.c1375887881@nixpkgs.nixlore.dev>
+In-Reply-To: <207414@nixpkgs.nixlore.dev>
+References: <207414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207121#issuecomment-1375794387
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207414#issuecomment-1375887881
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here, 108.1 both firefox, firefox-bin and firefox developer edition.
+> Currently blocked by #209357.
+
+PR merged.
+
+@erikarvstedt could you please confirm that the altcoinSupport functionality was not broken by this refactor?
