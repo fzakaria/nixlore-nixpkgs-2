@@ -1,15 +1,15 @@
-From: "alex-ameen" <alex-ameen@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.types: Add deferredModule
-Date: Fri, 30 Dec 2022 16:03:38 +0000
-Message-ID: <163617.c1367985943@nixpkgs.nixlore.dev>
-In-Reply-To: <163617@nixpkgs.nixlore.dev>
-References: <163617@nixpkgs.nixlore.dev>
+Subject: Re: Standardize CUDA arch's/compute capabilities
+Date: Mon, 09 Jan 2023 03:11:16 +0000
+Message-ID: <163700.c1375053618@nixpkgs.nixlore.dev>
+In-Reply-To: <163700@nixpkgs.nixlore.dev>
+References: <163700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163617#issuecomment-1367985943
-X-GitHub-Login: alex-ameen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163700#issuecomment-1375053618
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth do you have any usage examples? This looks useful but the only examples I could find were two mentions in a test case that didn't reveal much.
+I think we can close this now that https://github.com/NixOS/nixpkgs/pull/205351 has been merged. There may be ways to improve on the system introduced in https://github.com/NixOS/nixpkgs/pull/205351 but we can address those design considerations in future discussions.
