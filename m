@@ -1,42 +1,47 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "notgne2" <notgne2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tere: 1.3.1 -> 1.4.0
-Date: Mon, 09 Jan 2023 05:02:40 +0000
-Message-ID: <209828.patch.c971f278c300@nixpkgs.nixlore.dev>
-In-Reply-To: <209828@nixpkgs.nixlore.dev>
-References: <209828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot: always use profile_path() for system closure paths
+Date: Mon, 09 Jan 2023 05:19:08 +0000
+Message-ID: <209829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209828/commits/c971f278c30013fd3d20307eb5703d7697694904
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209829
+X-GitHub-Login: notgne2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tere/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/tere/default.nix b/pkgs/tools/misc/tere/default.nix
-index ce0d0368f92e..216a0db0c83b 100644
---- a/pkgs/tools/misc/tere/default.nix
-+++ b/pkgs/tools/misc/tere/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tere";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgunyho";
-     repo = "tere";
-     rev = "v${version}";
--    sha256 = "sha256-/712LB7oc27BP5WM20Pk3AucjwDJeBgH7udTgA+jFKc=";
-+    sha256 = "sha256-gEoy7pwZxlCIPTQZVPSo5TIdmSliSSePunXO3hD3Ryo=";
-   };
- 
--  cargoSha256 = "sha256-Z+qOID2/GRJTzAEWlUUTv6LAKLALu2Vn1umvrAgem00=";
-+  cargoSha256 = "sha256-4XvVisRLSHw4jz+nUndWzS1IK2tnzmxdcgqNHHOvkQg=";
- 
-   postPatch = ''
-     rm .cargo/config.toml;
+Since `profile_path` always looks at a sub-path of the system closure and calls `os.path.realpath`, this ensures the paths we use always face the exact content we want for systemd-boot, and not a link to them. This solves various issues with https://github.com/serokell/deploy-rs and anything else that may put certain paths behind symlinks.
+
+For when we don't want a specific sub-path, we instead look for the parent of a specific sub-path, by still using `profile_path()` but wrapping it with `os.path.dirname()`
+
+Fully resolves https://github.com/serokell/deploy-rs/issues/31 (currently partially hacked around by [nuking `default` out of the file](https://github.com/serokell/deploy-rs/blob/master/flake.nix#L102-L104))
+
+Likely resolves https://github.com/serokell/deploy-rs/issues/185 as long as using systemd-boot (others haven't been yet been tested).
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209829
+base-commit: 99068e4aec76e295dac9e9174f0597ab52b47479
