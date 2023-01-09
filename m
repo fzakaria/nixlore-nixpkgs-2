@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Init JoyShockMapper at v3.4.0
-Date: Mon, 09 Jan 2023 02:43:31 +0000
-Message-ID: <209810.c1375039594@nixpkgs.nixlore.dev>
-In-Reply-To: <209810@nixpkgs.nixlore.dev>
-References: <209810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] dotnet-sdk_7.0: 7.0.100 -> 7.0.101
+Date: Mon, 09 Jan 2023 02:51:20 +0000
+Message-ID: <209812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209810#issuecomment-1375039594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209812
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-22.11`, triggered by a label in #206768.
 
-https://discourse.nixos.org/t/help-packaging-joyshockmapper-cmake/24541/1
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209812
+base-commit: 6713011f9e92d51e9477c443ec4d0c253f0b7154
