@@ -1,124 +1,41 @@
-From: "maralorn" <mail@maralorn.de>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/../haskell/mark-broken: Insert eval info in commit msg
-Date: Mon, 09 Jan 2023 23:38:56 +0000
-Message-ID: <209970.patch.a8fa46a964af@nixpkgs.nixlore.dev>
-In-Reply-To: <209970@nixpkgs.nixlore.dev>
-References: <209970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk: Don't open-code python.sitePackages
+Date: Mon, 09 Jan 2023 23:39:15 +0000
+Message-ID: <209971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209970/commits/a8fa46a964af409c0bad72dd87d9777d07ca22b1
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209971
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/haskell/hydra-report.hs | 45 ++++++++++++---------
- maintainers/scripts/haskell/mark-broken.sh  |  5 ++-
- 2 files changed, 29 insertions(+), 21 deletions(-)
+###### Description of changes
 
-diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-index f5e8da1b3f4d..f86f0fbc6a2d 100755
---- a/maintainers/scripts/haskell/hydra-report.hs
-+++ b/maintainers/scripts/haskell/hydra-report.hs
-@@ -112,7 +112,8 @@ main = do
-       ["get-report"] -> getBuildReports
-       ["ping-maintainers"] -> printMaintainerPing
-       ["mark-broken-list"] -> printMarkBrokenList
--      _ -> putStrLn "Usage: get-report | ping-maintainers | mark-broken-list"
-+      ["eval-info"] -> printEvalInfo
-+      _ -> putStrLn "Usage: get-report | ping-maintainers | mark-broken-list | eval-info"
- 
- reportFileName :: IO FilePath
- reportFileName = getXdgDirectory XdgCache "haskell-updates-build-report.json"
-@@ -396,12 +397,22 @@ jobTotals (summaryBuilds -> Table mapping) = getSum <$> Table (Map.foldMapWithKe
- details :: Text -> [Text] -> [Text]
- details summary content = ["<details><summary>" <> summary <> " </summary>", ""] <> content <> ["</details>", ""]
- 
-+evalLine :: Eval -> UTCTime -> Text
-+evalLine Eval{id, jobsetevalinputs = JobsetEvalInputs{nixpkgs = Nixpkgs{revision}}} fetchTime =
-+  "*evaluation ["
-+   <> showT id
-+   <> "](https://hydra.nixos.org/eval/"
-+   <> showT id
-+   <> ") of nixpkgs commit ["
-+   <> Text.take 7 revision
-+   <> "](https://github.com/NixOS/nixpkgs/commits/"
-+   <> revision
-+   <> ") as of "
-+   <> Text.pack (formatTime defaultTimeLocale "%Y-%m-%d %H:%M UTC" fetchTime)
-+   <> "*"
-+
- printBuildSummary :: Eval -> UTCTime -> StatusSummary -> [(Text, Int)] -> Text
--printBuildSummary
--   Eval{id, jobsetevalinputs = JobsetEvalInputs{nixpkgs = Nixpkgs{revision}}}
--   fetchTime
--   summary
--   topBrokenRdeps =
-+printBuildSummary eval@Eval{id} fetchTime summary topBrokenRdeps =
-       Text.unlines $
-          headline <> [""] <> tldr <> (("  * "<>) <$> (errors <> warnings)) <> [""]
-             <> totals
-@@ -416,25 +427,14 @@ printBuildSummary
-             <> footer
-      where
-       footer = ["*Report generated with [maintainers/scripts/haskell/hydra-report.hs](https://github.com/NixOS/nixpkgs/blob/haskell-updates/maintainers/scripts/haskell/hydra-report.hs)*"]
-+      headline =
-+        [ "### [haskell-updates build report from hydra](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates)"
-+        , evalLine eval fetchTime ]
-       totals =
-          [ "#### Build summary"
-          , ""
-          ]
-             <> printTable "Platform" (\x -> makeSearchLink id (platform x <> " " <> platformIcon x) ("." <> platform x)) (\x -> showT x <> " " <> icon x) showT numSummary
--      headline =
--         [ "### [haskell-updates build report from hydra](https://hydra.nixos.org/jobset/nixpkgs/haskell-updates)"
--         , "*evaluation ["
--            <> showT id
--            <> "](https://hydra.nixos.org/eval/"
--            <> showT id
--            <> ") of nixpkgs commit ["
--            <> Text.take 7 revision
--            <> "](https://github.com/NixOS/nixpkgs/commits/"
--            <> revision
--            <> ") as of "
--            <> Text.pack (formatTime defaultTimeLocale "%Y-%m-%d %H:%M UTC" fetchTime)
--            <> "*"
--         ]
-       brokenLine (name, rdeps) = "[" <> name <> "](https://packdeps.haskellers.com/reverse/" <> name <> ") :arrow_heading_up: " <> Text.pack (show rdeps) <> "  "
-       numSummary = statusToNumSummary summary
-       jobsByState predicate = Map.filter (predicate . worstState) summary
-@@ -469,6 +469,11 @@ printBuildSummary
-       maintainedJob = Map.lookup "maintained" summary
-       mergeableJob = Map.lookup "mergeable" summary
- 
-+printEvalInfo :: IO ()
-+printEvalInfo = do
-+   (eval, fetchTime, _) <- readBuildReports
-+   putStrLn (Text.unpack $ evalLine eval fetchTime)
-+
- printMaintainerPing :: IO ()
- printMaintainerPing = do
-    (maintainerMap, (reverseDependencyMap, topBrokenRdeps)) <- concurrently getMaintainerMap do
-diff --git a/maintainers/scripts/haskell/mark-broken.sh b/maintainers/scripts/haskell/mark-broken.sh
-index 97dd5be8aaa6..2111ef52bc05 100755
---- a/maintainers/scripts/haskell/mark-broken.sh
-+++ b/maintainers/scripts/haskell/mark-broken.sh
-@@ -34,6 +34,7 @@ clear="env -u HOME -u NIXPKGS_CONFIG"
- $clear maintainers/scripts/haskell/regenerate-hackage-packages.sh
- $clear maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh
- $clear maintainers/scripts/haskell/regenerate-hackage-packages.sh
-+evalline=$(maintainers/scripts/haskell/hydra-report.hs eval-info)
- 
- if [[ "${1:-}" == "--do-commit" ]]; then
- git add $broken_config
-@@ -42,6 +43,8 @@ git add pkgs/development/haskell-modules/hackage-packages.nix
- git commit -F - << EOF
- haskellPackages: mark builds failing on hydra as broken
- 
--This commit has been generated by maintainers/scripts/haskell/mark-broken.sh
-+This commit has been generated by maintainers/scripts/haskell/mark-broken.sh based on
-+$evalline
-+from the haskell-updates jobset on hydra under https://hydra.nixos.org/jobset/nixpkgs/haskell-updates
- EOF
- fi
+As suggested by @SuperSandro2000 in #208522.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209971
+base-commit: 9ad7623ebe76c952ee283ec83690bb22ca7cb625
