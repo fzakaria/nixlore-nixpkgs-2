@@ -1,15 +1,15 @@
-From: "barryfm" <barryfm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix/dictd python3 update
-Date: Mon, 09 Jan 2023 22:55:03 +0000
-Message-ID: <209961.c1376448252@nixpkgs.nixlore.dev>
-In-Reply-To: <209961@nixpkgs.nixlore.dev>
-References: <209961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-index: unstable-2022-03-07 -> unstable-2023-01-03
+Date: Mon, 09 Jan 2023 22:57:04 +0000
+Message-ID: <209879.merged.1673305024@nixpkgs.nixlore.dev>
+In-Reply-To: <209879@nixpkgs.nixlore.dev>
+References: <209879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209961#issuecomment-1376448252
-X-GitHub-Login: barryfm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209879
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I layered my changes on top of the dictdDBs.wordnet change by Lucias Hoffman
+Merged into master as 7f00471275bd4ab27781adb62cd36141f8aefbd4.
