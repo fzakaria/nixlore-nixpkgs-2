@@ -1,47 +1,77 @@
-From: "notgne2" <notgne2@users.noreply.github.com>
+From: "notgne2" <gen2@gen2.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-boot: always use profile_path() for system closure paths
-Date: Mon, 09 Jan 2023 05:19:08 +0000
-Message-ID: <209829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-boot: always use profile_path() for system closure paths
+Date: Mon, 09 Jan 2023 05:19:09 +0000
+Message-ID: <209829.patch.ca9f0682fdba@nixpkgs.nixlore.dev>
+In-Reply-To: <209829@nixpkgs.nixlore.dev>
+References: <209829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209829/commits/ca9f0682fdbaf70454be9c1dd51250a0065233bd
 X-GitHub-Login: notgne2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Since `profile_path` always looks at a sub-path of the system closure and calls `os.path.realpath`, this ensures the paths we use always face the exact content we want for systemd-boot, and not a link to them. This solves various issues with https://github.com/serokell/deploy-rs and anything else that may put certain paths behind symlinks.
-
-For when we don't want a specific sub-path, we instead look for the parent of a specific sub-path, by still using `profile_path()` but wrapping it with `os.path.dirname()`
-
-Fully resolves https://github.com/serokell/deploy-rs/issues/31 (currently partially hacked around by [nuking `default` out of the file](https://github.com/serokell/deploy-rs/blob/master/flake.nix#L102-L104))
-
-Likely resolves https://github.com/serokell/deploy-rs/issues/185 as long as using systemd-boot (others haven't been yet been tested).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209829
-base-commit: 99068e4aec76e295dac9e9174f0597ab52b47479
+ .../loader/systemd-boot/systemd-boot-builder.py | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 3e3683211f1e..c92451997203 100755
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -85,18 +85,18 @@ def copy_from_profile(profile: Optional[str], generation: int, specialisation: O
+     return efi_file_path
+ 
+ 
+-def describe_generation(generation_dir: str) -> str:
++def describe_generation(profile: Optional[str], generation: int, specialisation: Optional[str]) -> str:
+     try:
+-        with open("%s/nixos-version" % generation_dir) as f:
++        with open(profile_path(profile, generation, specialisation, "nixos-version")) as f:
+             nixos_version = f.read()
+     except IOError:
+         nixos_version = "Unknown"
+ 
+-    kernel_dir = os.path.dirname(os.path.realpath("%s/kernel" % generation_dir))
++    kernel_dir = os.path.dirname(profile_path(profile, generation, specialisation, "kernel"))
+     module_dir = glob.glob("%s/lib/modules/*" % kernel_dir)[0]
+     kernel_version = os.path.basename(module_dir)
+ 
+-    build_time = int(os.path.getctime(generation_dir))
++    build_time = int(os.path.getctime(system_dir(profile, generation, specialisation)))
+     build_date = datetime.datetime.fromtimestamp(build_time).strftime('%F')
+ 
+     description = "@distroName@ {}, Linux Kernel {}, Built on {}".format(
+@@ -131,11 +131,10 @@ def write_entry(profile: Optional[str], generation: int, specialisation: Optiona
+                   "or renamed a file in `boot.initrd.secrets`", file=sys.stderr)
+     entry_file = "@efiSysMountPoint@/loader/entries/%s" % (
+         generation_conf_filename(profile, generation, specialisation))
+-    generation_dir = os.readlink(system_dir(profile, generation, specialisation))
+     tmp_path = "%s.tmp" % (entry_file)
+-    kernel_params = "init=%s/init " % generation_dir
++    kernel_params = "init=%s " % profile_path(profile, generation, specialisation, "init")
+ 
+-    with open("%s/kernel-params" % (generation_dir)) as params_file:
++    with open(profile_path(profile, generation, specialisation, "kernel-params")) as params_file:
+         kernel_params = kernel_params + params_file.read()
+     with open(tmp_path, 'w') as f:
+         f.write(BOOT_ENTRY.format(title=title,
+@@ -143,7 +142,7 @@ def write_entry(profile: Optional[str], generation: int, specialisation: Optiona
+                     kernel=kernel,
+                     initrd=initrd,
+                     kernel_params=kernel_params,
+-                    description=describe_generation(generation_dir)))
++                    description=describe_generation(profile, generation, specialisation)))
+         if machine_id is not None:
+             f.write("machine-id %s\n" % machine_id)
+     os.rename(tmp_path, entry_file)
+@@ -296,7 +295,7 @@ def main() -> None:
+     remove_old_entries(gens)
+     for gen in gens:
+         try:
+-            is_default = os.readlink(system_dir(*gen)) == args.default_config
++            is_default = os.path.dirname(profile_path(*gen, "init")) == args.default_config
+             write_entry(*gen, machine_id, current=is_default)
+             for specialisation in get_specialisations(*gen):
+                 write_entry(*specialisation, machine_id, current=is_default)
