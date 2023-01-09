@@ -1,25 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ChengduLittleA" <ChengduLittleA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: get rid of `with lib;` and friends
-Date: Mon, 09 Jan 2023 00:27:29 +0000
-Message-ID: <209325.rc1064227702@nixpkgs.nixlore.dev>
-In-Reply-To: <209325.rc1064223409@nixpkgs.nixlore.dev>
-References: <209325@nixpkgs.nixlore.dev> <209325.rc1064223409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ourpaint: init at 0.1
+Date: Mon, 09 Jan 2023 02:43:19 +0000
+Message-ID: <209448.c1375039545@nixpkgs.nixlore.dev>
+In-Reply-To: <209448@nixpkgs.nixlore.dev>
+References: <209448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209325#discussion_r1064227702
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209448#issuecomment-1375039545
+X-GitHub-Login: ChengduLittleA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-> @@ -1,8 +1,9 @@
->  { config, lib, pkgs, ... }:
->  
-> -with lib;
-> -
->  let
-> +  inherit (lib)
-> +    literalExpression mdDoc mkIf mkMerge mkOption mkRenamedOptionModule types;
-
-At this first moment I am more interested in make the expressions compile. More cosmetic modifications can be done later.
+@fgaz I developed the backend on windows but now I don't have a windows machine, so I didn't port most of the functionalities back. If I were to do so it should run on windows as well. So for now just linux.
