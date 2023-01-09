@@ -1,41 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pyswitchbee: 1.7.3 -> 1.7.18
-Date: Mon, 09 Jan 2023 17:35:44 +0000
-Message-ID: <209912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pyswitchbee: 1.7.3 -> 1.7.18
+Date: Mon, 09 Jan 2023 17:35:45 +0000
+Message-ID: <209912.patch.ac042c6545d2@nixpkgs.nixlore.dev>
+In-Reply-To: <209912@nixpkgs.nixlore.dev>
+References: <209912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209912/commits/ac042c6545d233711c157e13aca7537b45197ed5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jafar-atili/pySwitchbee/releases/tag/1.7.18
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209912
-base-commit: b3a1a8050f59bd94dc00685593014b2108cb842d
+ .../python-modules/pyswitchbee/default.nix           | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyswitchbee/default.nix b/pkgs/development/python-modules/pyswitchbee/default.nix
+index 47614cffdfdb..4ee6f81ac31f 100644
+--- a/pkgs/development/python-modules/pyswitchbee/default.nix
++++ b/pkgs/development/python-modules/pyswitchbee/default.nix
+@@ -4,11 +4,12 @@
+ , fetchFromGitHub
+ , setuptools
+ , pythonOlder
++, packaging
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyswitchbee";
+-  version = "1.7.3";
++  version = "1.7.18";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -17,21 +18,16 @@ buildPythonPackage rec {
+     owner = "jafar-atili";
+     repo = "pySwitchbee";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-M3sxxBp4IoqZLX9Lyw35Z0zkV6fDT7AkeDOcdPN5k7w=";
++    hash = "sha256-LQjtePFSMvZdAGH6f8CveaE7ASm/x9GuFj9s3TipYHQ=";
+   };
+ 
+-  postPatch = ''
+-    # https://github.com/jafar-atili/pySwitchbee/pull/2
+-    substituteInPlace pyproject.toml \
+-      --replace '"asyncio",' ""
+-  '';
+-
+   nativeBuildInputs = [
+     setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    packaging
+   ];
+ 
+   # Module doesn't have tests
