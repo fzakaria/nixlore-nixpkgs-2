@@ -1,17 +1,15 @@
-From: "keegandahm" <keegandahm@users.noreply.github.com>
+From: "criena" <criena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed protobuf override
-Date: Mon, 09 Jan 2023 19:43:44 +0000
-Message-ID: <209396.c1376186343@nixpkgs.nixlore.dev>
-In-Reply-To: <209396@nixpkgs.nixlore.dev>
-References: <209396@nixpkgs.nixlore.dev>
+Subject: Re: sanic (python package) fails to install since 22.11
+Date: Mon, 09 Jan 2023 19:49:12 +0000
+Message-ID: <209183.c1376192757@nixpkgs.nixlore.dev>
+In-Reply-To: <209183@nixpkgs.nixlore.dev>
+References: <209183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209396#issuecomment-1376186343
-X-GitHub-Login: keegandahm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209183#issuecomment-1376192757
+X-GitHub-Login: criena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello wave I'd suggest to change the order of operands for `//`
-
-I thought the maintainer might prefer to force each 3.xx.nix to only build a specific version, but I've swapped the operand order. Thanks
+Problem fixed. System successfully upgraded to 22.11 today.
