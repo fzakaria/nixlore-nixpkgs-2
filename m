@@ -1,33 +1,34 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] make-bootstrap-tools.nix: ship libisl.so
-Date: Mon, 09 Jan 2023 12:14:16 +0000
-Message-ID: <209870.patch.c6bd37a69160@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] make-bootstrap-tools.nix: cp libgcc_s without -d
+Date: Mon, 09 Jan 2023 12:14:17 +0000
+Message-ID: <209870.patch.86ca0faff759@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/c6bd37a69160e7e436d9b8fba1ff12d0678ccf1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/86ca0faff759bb28901079e643c55c3f6a4ea47d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that we've dropped the
-gcc-links-statically-to-lib{isl,mpfr,mpc,gmp} hack, our gcc needs
-libisl.so.  Let's add it to the bootstrap-files.
+We do not want to preserve the symlinks from libgcc_s, since they
+point to another outpath.  We want to copy from that outpath rather
+than link to it.
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/stdenv/linux/make-bootstrap-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 3aa7f6a3df53..886465c10bb3 100644
+index 886465c10bb3..107e4c43a9fa 100644
 --- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
 +++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -149,6 +149,7 @@ in with pkgs; rec {
-         rm -rf $out/include/c++/*/ext/parallel
- 
-         cp -d ${gmpxx.out}/lib/libgmp*.so* $out/lib
-+        cp -d ${isl.out}/lib/libisl*.so* $out/lib
-         cp -d ${mpfr.out}/lib/libmpfr*.so* $out/lib
-         cp -d ${libmpc.out}/lib/libmpc*.so* $out/lib
-         cp -d ${zlib.out}/lib/libz.so* $out/lib
+@@ -127,7 +127,7 @@ in with pkgs; rec {
+         cp -d ${bootGCC.out}/bin/gcc $out/bin
+         cp -d ${bootGCC.out}/bin/cpp $out/bin
+         cp -d ${bootGCC.out}/bin/g++ $out/bin
+-        cp -d ${bootGCC.lib}/lib/libgcc_s.so* $out/lib
++        cp    ${bootGCC.lib}/lib/libgcc_s.so* $out/lib
+         cp -d ${bootGCC.lib}/lib/libstdc++.so* $out/lib
+         cp -d ${bootGCC.out}/lib/libssp.a* $out/lib
+         cp -d ${bootGCC.out}/lib/libssp_nonshared.a $out/lib
