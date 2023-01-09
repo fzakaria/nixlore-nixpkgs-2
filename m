@@ -1,22 +1,19 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: add xdg-utils build dependency
-Date: Mon, 09 Jan 2023 02:50:53 +0000
-Message-ID: <205543.rc1064254027@nixpkgs.nixlore.dev>
-In-Reply-To: <205543.rc1064130176@nixpkgs.nixlore.dev>
-References: <205543@nixpkgs.nixlore.dev> <205543.rc1064130176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authy: 2.2.1 -> 2.2.2
+Date: Mon, 09 Jan 2023 07:19:45 +0000
+Message-ID: <205481.c1375198555@nixpkgs.nixlore.dev>
+In-Reply-To: <205481@nixpkgs.nixlore.dev>
+References: <205481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205543#discussion_r1064254027
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205481#issuecomment-1375198555
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
-> @@ -15,6 +15,8 @@
->  , zlib
->  , vpnc-scripts
->  , PCSC
-> +, useDefaultExternalBrowser ? lib.versionAtLeast version "9.00"
+Result of `nixpkgs-review pr 205481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@prusnak made and tested the change.
+  1 package built:
+
+- authy
