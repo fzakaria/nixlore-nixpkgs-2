@@ -1,17 +1,17 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authy: 2.2.1 -> 2.2.2
-Date: Mon, 09 Jan 2023 07:20:08 +0000
-Message-ID: <205481.r1240020277@nixpkgs.nixlore.dev>
-In-Reply-To: <205481@nixpkgs.nixlore.dev>
-References: <205481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: add xdg-utils build dependency
+Date: Mon, 09 Jan 2023 09:02:10 +0000
+Message-ID: <205543.r1240126802@nixpkgs.nixlore.dev>
+In-Reply-To: <205543@nixpkgs.nixlore.dev>
+References: <205543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205481#pullrequestreview-1240020277
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205543#pullrequestreview-1240126802
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iAmMrinal0 <iAmMrinal0@users.noreply.github.com>
+Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
