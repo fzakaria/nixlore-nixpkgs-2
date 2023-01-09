@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] phpExtensions.datadog_trace: 0.70.0 -> 0.82.0
-Date: Mon, 09 Jan 2023 08:06:22 +0000
-Message-ID: <209838.r1240061120@nixpkgs.nixlore.dev>
-In-Reply-To: <209838@nixpkgs.nixlore.dev>
-References: <209838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-22.11] php interpreter: bumps
+Date: Mon, 09 Jan 2023 08:06:28 +0000
+Message-ID: <209840.r1240061221@nixpkgs.nixlore.dev>
+In-Reply-To: <209840@nixpkgs.nixlore.dev>
+References: <209840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209838#pullrequestreview-1240061120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209840#pullrequestreview-1240061221
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
