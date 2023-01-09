@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyunifiprotect: 4.6.0 -> 4.6.1
-Date: Mon, 09 Jan 2023 17:25:55 +0000
-Message-ID: <209909.patch.9b6eebdbc053@nixpkgs.nixlore.dev>
-In-Reply-To: <209909@nixpkgs.nixlore.dev>
-References: <209909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.reolink-aio: 0.1.3 -> 0.2.1
+Date: Mon, 09 Jan 2023 17:26:57 +0000
+Message-ID: <209908.c1375990435@nixpkgs.nixlore.dev>
+In-Reply-To: <209908@nixpkgs.nixlore.dev>
+References: <209908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209909/commits/9b6eebdbc053fe46e488895460564dd3d39553a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209908#issuecomment-1375990435
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/briis/pyunifiprotect/compare/refs/tags/v4.6.0...v4.6.1
+Result of `nixpkgs-review pr 209908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/AngellusMortis/pyunifiprotect/releases/tag/v4.6.1
----
- pkgs/development/python-modules/pyunifiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages built:
 
-diff --git a/pkgs/development/python-modules/pyunifiprotect/default.nix b/pkgs/development/python-modules/pyunifiprotect/default.nix
-index e4fbf8ff3f14..829833eb94e2 100644
---- a/pkgs/development/python-modules/pyunifiprotect/default.nix
-+++ b/pkgs/development/python-modules/pyunifiprotect/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyunifiprotect";
--  version = "4.6.0";
-+  version = "4.6.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "briis";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-D7XIq9uwb3SaVa6NW4jDFeK73zsf51EG+5EkqgGlxCo=";
-+    hash = "sha256-5xHU4WC7HPDEJsfCX4bVsK3p6SWZ/fHH7APbFtDGC40=";
-   };
- 
-   postPatch = ''
+- home-assistant-component-tests.reolink
+- python310Packages.reolink-aio
+- python39Packages.reolink-aio
