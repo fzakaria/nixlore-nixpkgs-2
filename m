@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Grace Dinh" <git@contact.dinh.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] eternal-terminal: unmark broken on darwin
-Date: Mon, 09 Jan 2023 00:02:02 +0000
-Message-ID: <209779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eternal-terminal: mark unbroken on darwin
+Date: Mon, 09 Jan 2023 00:02:03 +0000
+Message-ID: <209779.patch.94e26f1f0911@nixpkgs.nixlore.dev>
+In-Reply-To: <209779@nixpkgs.nixlore.dev>
+References: <209779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209779/commits/94e26f1f0911c49dfde9747b48cd191a228809d8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #208833.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5e8a6a43464c8d876935f7620103c0779a842d27)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209779
-base-commit: 7f8b4595a7e5dfd4cc871e769209f3a85bdee30a
+ pkgs/tools/networking/eternal-terminal/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+index 96315e305ad5..900d54dc745c 100644
+--- a/pkgs/tools/networking/eternal-terminal/default.nix
++++ b/pkgs/tools/networking/eternal-terminal/default.nix
+@@ -50,7 +50,6 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Remote shell that automatically reconnects without interrupting the session";
+     homepage = "https://eternalterminal.dev/";
+     license = licenses.asl20;
