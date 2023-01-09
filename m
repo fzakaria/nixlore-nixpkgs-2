@@ -1,31 +1,45 @@
 From: "Tobias Bora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] mlt: fix bug when qt is not enabled
-Date: Mon, 09 Jan 2023 20:57:27 +0000
-Message-ID: <209941.patch.f8e3db9df1bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] kdenlive: make glaxnimate non-optional
+Date: Mon, 09 Jan 2023 20:57:28 +0000
+Message-ID: <209941.patch.d27c900cb723@nixpkgs.nixlore.dev>
 In-Reply-To: <209941@nixpkgs.nixlore.dev>
 References: <209941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941/commits/f8e3db9df1bb89c61c89e0d0c5833bd9390b6118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941/commits/d27c900cb723f4c6f03941c7c0b33a92e6411032
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mlt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/kde/kdenlive/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-index 89187f58b594..b1e6b93395bc 100644
---- a/pkgs/development/libraries/mlt/default.nix
-+++ b/pkgs/development/libraries/mlt/default.nix
-@@ -114,7 +114,7 @@ stdenv.mkDerivation rec {
-     "-DSWIG_PYTHON=ON"
-   ] ++ lib.optionals (qt != null) [
-     "-DMOD_QT${lib.versions.major qt.qtbase.version}=ON"
--  ] ++ lib.optionals enableGlaxnimate [
-+  ] ++ lib.optionals (qt != null && enableGlaxnimate) [
-     "-DMOD_GLAXNIMATE${if lib.versions.major qt.qtbase.version == "5" then "" else "_QT6"}=ON"
-   ];
+diff --git a/pkgs/applications/kde/kdenlive/default.nix b/pkgs/applications/kde/kdenlive/default.nix
+index caf0f1c6f55d..b6dbe3d99d8d 100644
+--- a/pkgs/applications/kde/kdenlive/default.nix
++++ b/pkgs/applications/kde/kdenlive/default.nix
+@@ -35,7 +35,6 @@
+ , kdeclarative
+ , wrapGAppsHook3
+ , glaxnimate
+-, enableGlaxnimate ? true
+ }:
  
+ let
+@@ -82,11 +81,12 @@ mkDerivation {
+     kpurpose
+     kdeclarative
+     wrapGAppsHook3
+-  ] ++ lib.optional enableGlaxnimate glaxnimate;
++    glaxnimate
++  ];
+   # Both MLT and FFMpeg paths must be set or Kdenlive will complain that it
+   # doesn't find them. See:
+   # https://github.com/NixOS/nixpkgs/issues/83885
+-  patches = [ ./dependency-paths.patch ] ++ lib.optional enableGlaxnimate ./dependency-paths-glaxnimate.patch;
++  patches = [ ./dependency-paths.patch ./dependency-paths-glaxnimate.patch ];
+ 
+   # Needed to replace @glaxnimate@ by its path
+   env = {
