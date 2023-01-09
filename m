@@ -1,36 +1,140 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] unpack-bootstrap-tools.sh: patchelf libgcc_s.so.1
-Date: Mon, 09 Jan 2023 12:14:19 +0000
-Message-ID: <209870.patch.fed2300bea5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] gcc: add common/checksum.nix
+Date: Mon, 09 Jan 2023 12:14:20 +0000
+Message-ID: <209870.patch.96588eb3de55@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/fed2300bea5e0451c6fe55535f0a8f471a5d8c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870/commits/96588eb3de55931e8b92a4f78f44342598f7ed5c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bootstrap-tools/scripts/unpack-bootstrap-tools.sh      | 7 +++++++
- 1 file changed, 7 insertions(+)
+This commit adds `gcc/common/checksum.nix`, which contains code
+common to both gcc11 and gcc12, implementing the `enableChecksum`
+feature.
 
-diff --git a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
-index 5b5677eef136..09bf25f52153 100644
---- a/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
-+++ b/pkgs/stdenv/linux/bootstrap-tools/scripts/unpack-bootstrap-tools.sh
-@@ -30,6 +30,13 @@ LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/mv $out/lib/libstdc++.* $LIBSTDCXX_
- # use a copy of patchelf.
- LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/bin/patchelf .
+When gcc's built-in bootstrap (`--enable-bootstrap`) is used, gcc
+compiles itself three times and compares a hash of the unlinked `.o`
+files from the second and third compilation.  The
+`enableChecksum=true` parameter performs the same comparison as part
+of the `postInstall` phase.
+
+Notably, `enableChecksum=true` can be used with `enableBootstrap=false`.
+
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+---
+ pkgs/development/compilers/gcc/11/default.nix |  3 ++
+ pkgs/development/compilers/gcc/12/default.nix |  4 ++
+ .../compilers/gcc/common/checksum.nix         | 39 +++++++++++++++++++
+ pkgs/stdenv/linux/default.nix                 |  2 -
+ 4 files changed, 46 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/compilers/gcc/common/checksum.nix
+
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index b003a1c30fd9..323e68e8691a 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -28,6 +28,8 @@
+ , buildPackages
+ , libxcrypt
+ , disableGdbPlugin ? !enablePlugin
++, nukeReferences
++, callPackage
+ }:
  
-+# Older versions of the bootstrap-files did not compile their
-+# patchelf with -static-libgcc, so we have to be very careful not to
-+# run patchelf on the same copy of libgcc_s that it links against.
-+LD_LIBRARY_PATH=$out/lib $LD_BINARY $out/bin/cp $out/lib/libgcc_s.so.1 .
-+LD_LIBRARY_PATH=.:$out/lib:$LIBSTDCXX_SO_DIR $LD_BINARY \
-+  ./patchelf --set-rpath $out/lib --force-rpath $out/lib/libgcc_s.so.1
+ # Make sure we get GNU sed.
+@@ -312,4 +314,5 @@ lib.pipe (stdenv.mkDerivation ({
+ ))
+ [
+   (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
++  (callPackage ../common/checksum.nix { inherit langC langCC; })
+ ]
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 5c622593c244..d782eedcbea8 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -29,6 +29,8 @@
+ , buildPackages
+ , libxcrypt
+ , disableGdbPlugin ? !enablePlugin
++, nukeReferences
++, callPackage
+ }:
+ 
+ # Make sure we get GNU sed.
+@@ -177,6 +179,7 @@ let majorVersion = "12";
+         mpfr
+         name
+         noSysDirs
++        nukeReferences
+         patchelf
+         perl
+         profiledCompiler
+@@ -347,5 +350,6 @@ lib.pipe (stdenv.mkDerivation ({
+ ))
+ [
+   (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
++  (callPackage ../common/checksum.nix { inherit langC langCC; })
+ ]
+ 
+diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
+new file mode 100644
+index 000000000000..5251f40105c6
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/common/checksum.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, nukeReferences
++, langC
++, langCC
++}:
 +
- for i in $out/bin/* $out/libexec/gcc/*/*/*; do
-     if [ -L "$i" ]; then continue; fi
-     if [ -z "${i##*/liblto*}" ]; then continue; fi
++let
++  enableChecksum = (with stdenv; buildPlatform == hostPlatform && hostPlatform == targetPlatform) && langC && langCC;
++in
++(pkg: pkg.overrideAttrs (previousAttrs: lib.optionalAttrs enableChecksum {
++  outputs = previousAttrs.outputs ++ lib.optionals enableChecksum [ "checksum" ];
++  # This is a separate phase because gcc assembles its phase scripts
++  # in bash instead of nix (we should fix that).
++  preFixupPhases = (previousAttrs.preFixupPhases or []) ++ [ "postInstallSaveChecksumPhase" ];
++  #
++  # gcc uses an auxiliary utility `genchecksum` to md5-hash (most of) its
++  # `.o` and `.a` files prior to linking (in case the linker is
++  # nondeterministic).  Since we want to compare across gccs built from two
++  # separate derivations, we wrap `genchecksum` with a `nuke-references`
++  # call.  We also stash copies of the inputs to `genchecksum` in
++  # `$checksum/inputs/` -- this is extremely helpful for debugging since
++  # it's hard to get Nix to not delete the $NIX_BUILD_TOP of a successful
++  # build.
++  #
++  postInstallSaveChecksumPhase = ''
++    mv gcc/build/genchecksum gcc/build/.genchecksum-wrapped
++    cat > gcc/build/genchecksum <<\EOF
++    #!${runtimeShell}
++    ${nukeReferences}/bin/nuke-refs $@
++    for INPUT in "$@"; do install -Dt $INPUT $checksum/inputs/; done
++    exec build/.genchecksum-wrapped $@
++    EOF
++    chmod +x gcc/build/genchecksum
++    rm gcc/*-checksum.*
++    make -C gcc cc1-checksum.o cc1plus-checksum.o
++    install -Dt $checksum/checksums/ gcc/cc*-checksum.o
++  '';
++}))
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 20aa670ba947..181936de5ded 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -331,8 +331,6 @@ in
+         gmp      = prev.gmp.override { cxx = false; };
+         gcc-unwrapped =
+           (prev.gcc-unwrapped.override (commonGccOverrides // {
+-            enablePlugins = false;
+-
+             # The most logical name for this package would be something like
+             # "gcc-stage1".  Unfortunately "stage" is already reserved for the
+             # layers of stdenv, so using "stage" in the name of this package
