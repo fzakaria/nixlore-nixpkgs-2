@@ -1,42 +1,77 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/12]_ocamlPackages.dns:_6.3.0_=E2=86=92_6.4.1?=
-Date: Mon, 09 Jan 2023 09:39:40 +0000
-Message-ID: <209853@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] ocamlPackages.letsencrypt: use dune 3
+Date: Mon, 09 Jan 2023 09:39:41 +0000
+Message-ID: <209853.patch.e86556ae7afc@nixpkgs.nixlore.dev>
+In-Reply-To: <209853@nixpkgs.nixlore.dev>
+References: <209853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209853/commits/e86556ae7afcc28fa6dd618b97bbc71639cbaef1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/mirage/ocaml-dns/blob/v6.4.1/CHANGES.md#v641-2022-12-02
-https://github.com/roburio/happy-eyeballs/blob/v0.4.0/CHANGES.md#v040-2022-12-02
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209853
-base-commit: d544b50ed3a98bb77288fbe227c5e1f66394f756
+ pkgs/development/ocaml-modules/letsencrypt/app.nix     | 4 ++--
+ pkgs/development/ocaml-modules/letsencrypt/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/letsencrypt/dns.nix     | 4 ++--
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/app.nix b/pkgs/development/ocaml-modules/letsencrypt/app.nix
+index 1f6cc6e2b103..b2d8b3c22073 100644
+--- a/pkgs/development/ocaml-modules/letsencrypt/app.nix
++++ b/pkgs/development/ocaml-modules/letsencrypt/app.nix
+@@ -17,12 +17,12 @@
+ 
+ buildDunePackage {
+   pname = "letsencrypt-app";
++  duneVersion = "3";
++  minimalOCamlVersion = "4.08";
+ 
+   inherit (letsencrypt)
+     src
+     version
+-    useDune2
+-    minimumOCamlVersion
+     ;
+ 
+   buildInputs = [
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/default.nix b/pkgs/development/ocaml-modules/letsencrypt/default.nix
+index a0646517b1bc..13875147a4e5 100644
+--- a/pkgs/development/ocaml-modules/letsencrypt/default.nix
++++ b/pkgs/development/ocaml-modules/letsencrypt/default.nix
+@@ -25,11 +25,11 @@ buildDunePackage rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/mmaker/ocaml-letsencrypt/releases/download/v${version}/letsencrypt-v${version}.tbz";
+-    sha256 = "f90875f5c9bdcab4c8be5ec7ebe9ea763030fa708e02857300996bb16e7c2070";
++    hash = "sha256-+Qh19cm9yrTIvl7H6+nqdjAw+nCOAoVzAJlrsW58IHA=";
+   };
+ 
+-  minimumOCamlVersion = "4.08";
+-  useDune2 = true;
++  minimalOCamlVersion = "4.08";
++  duneVersion = "3";
+ 
+   buildInputs = [
+     fmt
+diff --git a/pkgs/development/ocaml-modules/letsencrypt/dns.nix b/pkgs/development/ocaml-modules/letsencrypt/dns.nix
+index 99058f48d069..6465c8c72202 100644
+--- a/pkgs/development/ocaml-modules/letsencrypt/dns.nix
++++ b/pkgs/development/ocaml-modules/letsencrypt/dns.nix
+@@ -11,12 +11,12 @@
+ 
+ buildDunePackage {
+   pname = "letsencrypt-dns";
++  duneVersion = "3";
++  minimalOCamlVersion = "4.08";
+ 
+   inherit (letsencrypt)
+     version
+     src
+-    useDune2
+-    minimumOCamlVersion
+     ;
+ 
+   propagatedBuildInputs = [
