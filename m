@@ -1,34 +1,15 @@
-From: "Philipp Riederer" <philipp@riederer.email>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: fix broken interpreter after recent update
-Date: Mon, 09 Jan 2023 08:10:11 +0000
-Message-ID: <209844.patch.35e24243c386@nixpkgs.nixlore.dev>
-In-Reply-To: <209844@nixpkgs.nixlore.dev>
-References: <209844@nixpkgs.nixlore.dev>
+Subject: Re: create-elm-app: error when trying to start development server
+Date: Mon, 09 Jan 2023 08:11:30 +0000
+Message-ID: <209668.c1375243702@nixpkgs.nixlore.dev>
+In-Reply-To: <209668@nixpkgs.nixlore.dev>
+References: <209668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209844/commits/35e24243c386a31c6693b51b55a9767f08e9c205
-X-GitHub-Login: toelke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209668#issuecomment-1375243702
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/version-management/gitkraken/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 196845bf52d7..2b6018dfe446 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -122,7 +122,9 @@ let
- 
-     postFixup = ''
-       pushd $out/share/${pname}
--      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" ${pname}
-+      for file in ${pname} chrome-sandbox chrome_crashpad_handler; do
-+        patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $file
-+      done
- 
-       for file in $(find . -type f \( -name \*.node -o -name ${pname} -o -name \*.so\* \) ); do
-         patchelf --set-rpath ${libPath}:$out/share/${pname} $file || true
+I just tried `npm install create-elm-app` and running the server produces the same error with NodeJS 18 & 16 (but works with 14). It looks like [it’s an upstream bug](https://github.com/halfzebra/create-elm-app/issues/604). Feel free to close this issue.
