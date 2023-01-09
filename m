@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: make the build reproducible
-Date: Mon, 09 Jan 2023 15:27:48 +0000
-Message-ID: <208103.c1375795329@nixpkgs.nixlore.dev>
-In-Reply-To: <208103@nixpkgs.nixlore.dev>
-References: <208103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtm: 0.9.8g -> 0.9.8l
+Date: Mon, 09 Jan 2023 15:29:11 +0000
+Message-ID: <208457.merged.1673278151@nixpkgs.nixlore.dev>
+In-Reply-To: <208457@nixpkgs.nixlore.dev>
+References: <208457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208103#issuecomment-1375795329
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208457
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commenting on here first, because there is an upstream PR that would make the patches obsolete (I think): https://github.com/neovim/neovim/pull/21586
-
-(unfortunately neovim master and 0.8.2 are different enough that it was tricky to create one patch that applies to both)
+Merged into master as da527909f106aa9b2eb0ed985c5048f41ad5b6f4.
