@@ -1,44 +1,54 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oh-my-posh: 12.26.2 -> 12.35.2
-Date: Mon, 09 Jan 2023 01:46:35 +0000
-Message-ID: <209799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oh-my-posh: 12.26.2 -> 12.35.2
+Date: Mon, 09 Jan 2023 01:46:36 +0000
+Message-ID: <209799.patch.d2b675a9cbf3@nixpkgs.nixlore.dev>
+In-Reply-To: <209799@nixpkgs.nixlore.dev>
+References: <209799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209799/commits/d2b675a9cbf3c9d5021d31cf8d7918017a29dd53
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 While validating this fix, it was noticed that the oh-my-posh binary
 became src. This had to be manually corrected.
 
 Closes #209783
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/209799
-base-commit: e68618ed4c73fe2566e69ef04034b958e66f69ff
+ pkgs/development/tools/oh-my-posh/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
+index 3094937a7e36..45abd9cd83b4 100644
+--- a/pkgs/development/tools/oh-my-posh/default.nix
++++ b/pkgs/development/tools/oh-my-posh/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "oh-my-posh";
+-  version = "12.26.2";
++  version = "12.35.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jandedobbeleer";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WznHvGNpb2iGz+jZFtphkxsGeT0Y25CO5MMjmAl7GV0=";
++    hash = "sha256-6w8m7AuSEFhoYhjAJMXmwpsYuIMCvTiFKasUnBgYYCM=";
+   };
+ 
+-  vendorHash = "sha256-OrtKFkWXqVoXKmN6BT8YbCNjR1gRTT4gPNwmirn7fjU=";
++  vendorHash = "sha256-WiH4qu8DODEhAkxUm6VDcBwFyQO7kNjaiaWPDHCHj9E=";
+ 
+   sourceRoot = "source/src";
+ 
+@@ -36,6 +36,7 @@ buildGoModule rec {
+   ];
+ 
+   postInstall = ''
++    mv $out/bin/{src,oh-my-posh}
+     mkdir -p $out/share/oh-my-posh
+     cp -r ${src}/themes $out/share/oh-my-posh/
+     installShellCompletion --cmd oh-my-posh \
