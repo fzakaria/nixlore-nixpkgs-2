@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: deprecate toplevel {build,host,target}Platform
-Date: Mon, 09 Jan 2023 19:13:36 +0000
-Message-ID: <209816.rc1065017058@nixpkgs.nixlore.dev>
-In-Reply-To: <209816.rc1064960172@nixpkgs.nixlore.dev>
-References: <209816@nixpkgs.nixlore.dev> <209816.rc1064960172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
+Date: Mon, 09 Jan 2023 19:16:42 +0000
+Message-ID: <209769.c1376156489@nixpkgs.nixlore.dev>
+In-Reply-To: <209769@nixpkgs.nixlore.dev>
+References: <209769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209816#discussion_r1065017058
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#issuecomment-1376156489
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -452,7 +452,7 @@ self: super: {
->    #
->    # # Depends on itself for testing
->    # doctest-discover = addBuildTool super.doctest-discover
-> -  #   (if pkgs.buildPlatform != pkgs.hostPlatform
-> +  #   (if pkgs.buildPlatform != pkgs.stdenv.hostPlatform
-
-fixed
+Thank you @javier-lopez !
