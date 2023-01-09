@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/make-options-doc: link manpages
-Date: Mon, 09 Jan 2023 10:57:01 +0000
-Message-ID: <208762.merged.1673261821@nixpkgs.nixlore.dev>
-In-Reply-To: <208762@nixpkgs.nixlore.dev>
-References: <208762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudlog: init at 2.3
+Date: Mon, 09 Jan 2023 11:45:10 +0000
+Message-ID: <208712.c1375504927@nixpkgs.nixlore.dev>
+In-Reply-To: <208712@nixpkgs.nixlore.dev>
+References: <208712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208762
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712#issuecomment-1375504927
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bff4bb554028cbf083bc0d1e0a6a251653e5056d.
+> > Secrets are passed through the store.
+> 
+> Yes, that happens when using the `password` option. There is also `passwordFile` which can be used with secret managers like sops-nix, agenix, or krops.
+
+Ah, I see – it’s evaluated at run‐time. I’d suggest to remove the `password` option altogether. I know that a lot of older modules still do this, but I don’t think it makes sense to support something that is inherently insecure.
