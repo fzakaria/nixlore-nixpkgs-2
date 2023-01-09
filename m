@@ -1,18 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MRAN retirement
-Date: Mon, 09 Jan 2023 12:23:44 +0000
-Message-ID: <209871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colloid-icon-theme: 2022-10-26 -> 2023-01-08
+Date: Mon, 09 Jan 2023 12:26:02 +0000
+Message-ID: <209845.merged.1673267162@nixpkgs.nixlore.dev>
+In-Reply-To: <209845@nixpkgs.nixlore.dev>
+References: <209845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209871
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209845
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`generate-r-packages.R` relies on MRAN mirror, which [is about to retire](https://techcommunity.microsoft.com/t5/azure-sql-blog/microsoft-r-application-network-retirement/ba-p/3707161) at the end of this month. Could we switch to another mirror such as CRAN/posit package manager?
-
-@jbedo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/209871
+Merged into master as ef283f64482f90ec0a354eb00e5951967817dca1.
