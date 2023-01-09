@@ -1,13 +1,13 @@
-From: "puetzk" <puetzk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] borgbackup: 1.2.2 -> 1.2.3
-Date: Mon, 09 Jan 2023 02:53:28 +0000
-Message-ID: <207631.rc1064254606@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 03:39:18 +0000
+Message-ID: <207631.rc1064266066@nixpkgs.nixlore.dev>
 In-Reply-To: <207631.rc1063084143@nixpkgs.nixlore.dev>
 References: <207631@nixpkgs.nixlore.dev> <207631.rc1063084143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631#discussion_r1064254606
-X-GitHub-Login: puetzk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207631#discussion_r1064266066
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      revert = true;
 > +    })
 
-/run is a tmpfs, so, by process of elimination - you are probably using a kernel with different transparent hugepage settings: https://www.kernel.org/doc/html/v5.9/admin-guide/mm/transhuge.html#hugepages-in-tmpfs-shmem, as tmpfs uses the memory page size for st_blksize. Which would be one of the few things nix hasn't locked down for reproducibility...
+I can reproduce the issue on one of my remote builders, that does not use `tmpfs` for `/tmp`, because nix dumps pretty large things into there sometimes and doesn't always clean up after itself. It has a zfs root, that is probably the culprit.
+
+On my desktop however I have a tmpfs and the test works there.
