@@ -1,13 +1,13 @@
-From: "treed" <treed@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oscclip: init at 0.4.1
-Date: Mon, 09 Jan 2023 10:54:03 +0000
-Message-ID: <202587.rc1064507646@nixpkgs.nixlore.dev>
-In-Reply-To: <202587.patch.bfa15b30c8cd@nixpkgs.nixlore.dev>
-References: <202587@nixpkgs.nixlore.dev> <202587.patch.bfa15b30c8cd@nixpkgs.nixlore.dev>
+Date: Mon, 09 Jan 2023 11:00:19 +0000
+Message-ID: <202587.rc1064513340@nixpkgs.nixlore.dev>
+In-Reply-To: <202587.rc1064507646@nixpkgs.nixlore.dev>
+References: <202587@nixpkgs.nixlore.dev> <202587.rc1064507646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202587#discussion_r1064507646
-X-GitHub-Login: treed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202587#discussion_r1064513340
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = with python3Packages; [ poetry-core ];
 
-As this is a build-time dependency, I think this should be `nativeBuildInputs`.
-
-I wasn't sure, so I did a quick grep. I only found one case that isn't marked as a native input.
+Yeah it's a build dependency, fixed it.
