@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtm: 0.9.8g -> 0.9.8l
-Date: Mon, 09 Jan 2023 15:29:11 +0000
-Message-ID: <208457.merged.1673278151@nixpkgs.nixlore.dev>
-In-Reply-To: <208457@nixpkgs.nixlore.dev>
-References: <208457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shadow: refactor login.defs config options
+Date: Mon, 09 Jan 2023 17:22:44 +0000
+Message-ID: <208363.c1375985148@nixpkgs.nixlore.dev>
+In-Reply-To: <208363@nixpkgs.nixlore.dev>
+References: <208363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208457
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208363#issuecomment-1375985148
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da527909f106aa9b2eb0ed985c5048f41ad5b6f4.
+`ENCRYPT_METHOD` should to be kept in sync with pam:
+
+https://github.com/shadow-maint/shadow/blob/1d936c968a213319eff46e78284c9dd45d6c79dd/etc/login.defs#L334-L335
+
+See:
+
+https://github.com/NixOS/nixpkgs/blob/b3a1a8050f59bd94dc00685593014b2108cb842d/nixos/modules/security/pam.nix#L608
