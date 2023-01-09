@@ -1,38 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python310Packages.python-lsp-server: update postPatch section
-Date: Mon, 09 Jan 2023 11:04:16 +0000
-Message-ID: <209865.patch.e0293da51a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python310Packages.spyder: 5.4.0 -> 5.4.1
+Date: Mon, 09 Jan 2023 11:04:17 +0000
+Message-ID: <209865.patch.27225a861708@nixpkgs.nixlore.dev>
 In-Reply-To: <209865@nixpkgs.nixlore.dev>
 References: <209865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209865/commits/e0293da51a023e3a59b158fd7571057759e4cfb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209865/commits/27225a861708ced2e7b0655775b2f59a82924683
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md
 ---
- .../python-modules/python-lsp-server/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/spyder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index 6feb98cd02ad..01dc904293e9 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -50,11 +50,11 @@ buildPythonPackage rec {
-     substituteInPlace pyproject.toml \
-       --replace "--cov-report html --cov-report term --junitxml=pytest.xml" "" \
-       --replace "--cov pylsp --cov test" "" \
--      --replace "autopep8>=1.7.0,<1.7.0" "autopep8" \
--      --replace "flake8>=5.0.0,<5.1.0" "flake8" \
-+      --replace "autopep8>=1.6.0,<1.7.0" "autopep8" \
-+      --replace "flake8>=5.0.0,<7" "flake8" \
-       --replace "mccabe>=0.7.0,<0.8.0" "mccabe" \
--      --replace "pycodestyle>=2.9.0,<2.10.0" "pycodestyle" \
--      --replace "pyflakes>=2.5.0,<2.6.0" "pyflakes"
-+      --replace "pycodestyle>=2.9.0,<2.11.0" "pycodestyle" \
-+      --replace "pyflakes>=2.5.0,<3.1.0" "pyflakes"
-   '';
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index bb744b2abab4..d6d408b8c686 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -46,14 +46,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "spyder";
+-  version = "5.4.0";
++  version = "5.4.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nZ+rw5qALSdu+nbaAtGA7PLW6XjcjeZvuPd4a5WtZkw=";
++    hash = "sha256-kQBOYRXhjz+OQk7Vlxb/UKiDi92mA8ialsFQ+QzqhlE=";
+   };
  
    nativeBuildInputs = [
