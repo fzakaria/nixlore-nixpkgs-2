@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: add xdg-utils build dependency
-Date: Mon, 09 Jan 2023 20:12:02 +0000
-Message-ID: <205543.merged.1673295122@nixpkgs.nixlore.dev>
-In-Reply-To: <205543@nixpkgs.nixlore.dev>
-References: <205543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: Fix publishing graph
+Date: Mon, 09 Jan 2023 21:35:09 +0000
+Message-ID: <205057.c1376355710@nixpkgs.nixlore.dev>
+In-Reply-To: <205057@nixpkgs.nixlore.dev>
+References: <205057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205543
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205057#issuecomment-1376355710
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as abf4c42e783e2a46712f20ff2bdecd770ff45c2e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1681
