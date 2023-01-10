@@ -1,23 +1,46 @@
-From: "abeforgit" <abeforgit@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98python-2.7.18.6=E2=80=99_in_cpython?= =?utf-8?q?/2.7/default.nix:341_is_marked_as_insecure,_refusing_to_evaluat?= =?utf-8?q?e.?=
-Date: Tue, 10 Jan 2023 21:23:31 +0000
-Message-ID: <210098.c1377885202@nixpkgs.nixlore.dev>
-In-Reply-To: <210098@nixpkgs.nixlore.dev>
-References: <210098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wails: 2.2.0 -> 2.3.1
+Date: Tue, 10 Jan 2023 21:24:50 +0000
+Message-ID: <210107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210098#issuecomment-1377885202
-X-GitHub-Login: abeforgit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210107
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was in the same boat as you, while looking around I found this very handy tool: https://github.com/utdemir/nix-tree
-you can pass `--derivation` as an option to look at build-time dependencies. (I recommend searching both with and without the flag) You can search with the `/` key and navigate with arrow keys or hjkl. Also useful is the `w` key which shows you the why-depends of the highlighted package, aka a list of all packages that depend on it.
+###### Description of changes
 
-Important: search for `python-2` and not `python2` ,which I did at first and lost me quite some time.
+Update Wails app builder to v2.3.1.
 
-Also, in my case the culprit was a build dependency of  `nvtop`, which is quite a common tool to have so maybe it's the same for you
+Changelogs:
 
-I did this after biting the bullet and rebuilding with the insecure package, but if you want to check your flake before building, you can use
-`nix-tree <path to the dir that holds your flake.nix>#nixosConfigurations.<your system flake name>.config.system.build.toplevel --impure --derivation`
+https://github.com/wailsapp/wails/releases/tag/v2.3.0
+https://github.com/wailsapp/wails/releases/tag/v2.3.1 (just a version number fix)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210107
+base-commit: 23776053143c7cf4ac6f5c68c1779d278748cbd9
