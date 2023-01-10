@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cliff: 1.0.0 -> 1.1.0
-Date: Tue, 10 Jan 2023 05:21:37 +0000
-Message-ID: <209991.patch.a7f8ce15482e@nixpkgs.nixlore.dev>
-In-Reply-To: <209991@nixpkgs.nixlore.dev>
-References: <209991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budgie.budgie-screensaver: init at 5.1.0
+Date: Tue, 10 Jan 2023 05:29:58 +0000
+Message-ID: <209984.rc1065346918@nixpkgs.nixlore.dev>
+In-Reply-To: <209984.patch.c338d978c55e@nixpkgs.nixlore.dev>
+References: <209984@nixpkgs.nixlore.dev> <209984.patch.c338d978c55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209991/commits/a7f8ce15482e446882fdd13e5a49449ba2a87b03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209984#discussion_r1065346918
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-cliff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/budgie/budgie-screensaver/default.nix b/pkgs/desktops/budgie/budgie-screensaver/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    description = "A fork of old GNOME Screensaver for purposes of providing an authentication prompt on wake";
+> +    longDescription = ''
+> +      Budgie Screensaver is a fork of gnome-screensaver intended for use with
+> +      Budgie Desktop and is similar in purpose to other screensavers such as
+> +      MATE Screensaver. This repository and its respective software should
+> +      largely be considered as being in "maintenance mode", only updating to
+> +      resolve FTBFS issues or reflect changes in the GNOME Stack.
+> +    '';
 
-diff --git a/pkgs/applications/version-management/git-cliff/default.nix b/pkgs/applications/version-management/git-cliff/default.nix
-index c159d95fad05..ff4f91cacbdc 100644
---- a/pkgs/applications/version-management/git-cliff/default.nix
-+++ b/pkgs/applications/version-management/git-cliff/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-cliff";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "git-cliff";
-     rev = "v${version}";
--    hash = "sha256-2EaPVNRcSiXN43iazK5MkZ8ytiALlnYRCH2gEtlqBW0=";
-+    hash = "sha256-WpLg9kBJnEEzWIx3dJN++Np1jUkYnFGlgCrUdvz2/3w=";
-   };
- 
--  cargoSha256 = "sha256-kWWg3Ul6SzULdW7oOmkz5Lm2FK1vF/TkggrZcNbIzck=";
-+  cargoHash = "sha256-UN5X+rvL7nsFkIj+XZSdZ/qmHlkVVJy1BA2zSVQxqPw=";
- 
-   # attempts to run the program on .git in src which is not deterministic
-   doCheck = false;
+> This repository and its respective software...
+
+Maybe we just drop the longDescription - this sounds like a description of the *repository* instead of the *package* :upside_down_face:
