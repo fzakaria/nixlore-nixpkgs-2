@@ -1,19 +1,19 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litemdview: init at 0.0.32
-Date: Tue, 10 Jan 2023 11:11:09 +0000
-Message-ID: <209770.c1377093457@nixpkgs.nixlore.dev>
-In-Reply-To: <209770@nixpkgs.nixlore.dev>
-References: <209770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-redis: 4.3.21.7 -> 4.4.0.0
+Date: Tue, 10 Jan 2023 11:11:20 +0000
+Message-ID: <209896.r1241996509@nixpkgs.nixlore.dev>
+In-Reply-To: <209896@nixpkgs.nixlore.dev>
+References: <209896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#issuecomment-1377093457
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209896#pullrequestreview-1241996509
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209770` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- litemdview
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
