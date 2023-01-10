@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.svglib: 1.4.1 -> 1.5.1
-Date: Tue, 10 Jan 2023 08:20:41 +0000
-Message-ID: <209994.merged.1673338841@nixpkgs.nixlore.dev>
-In-Reply-To: <209994@nixpkgs.nixlore.dev>
-References: <209994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.12 -> 2.15
+Date: Tue, 10 Jan 2023 08:21:05 +0000
+Message-ID: <209992.c1376888709@nixpkgs.nixlore.dev>
+In-Reply-To: <209992@nixpkgs.nixlore.dev>
+References: <209992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209994
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209992#issuecomment-1376888709
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f9232310ff05709058a4d4b20b2c53484140a5.
+https://github.com/NixOS/nixpkgs/pull/207600
