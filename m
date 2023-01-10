@@ -1,17 +1,27 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zoneminder, nixos/zoneminder: 1.36.28 -> 1.36.31, fix issues relating to upgrade
-Date: Tue, 10 Jan 2023 09:04:18 +0000
-Message-ID: <199729.c1376936612@nixpkgs.nixlore.dev>
-In-Reply-To: <199729@nixpkgs.nixlore.dev>
-References: <199729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
+Date: Tue, 10 Jan 2023 15:33:49 +0000
+Message-ID: <199965.rc1065930745@nixpkgs.nixlore.dev>
+In-Reply-To: <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev> <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729#issuecomment-1376936612
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#discussion_r1065930745
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above issue is actually fixed by #203369, backported to 22.11 as #209893. So that's no issue now.
+> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+> @@ -27,24 +26,13 @@ let
+> [...]
+> -  '';
+> -
+>  in
+>  {
+>    imports = [
+> -    ./dnsname.nix
+> +    (lib.mkRemovedOptionModule [ "virtualisation" "podman" "defaultNetwork" "dnsname" ]
+> +      "Use virtualisation.podman.defaultNetwork.settings.dns_enabled instead.")
 
-Ping the last contributors: @SuperSandro2000 @risicle @FliegendeWurst
+Why is this not a rename instead?
