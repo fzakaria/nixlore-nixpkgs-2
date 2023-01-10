@@ -1,27 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
-Date: Tue, 10 Jan 2023 11:26:18 +0000
-Message-ID: <208747.rc1065662348@nixpkgs.nixlore.dev>
-In-Reply-To: <208747.patch.28a27cd874a1@nixpkgs.nixlore.dev>
-References: <208747@nixpkgs.nixlore.dev> <208747.patch.28a27cd874a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
+Date: Tue, 10 Jan 2023 11:48:13 +0000
+Message-ID: <208983.r1242053251@nixpkgs.nixlore.dev>
+In-Reply-To: <208983@nixpkgs.nixlore.dev>
+References: <208983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#discussion_r1065662348
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#pullrequestreview-1242053251
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -417,4 +417,48 @@ rec {
-> [...]
-> +          };
-> +        in valueType;
-> +      generate = name: value:
-> +        let
-> +          output = pkgs.writeText name (lib.generators.toLibconfig { } value);
-> +          validator = pkgs.runCommandCC "libconfig-validator" { buildInputs = [ pkgs.libconfig ]; } ''
-> +          $CC -lconfig -x c - -o "$out" <<EOF
-> +//    Copyright (C) 2005-2023  Mark A Lindner, ckie
+Approved.
 
-Neat Idea. Did you consider either `<<-EOF` or a few more lines to take the file path as an input parameter with the C in a separate file?
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
