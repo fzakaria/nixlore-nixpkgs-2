@@ -1,27 +1,27 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Tue, 10 Jan 2023 23:17:17 +0000
-Message-ID: <208793.rc1066436074@nixpkgs.nixlore.dev>
-In-Reply-To: <208793.rc1065854422@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev> <208793.rc1065854422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
+Date: Tue, 10 Jan 2023 23:17:58 +0000
+Message-ID: <208747.rc1066436385@nixpkgs.nixlore.dev>
+In-Reply-To: <208747.rc1064207990@nixpkgs.nixlore.dev>
+References: <208747@nixpkgs.nixlore.dev> <208747.rc1064207990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1066436074
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#discussion_r1066436385
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
-> @@ -1,26 +1,42 @@
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -402,6 +402,139 @@ rec {
 > [...]
-> +      ++ (with pkgs.xorg; [ libX11 libXrender libXext ])
-> +      ++ (with pkgsi686Linux; [ glibc xorg.libX11 xorg.libXrender xorg.libXext fontconfig.lib freetype zlib ])
-> +    );
-> +
-> +  patchInstructions = ''
-> +    ${lib.optionalString (os == "linux") ''
-> +      # Auto patch all binaries
-> +      autoPatchelf .
+> +        else if isBool x then
+> +          bool ind x
+> +        else if isInt x then
+> +          num ind x
+> +        else if isFloat x then
+> +          num ind x
+> +        else if isString x then
+> +          if isNumber x then
 
-The same as https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1066435900
+That's not to say that a `formats.libconfig.mkOctal` wouldn't be nice to have.
