@@ -1,41 +1,48 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Sunghoon Kang" <me@hoon.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/80] unzip: apply patch for CVE-2022-0529 and CVE-2022-0530
+Subject: [PATCH 2/4] flutter: fix hash
 Date: Tue, 10 Jan 2023 16:46:34 +0000
-Message-ID: <210066.patch.5b2a92b9d2b6@nixpkgs.nixlore.dev>
-In-Reply-To: <210066@nixpkgs.nixlore.dev>
-References: <210066@nixpkgs.nixlore.dev>
+Message-ID: <210067.patch.8cb834992842@nixpkgs.nixlore.dev>
+In-Reply-To: <210067@nixpkgs.nixlore.dev>
+References: <210067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066/commits/5b2a92b9d2b6800a2d944067c3a09e000d78ebee
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067/commits/8cb834992842f291f82da59e12a9804253f35221
+X-GitHub-Login: devholic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.debian.org/debian-lts-announce/2022/09/msg00028.html
-https://github.com/ByteHackr/unzip_poc
-(cherry picked from commit 0a3e68ba844bf17891c8702604b6149f556b447c)
+Signed-off-by: Sunghoon Kang <me@hoon.dev>
 ---
- pkgs/tools/archivers/unzip/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../compilers/flutter/engine-artifacts/hashes.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-index e7f22ad0ff96..f61bc9df66d5 100644
---- a/pkgs/tools/archivers/unzip/default.nix
-+++ b/pkgs/tools/archivers/unzip/default.nix
-@@ -51,6 +51,15 @@ stdenv.mkDerivation rec {
-       ];
-       sha256 = "1h00djdvgjhwfb60wl4qrxbyfsbbnn1qw6l2hkldnif4m8f8r1zj";
-     })
-+    (fetchurl {
-+      urls = [
-+        # original link (will be dead eventually):
-+        "https://sources.debian.org/data/main/u/unzip/6.0-27/debian/patches/28-cve-2022-0529-and-cve-2022-0530.patch"
-+
-+        "https://web.archive.org/web/20230106200319/https://sources.debian.org/data/main/u/unzip/6.0-27/debian/patches/28-cve-2022-0529-and-cve-2022-0530.patch"
-+      ];
-+      sha256 = "sha256-on79jElQ+z2ULWAq14RpluAqr9d6itHiZwDkKubBzTc=";
-+    })
-   ] ++ lib.optional enableNLS
-     (fetchurl {
-       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/unzip/files/unzip-6.0-natspec.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
+diff --git a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
+index 7d791c5e2d03..fb5134739f76 100644
+--- a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
++++ b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
+@@ -56,20 +56,20 @@
+       "artifacts.zip" = "sha256-gG/OcCJE3XPO6T8bltMtPxdlYX5HQ/4qYsdHe0OdDaE=";
+     };
+     darwin-x64 = {
+-      "FlutterEmbedder.framework.zip" = "sha256-tU/Y1ZJD5j03KaH2Qm/ltc/royX3yikqkHVfxcokV48=";
+-      "FlutterMacOS.framework.zip" = "sha256-yjr3xCrJ/HUWD90R2Hk4JC91sDiQYD9I92c7/0KwW1Q=";
++      "FlutterEmbedder.framework.zip" = "sha256-G84GGK6gtR+CYu9S/GhdNTL4KWqgFBp8QdvWOq+IZlk=";
++      "FlutterMacOS.framework.zip" = "sha256-1/txBoXDIs7Gn5zsZ4jYQXK73+iaZV4sRdYKqEBUTxU=";
+       "artifacts.zip" = "sha256-H7Moy6E1eRrOXYYAIgiJHOmstyy3YaCnu8O3IPr9BK8=";
+       "font-subset.zip" = "sha256-VSkG3zZw/4DDInwxPaMXT2B1LXIb0Ejkb2xf5SVrwW4=";
+       "gen_snapshot.zip" = "sha256-Pknv1fUcXGbWzt6So0DgWnvL4b43k51KMWiX1YXd2As=";
+     };
+     darwin-x64-profile = {
+-      "FlutterMacOS.framework.zip" = "sha256-YxskgIfeBn/OqR3O9TRUc4UEnfGVb0WihwSSi3lZrsY=";
++      "FlutterMacOS.framework.zip" = "sha256-3umN1HNX4UA00EFsBnWS0X04QRKlcCnChDYd9L6x1L4=";
+       "artifacts.zip" = "sha256-8Aj2+nTKKeVLEYN+swVlVqRB/3fVSwrb3i1g1JUDsNY=";
+       "gen_snapshot.zip" = "sha256-bi3RqSdOQODpPmY+eBUQPiNeZ/bECoOUx/pOADpTZiA=";
+     };
+     darwin-x64-release = {
+       "FlutterMacOS.dSYM.zip" = "sha256-LfDQuCcBXEV3Jao/sbfIvjn1d2ZfZrWgzNzFE1zE3Rw=";
+-      "FlutterMacOS.framework.zip" = "sha256-R6B2fBKfbvfsD7YNWNbuS4qRknOaZ9kfiN4S7z9sLC0=";
++      "FlutterMacOS.framework.zip" = "sha256-2xuPPJifdu/kvvtR0viMvbTOXfv8ndtNAhTmef8863o=";
+       "artifacts.zip" = "sha256-3p41zRjvWYCl/Kk/7/0MjV2FS10XEtyX1hYmxTHT8lU=";
+       "gen_snapshot.zip" = "sha256-ExXwj1QO1XQznZ49rW08tibA5BaURShE6pUYDokZfpE=";
+     };
