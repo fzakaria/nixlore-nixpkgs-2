@@ -1,19 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alice-tools: init at 0.12.1
-Date: Tue, 10 Jan 2023 21:29:48 +0000
-Message-ID: <208433.r1242998102@nixpkgs.nixlore.dev>
-In-Reply-To: <208433@nixpkgs.nixlore.dev>
-References: <208433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms2: 2.13.1 -> 2.14
+Date: Tue, 10 Jan 2023 21:34:13 +0000
+Message-ID: <208291.c1377907223@nixpkgs.nixlore.dev>
+In-Reply-To: <208291@nixpkgs.nixlore.dev>
+References: <208291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433#pullrequestreview-1242998102
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208291#issuecomment-1377907223
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Aside from the one nit and the one mentioned Qt issue (which is something that needs to be fixed for Qt's pkg-config files in a separate PR), this looks fabulous to me
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1686
