@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzip: make reproducible when GZIP_NO_TIMESTAMPS is set
-Date: Tue, 10 Jan 2023 22:02:31 +0000
-Message-ID: <209371.c1377950993@nixpkgs.nixlore.dev>
-In-Reply-To: <209371@nixpkgs.nixlore.dev>
-References: <209371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
+Date: Tue, 10 Jan 2023 22:41:10 +0000
+Message-ID: <209063.c1377989886@nixpkgs.nixlore.dev>
+In-Reply-To: <209063@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#issuecomment-1377950993
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#issuecomment-1377989886
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Why not have a wrapped gzip in stdenv and an unwrapped gzip everywhere else? 
+> Restores excessive rebuilds of `xz`, `texinfo` and friends to make main commit leaner. Will reintroduce it separately this evening.
 
-> Anyway the `gzip` in a `nix-shell` comes from `stdenv` (meaning `pkgs/stdenv/generic/common-path.nix`), unless you explicity pull it in I guess). It would be wrapped either way. So if we implement your suggestion, the `gzip` exposed in top level `pkgs` would be different from the one in a `nix-shell`, which might be surprising. But maybe we can live with that?
-
-common-path is in all stdenv usage including nix-shell so this isn't possible and it would be even more surprising to users
+Proposed 2 of 3 `perl` builds removal separately in https://github.com/NixOS/nixpkgs/pull/210118
