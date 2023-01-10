@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.cachetools: 5.2.0 -> 5.2.1
-Date: Tue, 10 Jan 2023 12:16:07 +0000
-Message-ID: <210028.patch.0060e4da37e5@nixpkgs.nixlore.dev>
-In-Reply-To: <210028@nixpkgs.nixlore.dev>
-References: <210028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa: 2.2.12 -> 2.2.13
+Date: Tue, 10 Jan 2023 12:16:49 +0000
+Message-ID: <209953.c1377176266@nixpkgs.nixlore.dev>
+In-Reply-To: <209953@nixpkgs.nixlore.dev>
+References: <209953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210028/commits/0060e4da37e5e49d73c256254d2ab67c8dfc2e35
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209953#issuecomment-1377176266
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tkem/cachetools/compare/refs/tags/v5.2.0...v5.2.1
+Result of `nixpkgs-review pr 209953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/tkem/cachetools/blob/v5.2.1/CHANGELOG.rst
----
- pkgs/development/python-modules/cachetools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
-index c2a2b671d7ca..ee91d9b6b7ce 100644
---- a/pkgs/development/python-modules/cachetools/default.nix
-+++ b/pkgs/development/python-modules/cachetools/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "cachetools";
--  version = "5.2.0";
-+  version = "5.2.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "tkem";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DheHTD62f1ZxoiS0y0/CzDMHvKGmEiEUAX6oaqTpB78=";
-+    hash = "sha256-1B/vAfGroGABijMWuiKmIkMyjNSp2B3VkH7s1NMlbw0=";
-   };
- 
-   checkInputs = [
+- sherpa
