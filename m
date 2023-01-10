@@ -1,42 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: cleanup, remove old todo
-Date: Tue, 10 Jan 2023 08:56:45 +0000
-Message-ID: <207725.c1376927653@nixpkgs.nixlore.dev>
-In-Reply-To: <207725@nixpkgs.nixlore.dev>
-References: <207725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: 1.26.0 -> 1.27.0
+Date: Tue, 10 Jan 2023 10:16:29 +0000
+Message-ID: <207595.rc1065587898@nixpkgs.nixlore.dev>
+In-Reply-To: <207595.patch.dc837121ca31@nixpkgs.nixlore.dev>
+References: <207595@nixpkgs.nixlore.dev> <207595.patch.dc837121ca31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207725#issuecomment-1376927653
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207595#discussion_r1065587898
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test working:
-```
-nix build -f ./default.nix nixosTests.nginx
-trace: warning: Module argument `nodes.webserver.config` is deprecated. Use `nodes.webserver` instead.
-```
-Is this fix better done in another PR?
+> diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
+> @@ -9,16 +9,16 @@ in
+> [...]
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-LPIc1odUBvjVJty3GYYFNhile4XBWMisLUeVtWH6xgE=";
+> +    sha256 = "sha256-QvU1Y3syr6PZbTRebbZF4sEzI4lIj1enJe2F/gGfvQM=";
+>    };
+>  
+> -  cargoSha256 = "sha256-IfseODaoqlPNBlVjS+9+rKXAOq29TgULMA/ogmqg0NA=";
+> +  cargoSha256 = "sha256-lylRGg5pzJ4sBS3bY4ObMoJ5s5kakMLTtq1VOnmS5HM=";
 
-```diff
-diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
-index 73f1133bd6c..d896770e0d6 100644
---- a/nixos/tests/nginx.nix
-+++ b/nixos/tests/nginx.nix
-@@ -67,10 +67,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-   };
-
-   testScript = { nodes, ... }: let
--    etagSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/etagSystem";
--    justReloadSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/justReloadSystem";
--    reloadRestartSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/reloadRestartSystem";
--    reloadWithErrorsSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/reloadWithErrorsSystem";
-+    etagSystem = "${nodes.webserver.system.build.toplevel}/specialisation/etagSystem";
-+    justReloadSystem = "${nodes.webserver.system.build.toplevel}/specialisation/justReloadSystem";
-+    reloadRestartSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadRestartSystem";
-+    reloadWithErrorsSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadWithErrorsSystem";
-   in ''
-     url = "http://localhost/index.html"
-
+```suggestion
+  cargoHash = "sha256-lylRGg5pzJ4sBS3bY4ObMoJ5s5kakMLTtq1VOnmS5HM=";
 ```
