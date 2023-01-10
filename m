@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 2.9.0 -> 2.9.1
-Date: Tue, 10 Jan 2023 03:43:07 +0000
-Message-ID: <209986.merged.1673322187@nixpkgs.nixlore.dev>
-In-Reply-To: <209986@nixpkgs.nixlore.dev>
-References: <209986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.104.0 -> 1.105.0
+Date: Tue, 10 Jan 2023 03:44:24 +0000
+Message-ID: <209922.merged.1673322264@nixpkgs.nixlore.dev>
+In-Reply-To: <209922@nixpkgs.nixlore.dev>
+References: <209922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209986
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209922
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cfc527baab0cf5fc3853f920e7d208a3d4a56d1.
+Merged into master as d648effca5621d346ccc0c6c8eeef25a4053dae3.
