@@ -1,28 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tsserver starts with `Cannot find package 'typescript'`
-Date: Tue, 10 Jan 2023 23:42:28 +0000
-Message-ID: <210051.c1378040732@nixpkgs.nixlore.dev>
-In-Reply-To: <210051@nixpkgs.nixlore.dev>
-References: <210051@nixpkgs.nixlore.dev>
+Subject: Re: RFC: Declarative disk layout
+Date: Tue, 10 Jan 2023 23:50:19 +0000
+Message-ID: <209988.closed.1673394619@nixpkgs.nixlore.dev>
+In-Reply-To: <209988@nixpkgs.nixlore.dev>
+References: <209988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210051#issuecomment-1378040732
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209988
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setting --tsserver-path did fix the issue
-```
-lspconfig.tsserver.setup({
-	autostart = true,
-    -- TODO should be generated/fixed in nix
-    cmd = {
-      "typescript-language-server",
-          "--stdio",
-          "--tsserver-path",
-          -- found with 'nix build .#nodePackages.typescript'
-          "/nix/store/34pzigggq36pk9sz9a95bz53qlqx1mpx-typescript-4.9.4/lib/node_modules/typescript/lib"
-    }
-})
-```
+Closed.
