@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Tue, 10 Jan 2023 05:43:09 +0000
-Message-ID: <200033.c1376762843@nixpkgs.nixlore.dev>
-In-Reply-To: <200033@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zoneminder, nixos/zoneminder: 1.36.28 -> 1.36.31, fix issues relating to upgrade
+Date: Tue, 10 Jan 2023 09:04:18 +0000
+Message-ID: <199729.c1376936612@nixpkgs.nixlore.dev>
+In-Reply-To: <199729@nixpkgs.nixlore.dev>
+References: <199729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1376762843
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729#issuecomment-1376936612
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this!
+The above issue is actually fixed by #203369, backported to 22.11 as #209893. So that's no issue now.
+
+Ping the last contributors: @SuperSandro2000 @risicle @FliegendeWurst
