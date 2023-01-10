@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] New python packages batch
-Date: Tue, 10 Jan 2023 13:07:35 +0000
-Message-ID: <207420.c1377231369@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 13:52:23 +0000
+Message-ID: <207420.c1377317865@nixpkgs.nixlore.dev>
 In-Reply-To: <207420@nixpkgs.nixlore.dev>
 References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#issuecomment-1377231369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#issuecomment-1377317865
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
