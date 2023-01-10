@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godns: 2.9.0 -> 2.9.1
-Date: Tue, 10 Jan 2023 03:16:20 +0000
-Message-ID: <209986.patch.9fff794f9e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <209986@nixpkgs.nixlore.dev>
-References: <209986@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] terraform-providers: update 2023-01-10
+Date: Tue, 10 Jan 2023 03:24:59 +0000
+Message-ID: <209987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209986/commits/9fff794f9e1d9818182f654139ba4946570c2358
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209987
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/godns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/tools/networking/godns/default.nix b/pkgs/tools/networking/godns/default.nix
-index c2886c1235f0..f8274f98cc36 100644
---- a/pkgs/tools/networking/godns/default.nix
-+++ b/pkgs/tools/networking/godns/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "2.9.0";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     rev = "v${version}";
--    sha256 = "sha256-FxVvqZMB9UGryNEbBFaxpK+VgrMH73x0fseU0dgCH0o=";
-+    sha256 = "sha256-ZTp7MQTl1FbahmnStXFML4KeL736CXY5rE2gilP3txg=";
-   };
- 
-   vendorSha256 = "sha256-PGqknRGtN0XRGPnAsWzQrlJZG5BzQIhlSysGefkxysE=";
+https://github.com/NixOS/nixpkgs/actions/runs/3879805769
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/209987
+base-commit: 7c31b6c977d1bc4df678ff2abb26d6400a7b5c4b
