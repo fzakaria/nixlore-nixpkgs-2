@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamtinkerlaunch: doesn't do anything
-Date: Tue, 10 Jan 2023 12:27:00 +0000
-Message-ID: <210018.c1377187639@nixpkgs.nixlore.dev>
-In-Reply-To: <210018@nixpkgs.nixlore.dev>
-References: <210018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: init and update various
+Date: Tue, 10 Jan 2023 12:27:14 +0000
+Message-ID: <210020.merged.1673353634@nixpkgs.nixlore.dev>
+In-Reply-To: <210020@nixpkgs.nixlore.dev>
+References: <210020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1377187639
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210020
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see anything documented in #200157. Which games did you test to be working?
+Merged into master as 0761fef6b19b0f3781ae950ab78b17ac0d9c7c18.
