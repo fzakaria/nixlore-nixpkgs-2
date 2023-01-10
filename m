@@ -1,24 +1,24 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] MariaDB: 10.9.4, 10.8.6, 10.6.11, 10.5.18 and 10.4.27
-Date: Tue, 10 Jan 2023 11:53:55 +0000
-Message-ID: <200197.c1377146958@nixpkgs.nixlore.dev>
-In-Reply-To: <200197@nixpkgs.nixlore.dev>
-References: <200197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option "restrictNetwork"
+Date: Tue, 10 Jan 2023 13:41:59 +0000
+Message-ID: <200225.c1377304108@nixpkgs.nixlore.dev>
+In-Reply-To: <200225@nixpkgs.nixlore.dev>
+References: <200225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197#issuecomment-1377146958
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200225#issuecomment-1377304108
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 @uri-canva
+Quoting Roosemberth Palacios (2023-01-10 06:58:14)
+> Idea: Create a [SLiRP](https://wiki.qemu.org/Documentation/
+> Networking#User_Networking_.28SLIRP.29) network that subsequent VMs can join:
+> [...]
 
-Adding:
-```nix
-++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast version "10.6") [
-        # workaround for https://jira.mariadb.org/browse/MDEV-29925
-        "-Dhave_C__Wl___as_needed="
-```
+If I understand this correctly, this seems equivalent to what the test-driver
+does to connect the different VMs together in their `virtualisation.vlans`.
 
-on line 99 fixes the build on darwin for me. I got this from the workaround mentioned in https://jira.mariadb.org/browse/MDEV-29925.
+Issue is that this would still be inter-VMs network, not host and outside world
+networking, and thus not covered by the `restrict` flag that we want to test.
