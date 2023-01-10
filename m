@@ -1,27 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.1.3 -> 2.1.4
-Date: Tue, 10 Jan 2023 21:23:23 +0000
-Message-ID: <208957.rc1066360827@nixpkgs.nixlore.dev>
-In-Reply-To: <208957.rc1061805325@nixpkgs.nixlore.dev>
-References: <208957@nixpkgs.nixlore.dev> <208957.rc1061805325@nixpkgs.nixlore.dev>
+Subject: Re: Spyder IDE doesn't start
+Date: Tue, 10 Jan 2023 21:55:43 +0000
+Message-ID: <208567.c1377942975@nixpkgs.nixlore.dev>
+In-Reply-To: <208567@nixpkgs.nixlore.dev>
+References: <208567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208957#discussion_r1066360827
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208567#issuecomment-1377942975
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-> @@ -1,5 +1,5 @@
->  { stdenv, lib, fetchurl, makeWrapper, getconf,
-> -  ocaml, unzip, ncurses, curl, bubblewrap
-> +  ocaml, unzip, ncurses, curl, bubblewrap, Foundation
+![Screenshot_20230111_044615](https://user-images.githubusercontent.com/45872139/211669143-a449ea99-a1c2-4171-b8c1-7dbb396147f3.png)
 
-> I did a PR upstream that change Foundation to CoreFoundation so we will need to reference CoreServices in next version.
+i found double `.desktop` in `/nix/store/1339apxlb2wnhghq6z1dkk1l57k7cxhi-python3.10-spyder-5.4.0/share/applications/`, can you delete one of them?
 
-Then we can do this in the next version.
-
-> Also doesn't the goal of nix is to provide explicit list ? Because CoreService was referenced explicitly in the build.
-
-Making dependencies explicit is usually a good thing, but it is unneeded, as in this case, if CoreServices is a (mandatorily) propagated dependency of Foundation.
+remove this.
+```
+  desktopItem = makeDesktopItem {
+    name = "Spyder";
+    exec = "spyder";
+    icon = "spyder";
+    comment = "Scientific Python Development Environment";
+    desktopName = "Spyder";
+    genericName = "Python IDE";
+    categories = [ "Development" "IDE" ];
+  };
+```
+or
+```
+cp -r $desktopItem/share/applications/ $out/share
+```
