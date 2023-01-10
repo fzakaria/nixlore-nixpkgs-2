@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] resholve: mark it as knownVulnerabilities, allow resholve-utils usage
-Date: Tue, 10 Jan 2023 18:31:16 +0000
-Message-ID: <210078.c1377681058@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 18:39:20 +0000
+Message-ID: <210078.c1377690405@nixpkgs.nixlore.dev>
 In-Reply-To: <210078@nixpkgs.nixlore.dev>
 References: <210078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210078#issuecomment-1377681058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210078#issuecomment-1377690405
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
