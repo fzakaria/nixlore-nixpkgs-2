@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dialect: 2.0.2 -> 2.1.1
-Date: Tue, 10 Jan 2023 13:27:07 +0000
-Message-ID: <197230.merged.1673357227@nixpkgs.nixlore.dev>
-In-Reply-To: <197230@nixpkgs.nixlore.dev>
-References: <197230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
+Date: Tue, 10 Jan 2023 14:37:51 +0000
+Message-ID: <197118.c1377376725@nixpkgs.nixlore.dev>
+In-Reply-To: <197118@nixpkgs.nixlore.dev>
+References: <197118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197118#issuecomment-1377376725
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a25714161ad5056831c8c9fc66a960626405574c.
+Any chance to have this back-ported to nixos-22.11?
