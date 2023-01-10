@@ -1,33 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Mon, 09 Jan 2023 21:11:00 +0000
-Message-ID: <119132.c1376320900@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 11:22:21 +0000
+Message-ID: <119132.c1377107617@nixpkgs.nixlore.dev>
 In-Reply-To: <119132@nixpkgs.nixlore.dev>
 References: <119132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-1376320900
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#issuecomment-1377107617
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our monilizon currently frequently crashes on startup with the following error:
+@SuperSandro2000 This is very interesting, as this resembles the error I'm seeing on Mobilizon 3: https://framagit.org/framasoft/mobilizon/-/issues/1169
 
-``` 
-Jan 09 22:09:16 mobilizon systemd[1]: mobilizon.service: Consumed 9.859s CPU time, no IP traffic.
-Jan 09 22:09:16 mobilizon systemd[1]: mobilizon.service: Scheduled restart job, restart counter is at 18569.
-Jan 09 22:09:16 mobilizon systemd[1]: Stopped Mobilizon federated organization and mobilization platform.
-Jan 09 22:09:16 mobilizon systemd[1]: mobilizon.service: Consumed 9.859s CPU time, no IP traffic.
-Jan 09 22:09:16 mobilizon systemd[1]: Starting Mobilizon federated organization and mobilization platform...
-Jan 09 22:09:29 mobilizon mobilizon_ctl[1432896]: ** (MatchError) no match of right hand side value: {:error, {:mobilizon, {{:shutdown, {:failed_to_start_child, :cache_feed, :invalid_hook}}, {Mobilizon, :start, [:normal, []]}}}}
-Jan 09 22:09:29 mobilizon mobilizon_ctl[1432896]:     (mobilizon 2.1.0) lib/mix/tasks/mobilizon/common.ex:22: Mix.Tasks.Mobilizon.Common.start_mobilizon/0
-Jan 09 22:09:29 mobilizon mobilizon_ctl[1432896]:     (mobilizon 2.1.0) lib/mix/tasks/mobilizon/ecto/migrate.ex:45: Mix.Tasks.Mobilizon.Ecto.Migrate.run/1
-Jan 09 22:09:29 mobilizon mobilizon_ctl[1432896]:     (stdlib 3.17.2.1) erl_eval.erl:685: :erl_eval.do_apply/6
-Jan 09 22:09:29 mobilizon mobilizon_ctl[1432896]:     (elixir 1.13.4) lib/code.ex:404: Code.validated_eval_string/3
-Jan 09 22:09:29 mobilizon systemd[1]: mobilizon.service: Control process exited, code=exited, status=1/FAILURE
-Jan 09 22:09:29 mobilizon systemd[1]: mobilizon.service: Failed with result 'exit-code'.
-Jan 09 22:09:29 mobilizon systemd[1]: Failed to start Mobilizon federated organization and mobilization platform.
-```
+I'm completely lost on the causes of this, see also my discussion with the developer in the ticket.
 
-Do you know this error? Should we cherry-pick your wip branch? Are you going to update this PR in the near future?
+With frequently you mean that it sometimes works and sometimes doesn't? Because this reliably fails for me when I start the NixOS test on my wip branch.
+
+I very much want to update this PR, but I'm stuck on this single issue and don't know wether I'll find the time for diving into this issue before the midst of february.
