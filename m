@@ -1,22 +1,15 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: unstable-2022-08-23 -> 0.2.0
-Date: Tue, 10 Jan 2023 11:21:19 +0000
-Message-ID: <207094.rc1065656189@nixpkgs.nixlore.dev>
-In-Reply-To: <207094.rc1063409803@nixpkgs.nixlore.dev>
-References: <207094@nixpkgs.nixlore.dev> <207094.rc1063409803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 15.6.2 -> 15.7.2
+Date: Tue, 10 Jan 2023 11:25:26 +0000
+Message-ID: <207127.c1377110990@nixpkgs.nixlore.dev>
+In-Reply-To: <207127@nixpkgs.nixlore.dev>
+References: <207127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207094#discussion_r1065656189
-X-GitHub-Login: dixslyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207127#issuecomment-1377110990
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/catppuccin-cursors/default.nix b/pkgs/data/icons/catppuccin-cursors/default.nix
-> @@ -79,3 +64,4 @@ stdenvNoCC.mkDerivation {
->      maintainers = with maintainers; [ PlayerNameHere ];
->    };
->  }
-> +
-
-Some editors add a blank line at the end of the file, might be that.
+15.7.2 (the monthly security release) has been tagged. Currently building gitlab + NixOS test.
