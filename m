@@ -1,39 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.eigenpy: add changelog to meta
-Date: Tue, 10 Jan 2023 15:33:12 +0000
-Message-ID: <210055.patch.0e96ec7047ef@nixpkgs.nixlore.dev>
-In-Reply-To: <210055@nixpkgs.nixlore.dev>
-References: <210055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: remove podman.defaultNetwork.dnsname.enable
+Date: Tue, 10 Jan 2023 15:34:42 +0000
+Message-ID: <209927.rc1065931893@nixpkgs.nixlore.dev>
+In-Reply-To: <209927.patch.f851fbc19fa2@nixpkgs.nixlore.dev>
+References: <209927@nixpkgs.nixlore.dev> <209927.patch.f851fbc19fa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210055/commits/0e96ec7047eff3282fb5904bb82ead460e5d1fd9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209927#discussion_r1065931893
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eigenpy/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/changedetection-io.nix b/nixos/modules/services/web-apps/changedetection-io.nix
+> @@ -214,7 +214,6 @@ in
+>            };
+>          })
+>        ];
+> -      podman.defaultNetwork.dnsname.enable = true;
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index c03b167d4e37..4f070068a12d 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-gYGJutTnvq5ERv6tDff6b+t7Kitnx9QAD/6hauHxOt4=";
-+    hash = "sha256-gYGJutTnvq5ERv6tDff6b+t7Kitnx9QAD/6hauHxOt4=";
-   };
- 
-   strictDeps = true;
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Bindings between Numpy and Eigen using Boost.Python";
-     homepage = "https://github.com/stack-of-tasks/eigenpy";
-+    changelog = "https://github.com/stack-of-tasks/eigenpy/releases/tag/v${version}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ wegank ];
-     platforms = platforms.unix;
+```suggestion
+      podman.defaultNetwork.settings.dns_enabled = true;
+```
