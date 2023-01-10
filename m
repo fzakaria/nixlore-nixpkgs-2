@@ -1,27 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-anthy: init at 5.0.13
-Date: Tue, 10 Jan 2023 19:47:20 +0000
-Message-ID: <209638.rc1066246805@nixpkgs.nixlore.dev>
-In-Reply-To: <209638.patch.2e7c15c76fbd@nixpkgs.nixlore.dev>
-References: <209638@nixpkgs.nixlore.dev> <209638.patch.2e7c15c76fbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lens: 5.5.3 -> 6.3.0
+Date: Tue, 10 Jan 2023 19:47:23 +0000
+Message-ID: <209958.rc1066246884@nixpkgs.nixlore.dev>
+In-Reply-To: <209958.rc1066225129@nixpkgs.nixlore.dev>
+References: <209958@nixpkgs.nixlore.dev> <209958.rc1066225129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209638#discussion_r1066246805
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209958#discussion_r1066246884
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16225,4 +16225,10 @@
 > [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fcitx5-anthy";
-> +  version = "5.0.13";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.fcitx-im.org/fcitx5/fcitx5-anthy/${pname}-${version}.tar.xz";
-> +    sha256 = "EGpyYiNalm4En3Oa++hyOSPLhjbkVcDyZt3LqamfSOI=";
+>      githubId = 45833444;
+>    };
+> +  RossComputerGuy = {
+> +    name = "Tristan Ross";
+> +    email = "tristan.ross@midstall.com";
+> +    github = "RossComputerGuy";
+> +    githubId = 19699320;
+> +  };
 
-This looks like an SRI hash but is missing the `sha256-` prefix. Is this hash right?
+Done
