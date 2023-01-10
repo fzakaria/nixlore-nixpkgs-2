@@ -1,43 +1,58 @@
-From: "piperswe" <piperswe@users.noreply.github.com>
+From: "Piper McCorkle" <contact@piperswe.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] recoll: add perl and python packages as runtime deps
-Date: Tue, 10 Jan 2023 19:08:06 +0000
-Message-ID: <210080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] recoll: add Image::ExifTool to runtime deps
+Date: Tue, 10 Jan 2023 19:08:07 +0000
+Message-ID: <210080.patch.1d2907d85a87@nixpkgs.nixlore.dev>
+In-Reply-To: <210080@nixpkgs.nixlore.dev>
+References: <210080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210080/commits/1d2907d85a8784fc949c6c58155805145b2584d1
 X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Currently, `recollindex` gives errors saying it can't find `Image::ExifTool` when indexing image files. This PR adds that package to the Perl search path.
-
-I also discovered it gives errors saying it can't find `mutagen` and a few other Python packages when indexing media files. This PR also adds those packages to the Python search path.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210080
-base-commit: 23776053143c7cf4ac6f5c68c1779d278748cbd9
+ pkgs/applications/search/recoll/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index ee258373dc33..5656c342b5a9 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -19,7 +19,9 @@
+ , libwpd
+ , libxslt
+ , lyx
++, makeWrapper
+ , perl
++, perlPackages
+ , pkg-config
+ , poppler_utils
+ , python3Packages
+@@ -54,7 +56,7 @@ mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    file pkg-config python3Packages.setuptools which
++    file pkg-config python3Packages.setuptools which makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -62,6 +64,8 @@ mkDerivation rec {
+   ] ++ lib.optional withGui qtbase
+     ++ lib.optional stdenv.isDarwin libiconv;
+ 
++  perlPath = with perlPackages; makePerlPath [ ImageExifTool ];
++
+   # the filters search through ${PATH} using a sh proc 'checkcmds' for the
+   # filtering utils. Short circuit this by replacing the filtering command with
+   # the absolute path to the filtering command.
+@@ -92,6 +96,7 @@ mkDerivation rec {
+         substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin perl}/bin/perl
+       fi
+     done
++    wrapProgram $out/bin/recollindex --prefix PERL5LIB : "$perlPath"
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace  $f --replace '"lyx"' '"${lib.getBin lyx}/bin/lyx"'
+   '' + lib.optionalString (stdenv.isDarwin && withGui) ''
