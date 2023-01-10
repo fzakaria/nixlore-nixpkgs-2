@@ -1,49 +1,39 @@
-From: "Luna Nova" <git@lunnova.dev>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] xdg-utils: fix missing glib dependency for xdg-open.in and xdg-email.in
-Date: Tue, 10 Jan 2023 16:21:32 +0000
-Message-ID: <210061.patch.f0317e7ec93e@nixpkgs.nixlore.dev>
-In-Reply-To: <210061@nixpkgs.nixlore.dev>
-References: <210061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Qt5 spring cleaning
+Date: Tue, 10 Jan 2023 16:25:35 +0000
+Message-ID: <210062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210061/commits/f0317e7ec93e5c5094f54ba98798eb13df36fffb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210062
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 856566f3654381a75aade0e2f3d5ceb8b5e9617e)
----
- pkgs/tools/X11/xdg-utils/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-index f54ef825fa0f..53a43dde3030 100644
---- a/pkgs/tools/X11/xdg-utils/default.nix
-+++ b/pkgs/tools/X11/xdg-utils/default.nix
-@@ -2,6 +2,7 @@
- , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
- , w3m, gnugrep, gnused, coreutils, xset, perlPackages
- , mimiSupport ? false, gawk
-+, glib
- , withXdgOpenUsePortalPatch ? true }:
- 
- let
-@@ -56,13 +57,15 @@ stdenv.mkDerivation rec {
-     &#' -i "$out"/bin/*
- 
-     substituteInPlace $out/bin/xdg-open \
--      --replace "/usr/bin/printf" "${coreutils}/bin/printf"
-+      --replace "/usr/bin/printf" "${coreutils}/bin/printf" \
-+      --replace "gdbus" "${glib}/bin/gdbus"
- 
-     substituteInPlace $out/bin/xdg-mime \
-       --replace "/usr/bin/file" "${file}/bin/file"
- 
-     substituteInPlace $out/bin/xdg-email \
--      --replace "/bin/echo" "${coreutils}/bin/echo"
-+      --replace "/bin/echo" "${coreutils}/bin/echo" \
-+      --replace "gdbus" "${glib}/bin/gdbus"
- 
-     sed 's|\bwhich\b|type -P|g' -i "$out"/bin/*
-   '';
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210062
+base-commit: a113c6f06fa49e7a50c2477f13ed5167e11d28fc
