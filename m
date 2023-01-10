@@ -1,25 +1,19 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gzip: make reproducible when GZIP_NO_TIMESTAMPS is set
-Date: Tue, 10 Jan 2023 17:14:24 +0000
-Message-ID: <209371.rc1066058965@nixpkgs.nixlore.dev>
-In-Reply-To: <209371.patch.88f36d269484@nixpkgs.nixlore.dev>
-References: <209371@nixpkgs.nixlore.dev> <209371.patch.88f36d269484@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 17:16:42 +0000
+Message-ID: <209371.r1242658495@nixpkgs.nixlore.dev>
+In-Reply-To: <209371@nixpkgs.nixlore.dev>
+References: <209371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#discussion_r1066058965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#pullrequestreview-1242658495
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1348,6 +1348,10 @@ showPhaseFooter() {
->  
->  
->  genericBuild() {
-> +    # variable used by our gzip wrapper to add -n.
-> +    # gzip is in common-path.nix and is added to nix-shell but we only want to change it's behaviour in nix builds. do not move to a setupHook in gzip.
-> +    export GZIP_NO_TIMESTAMPS=1
-> +
+Changes requested.
 
-Why is this no longer in `gzip`'s setupHook?
+I like this env var a lot better than the generic one used before but I'm still not convinced users should have the wrapped gzip in their closures.
+
+Why not have a wrapped gzip in stdenv and an unwrapped gzip everywhere else?
