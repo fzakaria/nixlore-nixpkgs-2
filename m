@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swc: init at 0.91.19
-Date: Tue, 10 Jan 2023 02:29:50 +0000
-Message-ID: <205420.r1241447088@nixpkgs.nixlore.dev>
-In-Reply-To: <205420@nixpkgs.nixlore.dev>
-References: <205420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.66.0 -> 0.68.0
+Date: Tue, 10 Jan 2023 05:08:43 +0000
+Message-ID: <205516.merged.1673327323@nixpkgs.nixlore.dev>
+In-Reply-To: <205516@nixpkgs.nixlore.dev>
+References: <205516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205420#pullrequestreview-1241447088
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205516
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as d211f407c60e9507e390db44f429718ed737cbbc.
