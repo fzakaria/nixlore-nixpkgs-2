@@ -1,21 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OctoPrint: Restoring from backup not working
-Date: Sun, 08 Jan 2023 11:50:34 +0000
-Message-ID: <116473.c1374816577@nixpkgs.nixlore.dev>
-In-Reply-To: <116473@nixpkgs.nixlore.dev>
-References: <116473@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs manual: warning: lib.readPathsFromFile is deprecated
+Date: Tue, 10 Jan 2023 13:11:08 +0000
+Message-ID: <116472.c1377236109@nixpkgs.nixlore.dev>
+In-Reply-To: <116472@nixpkgs.nixlore.dev>
+References: <116472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116473#issuecomment-1374816577
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116472#issuecomment-1377236109
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can be fixed with:
-```
-      systemd.tmpfiles.rules = [
-        "d '${cfg.stateDir}' - ${cfg.user} ${cfg.group} - -"
-      ];
-```
-Since I am no longer using octoprint i did not test it.
+The warnings were re-introduced by https://github.com/NixOS/nixpkgs/commit/b3792b44c55ce58147055e553cd45f1f04ca3e51 (cc @infinisil).
+
+I don't know if we should just accept this or extend the [libsets](https://github.com/NixOS/nixpkgs/blob/master/doc/doc-support/default.nix#L6) with subsets like `lib.path.subpath`.
