@@ -1,16 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtool: drop unused auto* dependencies
-Date: Tue, 10 Jan 2023 22:39:43 +0000
-Message-ID: <210118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtool: drop unused auto* dependencies
+Date: Tue, 10 Jan 2023 22:39:44 +0000
+Message-ID: <210118.patch.6becbd39707f@nixpkgs.nixlore.dev>
+In-Reply-To: <210118@nixpkgs.nixlore.dev>
+References: <210118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210118/commits/6becbd39707fbf8306b35af1828893eec0d03646
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Autoreconf was initially added in e44dd84664f ("libtool2: macOS 11 support") for configure patches. The patches were removed since 2.4.7 release. Let's drop these dependencies to make boostrap tree leaner.
+Autoreconf was initially added in e44dd84664f ("libtool2: macOS 11
+support") for configure patches. The patches were removed since 2.4.7
+release. Let's drop these dependencies to make boostrap tree leaner.
 
 The diff of bootstrap tree before and after the change:
 
@@ -39,30 +43,54 @@ The diff of bootstrap tree before and after the change:
 
 This removes 2 of 3 builds of `perl` and `help2man` dependencies.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Adam Joseph <54836058+amjoseph-nixpkgs@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210118
-base-commit: 3c3b3ab88a34ff8026fc69cb78febb9ec9aedb16
+ .../tools/misc/libtool/libtool2.nix           | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/libtool/libtool2.nix b/pkgs/development/tools/misc/libtool/libtool2.nix
+index 8625a421af64..a2c58010eff7 100644
+--- a/pkgs/development/tools/misc/libtool/libtool2.nix
++++ b/pkgs/development/tools/misc/libtool/libtool2.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchpatch, autoconf, automake, m4, perl, help2man
++{ lib, stdenv, fetchurl, fetchpatch, m4
+ , runtimeShell
+ , file
+ }:
+@@ -23,28 +23,22 @@ stdenv.mkDerivation rec {
+   #   https://lists.gnu.org/archive/html/autotools-announce/2022-03/msg00000.html
+   FILECMD = "${file}/bin/file";
+ 
+-  # Normally we'd use autoreconfHook, but that includes libtoolize.
+-  postPatch = ''
+-    aclocal -I m4
+-    automake
+-    autoconf
+-
+-    pushd libltdl
+-    aclocal -I ../m4
+-    automake
+-    autoconf
+-    popd
+-  '' +
++  postPatch =
+   # libtool commit da2e352735722917bf0786284411262195a6a3f6 changed
+   # the shebang from `/bin/sh` (which is a special sandbox exception)
+   # to `/usr/bin/env sh`, meaning that we now need to patch shebangs
+   # in libtoolize.in:
+   ''
+     substituteInPlace libtoolize.in       --replace '#! /usr/bin/env sh' '#!${runtimeShell}'
++    # avoid help2man run after 'libtoolize.in' update
++    touch doc/libtoolize.1
+   '';
+ 
+   strictDeps = true;
+-  nativeBuildInputs = [ autoconf automake help2man m4 perl ];
++  # As libtool is an early bootstrap dependency try hard not to
++  # add autoconf and automake or help2man dependencies here. That way we can
++  # avoid pulling in perl and get away with just an `m4` depend.
++  nativeBuildInputs = [ m4 file ];
+   propagatedBuildInputs = [ m4 file ];
+ 
+   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
