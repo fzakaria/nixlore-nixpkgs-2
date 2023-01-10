@@ -1,29 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumb-init: fix musl
-Date: Tue, 10 Jan 2023 01:24:48 +0000
-Message-ID: <206434.c1376593168@nixpkgs.nixlore.dev>
-In-Reply-To: <206434@nixpkgs.nixlore.dev>
-References: <206434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morgen: 2.5.16 -> 2.6.3
+Date: Tue, 10 Jan 2023 08:25:22 +0000
+Message-ID: <206222.c1376892950@nixpkgs.nixlore.dev>
+In-Reply-To: <206222@nixpkgs.nixlore.dev>
+References: <206222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206434#issuecomment-1376593168
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206222#issuecomment-1376892950
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dumb-init` has -static hardcoded in Makefile:
+@WolfangAukang `morgen` currently depends on `elecron_15` which is marked as insecure. I've opened a parallel PR to fix that (#206215) since it's an orthogonal change.
 
-https://github.com/Yelp/dumb-init/blob/master/Makefile#L2
-
-I suppose this will do:
-
-```
-  postPatch = lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-    substituteInPlace Makefile --replace "-static" ""
-  '';
-
-  buildInputs = lib.optionals (!stdenv.hostPlatform.isMusl) (if stdenv.hostPlatform.isStatic then [ glibc.static ] else [ glibc ]);
-```
-
-Opened PR at https://github.com/NixOS/nixpkgs/pull/210030
+(sorry for the late reply, I lost track of your comment somehow)
