@@ -1,15 +1,25 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/qemu-vm: refactor bootDisk using make-disk-image
-Date: Tue, 10 Jan 2023 08:31:58 +0000
-Message-ID: <207039.c1376899813@nixpkgs.nixlore.dev>
-In-Reply-To: <207039@nixpkgs.nixlore.dev>
-References: <207039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
+Date: Tue, 10 Jan 2023 09:12:51 +0000
+Message-ID: <206598.c1376946977@nixpkgs.nixlore.dev>
+In-Reply-To: <206598@nixpkgs.nixlore.dev>
+References: <206598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207039#issuecomment-1376899813
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#issuecomment-1376946977
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RaitoBezarius The comments sound like you still want to work on this. What's the status here?
+Result of `nixpkgs-review pr 206598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- gimme-aws-creds
+- python310Packages.ctap-keyring-device
+- python310Packages.okta
+- python310Packages.pytest-recording
+- python39Packages.ctap-keyring-device
+- python39Packages.okta
+- python39Packages.pytest-recording
