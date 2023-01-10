@@ -1,27 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcium: init at 0.4.1
-Date: Tue, 10 Jan 2023 17:39:27 +0000
-Message-ID: <209645.rc1066091787@nixpkgs.nixlore.dev>
-In-Reply-To: <209645.r1242701496@nixpkgs.nixlore.dev>
-References: <209645@nixpkgs.nixlore.dev> <209645.r1242701496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl88xxau-aircrack: 37e27f -> ee2997
+Date: Tue, 10 Jan 2023 17:39:31 +0000
+Message-ID: <210045.c1377621305@nixpkgs.nixlore.dev>
+In-Reply-To: <210045@nixpkgs.nixlore.dev>
+References: <210045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209645#discussion_r1066091787
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210045#issuecomment-1377621305
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/antic/default.nix b/pkgs/development/libraries/antic/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +, mpir
-> +, gmp
-> +, mpfr
-> +, flint
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "antic";
-
-Is this still relevant since you opened an other PR for adding antic?
+personally have no system to test these package upgrades anymore, feel free to find a new maintainer 😢
