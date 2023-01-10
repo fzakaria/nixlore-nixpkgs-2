@@ -1,28 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-12-26 -> 2023-01-09
-Date: Tue, 10 Jan 2023 19:19:26 +0000
-Message-ID: <209762.r1242828488@nixpkgs.nixlore.dev>
-In-Reply-To: <209762@nixpkgs.nixlore.dev>
-References: <209762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lens: 5.5.3 -> 6.3.0
+Date: Tue, 10 Jan 2023 19:29:40 +0000
+Message-ID: <209958.rc1066225129@nixpkgs.nixlore.dev>
+In-Reply-To: <209958.patch.db08310617b9@nixpkgs.nixlore.dev>
+References: <209958@nixpkgs.nixlore.dev> <209958.patch.db08310617b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209762#pullrequestreview-1242828488
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209958#discussion_r1066225129
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16225,4 +16225,10 @@
+> [...]
+>      githubId = 45833444;
+>    };
+> +  RossComputerGuy = {
+> +    name = "Tristan Ross";
+> +    email = "tristan.ross@midstall.com";
+> +    github = "RossComputerGuy";
+> +    githubId = 19699320;
+> +  };
 
-Diff LGTM. Works with my neovim/coc.nvim setup.
-
----
-Result of `nixpkgs-review pr 209762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer (vscode-extensions.rust-lang.rust-analyzer)
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Quick note since this is buried deep within the manual (maybe we should add it to CONTRIBUTING.md too...), but additions to `maintainers/maintainter-list.nix` are supposed to be in their own commits titled "maintainers: add [name]": https://nixos.org/manual/nixpkgs/unstable/#var-meta-maintainers
