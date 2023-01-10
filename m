@@ -1,57 +1,27 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Julia build system
-Date: Tue, 10 Jan 2023 19:27:25 +0000
-Message-ID: <208379.c1377743468@nixpkgs.nixlore.dev>
-In-Reply-To: <208379@nixpkgs.nixlore.dev>
-References: <208379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alice-tools: init at 0.12.1
+Date: Tue, 10 Jan 2023 21:26:28 +0000
+Message-ID: <208433.rc1066363033@nixpkgs.nixlore.dev>
+In-Reply-To: <208433.rc1059556785@nixpkgs.nixlore.dev>
+References: <208433@nixpkgs.nixlore.dev> <208433.rc1059556785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208379#issuecomment-1377743468
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433#discussion_r1066363033
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed my mind and think it's actually challenging to solve this. Here some thoughts.
+> diff --git a/pkgs/tools/games/alice-tools/default.nix b/pkgs/tools/games/alice-tools/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = lib.optionalString (withGUI && lib.versionAtLeast qtbase.version "6.0") ''
+> +    substituteInPlace src/meson.build \
+> +      --replace qt5 qt6
+> +
+> +    # Don't know if this is a bug in Qt6 or meson but moc, uic & rrc don't get found without this
+> +    export PATH=${qtbase.dev}/libexec:$PATH
 
-Top level dependencies are in `Project.toml`.  The full dependency graph (dependencies of dependencies) are in `Manifest.toml`.  These files are maintained by the package manager 'Pkg' not by the Julia compiler itself. The latter is "only" a consumer of those files. For 'Pkg' to work, it needs access to package registries, the General one
-available at pkg.julialang.org. Generation of `Project.toml` is straightforward, generation of `Manifest.toml` is much less so.
-
-Julia environments options in nixpkgs:
-
-1. Single "Package Directory" (current approach)
-   + Cons:
-     - May get package collisions between upstream and nixpkgs provided packages.
-   + Pros:
-     - Simple 
-     - Collisions are explicit. Can easily resolve them by dropping some nixpkgs provided packages.
-
-2. Use _stacked_ "Package Directories"
-   + Cons:
-     - A package may (possibly silently) load a dependency differing (version) from what it expects. (versions are only considered by 'Pkg', not Julia itself.)
-   + Pros:
-     - No directory name collisions.
-
-3. Maintain a copy of the General registry in nixpkgs and use 'Pkg' to generate 'Project.toml' and 'Manifest.toml'.
-   + Cons:
-     - have to regularly update it
-   + Pros:
-     - Can use "Project Environments" and use 'Pkg' at environment  generation.
-
-4. Use `julia2nix` to create `Project.toml` and `Manifest.toml` on top
-   of the list of packages.
-   + Cons:
-     - Much less user-friendly: need to generate and pass to nixpkgs 3 files instead of 1.
-     - How to handle sub-sets of nixpkgs provided packages?
-   + Pros:
-     - No General registry in nixpkgs.
-     - No collisions
-
-5. Patch 'Pkg' and only rely on it.
-   + Cons:
-     - Invasive
-     - Need to maintain patch
-   + Pros:
-     - Standard Julia development flow.
-
-For the moment I propose to stick with version 1, the current situation.
+I'm 99% sure this line https://github.com/NixOS/nixpkgs/pull/186689/files#diff-f02cbc6cb0c526605d88b8e193c234c0fba41464f0d581f5c7c3fb6c96eaf2a1R248 was supposed to have another below it for `-e "/^libexecdir=/ c libexecdir=$dev/libexec"` (since a few lines above it is `moveToOutput libexec "$dev"`). I'll submit another PR to fix sometime in the next few days
