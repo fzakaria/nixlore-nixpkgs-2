@@ -1,17 +1,19 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_assimp:_5.1.3_=E2=86=92_5.2.5?=
-Date: Tue, 10 Jan 2023 16:37:30 +0000
-Message-ID: <209740.r1242606082@nixpkgs.nixlore.dev>
-In-Reply-To: <209740@nixpkgs.nixlore.dev>
-References: <209740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kail: 0.15.0 -> 0.16.1
+Date: Tue, 10 Jan 2023 16:38:21 +0000
+Message-ID: <209717.c1377541717@nixpkgs.nixlore.dev>
+In-Reply-To: <209717@nixpkgs.nixlore.dev>
+References: <209717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209740#pullrequestreview-1242606082
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209717#issuecomment-1377541717
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 209717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: stephank <stephank@users.noreply.github.com>
+  1 package built:
+
+- kail
