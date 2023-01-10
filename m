@@ -1,22 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] nixos/manual: convert module chapters to markdown
-Date: Tue, 10 Jan 2023 15:03:52 +0000
-Message-ID: <208983.rc1065894848@nixpkgs.nixlore.dev>
-In-Reply-To: <208983.rc1061985883@nixpkgs.nixlore.dev>
-References: <208983@nixpkgs.nixlore.dev> <208983.rc1061985883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: don't solicit or accept ipv6 router advertisements if use static addresses
+Date: Tue, 10 Jan 2023 15:13:18 +0000
+Message-ID: <209045.c1377423331@nixpkgs.nixlore.dev>
+In-Reply-To: <209045@nixpkgs.nixlore.dev>
+References: <209045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208983#discussion_r1065894848
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209045#issuecomment-1377423331
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/editors/emacs.xml b/nixos/modules/services/editors/emacs.xml
-> @@ -251,24 +251,19 @@ in
->     <para>
->      The list of available packages in the various ELPA repositories can be seen
->      with the following commands:
-> -    <example xml:id="module-services-emacs-querying-packages">
-
-myst-parser apparently uses https://markdown-it-py.readthedocs.io/, which is one of the candidates for replacing mistune that we're planning to look at.
+Added release notes.
