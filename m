@@ -1,26 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 10 Jan 2023 13:38:29 +0000
-Message-ID: <209941.rc1065795049@nixpkgs.nixlore.dev>
-In-Reply-To: <209941.rc1065635196@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev> <209941.rc1065635196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ea: Fix pname
+Date: Tue, 10 Jan 2023 13:41:30 +0000
+Message-ID: <210029.merged.1673358090@nixpkgs.nixlore.dev>
+In-Reply-To: <210029@nixpkgs.nixlore.dev>
+References: <210029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065795049
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210029
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-> @@ -55,7 +58,11 @@ mkDerivation rec {
->      ladspa-sdk
->      ladspaPlugins
->      rubberband
-> -  ];
-> +  ] ++ lib.optionals enableGlaxnimate ([
-> +    # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
-> +    glaxnimate
-> +    # Not sure why, but mlt needs to compile itself glaxinate, instead of picking the parent project (that, admitingly, only contains the binary)
-
-I have next to no idea about cmake, or C/C++ building in general :/ I think we should rather stall this PR here until there is some feedback from the mlt folks, or another idea by someone else from nixpkgs.
+Merged into master as 2bcf38298adb6e00dc1ba1fe7e71b0d9a91570a6.
