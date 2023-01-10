@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Tue, 10 Jan 2023 10:50:39 +0000
-Message-ID: <209769.rc1065623974@nixpkgs.nixlore.dev>
-In-Reply-To: <209769.patch.7df27f13ee41@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev> <209769.patch.7df27f13ee41@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 10:50:51 +0000
+Message-ID: <209769.rc1065624166@nixpkgs.nixlore.dev>
+In-Reply-To: <209769.patch.268feffcaac9@nixpkgs.nixlore.dev>
+References: <209769@nixpkgs.nixlore.dev> <209769.patch.268feffcaac9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1065623974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1065624166
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8352,6 +8352,13 @@
->      githubId = 265084;
->      name = "Jason O'Conal";
->    };
-> +  loveisgrief = {
+> diff --git a/pkgs/tools/networking/simple-dlna-browser/default.nix b/pkgs/tools/networking/simple-dlna-browser/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    socat
+> +  ];
+> +  binPaths = builtins.map (x: "${x}/bin") buildInputs;
+> +  paths = builtins.concatStringsSep ":" binPaths;
+> +in
+> +pkgs.stdenv.mkDerivation {
+> +  name = "simple-dlna-browser";
+> +  meta = {
 
-Please put this into a separate commit with the message ``maintainers: add NAME`` and sort it alphabetically.
+meta must be last
