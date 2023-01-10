@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cbqn: Fix Darwin No Lib Output
-Date: Tue, 10 Jan 2023 16:40:59 +0000
-Message-ID: <209947.c1377545503@nixpkgs.nixlore.dev>
-In-Reply-To: <209947@nixpkgs.nixlore.dev>
-References: <209947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thanos: 0.29.0 -> 0.30.1
+Date: Tue, 10 Jan 2023 16:42:22 +0000
+Message-ID: <209713.merged.1673368942@nixpkgs.nixlore.dev>
+In-Reply-To: <209713@nixpkgs.nixlore.dev>
+References: <209713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209947#issuecomment-1377545503
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209713
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a better solution is to not create these outputs on macOS at all, since they'd be empty. You can make the `outputs` list depend on the platform.
+Merged into master as ee3623a4a3a45b9622d9c68a0a12eecc956cf04f.
