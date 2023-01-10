@@ -1,13 +1,13 @@
-From: "JakDar" <JakDar@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zap: fix wrapper always overwritting user config
-Date: Tue, 10 Jan 2023 21:36:37 +0000
-Message-ID: <164777.rc1066370062@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 23:05:52 +0000
+Message-ID: <164777.rc1066430414@nixpkgs.nixlore.dev>
 In-Reply-To: <164777.rc1064203314@nixpkgs.nixlore.dev>
 References: <164777@nixpkgs.nixlore.dev> <164777.rc1064203314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164777#discussion_r1066370062
-X-GitHub-Login: JakDar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164777#discussion_r1066430414
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  # issues if zap tries to copy config on it's own.
 > +  runner = writeScriptBin "zap" ''
 
-Switched `writeScriptBin` to `writeShellApplication`. 
+> I don't see any magic that would accept JAVA_HOME=jre outside of the script text.
 
-I don't see any magic that would accept `JAVA_HOME=jre` outside of the script `text`.
+my bad the tricks is only for mkDerivation
 
-As of 
-> it would allow to remove the explicit substitute
+> If you mean getting rid of `substituteInPlace`
 
-You mean setting `PATH`? If so - cool :smiley:
-If you mean getting rid of `substituteInPlace` - I don't know how to accomplish this to be honest :sweat:
+For removing `substituteInPlace` if you inverse the dependencies you will be able to use string interpolation with `${original_zap}`. Anyway you greatly improved zap :)
