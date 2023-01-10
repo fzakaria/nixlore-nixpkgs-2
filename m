@@ -1,15 +1,49 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/80] Merge release-22.11 into staging-next-22.11
-Date: Tue, 10 Jan 2023 16:46:44 +0000
-Message-ID: <210066.patch.503c33d71c0b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_72/80]_git:_2.38.1_=E2=86=92_2.38.3?=
+Date: Tue, 10 Jan 2023 16:46:45 +0000
+Message-ID: <210066.patch.d44ee84d4bd3@nixpkgs.nixlore.dev>
 In-Reply-To: <210066@nixpkgs.nixlore.dev>
 References: <210066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066/commits/503c33d71c0b727209f777049688138e666f20d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066/commits/d44ee84d4bd3c60ff68ad9a97a6e967a18b8699e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 503c33d71c0b727209f777049688138e666f20d1 is a merge and has no patch of its own.]
+Advisories:
+
+- https://github.blog/2023-01-17-git-security-vulnerabilities-announced-2/
+
+CVEs:
+
+- CVE-2022-23521
+- CVE-2022-41903
+- CVE-2022-41953
+---
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 2d63ae403791..a963971c85c1 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -28,7 +28,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
+ 
+ let
+-  version = "2.38.1";
++  version = "2.38.3";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+ in
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "sha256-l9346liiueD7wlCOJFAoynWRG9ONFVFhaxSMGqV0Ctk=";
++    sha256 = "sha256-JMU5R5Vx27lmeDJEL//XKf4hkugcygczfZXv34RYLGs=";
+   };
+ 
+   outputs = [ "out" ] ++ lib.optional withManual "doc";
