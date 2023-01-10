@@ -1,17 +1,27 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 10 Jan 2023 18:23:49 +0000
-Message-ID: <209941.c1377672610@nixpkgs.nixlore.dev>
-In-Reply-To: <209941@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openai: 0.25.0 -> 0.26.1
+Date: Tue, 10 Jan 2023 18:47:44 +0000
+Message-ID: <209934.rc1066177371@nixpkgs.nixlore.dev>
+In-Reply-To: <209934.rc1065933442@nixpkgs.nixlore.dev>
+References: <209934@nixpkgs.nixlore.dev> <209934.rc1065933442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#issuecomment-1377672610
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209934#discussion_r1066177371
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I got an answer by glaxnimate's team: https://gitlab.com/mattbas/glaxnimate/-/issues/545. They say they plan to modify their software to cut it in smaller, reusable libraries, but they had no time to do it so far. So I guess for now it's better to use submodules rather than spending time on writing patches that would eventually be unnecessary.
+> diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+> @@ -29,29 +40,28 @@ buildPythonPackage rec {
+> [...]
+> +    aiohttp
+>      requests
+>      tqdm
+> +  ] ++ lib.optionals (pythonOlder "3.8") [
+>      typing-extensions
+>    ];
+>  
+>    passthru.optional-dependencies = {
 
-If you are good with that, I can remove `glaxnimate` from the list of dependencies, squash & modify the commit name once @SuperSandro2000 gives me the appropriate name to give to the commit, and we can merge if everything is good for you.
+Can't use `rec` here cause it because `wandb` from `passthru.optional-dependencies` to shadow `wandb` (the Python package). So I used `passthru.optional-dependencies.datalib` since there is already a `rec` on for on the set of the package definition.
