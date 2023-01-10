@@ -1,26 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 10 Jan 2023 15:39:25 +0000
-Message-ID: <209941.rc1065938091@nixpkgs.nixlore.dev>
-In-Reply-To: <209941.rc1065635196@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev> <209941.rc1065635196@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 15:39:41 +0000
+Message-ID: <209941.rc1065938437@nixpkgs.nixlore.dev>
+In-Reply-To: <209941.rc1065633199@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev> <209941.rc1065633199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065938091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065938437
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-> @@ -55,7 +58,11 @@ mkDerivation rec {
->      ladspa-sdk
->      ladspaPlugins
->      rubberband
-> -  ];
-> +  ] ++ lib.optionals enableGlaxnimate ([
-> +    # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
-> +    glaxnimate
-> +    # Not sure why, but mlt needs to compile itself glaxinate, instead of picking the parent project (that, admitingly, only contains the binary)
+> @@ -33,7 +35,8 @@ mkDerivation rec {
+>      owner = "mltframework";
+>      repo = "mlt";
+>      rev = "v${version}";
+> -    sha256 = "sha256-Y7lbfwA0lkQB3PjYQIQaQ0BeXGcgyCmMnDqqZJ8zUaA=";
+> +    sha256 = "sha256-rio8HpSa3CpyyrrbaaEmHzM+xJgCl1CCAlVs/9IXq9U=";
+> +    fetchSubmodules = true; # For now only contains glaxnimate… not sure how/if it's possible to use directly the packaged glaxnimate.
 
-if glaxnimate always requires it's buildInputs to be used as a library we should propagate them instead.
+Can we symlink our glaxnimate to that location instead?
