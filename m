@@ -1,26 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 10 Jan 2023 15:38:30 +0000
-Message-ID: <209941.rc1065936996@nixpkgs.nixlore.dev>
-In-Reply-To: <209941.r1242464300@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev> <209941.r1242464300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mani: 0.22.0 -> 0.23.0
+Date: Tue, 10 Jan 2023 15:38:54 +0000
+Message-ID: <209787.c1377459224@nixpkgs.nixlore.dev>
+In-Reply-To: <209787@nixpkgs.nixlore.dev>
+References: <209787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065936996
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209787#issuecomment-1377459224
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-> @@ -65,7 +72,7 @@ mkDerivation rec {
->      # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
->      "-DCMAKE_SKIP_BUILD_RPATH=ON"
->      "-DMOD_OPENCV=ON"
-> -  ];
-> +  ] ++ lib.optional enableGlaxnimate "-DMOD_GLAXNIMATE=ON"; # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
+Result of `nixpkgs-review pr 209787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  ] ++ lib.optional enableGlaxnimate "-DMOD_GLAXNIMATE=ON";
-```
-that is clear from the line already and I am not sure why we link the issue here which can be closed after this is merged.
+  1 package built:
+
+- mani
