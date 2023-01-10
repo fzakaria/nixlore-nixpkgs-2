@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa: 2.2.12 -> 2.2.13
-Date: Tue, 10 Jan 2023 12:16:49 +0000
-Message-ID: <209953.c1377176266@nixpkgs.nixlore.dev>
-In-Reply-To: <209953@nixpkgs.nixlore.dev>
-References: <209953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.exceptiongroup: 1.0.4 -> 1.1.0, python310Packages.cachetools: 5.2.0 -> 5.2.1
+Date: Tue, 10 Jan 2023 12:17:08 +0000
+Message-ID: <210028.c1377176742@nixpkgs.nixlore.dev>
+In-Reply-To: <210028@nixpkgs.nixlore.dev>
+References: <210028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209953#issuecomment-1377176266
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210028#issuecomment-1377176742
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sherpa
+@ofborg build python310Packages.exceptiongroup python310Packages.requests-cache python310Packages.cattrs
