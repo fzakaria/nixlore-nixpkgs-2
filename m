@@ -1,32 +1,44 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] namecoin: remove infinisil as a maintainer
-Date: Tue, 10 Jan 2023 11:32:59 +0000
-Message-ID: <210023.patch.58bc9d9e7d01@nixpkgs.nixlore.dev>
-In-Reply-To: <210023@nixpkgs.nixlore.dev>
-References: <210023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-watcher: 0.17.0 -> 0.21.2
+Date: Tue, 10 Jan 2023 11:33:34 +0000
+Message-ID: <210024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210023/commits/58bc9d9e7d0121d5ec1f6da0f0af0f6c636caff0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210024
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't used namecoin in years and don't intend to ever use it again :)
----
- pkgs/applications/blockchains/namecoin/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/namecoin/default.nix b/pkgs/applications/blockchains/namecoin/default.nix
-index ffa9a5d3c226..e2f2d57fc829 100644
---- a/pkgs/applications/blockchains/namecoin/default.nix
-+++ b/pkgs/applications/blockchains/namecoin/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
-     homepage = "https://namecoin.org";
-     license = licenses.mit;
--    maintainers = with maintainers; [ infinisil ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
-   };
- }
+Update `bazel-watcher`.
+
+See release notes: https://github.com/bazelbuild/bazel-watcher/releases
+Commits: https://github.com/bazelbuild/bazel-watcher/compare/v0.17.0...v0.21.2
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210024
+base-commit: 6ee341bb7e7cb251f2b2dfb7be1abe9de5c7d429
