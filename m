@@ -1,13 +1,13 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: divided into lts package and stable
-Date: Mon, 09 Jan 2023 17:09:42 +0000
-Message-ID: <201487.closed.1673284182@nixpkgs.nixlore.dev>
-In-Reply-To: <201487@nixpkgs.nixlore.dev>
-References: <201487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nameparser: 1.1.1 -> 1.1.2
+Date: Tue, 10 Jan 2023 16:55:00 +0000
+Message-ID: <201327.closed.1673369700@nixpkgs.nixlore.dev>
+In-Reply-To: <201327@nixpkgs.nixlore.dev>
+References: <201327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201487
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201327
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
