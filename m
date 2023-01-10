@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Tue, 10 Jan 2023 10:51:30 +0000
-Message-ID: <209769.r1241954679@nixpkgs.nixlore.dev>
-In-Reply-To: <209769@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.74.2.22355 -> 1.74.3.23010
+Date: Tue, 10 Jan 2023 10:54:36 +0000
+Message-ID: <210000.c1377073414@nixpkgs.nixlore.dev>
+In-Reply-To: <210000@nixpkgs.nixlore.dev>
+References: <210000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#pullrequestreview-1241954679
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210000#issuecomment-1377073414
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please follow the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) when naming your commits.
+@ofborg test vscodium
