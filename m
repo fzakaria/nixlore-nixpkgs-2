@@ -1,44 +1,45 @@
-From: "Thibault Gagnaux" <tgagnaux@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glaxnimate: disable failing integration test on darwin
-Date: Tue, 10 Jan 2023 10:48:14 +0000
-Message-ID: <210017.patch.2429ec5602bc@nixpkgs.nixlore.dev>
-In-Reply-To: <210017@nixpkgs.nixlore.dev>
-References: <210017@nixpkgs.nixlore.dev>
+Subject: steamtinkerlaunch: doesn't do anything
+Date: Tue, 10 Jan 2023 10:50:09 +0000
+Message-ID: <210018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210017/commits/2429ec5602bc65b907ede063656244d545580fbd
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/glaxnimate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
-index 2fdb82869f3b..a688e0476256 100644
---- a/pkgs/applications/video/glaxnimate/default.nix
-+++ b/pkgs/applications/video/glaxnimate/default.nix
-@@ -13,7 +13,7 @@
- , testers
- , qtsvg
- , qtimageformats
--# For the tests
-+  # For the tests
- , glaxnimate # Call itself, for the tests
- , xvfb-run
- }:
-@@ -67,10 +67,10 @@ stdenv.mkDerivation rec {
- 
-   qtWrapperArgs = [ ''--prefix PATH : ${python3WithLibs}/bin'' ];
- 
--  passthru.tests.version = testers.testVersion {
-+  passthru.tests.version = lib.optionalAttrs stdenv.isLinux (testers.testVersion {
-     package = glaxnimate;
-     command = "${xvfb-run}/bin/xvfb-run glaxnimate --version";
--  };
-+  });
- 
-   meta = with lib; {
-     homepage = "https://gitlab.com/mattbas/glaxnimate";
+Steam Tinker Launch doesn't do anything. A game started with it just closes again without ever showing any sign of life.
+
+I tried Planetside 2 and TrackMania Nations Forever.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `ln -sfn /run/current-system/sw/bin/steamtinkerlaunch /Volumes/Games/Steam/compatibilitytools.d/SteamTinkerLaunch/steamtinkerlaunch` (because regular install installs the unwrapped version which obviously doesn't work, see https://github.com/NixOS/nixpkgs/issues/295902)
+2. Select Steam Tinker Launch as compat tool for Steam game
+3. Run Steam game
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+I should at least see the GUI.
+
+### Additional context
+Add any other context about the problem here.
+
+[steamtinkerlaunch.log](https://github.com/NixOS/nixpkgs/files/10381782/steamtinkerlaunch.log)
+
+### Notify maintainers
+
+@urandom2
+
+### Metadata
+
+a518c77148585023ff56022f09c4b2c418a51ef5
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210018
