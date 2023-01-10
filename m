@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.precis-i18n: 1.0.4 -> 1.0.5
-Date: Tue, 10 Jan 2023 20:45:05 +0000
-Message-ID: <210099.patch.b6fbf0143acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.precis-i18n: add changelog to meta
+Date: Tue, 10 Jan 2023 20:45:06 +0000
+Message-ID: <210099.patch.95e942aa8db6@nixpkgs.nixlore.dev>
 In-Reply-To: <210099@nixpkgs.nixlore.dev>
 References: <210099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210099/commits/b6fbf0143acb804f080c438614a5eadcbd4226e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210099/commits/95e942aa8db6c2737840521ae99c79a13a643289
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/precis-i18n/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/precis-i18n/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/precis-i18n/default.nix b/pkgs/development/python-modules/precis-i18n/default.nix
-index f6e0459139a0..cb820f6e422d 100644
+index cb820f6e422d..8d5969d18f08 100644
 --- a/pkgs/development/python-modules/precis-i18n/default.nix
 +++ b/pkgs/development/python-modules/precis-i18n/default.nix
-@@ -6,7 +6,7 @@
+@@ -23,8 +23,9 @@ buildPythonPackage rec {
+   ];
  
- buildPythonPackage rec {
-   pname = "precis-i18n";
--  version = "1.0.4";
-+  version = "1.0.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -14,8 +14,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "byllyfish";
-     repo = "precis_i18n";
--    rev = "v${version}";
--    hash = "sha256-90yNusUyz8qJi7WWYIFhHzrpvu1TqxfpT+lv2CVhSR8=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-DSm+KomveGs9ZzNFiT0B1gAjx2fh0BaUdKW0J+kW24U=";
+   meta = with lib; {
+-    homepage = "https://github.com/byllyfish/precis_i18n";
+     description = "Internationalized usernames and passwords";
++    homepage = "https://github.com/byllyfish/precis_i18n";
++    changelog = "https://github.com/byllyfish/precis_i18n/blob/v${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
    };
- 
-   pythonImportsCheck = [
