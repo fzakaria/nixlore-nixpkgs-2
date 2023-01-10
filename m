@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libargs: 6.3.0 -> 6.4.4
-Date: Tue, 10 Jan 2023 14:52:36 +0000
-Message-ID: <209826.merged.1673362356@nixpkgs.nixlore.dev>
-In-Reply-To: <209826@nixpkgs.nixlore.dev>
-References: <209826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/path/tests: Fix property tests when "-n" is generated
+Date: Tue, 10 Jan 2023 14:52:53 +0000
+Message-ID: <210042.merged.1673362373@nixpkgs.nixlore.dev>
+In-Reply-To: <210042@nixpkgs.nixlore.dev>
+References: <210042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209826
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210042
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 110ce492b807362af7f2a13aa2bc13f85395b04d.
+Merged into master as 80a68f8255ce7201a2b2e9fbeae53499392060d5.
