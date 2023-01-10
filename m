@@ -1,41 +1,35 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] qt5/qtwebengine: use homebrew version of python3 patches
-Date: Tue, 10 Jan 2023 16:25:40 +0000
-Message-ID: <210062.patch.251474b8cd83@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] mesa: build with SDK 11 on Darwin
+Date: Tue, 10 Jan 2023 16:25:41 +0000
+Message-ID: <210062.patch.1f7691c10baf@nixpkgs.nixlore.dev>
 In-Reply-To: <210062@nixpkgs.nixlore.dev>
 References: <210062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210062/commits/251474b8cd83dc7ca2c8120fffdc9a964cb62292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210062/commits/1f7691c10bafbbaf2d680134c39f6047a9bc35d0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works on Mac
+Fixes build on x86_64-darwin
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index b877fda244a2..dd33d9614207 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -55,14 +55,14 @@ let
-     qtserialport = [ ./qtserialport.patch ];
-     qtwebengine = [
-       (fetchpatch {
--        url = "https://github.com/archlinux/svntogit-packages/raw/372ae3de526f783bdcb5d51b997fbf511055466a/trunk/qt5-webengine-python3.patch";
-+        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a6f16c6daea3b5a1f7bc9f175d1645922c131563/qt5/qt5-webengine-python3.patch";
-         hash = "sha256-rUSDwTucXVP3Obdck7LRTeKZ+JYQSNhQ7+W31uHZ9yM=";
-       })
-       (fetchpatch {
--        url = "https://github.com/archlinux/svntogit-packages/raw/372ae3de526f783bdcb5d51b997fbf511055466a/trunk/qt5-webengine-chromium-python3.patch";
-+        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/7ae178a617d1e0eceb742557e63721af949bd28a/qt5/qt5-webengine-chromium-python3.patch";
-         stripLen = 1;
-         extraPrefix = "src/3rdparty/";
--        hash = "sha256-BODOw1ksPPns2fmMrk6KC5Po513xB0f1ycbsIL9MmHE=";
-+        hash = "sha256-MZGYeMdGzwypfKoSUaa56K3inbcGRx7he/+AFyk5ekA=";
-       })
-     ] ++ lib.optionals stdenv.isDarwin [
-       ./qtwebengine-darwin-no-platform-check.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 035e6397a967..b2e93a5bede9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21837,8 +21837,9 @@ with pkgs;
+ 
+   mesa = callPackage ../development/libraries/mesa {
+     llvmPackages = llvmPackages_latest;
+-    inherit (darwin.apple_sdk.frameworks) OpenGL;
+-    inherit (darwin.apple_sdk.libs) Xplugin;
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
++    inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
++    inherit (darwin.apple_sdk_11_0.libs) Xplugin;
+   };
+ 
+   mesa_glu =  callPackage ../development/libraries/mesa-glu {
