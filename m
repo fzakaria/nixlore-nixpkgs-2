@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deterministic-uname: init
-Date: Tue, 10 Jan 2023 21:19:36 +0000
-Message-ID: <210102.rc1066358172@nixpkgs.nixlore.dev>
-In-Reply-To: <210102.rc1066354212@nixpkgs.nixlore.dev>
-References: <210102@nixpkgs.nixlore.dev> <210102.rc1066354212@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 21:22:11 +0000
+Message-ID: <210102.r1242985133@nixpkgs.nixlore.dev>
+In-Reply-To: <210102@nixpkgs.nixlore.dev>
+References: <210102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#discussion_r1066358172
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#pullrequestreview-1242985133
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fake-uname/fake-uname.sh b/pkgs/build-support/fake-uname/fake-uname.sh
-> @@ -0,0 +1,179 @@
-> [...]
-> +hardware_platform=0
-> +operating_system=0
-> +
-> +
-> +@getopt@/bin/getopt --test > /dev/null && rc=$? || rc=$?
-> +if [[ $rc -ne 4 ]]; then
-> +  # This shouldn't happen.
-> +  echo "Warning: Enhanced getopt not supported, please open an issue." >&2
-
-added `in nixpkgs` to both here and lsb_release
+I approve of this as it's a lot less controversial that outright replacing uname everywhere. It might be a bit more annoying to apply to the right packages (less scalable), but it's a good first step towards solving impurity issues with uname. If this is applied in too many places we can always reconsider the replacement option.
