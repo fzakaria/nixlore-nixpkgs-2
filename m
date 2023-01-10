@@ -1,22 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colordiff: 1.0.20 -> 1.0.21
-Date: Tue, 10 Jan 2023 11:24:09 +0000
-Message-ID: <209925.c1377109613@nixpkgs.nixlore.dev>
-In-Reply-To: <209925@nixpkgs.nixlore.dev>
-References: <209925@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: doesn't do anything
+Date: Tue, 10 Jan 2023 11:24:33 +0000
+Message-ID: <210018.c1377110033@nixpkgs.nixlore.dev>
+In-Reply-To: <210018@nixpkgs.nixlore.dev>
+References: <210018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209925#issuecomment-1377109613
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1377110033
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+it would be useful to note if there is anything that you know works with the upstream script directly, that fails with this derivation, controlling for operating system differences where possible. failing that, let us know if you can get anything running as expected; otherwise, we may just need to mark this one as broken, until somebody with more steam/wine experience can assist.
 
-  4 packages built:
-
-- colordiff
-- cvise
-- diffoscope
-- diffoscopeMinimal
+this derivation is basically just a bash script, so the packaging effort was largely a matter of checking to see if we were wrapping all the dependencies; as a non-gamer myself, I was unable to test this against anything specific, as documented in #200157.
