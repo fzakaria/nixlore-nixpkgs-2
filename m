@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "LightningRhino" <LightningRhino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qca-qt5: 2.3.4 -> 2.3.5
-Date: Tue, 10 Jan 2023 14:01:50 +0000
-Message-ID: <206760.merged.1673359310@nixpkgs.nixlore.dev>
-In-Reply-To: <206760@nixpkgs.nixlore.dev>
-References: <206760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] looking-glass-client/kvmfr: B5.0.1 -> B6
+Date: Tue, 10 Jan 2023 15:43:52 +0000
+Message-ID: <207033.c1377465890@nixpkgs.nixlore.dev>
+In-Reply-To: <207033@nixpkgs.nixlore.dev>
+References: <207033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206760
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207033#issuecomment-1377465890
+X-GitHub-Login: LightningRhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d81bc4beae4fc72ef320285f2013262f76ac80dc.
+Is there a problem with the new package?
