@@ -1,15 +1,15 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.74.2.22355 -> 1.74.3.23010
-Date: Tue, 10 Jan 2023 10:54:36 +0000
-Message-ID: <210000.c1377073414@nixpkgs.nixlore.dev>
-In-Reply-To: <210000@nixpkgs.nixlore.dev>
-References: <210000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Glaxnimate: init at 0.5.1
+Date: Tue, 10 Jan 2023 10:56:35 +0000
+Message-ID: <209669.c1377075638@nixpkgs.nixlore.dev>
+In-Reply-To: <209669@nixpkgs.nixlore.dev>
+References: <209669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210000#issuecomment-1377073414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209669#issuecomment-1377075638
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test vscodium
+Ok, lesson certainly learned: Inspect commit messages closely before merging.
