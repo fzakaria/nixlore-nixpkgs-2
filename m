@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "luxus" <luxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updating stable nixos version in preface.
-Date: Tue, 10 Jan 2023 02:50:31 +0000
-Message-ID: <209493.merged.1673319031@nixpkgs.nixlore.dev>
-In-Reply-To: <209493@nixpkgs.nixlore.dev>
-References: <209493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sketchybar: 2.8.2 -> 2.12.3
+Date: Tue, 10 Jan 2023 04:08:34 +0000
+Message-ID: <209260.c1376705152@nixpkgs.nixlore.dev>
+In-Reply-To: <209260@nixpkgs.nixlore.dev>
+References: <209260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209493
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209260#issuecomment-1376705152
+X-GitHub-Login: luxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a94eb26e400ddbb6bee3c5048d9209c108dfb8e.
+https://github.com/FelixKratz/SketchyBar/releases/tag/v2.13.2 could you update to the release?
