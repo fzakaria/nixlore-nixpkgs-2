@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.huawei-lte-api: 1.6.10 -> 1.6.11
-Date: Tue, 10 Jan 2023 07:43:02 +0000
-Message-ID: <209998.c1376849726@nixpkgs.nixlore.dev>
-In-Reply-To: <209998@nixpkgs.nixlore.dev>
-References: <209998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] zoneminder: fix linking against mariadb
+Date: Tue, 10 Jan 2023 07:43:50 +0000
+Message-ID: <209893.merged.1673336630@nixpkgs.nixlore.dev>
+In-Reply-To: <209893@nixpkgs.nixlore.dev>
+References: <209893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209998#issuecomment-1376849726
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209893
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209998` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.huawei_lte
-- python310Packages.huawei-lte-api
-- python39Packages.huawei-lte-api
+Merged into release-22.11 as 1e7b85541201c8fdaa0b3cfe968c3d52d5680fac.
