@@ -1,15 +1,22 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MRAN retirement
-Date: Tue, 10 Jan 2023 22:00:55 +0000
-Message-ID: <209871.c1377949090@nixpkgs.nixlore.dev>
-In-Reply-To: <209871@nixpkgs.nixlore.dev>
-References: <209871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
+Date: Tue, 10 Jan 2023 22:16:29 +0000
+Message-ID: <209769.rc1066399274@nixpkgs.nixlore.dev>
+In-Reply-To: <209769.rc1065623974@nixpkgs.nixlore.dev>
+References: <209769@nixpkgs.nixlore.dev> <209769.rc1065623974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209871#issuecomment-1377949090
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1066399274
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Posit Public Package Manager](https://packagemanager.rstudio.com/client/#/repos/2/overview) is a similar service. I'm not sure if it's equivalent to MRAN. `https://packagemanager.rstudio.com/cran/${datestr}` or `/latest` could work
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8352,6 +8352,13 @@
+>      githubId = 265084;
+>      name = "Jason O'Conal";
+>    };
+> +  loveisgrief = {
+
+Done in 7df27f1
