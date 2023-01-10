@@ -1,21 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Damjan Georgievski" <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/80] staging-next-22.11 - iteration 3 - 2023-01-10
-Date: Tue, 10 Jan 2023 16:45:33 +0000
-Message-ID: <210066@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/80] nghttp2: 1.49.0 -> 1.51.0
+Date: Tue, 10 Jan 2023 16:45:34 +0000
+Message-ID: <210066.patch.8056dd656ca5@nixpkgs.nixlore.dev>
+In-Reply-To: <210066@nixpkgs.nixlore.dev>
+References: <210066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066/commits/8056dd656ca546ed7ef6c6f28b9aec5b5645fe3a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-22.11/unstable#tabs-constituents
-- jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-next-22.11
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-22.11 PR: https://github.com/NixOS/nixpkgs/pull/206838
+fixes `curl: (92) HTTP/2 stream 0 was not closed cleanly: PROTOCOL_ERROR (err 1)` when
+`curl https://www.nginx.com/`
 
+Changes:
+* https://nghttp2.org/blog/2022/09/21/nghttp2-v1-50-0/
+> This release adds nghttp2_option_set_no_rfc9113_leading_and_trailing_ws_validation
+> which disables checking leading and trailing white spaces against HTTP field value.
+
+* https://nghttp2.org/blog/2022/11/13/nghttp2-v1-51-0/
+
+(cherry picked from commit 515c893cdac14b28075e61b1135ffb61c6ca5a3b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210066
-base-commit: cdead16a444a3e5de7bc9b0af8e198b11bb01804
+ pkgs/development/libraries/nghttp2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
+index 8e3264dcbc51..f118467b56cf 100644
+--- a/pkgs/development/libraries/nghttp2/default.nix
++++ b/pkgs/development/libraries/nghttp2/default.nix
+@@ -31,11 +31,11 @@ assert enableJemalloc -> enableApp;
+ 
+ stdenv.mkDerivation rec {
+   pname = "nghttp2";
+-  version = "1.49.0";
++  version = "1.51.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/${pname}/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-LNTbfXX3FJQVMknL6UoJLaTG7NdCQPirGM9kTZ1l9u4=";
++    sha256 = "sha256-6z6m9bYMbT7b8GXgT0NOjtYpGlyxoHkZxBcwqx/MAOA=";
+   };
+ 
+   outputs = [ "bin" "out" "dev" "lib" ]
