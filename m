@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gore: 0.5.5 -> 0.5.6
-Date: Tue, 10 Jan 2023 15:16:59 +0000
-Message-ID: <209729.merged.1673363819@nixpkgs.nixlore.dev>
-In-Reply-To: <209729@nixpkgs.nixlore.dev>
-References: <209729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdt: init at 0.5.1
+Date: Tue, 10 Jan 2023 15:20:23 +0000
+Message-ID: <209803.c1377433399@nixpkgs.nixlore.dev>
+In-Reply-To: <209803@nixpkgs.nixlore.dev>
+References: <209803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209729
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209803#issuecomment-1377433399
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea4433ac6fb19920cf929c5ef087a361d41f9a2.
+Result of `nixpkgs-review pr 209803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vkdt
