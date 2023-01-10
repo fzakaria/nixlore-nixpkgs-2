@@ -1,48 +1,15 @@
-From: "Sunghoon Kang" <me@hoon.dev>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] flutter: fix hash
-Date: Tue, 10 Jan 2023 16:46:34 +0000
-Message-ID: <210067.patch.8cb834992842@nixpkgs.nixlore.dev>
-In-Reply-To: <210067@nixpkgs.nixlore.dev>
-References: <210067@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/80] Merge release-22.11 into staging-next-22.11
+Date: Tue, 10 Jan 2023 16:46:35 +0000
+Message-ID: <210066.patch.c7a48f4c6140@nixpkgs.nixlore.dev>
+In-Reply-To: <210066@nixpkgs.nixlore.dev>
+References: <210066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067/commits/8cb834992842f291f82da59e12a9804253f35221
-X-GitHub-Login: devholic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066/commits/c7a48f4c61409085a25c4378fad920969adf408d
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sunghoon Kang <me@hoon.dev>
----
- .../compilers/flutter/engine-artifacts/hashes.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-index 7d791c5e2d03..fb5134739f76 100644
---- a/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-+++ b/pkgs/development/compilers/flutter/engine-artifacts/hashes.nix
-@@ -56,20 +56,20 @@
-       "artifacts.zip" = "sha256-gG/OcCJE3XPO6T8bltMtPxdlYX5HQ/4qYsdHe0OdDaE=";
-     };
-     darwin-x64 = {
--      "FlutterEmbedder.framework.zip" = "sha256-tU/Y1ZJD5j03KaH2Qm/ltc/royX3yikqkHVfxcokV48=";
--      "FlutterMacOS.framework.zip" = "sha256-yjr3xCrJ/HUWD90R2Hk4JC91sDiQYD9I92c7/0KwW1Q=";
-+      "FlutterEmbedder.framework.zip" = "sha256-G84GGK6gtR+CYu9S/GhdNTL4KWqgFBp8QdvWOq+IZlk=";
-+      "FlutterMacOS.framework.zip" = "sha256-1/txBoXDIs7Gn5zsZ4jYQXK73+iaZV4sRdYKqEBUTxU=";
-       "artifacts.zip" = "sha256-H7Moy6E1eRrOXYYAIgiJHOmstyy3YaCnu8O3IPr9BK8=";
-       "font-subset.zip" = "sha256-VSkG3zZw/4DDInwxPaMXT2B1LXIb0Ejkb2xf5SVrwW4=";
-       "gen_snapshot.zip" = "sha256-Pknv1fUcXGbWzt6So0DgWnvL4b43k51KMWiX1YXd2As=";
-     };
-     darwin-x64-profile = {
--      "FlutterMacOS.framework.zip" = "sha256-YxskgIfeBn/OqR3O9TRUc4UEnfGVb0WihwSSi3lZrsY=";
-+      "FlutterMacOS.framework.zip" = "sha256-3umN1HNX4UA00EFsBnWS0X04QRKlcCnChDYd9L6x1L4=";
-       "artifacts.zip" = "sha256-8Aj2+nTKKeVLEYN+swVlVqRB/3fVSwrb3i1g1JUDsNY=";
-       "gen_snapshot.zip" = "sha256-bi3RqSdOQODpPmY+eBUQPiNeZ/bECoOUx/pOADpTZiA=";
-     };
-     darwin-x64-release = {
-       "FlutterMacOS.dSYM.zip" = "sha256-LfDQuCcBXEV3Jao/sbfIvjn1d2ZfZrWgzNzFE1zE3Rw=";
--      "FlutterMacOS.framework.zip" = "sha256-R6B2fBKfbvfsD7YNWNbuS4qRknOaZ9kfiN4S7z9sLC0=";
-+      "FlutterMacOS.framework.zip" = "sha256-2xuPPJifdu/kvvtR0viMvbTOXfv8ndtNAhTmef8863o=";
-       "artifacts.zip" = "sha256-3p41zRjvWYCl/Kk/7/0MjV2FS10XEtyX1hYmxTHT8lU=";
-       "gen_snapshot.zip" = "sha256-ExXwj1QO1XQznZ49rW08tibA5BaURShE6pUYDokZfpE=";
-     };
+[nixlore: commit c7a48f4c61409085a25c4378fad920969adf408d is a merge and has no patch of its own.]
