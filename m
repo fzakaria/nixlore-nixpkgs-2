@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] namecoin: 23.0 -> 24.0
-Date: Tue, 10 Jan 2023 11:32:58 +0000
-Message-ID: <210023.patch.4a15f0b45d2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] namecoin: remove infinisil as a maintainer
+Date: Tue, 10 Jan 2023 11:32:59 +0000
+Message-ID: <210023.patch.58bc9d9e7d01@nixpkgs.nixlore.dev>
 In-Reply-To: <210023@nixpkgs.nixlore.dev>
 References: <210023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210023/commits/4a15f0b45d2d9beaf6ebb8c23333d167f2f0d2f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210023/commits/58bc9d9e7d0121d5ec1f6da0f0af0f6c636caff0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Haven't used namecoin in years and don't intend to ever use it again :)
 ---
- pkgs/applications/blockchains/namecoin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/namecoin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/blockchains/namecoin/default.nix b/pkgs/applications/blockchains/namecoin/default.nix
-index a42e474c258a..ffa9a5d3c226 100644
+index ffa9a5d3c226..e2f2d57fc829 100644
 --- a/pkgs/applications/blockchains/namecoin/default.nix
 +++ b/pkgs/applications/blockchains/namecoin/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "namecoin" + lib.optionalString (!withGui) "d";
--  version = "23.0";
-+  version = "24.0";
- 
-   src = fetchFromGitHub {
-     owner = "namecoin";
-     repo = "namecoin-core";
-     rev = "nc${version}";
--    sha256 = "sha256-MfqJ7EcJvlQ01Mr1RQpXVNUlGIwNqFTxrVwGa+Hus+A=";
-+    sha256 = "sha256-DSUYqNHgPsHVwx3G83pZdzsTjhX2X2mMqt+lAlIuGp0=";
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
+     homepage = "https://namecoin.org";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ infinisil ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
    };
- 
-   nativeBuildInputs = [
+ }
