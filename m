@@ -1,42 +1,27 @@
-From: "Ian M. Jones" <ian@ianmjones.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wails: 2.2.0 -> 2.3.1
-Date: Tue, 10 Jan 2023 21:24:51 +0000
-Message-ID: <210107.patch.07584906a434@nixpkgs.nixlore.dev>
-In-Reply-To: <210107@nixpkgs.nixlore.dev>
-References: <210107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jfrog-cli: init at 2.32.0
+Date: Tue, 10 Jan 2023 21:30:06 +0000
+Message-ID: <210081.rc1066365600@nixpkgs.nixlore.dev>
+In-Reply-To: <210081.patch.f2af8bd53270@nixpkgs.nixlore.dev>
+References: <210081@nixpkgs.nixlore.dev> <210081.patch.f2af8bd53270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210107/commits/07584906a4342d6d64d758e9bc56b11eb0259a1d
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210081#discussion_r1066365600
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wails/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/jfrog-cli/default.nix b/pkgs/tools/misc/jfrog-cli/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkgs.glibc.static ];
+> +  CGO_ENABLED = 0;
+> +  ldflags = [
+> +    "-w"
+> +    "-extldflags"
+> +    "-static"
+> +  ];
 
-diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
-index 714354b0597a..0b6dc6ab05f1 100644
---- a/pkgs/development/tools/wails/default.nix
-+++ b/pkgs/development/tools/wails/default.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule rec {
-   pname = "wails";
--  version = "2.2.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "wailsapp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-g5tZUVOZ2ywD2vS9B3y3GHaoABr2rSIZGUOsdUJOL8Q=";
-+    sha256 = "sha256-WKA21bU7H9V/X3oPGTgf8ysXX91/tjfEqEzkBMgtMRM=";
-   } + "/v2";
- 
--  vendorSha256 = "sha256-jRW8SROt0CON17xZ+I3WiQow7yC1ly7pPHgbpEr1kW8=";
-+  vendorSha256 = "sha256-MPdAl8fwIoO+0IDTWVDktQND/BM/v7sms13l9PNjKDY=";
- 
-   proxyVendor = true;
- 
+@Detegr What is the reason to make the binary static? I don't see a benefit in doing this in nixpkgs.
