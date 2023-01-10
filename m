@@ -1,36 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] chromiumDev: 110.0.5478.4 -> 110.0.5481.24
-Date: Tue, 10 Jan 2023 22:09:00 +0000
-Message-ID: <210115.patch.384bd25ec70e@nixpkgs.nixlore.dev>
-In-Reply-To: <210115@nixpkgs.nixlore.dev>
-References: <210115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deterministic-uname: init
+Date: Tue, 10 Jan 2023 22:09:54 +0000
+Message-ID: <210102.rc1066394895@nixpkgs.nixlore.dev>
+In-Reply-To: <210102@nixpkgs.nixlore.dev>
+References: <210102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210115/commits/384bd25ec70eff1c7053707a30f19e51619808b6
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#discussion_r1066394895
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88561ca46af57b3b1079e41f7769a36a862862b9)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/fake-uname/default.nix b/pkgs/build-support/fake-uname/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  # in os-specific/linux module packages
+> +  # --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+> +  # is a common thing to do.
+> +  modDirVersion = if modDirVersion != "" then modDirVersion else "unknown";
+> +
+> +  meta = with lib; {
+> +    description = "Print certain system information (hardcoded with NixOS values)";
+> +    license = [ licenses.mit ];
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index daf40e3aadfd..05a65260e96d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,9 +32,9 @@
-     }
-   },
-   "dev": {
--    "version": "110.0.5478.4",
--    "sha256": "0sn07gk53mc6xcmbq1jrxwf4lp2hmw6k9rmhsw36qf5alcdkx94h",
--    "sha256bin64": "0r63qj6gc74vrjp7fyygzf49prsyim03s3cv43fm85lnab9m4x6i",
-+    "version": "110.0.5481.24",
-+    "sha256": "1656qjbrrv276xxdlw0iv635sgm89r7nx32780zglm0lag3jx6ai",
-+    "sha256bin64": "0pzd441qghdhibcnh1f2fldsx5ddjjwfrjv1nwi15pf3cabymz5g",
-     "deps": {
-       "gn": {
-         "version": "2022-12-12",
+```suggestion
+        Description = ''
+      This package provides a replacement for `uname` whose output depends only
+      on `stdenv.buildPlatform`.  It is meant to be used from within derivations.
+
+      Many packages' build processes run `uname` at compile time and embed its
+      output into the result of the build.  Since `uname` calls into the kernel,
+      and the Nix sandbox currently does not intercept these calls, builds made
+      on different kernels will produce different results.
+    '';
+    license = [ licenses.mit ];
+```
