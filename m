@@ -1,44 +1,64 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.future: 0.18.2 -> 0.18.3
-Date: Tue, 10 Jan 2023 17:26:02 +0000
-Message-ID: <210072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.future: 0.18.2 -> 0.18.3
+Date: Tue, 10 Jan 2023 17:26:03 +0000
+Message-ID: <210072.patch.57b9fc2699b0@nixpkgs.nixlore.dev>
+In-Reply-To: <210072@nixpkgs.nixlore.dev>
+References: <210072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210072/commits/57b9fc2699b0158fb8c41a0578d414fcecce6a7c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should really remove future from the package set.
-
-###### Description of changes
 https://github.com/PythonCharmers/python-future/releases/tag/v0.18.3
 
 fixes CVE-2022-40899
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210072
-base-commit: 5fae6b5c74b345a81614a354e6c44eec3fcb2e29
+ .../python-modules/future/default.nix           | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/future/default.nix b/pkgs/development/python-modules/future/default.nix
+index a24ea8ab9723..7c4a5507b540 100644
+--- a/pkgs/development/python-modules/future/default.nix
++++ b/pkgs/development/python-modules/future/default.nix
+@@ -5,16 +5,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "future";
+-  version = "0.18.2";
++  version = "0.18.3";
++
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b1bead90b70cf6ec3f0710ae53a525360fa360d306a86583adc6bf83a4db537d";
++    hash = "sha256-NKF0Nu0elml6hvnePRWjsL4B2LyN6cHf/Vn7gjTtUwc=";
+   };
+ 
++  pythonImportsCheck = [
++    "future.builtins"
++    "future.moves"
++    "future.standard_library"
++    "past.builtins"
++    "past.translation"
++  ];
++
+   doCheck = false;
+ 
+   meta = {
++    changelog = "https://github.com/PythonCharmers/python-future/blob/v${version}/docs/whatsnew.rst";
+     description = "Clean single-source support for Python 3 and 2";
+     longDescription = ''
+       python-future is the missing compatibility layer between Python 2 and
+@@ -29,7 +40,7 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://python-future.org";
+     downloadPage = "https://github.com/PythonCharmers/python-future/releases";
+-    license = with lib.licenses; [ mit ];
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ prikhi ];
+   };
+ }
