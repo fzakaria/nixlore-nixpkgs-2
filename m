@@ -1,24 +1,15 @@
-From: "alloveras" <alloveras@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
-Date: Tue, 10 Jan 2023 09:33:10 +0000
-Message-ID: <206934.rc1065540815@nixpkgs.nixlore.dev>
-In-Reply-To: <206934.rc1061322293@nixpkgs.nixlore.dev>
-References: <206934@nixpkgs.nixlore.dev> <206934.rc1061322293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qca-qt5: 2.3.4 -> 2.3.5
+Date: Tue, 10 Jan 2023 14:01:50 +0000
+Message-ID: <206760.merged.1673359310@nixpkgs.nixlore.dev>
+In-Reply-To: <206760@nixpkgs.nixlore.dev>
+References: <206760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206934#discussion_r1065540815
-X-GitHub-Login: alloveras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206760
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-> @@ -54,7 +54,7 @@ let
->        srcs.remote_java_tools_for_testing
->        srcs."coverage_output_generator-v2.6.zip"
->        srcs.build_bazel_rules_nodejs
-> -      srcs."android_tools_pkg-0.26.0.tar.gz"
-> +      srcs."android_tools_pkg-0.27.0.tar.gz"
->        srcs."zulu11.56.19-ca-jdk11.0.15-linux_x64.tar.gz"
-
-Done ✅
+Merged into staging as d81bc4beae4fc72ef320285f2013262f76ac80dc.
