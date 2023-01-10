@@ -1,85 +1,42 @@
-From: "Beardhatcode" <git@beardhatcode.be>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dub: 1.23.0 -> 1.30.0
-Date: Tue, 10 Jan 2023 13:16:40 +0000
-Message-ID: <210039.patch.686405228bbb@nixpkgs.nixlore.dev>
-In-Reply-To: <210039@nixpkgs.nixlore.dev>
-References: <210039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polybar: Remove i3-gaps support
+Date: Tue, 10 Jan 2023 13:17:23 +0000
+Message-ID: <210040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210039/commits/686405228bbb703fe7535bbaa7de7a4c4e95b943
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210040
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump dub to latest version
+Breaks when no aliases are enabled since #208861.
+Does not appear to result in rebuilds.
 
-https://github.com/dlang/dub/releases/tag/v1.30.0
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/build-managers/dub/default.nix      | 21 ++++++++++---------
- 1 file changed, 11 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/dub/default.nix b/pkgs/development/tools/build-managers/dub/default.nix
-index 537653ea9b75..789cc3fcabe1 100644
---- a/pkgs/development/tools/build-managers/dub/default.nix
-+++ b/pkgs/development/tools/build-managers/dub/default.nix
-@@ -4,7 +4,7 @@ assert dcompiler != null;
- 
- stdenv.mkDerivation rec {
-   pname = "dub";
--  version = "1.23.0";
-+  version = "1.30.0";
- 
-   enableParallelBuilding = true;
- 
-@@ -12,18 +12,17 @@ stdenv.mkDerivation rec {
-     owner = "dlang";
-     repo = "dub";
-     rev = "v${version}";
--    sha256 = "06a4whsl1m600k096nwif83n7za3vr7pj1xwapncy5fcad1gmady";
-+    sha256 = "sha256-iVl7bjblvIxvrUX7Phq6h4AIAmZjNVkGYYFA1hhsE7c=";
-   };
- 
--  postUnpack = ''
--      patchShebangs .
--  '';
--
--  # Can be removed with https://github.com/dlang/dub/pull/1368
-   dubvar = "\\$DUB";
-   postPatch = ''
--      substituteInPlace test/fetchzip.sh \
--          --replace "dub remove" "\"${dubvar}\" remove"
-+    patchShebangs test
-+
-+
-+    # Can be removed with https://github.com/dlang/dub/pull/1368
-+    substituteInPlace test/fetchzip.sh \
-+        --replace "dub remove" "\"${dubvar}\" remove"
-   '';
- 
-   nativeBuildInputs = [ dcompiler libevent rsync ];
-@@ -50,7 +49,7 @@ stdenv.mkDerivation rec {
-   checkPhase = ''
-     export DUB=$NIX_BUILD_TOP/source/bin/dub
-     export PATH=$PATH:$NIX_BUILD_TOP/source/bin/
--    export DC=${dcompiler.out}/bin/${dcompiler.pname}
-+    export DC=${dcompiler.out}/bin/${if dcompiler.pname=="ldc" then "ldc2" else dcompiler.pname}
-     echo "DC out --> $DC"
-     export HOME=$TMP
- 
-@@ -103,6 +102,7 @@ stdenv.mkDerivation rec {
-     rm test/single-file-sdl-default-name.sh
-     rm test/subpackage-common-with-sourcefile-globbing.sh
-     rm test/issue934-path-dep.sh
-+    rm -r test/issue2258-dynLib-exe-dep # requires files below
-     rm -r test/1-dynLib-simple
-     rm -r test/1-exec-simple-package-json
-     rm -r test/1-exec-simple
-@@ -136,6 +136,7 @@ stdenv.mkDerivation rec {
-     rm -r test/issue97-targettype-none-onerecipe
-     rm -r test/path-subpackage-ref
-     rm -r test/sdl-package-simple
-+    rm -r test/dpath-variable # requires execution of dpath-variable.sh
- 
-     ./test/run-unittest.sh
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/210040
+base-commit: dfa3f1449343738c8a5c261cc0770bd74a2cfdb5
