@@ -1,24 +1,36 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option "restrictNetwork"
-Date: Tue, 10 Jan 2023 13:41:59 +0000
-Message-ID: <200225.c1377304108@nixpkgs.nixlore.dev>
-In-Reply-To: <200225@nixpkgs.nixlore.dev>
-References: <200225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] MariaDB: 10.9.4, 10.8.6, 10.6.11, 10.5.18 and 10.4.27
+Date: Tue, 10 Jan 2023 19:59:33 +0000
+Message-ID: <200197.c1377778154@nixpkgs.nixlore.dev>
+In-Reply-To: <200197@nixpkgs.nixlore.dev>
+References: <200197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200225#issuecomment-1377304108
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197#issuecomment-1377778154
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Roosemberth Palacios (2023-01-10 06:58:14)
-> Idea: Create a [SLiRP](https://wiki.qemu.org/Documentation/
-> Networking#User_Networking_.28SLIRP.29) network that subsequent VMs can join:
-> [...]
+Result of `nixpkgs-review pr 200197` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If I understand this correctly, this seems equivalent to what the test-driver
-does to connect the different VMs together in their `virtualisation.vlans`.
+  2 packages marked as broken and skipped:
 
-Issue is that this would still be inter-VMs network, not host and outside world
-networking, and thus not covered by the `restrict` flag that we want to test.
+- lua54Packages.luadbi-mysql
+- zoneminder
+
+  13 packages built:
+
+- diesel-cli
+- lua51Packages.luadbi-mysql
+- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
+- lua53Packages.luadbi-mysql
+- luajitPackages.luadbi-mysql
+- mariadb (mariadb_106)
+- mariadb-embedded
+- mariadb_104
+- mariadb_105
+- mariadb_108
+- mariadb_109
+- perl534Packages.MySQLDiff
+- perl536Packages.MySQLDiff
