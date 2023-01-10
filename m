@@ -1,45 +1,42 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Tue, 10 Jan 2023 23:16:59 +0000
-Message-ID: <208793.rc1066435900@nixpkgs.nixlore.dev>
-In-Reply-To: <208793.rc1065854383@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev> <208793.rc1065854383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
+Date: Tue, 10 Jan 2023 23:17:05 +0000
+Message-ID: <208747.rc1066435964@nixpkgs.nixlore.dev>
+In-Reply-To: <208747.rc1064207990@nixpkgs.nixlore.dev>
+References: <208747@nixpkgs.nixlore.dev> <208747.rc1064207990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#discussion_r1066435900
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#discussion_r1066435964
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
-> @@ -1,26 +1,42 @@
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -402,6 +402,139 @@ rec {
 > [...]
-> +
-> +    # Wrap monitor script
-> +    wrapProgram $PWD/monitor \
-> +      --prefix PATH : ${pkgs.jdk8}/bin \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.xorg.libX11 pkgs.xorg.libXtst ]}
-> +
-> +    # Patch all script shebangs
-> +    patchShebangs .
+> +        else if isBool x then
+> +          bool ind x
+> +        else if isInt x then
+> +          num ind x
+> +        else if isFloat x then
+> +          num ind x
+> +        else if isString x then
+> +          if isNumber x then
 
-First of all I have to mention that `tools` is obsolete so I didn't change its code. I just copied the entire file from `tools/26.nix` to here. Second this is its structure:
+If https://github.com/NixOS/nix/issues/7578 is implemented, the hex and octal numbers won't need any sort of escaping or wrapping. That is, unless the program parsing the config makes decisions based on the syntax used, which would be decimal regardless of what base the module user used to configured the number.
 
+I don't think we have many examples of wrappers yet, but in the module system we generally use a representation that's an attrset with a `_type` attribute. For example:
+
+```nix
+  mkOverride = priority: content:
+    { _type = "override";
+      inherit priority content;
+    };
 ```
-dr-xr-xr-x 1 root root    216 Dec 31  1969 .
-dr-xr-xr-x 1 root root     68 Dec 31  1969 ..
--r-xr-xr-x 1 root root   1313 Dec 31  1969 .monitor-wrapped
--r--r--r-- 1 root root 829319 Dec 31  1969 NOTICE.txt
--r-xr-xr-x 1 root root   4909 Dec 31  1969 android
-dr-xr-xr-x 1 root root    420 Dec 31  1969 bin
--r-xr-xr-x 1 root root 629936 Dec 31  1969 emulator
--r-xr-xr-x 1 root root 414688 Dec 31  1969 emulator-check
-dr-xr-xr-x 1 root root   3478 Dec 31  1969 lib
--r-xr-xr-x 1 root root  12191 Dec 31  1969 mksdcard
--r-xr-xr-x 1 root root   1159 Dec 31  1969 monitor
-dr-xr-xr-x 1 root root    216 Dec 31  1969 proguard
--r--r--r-- 1 root root    138 Dec 31  1969 source.properties
-dr-xr-xr-x 1 root root    222 Dec 31  1969 support
-```
-As you can see executables are all over the place so it looks like `patchShebangs .` is correct.
+
+I don't think we have any examples of formats using this approach. (I kind of expected at least something RFC42-like to use this, so sorry for my brevity earlier)
+We could add a general `mkUnescape` to `lib`, but otherwise I don't know exactly where to put it. Perhaps we could have `(formats.foo {}).type` and also `(formats.foo {}).lib`?
+The meaning of this `mkUnescape` is that it would take a string and concatenate it directly into the config file without any processing (except perhaps re-indenting, for some formats). This is in contrast to regular strings, which should be escaped to become strings in the target config language. This means that the string is reinterpreted according to the target configuration language syntax, and this would allow a user to specify any syntax, assuming it's going to be valid in the end. This includes such things as hex: `lib.mkUnescape "0xc3"` would do the job.
+
+cc @infinisil
