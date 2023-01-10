@@ -1,17 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litemdview: init at 0.0.32
-Date: Tue, 10 Jan 2023 11:17:21 +0000
-Message-ID: <209770.r1242009755@nixpkgs.nixlore.dev>
-In-Reply-To: <209770@nixpkgs.nixlore.dev>
-References: <209770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colordiff: 1.0.20 -> 1.0.21
+Date: Tue, 10 Jan 2023 11:24:09 +0000
+Message-ID: <209925.c1377109613@nixpkgs.nixlore.dev>
+In-Reply-To: <209925@nixpkgs.nixlore.dev>
+References: <209925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#pullrequestreview-1242009755
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209925#issuecomment-1377109613
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 209925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+  4 packages built:
+
+- colordiff
+- cvise
+- diffoscope
+- diffoscopeMinimal
