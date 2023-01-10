@@ -1,27 +1,37 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 15.6.2 -> 15.7.2
-Date: Tue, 10 Jan 2023 12:46:07 +0000
-Message-ID: <207127.rc1065743118@nixpkgs.nixlore.dev>
-In-Reply-To: <207127.patch.8af85f7485f9@nixpkgs.nixlore.dev>
-References: <207127@nixpkgs.nixlore.dev> <207127.patch.8af85f7485f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] New python packages batch
+Date: Tue, 10 Jan 2023 13:07:35 +0000
+Message-ID: <207420.c1377231369@nixpkgs.nixlore.dev>
+In-Reply-To: <207420@nixpkgs.nixlore.dev>
+References: <207420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207127#discussion_r1065743118
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207420#issuecomment-1377231369
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-> @@ -155,30 +138,26 @@ def update_rubyenv():
-> [...]
->      subprocess.check_output(['bundix'], cwd=rubyenv_dir)
->  
-> -    with open(rubyenv_dir / 'Gemfile', 'w') as f:
-> -        for gem in VENDORED_GEMS:
-> -            gemfile = gemfile.replace(f'path: \'vendor/gems/{gem}\'', f'path: \'{gem}\'')
-> -
-> -        f.write(gemfile)
-> +    # Patch the gemset, but keep the original file so that bundix won't complain.
+Result of `nixpkgs-review pr 207420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Bundix is run before this, though? I feel like it would be better to not have two copies of the gemset in-tree for no reason, unless I'm misunderstanding something.
+  19 packages built:
+
+- changedetection-io
+- playwright (python310Packages.playwright)
+- python310Packages.django-admin-sortable2
+- python310Packages.django-import-export
+- python310Packages.django-phonenumber-field
+- python310Packages.django-rest-registration
+- python310Packages.django-vite
+- python310Packages.markuppy
+- python310Packages.pytest-base-url
+- python310Packages.pytest-playwright
+- python39Packages.django-admin-sortable2
+- python39Packages.django-import-export
+- python39Packages.django-phonenumber-field
+- python39Packages.django-rest-registration
+- python39Packages.django-vite
+- python39Packages.markuppy
+- python39Packages.playwright
+- python39Packages.pytest-base-url
+- python39Packages.pytest-playwright
