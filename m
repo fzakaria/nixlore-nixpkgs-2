@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-unwrapped: 102.6.0 -> 102.6.1
-Date: Tue, 10 Jan 2023 21:56:36 +0000
-Message-ID: <210113.patch.164dbc9c0c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <210113@nixpkgs.nixlore.dev>
-References: <210113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.angr: 9.2.32 -> 9.2.33
+Date: Tue, 10 Jan 2023 22:02:11 +0000
+Message-ID: <210103.c1377950611@nixpkgs.nixlore.dev>
+In-Reply-To: <210103@nixpkgs.nixlore.dev>
+References: <210103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210113/commits/164dbc9c0c3a50042e5032d01e7d650cd0c20dd8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210103#issuecomment-1377950611
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e0dcdc9ec25f454e34b32091ab38134f566a4c90)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 210103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index fabf52f8c68f..49985ac7bdb2 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -5,13 +5,13 @@ rec {
- 
-   thunderbird-102 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "102.6.0";
-+    version = "102.6.1";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "34f79068685ace75ca65141d8165138d25326e9d0a1c25b0463ea69c64a7240dd19c6c894c875c5429cf7b40344fbd32b1ba0412bf8893c4bb744c83f8bc25ad";
-+      sha512 = "06ea2fce76c08609d638435869fddc1c4d7f4b748951ebfb2476b4dba9f1f76d3de2c11e5f62540f297a5d30bb0fc637852d8e57f4fadc2c905f299757949d83";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+  16 packages built:
+
+- python310Packages.ailment
+- python310Packages.angr
+- python310Packages.angrcli
+- python310Packages.angrop
+- python310Packages.archinfo
+- python310Packages.claripy
+- python310Packages.cle
+- python310Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrcli
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pyvex
