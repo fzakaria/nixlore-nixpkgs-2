@@ -1,21 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_assimp:_5.1.3_=E2=86=92_5.2.5?=
-Date: Tue, 10 Jan 2023 15:55:10 +0000
-Message-ID: <209740.c1377481316@nixpkgs.nixlore.dev>
-In-Reply-To: <209740@nixpkgs.nixlore.dev>
-References: <209740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 102.6.0 -> 102.6.1
+Date: Tue, 10 Jan 2023 15:56:48 +0000
+Message-ID: <210021.r1242515540@nixpkgs.nixlore.dev>
+In-Reply-To: <210021@nixpkgs.nixlore.dev>
+References: <210021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209740#issuecomment-1377481316
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210021#pullrequestreview-1242515540
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for looking into it
+Approved.
 
-```
-/nix/store/7k7qadw5ikffxg44dh76zvhr7sv4g2ng-assimp-5.2.5
-└── bin
-    └── assimp
-```
+Works well for me so far.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
