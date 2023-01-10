@@ -1,17 +1,15 @@
-From: "x418" <x418@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clisp fails to build
-Date: Tue, 10 Jan 2023 21:59:48 +0000
-Message-ID: <206958.c1377947636@nixpkgs.nixlore.dev>
-In-Reply-To: <206958@nixpkgs.nixlore.dev>
-References: <206958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
+Date: Tue, 10 Jan 2023 23:25:22 +0000
+Message-ID: <206934.merged.1673393122@nixpkgs.nixlore.dev>
+In-Reply-To: <206934@nixpkgs.nixlore.dev>
+References: <206934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206958#issuecomment-1377947636
-X-GitHub-Login: x418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206934
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I ran into this issue and used the work around from x418, but after I got an error due to it not finding `readline6` when updating today I tried removing the workaround, and this issue seems to now be fixed as far as I can tell.
-
-I tried rebuilding my flake again today and can confirm that it builds without the clisp overlay for me (I am on the unstable channel).
+Merged into master as 4001c325ac66117cc43f2b3e4a2a3d769177d35a.
