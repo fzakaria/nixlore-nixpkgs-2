@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: better docs for boot.kernelPatches
-Date: Tue, 10 Jan 2023 21:38:02 +0000
-Message-ID: <210091.merged.1673386682@nixpkgs.nixlore.dev>
-In-Reply-To: <210091@nixpkgs.nixlore.dev>
-References: <210091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreutils: disable tests which fail in the sandbox (no uid==1000)
+Date: Tue, 10 Jan 2023 21:38:53 +0000
+Message-ID: <210111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210091
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210111
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b41185df856cdb5266101a4d6284584c581a747.
+###### Description of changes
+
+Several coreutils tests assume there exists a user with uid=1000.  We need to disable these tests in the sandbox.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210111
+base-commit: d81bc4beae4fc72ef320285f2013262f76ac80dc
