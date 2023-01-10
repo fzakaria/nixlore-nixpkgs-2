@@ -1,91 +1,68 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml-ng.ocamlPackages_4_0[2-5].ocaml: unbreak on aarch64-linux
-Date: Tue, 10 Jan 2023 22:26:27 +0000
-Message-ID: <210117.patch.67548d607d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <210117@nixpkgs.nixlore.dev>
-References: <210117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtool: drop unused auto* dependencies
+Date: Tue, 10 Jan 2023 22:39:43 +0000
+Message-ID: <210118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210117/commits/67548d607d6ae5cc1b716e5da12de63dc0d85f30
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210118
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/4.02.nix    | 3 +++
- pkgs/development/compilers/ocaml/4.03.nix    | 3 +++
- pkgs/development/compilers/ocaml/4.04.nix    | 3 +++
- pkgs/development/compilers/ocaml/4.05.nix    | 3 +++
- pkgs/development/compilers/ocaml/generic.nix | 2 +-
- 5 files changed, 13 insertions(+), 1 deletion(-)
+Autoreconf was initially added in e44dd84664f ("libtool2: macOS 11 support") for configure patches. The patches were removed since 2.4.7 release. Let's drop these dependencies to make boostrap tree leaner.
 
-diff --git a/pkgs/development/compilers/ocaml/4.02.nix b/pkgs/development/compilers/ocaml/4.02.nix
-index 42b9e21108d8..59836955f441 100644
---- a/pkgs/development/compilers/ocaml/4.02.nix
-+++ b/pkgs/development/compilers/ocaml/4.02.nix
-@@ -8,6 +8,9 @@ import ./generic.nix {
-     # Compatibility with Glibc 2.34
-     { url = "https://github.com/ocaml/ocaml/commit/9de2b77472aee18a94b41cff70caee27fb901225.patch";
-       sha256 = "sha256:12sw512kpwk0xf2g6j0h5vqgd8xcmgrvgyilx6fxbd6bnfv1yib9"; }
-+    # Compatibility with Binutils 2.29
-+    { url = "https://github.com/ocaml/ocaml/commit/bcc7a767279ff70518b3f4219cc0b9bffec7dd43.patch";
-+      sha256 = "sha256-z3xrqN6bh/EW9dkPg6Hz8mT79DFm26yGRoPbE+RMYi0="; }
-   ];
-   sha256 = "1qwwvy8nzd87hk8rd9sm667nppakiapnx4ypdwcrlnav2dz6kil3";
- 
-diff --git a/pkgs/development/compilers/ocaml/4.03.nix b/pkgs/development/compilers/ocaml/4.03.nix
-index ea0a23502fed..8c561c553295 100644
---- a/pkgs/development/compilers/ocaml/4.03.nix
-+++ b/pkgs/development/compilers/ocaml/4.03.nix
-@@ -8,6 +8,9 @@ import ./generic.nix {
-     # Compatibility with Glibc 2.34
-     { url = "https://github.com/ocaml/ocaml/commit/a8b2cc3b40f5269ce8525164ec2a63b35722b22b.patch";
-       sha256 = "sha256:1rrknmrk86xrj2k3hznnjk1gwnliyqh125zabg1hvy6dlvml9b0x"; }
-+    # Compatibility with Binutils 2.29
-+    { url = "https://github.com/ocaml/ocaml/commit/c204f07bfb20174f9e1c9ff586fb7b2f42b8bf18.patch";
-+      sha256 = "sha256-AAXyMZ7ujO67SGz+tGXKZkVcINAwvccHlFHmKnUt848="; }
-   ];
- 
-   # Workaround build failure on -fno-common toolchains like upstream
-diff --git a/pkgs/development/compilers/ocaml/4.04.nix b/pkgs/development/compilers/ocaml/4.04.nix
-index 6d92ba187706..9651650d0d69 100644
---- a/pkgs/development/compilers/ocaml/4.04.nix
-+++ b/pkgs/development/compilers/ocaml/4.04.nix
-@@ -11,6 +11,9 @@ import ./generic.nix {
-     # Compatibility with Glibc 2.34
-     { url = "https://github.com/ocaml/ocaml/commit/6bcff7e6ce1a43e088469278eb3a9341e6a2ca5b.patch";
-       sha256 = "sha256:1hd45f7mwwrrym2y4dbcwklpv0g94avbz7qrn81l7w8mrrj3bngi"; }
-+    # Compatibility with Binutils 2.29
-+    { url = "https://github.com/ocaml/ocaml/commit/db11f141a0e35c7fbaec419a33c4c39d199e2635.patch";
-+      sha256 = "sha256-oIwmbXOCzDGyASpbQ7hd7SCs4YHjd9hBBksJ74V3GiY="; }
-   ];
- 
-   # Workaround build failure on -fno-common toolchains like upstream
-diff --git a/pkgs/development/compilers/ocaml/4.05.nix b/pkgs/development/compilers/ocaml/4.05.nix
-index 332aa7399009..aabd1b2f69a5 100644
---- a/pkgs/development/compilers/ocaml/4.05.nix
-+++ b/pkgs/development/compilers/ocaml/4.05.nix
-@@ -11,6 +11,9 @@ import ./generic.nix {
-     # Compatibility with Glibc 2.34
-     { url = "https://github.com/ocaml/ocaml/commit/50c2d1275e537906ea144bd557fde31e0bf16e5f.patch";
-       sha256 = "sha256:0ck9b2dpgg5k2p9ndbgniql24h35pn1bbpxjvk69j715lswzy4mh"; }
-+    # Compatibility with Binutils 2.29
-+    { url = "https://github.com/ocaml/ocaml/commit/b00000c6679804731692362b0baac27fa3fddfd5.patch";
-+      sha256 = "sha256-CuEXGK3EsOevyUrc9TmSZo9DVBwjunQX7mKnDVHFpkY="; }
-   ];
- 
-   # Workaround build failure on -fno-common toolchains like upstream
-diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-index 44886770cad8..d3c15b8aa4e2 100644
---- a/pkgs/development/compilers/ocaml/generic.nix
-+++ b/pkgs/development/compilers/ocaml/generic.nix
-@@ -138,7 +138,7 @@ stdenv.mkDerivation (args // {
-     '';
- 
-     platforms = with platforms; linux ++ darwin;
--    broken = stdenv.isAarch64 && lib.versionOlder version (if stdenv.isDarwin then "4.10" else "4.06");
-+    broken = stdenv.isAarch64 && lib.versionOlder version (if stdenv.isDarwin then "4.10" else "4.02");
-   };
- 
- })
+The diff of bootstrap tree before and after the change:
+
+    $ nix-store --query --graph $(nix-instantiate -A stdenv) |
+        fgrep ' -> ' | awk '{print $3}' | sort -u |
+        sed 's/"[0-9a-z]\{32\}-/"/g' | sort > before
+
+    $ nix-store --query --graph $(nix-instantiate -A stdenv) |
+        fgrep ' -> ' | awk '{print $3}' | sort -u |
+        sed 's/"[0-9a-z]\{32\}-/"/g' | sort > after
+
+    $ diff -U0 before after
+
+    --- before
+    +++ after
+    @@ -64,2 +63,0 @@
+    -"help2man-1.49.2.drv"
+    -"help2man-1.49.2.drv"
+    @@ -77 +74,0 @@
+    -"libxcrypt-4.4.33.drv"
+    @@ -88,4 +84,0 @@
+    -"perl-5.36.0.drv"
+    -"perl-5.36.0.drv"
+    -"perl5.36.0-gettext-1.07.drv"
+    -"perl5.36.0-gettext-1.07.drv"
+
+This removes 2 of 3 builds of `perl` and `help2man` dependencies.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210118
+base-commit: 3c3b3ab88a34ff8026fc69cb78febb9ec9aedb16
