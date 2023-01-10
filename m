@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Tue, 10 Jan 2023 22:00:30 +0000
-Message-ID: <209769.rc1066388511@nixpkgs.nixlore.dev>
-In-Reply-To: <209769.rc1065624246@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev> <209769.rc1065624246@nixpkgs.nixlore.dev>
+Subject: Re: MRAN retirement
+Date: Tue, 10 Jan 2023 22:00:55 +0000
+Message-ID: <209871.c1377949090@nixpkgs.nixlore.dev>
+In-Reply-To: <209871@nixpkgs.nixlore.dev>
+References: <209871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1066388511
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209871#issuecomment-1377949090
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/simple-dlna-browser/default.nix b/pkgs/tools/networking/simple-dlna-browser/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    gnused
-> +    socat
-> +  ];
-> +  binPaths = builtins.map (x: "${x}/bin") buildInputs;
-> +  paths = builtins.concatStringsSep ":" binPaths;
-> +in
-> +pkgs.stdenv.mkDerivation {
-> +  name = "simple-dlna-browser";
-
-There is no version. Should I take the commit ID as the version?
+[Posit Public Package Manager](https://packagemanager.rstudio.com/client/#/repos/2/overview) is a similar service. I'm not sure if it's equivalent to MRAN. `https://packagemanager.rstudio.com/cran/${datestr}` or `/latest` could work
