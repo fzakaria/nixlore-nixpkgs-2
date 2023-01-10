@@ -1,49 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.blebox-uniapi: 2.1.3 -> 2.1.4
-Date: Tue, 10 Jan 2023 12:48:50 +0000
-Message-ID: <210033.patch.9937b7beab74@nixpkgs.nixlore.dev>
-In-Reply-To: <210033@nixpkgs.nixlore.dev>
-References: <210033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: 2.1.55 -> 2.1.56
+Date: Tue, 10 Jan 2023 12:51:03 +0000
+Message-ID: <209905.c1377212298@nixpkgs.nixlore.dev>
+In-Reply-To: <209905@nixpkgs.nixlore.dev>
+References: <209905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210033/commits/9937b7beab743b748c5868e63e7837f8dbdd121e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209905#issuecomment-1377212298
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blebox/blebox_uniapi/releases/tag/v2.1.4
----
- pkgs/development/python-modules/blebox-uniapi/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 209905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/blebox-uniapi/default.nix b/pkgs/development/python-modules/blebox-uniapi/default.nix
-index 92ea182ccc5c..aac60e31bbdf 100644
---- a/pkgs/development/python-modules/blebox-uniapi/default.nix
-+++ b/pkgs/development/python-modules/blebox-uniapi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "blebox-uniapi";
--  version = "2.1.3";
-+  version = "2.1.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "blebox";
-     repo = "blebox_uniapi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rgZ/nHihhPZnc8LLtsrAXDCQT1XaXOnI7xBid+6khfs=";
-+    hash = "sha256-hr3HD8UiI+bKiHcXGnyomJMzP+/GVXLgSUxeH2U6l/4=";
-   };
- 
-   postPatch = ''
-@@ -46,6 +46,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/blebox/blebox_uniapi/blob/${src.rev}/HISTORY.rst";
-     description = "Python API for accessing BleBox smart home devices";
-     homepage = "https://github.com/blebox/blebox_uniapi";
-     license = licenses.asl20;
+  1 package built:
+
+- anki-bin
