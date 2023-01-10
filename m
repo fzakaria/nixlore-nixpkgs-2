@@ -1,91 +1,94 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: Remove i3-gaps support
-Date: Tue, 10 Jan 2023 13:17:24 +0000
-Message-ID: <210040.patch.7d4e95ba7527@nixpkgs.nixlore.dev>
-In-Reply-To: <210040@nixpkgs.nixlore.dev>
-References: <210040@nixpkgs.nixlore.dev>
+Subject: smartctl_exporter ignores nvme devices by default
+Date: Tue, 10 Jan 2023 13:20:55 +0000
+Message-ID: <210041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210040/commits/7d4e95ba7527fa7bd5b1f8a1707b7e3ee2bbe82d
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210041
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaks when no aliases are enabled since #208861
----
- pkgs/applications/misc/polybar/default.nix | 18 ++++--------------
- pkgs/top-level/all-packages.nix            |  1 -
- 2 files changed, 4 insertions(+), 15 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index b670f85f7a60..9ecced78440b 100644
---- a/pkgs/applications/misc/polybar/default.nix
-+++ b/pkgs/applications/misc/polybar/default.nix
-@@ -28,7 +28,6 @@
- , wirelesstools
- , libnl
- , i3
--, i3-gaps
- , jsoncpp
- 
-   # override the variables ending in 'Support' to enable or disable modules
-@@ -39,7 +38,6 @@
- , iwSupport ? false
- , nlSupport ? true
- , i3Support ? false
--, i3GapsSupport ? false
- }:
- 
- stdenv.mkDerivation rec {
-@@ -59,7 +57,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     python3Packages.sphinx
-     removeReferencesTo
--  ] ++ lib.optional (i3Support || i3GapsSupport) makeWrapper;
-+  ] ++ lib.optional i3Support makeWrapper;
- 
-   buildInputs = [
-     cairo
-@@ -82,9 +80,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optional pulseSupport libpulseaudio
-   ++ lib.optional iwSupport wirelesstools
-   ++ lib.optional nlSupport libnl
--  ++ lib.optional (i3Support || i3GapsSupport) jsoncpp
--  ++ lib.optional i3Support i3
--  ++ lib.optional i3GapsSupport i3-gaps;
-+  ++ lib.optionals i3Support [ jsoncpp i3 ];
- 
-   patches = [ ./remove-hardcoded-etc.diff ];
- 
-@@ -95,16 +91,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall =
--    if i3Support then ''
-+    lib.optionalString i3Support ''
-       wrapProgram $out/bin/polybar \
-         --prefix PATH : "${i3}/bin"
--    ''
--    else if i3GapsSupport
--    then ''
--      wrapProgram $out/bin/polybar \
--        --prefix PATH : "${i3-gaps}/bin"
--    ''
--    else "";
-+    '';
- 
-   postFixup = ''
-     remove-references-to -t ${stdenv.cc} $out/bin/polybar
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4402528916f6..14b37e6f47f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31159,7 +31159,6 @@ with pkgs;
-     iwSupport = false;
-     nlSupport = true;
-     i3Support = true;
--    i3GapsSupport = false;
-   };
- 
-   yambar = callPackage ../applications/misc/yambar { };
+smartctl_exporter is completely silent in its metrics about NVMe devices:
+
+```
+$ curl -s http://127.0.0.1:9633/metrics | grep nvme
+$ curl -s http://127.0.0.1:9633/metrics | grep sda | head -1
+smartctl_device{ata_additional_product_id="unknown",ata_version="ACS-4 (minor revision not indicated)",device="sda",firmware_version="SN03",form_factor="3.5 inches",interface="sat",model_family="Seagate Exos X16",model_name="ST16000NM001G-2KK103",protocol="ATA",sata_version="SATA 3.3",serial_number="ZL2PVCR3"} 1
+$ ls -l /dev/sda /dev/nvme0*
+crw------- 1 root root 249, 0 Jan 10 00:35 /dev/nvme0
+brw-rw---- 1 root disk 259, 0 Jan 10 00:35 /dev/nvme0n1
+brw-rw---- 1 root disk 259, 1 Jan 10 00:35 /dev/nvme0n1p1
+brw-rw---- 1 root disk 259, 2 Jan 10 00:35 /dev/nvme0n1p2
+brw-rw---- 1 root disk   8, 0 Jan 10 00:35 /dev/sda
+```
+
+When you look at its log, you can see that it complains about being unable to open the device:
+
+```
+# journalctl -u prometheus-smartctl-exporter.service | tail
+Jan 10 13:59:05 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:05.238Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
+Jan 10 13:59:28 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:28.883Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
+Jan 10 13:59:28 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:28.883Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
+Jan 10 13:59:28 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:28.883Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
+Jan 10 13:59:54 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:54.804Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
+Jan 10 13:59:54 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:54.804Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
+Jan 10 13:59:54 howl smartctl_exporter[3692782]: ts=2023-01-10T12:59:54.804Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
+Jan 10 14:00:54 howl smartctl_exporter[3692782]: ts=2023-01-10T13:00:54.801Z caller=readjson.go:69 level=warn msg="S.M.A.R.T. output reading" err="exit status 2"
+Jan 10 14:00:54 howl smartctl_exporter[3692782]: ts=2023-01-10T13:00:54.801Z caller=readjson.go:123 level=error msg="Device open failed, device did not return an IDENTIFY DEVICE structure, or device is in a low-power mode"
+Jan 10 14:00:54 howl smartctl_exporter[3692782]: ts=2023-01-10T13:00:54.801Z caller=readjson.go:155 level=error msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have an nvme device
+2. Set `prometheus.exporters.smartctl.enable = true;`
+3. Notice nothing about the NVMe device present in `http://127.0.0.1:9633/metrics`
+4. Notice errors in `journalctl -u prometheus-smartctl-exporter.service`
+
+### Expected behavior
+I would expect the NVMe device to have its smart data collected. I don't have an opinion on whether they should be collected from the top-level device (e.g. `/dev/nvme0`) or at the namespace level (e.g. `/dev/nvme0n1`).
+
+### Additional context
+
+smartctl_exporter gets started as a user that doesn't have read access to top-level nvme devices, which causes it to completely ignore them (i.e. behave as if they didn't exist; see [#91 on smartctl_exporter](https://github.com/prometheus-community/smartctl_exporter/issues/91#issuecomment-1377214270_) for the bug about it being silent). It does have access to devices at namespace level, but its device auto-detection detects the top-level one.
+
+It seems that smartctl claims that the "correct" level to query is `/dev/nvme0` (see `smartctl --scan`, even when `smartctl -a /dev/nvme0n1` also works.
+
+The reason the exporter can query all the other devices is because it runs with `disk` in supplementary groups:
+
+```
+# systemctl cat prometheus-smartctl-exporter.service 
+(...)
+[Service]
+(...)
+SupplementaryGroups=disk
+```
+
+As shown above, top-level NVMe devices are owned by `root:root`. I guess this might be caused by them being char (as opposed to block) devices.
+
+### Notify maintainers
+@mweinelt @Frostman 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.80, NixOS, 23.05 (Stoat), 23.05.git.d8b095dabd9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `""`
+ - channels(robryk): `""`
+ - nixpkgs: `/etc/nixpkgs`
+ ```
+
+My nixpkgs version is c4e1db0e2571a5f134471e6aa7b7fce129c7d822 with own patches on top.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210041
