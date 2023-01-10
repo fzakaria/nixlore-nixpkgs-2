@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] ois: 1.5 -> 1.5.1
-Date: Fri, 02 Dec 2022 12:07:13 +0000
-Message-ID: <122891.closed.1669982833@nixpkgs.nixlore.dev>
-In-Reply-To: <122891@nixpkgs.nixlore.dev>
-References: <122891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: add output `wheel`
+Date: Tue, 10 Jan 2023 23:51:03 +0000
+Message-ID: <122573.c1378047318@nixpkgs.nixlore.dev>
+In-Reply-To: <122573@nixpkgs.nixlore.dev>
+References: <122573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122891
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122573#issuecomment-1378047318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+In the meanwhile we got the dist output which makes this Pr obsolete.
