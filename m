@@ -1,50 +1,15 @@
-From: "Sunghoon Kang" <me@hoon.dev>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] flutter: revert patch changes
-Date: Tue, 10 Jan 2023 16:46:35 +0000
-Message-ID: <210067.patch.77618bd28b14@nixpkgs.nixlore.dev>
-In-Reply-To: <210067@nixpkgs.nixlore.dev>
-References: <210067@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/80] Merge staging-next-22.11 into staging-22.11
+Date: Tue, 10 Jan 2023 16:46:36 +0000
+Message-ID: <210066.patch.ad178a3794e5@nixpkgs.nixlore.dev>
+In-Reply-To: <210066@nixpkgs.nixlore.dev>
+References: <210066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067/commits/77618bd28b141f57d39e037f60dba74b2bfbe3d1
-X-GitHub-Login: devholic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066/commits/ad178a3794e5e9b2a264f1db1656e8376fcac2d2
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sunghoon Kang <me@hoon.dev>
----
- .../compilers/flutter/patches/flutter3/move-cache.patch     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch b/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
-index b7c9c5873945..cc6e5e8f49e0 100644
---- a/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
-+++ b/pkgs/development/compilers/flutter/patches/flutter3/move-cache.patch
-@@ -7,7 +7,7 @@ index dd80b1e46e..8e54517765 100644
-  import 'convert.dart';
-  import 'features.dart';
- +import 'globals.dart' as globals;
--
-+ 
-  const String kFlutterRootEnvironmentVariableName = 'FLUTTER_ROOT'; // should point to //flutter/ (root of flutter/flutter repo)
-  const String kFlutterEngineEnvironmentVariableName = 'FLUTTER_ENGINE'; // should point to //engine/src/ (root of flutter/engine repo)
- @@ -318,8 +319,13 @@ class Cache {
-@@ -26,7 +26,7 @@ index dd80b1e46e..8e54517765 100644
-        _lock = lockFile.openSync(mode: FileMode.write);
-      } on FileSystemException catch (e) {
- @@ -378,8 +384,7 @@ class Cache {
--
-+ 
-    String get devToolsVersion {
-      if (_devToolsVersion == null) {
- -      const String devToolsDirPath = 'dart-sdk/bin/resources/devtools';
-@@ -40,7 +40,7 @@ index 1c31c1b5db..76c7210d3b 100644
- --- a/packages/flutter_tools/lib/src/cache.dart
- +++ b/packages/flutter_tools/lib/src/cache.dart
- @@ -529,6 +529,11 @@ class Cache {
--
-+ 
-    /// Return the top-level directory in the cache; this is `bin/cache`.
-    Directory getRoot() {
- +    const Platform platform = LocalPlatform();
+[nixlore: commit ad178a3794e5e9b2a264f1db1656e8376fcac2d2 is a merge and has no patch of its own.]
