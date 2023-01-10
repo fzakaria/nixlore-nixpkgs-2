@@ -1,175 +1,106 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: pass hostEqualsTarget to builder
-Date: Tue, 10 Jan 2023 20:37:10 +0000
-Message-ID: <210097.patch.f83eb9c86bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <210097@nixpkgs.nixlore.dev>
-References: <210097@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?error:_Package_=E2=80=98python-2.7.18.6=E2=80=99_in_cpython/2.7?= =?utf-8?q?/default.nix:341_is_marked_as_insecure,_refusing_to_evaluate.?=
+Date: Tue, 10 Jan 2023 20:40:34 +0000
+Message-ID: <210098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210097/commits/f83eb9c86bc817e5b1fd9e7bda537c38a4f81556
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210098
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently gcc's builder.sh (ab)uses `targetConfig` to determine if
-host==target.  For external bootstrap we may need to pass a
-`targetConfig` even for native builds.  Therefore this commit passes
-a separate flag to indicate if host==target.
----
- pkgs/development/compilers/gcc/10/default.nix                | 1 +
- pkgs/development/compilers/gcc/11/default.nix                | 1 +
- pkgs/development/compilers/gcc/12/default.nix                | 1 +
- pkgs/development/compilers/gcc/4.8/default.nix               | 1 +
- pkgs/development/compilers/gcc/4.9/default.nix               | 1 +
- pkgs/development/compilers/gcc/6/default.nix                 | 1 +
- pkgs/development/compilers/gcc/7/default.nix                 | 1 +
- pkgs/development/compilers/gcc/8/default.nix                 | 1 +
- pkgs/development/compilers/gcc/9/default.nix                 | 1 +
- pkgs/development/compilers/gcc/builder.sh                    | 4 ++--
- pkgs/development/compilers/gcc/common/extra-target-flags.nix | 2 ++
- 11 files changed, 13 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index e4cebab266e8..ae5e64dc98fa 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -257,6 +257,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index de764b9ccc7c..e42ad6c4e5b5 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -261,6 +261,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index 3c9362fee1ad..7486c6e5ddd2 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -299,6 +299,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index ba084af53ee5..d376eed8f46b 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -277,6 +277,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index c28ef88ce933..4c6e158e2b17 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -297,6 +297,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 8bd9d41f1eae..880967e71cd4 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -308,6 +308,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 637be9fd971c..c4ed5e6dd929 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -263,6 +263,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 4eb47d00c5c2..669a2404a837 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -241,6 +241,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index 4c49cdaa3e25..80d64b6a4bd3 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -256,6 +256,7 @@ stdenv.mkDerivation ({
-     })
-     EXTRA_FLAGS_FOR_TARGET
-     EXTRA_LDFLAGS_FOR_TARGET
-+    hostEqualsTarget
-     ;
- 
-   passthru = {
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index 2d7a058fa015..dc0f89ef404f 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -96,7 +96,7 @@ if test "$noSysDirs" = "1"; then
-         declare EXTRA_FLAGS${post}="${extraFlags[*]}"
-     done
- 
--    if test -z "${targetConfig-}"; then
-+    if test "$hostEqualsTarget" == 1; then
-         # host = target, so the flags are the same
-         EXTRA_FLAGS_FOR_TARGET="$EXTRA_FLAGS"
-         EXTRA_LDFLAGS_FOR_TARGET="$EXTRA_LDFLAGS"
-@@ -128,7 +128,7 @@ if test "$noSysDirs" = "1"; then
-         "FLAGS_FOR_TARGET=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-     )
- 
--    if test -z "${targetConfig-}"; then
-+    if test "$hostEqualsTarget" == 1; then
-         makeFlagsArray+=(
-             "BOOT_CFLAGS=$EXTRA_FLAGS $EXTRA_LDFLAGS"
-             "BOOT_LDFLAGS=$EXTRA_FLAGS_FOR_TARGET $EXTRA_LDFLAGS_FOR_TARGET"
-diff --git a/pkgs/development/compilers/gcc/common/extra-target-flags.nix b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
-index 4dedd333b002..2550c48af36c 100644
---- a/pkgs/development/compilers/gcc/common/extra-target-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
-@@ -5,6 +5,8 @@ let
- in
- 
- {
-+  hostEqualsTarget = stdenv.hostPlatform == stdenv.targetPlatform;
-+
-   # For non-cross builds these flags are currently assigned in builder.sh.
-   # It would be good to consolidate the generation of makeFlags
-   # ({C,CXX,LD}FLAGS_FOR_{BUILD,TARGET}, etc...) at some point.
+I want to update my system and get this error:
+
+> error: Package ‘python-2.7.18.6’ in /nix/store/vb75r2a5cdcxfc3ba4zfc1gwdfnb3ra8-nixos-unstable/nixos-unstable/pkgs/development/interpreters/python/cpython/2.7/default.nix:341 is marked as insecure, refusing to evaluate.
+>
+>
+>        Known issues:
+>         - Python 2.7 has reached its end of life after 2020-01-01. See https://www.python.org/doc/sunset-python-2/.
+>
+>        You can install it anyway by allowing this package, using the
+>        following methods:
+>
+>        a) To temporarily allow all insecure packages, you can use an environment
+>           variable for a single invocation of the nix tools:
+>
+>             $ export NIXPKGS_ALLOW_INSECURE=1
+>
+>         Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+>         (Flake) command, `--impure` must be passed in order to read this
+>         environment variable.
+>
+>        b) for `nixos-rebuild` you can add ‘python-2.7.18.6’ to
+>           `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+>           like so:
+>
+>             {
+>               nixpkgs.config.permittedInsecurePackages = [
+>                 "python-2.7.18.6"
+>               ];
+>             }
+>
+>        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+>           ‘python-2.7.18.6’ to `permittedInsecurePackages` in
+>           ~/.config/nixpkgs/config.nix, like so:
+>
+>             {
+>               permittedInsecurePackages = [
+>                 "python-2.7.18.6"
+>               ];
+>             }
+
+Caused by https://github.com/NixOS/nixpkgs/pull/201859
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nixos-rebuild switch`
+2. get error
+
+### Expected behavior
+
+In best case, i would not get errors.
+
+But if i get error messages, they should tell me how to resolve the issue.
+This one only talks about allowing insecure packages, but i want to consider removing the causing package from my system.
+The thing is, python2 is not a package i install, so it has to be a dependency of some package. The error message should also explain which package i have to remove to fix the error!
+
+### Additional context
+
+Without a solution, i'm blocked to update my system.
+
+It looks like a solution is technically not possible: https://discourse.nixos.org/t/why-does-my-system-config-depend-on-now-broken-package/2654
+
+### Workaround
+
+Build with temporarily allowing the insecure package.
+
+`export NIXPKGS_ALLOW_INSECURE=1`
+
+Then check why your built system depends on python2 in this case.
+```
+[root@gaming:~]# NIXPKGS_ALLOW_INSECURE=1 nix why-depends /nix/store/lryhdsyzrjb1j2gbvy45jvzg8pmly00s-nixos-system-gaming-22.11.1482.8c54d842d95.drv github:nixos/nixpkgs/nixos-unstable#python2 --impure
+/nix/store/wmlcib5fnl6ldjb78mlfcx35kn7kylp3-nixos-system-gaming-22.11.1482.8c54d842d95
+└───/nix/store/0s9h935yiwjbbgwj229zfxrx1s26yxk9-system-path
+    └───/nix/store/sy77zp1p5hvmdmgjw4b4z66rmpm27swb-davinci-resolve
+        └───/nix/store/vcj8psnh3hy9dqng435hiqp0qwmywhgc-davinci-resolve-init
+            └───/nix/store/25q5a887s0dr8cv50ccrdflw7vykpk7k-davinci-resolve-fhs
+                └───/nix/store/6yk94gpz7iqimfy22ivr7w1j0znkmnz1-davinci-resolve-usr-target
+                    └───/nix/store/srrxbcf4bsjqzr2k44jml0rhkwz04h9k-python-2.7.18.6
+```
+### Notify maintainers
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.1, NixOS, 22.11 (Raccoon), 22.11.1137.dac57a4eccf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210098
