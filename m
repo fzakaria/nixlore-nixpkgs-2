@@ -1,25 +1,20 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scikit-hep-testdata: 0.4.25 -> 0.4.28
-Date: Tue, 10 Jan 2023 16:12:27 +0000
-Message-ID: <209775.c1377505965@nixpkgs.nixlore.dev>
-In-Reply-To: <209775@nixpkgs.nixlore.dev>
-References: <209775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cowsay: 3.04 -> 3.7.0
+Date: Tue, 10 Jan 2023 16:18:34 +0000
+Message-ID: <209761.c1377514668@nixpkgs.nixlore.dev>
+In-Reply-To: <209761@nixpkgs.nixlore.dev>
+References: <209761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209775#issuecomment-1377505965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209761#issuecomment-1377514668
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python310Packages.uproot
-- python39Packages.uproot
+Result of `nixpkgs-review pr 209761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built:
 
-- python310Packages.scikit-hep-testdata
-- python39Packages.scikit-hep-testdata
+- cowsay
+- pokemonsay
