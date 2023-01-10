@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zq: 1.3.0 -> 1.4.0
-Date: Tue, 10 Jan 2023 17:10:38 +0000
-Message-ID: <210071.patch.2be4208f0c88@nixpkgs.nixlore.dev>
-In-Reply-To: <210071@nixpkgs.nixlore.dev>
-References: <210071@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud recommends PostgreSQL
+Date: Tue, 10 Jan 2023 17:23:12 +0000
+Message-ID: <210063.c1377601528@nixpkgs.nixlore.dev>
+In-Reply-To: <210063@nixpkgs.nixlore.dev>
+References: <210063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210071/commits/2be4208f0c88e32038b3343713b8f1732c2a69c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210063#issuecomment-1377601528
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/zq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yes. In fact I won't recommend MySQL because we had to implement super-nasty workarounds because our mariadb was too new for Nextcloud and upstream didn't manage to fix the issues on their side (not sure if it's fixed today).
 
-diff --git a/pkgs/development/tools/zq/default.nix b/pkgs/development/tools/zq/default.nix
-index 06e055d91820..c62de54360fc 100644
---- a/pkgs/development/tools/zq/default.nix
-+++ b/pkgs/development/tools/zq/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "zq";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "brimdata";
-     repo = "zed";
-     rev = "v${version}";
--    hash = "sha256-DVQoWam5szELJ3OeIKHYF0CBZ0AJlhuIJRrdhqmyhQM=";
-+    hash = "sha256-ias2HKwZo5Q/0M4YZI4wLgzMVWmannruXlhp8IsOuyU=";
-   };
- 
--  vendorSha256 = "sha256-2zSSjAoeb+7Nk/dxpvp5P2/bSJXgkA0TieTQHK4ym1Y=";
-+  vendorHash = "sha256-h5NYx6xhIh4i/tS5cGHXBomnVZCUn8jJuzL6k1+IdKk=";
- 
-   subPackages = [ "cmd/zq" ];
- 
+Using postgresql with Nextcloud has proven to work extremely well on multiple production instances, so strong :-1: to change that.
+
+Hence, won't fix.
