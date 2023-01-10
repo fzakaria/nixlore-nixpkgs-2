@@ -1,26 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 10 Jan 2023 11:01:54 +0000
-Message-ID: <209941.rc1065635196@nixpkgs.nixlore.dev>
-In-Reply-To: <209941@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: doesn't do anything
+Date: Tue, 10 Jan 2023 11:05:00 +0000
+Message-ID: <210018.c1377085907@nixpkgs.nixlore.dev>
+In-Reply-To: <210018@nixpkgs.nixlore.dev>
+References: <210018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065635196
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1377085907
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-> @@ -55,7 +58,11 @@ mkDerivation rec {
->      ladspa-sdk
->      ladspaPlugins
->      rubberband
-> -  ];
-> +  ] ++ lib.optionals enableGlaxnimate ([
-> +    # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
-> +    glaxnimate
-> +    # Not sure why, but mlt needs to compile itself glaxinate, instead of picking the parent project (that, admitingly, only contains the binary)
+I wish I could but how? The logs don't tell me anything, there's nothing being logged to stdout and running it with `-x` shows it trying to run the game but it doesn't work? It's completely intransparent to me. 
 
-Maybe it's possible to build glaxnimate in a different way such that it produces a library? Maybe the glaxnimate derivation can be changed to contain several outputs?
+Which games have you tested to be working?
