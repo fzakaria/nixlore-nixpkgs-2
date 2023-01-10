@@ -1,15 +1,25 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.32.76 -> 14.32.83
-Date: Tue, 10 Jan 2023 20:46:36 +0000
-Message-ID: <210034.merged.1673383596@nixpkgs.nixlore.dev>
-In-Reply-To: <210034@nixpkgs.nixlore.dev>
-References: <210034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fcitx5-anthy: init at 5.0.13
+Date: Tue, 10 Jan 2023 20:48:37 +0000
+Message-ID: <209638.r1242940454@nixpkgs.nixlore.dev>
+In-Reply-To: <209638@nixpkgs.nixlore.dev>
+References: <209638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210034
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209638#pullrequestreview-1242940454
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23776053143c7cf4ac6f5c68c1779d278748cbd9.
+Approved.
+
+Awesome! This looks to me now and builds locally (I didn't actually try it in fcitx5 though)
+
+Result of `nixpkgs-review pr 209638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fcitx5-anthy
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
