@@ -1,27 +1,24 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcitx5-anthy: init at 5.0.13
-Date: Tue, 10 Jan 2023 20:24:21 +0000
-Message-ID: <209638.rc1066289040@nixpkgs.nixlore.dev>
-In-Reply-To: <209638.rc1066246805@nixpkgs.nixlore.dev>
-References: <209638@nixpkgs.nixlore.dev> <209638.rc1066246805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lens: 5.5.3 -> 6.3.0
+Date: Tue, 10 Jan 2023 20:38:22 +0000
+Message-ID: <209958.rc1066304890@nixpkgs.nixlore.dev>
+In-Reply-To: <209958.patch.1142fe9af613@nixpkgs.nixlore.dev>
+References: <209958@nixpkgs.nixlore.dev> <209958.patch.1142fe9af613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209638#discussion_r1066289040
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209958#discussion_r1066304890
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-anthy.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fcitx5-anthy";
-> +  version = "5.0.13";
-> +
-> +  src = fetchurl {
-> +    url = "https://download.fcitx-im.org/fcitx5/fcitx5-anthy/${pname}-${version}.tar.xz";
-> +    sha256 = "EGpyYiNalm4En3Oa++hyOSPLhjbkVcDyZt3LqamfSOI=";
+> diff --git a/pkgs/applications/networking/cluster/lens/default.nix b/pkgs/applications/networking/cluster/lens/default.nix
+> @@ -24,6 +24,9 @@ appimageTools.wrapType2 {
+>      ''
+>        mv $out/bin/${name} $out/bin/${pname}
+>  
+> +      wrapProgram $out/bin/${pname} \
 
-Yes, this hash is right, I don't think `fetchurl` cares whether you have the `sha256-` prefix or not? It built just fine on my system when using this derivation in my config. I'll add the prefix.
+So this is an interesting problem. You don't have `wrapProgram` because you don't have `makeWrapper` in your `nativeBuildInputs`. But it's an appimage builder so you don't control the inputs
+
+It looks like losslesscut-bin does a `source "${makeWrapper}/nix-support/setup-hook"` right before their `wrapProgram` call and makes that an argument to the package file to get around that. That seems quite ugly, but I don't have a better suggestion really so I guess do that if you are interested in wayland support
