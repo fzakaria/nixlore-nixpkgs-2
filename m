@@ -1,25 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gmsh: Enable dynamic linking and Python bindings
-Date: Tue, 10 Jan 2023 00:21:00 +0000
-Message-ID: <208396.c1376534564@nixpkgs.nixlore.dev>
-In-Reply-To: <208396@nixpkgs.nixlore.dev>
-References: <208396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
+Date: Tue, 10 Jan 2023 01:59:16 +0000
+Message-ID: <208338.rc1065267783@nixpkgs.nixlore.dev>
+In-Reply-To: <208338.rc1063817271@nixpkgs.nixlore.dev>
+References: <208338@nixpkgs.nixlore.dev> <208338.rc1063817271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208396#issuecomment-1376534564
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#discussion_r1065267783
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 208396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/system/zxfer/default.nix b/pkgs/applications/system/zxfer/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "zxfer";
+> +  version = "1.1.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "allanjude";
+> +    repo = pname;
 
-  7 packages built:
+How many times this attribute will change? One or two in a decade, I suppose? This is too few to be afraid of typos.
 
-- gmsh
-- octavePackages.bim
-- octavePackages.msh
-- python310Packages.fipy
-- python310Packages.gmsh
-- python39Packages.fipy
-- python39Packages.gmsh
+But whatever.
