@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sherpa: 2.2.12 -> 2.2.13
-Date: Tue, 10 Jan 2023 12:18:35 +0000
-Message-ID: <209953.merged.1673353115@nixpkgs.nixlore.dev>
-In-Reply-To: <209953@nixpkgs.nixlore.dev>
-References: <209953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.persistent: 4.9.3 -> 5.0
+Date: Tue, 10 Jan 2023 12:18:52 +0000
+Message-ID: <210027.r1242096701@nixpkgs.nixlore.dev>
+In-Reply-To: <210027@nixpkgs.nixlore.dev>
+References: <210027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209953
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210027#pullrequestreview-1242096701
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f92cbd7919099587719bf8edb9c7150b3805c55c.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
