@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ijson: 3.1.4 -> 3.2.0.post0
-Date: Tue, 10 Jan 2023 07:15:07 +0000
-Message-ID: <209736.merged.1673334907@nixpkgs.nixlore.dev>
-In-Reply-To: <209736@nixpkgs.nixlore.dev>
-References: <209736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Tue, 10 Jan 2023 07:24:20 +0000
+Message-ID: <209870.c1376834499@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1376834499
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 254bc3cc59c74d07d249344d4fa13f991204419c.
+> Could you submit [this](https://trofi.github.io/posts/275-nixpkgs-bootstrap-deep-dive.html#cb32) as a standalone PR? My revert-mallinfo2.patch hack doesn't fix the problem on x86_64, but I think your solution does (currently checking).
+
+Yeah, will do.
