@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-katex: 0.2.21 -> 0.3.0
-Date: Tue, 10 Jan 2023 23:19:35 +0000
-Message-ID: <210120.patch.c9e560430fe4@nixpkgs.nixlore.dev>
-In-Reply-To: <210120@nixpkgs.nixlore.dev>
-References: <210120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
+Date: Tue, 10 Jan 2023 23:26:10 +0000
+Message-ID: <210121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210120/commits/c9e560430fe43e57ee592e712238c59cbcde5f99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210121
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook-katex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #206934.
 
-diff --git a/pkgs/tools/text/mdbook-katex/default.nix b/pkgs/tools/text/mdbook-katex/default.nix
-index c269287ff8db..9a8e9d7c75e3 100644
---- a/pkgs/tools/text/mdbook-katex/default.nix
-+++ b/pkgs/tools/text/mdbook-katex/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-katex";
--  version = "0.2.21";
-+  version = "0.3.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-cJRO/HHxujSL5YTM4e+HMRsItlEe1OYn8rSqnwcqbgU=";
-+    hash = "sha256-s3ZR1fQ5x6FiHzoiDCqZahQCjhtuOoeDM32w/16DEmk=";
-   };
- 
--  cargoHash = "sha256-FPoSye+wD/MPR5fCrQ212W4iYoJLWOFXgeStcg0GEHw=";
-+  cargoHash = "sha256-/fO+ozw6dg8TeIYQ3R7LWT+acDToNcGFvceV8YojVCw=";
- 
-   OPENSSL_DIR = "${lib.getDev openssl}";
-   OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210121
+base-commit: 9e00bb203130943ea98eb215950bbb42ceeef380
