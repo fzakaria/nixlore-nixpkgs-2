@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: remove podman.defaultNetwork.dnsname.enable
-Date: Tue, 10 Jan 2023 15:34:42 +0000
-Message-ID: <209927.rc1065931893@nixpkgs.nixlore.dev>
-In-Reply-To: <209927.patch.f851fbc19fa2@nixpkgs.nixlore.dev>
-References: <209927@nixpkgs.nixlore.dev> <209927.patch.f851fbc19fa2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openai: 0.25.0 -> 0.26.1
+Date: Tue, 10 Jan 2023 15:35:33 +0000
+Message-ID: <209934.rc1065932999@nixpkgs.nixlore.dev>
+In-Reply-To: <209934.patch.460bec3492cc@nixpkgs.nixlore.dev>
+References: <209934@nixpkgs.nixlore.dev> <209934.patch.460bec3492cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209927#discussion_r1065931893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209934#discussion_r1065932999
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/changedetection-io.nix b/nixos/modules/services/web-apps/changedetection-io.nix
-> @@ -214,7 +214,6 @@ in
->            };
->          })
->        ];
-> -      podman.defaultNetwork.dnsname.enable = true;
+> diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+> @@ -18,9 +20,18 @@
+> [...]
+>  
+> +let
+> +  datalib = [
+> +    numpy
+> +    openpyxl
+> +    pandas
+> +    pandas-stubs
+> +  ];
 
-```suggestion
-      podman.defaultNetwork.settings.dns_enabled = true;
-```
+Please inline this and use rec
