@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-index-unwrapped: unstable-2023-01-03 -> 0.1.3
-Date: Tue, 10 Jan 2023 17:30:30 +0000
-Message-ID: <210054.rc1066080371@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 17:31:17 +0000
+Message-ID: <210054.rc1066081384@nixpkgs.nixlore.dev>
 In-Reply-To: <210054.rc1066061032@nixpkgs.nixlore.dev>
 References: <210054@nixpkgs.nixlore.dev> <210054.rc1066061032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210054#discussion_r1066080371
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210054#discussion_r1066081384
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-QXUqz7SiUBDOBKiALdtWNEPhS/EAM8pEEtazGcTCzvM=";
 > +    rev = "cc446260753a2e498d9aec6e1e042a1a0355f5ed";
 
-The hash needs to be updated
+yeah, still building...
