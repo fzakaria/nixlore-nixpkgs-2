@@ -1,35 +1,41 @@
-From: "K900" <me@0upti.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] mesa: build with SDK 11 on Darwin
-Date: Tue, 10 Jan 2023 16:25:41 +0000
-Message-ID: <210062.patch.1f7691c10baf@nixpkgs.nixlore.dev>
-In-Reply-To: <210062@nixpkgs.nixlore.dev>
-References: <210062@nixpkgs.nixlore.dev>
+Subject: nixos/nextcloud recommends PostgreSQL
+Date: Tue, 10 Jan 2023 16:28:22 +0000
+Message-ID: <210063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210062/commits/1f7691c10bafbbaf2d680134c39f6047a9bc35d0
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on x86_64-darwin
----
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Problem
+Our manual [says](https://nixos.org/manual/nixos/stable/index.html#module-services-nextcloud-basic-usage)
+> it's recommended to use [services.postgresql](https://nixos.org/manual/nixos/stable/options.html#opt-services.postgresql.enable)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 035e6397a967..b2e93a5bede9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21837,8 +21837,9 @@ with pkgs;
- 
-   mesa = callPackage ../development/libraries/mesa {
-     llvmPackages = llvmPackages_latest;
--    inherit (darwin.apple_sdk.frameworks) OpenGL;
--    inherit (darwin.apple_sdk.libs) Xplugin;
-+    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-+    inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
-+    inherit (darwin.apple_sdk_11_0.libs) Xplugin;
-   };
- 
-   mesa_glu =  callPackage ../development/libraries/mesa-glu {
+but upstream [says](https://docs.nextcloud.com/server/latest/admin_manual/configuration_database/linux_database_configuration.html)
+
+> The MySQL or MariaDB databases are the recommended database engines.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+Explain why our recommendation differs from upstream's or update ours to match theirs.
+
+cc @Ma27 @RaitoBezarius @SuperSandro2000 @Enzime
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210063
