@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MRAN retirement
-Date: Tue, 10 Jan 2023 21:29:09 +0000
-Message-ID: <209871.c1377896410@nixpkgs.nixlore.dev>
-In-Reply-To: <209871@nixpkgs.nixlore.dev>
-References: <209871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs: 14.21.1 -> 14.21.2, 16.18.1 -> 16.19.0, 18.12.1 -> 18.13.0, 19.2.0 -> 19.4.0
+Date: Tue, 10 Jan 2023 21:34:06 +0000
+Message-ID: <209766.c1377906887@nixpkgs.nixlore.dev>
+In-Reply-To: <209766@nixpkgs.nixlore.dev>
+References: <209766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209871#issuecomment-1377896410
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209766#issuecomment-1377906887
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do need to switch, not just the update script but currently CRAN packages are fetched from MRAN. Official CRAN mirrors would be preferable but the organisation is not ideal as the archive tarballs are at a different path to the latest release.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1686
