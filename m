@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Tue, 10 Jan 2023 22:16:49 +0000
-Message-ID: <209769.rc1066399451@nixpkgs.nixlore.dev>
-In-Reply-To: <209769.rc1065624543@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev> <209769.rc1065624543@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 22:16:54 +0000
+Message-ID: <209769.rc1066399521@nixpkgs.nixlore.dev>
+In-Reply-To: <209769.rc1065624441@nixpkgs.nixlore.dev>
+References: <209769@nixpkgs.nixlore.dev> <209769.rc1065624441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1066399451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1066399521
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/simple-dlna-browser/default.nix b/pkgs/tools/networking/simple-dlna-browser/default.nix
 > @@ -0,0 +1,57 @@
 > [...]
-> +    outputWrapped="$out/bin/wrapped-simple-dlna-browser"
+> +    sparseCheckout = [
+> +      "sh/tools/simple-dlna-browser"
+> +    ];
+> +    rev = "666e2c402723251ba19ce9d7c11b83b06c15a2c5";
+> +    sha256 = "sha256-jwPAEgti5DrjNnNVW/61GGTP+QedGAjz9kPwYhMAdTk=";
+> +  };
 > +
-> +    # Use a wrapper script to prefix PATH with the buildInput
-> +    # This is easier than trying to modify the script with sed
-> +    mkdir -p $out/bin
-> +    echo '#!/usr/bin/env bash
-> +    export PATH="${paths}:''${PATH:-}"' > $outputWrapper
-> +    echo exec $out/bin/wrapped-simple-dlna-browser '"''${@}"' >> $outputWrapper
+> +  buildInputs = buildInputs;
 
 Done in 9ca8ba8
