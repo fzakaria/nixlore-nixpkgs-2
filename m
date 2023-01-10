@@ -1,67 +1,41 @@
-From: =?utf-8?q?Antti_Ker=C3=A4nen?= <detegr@rbx.email>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jfrog-cli: init at 2.32.0
-Date: Tue, 10 Jan 2023 19:19:43 +0000
-Message-ID: <210081.patch.f2af8bd53270@nixpkgs.nixlore.dev>
-In-Reply-To: <210081@nixpkgs.nixlore.dev>
-References: <210081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ssm-session-manager: Build from source; 1.2.331.0 -> 1.2.398.0
+Date: Tue, 10 Jan 2023 19:35:35 +0000
+Message-ID: <210082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210081/commits/f2af8bd5327073754a956edbb4a175a450ce907f
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210082
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/jfrog-cli/default.nix | 30 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/misc/jfrog-cli/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/jfrog-cli/default.nix b/pkgs/tools/misc/jfrog-cli/default.nix
-new file mode 100644
-index 000000000000..7a8a6aa8a848
---- /dev/null
-+++ b/pkgs/tools/misc/jfrog-cli/default.nix
-@@ -0,0 +1,30 @@
-+{ buildGoModule, fetchFromGitHub, pkgs, lib }:
-+
-+buildGoModule rec {
-+  pname = "jfrog-cli";
-+  version = "2.32.0";
-+  vendorSha256 = "sha256-nL+2Yc4gI2+SoxoaGlazecsrcVkVh6Ig9sqITSOa5e0=";
-+
-+  src = fetchFromGitHub {
-+    owner = "jfrog";
-+    repo = "jfrog-cli";
-+    rev = "v${version}";
-+    sha256 = "sha256-EyDX4OrBAzc5eYR660SrGIG61TRlWnnV/GAtXy7DfEI=";
-+  };
-+
-+  postInstall = ''
-+    # Name the output the same way as the original build script does
-+    mv $out/bin/jfrog-cli $out/bin/jf
-+  '';
-+
-+  # Some of the tests require a writable $HOME
-+  preCheck = "export HOME=$TMPDIR";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/jfrog/jfrog-cli";
-+    description = "Client for accessing to JFrog's Artifactory and Mission Control through their respective REST APIs";
-+    license = licenses.asl20;
-+    mainProgram = "jf";
-+    maintainers = [ maintainers.detegr ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0caa502c84c..c9d71bb9423b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38484,4 +38484,6 @@ with pkgs;
-   alsa-scarlett-gui = callPackage ../applications/audio/alsa-scarlett-gui { };
- 
-   tuner = callPackage ../applications/audio/tuner { };
-+
-+  jfrog-cli = callPackage ../tools/misc/jfrog-cli { };
- }
+Previously this package was marked unfree binary, now it is a free-licensed source build. Additionally, update to latest version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210082
+base-commit: ce2f08f142ab289720f317f2f8d313e6347e67db
