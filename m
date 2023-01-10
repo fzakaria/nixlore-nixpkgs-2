@@ -1,43 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuttl: 0.14.0 -> 0.15.0
-Date: Tue, 10 Jan 2023 17:26:26 +0000
-Message-ID: <210073.patch.a71ea2fbd9b3@nixpkgs.nixlore.dev>
-In-Reply-To: <210073@nixpkgs.nixlore.dev>
-References: <210073@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud recommends PostgreSQL
+Date: Tue, 10 Jan 2023 17:28:01 +0000
+Message-ID: <210063.c1377607468@nixpkgs.nixlore.dev>
+In-Reply-To: <210063@nixpkgs.nixlore.dev>
+References: <210063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210073/commits/a71ea2fbd9b30a115d83751337ff994a144f909c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210063#issuecomment-1377607468
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuttl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Using postgresql with Nextcloud has proven to work extremely well on multiple production instances, so strong :-1: to change that.
 
-diff --git a/pkgs/applications/networking/cluster/kuttl/default.nix b/pkgs/applications/networking/cluster/kuttl/default.nix
-index d23669bb1f09..cae6540e39fe 100644
---- a/pkgs/applications/networking/cluster/kuttl/default.nix
-+++ b/pkgs/applications/networking/cluster/kuttl/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "kuttl";
--  version = "0.14.0";
-+  version = "0.15.0";
-   cli = "kubectl-kuttl";
- 
-   src = fetchFromGitHub {
-     owner = "kudobuilder";
-     repo = "kuttl";
-     rev = "v${version}";
--    sha256 = "sha256-xQS7qCUTM3X4SpUZfxKHb08poJ2W52R7+TNe4BFL5sY=";
-+    sha256 = "sha256-u+j1ulM6B238qXvLMJZwLqglr9CGk81MsnBYiNiZVJQ=";
-   };
- 
--  vendorSha256 = "sha256-u8Ezk78CrAhSeeMVXj09/Hiegtx+ZNKlr/Fg0O7+iOY=";
-+  vendorHash = "sha256-taJAQPa0EA0Ph9OpCs7jzLqBV61kVstZrWyNEYc/GBk=";
- 
-   subPackages = [ "cmd/kubectl-kuttl" ];
- 
+You should read my issue closely:
+
+> Explain why our recommendation differs from upstream's *or* update ours to match theirs.
+
+I think we should add the rationale to our docs.
