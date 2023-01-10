@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] safeeyes: 2.1.4 -> 2.1.5
-Date: Tue, 10 Jan 2023 14:59:13 +0000
-Message-ID: <209817.c1377404536@nixpkgs.nixlore.dev>
-In-Reply-To: <209817@nixpkgs.nixlore.dev>
-References: <209817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.9.11 -> 2.9.13
+Date: Tue, 10 Jan 2023 15:00:01 +0000
+Message-ID: <209647.merged.1673362801@nixpkgs.nixlore.dev>
+In-Reply-To: <209647@nixpkgs.nixlore.dev>
+References: <209647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209817#issuecomment-1377404536
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209647
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209817` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- safeeyes
+Merged into master as cd51db6754839e7bae600e57b25ca7cbb19f402e.
