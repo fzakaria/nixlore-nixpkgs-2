@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.29.0 -> 1.29.1
-Date: Tue, 10 Jan 2023 21:25:22 +0000
-Message-ID: <209308.merged.1673385922@nixpkgs.nixlore.dev>
-In-Reply-To: <209308@nixpkgs.nixlore.dev>
-References: <209308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iputils: 20211215 -> 20221126
+Date: Tue, 10 Jan 2023 21:34:08 +0000
+Message-ID: <209264.c1377906947@nixpkgs.nixlore.dev>
+In-Reply-To: <209264@nixpkgs.nixlore.dev>
+References: <209264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209308
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209264#issuecomment-1377906947
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6abb95c34492ccdbee0f6595b07f798e7bb11e0f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1686
