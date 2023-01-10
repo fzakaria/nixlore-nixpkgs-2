@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gawk: disable PMA on musl
-Date: Tue, 10 Jan 2023 23:40:35 +0000
-Message-ID: <210124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gawk: disable PMA on musl
+Date: Tue, 10 Jan 2023 23:40:36 +0000
+Message-ID: <210124.patch.891713cf766d@nixpkgs.nixlore.dev>
+In-Reply-To: <210124@nixpkgs.nixlore.dev>
+References: <210124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210124/commits/891713cf766d0efb209d8d05a7957d3c8971f9da
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,32 +17,27 @@ Without the change build fails on CFLAGS=-fPIE toolchain as:
     ld: .../x86_64-unknown-linux-musl/11.3.0/crtbegin.o: relocation R_X86_64_32
       against hidden symbol `TMC_END' can not be used when making a PIE object
 
-It's caused by LDFLAGS=-fno-pie used by gawk in pma mode. Let's disable pma on musl.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's caused by LDFLAGS=-fno-pie used by gawk in pma mode.
+Let's disable pma on musl.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210124
-base-commit: 166b049bd96bccf336ef99371c19c5e208d04e9f
+ pkgs/tools/text/gawk/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index f07da96aa48b..127e9ab7e5db 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -46,6 +46,13 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     (if withSigsegv then "--with-libsigsegv-prefix=${libsigsegv}" else "--without-libsigsegv")
+     (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
++  ]
++  # nixpkgs on musl targets defaults to CFLAGS=-fPIE. That is incompatible with
++  # LDFLAGS=-no-pie that --enable-pma requests. Until gawk is fixed let's disable
++  # pma on affected targets. Can be dropped when patch is upstreamed:
++  #   https://lists.gnu.org/archive/html/bug-gawk/2023-01/msg00014.html
++  ++ lib.optionals (stdenv.hostPlatform.isMusl) [
++    "--disable-pma"
+   ];
+ 
+   makeFlags = [
