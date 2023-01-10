@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] electron: remove eol releases
-Date: Mon, 09 Jan 2023 21:48:33 +0000
-Message-ID: <201768.closed.1673300913@nixpkgs.nixlore.dev>
-In-Reply-To: <201768@nixpkgs.nixlore.dev>
-References: <201768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rednotebook: 2.26 -> 2.29
+Date: Tue, 10 Jan 2023 12:41:54 +0000
+Message-ID: <201975.r1242129442@nixpkgs.nixlore.dev>
+In-Reply-To: <201975@nixpkgs.nixlore.dev>
+References: <201975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201975#pullrequestreview-1242129442
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
