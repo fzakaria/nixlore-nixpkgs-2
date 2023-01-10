@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nut-exporter: 2.5.1 -> 2.5.2
-Date: Tue, 10 Jan 2023 16:18:44 +0000
-Message-ID: <210060.patch.28ea2c96c352@nixpkgs.nixlore.dev>
-In-Reply-To: <210060@nixpkgs.nixlore.dev>
-References: <210060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-22.11] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
+Date: Tue, 10 Jan 2023 16:21:29 +0000
+Message-ID: <210061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210060/commits/28ea2c96c352429e0f1c6720ebaed70dd6428672
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210061
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/nut-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #197118.
 
-diff --git a/pkgs/servers/monitoring/prometheus/nut-exporter.nix b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-index 995c52b10fcb..d05afd220533 100644
---- a/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nut-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "nut-exporter";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "DRuggeri";
-     repo = "nut_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-pXC4DkuMyvNG8w/p5ku8hi6MhbF85PzVpFz+IExT9NU=";
-+    sha256 = "sha256-imO++i4bfxQnMNh+BOZRYvJAzqgehFIElpQX3NyQF+8=";
-   };
- 
--  vendorSha256 = "sha256-ji8JlEYChPBakt5y6+zcm1l04VzZ0/fjfGFJ9p+1KHE=";
-+  vendorHash = "sha256-ji8JlEYChPBakt5y6+zcm1l04VzZ0/fjfGFJ9p+1KHE=";
- 
-   meta = with lib; {
-     description = "Prometheus exporter for Network UPS Tools";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210061
+base-commit: 79419761888ddb481d9c0c7907f4fbd6b5cdf18e
