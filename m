@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] apkeep: 0.14.1 -> 0.15.0
-Date: Tue, 10 Jan 2023 01:31:32 +0000
-Message-ID: <209980.patch.d4d8f9e01840@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apkeep: add changelog to meta
+Date: Tue, 10 Jan 2023 01:31:33 +0000
+Message-ID: <209980.patch.d4dd76f46caf@nixpkgs.nixlore.dev>
 In-Reply-To: <209980@nixpkgs.nixlore.dev>
 References: <209980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209980/commits/d4d8f9e01840190e7e016fb84793bdd19aaba3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209980/commits/d4dd76f46cafca7f5bf7036e72f4c4daf6542733
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/apkeep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/apkeep/default.nix | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/misc/apkeep/default.nix b/pkgs/tools/misc/apkeep/default.nix
-index 2165390744c4..62300afbdb0a 100644
+index 62300afbdb0a..c1bca0969077 100644
 --- a/pkgs/tools/misc/apkeep/default.nix
 +++ b/pkgs/tools/misc/apkeep/default.nix
-@@ -2,14 +2,14 @@
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchCrate, rustPlatform, openssl, pkg-config, Security }:
++{ lib
++, stdenv
++, fetchCrate
++, rustPlatform
++, openssl
++, pkg-config
++, Security
++}:
  
  rustPlatform.buildRustPackage rec {
    pname = "apkeep";
--  version = "0.14.1";
-+  version = "0.15.0";
+@@ -6,7 +13,7 @@ rustPlatform.buildRustPackage rec {
  
    src = fetchCrate {
      inherit pname version;
--    sha256 = "sha256-ikI178fExFHYapg95NKtMxKT/4mXfVH+Jvaw8i1pSu4=";
-+    sha256 = "sha256-PikUb9D9duMATo9hJgjuZUK3WXUKfnCDWJBE/bJI92c=";
+-    sha256 = "sha256-PikUb9D9duMATo9hJgjuZUK3WXUKfnCDWJBE/bJI92c=";
++    hash = "sha256-PikUb9D9duMATo9hJgjuZUK3WXUKfnCDWJBE/bJI92c=";
    };
  
--  cargoSha256 = "sha256-hA/GIj5MunflLlwa0S4o4EEr6Us+34dgYAAc43C6EXo=";
-+  cargoHash = "sha256-R58CzeI1Xho6kzjb9ktO7sr6TgM3Hf2VU0pK4hmb1v4=";
- 
-   prePatch = ''
+   cargoHash = "sha256-R58CzeI1Xho6kzjb9ktO7sr6TgM3Hf2VU0pK4hmb1v4=";
+@@ -15,13 +22,20 @@ rustPlatform.buildRustPackage rec {
      rm .cargo/config.toml
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
++  ];
+ 
+   meta = with lib; {
+     description = "A command-line tool for downloading APK files from various sources";
+     homepage = "https://github.com/EFForg/apkeep";
++    changelog = "https://github.com/EFForg/apkeep/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jyooru ];
+   };
