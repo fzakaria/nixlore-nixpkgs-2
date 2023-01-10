@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Tue, 10 Jan 2023 22:17:14 +0000
-Message-ID: <209769.rc1066399760@nixpkgs.nixlore.dev>
-In-Reply-To: <209769.rc1065624166@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev> <209769.rc1065624166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix/dictd python3 update
+Date: Tue, 10 Jan 2023 22:47:58 +0000
+Message-ID: <209961.c1377995072@nixpkgs.nixlore.dev>
+In-Reply-To: <209961@nixpkgs.nixlore.dev>
+References: <209961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1066399760
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209961#issuecomment-1377995072
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/simple-dlna-browser/default.nix b/pkgs/tools/networking/simple-dlna-browser/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    socat
-> +  ];
-> +  binPaths = builtins.map (x: "${x}/bin") buildInputs;
-> +  paths = builtins.concatStringsSep ":" binPaths;
-> +in
-> +pkgs.stdenv.mkDerivation {
-> +  name = "simple-dlna-browser";
-> +  meta = {
-
-Done in 9ca8ba8
+I have been able to build the wordnet dictd package from my commits.  You can use and/or squash them as you wish.
