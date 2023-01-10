@@ -1,41 +1,65 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-cmdrun: init at 2023-01-10
-Date: Tue, 10 Jan 2023 10:28:57 +0000
-Message-ID: <210014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-cmdrun: init at 2023-01-10
+Date: Tue, 10 Jan 2023 10:28:58 +0000
+Message-ID: <210014.patch.dad96d3c91f4@nixpkgs.nixlore.dev>
+In-Reply-To: <210014@nixpkgs.nixlore.dev>
+References: <210014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210014/commits/dad96d3c91f4b9594ed1e62090c6db4593a20525
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add mdbook-cmdrun, a preprocessor for mdbook which allows running arbitrary commands
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210014
-base-commit: fc12db0e7cf4a3ae047c1173652d8ffa9ef0ca93
+ pkgs/tools/text/mdbook-cmdrun/default.nix | 26 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/text/mdbook-cmdrun/default.nix
+
+diff --git a/pkgs/tools/text/mdbook-cmdrun/default.nix b/pkgs/tools/text/mdbook-cmdrun/default.nix
+new file mode 100644
+index 000000000000..07252461336c
+--- /dev/null
++++ b/pkgs/tools/text/mdbook-cmdrun/default.nix
+@@ -0,0 +1,26 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-cmdrun";
++  version = "unstable-2023-01-10";
++
++  src = fetchFromGitHub {
++    owner = "FauconFan";
++    repo = pname;
++    rev = "3f6d243cd9de5659f166a5642eb46b2a6d8384e7";
++    hash = "sha256-JuKMAb3vwGTju9U1vaS9I39gObTz0JQQV4uol9SmsfM=";
++  };
++
++  # Tests are outdated currently, application works fine
++  # See for more info: https://github.com/FauconFan/mdbook-cmdrun/issues/2
++  doCheck = false;
++
++  cargoHash = "sha256-h3xCnx6byToZx83uWNLz05F3VIDR0D1NVtSOKPuYeG4=";
++
++  meta = with lib; {
++    description = "mdbook preprocessor to run arbitrary commands";
++    homepage = "https://github.com/FauconFan/mdbook-cmdrun";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pinpox ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5b5c9e7acea..e53ff4d6efd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8874,6 +8874,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
++  mdbook-cmdrun = callPackage ../tools/text/mdbook-cmdrun { };
++
+   mdbook-graphviz = callPackage ../tools/text/mdbook-graphviz {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
