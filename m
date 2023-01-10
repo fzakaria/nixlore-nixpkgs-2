@@ -1,34 +1,17 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon RX 7900 XTX not supported
-Date: Tue, 10 Jan 2023 21:44:33 +0000
-Message-ID: <207552.c1377927418@nixpkgs.nixlore.dev>
-In-Reply-To: <207552@nixpkgs.nixlore.dev>
-References: <207552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.bindgenHook: use the same clang/libclang as rustc
+Date: Tue, 10 Jan 2023 22:41:39 +0000
+Message-ID: <207352.c1377990250@nixpkgs.nixlore.dev>
+In-Reply-To: <207352@nixpkgs.nixlore.dev>
+References: <207352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1377927418
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207352#issuecomment-1377990250
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That error is related to the OpenCL support, which I don't need for now.  Oh, and now that I can use a browser instead of a terminal email client, I can provide my final notes on what worked for me, in a properly formatted way.  I use this at the beginning of my config to get Nixpkgs variants from branches I need:
+> This reduces the build time closure of rust packages using bindgenHook from two llvms to a single llvm.
 
-```
-let
-    staging = import (builtins.fetchTarball "https://github.com/nixos/nixpkgs/tarball/staging-next") { config = config.nixpkgs.config; };
-    llvm15 = import (builtins.fetchTarball "https://github.com/rrbutani/nixpkgs/tarball/feature/llvm-15") { config = config.nixpkgs.config; };
-in
-  ...
-```
-
-And then I patch in Mesa like this:
-
-
-```
-  hardware.opengl.package = (staging.mesa.override { llvmPackages = llvm15.llvmPackages_15; enableOpenCL = false; }).drivers;
-```
-
-You'll end up compiling LLVM, clang, and mesa, which takes a little while, but it's not too bad.
-
-All this information is already elsewhere in the thread, but summarising it in this post might help some people.  Hopefully this will all be obsolete information before too long.
+(In the future, it'd probably be a good idea to mention this in at least the commit message/PR description, to improve understanding for both reviewers and people looking at the change even after it's merged :)
