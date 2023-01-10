@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Tue, 10 Jan 2023 11:00:41 +0000
-Message-ID: <209941.rc1065634029@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 11:01:54 +0000
+Message-ID: <209941.rc1065635196@nixpkgs.nixlore.dev>
 In-Reply-To: <209941@nixpkgs.nixlore.dev>
 References: <209941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065634029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065635196
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    glaxnimate
 > +    # Not sure why, but mlt needs to compile itself glaxinate, instead of picking the parent project (that, admitingly, only contains the binary)
 
-These two lines are somewhat contradictory: Either you rebuild glaxnimate here, or you use the build input.
+Maybe it's possible to build glaxnimate in a different way such that it produces a library? Maybe the glaxnimate derivation can be changed to contain several outputs?
