@@ -1,70 +1,23 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "abeforgit" <abeforgit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pymc: 4.4.0 -> 5.0.1
-Date: Tue, 10 Jan 2023 21:22:48 +0000
-Message-ID: <210106.patch.99f747d0fee1@nixpkgs.nixlore.dev>
-In-Reply-To: <210106@nixpkgs.nixlore.dev>
-References: <210106@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98python-2.7.18.6=E2=80=99_in_cpython?= =?utf-8?q?/2.7/default.nix:341_is_marked_as_insecure,_refusing_to_evaluat?= =?utf-8?q?e.?=
+Date: Tue, 10 Jan 2023 21:23:31 +0000
+Message-ID: <210098.c1377885202@nixpkgs.nixlore.dev>
+In-Reply-To: <210098@nixpkgs.nixlore.dev>
+References: <210098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210106/commits/99f747d0fee1a2541e4553275c9fb3deb700538b
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210098#issuecomment-1377885202
+X-GitHub-Login: abeforgit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymc/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+I was in the same boat as you, while looking around I found this very handy tool: https://github.com/utdemir/nix-tree
+you can pass `--derivation` as an option to look at build-time dependencies. (I recommend searching both with and without the flag) You can search with the `/` key and navigate with arrow keys or hjkl. Also useful is the `w` key which shows you the why-depends of the highlighted package, aka a list of all packages that depend on it.
 
-diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
-index b61766324130..9c1b2daea45d 100644
---- a/pkgs/development/python-modules/pymc/default.nix
-+++ b/pkgs/development/python-modules/pymc/default.nix
-@@ -1,6 +1,4 @@
- { lib
--, aeppl
--, aesara
- , arviz
- , buildPythonPackage
- , cachetools
-@@ -8,6 +6,7 @@
- , fastprogress
- , fetchFromGitHub
- , numpy
-+, pytensor
- , pythonOlder
- , pythonRelaxDepsHook
- , scipy
-@@ -16,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pymc";
--  version = "4.4.0";
-+  version = "5.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +24,7 @@ buildPythonPackage rec {
-     owner = "pymc-devs";
-     repo = "pymc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZBltvvKXfqHYLeYOEYFK8kQc0wHM9+UHLRJFMSYX4Ow=";
-+    hash = "sha256-uWvzWbZyRRE8L9X9+azmN+1JYahwwNSYCk2fQ/C8Yi0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -33,13 +32,12 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    aeppl
--    aesara
-     arviz
-     cachetools
-     cloudpickle
-     fastprogress
-     numpy
-+    pytensor
-     scipy
-     typing-extensions
-   ];
+Important: search for `python-2` and not `python2` ,which I did at first and lost me quite some time.
+
+Also, in my case the culprit was a build dependency of  `nvtop`, which is quite a common tool to have so maybe it's the same for you
+
+I did this after biting the bullet and rebuilding with the insecure package, but if you want to check your flake before building, you can use
+`nix-tree <path to the dir that holds your flake.nix>#nixosConfigurations.<your system flake name>.config.system.build.toplevel --impure --derivation`
