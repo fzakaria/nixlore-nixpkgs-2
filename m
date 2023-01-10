@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 1.27.7 -> 1.29.3
-Date: Tue, 10 Jan 2023 15:00:40 +0000
-Message-ID: <209800.merged.1673362840@nixpkgs.nixlore.dev>
-In-Reply-To: <209800@nixpkgs.nixlore.dev>
-References: <209800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safeeyes: 2.1.4 -> 2.1.5
+Date: Tue, 10 Jan 2023 15:00:56 +0000
+Message-ID: <209817.merged.1673362856@nixpkgs.nixlore.dev>
+In-Reply-To: <209817@nixpkgs.nixlore.dev>
+References: <209817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209800
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209817
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebd12da21f28ed3039f7ac9c868de165e141e99e.
+Merged into master as 76ceb357b3250dad1c66403fc758caf71261524e.
