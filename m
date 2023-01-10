@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sketchybar: 2.8.2 -> 2.12.3
-Date: Tue, 10 Jan 2023 15:05:39 +0000
-Message-ID: <209260.rc1065896955@nixpkgs.nixlore.dev>
-In-Reply-To: <209260@nixpkgs.nixlore.dev>
-References: <209260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k40-whisperer: 0.60 -> 0.62
+Date: Tue, 10 Jan 2023 15:06:22 +0000
+Message-ID: <209275.merged.1673363182@nixpkgs.nixlore.dev>
+In-Reply-To: <209275@nixpkgs.nixlore.dev>
+References: <209275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209260#discussion_r1065896955
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209275
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix b/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
-> @@ -191,6 +191,9 @@ rec {
->    CoreData = [
->      "/System/Library/Frameworks/CoreData.framework"
->    ];
-> +  DisplayServices = [
-> +    "/System/Library/PrivateFrameworks/DisplayServices.framework/Versions/A/DisplayServices"
-> +  ];
-
-Nor this.
+Merged into master as df2c8fdf58fdd97134f1974befefeed315cfcbeb.
