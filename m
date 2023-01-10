@@ -1,18 +1,15 @@
-From: "luxus" <luxus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sketchybar: 2.8.2 -> 2.12.3
-Date: Tue, 10 Jan 2023 18:04:13 +0000
-Message-ID: <209260.c1377650632@nixpkgs.nixlore.dev>
-In-Reply-To: <209260@nixpkgs.nixlore.dev>
-References: <209260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission: use openssl_legacy
+Date: Tue, 10 Jan 2023 20:06:51 +0000
+Message-ID: <209341.merged.1673381211@nixpkgs.nixlore.dev>
+In-Reply-To: <209341@nixpkgs.nixlore.dev>
+References: <209341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209260#issuecomment-1377650632
-X-GitHub-Login: luxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209341
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank thanks for reviewing it, i guess many of the mistakes have been done by me.
-
-azuwis, thanks for fixing everything. 
-OfBorg is happy as well and it should be ready to merged
+Merged into master as 9ef15e7bb0428d8795d1c0c81ac047b6617b21d8.
