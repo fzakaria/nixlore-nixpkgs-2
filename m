@@ -1,41 +1,93 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] donkey: init at 1.2.0
-Date: Tue, 10 Jan 2023 13:12:03 +0000
-Message-ID: <210036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] donkey: init at 1.2.0
+Date: Tue, 10 Jan 2023 13:12:04 +0000
+Message-ID: <210036.patch.40fcb33c743f@nixpkgs.nixlore.dev>
+In-Reply-To: <210036@nixpkgs.nixlore.dev>
+References: <210036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210036/commits/40fcb33c743f644c239ba99083c274677e52a764
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package donkey
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210036
-base-commit: 7f055c0c2def209413fb81d59ddc4efebc5e74ad
+ pkgs/tools/security/donkey/default.nix | 54 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/tools/security/donkey/default.nix
+
+diff --git a/pkgs/tools/security/donkey/default.nix b/pkgs/tools/security/donkey/default.nix
+new file mode 100644
+index 000000000000..8244d7f0c298
+--- /dev/null
++++ b/pkgs/tools/security/donkey/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv
++, fetchFromGitLab
++, libmd
++, coreutils
++, lib
++, testers
++, donkey
++}:
++
++stdenv.mkDerivation rec {
++  pname = "donkey";
++  version = "1.2.0";
++
++  src = fetchFromGitLab {
++    owner = "donkey";
++    repo = "donkey";
++    rev = "tags/release/${version}";
++    hash = "sha256-2xgb9l0Eko39HJVROAWEIP3qLg5t/5h/rm2MoXoKnJI=";
++  };
++  sourceRoot = "source/src";
++
++  buildInputs = [ libmd ];
++
++  preInstall = ''
++    # don't change the owner, use global permissions:
++    export INSTALL_PROGRAM="${coreutils}/bin/install -m 555"
++    export INSTALL_DATA="${coreutils}/bin/install -m 444"
++  '';
++
++  passthru.tests.version = testers.testVersion { package = donkey; };
++
++  meta = with lib; {
++    description = "an alternative for S/KEY's 'key' command.";
++    longDescription = ''
++Donkey is an alternative for S/KEY's "key" command.  The new feature that
++the original key doesn't have is print an entry for skeykeys as
++follows;
++
++    kazu 0099 al02004          115d83956f1089b6  Apr 26,1995 22:13:27
++
++This means that donkey is also an alternative for "keyinit".  Since the
++entry is printed to stdout (not to /etc/skeykeys), you can easily send
++it to a remote operator by e-mail (with a PGP signature or something).
++So, it is possible to initiate S/KEY without logging in from the console of
++the host.
++
++The name "Donkey" is an acronym of "Don't Key".
++    '';
++    homepage = "https://devel.ringlet.net/security/donkey";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ raboof ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 801d7b1e3056..ae52cfc8f9ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1484,6 +1484,8 @@ with pkgs;
+ 
+   dolbybcsoftwaredecode = callPackage ../applications/audio/dolbybcsoftwaredecode { };
+ 
++  donkey = callPackage ../tools/security/donkey { };
++
+   dwarfs = callPackage ../tools/filesystems/dwarfs { };
+ 
+   etlegacy = callPackage ../games/etlegacy { lua = lua5_4; };
