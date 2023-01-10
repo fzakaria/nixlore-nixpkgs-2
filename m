@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnupg: 2.3.7 -> 2.4.0
-Date: Mon, 09 Jan 2023 21:58:17 +0000
-Message-ID: <207071.c1376383443@nixpkgs.nixlore.dev>
-In-Reply-To: <207071@nixpkgs.nixlore.dev>
-References: <207071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.shapely: 1.8.4 -> 2.0.0
+Date: Tue, 10 Jan 2023 04:06:36 +0000
+Message-ID: <207410.merged.1673323596@nixpkgs.nixlore.dev>
+In-Reply-To: <207410@nixpkgs.nixlore.dev>
+References: <207410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207071#issuecomment-1376383443
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh, we don't have `gnupg22` since #145434
+Merged into master as f1eaa3f6fb7a26894cc11570d0794ba9707daf55.
