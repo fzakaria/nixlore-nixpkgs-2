@@ -1,17 +1,29 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
-Date: Tue, 10 Jan 2023 12:09:01 +0000
-Message-ID: <208747.c1377164958@nixpkgs.nixlore.dev>
-In-Reply-To: <208747@nixpkgs.nixlore.dev>
-References: <208747@nixpkgs.nixlore.dev>
+Date: Tue, 10 Jan 2023 13:16:52 +0000
+Message-ID: <208747.rc1065772858@nixpkgs.nixlore.dev>
+In-Reply-To: <208747.rc1065662348@nixpkgs.nixlore.dev>
+References: <208747@nixpkgs.nixlore.dev> <208747.rc1065662348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#issuecomment-1377164958
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#discussion_r1065772858
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, this work is in the land of compromise. I'm no expert in what's being done in the scope of nix options. Consider the above a mixture of documentation on the mismatch between nix and libconfig and an open ended request for a pattern, any pattern, to use in cases where nix types are insufficient for the target config schema. (I favour a `.file` option with my limited experience)
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -417,4 +417,48 @@ rec {
+> [...]
+> +          };
+> +        in valueType;
+> +      generate = name: value:
+> +        let
+> +          output = pkgs.writeText name (lib.generators.toLibconfig { } value);
+> +          validator = pkgs.runCommandCC "libconfig-validator" { buildInputs = [ pkgs.libconfig ]; } ''
+> +          $CC -lconfig -x c - -o "$out" <<EOF
+> +//    Copyright (C) 2005-2023  Mark A Lindner, ckie
 
-One of the least enjoyable loops in nix happens when grabbing a new package with a nix options example of `{}`. This typically involves needing to; learn a new config format, learn a new translation scheme, and iterate through a cycle of which step is wrong? the nix -> the generated config -> the program + config. That's a lot of the motivation for my original requests for examples and attempts to limit the need to mentally map things like 'the source docs use octal but decimal will also work'.
+I think I wanted to do something like that before it got lost in organizational hell, done now. Thanks :)
+
+(Also, confirmed validator doesn't rebuild every time now)
