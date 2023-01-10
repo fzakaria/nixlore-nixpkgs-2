@@ -1,15 +1,24 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamtinkerlaunch: doesn't do anything
-Date: Tue, 10 Jan 2023 10:56:43 +0000
-Message-ID: <210018.c1377075831@nixpkgs.nixlore.dev>
-In-Reply-To: <210018@nixpkgs.nixlore.dev>
-References: <210018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
+Date: Tue, 10 Jan 2023 10:59:44 +0000
+Message-ID: <209941.rc1065633199@nixpkgs.nixlore.dev>
+In-Reply-To: <209941@nixpkgs.nixlore.dev>
+References: <209941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1377075831
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1065633199
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-having not tested these specific games, I cannot be sure if this is an issue with how `steamtinkerlaunch` is packaged, nixos, or upstream; can you provide any more detail about what is failing?
+> diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+> @@ -33,7 +35,8 @@ mkDerivation rec {
+>      owner = "mltframework";
+>      repo = "mlt";
+>      rev = "v${version}";
+> -    sha256 = "sha256-Y7lbfwA0lkQB3PjYQIQaQ0BeXGcgyCmMnDqqZJ8zUaA=";
+> +    sha256 = "sha256-rio8HpSa3CpyyrrbaaEmHzM+xJgCl1CCAlVs/9IXq9U=";
+> +    fetchSubmodules = true; # For now only contains glaxnimate… not sure how/if it's possible to use directly the packaged glaxnimate.
+
+What happens if you don't do this?
