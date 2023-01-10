@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: make module conform with rfc42 and upstream (0.17.1) config.
-Date: Tue, 10 Jan 2023 12:59:58 +0000
-Message-ID: <203938.rc1065756264@nixpkgs.nixlore.dev>
-In-Reply-To: <203938.patch.571780384a43@nixpkgs.nixlore.dev>
-References: <203938@nixpkgs.nixlore.dev> <203938.patch.571780384a43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resholve: add usable (overridden) python27
+Date: Tue, 10 Jan 2023 16:37:17 +0000
+Message-ID: <204023.rc1066009410@nixpkgs.nixlore.dev>
+In-Reply-To: <204023.patch.02b796780607@nixpkgs.nixlore.dev>
+References: <204023@nixpkgs.nixlore.dev> <204023.patch.02b796780607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203938#discussion_r1065756264
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204023#discussion_r1066009410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
-> @@ -78,345 +72,354 @@ in
+> diff --git a/pkgs/development/misc/resholve/default.nix b/pkgs/development/misc/resholve/default.nix
+> @@ -1,8 +1,19 @@
 > [...]
-> +                type = types.listOf types.str;
-> +                default = ["1.1.1.1"];
-> +                description = lib.mdDoc ''
-> +                  List of nameservers to pass to Tailscale clients.
-> +                '';
-> +              };
-> +
-> +              override_local_dns = mkOption {
+>  
+>  let
+> +  pkgs = import ../../../.. {
+> +    inherit system;
+> +    # Allow python27 with known security issues only for resholve,
+> +    # see issue #201859 for the reasoning
+> +    # In resholve case this should not be a security issue,
+> +    # since it will only be used during build, not runtime
 
-Any particular reason we're setting this to false when upstream defaults to true? This seems to break MagicDNS by default (which may or may not be an upstream bug).
+Again, this claim is simply false as is! Either revert this change or add a resholve derivation that makes it 100% clear it is only supposed to be used at build time.
