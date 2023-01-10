@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.13.4 -> 0.13.5
-Date: Tue, 10 Jan 2023 21:34:12 +0000
-Message-ID: <209228.c1377907141@nixpkgs.nixlore.dev>
-In-Reply-To: <209228@nixpkgs.nixlore.dev>
-References: <209228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: make reproducible when GZIP_NO_TIMESTAMPS is set
+Date: Tue, 10 Jan 2023 21:58:08 +0000
+Message-ID: <209371.rc1066386791@nixpkgs.nixlore.dev>
+In-Reply-To: <209371.rc1066058965@nixpkgs.nixlore.dev>
+References: <209371@nixpkgs.nixlore.dev> <209371.rc1066058965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209228#issuecomment-1377907141
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209371#discussion_r1066386791
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1348,6 +1348,10 @@ showPhaseFooter() {
+>  
+>  
+>  genericBuild() {
+> +    # variable used by our gzip wrapper to add -n.
+> +    # gzip is in common-path.nix and is added to nix-shell but we only want to change it's behaviour in nix builds. do not move to a setupHook in gzip.
+> +    export GZIP_NO_TIMESTAMPS=1
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1686
+Hooks are run in nix-shell
