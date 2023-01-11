@@ -1,15 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge #206893: openboard: 1.6.1 -> unstable-2022-11-28
-Date: Wed, 11 Jan 2023 12:03:50 +0000
-Message-ID: <210192.patch.731bfab5f428@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ocamlPackages.ppx_tools: enable for OCaml 5 & use dune 3
+Date: Wed, 11 Jan 2023 12:03:51 +0000
+Message-ID: <210192.patch.897291b3d8d6@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/731bfab5f428927cb25cfa78d1c54e320ba58dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/897291b3d8d69e09d7b038c4eeb1b05a6fc16c57
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 731bfab5f428927cb25cfa78d1c54e320ba58dd1 is a merge and has no patch of its own.]
+(cherry picked from commit 7a73951c53002da3ccc3f110fcdbe584b6a46397)
+---
+ pkgs/development/ocaml-modules/ppx_tools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+index cc525d1d1e95..d3af0ea154ea 100644
+--- a/pkgs/development/ocaml-modules/ppx_tools/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_tools/default.nix
+@@ -34,6 +34,7 @@ let param =
+   "4.12" = v6_6;
+   "4.13" = v6_6;
+   "4.14" = v6_6;
++  "5.0" = v6_6;
+ }.${ocaml.meta.branch};
+ in
+ 
+@@ -56,6 +57,7 @@ then
+   buildDunePackage {
+     inherit pname src meta;
+     inherit (param) version buildInputs nativeBuildInputs;
++    duneVersion = "3";
+ 
+     strictDeps = true;
+   }
