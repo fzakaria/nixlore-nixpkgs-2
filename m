@@ -1,17 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support/cc-wrapper:_pass_in_non-existent_?= =?utf-8?q?--sysroot=3D_to_untangle=E2=80=A6?=
-Date: Wed, 11 Jan 2023 07:43:15 +0000
-Message-ID: <210004.r1243415282@nixpkgs.nixlore.dev>
-In-Reply-To: <210004@nixpkgs.nixlore.dev>
-References: <210004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] marksman: init at 2022-12-28
+Date: Wed, 11 Jan 2023 07:44:42 +0000
+Message-ID: <209836.c1378351450@nixpkgs.nixlore.dev>
+In-Reply-To: <209836@nixpkgs.nixlore.dev>
+References: <209836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210004#pullrequestreview-1243415282
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209836#issuecomment-1378351450
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Backporting fails for me
+>
+> ```
+> error: Function called without required argument "testVersion" at /home/onny/.cache/nixpkgs-review/pr-209836-1/nixpkgs/pkgs/development/tools/marksman/default.nix:6
+> ```
+Are you sure you're using correct `<nixpkgs>`? This branch builds successfully for me. Also CI is green.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+But looks like my usage of `testVersion` is incorrect anyway. It was added to aliases in 250ef1ff392b938415726a9331a30012573efaea, but I'm not sure if it was available as top-level attr earlier. Can you test #210168?
