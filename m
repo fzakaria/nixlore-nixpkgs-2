@@ -1,51 +1,30 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nss: convert NIX_CFLAGS_COMPILE to a list
-Date: Wed, 11 Jan 2023 00:55:12 +0000
-Message-ID: <210137.patch.eeb450e20fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nss_esr: 3.79.2 -> 3.79.3
+Date: Wed, 11 Jan 2023 00:55:13 +0000
+Message-ID: <210137.patch.3a41f834f0c3@nixpkgs.nixlore.dev>
 In-Reply-To: <210137@nixpkgs.nixlore.dev>
 References: <210137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210137/commits/eeb450e20fcbeee1d10d341655e25e08c56458f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210137/commits/3a41f834f0c389d0c93caadb4336ed45a32f1ce9
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nss has a lot of dependers, so subtle whitespace changes can cause
-mass rebuilds, like I did here:
-
-  https://github.com/NixOS/nixpkgs/pull/208698#issuecomment-1368600990
-
-Let's use a list instead of concatenating individual strings in
-order to be more robust.  This will cause a lot of rebuilds, but
-will prevent rebuilds in the future.  Sending it this cleanup to
-staging because of that.
+https://github.com/nss-dev/nss/blob/2d83f13617d0d1348ecc415e192a379c5170ecbc/doc/rst/releases/nss_3_79_3.rst
 ---
- pkgs/development/libraries/nss/generic.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/nss/esr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index 89227b78f2f7..e1b6abc5b253 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -103,11 +103,14 @@ stdenv.mkDerivation rec {
-       runHook postBuild
-     '';
- 
--  NIX_CFLAGS_COMPILE =
--    "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\" "
--    + lib.optionalString stdenv.hostPlatform.is64bit "-DNSS_USE_64=1"
--    + lib.optionalString stdenv.hostPlatform.isILP32 " -DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
--  ;
-+  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error"
-+    "-DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\""
-+  ] ++ lib.optionals stdenv.hostPlatform.is64bit [
-+    "-DNSS_USE_64=1"
-+  ] ++ lib.optionals stdenv.hostPlatform.isILP32 [
-+    "-DNS_PTR_LE_32=1" # See RNG_RandomUpdate() in drdbg.c
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
+diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
+index 2a3b25bc5827..c3f04cf6b15b 100644
+--- a/pkgs/development/libraries/nss/esr.nix
++++ b/pkgs/development/libraries/nss/esr.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+-  version = "3.79.2";
+-  hash = "sha256-hwcHDI74CgYp2vhQyKspKQ6T/O55f6g/cZvb9z1np4E=";
++  version = "3.79.3";
++  hash = "sha256-8fhrlMe832xWYTYVMnZE7MV20W8sMX+5hHDcAcWYSA4=";
+ }
