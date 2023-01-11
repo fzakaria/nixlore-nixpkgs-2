@@ -1,29 +1,15 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] COPYING: 2022 -> 2023
-Date: Wed, 11 Jan 2023 12:04:07 +0000
-Message-ID: <210192.patch.9ca84f052c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge pull request #208622 from NixOS/backport-208606-to-release-22.11
+Date: Wed, 11 Jan 2023 12:04:08 +0000
+Message-ID: <210192.patch.8207db4397dc@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/9ca84f052c1c955465dc9dec3603e752c265e3e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/8207db4397dc5398a543d151ddd545e2726cd756
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit faf1736dc409d24016968dd5f7763fa8292ce88f)
----
- COPYING | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/COPYING b/COPYING
-index 65ac1feaf010..93cbc590f450 100644
---- a/COPYING
-+++ b/COPYING
-@@ -1,4 +1,4 @@
--Copyright (c) 2003-2022 Eelco Dolstra and the Nixpkgs/NixOS contributors
-+Copyright (c) 2003-2023 Eelco Dolstra and the Nixpkgs/NixOS contributors
- 
- Permission is hereby granted, free of charge, to any person obtaining
- a copy of this software and associated documentation files (the
+[nixlore: commit 8207db4397dc5398a543d151ddd545e2726cd756 is a merge and has no patch of its own.]
