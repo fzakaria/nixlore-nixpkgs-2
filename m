@@ -1,15 +1,17 @@
-From: "mawalu" <mawalu@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --target-host will inherit system from invocation and not target host (flake)
-Date: Mon, 02 Jan 2023 22:12:11 +0000
-Message-ID: <134952.c1369242147@nixpkgs.nixlore.dev>
-In-Reply-To: <134952@nixpkgs.nixlore.dev>
-References: <134952@nixpkgs.nixlore.dev>
+Subject: Re: nix-rebuild switch silently fails when out of RAM
+Date: Wed, 11 Jan 2023 23:03:50 +0000
+Message-ID: <135033.c1379593228@nixpkgs.nixlore.dev>
+In-Reply-To: <135033@nixpkgs.nixlore.dev>
+References: <135033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/134952#issuecomment-1369242147
-X-GitHub-Login: mawalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135033#issuecomment-1379593228
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, yes that fixes the problem. I think I tried `--no-build-nix`, which does the same think as `--fast` according to the docs, but does not solve this issue.
+Since this is a Nix problem and not a NixOS/nixpkgs specific problem, we should probably track this issue over there:
+
+https://github.com/NixOS/nix/issues/2664
