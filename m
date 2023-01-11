@@ -1,46 +1,25 @@
-From: "Tomo" <68489118+tomodachi94@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 389-ds-base: 2.3.0 -> 2.3.1
-Date: Wed, 11 Jan 2023 07:21:43 +0000
-Message-ID: <210167.patch.2a1a584792e4@nixpkgs.nixlore.dev>
-In-Reply-To: <210167@nixpkgs.nixlore.dev>
-References: <210167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: disable PMA on musl
+Date: Wed, 11 Jan 2023 07:22:57 +0000
+Message-ID: <210124.rc1066648218@nixpkgs.nixlore.dev>
+In-Reply-To: <210124.rc1066474190@nixpkgs.nixlore.dev>
+References: <210124@nixpkgs.nixlore.dev> <210124.rc1066474190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210167/commits/2a1a584792e4cf2da31b13eea4b600636ccbc899
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210124#discussion_r1066648218
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/ldap/389/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+> @@ -46,6 +46,12 @@ stdenv.mkDerivation rec {
+>    configureFlags = [
+>      (if withSigsegv then "--with-libsigsegv-prefix=${libsigsegv}" else "--without-libsigsegv")
+>      (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
+> +  ]
+> +  # nixpkgs on musl targets defaults to CFLAGS=-fPIE. That is incompatible with
+> +  # LDFLAGS=-no-pie that --enable-pma requests. Until gawk is fixed let's disable
+> +  # pma on affected targets.
 
-diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
-index b48df635ef5f..ad857703baf3 100644
---- a/pkgs/servers/ldap/389/default.nix
-+++ b/pkgs/servers/ldap/389/default.nix
-@@ -36,20 +36,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "389-ds-base";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "389ds";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-GnntF0UaufDrgcM6FFFdwxwVoU9Hu2NXTW1A2lTb6T4=";
-+    sha256 = "sha256-14zl0zGVb8ykgtjao8QGakFyr+b5Cve0NbiZeZig/Ac=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "source/src";
-     name = "${pname}-${version}";
--    hash = "sha256-OJXvNL7STNwvt6EiV2r8zv2ZoUGgNUj7UssAQNLN4KI=";
-+    hash = "sha256-C7HFv6tTBXoi0a1yEQeGjcKjruvBrm/kiu5zgUUTse0=";
-   };
- 
-   nativeBuildInputs = [
+Yeah, I wanted to say "fixed" in terms or fully disabling PIE. I sent this thing upstream yesterday (but mailing lists took a while to catch up): https://lists.gnu.org/archive/html/bug-gawk/2023-01/msg00014.html
