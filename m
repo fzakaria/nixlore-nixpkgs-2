@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.hatasmota: 0.6.2 -> 0.6.3
-Date: Wed, 11 Jan 2023 03:10:24 +0000
-Message-ID: <210147.patch.eca8f332a1e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.gcal-sync: 4.1.1 -> 4.1.2
+Date: Wed, 11 Jan 2023 03:10:25 +0000
+Message-ID: <210147.patch.8ccc44260538@nixpkgs.nixlore.dev>
 In-Reply-To: <210147@nixpkgs.nixlore.dev>
 References: <210147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210147/commits/eca8f332a1e15f1a9636379d6656ba7824b355af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210147/commits/8ccc44260538f9ae98506ff864869dee0f832006
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/emontnemery/hatasmota/compare/refs/tags/0.6.2...0.6.3
+Diff: https://github.com/allenporter/gcal_sync/compare/refs/tags/4.1.1...4.1.2
 
-Changelog: https://github.com/emontnemery/hatasmota/releases/tag/0.6.3
+Changelog: https://github.com/allenporter/gcal_sync/releases/tag/4.1.2
 ---
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
+ pkgs/development/python-modules/gcal-sync/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index 8370619142f0..0d7e6a037ed7 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
+index 036e62348fc8..c1f15d6953ad 100644
+--- a/pkgs/development/python-modules/gcal-sync/default.nix
++++ b/pkgs/development/python-modules/gcal-sync/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.6.2";
-+  version = "0.6.3";
+   pname = "gcal-sync";
+-  version = "4.1.1";
++  version = "4.1.2";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "emontnemery";
-     repo = pname;
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = "gcal_sync";
      rev = "refs/tags/${version}";
--    hash = "sha256-viMqtrqyM+O2VEwHp4FJRlJcfj58GjSD37gtv01/sOo=";
-+    hash = "sha256-aGCAQAZb8mChe/N43h6O21mhiPPm3XPM56cGqScWlxE=";
+-    hash = "sha256-gRIioR0TrvxTEd572AEuWlamlEaNOoOcXNten5AAAkA=";
++    hash = "sha256-xUU+Bbc0NJBdGXNne/b8kClPNR3REAPiOTAzTDbdU+Q=";
    };
  
    propagatedBuildInputs = [
