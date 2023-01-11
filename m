@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages_8_13.smtcoq: fix build by using older make
-Date: Wed, 11 Jan 2023 07:43:14 +0000
-Message-ID: <210013.merged.1673422994@nixpkgs.nixlore.dev>
-In-Reply-To: <210013@nixpkgs.nixlore.dev>
-References: <210013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support/cc-wrapper:_pass_in_non-existent_?= =?utf-8?q?--sysroot=3D_to_untangle=E2=80=A6?=
+Date: Wed, 11 Jan 2023 07:43:15 +0000
+Message-ID: <210004.r1243415282@nixpkgs.nixlore.dev>
+In-Reply-To: <210004@nixpkgs.nixlore.dev>
+References: <210004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210013
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210004#pullrequestreview-1243415282
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 290df59e84517eae482a0c6b2dc47f44f82f3f3a.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
