@@ -1,39 +1,44 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] rubyPackages.nokogiri: 1.13.9 -> 1.13.10
-Date: Wed, 11 Jan 2023 12:04:32 +0000
-Message-ID: <210192.patch.670092318241@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] vscode: add missing wayland runtimeDependency
+Date: Wed, 11 Jan 2023 12:04:33 +0000
+Message-ID: <210192.patch.fbfb41605b17@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/6700923182411cc36375822c78a1ea3384b5b275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/fbfb41605b1707d7beec7b01b9eb6dd97a2054d6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-23476.
+On wayland it tries to dlopen libwayland-cursor.so.1 and fails to start
+if this library is not provided.
 
-https://github.com/sparklemotion/nokogiri/releases/tag/v1.13.10
-(cherry picked from commit f5bacb577bd0404c9ca999eab9c0fbfa10336d86)
+(cherry picked from commit ad83b5e7c3366a21d4764a346b705e4f50bf77ed)
 ---
- pkgs/top-level/ruby-packages.nix | 4 ++--
+ pkgs/applications/editors/vscode/generic.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 2b5d1349d177..9d80f3935691 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -2124,10 +2124,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0cam1455nmi3fzzpa9ixn2hsim10fbprmj62ajpd6d02mwdprwwn";
-+      sha256 = "sha256-0+4A8mwVF2PaFpHH/Ghx3dA+Uy90+FEB9aztwtCZ6Vg=";
-       type = "gem";
-     };
--    version = "1.13.9";
-+    version = "1.13.10";
-   };
-   octokit = {
-     dependencies = ["faraday" "sawyer"];
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 59910c89428b..a87097547d32 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, makeDesktopItem
+ , unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook, makeWrapper
+ , atomEnv, at-spi2-atk, autoPatchelfHook
+-, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap
++, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap, wayland
+ 
+ # Populate passthru.tests
+ , tests
+@@ -66,7 +66,7 @@ let
+     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
+       ++ lib.optionals (!stdenv.isDarwin) ([ at-spi2-atk ] ++ atomEnv.packages);
+ 
+-    runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
++    runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu wayland ];
+ 
+     nativeBuildInputs = [ unzip ]
+       ++ lib.optionals stdenv.isLinux [
