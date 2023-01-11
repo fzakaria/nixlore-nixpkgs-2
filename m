@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-geiger: 0.11.4 -> 0.11.5
-Date: Wed, 11 Jan 2023 06:34:54 +0000
-Message-ID: <210162.patch.be33bb045e37@nixpkgs.nixlore.dev>
-In-Reply-To: <210162@nixpkgs.nixlore.dev>
-References: <210162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpeginfo: 1.6.1 -> 1.6.2
+Date: Wed, 11 Jan 2023 06:40:17 +0000
+Message-ID: <210150.r1243356854@nixpkgs.nixlore.dev>
+In-Reply-To: <210150@nixpkgs.nixlore.dev>
+References: <210150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210162/commits/be33bb045e37f57fe503090003e4cabcd4c76d6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210150#pullrequestreview-1243356854
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-geiger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-geiger/default.nix b/pkgs/development/tools/rust/cargo-geiger/default.nix
-index a0e458bbd6e8..03fbd4dd31e2 100644
---- a/pkgs/development/tools/rust/cargo-geiger/default.nix
-+++ b/pkgs/development/tools/rust/cargo-geiger/default.nix
-@@ -13,15 +13,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-geiger";
--  version = "0.11.4";
-+  version = "0.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "rust-secure-code";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-GxlUhfzGIKHSTNcSme/mQums6yI4ev8V0L1bXAWt8pw=";
-+    sha256 = "sha256-PrrhxY+Hk1XfdV0u4GgIsbo8oNOFnqbCeivY2Ix6g+k=";
-   };
--  cargoSha256 = "sha256-nCMUnhxNAMdk3Mi6eebrViQ1G5jcc3jk+CPRTUvcWRc=";
-+  cargoHash = "sha256-D3upXhKFkuZfEVOPJ9mCwoZkbkX9s2MltyTkKcBvb6I=";
- 
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security libiconv curl ];
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
