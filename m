@@ -1,19 +1,19 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqitch: 1.1.0 -> 1.3.1
-Date: Wed, 11 Jan 2023 16:17:27 +0000
-Message-ID: <209174.r1244211452@nixpkgs.nixlore.dev>
-In-Reply-To: <209174@nixpkgs.nixlore.dev>
-References: <209174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
+Date: Wed, 11 Jan 2023 17:51:33 +0000
+Message-ID: <209506.r1244361131@nixpkgs.nixlore.dev>
+In-Reply-To: <209506@nixpkgs.nixlore.dev>
+References: <209506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209174#pullrequestreview-1244211452
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#pullrequestreview-1244361131
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I left one comment (but you seem to have used the same convention as most of the file), but this looks good either way
+The last two checks are still redundant, but it works now. So, it's fine by me.
 
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
