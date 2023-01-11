@@ -1,41 +1,73 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] pkgsMusl.systemd: fix build by updating patchset
-Date: Wed, 11 Jan 2023 18:09:26 +0000
-Message-ID: <210238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.systemd: fix build by updating patchset
+Date: Wed, 11 Jan 2023 18:09:27 +0000
+Message-ID: <210238.patch.0d8b5ccdf93f@nixpkgs.nixlore.dev>
+In-Reply-To: <210238@nixpkgs.nixlore.dev>
+References: <210238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210238/commits/0d8b5ccdf93fd29cb79e64e2898ff339a5b67be9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Not buildable yet due to other musl regressions in staging-next.  I'm working on those too.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210238
-base-commit: 892fc2184dac3e3194c2c9db88fdd9005b4498bb
+ pkgs/os-specific/linux/systemd/default.nix | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 4c16e96fdb10..4329c8522839 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -6,7 +6,6 @@
+ , fetchFromGitHub
+ , fetchpatch
+ , fetchzip
+-, applyPatches
+ , buildPackages
+ , makeBinaryWrapper
+ , ninja
+@@ -89,7 +88,7 @@
+ , withDocumentation ? true
+ , withEfi ? stdenv.hostPlatform.isEfi && !stdenv.hostPlatform.isMusl
+ , withFido2 ? true
+-, withHomed ? true
++, withHomed ? !stdenv.hostPlatform.isMusl
+ , withHostnamed ? true
+ , withHwdb ? true
+ , withImportd ? !stdenv.hostPlatform.isMusl
+@@ -177,20 +176,10 @@ stdenv.mkDerivation {
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {
+-        url = "https://git.openembedded.org/openembedded-core/snapshot/openembedded-core-d43ec090ceb2bf0016a065103a4c34d0c43cb906.tar.gz";
+-        sha256 = "sha256-e5rHmz0uyNgJwrAj96VGWWu9YHhZtJXoDpCtj17eC5w=";
++        url = "https://git.openembedded.org/openembedded-core/snapshot/openembedded-core-cccd4bcaf381c2729adc000381bd89906003e72a.tar.gz";
++        sha256 = "2CFZEzWqUy6OOF3c+LN4Zmy3RqMzfdRHp+B5zlWJsoE=";
+       };
+-      oe-core-patched = applyPatches {
+-        src = oe-core;
+-        patches = [
+-          (fetchpatch {
+-            url = "https://lore.kernel.org/all/20221109002306.853567-1-raj.khem@gmail.com/raw";
+-            includes = [ "meta/recipes-core/systemd/systemd/*" ];
+-            sha256 = "sha256-aPJjN4vesZwFzgY4Nb6uaIuHz/quH1HccSVEof32IOU=";
+-          })
+-        ];
+-      };
+-      musl-patches = oe-core-patched + "/meta/recipes-core/systemd/systemd";
++      musl-patches = oe-core + "/meta/recipes-core/systemd/systemd";
+     in
+     [
+       (musl-patches + "/0003-missing_type.h-add-comparison_fn_t.patch")
+@@ -212,8 +201,7 @@ stdenv.mkDerivation {
+       (musl-patches + "/0001-pass-correct-parameters-to-getdents64.patch")
+       (musl-patches + "/0002-Add-sys-stat.h-for-S_IFDIR.patch")
+       (musl-patches + "/0001-Adjust-for-musl-headers.patch")
+-      (musl-patches + "/0001-networkd-ipv4acd.c-Use-net-if.h-for-getting-IFF_LOOP.patch")
+-      (musl-patches + "/0001-test-compile-test-utmp.c-only-if-UTMP-is-enabled.patch")
++      (musl-patches + "/0001-test-bus-error-strerror-is-assumed-to-be-GNU-specifi.patch")
+     ]
+   );
+ 
