@@ -1,68 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.json-stream: 1.5.1 -> 2.1.1
-Date: Wed, 11 Jan 2023 02:19:55 +0000
-Message-ID: <210141.rc1066514410@nixpkgs.nixlore.dev>
-In-Reply-To: <210141.patch.06166c8c7036@nixpkgs.nixlore.dev>
-References: <210141@nixpkgs.nixlore.dev> <210141.patch.06166c8c7036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracut: init at 059
+Date: Wed, 11 Jan 2023 02:39:01 +0000
+Message-ID: <210075.c1378169515@nixpkgs.nixlore.dev>
+In-Reply-To: <210075@nixpkgs.nixlore.dev>
+References: <210075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210141#discussion_r1066514410
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#issuecomment-1378169515
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix b/pkgs/development/python-modules/json-stream-rs-tokenizer/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A faster tokenizer for the json-stream Python library";
-> +    homepage = "https://github.com/smheidrich/py-json-stream-rs-tokenizer";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ winter ];
-> +  };
-> +}
+> Generating initrd images is important for further customisation of the initrd though, so it would be nice to have.
 
-Infinite recursion escape with this one weird trick.
-
-```suggestion
-let self = buildPythonPackage rec {
-  pname = "json-stream-rs-tokenizer";
-  version = "0.4.13";
-  format = "setuptools";
-
-  src = fetchFromGitHub {
-    owner = "smheidrich";
-    repo = "py-json-stream-rs-tokenizer";
-    rev = "v${version}";
-    hash = "sha256-9pJi80V7WKvsgtp0ffItWnjoOvFvfE/Sz6y2VlsU+wQ=";
-  };
-
-  postPatch = ''
-    cp ${./Cargo.lock} ./Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.fetchCargoTarball {
-    inherit src postPatch;
-    name = "${pname}-${version}";
-    hash = "sha256-TjRdHSXHmF6fzCshX1I4Sq+A/fEmBHDPGZvJUxL13aM=";
-  };
-
-  nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [ cargoSetupHook rust.cargo rust.rustc ]);
-
-  doCheck = false; # infinite recursion with json-stream, testing in passthru.tests instead
-  
-  passthru.tests = {
-    doCheck = self.overridePythonAttrs (_: { doCheck = true; });
-   };
-
-  meta = with lib; {
-    description = "A faster tokenizer for the json-stream Python library";
-    homepage = "https://github.com/smheidrich/py-json-stream-rs-tokenizer";
-    license = licenses.mit;
-    maintainers = with maintainers; [ winter ];
-  };
-};
-in self
-```
+It technically does work, and I generated a few initrds while testing the package. To get something practically useful for NixOS, though, would require writing way too much config (and while I am happy to support people trying to generate initrds with it, I really only care about `lsinitrd` and stuff)
