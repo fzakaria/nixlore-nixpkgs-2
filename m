@@ -1,35 +1,74 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] darwin.builder: Fix `system` for `install-credentials` (#207603)
-Date: Wed, 11 Jan 2023 12:03:21 +0000
-Message-ID: <210192.patch.594c1e3380d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] trafficserver: 9.1.3 -> 9.1.4
+Date: Wed, 11 Jan 2023 12:03:22 +0000
+Message-ID: <210192.patch.ad7fb04d1d74@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/594c1e3380d2e89fd61c272f588870ab6494ded9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/ad7fb04d1d74d201e82d231af8452d751454aa45
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script was being mistakenly being built for the guest
-system instead of the host system
+Fixes CVE-2022-32749 and CVE-2022-40743.
 
-(cherry picked from commit 799491febaadffbe37d0bbc6803cbd27cafcda22)
+https://raw.githubusercontent.com/apache/trafficserver/9.1.x/CHANGELOG-9.1.4
+(cherry picked from commit ede90bb8e12e26702efec3cc0e6f67745b6df67d)
 ---
- nixos/modules/profiles/macos-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/trafficserver.nix               |  1 +
+ pkgs/servers/http/trafficserver/default.nix | 11 ++---------
+ 2 files changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-index 0c9c04f61759..15fad007bd3e 100644
---- a/nixos/modules/profiles/macos-builder.nix
-+++ b/nixos/modules/profiles/macos-builder.nix
-@@ -62,7 +62,7 @@ in
+diff --git a/nixos/tests/trafficserver.nix b/nixos/tests/trafficserver.nix
+index 983ded4f172e..e4557c6c50e5 100644
+--- a/nixos/tests/trafficserver.nix
++++ b/nixos/tests/trafficserver.nix
+@@ -172,6 +172,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         assert re.fullmatch(expected, out) is not None, "no matching logs"
  
-       # This installCredentials script is written so that it's as easy as
-       # possible for a user to audit before confirming the `sudo`
--      installCredentials = pkgs.writeShellScript "install-credentials" ''
-+      installCredentials = hostPkgs.writeShellScript "install-credentials" ''
-         KEYS="''${1}"
-         INSTALL=${hostPkgs.coreutils}/bin/install
-         "''${INSTALL}" -g nixbld -m 600 "''${KEYS}/${user}_${keyType}" ${privateKey}
+         out = json.loads(ats.succeed(f"traffic_logstats -jf {access_log_path}"))
++        assert isinstance(out, dict)
+         assert out["total"]["error.total"]["req"] == "0", "unexpected log stat"
+   '';
+ })
+diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
+index 6beb81b9a229..48bb698fc3fd 100644
+--- a/pkgs/servers/http/trafficserver/default.nix
++++ b/pkgs/servers/http/trafficserver/default.nix
+@@ -50,11 +50,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "trafficserver";
+-  version = "9.1.3";
++  version = "9.1.4";
+ 
+   src = fetchzip {
+     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
+-    sha256 = "sha256-Ihhsbn4PvIjWskmbWKajThIwtuiEyldBpmtuQ8RdyHA=";
++    sha256 = "sha256-+iq+z+1JE6JE6OLcUwRRAe2/EISqb6Ax6pNm8GcB7bc=";
+   };
+ 
+   patches = [
+@@ -107,10 +107,6 @@ stdenv.mkDerivation rec {
+       tools/check-unused-dependencies
+ 
+     substituteInPlace configure --replace '/usr/bin/file' '${file}/bin/file'
+-
+-    # TODO: remove after the following change has been released
+-    # https://github.com/apache/trafficserver/pull/8683
+-    cp ${catch2}/include/catch2/catch.hpp tests/include/catch.hpp
+   '' + lib.optionalString stdenv.isLinux ''
+     substituteInPlace configure \
+       --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
+@@ -125,9 +121,6 @@ stdenv.mkDerivation rec {
+     "--enable-experimental-plugins"
+     (lib.enableFeature enableWCCP "wccp")
+ 
+-    # the configure script can't auto-locate the following from buildInputs
+-    "--with-lzma=${xz.dev}"
+-    "--with-zlib=${zlib.dev}"
+     (lib.withFeatureAs withHiredis "hiredis" hiredis)
+   ];
+ 
