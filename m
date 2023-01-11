@@ -1,49 +1,40 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "novenary" <streetwalkermc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Build the large Terminus font into the kernel
-Date: Wed, 11 Jan 2023 14:31:17 +0000
-Message-ID: <210205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kernel: enable Terminus 16x32 font
+Date: Wed, 11 Jan 2023 14:31:18 +0000
+Message-ID: <210205.patch.7ffa701d74f0@nixpkgs.nixlore.dev>
+In-Reply-To: <210205@nixpkgs.nixlore.dev>
+References: <210205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205/commits/7ffa701d74f047b8a1dab6d1e7c39e714c9e1013
 X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This font was added into the kernel for high-resolution displays. It has been available since 5.0.
-
-As of 5.3 ([commit](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=dfd19a5004eff03755967086aa04254c3d91b8ec)), the kernel includes a simple heuristic to select a larger font at higher resolutions, so the hidpi module now relies on that rather than the flaky userspace setting.
-
-This brings us in line with Arch and fixes #210070.
-
-~I also removed the systemd-boot video mode setting, as it is an adjacent change that I mentioned in the original issue.~
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-~This is untested, I would rather to let the buildbots take care of it.~
-
+This font was added into the kernel for high-resolution displays.
+It has been available since 5.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210205
-base-commit: 5a99c240a96ab61f37c6990b0d9c8a1aee4123e1
+ pkgs/os-specific/linux/kernel/common-config.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2fee060932ed..6a551811bbd4 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -273,6 +273,15 @@ let
+       DRM_SIMPLEDRM = whenAtLeast "5.14" no;
+     };
+ 
++    fonts = {
++      FONTS = yes;
++      # Default fonts enabled if FONTS is not set
++      FONT_8x8 = yes;
++      FONT_8x16 = yes;
++      # High DPI font
++      FONT_TER16x32 = whenAtLeast "5.0" yes;
++    };
++
+     video = {
+       DRM_LEGACY = no;
+       NOUVEAU_LEGACY_CTX_SUPPORT = whenAtLeast "5.2" no;
