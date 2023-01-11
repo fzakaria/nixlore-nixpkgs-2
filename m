@@ -1,41 +1,15 @@
-From: "Dave Aitken" <actionshrimp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] datadog-agent: add rtloader to LD_LIBRARY_PATH
-Date: Wed, 11 Jan 2023 12:03:53 +0000
-Message-ID: <210192.patch.d27841c30866@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #208481 from NixOS/backport-205267-to-release-22.11
+Date: Wed, 11 Jan 2023 12:03:54 +0000
+Message-ID: <210192.patch.c36f81b42665@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/d27841c30866ac2141657da90678e4a333e5c606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/c36f81b42665d8f9849b5a39b5c05f115c39d50a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the python init error mentioned here:
-https://github.com/NixOS/nixpkgs/issues/105221#issuecomment-1251150900
-
-However, there are still issues with the derived python environment - for some
-reason datadog_checks.base is not present in the env's site-packages, which all
-the other checks depend on, so python loading still isn't working fully (but I
-believe this is an improvement over what's there already at least).
-
-(cherry picked from commit 845e54e94b4bfba4b99ce636f35415e4d5d86d08)
----
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index f2013c4889ee..b83083936a31 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -100,8 +100,7 @@ in buildGo118Module rec {
- 
-     wrapProgram "$out/bin/agent" \
-       --set PYTHONPATH "$out/${python.sitePackages}"'' + lib.optionalString withSystemd '' \
--      --prefix LD_LIBRARY_PATH : ${lib.getLib systemd}/lib
--  '';
-+      --prefix LD_LIBRARY_PATH : '' + lib.makeLibraryPath [ (lib.getLib systemd) rtloader ];
- 
-   meta = with lib; {
-     description = ''
+[nixlore: commit c36f81b42665d8f9849b5a39b5c05f115c39d50a is a merge and has no patch of its own.]
