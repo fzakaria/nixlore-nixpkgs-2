@@ -1,17 +1,23 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
-Date: Wed, 11 Jan 2023 00:02:45 +0000
-Message-ID: <206934.c1378055862@nixpkgs.nixlore.dev>
-In-Reply-To: <206934@nixpkgs.nixlore.dev>
-References: <206934@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 00:07:01 +0000
+Message-ID: <206934.rc1066459192@nixpkgs.nixlore.dev>
+In-Reply-To: <206934.patch.b86dab08a269@nixpkgs.nixlore.dev>
+References: <206934@nixpkgs.nixlore.dev> <206934.patch.b86dab08a269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206934#issuecomment-1378055862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206934#discussion_r1066459192
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes a mass rebuild on darwin so I'm reverting it. https://github.com/NixOS/nixpkgs/pull/210129
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+> @@ -159,7 +159,7 @@
+>    ScreenSaver                      = {};
+>    ScreenTime                       = {};
+>    ScriptingBridge                  = {};
+> -  Security                         = { inherit IOKit libDER; };
+> +  Security                         = { inherit IOKit libDER xpc; };
 
-~23000 rebuilds across x86 and aarch64 darwin: https://gist.github.com/GrahamcOfBorg/7e0240eab852691d7fe699cca63da5e1
+This needs to go through staging.
