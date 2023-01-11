@@ -1,24 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: add enableCopyLibGccHack
-Date: Wed, 11 Jan 2023 22:02:47 +0000
-Message-ID: <210112.c1379542735@nixpkgs.nixlore.dev>
-In-Reply-To: <210112@nixpkgs.nixlore.dev>
-References: <210112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dcmtk: enable tests
+Date: Wed, 11 Jan 2023 22:07:32 +0000
+Message-ID: <210261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210112#issuecomment-1379542735
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210261
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Root cause:
+###### Description of changes
 
-- glibc commit [9d79e0377b08773ec4f7ec38479b1563606f7ef7](https://sourceware.org/git/?p=glibc.git;a=commit;h=9d79e0377b08773ec4f7ec38479b1563606f7ef7)
-  - moved the stack unwinder out of `glibc`
-  - replaced the compiler-agnostic implementation of `pthread_cancel()` with one that uses the stack unwinder
-  - added a `dlopen("libgcc_s")` to access the unwinder
+Enable tests, which run quickly relative to overall build time.
 
-If killing threads needs compiler-specific information (which it probably does), what's supposed to happen when you compile two `.o` files, one with `clang` and one with `gcc`, link them together, and call `pthread_kill()`?  Which compiler's unwinder should it use?
+~Currently draft because dcmtk is broken pending #206265.~
 
-If `libgcc_s`'s unwinder works on any compiler's binaries (using dwarf2 data?) then it ought to be its own library, separate from `gcc`.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210261
+base-commit: cca1b4f94863a9d97bdd43e6ce0e875b9be9d33a
