@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 12.52 -> 12.54
-Date: Wed, 11 Jan 2023 23:31:32 +0000
-Message-ID: <209258.merged.1673479892@nixpkgs.nixlore.dev>
-In-Reply-To: <209258@nixpkgs.nixlore.dev>
-References: <209258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.email-validator: 1.2.1 -> 1.3.0
+Date: Wed, 11 Jan 2023 23:31:52 +0000
+Message-ID: <209259.merged.1673479912@nixpkgs.nixlore.dev>
+In-Reply-To: <209259@nixpkgs.nixlore.dev>
+References: <209259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209259
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6cd2de6985df2e89261c487ea4285e0494e6610.
+Merged into master as 28c94a90d128f76af48703ebc4ae4544d06ec12d.
