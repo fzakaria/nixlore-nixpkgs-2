@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix/dictd python3 update
-Date: Wed, 11 Jan 2023 10:51:58 +0000
-Message-ID: <209961.c1378565678@nixpkgs.nixlore.dev>
-In-Reply-To: <209961@nixpkgs.nixlore.dev>
-References: <209961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.python-telegram-bot: 13.15 -> 20.0
+Date: Wed, 11 Jan 2023 10:53:52 +0000
+Message-ID: <209935.rc1066850672@nixpkgs.nixlore.dev>
+In-Reply-To: <209935.rc1065115014@nixpkgs.nixlore.dev>
+References: <209935@nixpkgs.nixlore.dev> <209935.rc1065115014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209961#issuecomment-1378565678
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209935#discussion_r1066850672
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The wordnet patches were by @lucc and part of a different pull request.
+> diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+> @@ -1,60 +1,124 @@
+> [...]
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-tAR2BrgIG2K71qo2H3yh7+h/qPGIHsnZMtNYRL9XoVQ=";
+> +  src = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = pname;
+> +    rev = "v${version}";
 
-They still belong together and do one thing: convert the scripts to python3.
+Updated, thanks.
