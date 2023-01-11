@@ -1,25 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zimfw: init at 1.11.0
-Date: Wed, 11 Jan 2023 15:40:49 +0000
-Message-ID: <208919.r1244147328@nixpkgs.nixlore.dev>
-In-Reply-To: <208919@nixpkgs.nixlore.dev>
-References: <208919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grub2: apply security patches
+Date: Wed, 11 Jan 2023 15:49:00 +0000
+Message-ID: <208614.c1378997900@nixpkgs.nixlore.dev>
+In-Reply-To: <208614@nixpkgs.nixlore.dev>
+References: <208614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208919#pullrequestreview-1244147328
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208614#issuecomment-1378997900
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good to me and it builds successfully
-
-Result of `nixpkgs-review pr 208919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- zimfw
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+FYI: the patch download failures were some kind of limiting (rate limiting / concurrent connection limiting? :shrug: ) (thanks Lily Foster on Matrix for the idea). After making ofborg rebuild it a few times, we finally got enough to continue. The only failure on x86 now is the grub1 test (which, as mentioned above, is also failing on master).
