@@ -1,39 +1,50 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Dave Aitken" <actionshrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] ocamlPackages.ppx_tools: enable for OCaml 5 & use dune 3
-Date: Wed, 11 Jan 2023 12:03:51 +0000
-Message-ID: <210192.patch.897291b3d8d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] datadog-agent: build with go118
+Date: Wed, 11 Jan 2023 12:03:52 +0000
+Message-ID: <210192.patch.aba795dd162f@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/897291b3d8d69e09d7b038c4eeb1b05a6fc16c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/aba795dd162f07834aa7fec3ebf155df7d8f9505
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a73951c53002da3ccc3f110fcdbe584b6a46397)
----
- pkgs/development/ocaml-modules/ppx_tools/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+If using go119, the agent throws an error at startup:
 
-diff --git a/pkgs/development/ocaml-modules/ppx_tools/default.nix b/pkgs/development/ocaml-modules/ppx_tools/default.nix
-index cc525d1d1e95..d3af0ea154ea 100644
---- a/pkgs/development/ocaml-modules/ppx_tools/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_tools/default.nix
-@@ -34,6 +34,7 @@ let param =
-   "4.12" = v6_6;
-   "4.13" = v6_6;
-   "4.14" = v6_6;
-+  "5.0" = v6_6;
- }.${ocaml.meta.branch};
- in
+```
+panic: Something in this program imports go4.org/unsafe/assume-no-moving-gc to declare that it assumes a non-moving garbage collector, but your version of go4.org/unsafe/assume-no-moving-gc hasn't been updated to assert that it's safe against the go1.19 runtime
+```
+
+I believe this needs a fix in the datadog package itself, similar to:
+https://github.com/DataDog/datadog-agent/pull/11455 but for go1.19
+
+(cherry picked from commit 5727fbea4a5beff4bede3f01a03e6087685c6737)
+---
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index 741ef0834223..f2013c4889ee 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , cmake
+-, buildGoModule
++, buildGo118Module
+ , makeWrapper
+ , fetchFromGitHub
+ , pythonPackages
+@@ -35,7 +35,7 @@ let
+     cmakeFlags = ["-DBUILD_DEMO=OFF" "-DDISABLE_PYTHON2=ON"];
+   };
  
-@@ -56,6 +57,7 @@ then
-   buildDunePackage {
-     inherit pname src meta;
-     inherit (param) version buildInputs nativeBuildInputs;
-+    duneVersion = "3";
+-in buildGoModule rec {
++in buildGo118Module rec {
+   pname = "datadog-agent";
+   inherit src version;
  
-     strictDeps = true;
-   }
