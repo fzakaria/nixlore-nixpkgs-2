@@ -1,15 +1,15 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Wed, 11 Jan 2023 15:18:10 +0000
-Message-ID: <206598.c1378926180@nixpkgs.nixlore.dev>
-In-Reply-To: <206598@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nativeCheckInputs
+Date: Wed, 11 Jan 2023 18:15:24 +0000
+Message-ID: <206742.c1379297453@nixpkgs.nixlore.dev>
+In-Reply-To: <206742@nixpkgs.nixlore.dev>
+References: <206742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#issuecomment-1378926180
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#issuecomment-1379297453
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if it's the right way to do this but, @SuperSandro2000 it's ready to merge I think.
+Added doc, thank you for pointing it out.
