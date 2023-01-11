@@ -1,60 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mitmproxy2swagger: override json-stream
-Date: Wed, 11 Jan 2023 02:11:27 +0000
-Message-ID: <210141.patch.83da5e36945d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.json-stream: 2.1.1 -> 2.2.0
+Date: Wed, 11 Jan 2023 02:11:28 +0000
+Message-ID: <210141.patch.7b6538e55a63@nixpkgs.nixlore.dev>
 In-Reply-To: <210141@nixpkgs.nixlore.dev>
 References: <210141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210141/commits/83da5e36945dc17e61de57f4adcd55049a43b5bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210141/commits/7b6538e55a63e37b5f68225bc27660afac206170
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../security/mitmproxy2swagger/default.nix    | 21 ++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/json-stream/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/mitmproxy2swagger/default.nix b/pkgs/tools/security/mitmproxy2swagger/default.nix
-index 3378e0d332c7..cc30c8f2afcb 100644
---- a/pkgs/tools/security/mitmproxy2swagger/default.nix
-+++ b/pkgs/tools/security/mitmproxy2swagger/default.nix
-@@ -3,7 +3,22 @@
- , python3
- }:
+diff --git a/pkgs/development/python-modules/json-stream/default.nix b/pkgs/development/python-modules/json-stream/default.nix
+index 798222acdcae..37c72b6abb0e 100644
+--- a/pkgs/development/python-modules/json-stream/default.nix
++++ b/pkgs/development/python-modules/json-stream/default.nix
+@@ -10,14 +10,14 @@
  
--python3.pkgs.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    packageOverrides = final: prev: {
-+      # https://github.com/alufers/mitmproxy2swagger/issues/27
-+      json-stream = prev.json-stream.overridePythonAttrs (old: rec {
-+        version = "1.5.1";
-+        src = old.src.override {
-+          inherit version;
-+          hash = "sha256-htajifmbXtivUwsORzBzJA68nJCACcL75kiBysVYCxY=";
-+        };
-+      });
-+    };
-+  };
-+in
-+
-+python.pkgs.buildPythonApplication rec {
-   pname = "mitmproxy2swagger";
-   version = "0.7.2";
+ buildPythonPackage rec {
+   pname = "json-stream";
+-  version = "2.1.1";
++  version = "2.2.0";
    format = "pyproject";
-@@ -15,11 +30,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-LnH0RDiRYJAGI7ZT6Idu1AqSz0yBRuBJvhIgY72Z4CA=";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-NppHSfgelHXNOHxEq5AImVoxeFCcscitkLR9v/bIM5Y=";
++    hash = "sha256-Vg6zF4iR4YqVAsx93Gy5mO2JNldm2f7BhNBtjzVY82w=";
    };
  
--  nativeBuildInputs = with python3.pkgs; [
-+  nativeBuildInputs = with python.pkgs; [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = with python.pkgs; [
-     json-stream
-     mitmproxy
-     ruamel-yaml
+   nativeBuildInputs = [
