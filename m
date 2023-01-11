@@ -1,90 +1,68 @@
-From: "Patrick Chilton" <chpatrick@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] gnome.gnome-flashback: add VM test
-Date: Wed, 11 Jan 2023 12:03:37 +0000
-Message-ID: <210192.patch.d30c1f850761@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cinnamon.muffin: Backport a crash fix
+Date: Wed, 11 Jan 2023 12:03:38 +0000
+Message-ID: <210192.patch.d216559079f9@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/d30c1f850761394ecd8b380c8bdd76f10182c26d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/d216559079f92dba16db76e166637c1593b81d1d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 933b978fb93b2f166351f4ab768661d1aa76458e)
----
- nixos/tests/all-tests.nix       |  1 +
- nixos/tests/gnome-flashback.nix | 51 +++++++++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 nixos/tests/gnome-flashback.nix
+Also re-order the attributes.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 33563c1803ac..83c34a50d8be 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -230,6 +230,7 @@ in {
-   gitolite-fcgiwrap = handleTest ./gitolite-fcgiwrap.nix {};
-   glusterfs = handleTest ./glusterfs.nix {};
-   gnome = handleTest ./gnome.nix {};
-+  gnome-flashback = handleTest ./gnome-flashback.nix {};
-   gnome-xorg = handleTest ./gnome-xorg.nix {};
-   go-neb = handleTest ./go-neb.nix {};
-   gobgpd = handleTest ./gobgpd.nix {};
-diff --git a/nixos/tests/gnome-flashback.nix b/nixos/tests/gnome-flashback.nix
-new file mode 100644
-index 000000000000..c97264e6928a
---- /dev/null
-+++ b/nixos/tests/gnome-flashback.nix
-@@ -0,0 +1,51 @@
-+import ./make-test-python.nix ({ pkgs, lib, ...} : {
-+  name = "gnome-flashback";
-+  meta = with lib; {
-+    maintainers = teams.gnome.members ++ [ maintainers.chpatrick ];
-+  };
+(cherry picked from commit 5ce341ff6d54786d86d17da67e4b277a51c8ef8d)
+---
+ pkgs/desktops/cinnamon/muffin/default.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/muffin/default.nix b/pkgs/desktops/cinnamon/muffin/default.nix
+index a2e7811b3d85..5d31c297a2d9 100644
+--- a/pkgs/desktops/cinnamon/muffin/default.nix
++++ b/pkgs/desktops/cinnamon/muffin/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , substituteAll
+ , cairo
+ , cinnamon-desktop
+@@ -39,13 +40,6 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+-  patches = [
+-    (substituteAll {
+-      src = ./fix-paths.patch;
+-      zenity = gnome.zenity;
+-    })
+-  ];
+-
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = pname;
+@@ -53,6 +47,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Zx6au1FXLgK8PRmkh8jaGJ3Zh0YYFj2zmbxhgXAFgDg=";
+   };
+ 
++  patches = [
++    (substituteAll {
++      src = ./fix-paths.patch;
++      zenity = gnome.zenity;
++    })
 +
-+  nodes.machine = { nodes, ... }: let
-+    user = nodes.machine.config.users.users.alice;
-+  in
++    # compositor: Fix crash when restarting Cinnamon
++    # https://github.com/linuxmint/muffin/pull/655
++    (fetchpatch {
++      url = "https://github.com/linuxmint/muffin/commit/1a941ec603a1565dbd2f943f7da6e877d1541bcb.patch";
++      sha256 = "sha256-6x64rWQ20ZjM9z79Pg6QMDPeFN5VNdDHBueRvy2kA6c=";
++    })
++  ];
 +
-+    { imports = [ ./common/user-account.nix ];
-+
-+      services.xserver.enable = true;
-+
-+      services.xserver.displayManager = {
-+        gdm.enable = true;
-+        gdm.debug = true;
-+        autoLogin = {
-+          enable = true;
-+          user = user.name;
-+        };
-+      };
-+
-+      services.xserver.desktopManager.gnome.enable = true;
-+      services.xserver.desktopManager.gnome.debug = true;
-+      services.xserver.desktopManager.gnome.flashback.enableMetacity = true;
-+      services.xserver.displayManager.defaultSession = "gnome-flashback-metacity";
-+    };
-+
-+  testScript = { nodes, ... }: let
-+    user = nodes.machine.config.users.users.alice;
-+    uid = toString user.uid;
-+    xauthority = "/run/user/${uid}/gdm/Xauthority";
-+  in ''
-+      with subtest("Login to GNOME Flashback with GDM"):
-+          machine.wait_for_x()
-+          # Wait for alice to be logged in"
-+          machine.wait_for_unit("default.target", "${user.name}")
-+          machine.wait_for_file("${xauthority}")
-+          machine.succeed("xauth merge ${xauthority}")
-+          # Check that logging in has given the user ownership of devices
-+          assert "alice" in machine.succeed("getfacl -p /dev/snd/timer")
-+
-+      with subtest("Wait for Metacity"):
-+          machine.wait_until_succeeds(
-+              "pgrep metacity"
-+          )
-+          machine.sleep(20)
-+          machine.screenshot("screen")
-+    '';
-+})
+   nativeBuildInputs = [
+     desktop-file-utils
+     mesa # needed for gbm
