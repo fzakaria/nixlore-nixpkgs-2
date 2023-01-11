@@ -1,59 +1,15 @@
-From: "Ben Orchard" <thefirstmuffinman@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.posix-api: unmark broken (disable tests)
-Date: Wed, 11 Jan 2023 21:45:13 +0000
-Message-ID: <210260.patch.4af8ac5eea12@nixpkgs.nixlore.dev>
-In-Reply-To: <210260@nixpkgs.nixlore.dev>
-References: <210260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] gdal: 3.6.1 -> 3.6.2
+Date: Wed, 11 Jan 2023 21:50:41 +0000
+Message-ID: <210100.merged.1673473841@nixpkgs.nixlore.dev>
+In-Reply-To: <210100@nixpkgs.nixlore.dev>
+References: <210100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210260/commits/4af8ac5eea12a041c37b17e7c7daf441d96f1790
-X-GitHub-Login: raehik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210100
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are currently broken. Fix pending: https://github.com/andrewthad/posix-api/pull/14
----
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
- 3 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 58ff735c5a6b..94d94f180c8c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2315,4 +2315,8 @@ self: super: {
-     revision = null;
-     editedCabalFile = null;
-   }) super.true-name);
-+
-+  # posix-api has had broken tests since 2020 (until at least 2023-01-11)
-+  # raehik has a fix pending: https://github.com/andrewthad/posix-api/pull/14
-+  posix-api = dontCheck super.posix-api;
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 70771427435b..34be5adc66b2 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4080,7 +4080,6 @@ broken-packages:
-   - posit
-   - positron
-   - posix-acl
--  - posix-api
-   - posix-realtime
-   - posix-waitpid
-   - postcodes
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 9f3a055860c5..4bdef102a901 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -225173,8 +225173,6 @@ self: {
-        description = "posix bindings";
-        license = lib.licenses.bsd3;
-        badPlatforms = lib.platforms.darwin;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {inherit (pkgs) systemd;};
- 
-   "posix-error-codes" = callPackage
+Merged into release-22.11 as 5b84b1e266fc5f9eed944e9cf1f87edf5390deed.
