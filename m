@@ -1,15 +1,15 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] minecraft-server: add declarative setting for ops.json
-Date: Tue, 27 Sep 2022 02:41:34 +0000
-Message-ID: <92711.closed.1664246494@nixpkgs.nixlore.dev>
-In-Reply-To: <92711@nixpkgs.nixlore.dev>
-References: <92711@nixpkgs.nixlore.dev>
+Subject: Re: libvirtd.service is restarted when activating the system config?
+Date: Wed, 11 Jan 2023 10:00:52 +0000
+Message-ID: <92764.c1378501986@nixpkgs.nixlore.dev>
+In-Reply-To: <92764@nixpkgs.nixlore.dev>
+References: <92764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92711
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92764#issuecomment-1378501986
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still relevant!
