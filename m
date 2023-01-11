@@ -1,57 +1,39 @@
-From: "Morgan Jones" <me@numin.it>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] mattermost: 7.5.1 -> 7.5.2
-Date: Wed, 11 Jan 2023 12:04:12 +0000
-Message-ID: <210192.patch.ee23a91915a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] mmctl: 7.5.1 -> 7.5.2
+Date: Wed, 11 Jan 2023 12:04:13 +0000
+Message-ID: <210192.patch.d71b3b6c2d8f@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/ee23a91915a6f523a45d607b8929e0bf1bb5469b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/d71b3b6c2d8f72149c7cc1dc2739309fe0e70d84
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 27e22f63403d58c00c71c4e5e64541924c57a64f)
+(cherry picked from commit b33b9122bc11a7b9c0b339bcabd0e287b2d4b7ff)
 ---
- pkgs/servers/mattermost/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/mmctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 1d5386e89e1a..01819e8e99f2 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -7,18 +7,18 @@
+diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
+index 459cc0d90a5d..a708e9e694eb 100644
+--- a/pkgs/tools/misc/mmctl/default.nix
++++ b/pkgs/tools/misc/mmctl/default.nix
+@@ -5,13 +5,13 @@
  
  buildGoModule rec {
-   pname = "mattermost";
+   pname = "mmctl";
 -  version = "7.5.1";
 +  version = "7.5.2";
  
    src = fetchFromGitHub {
      owner = "mattermost";
-     repo = "mattermost-server";
+     repo = "mmctl";
      rev = "v${version}";
--    sha256 = "sha256-uaud5yCJTV3/+5eqHvIurxM1EPtetTWeFTjkPKYmFiA=";
-+    sha256 = "sha256-Jm7bu/RoFp7h38Ygis3U2E7Hbbj4zmRPc4PacxxASsw=";
+-    sha256 = "sha256-pNO0FBL1NM4SoKPEjUETeQ/hwdhJj5XpUIXJJ0mfH5M=";
++    sha256 = "sha256-qBt7YL4u/gt7pPjqXLvjtTH6Dhr3udcqAD1/VjxyJPg=";
    };
  
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-DdQjXo3n13qt62iFWhSWuTcEXJiHLGdkWn8ulqvzTI0=";
-+    sha256 = "sha256-Zvzme6Og/LLsT4XyFDAQscNgO+jCwwzDDytYOo4qM0U=";
-   };
- 
-   vendorSha256 = "sha256-qZQXNVbJZDddVE+xk6F8XJCEg5dhhuXz68wcn2Uvmxk=";
-@@ -29,6 +29,11 @@ buildGoModule rec {
-     "-s"
-     "-w"
-     "-X github.com/mattermost/mattermost-server/v6/model.Version=${version}"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildNumber=${version}-nixpkgs"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildDate=1970-01-01"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildHash=v${version}"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildHashEnterprise=v${version}"
-+    "-X github.com/mattermost/mattermost-server/v6/model.BuildEnterpriseReady=false"
-   ];
- 
-   postInstall = ''
+   vendorSha256 = null;
