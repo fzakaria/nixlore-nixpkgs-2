@@ -1,41 +1,21 @@
-From: "figsoda" <figsoda@pm.me>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.5.25 -> 0.5.26
-Date: Wed, 11 Jan 2023 16:02:41 +0000
-Message-ID: <210218.patch.d20cccd120df@nixpkgs.nixlore.dev>
-In-Reply-To: <210218@nixpkgs.nixlore.dev>
-References: <210218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
+Date: Wed, 11 Jan 2023 16:03:14 +0000
+Message-ID: <210205.c1379032197@nixpkgs.nixlore.dev>
+In-Reply-To: <210205@nixpkgs.nixlore.dev>
+References: <210205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210218/commits/d20cccd120df98c03cc7fe4e7ed31974c8dade76
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#issuecomment-1379032197
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.5.26/CHANGELOG.md
----
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+After finding the discussion in #88669, I decided to drop the bootloader change. Accessibility should be the default, if you want seamless boot, it's always possible to customize this.
 
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index 85015e713d52..a63af2476557 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.5.25";
-+  version = "0.5.26";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-1X2/C9JNTuRWY9nke3c7S1x5HuomDs0Em+v0P1HU4aQ=";
-+    sha256 = "sha256-ZVR3bycEWpOV4T/85OsERNjKooz2rwBF5kMSEfHnmEI=";
-   };
- 
--  cargoSha256 = "sha256-Ylo0HeIlXEJg6g93u4QMGTbzBtU2EpHW5BWIBDCX+EU=";
-+  cargoSha256 = "sha256-4TChr6dKxUerpuaX63WShrWyXTLH4m85P6E30a5rmH8=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+There's still something that I haven't verified: console.font has a default value, and it seems likely that it would conflict with this change. Maybe the default configuration shouldn't attempt to change the kernel default. https://github.com/NixOS/nixpkgs/blob/10be82858cf8d2cb8eb70f714c78f4203649eb44/nixos/modules/config/console.nix#L47-L57
+
+I also see in #88669 that a specific variant of Terminus was chosen for maximum character coverage, but I'm not sure this is justified when the default config uses the Latin-2 variant. The in-kernel version is based on the CP437 variant.
+
+All in all, for my personal use I would be more than happy to leave the hidpi module unchanged, but only enable the required kernel configuration. Doing that shouldn't break things for anyone and at least the option of using kernel fonts will exist.
