@@ -1,30 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nss_esr: 3.79.2 -> 3.79.3
-Date: Wed, 11 Jan 2023 00:55:13 +0000
-Message-ID: <210137.patch.3a41f834f0c3@nixpkgs.nixlore.dev>
-In-Reply-To: <210137@nixpkgs.nixlore.dev>
-References: <210137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.25.1 -> 1.26.0
+Date: Wed, 11 Jan 2023 01:04:53 +0000
+Message-ID: <210088.merged.1673399093@nixpkgs.nixlore.dev>
+In-Reply-To: <210088@nixpkgs.nixlore.dev>
+References: <210088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210137/commits/3a41f834f0c389d0c93caadb4336ed45a32f1ce9
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210088
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/2d83f13617d0d1348ecc415e192a379c5170ecbc/doc/rst/releases/nss_3_79_3.rst
----
- pkgs/development/libraries/nss/esr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index 2a3b25bc5827..c3f04cf6b15b 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "3.79.2";
--  hash = "sha256-hwcHDI74CgYp2vhQyKspKQ6T/O55f6g/cZvb9z1np4E=";
-+  version = "3.79.3";
-+  hash = "sha256-8fhrlMe832xWYTYVMnZE7MV20W8sMX+5hHDcAcWYSA4=";
- }
+Merged into master as aa478e283bb5c73b2cdd2f891251f0d669517b63.
