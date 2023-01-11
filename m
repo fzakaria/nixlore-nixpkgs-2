@@ -1,27 +1,29 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: init at 0.1.10
-Date: Wed, 11 Jan 2023 17:22:12 +0000
-Message-ID: <208333.rc1067264144@nixpkgs.nixlore.dev>
-In-Reply-To: <208333.rc1059488315@nixpkgs.nixlore.dev>
-References: <208333@nixpkgs.nixlore.dev> <208333.rc1059488315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms2: 2.13.1 -> 2.14
+Date: Wed, 11 Jan 2023 23:29:31 +0000
+Message-ID: <208291.rc1067562927@nixpkgs.nixlore.dev>
+In-Reply-To: <208291.patch.b4fd6c48c027@nixpkgs.nixlore.dev>
+References: <208291@nixpkgs.nixlore.dev> <208291.patch.b4fd6c48c027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208333#discussion_r1067264144
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208291#discussion_r1067562927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/wgnord/default.nix b/pkgs/applications/networking/wgnord/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
+> @@ -1,24 +1,32 @@
 > [...]
-> +  '';
+> +  passthru.updateScript = nix-update-script {
+> +    attrPath = pname;
+> +    extraArgs = [ "--version-regex" "lcms([0-9.]+)" ];
+> +  };
 > +
-> +  installPhase = ''
-> +    install -Dm755 ${pname} -t $out/bin/
-> +    install -Dm 644 countries.txt -t $out/share/
-> +    install -Dm 644 countries_iso31662.txt -t $out/share/
-> +    wrapProgram $out/bin/${pname} --prefix PATH : ${lib.makeBinPath [
-> +      coreutils
+>    meta = with lib; {
+>      description = "Color management engine";
+>      homepage = "http://www.littlecms.com/";
 
-we are no longer wrapping anything; please advise
+```suggestion
+    homepage = "https://www.littlecms.com/";
+```
