@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.11] gitlab: 15.6.1 -> 15.7.2
-Date: Wed, 11 Jan 2023 11:26:48 +0000
-Message-ID: <210151.c1378607418@nixpkgs.nixlore.dev>
-In-Reply-To: <210151@nixpkgs.nixlore.dev>
-References: <210151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: 3.9.0 -> 3.9.2
+Date: Wed, 11 Jan 2023 11:28:41 +0000
+Message-ID: <210181.r1243736074@nixpkgs.nixlore.dev>
+In-Reply-To: <210181@nixpkgs.nixlore.dev>
+References: <210181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210151#issuecomment-1378607418
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210181#pullrequestreview-1243736074
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no strong opinions about it but it seems to make sense.
+I expect this needs to go to staging.
