@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zzywysm" <zzywysm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jucipp: 1.2.3 -> 1.4.4
-Date: Wed, 11 Jan 2023 06:21:06 +0000
-Message-ID: <210160.patch.0a332975cf5e@nixpkgs.nixlore.dev>
-In-Reply-To: <210160@nixpkgs.nixlore.dev>
-References: <210160@nixpkgs.nixlore.dev>
+Subject: packaging request: zram-generator
+Date: Wed, 11 Jan 2023 06:28:53 +0000
+Message-ID: <210161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210160/commits/0a332975cf5e16a2648d436a36dcea99b17af1f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210161
+X-GitHub-Login: zzywysm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jucipp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/editors/jucipp/default.nix b/pkgs/applications/editors/jucipp/default.nix
-index b06c93c10340..299b955593a5 100644
---- a/pkgs/applications/editors/jucipp/default.nix
-+++ b/pkgs/applications/editors/jucipp/default.nix
-@@ -7,7 +7,7 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "juicipp";
--  version = "1.2.3";
-+  version = "1.4.4";
- 
-   meta = {
-     homepage = "https://github.com/cppit/jucipp";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     url = "https://github.com/cppit/jucipp.git";
-     rev = "refs/tags/v${version}";
-     deepClone = true;
--    sha256 = "0xp6ijnrggskjrvscp204bmdpz48l5a8nxr9abp17wni6akb5wiq";
-+    sha256 = "sha256-gjYpv5Qt3KLZmw5YfS4IjSQFRMYXoF3ZU5o4IE4tf8w=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook cmake ];
+In https://github.com/NixOS/nixpkgs/pull/102855 the author says,
+
+> In future it might be good to port this to the systemd zram-generator,
+> instead of using this separate infrastructure.
+
+In 2020 the zram-generator doesn't seem to have had any releases.  In the meantime, it's gone from initial release version 0.2.0 up to the somewhat-mature version 1.1.2. 
+
+It's probably a good time to port this to zram-generator.
+
+**Metadata**
+
+* homepage URL: https://github.com/systemd/zram-generator
+* source URL: https://github.com/systemd/zram-generator
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210161
