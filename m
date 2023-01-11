@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antic: init at 0.2.5
-Date: Wed, 11 Jan 2023 09:29:46 +0000
-Message-ID: <209644.c1378465239@nixpkgs.nixlore.dev>
-In-Reply-To: <209644@nixpkgs.nixlore.dev>
-References: <209644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix/dictd python3 update
+Date: Wed, 11 Jan 2023 09:34:28 +0000
+Message-ID: <209961.merged.1673429668@nixpkgs.nixlore.dev>
+In-Reply-To: <209961@nixpkgs.nixlore.dev>
+References: <209961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209644#issuecomment-1378465239
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209961
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :)
+Merged into master as 2cab4c5d8b34d13676293f633907da7a756b2535.
