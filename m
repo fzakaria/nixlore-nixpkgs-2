@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-01-05
-Date: Wed, 11 Jan 2023 01:33:44 +0000
-Message-ID: <209180.c1378126037@nixpkgs.nixlore.dev>
-In-Reply-To: <209180@nixpkgs.nixlore.dev>
-References: <209180@nixpkgs.nixlore.dev>
+Subject: Re: doc: base installed tools should not be wrapped
+Date: Wed, 11 Jan 2023 03:41:31 +0000
+Message-ID: <209374.c1378202695@nixpkgs.nixlore.dev>
+In-Reply-To: <209374@nixpkgs.nixlore.dev>
+References: <209374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1378126037
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209374#issuecomment-1378202695
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we can rely on the sandbox on `*-darwin` anytime soon. (Though I don't know much about this stuff.)
-
-Correct, sadly.
+Instead of wrapping by adding each individual item to PATH, how about building an environment using `symlinkJoin` or similar and than add that instead? That's what I've been doing in general to avoid exactly the issue of PATH length limitations.
