@@ -1,39 +1,76 @@
 From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add munksgaard
-Date: Wed, 11 Jan 2023 06:44:15 +0000
-Message-ID: <210163.patch.d912468885f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smlfmt: init at 1.0.0
+Date: Wed, 11 Jan 2023 06:44:16 +0000
+Message-ID: <210163.patch.04bbb6fb78fb@nixpkgs.nixlore.dev>
 In-Reply-To: <210163@nixpkgs.nixlore.dev>
 References: <210163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210163/commits/d912468885f9d61d5ebf4fb3546f88e9b5bd0567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210163/commits/04bbb6fb78fbb5d69bb51fb4e9029ee11c74972f
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/tools/smlfmt/default.nix | 37 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/tools/smlfmt/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5711042a65f7..6bdeb91b6b7d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9740,6 +9740,16 @@
-     githubId = 5047140;
-     name = "Victor Collod";
-   };
-+  munksgaard = {
-+    name = "Philip Munksgaard";
-+    email = "philip@munksgaard.me";
-+    github = "munksgaard";
-+    githubId = 230613;
-+    matrix = "@philip:matrix.munksgaard.me";
-+    keys = [{
-+      fingerprint = "5658 4D09 71AF E45F CC29 6BD7 4CE6 2A90 EFC0 B9B2";
-+    }];
+diff --git a/pkgs/development/tools/smlfmt/default.nix b/pkgs/development/tools/smlfmt/default.nix
+new file mode 100644
+index 000000000000..1475de94193d
+--- /dev/null
++++ b/pkgs/development/tools/smlfmt/default.nix
+@@ -0,0 +1,37 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, mlton }:
++
++stdenv.mkDerivation rec {
++  pname = "smlfmt";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "shwestrick";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-7CTfMiEvuOena5SOE0qKpFPq6ARxmkE6d+loznZNbC0=";
 +  };
-   muscaln = {
-     email = "muscaln@protonmail.com";
-     github = "muscaln";
++
++  nativeBuildInputs = [ mlton ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 -t $out/bin smlfmt
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A custom parser/auto-formatter for Standard ML";
++    longDescription = ''
++      A custom parser and code formatter for Standard ML, with helpful error messages.
++
++      Supports SML source files (.sml, .sig, .fun, etc.) as well as MLBasis
++      compilation files (.mlb) using MLton conventions, including MLBasis path
++      maps.
++    '';
++
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ munksgaard ];
++    platforms = mlton.meta.platforms;
++    homepage = "https://github.com/shwestrick/smlfmt";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 967dcde1c9a5..6a8d3c1a90c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15591,6 +15591,8 @@ with pkgs;
+ 
+   shmig = callPackage ../development/tools/database/shmig { };
+ 
++  smlfmt = callPackage ../development/tools/smlfmt { };
++
+   # smlnjBootstrap should be redundant, now that smlnj works on Darwin natively
+   smlnjBootstrap = callPackage ../development/compilers/smlnj/bootstrap.nix { };
+   smlnj = callPackage ../development/compilers/smlnj {
