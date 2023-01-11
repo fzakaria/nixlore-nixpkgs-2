@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd-autopilot: 0.4.8 -> 0.4.9
-Date: Wed, 11 Jan 2023 14:01:57 +0000
-Message-ID: <209339.merged.1673445717@nixpkgs.nixlore.dev>
-In-Reply-To: <209339@nixpkgs.nixlore.dev>
-References: <209339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: init at 2.5.7
+Date: Wed, 11 Jan 2023 14:14:02 +0000
+Message-ID: <209203.c1378815764@nixpkgs.nixlore.dev>
+In-Reply-To: <209203@nixpkgs.nixlore.dev>
+References: <209203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209339
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209203#issuecomment-1378815764
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93bc27af382377635c6f52e215cef976b8dc3426.
+@thecodrr Looking closer it turns out it's the same deal with https://github.com/thecodrr/node-html-parser in the notesnook-importer packages, but that's the only other problem. It's missing a package-lock.json in the repository and is included as a git dep on a few importer packages
+
+(https://github.com/thecodrr/node-html-to-text is also included as a git dep from `@notesnook/core`, but it does have a package-lock.json file in the repo and so should work with our tooling as-is)
+
+Thank you again!
