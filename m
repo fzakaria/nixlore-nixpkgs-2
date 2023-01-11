@@ -1,15 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [rose-pine-gtk] unstable-2021-02-22 -> unstable-2022-09-01 (new variants)
-Date: Wed, 11 Jan 2023 15:36:39 +0000
-Message-ID: <208903.c1378969457@nixpkgs.nixlore.dev>
-In-Reply-To: <208903@nixpkgs.nixlore.dev>
-References: <208903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zimfw: init at 1.11.0
+Date: Wed, 11 Jan 2023 15:40:49 +0000
+Message-ID: <208919.r1244147328@nixpkgs.nixlore.dev>
+In-Reply-To: <208919@nixpkgs.nixlore.dev>
+References: <208919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208903#issuecomment-1378969457
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208919#pullrequestreview-1244147328
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not install all variants with one package?
+Approved.
+
+Diff looks good to me and it builds successfully
+
+Result of `nixpkgs-review pr 208919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zimfw
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
