@@ -1,31 +1,38 @@
 From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mtdutils: enable parallel building
-Date: Wed, 11 Jan 2023 13:12:33 +0000
-Message-ID: <210201.patch.defe0567bda0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mtdutils: add dev output
+Date: Wed, 11 Jan 2023 13:12:34 +0000
+Message-ID: <210201.patch.d472f4ab581c@nixpkgs.nixlore.dev>
 In-Reply-To: <210201@nixpkgs.nixlore.dev>
 References: <210201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210201/commits/defe0567bda0fa6396df0e564dbb8a5c056c8666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210201/commits/d472f4ab581c7cf7668e8e21c081fdfefec93fd4
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This contains headers and static libs.
 ---
- pkgs/tools/filesystems/mtdutils/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/filesystems/mtdutils/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/tools/filesystems/mtdutils/default.nix b/pkgs/tools/filesystems/mtdutils/default.nix
-index 86ca59c8fce9..ceb0c4e175e6 100644
+index ceb0c4e175e6..f6a1e0a5c56c 100644
 --- a/pkgs/tools/filesystems/mtdutils/default.nix
 +++ b/pkgs/tools/filesystems/mtdutils/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkg-config ] ++ lib.optional doCheck cmocka;
-   buildInputs = [ acl libuuid lzo zlib zstd ];
+@@ -22,6 +22,14 @@ stdenv.mkDerivation rec {
  
-+  enableParallelBuilding = true;
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+ 
++  outputs = [ "out" "dev" ];
 +
-   configureFlags = with lib; [
-     (enableFeature doCheck "unit-tests")
-     (enableFeature doCheck "tests")
++  postInstall = ''
++    mkdir -p $dev/lib
++    mv *.a $dev/lib/
++    mv include $dev/
++  '';
++
+   meta = with lib; {
+     description = "Tools for MTD filesystems";
+     downloadPage = "https://git.infradead.org/mtd-utils.git";
