@@ -1,49 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pook: add changelog to meta
-Date: Wed, 11 Jan 2023 20:53:39 +0000
-Message-ID: <210254.patch.d4617c31bb92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pook: 1.0.2 -> 1.1.0
+Date: Wed, 11 Jan 2023 20:53:40 +0000
+Message-ID: <210254.patch.9408fdff46d9@nixpkgs.nixlore.dev>
 In-Reply-To: <210254@nixpkgs.nixlore.dev>
 References: <210254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210254/commits/d4617c31bb927221105c257d64b5b380592f3ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210254/commits/9408fdff46d9e71c1f59adaebb5ef0e0ba24ece3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/h2non/pook/compare/refs/tags/v1.0.2...v1.1.0
+
+Changelog: https://github.com/h2non/pook/blob/v1.1.0/History.rst
 ---
- pkgs/development/python-modules/pook/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pook/default.nix b/pkgs/development/python-modules/pook/default.nix
-index 35829044c3cf..2ce3f26ec897 100644
+index 2ce3f26ec897..af61434abd6f 100644
 --- a/pkgs/development/python-modules/pook/default.nix
 +++ b/pkgs/development/python-modules/pook/default.nix
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pook";
+-  version = "1.0.2";
++  version = "1.1.0";
+   disabled = pythonOlder "3.5";
+ 
    src = fetchFromGitHub {
      owner = "h2non";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-4OGcnuajGdBRlXCYwbTK/zLNQRrir60qCYajHRRCpkU=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-4OGcnuajGdBRlXCYwbTK/zLNQRrir60qCYajHRRCpkU=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4OGcnuajGdBRlXCYwbTK/zLNQRrir60qCYajHRRCpkU=";
++    hash = "sha256-5hVRyZCA5VzufiYh1l9ezob1iuT8/VXhuFjC0OjGsbQ=";
    };
  
    propagatedBuildInputs = [
-@@ -36,11 +36,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "pook" ];
-+  pythonImportsCheck = [
-+    "pook"
-+  ];
- 
-   meta = with lib; {
-     description = "HTTP traffic mocking and testing made simple in Python";
-     homepage = "https://github.com/h2non/pook";
-+    changelog = "https://github.com/h2non/pook/blob/v${version}/History.rst";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
