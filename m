@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] mmctl: 7.5.1 -> 7.5.2
-Date: Wed, 11 Jan 2023 12:04:13 +0000
-Message-ID: <210192.patch.d71b3b6c2d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Merge pull request #208675 from NixOS/backport-208185-to-release-22.11
+Date: Wed, 11 Jan 2023 12:04:14 +0000
+Message-ID: <210192.patch.3095cb6ca24b@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/d71b3b6c2d8f72149c7cc1dc2739309fe0e70d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/3095cb6ca24b15f0151478ca2827a91e70c0c05d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b33b9122bc11a7b9c0b339bcabd0e287b2d4b7ff)
----
- pkgs/tools/misc/mmctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
-index 459cc0d90a5d..a708e9e694eb 100644
---- a/pkgs/tools/misc/mmctl/default.nix
-+++ b/pkgs/tools/misc/mmctl/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "mmctl";
--  version = "7.5.1";
-+  version = "7.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mmctl";
-     rev = "v${version}";
--    sha256 = "sha256-pNO0FBL1NM4SoKPEjUETeQ/hwdhJj5XpUIXJJ0mfH5M=";
-+    sha256 = "sha256-qBt7YL4u/gt7pPjqXLvjtTH6Dhr3udcqAD1/VjxyJPg=";
-   };
- 
-   vendorSha256 = null;
+[nixlore: commit 3095cb6ca24b15f0151478ca2827a91e70c0c05d is a merge and has no patch of its own.]
