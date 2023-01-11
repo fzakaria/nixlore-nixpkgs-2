@@ -1,15 +1,15 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Darwin opensource packages are no longer available
-Date: Wed, 11 Jan 2023 00:37:16 +0000
-Message-ID: <201348.c1378081412@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 06:04:41 +0000
+Message-ID: <201348.c1378279554@nixpkgs.nixlore.dev>
 In-Reply-To: <201348@nixpkgs.nixlore.dev>
 References: <201348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201348#issuecomment-1378081412
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201348#issuecomment-1378279554
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley, were you able to have this issue resolved? One of my coworkers using an Intel MBP just hit the hash mismatch problem with `dyld`, is there a workaround?
+It's not resolved for me, what I discovered is that building with certain flags on my macOS box caused it to requires different dependencies. Once I eliminated that, it didn't need the dependencies which led to the missing artifacts.
