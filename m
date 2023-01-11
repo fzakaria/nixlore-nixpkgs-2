@@ -1,43 +1,156 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cve-bin-tool: 3.1.2 -> 3.2
-Date: Wed, 11 Jan 2023 16:55:21 +0000
-Message-ID: <210230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cve-bin-tool: 3.1.2 -> 3.2
+Date: Wed, 11 Jan 2023 16:55:22 +0000
+Message-ID: <210230.patch.bac62a387df1@nixpkgs.nixlore.dev>
+In-Reply-To: <210230@nixpkgs.nixlore.dev>
+References: <210230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210230/commits/bac62a387df1128671bb6b232d36496f7eeee5d0
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Adding pip as a propagated dependency for the python checker
 
-Adding pip as a propagated dependency for the python checker. Especially useful is the newly added `--export` flag.
-
-EDIT: Closes #223845.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Markus S. Wamser <github-dev@mail2013.wamser.eu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210230
-base-commit: a63e964786a2b317a320200fab3e4288b1c59241
+ pkgs/tools/security/cve-bin-tool/default.nix  | 69 +++++++++++++++++--
+ .../no-gsutil-python-dependency.patch         | 12 ++++
+ 2 files changed, 74 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/tools/security/cve-bin-tool/no-gsutil-python-dependency.patch
+
+diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
+index 94a7ce224097..7b0cda0b7382 100644
+--- a/pkgs/tools/security/cve-bin-tool/default.nix
++++ b/pkgs/tools/security/cve-bin-tool/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchFromGitHub
++, fetchpatch
+ , jsonschema
+ , plotly
+ , beautifulsoup4
+@@ -24,22 +25,78 @@
+ , xmlschema
+ , setuptools
+ , packaging
++, cvss
++, google-cloud-sdk
++, pip
++, testers
++, cve-bin-tool
++# pinned packaging
++, pyparsing
++, fetchPypi
++, buildPythonPackage
++, pretend
++, pythonOlder
+ }:
++
++let
++  # pin packaging to < 22 until issue related to https://github.com/intel/cve-bin-tool/pull/2436 are resolved by upstream (post-3.2)
++  packaging_21_3 = buildPythonPackage rec {
++    inherit (packaging) pname passthru meta;
++    version = "21.3";
++    format = "pyproject";
++    disabled = pythonOlder "3.6";
++
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "sha256-3UfEKSfYmrkR5gZRiQfMLTofOLvQJjhZcGQ/nFuOz+s=";
++    };
++    nativeBuildInputs = [
++      setuptools
++    ];
++    propagatedBuildInputs = [
++      pyparsing
++    ];
++
++    nativeCheckInputs = [
++      pytestCheckHook
++      pretend
++    ];
++
++    doCheck = false;
++  };
++in
+ buildPythonApplication rec {
+   pname = "cve-bin-tool";
+-  version = "3.1.2";
++  version = "3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "cve-bin-tool";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-P2GhGQxa6Y8BmMqFHXSfmqN58E1FbXD9Ndwwr+upK8Q=";
++    hash = "sha256-QOnWt6iit0/F6d/MfZ8qJqDuT3IHh0Qjs6BcJkI/CBw=";
+   };
+ 
++  patches = [
++    # Not needed as python dependency, should just be on the PATH
++    ./no-gsutil-python-dependency.patch
++    # Already merged upstream, to be removed post-3.2
++    # https://github.com/intel/cve-bin-tool/pull/2524
++    (fetchpatch {
++      name = "cve-bin-tool-version-success.patch";
++      url = "https://github.com/intel/cve-bin-tool/commit/6f9bd565219932c565c1443ac467fe4163408dd8.patch";
++      hash = "sha256-Glj6qiOvmvsuetXn4tysyiN/vrcOPFLORh+u3BoGzCI=";
++    })
++  ];
++
+   # Wants to open a sqlite database, access the internet, etc
+   doCheck = false;
+ 
++  propagatedNativeBuildInputs = [
++    pip
++  ];
++
+   propagatedBuildInputs = [
++    google-cloud-sdk
+     jsonschema
+     plotly
+     beautifulsoup4
+@@ -62,7 +119,8 @@ buildPythonApplication rec {
+     pillow
+     setuptools
+     xmlschema
+-    packaging
++    cvss
++    packaging_21_3
+   ];
+ 
+   nativeCheckInputs = [
+@@ -73,10 +131,7 @@ buildPythonApplication rec {
+     "cve_bin_tool"
+   ];
+ 
+-  # required until https://github.com/intel/cve-bin-tool/pull/1665 is merged
+-  postPatch = ''
+-    sed '/^pytest/d' -i requirements.txt
+-  '';
++  passthru.tests.version = testers.testVersion { package = cve-bin-tool; };
+ 
+   meta = with lib; {
+     description = "CVE Binary Checker Tool";
+diff --git a/pkgs/tools/security/cve-bin-tool/no-gsutil-python-dependency.patch b/pkgs/tools/security/cve-bin-tool/no-gsutil-python-dependency.patch
+new file mode 100644
+index 000000000000..9bbac57b5fb4
+--- /dev/null
++++ b/pkgs/tools/security/cve-bin-tool/no-gsutil-python-dependency.patch
+@@ -0,0 +1,12 @@
++diff --git a/requirements.txt b/requirements.txt
++index 1d4aa9a..c9e9171 100644
++--- a/requirements.txt
+++++ b/requirements.txt
++@@ -14,6 +14,6 @@ xmlschema
++ importlib_metadata; python_version < "3.8"
++ requests
++ urllib3>=1.26.5 # dependency of requests added explictly to avoid CVEs
++-gsutil
+++#gsutil
++ cvss
++ packaging
