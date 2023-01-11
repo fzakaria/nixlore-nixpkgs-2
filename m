@@ -1,21 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "welteki" <welteki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Wed, 11 Jan 2023 19:57:52 +0000
-Message-ID: <209733.rc1067403830@nixpkgs.nixlore.dev>
-In-Reply-To: <209733.rc1066456713@nixpkgs.nixlore.dev>
-References: <209733@nixpkgs.nixlore.dev> <209733.rc1066456713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.8.52 -> 0.8.56
+Date: Wed, 11 Jan 2023 20:19:02 +0000
+Message-ID: <210007.c1379435354@nixpkgs.nixlore.dev>
+In-Reply-To: <210007@nixpkgs.nixlore.dev>
+References: <210007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1067403830
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210007#issuecomment-1379435354
+X-GitHub-Login: welteki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/qdmr.nix b/nixos/modules/programs/qdmr.nix
-> @@ -0,0 +1,29 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
+Result of `nixpkgs-review pr 210007` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Either version is fine, IMO. Just don't do `with lib;`.
+  1 package built:
+
+- arkade
