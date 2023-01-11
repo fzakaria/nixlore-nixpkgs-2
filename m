@@ -1,25 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gawk: disable PMA on musl
-Date: Wed, 11 Jan 2023 07:22:57 +0000
-Message-ID: <210124.rc1066648218@nixpkgs.nixlore.dev>
-In-Reply-To: <210124.rc1066474190@nixpkgs.nixlore.dev>
-References: <210124@nixpkgs.nixlore.dev> <210124.rc1066474190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marksman: don't use deprecated alias
+Date: Wed, 11 Jan 2023 07:34:38 +0000
+Message-ID: <210168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210124#discussion_r1066648218
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210168
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-> @@ -46,6 +46,12 @@ stdenv.mkDerivation rec {
->    configureFlags = [
->      (if withSigsegv then "--with-libsigsegv-prefix=${libsigsegv}" else "--without-libsigsegv")
->      (if interactive then "--with-readline=${readline.dev}" else "--without-readline")
-> +  ]
-> +  # nixpkgs on musl targets defaults to CFLAGS=-fPIE. That is incompatible with
-> +  # LDFLAGS=-no-pie that --enable-pma requests. Until gawk is fixed let's disable
-> +  # pma on affected targets.
+###### Description of changes
 
-Yeah, I wanted to say "fixed" in terms or fully disabling PIE. I sent this thing upstream yesterday (but mailing lists took a while to catch up): https://lists.gnu.org/archive/html/bug-gawk/2023-01/msg00014.html
+Looks like usage of plain `testVersion` is deprecated since 250ef1ff392b938415726a9331a30012573efaea.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210168
+base-commit: a2282ae66e6c36f6d2cb5b34764ecc5cb6b24765
