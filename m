@@ -1,15 +1,15 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] marksman: init at 2022-12-28
-Date: Wed, 11 Jan 2023 08:26:33 +0000
-Message-ID: <209836.c1378392524@nixpkgs.nixlore.dev>
-In-Reply-To: <209836@nixpkgs.nixlore.dev>
-References: <209836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dumb-init: fix dynamic compilation
+Date: Wed, 11 Jan 2023 09:17:26 +0000
+Message-ID: <210030.merged.1673428646@nixpkgs.nixlore.dev>
+In-Reply-To: <210030@nixpkgs.nixlore.dev>
+References: <210030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209836#issuecomment-1378392524
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210030
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be sure, I checked `release-22.11` and `nixos-22.11` branches. Both have `testVersion` available. After cherry-picking of this commit, it evaluates successfully. So I don't know what's the problem in your case. It should work.
+Merged into master as c3b9f2238fbc7a396e516e93e5fc3e8ee2fbc8b2.
