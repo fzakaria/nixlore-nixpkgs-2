@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wsdd: 0.7.0 -> 0.7.1
-Date: Wed, 11 Jan 2023 14:05:33 +0000
-Message-ID: <206843.rc1067031889@nixpkgs.nixlore.dev>
-In-Reply-To: <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
-References: <206843@nixpkgs.nixlore.dev> <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 14:25:52 +0000
+Message-ID: <206843.rc1067056218@nixpkgs.nixlore.dev>
+In-Reply-To: <206843.rc1067031889@nixpkgs.nixlore.dev>
+References: <206843@nixpkgs.nixlore.dev> <206843.rc1067031889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#discussion_r1067031889
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#discussion_r1067056218
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    install -Dm0555 src/wsdd.py $out/bin/wsdd
 > +    install -Dm0444 man/wsdd.1 $man/share/man/man1/wsdd.1
 
-```suggestion
-    installManPage man/wsdd.1
-```
+Thanks, fixed.
