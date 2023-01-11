@@ -1,44 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] vscode: add missing wayland runtimeDependency
-Date: Wed, 11 Jan 2023 12:04:33 +0000
-Message-ID: <210192.patch.fbfb41605b17@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge pull request #206858 from NixOS/backport-206808-to-release-22.11
+Date: Wed, 11 Jan 2023 12:04:34 +0000
+Message-ID: <210192.patch.1188181d839a@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/fbfb41605b1707d7beec7b01b9eb6dd97a2054d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/1188181d839a53f12b9a0135a54ae6124b97d56a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On wayland it tries to dlopen libwayland-cursor.so.1 and fails to start
-if this library is not provided.
-
-(cherry picked from commit ad83b5e7c3366a21d4764a346b705e4f50bf77ed)
----
- pkgs/applications/editors/vscode/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 59910c89428b..a87097547d32 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, makeDesktopItem
- , unzip, libsecret, libXScrnSaver, libxshmfence, wrapGAppsHook, makeWrapper
- , atomEnv, at-spi2-atk, autoPatchelfHook
--, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap
-+, systemd, fontconfig, libdbusmenu, glib, buildFHSUserEnvBubblewrap, wayland
- 
- # Populate passthru.tests
- , tests
-@@ -66,7 +66,7 @@ let
-     buildInputs = [ libsecret libXScrnSaver libxshmfence ]
-       ++ lib.optionals (!stdenv.isDarwin) ([ at-spi2-atk ] ++ atomEnv.packages);
- 
--    runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu ];
-+    runtimeDependencies = lib.optionals stdenv.isLinux [ (lib.getLib systemd) fontconfig.lib libdbusmenu wayland ];
- 
-     nativeBuildInputs = [ unzip ]
-       ++ lib.optionals stdenv.isLinux [
+[nixlore: commit 1188181d839a53f12b9a0135a54ae6124b97d56a is a merge and has no patch of its own.]
