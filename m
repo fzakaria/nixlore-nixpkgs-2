@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smasher164" <smasher164@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changedetection-io: remove podman.defaultNetwork.dnsname.enable
-Date: Wed, 11 Jan 2023 01:47:07 +0000
-Message-ID: <209927.merged.1673401627@nixpkgs.nixlore.dev>
-In-Reply-To: <209927@nixpkgs.nixlore.dev>
-References: <209927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcium: init at 0.4.1
+Date: Wed, 11 Jan 2023 01:50:30 +0000
+Message-ID: <209645.rc1066502720@nixpkgs.nixlore.dev>
+In-Reply-To: <209645.rc1066091787@nixpkgs.nixlore.dev>
+References: <209645@nixpkgs.nixlore.dev> <209645.rc1066091787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209645#discussion_r1066502720
+X-GitHub-Login: smasher164
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32eceb420a1f2ee9ec74fb8b7ceb1773c696de52.
+> diff --git a/pkgs/development/libraries/antic/default.nix b/pkgs/development/libraries/antic/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, mpir
+> +, gmp
+> +, mpfr
+> +, flint
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "antic";
+
+This branch was just forked off the other branch, since it depends on antic. But once that goes in, I can rebase it on master.
