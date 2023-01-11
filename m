@@ -1,103 +1,46 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] nixos/test-driver: add optional address arg to wait_for_{open,closed}_port
-Date: Wed, 11 Jan 2023 12:04:26 +0000
-Message-ID: <210192.patch.386834b3665c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] nixosTests.keymap: Reorder test cases to make setup more reliable
+Date: Wed, 11 Jan 2023 12:04:27 +0000
+Message-ID: <210192.patch.746555f17a73@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/386834b3665c2c305a567adad2a3c6f5d1e5e662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/746555f17a73e1a3969e8bbe31c20d81ab4cbc71
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for testing servers configured to listen on specific
-addresses.
+I've run this test on repeat for hours, so there's reason to be
+hopeful.
 
-(cherry picked from commit dba49a43a08eb3b384c37a0ccb94530d6d974158)
+(cherry picked from commit 2b5677caa342629ee42743ac92556ac8bf5e8ef9)
 ---
- .../development/writing-nixos-tests.section.md     |  7 ++++---
- .../development/writing-nixos-tests.section.xml    |  7 ++++---
- nixos/lib/test-driver/test_driver/machine.py       | 14 ++++++++------
- 3 files changed, 16 insertions(+), 12 deletions(-)
+ nixos/tests/keymap.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index 2efe52b9883c..a2e25f84b650 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -273,12 +273,13 @@ The following methods are available on machine objects:
+diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+index 4306a9ae2cf9..40f4762bed83 100644
+--- a/nixos/tests/keymap.nix
++++ b/nixos/tests/keymap.nix
+@@ -78,9 +78,18 @@ let
+       with open("${pkgs.writeText "tests.json" (builtins.toJSON tests)}") as json_file:
+           tests = json.load(json_file)
  
- `wait_for_open_port`
++      # These environments used to run in the opposite order, causing the
++      # following error at openvt startup.
++      #
++      # openvt: Couldn't deallocate console 1
++      #
++      # This error did not appear in successful runs.
++      # I don't know the exact cause, but I it seems that openvt and X are
++      # fighting over the virtual terminal. This does not appear to be a problem
++      # when the X test runs first.
+       keymap_environments = {
+-          "VT Keymap": "openvt -sw --",
+           "Xorg Keymap": "DISPLAY=:0 xterm -title testterm -class testterm -fullscreen -e",
++          "VT Keymap": "openvt -sw --",
+       }
  
--:   Wait until a process is listening on the given TCP port (on
--    `localhost`, at least).
-+:   Wait until a process is listening on the given TCP port and IP address
-+    (default `localhost`).
- 
- `wait_for_closed_port`
- 
--:   Wait until nobody is listening on the given TCP port.
-+:   Wait until nobody is listening on the given TCP port and IP address
-+    (default `localhost`).
- 
- `wait_for_x`
- 
-diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-index 4db196273dad..1d277dd20df3 100644
---- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-+++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
-@@ -483,8 +483,8 @@ start_all()
-         </term>
-         <listitem>
-           <para>
--            Wait until a process is listening on the given TCP port (on
--            <literal>localhost</literal>, at least).
-+            Wait until a process is listening on the given TCP port and
-+            IP address (default <literal>localhost</literal>).
-           </para>
-         </listitem>
-       </varlistentry>
-@@ -494,7 +494,8 @@ start_all()
-         </term>
-         <listitem>
-           <para>
--            Wait until nobody is listening on the given TCP port.
-+            Wait until nobody is listening on the given TCP port and IP
-+            address (default <literal>localhost</literal>).
-           </para>
-         </listitem>
-       </varlistentry>
-diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-index ffbc7c18e42b..c59ef3b17262 100644
---- a/nixos/lib/test-driver/test_driver/machine.py
-+++ b/nixos/lib/test-driver/test_driver/machine.py
-@@ -699,20 +699,22 @@ class Machine:
-         with self.nested("waiting for file ‘{}‘".format(filename)):
-             retry(check_file)
- 
--    def wait_for_open_port(self, port: int) -> None:
-+    def wait_for_open_port(self, port: int, addr: str = "localhost") -> None:
-         def port_is_open(_: Any) -> bool:
--            status, _ = self.execute("nc -z localhost {}".format(port))
-+            status, _ = self.execute("nc -z {} {}".format(addr, port))
-             return status == 0
- 
--        with self.nested("waiting for TCP port {}".format(port)):
-+        with self.nested("waiting for TCP port {} on {}".format(port, addr)):
-             retry(port_is_open)
- 
--    def wait_for_closed_port(self, port: int) -> None:
-+    def wait_for_closed_port(self, port: int, addr: str = "localhost") -> None:
-         def port_is_closed(_: Any) -> bool:
--            status, _ = self.execute("nc -z localhost {}".format(port))
-+            status, _ = self.execute("nc -z {} {}".format(addr, port))
-             return status != 0
- 
--        with self.nested("waiting for TCP port {} to be closed".format(port)):
-+        with self.nested(
-+            "waiting for TCP port {} on {} to be closed".format(port, addr)
-+        ):
-             retry(port_is_closed)
- 
-     def start_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
+       machine.wait_for_x()
