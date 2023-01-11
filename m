@@ -1,19 +1,16 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] MariaDB: 10.9.4, 10.8.6, 10.6.11, 10.5.18 and 10.4.27
-Date: Tue, 10 Jan 2023 21:55:31 +0000
-Message-ID: <200197.r1243028628@nixpkgs.nixlore.dev>
-In-Reply-To: <200197@nixpkgs.nixlore.dev>
-References: <200197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: add option "restrictNetwork"
+Date: Wed, 11 Jan 2023 00:11:25 +0000
+Message-ID: <200225.c1378062399@nixpkgs.nixlore.dev>
+In-Reply-To: <200225@nixpkgs.nixlore.dev>
+References: <200225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197#pullrequestreview-1243028628
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200225#issuecomment-1378062399
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM on the darwin side.
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Perhaps you could run a web server on the host at some non-privileged port? Perhaps python's [`http.server`](https://docs.python.org/3/library/http.server.html)?
+Indeed the `server` vm I suggested doesn't seem very useful, except perhaps to confirm that it is unaffected.
