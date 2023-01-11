@@ -1,17 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: use makeOverridable for buildImage family of functions
-Date: Wed, 11 Jan 2023 09:05:42 +0000
-Message-ID: <208944.r1243523201@nixpkgs.nixlore.dev>
-In-Reply-To: <208944@nixpkgs.nixlore.dev>
-References: <208944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sbcl: cleanup old versions
+Date: Wed, 11 Jan 2023 10:49:23 +0000
+Message-ID: <209024.c1378562564@nixpkgs.nixlore.dev>
+In-Reply-To: <209024@nixpkgs.nixlore.dev>
+References: <209024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208944#pullrequestreview-1243523201
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209024#issuecomment-1378562564
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really familiar with the override mecanism, but this looks legit to me.
-
-I think we should do it on all `buildImage*` functions: it's missing for the `buildImageWithNixDB`.
+Thanks for staying on top of it @7c6f434c .
