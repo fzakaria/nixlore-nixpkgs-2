@@ -1,43 +1,24 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bfcns" <bfcns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.zfs: fix build
-Date: Wed, 11 Jan 2023 23:15:58 +0000
-Message-ID: <210272.patch.312990ebe572@nixpkgs.nixlore.dev>
-In-Reply-To: <210272@nixpkgs.nixlore.dev>
-References: <210272@nixpkgs.nixlore.dev>
+Subject: tinyMediaManager
+Date: Wed, 11 Jan 2023 23:18:49 +0000
+Message-ID: <210273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210272/commits/312990ebe57265b01886468c0537aa680e149d0e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210273
+X-GitHub-Login: bfcns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+**Project description**
+tinyMediaManager is a media management tool written in Java/Swing. It is written to provide metadata for the Kodi Media Center (formerly known as XBMC), MediaPortal and Plex media server. Due to the fact that it is written in Java, tinyMediaManager will run on Windows, Linux and macOS (and possible more OS).
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index eb4e8875f042..e2eb4aa0c2d7 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, lib, stdenv, fetchFromGitHub
-+{ pkgs, lib, stdenv, fetchFromGitHub, fetchpatch
- , autoreconfHook269, util-linux, nukeReferences, coreutils
- , perl, nixosTests
- , configFile ? "all"
-@@ -52,7 +52,13 @@ let
-         inherit rev sha256;
-       };
- 
--      patches = extraPatches;
-+      patches = [
-+        (fetchpatch {
-+          name = "musl.patch";
-+          url = "https://github.com/openzfs/zfs/commit/1f19826c9ac85835cbde61a7439d9d1fefe43a4a.patch";
-+          sha256 = "XEaK227ubfOwlB2s851UvZ6xp/QOtYUWYsKTkEHzmo0=";
-+        })
-+      ] ++ extraPatches;
- 
-       postPatch = optionalString buildKernel ''
-         patchShebangs scripts
+**Metadata**
+
+* homepage URL: https://www.tinymediamanager.org/
+* source URL: https://mediaarea.net/en/MediaInfo/Download
+* license:  ...
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210273
