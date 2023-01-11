@@ -1,17 +1,29 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Wed, 11 Jan 2023 13:27:26 +0000
-Message-ID: <206598.r1243907597@nixpkgs.nixlore.dev>
-In-Reply-To: <206598@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsdd: 0.7.0 -> 0.7.1
+Date: Wed, 11 Jan 2023 14:05:33 +0000
+Message-ID: <206843.rc1067031889@nixpkgs.nixlore.dev>
+In-Reply-To: <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
+References: <206843@nixpkgs.nixlore.dev> <206843.patch.376345c705ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#pullrequestreview-1243907597
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206843#discussion_r1067031889
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/wsdd/default.nix b/pkgs/servers/wsdd/default.nix
+> @@ -19,10 +21,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # https://github.com/christgau/wsdd/commit/0aef2d73c01162d746414c25f1556ae510289cf4
+> +    ./implicitly_use_currently_running_asyncio_loop.patch
+>    ];
+>  
+>    installPhase = ''
+> -    install -Dm0755 src/wsdd.py $out/bin/wsdd
+> +    install -Dm0555 src/wsdd.py $out/bin/wsdd
+> +    install -Dm0444 man/wsdd.1 $man/share/man/man1/wsdd.1
 
-Reviewed-by: farcaller <farcaller@users.noreply.github.com>
+```suggestion
+    installManPage man/wsdd.1
+```
