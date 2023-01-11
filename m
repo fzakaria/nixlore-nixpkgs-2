@@ -1,26 +1,27 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kdenlive/mlt: enable glaxnimate to add vectorial animations
-Date: Wed, 11 Jan 2023 21:59:33 +0000
-Message-ID: <209941.rc1067497841@nixpkgs.nixlore.dev>
-In-Reply-To: <209941.rc1065635196@nixpkgs.nixlore.dev>
-References: <209941@nixpkgs.nixlore.dev> <209941.rc1065635196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
+Date: Wed, 11 Jan 2023 23:27:23 +0000
+Message-ID: <209769.rc1067561502@nixpkgs.nixlore.dev>
+In-Reply-To: <209769.rc1065624246@nixpkgs.nixlore.dev>
+References: <209769@nixpkgs.nixlore.dev> <209769.rc1065624246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209941#discussion_r1067497841
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1067561502
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-> @@ -55,7 +58,11 @@ mkDerivation rec {
->      ladspa-sdk
->      ladspaPlugins
->      rubberband
-> -  ];
-> +  ] ++ lib.optionals enableGlaxnimate ([
-> +    # Enable glaxnimate https://github.com/NixOS/nixpkgs/issues/209923;
-> +    glaxnimate
-> +    # Not sure why, but mlt needs to compile itself glaxinate, instead of picking the parent project (that, admitingly, only contains the binary)
+> diff --git a/pkgs/tools/networking/simple-dlna-browser/default.nix b/pkgs/tools/networking/simple-dlna-browser/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    gnused
+> +    socat
+> +  ];
+> +  binPaths = builtins.map (x: "${x}/bin") buildInputs;
+> +  paths = builtins.concatStringsSep ":" binPaths;
+> +in
+> +pkgs.stdenv.mkDerivation {
+> +  name = "simple-dlna-browser";
 
-@turion so I got some feedbacks from MLT: they won't do anything themself but are open to PR. Regarding glaxnimate, they want to refactor the project to provide explicit small reusable libraries, but so far they had no time to do it. So for now I don't think they want to change their build system to include libraries that won't be available anymore after the refactorization.  So I guess the simplest is to keep it as it until glaxnimate provides a clean library, and then we can do PR for MLT.
+Please take the date of the commit like https://github.com/NixOS/nixpkgs/blob/ee96940bad52677b362baad3150a0931abb74350/pkgs/applications/audio/adlplug/default.nix#L49
