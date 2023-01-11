@@ -1,17 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] pkgsMusl.systemd: fix build by updating patchset
-Date: Wed, 11 Jan 2023 18:38:00 +0000
-Message-ID: <210238.r1244423389@nixpkgs.nixlore.dev>
-In-Reply-To: <210238@nixpkgs.nixlore.dev>
-References: <210238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add enableCopyLibGccHack
+Date: Wed, 11 Jan 2023 18:40:13 +0000
+Message-ID: <210112.c1379325866@nixpkgs.nixlore.dev>
+In-Reply-To: <210112@nixpkgs.nixlore.dev>
+References: <210112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210238#pullrequestreview-1244423389
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210112#issuecomment-1379325866
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What is the plan to turn this flag off?
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+This PR turns off `enableCopyLibGccHack` when you turn on `gcc.enableExternalBootstrap`:
+
+- https://github.com/NixOS/nixpkgs/pull/209870
