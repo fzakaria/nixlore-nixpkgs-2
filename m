@@ -1,44 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] xrdp: add many knownVulnerabilities
-Date: Wed, 11 Jan 2023 12:04:48 +0000
-Message-ID: <210192.patch.675f67285c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge pull request #208823 from NixOS/backport-205860-to-release-22.11
+Date: Wed, 11 Jan 2023 12:04:49 +0000
+Message-ID: <210192.patch.db18329b7463@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/675f67285c42f03e0d4a9c532a11fcbf7b3debcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/db18329b74638756829e7f1951f2cd591009a38b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d45b01a9852c757f7ca783c4d0c9d4f6db19f1c9)
----
- .../networking/remote/xrdp/default.nix             | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-index feb8252c7eda..3744451f3e28 100644
---- a/pkgs/applications/networking/remote/xrdp/default.nix
-+++ b/pkgs/applications/networking/remote/xrdp/default.nix
-@@ -100,6 +100,20 @@ let
-       license = licenses.asl20;
-       maintainers = [ ];
-       platforms = platforms.linux;
-+      knownVulnerabilities = [
-+        "CVE-2020-4044"
-+        "CVE-2022-23468"
-+        "CVE-2022-23477"
-+        "CVE-2022-23478"
-+        "CVE-2022-23479"
-+        "CVE-2022-23480"
-+        "CVE-2022-23481"
-+        "CVE-2022-23482"
-+        "CVE-2022-23483"
-+        "CVE-2022-23484"
-+        "CVE-2022-23493"
-+        "CVE-2022-23613"
-+      ];
-     };
-   };
- in xrdp
+[nixlore: commit db18329b74638756829e7f1951f2cd591009a38b is a merge and has no patch of its own.]
