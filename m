@@ -1,27 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alice-tools: init at 0.12.1
-Date: Wed, 11 Jan 2023 00:27:24 +0000
-Message-ID: <208433.rc1066467839@nixpkgs.nixlore.dev>
-In-Reply-To: <208433.rc1059556785@nixpkgs.nixlore.dev>
-References: <208433@nixpkgs.nixlore.dev> <208433.rc1059556785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xgboost: R Package Support
+Date: Wed, 11 Jan 2023 01:22:48 +0000
+Message-ID: <208446.c1378117180@nixpkgs.nixlore.dev>
+In-Reply-To: <208446@nixpkgs.nixlore.dev>
+References: <208446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433#discussion_r1066467839
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208446#issuecomment-1378117180
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/alice-tools/default.nix b/pkgs/tools/games/alice-tools/default.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = lib.optionalString (withGUI && lib.versionAtLeast qtbase.version "6.0") ''
-> +    substituteInPlace src/meson.build \
-> +      --replace qt5 qt6
-> +
-> +    # Don't know if this is a bug in Qt6 or meson but moc, uic & rrc don't get found without this
-> +    export PATH=${qtbase.dev}/libexec:$PATH
+@jbedo - only the CPU version of xgboost is in CRAN, and I'd like to add support for the GPU version. The two ways that come to mind are to either have r-modules work with non-CRAN libraries like what is built here, or update the xgboost R library to source its binary (xgboost.so) from here.
 
-I've opened #210134 to fix this. Once this PR is merged, I'll open another PR to undo the hack in staging
+@trivialfis - would it be possible to add a build option in your R package to use a system xgboost.so binary rather than building internally? Then we could just add pkgs.xgboost as an input to the rPackages.xgboost similar to how other packages source dependencies.
