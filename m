@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] qt6, python3Packages.pyqt6: unbreak on darwin
-Date: Tue, 10 Jan 2023 17:41:46 +0000
-Message-ID: <204724.c1377624023@nixpkgs.nixlore.dev>
-In-Reply-To: <204724@nixpkgs.nixlore.dev>
-References: <204724@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 00:12:03 +0000
+Message-ID: <204724.rc1066461383@nixpkgs.nixlore.dev>
+In-Reply-To: <204724.patch.54452b041dde@nixpkgs.nixlore.dev>
+References: <204724@nixpkgs.nixlore.dev> <204724.patch.54452b041dde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204724#issuecomment-1377624023
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204724#discussion_r1066461383
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+> @@ -222,8 +222,8 @@ stdenv.mkDerivation rec {
+>      "-DQT_FEATURE_journald=ON"
+>      "-DQT_FEATURE_vulkan=ON"
+>    ] ++ lib.optionals stdenv.isDarwin [
+> -    # build as a set of dynamic libraries
+> -    "-DFEATURE_framework=OFF"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1685
+What's the benefits/implications of building as frameworks?
