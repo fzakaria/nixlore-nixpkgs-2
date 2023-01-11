@@ -1,27 +1,47 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.wxGTK32: fix build for musl (dynamic)
-Date: Wed, 11 Jan 2023 15:37:11 +0000
-Message-ID: <210213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.wxGTK32: fix build
+Date: Wed, 11 Jan 2023 15:37:12 +0000
+Message-ID: <210213.patch.93923837b5cb@nixpkgs.nixlore.dev>
+In-Reply-To: <210213@nixpkgs.nixlore.dev>
+References: <210213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210213/commits/93923837b5cbfe3a21c4c0043ac23f063be8e3a5
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsMusl.wxGTK32: fix building musl dynamic
-* Fixes: Erlang / Elixir and it's downstream projects for Musl dynamic.
-* Note: Won't fix static, because `wxGTK32` depends on `elfutils`, which is broken for static:
-    - Errors as:
-      - checking for __thread support... no
-        configure: error: __thread support required
-    - But elfutils upstream on IRC, informed that:
-      - "ebl modules being dlopened, is no longer true, they are build into libdw these days. [static] might just work."
-    - As it's an unrelated problem a new PR can be opened for fixing `elfutils` & static.
-
-Feel free to review/merge this PR.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210213
-base-commit: 6c8644fc37b6e141cbfa6c7dc8d98846c4ff0c2e
+ pkgs/development/libraries/wxwidgets/wxGTK32.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
+index 1f4e41315453..543c6fb4e055 100644
+--- a/pkgs/development/libraries/wxwidgets/wxGTK32.nix
++++ b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , expat
+ , fetchFromGitHub
++, fetchpatch
+ , fetchurl
+ , gnome2
+ , gst_all_1
+@@ -61,6 +62,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-k6td/8pF7ad7+gVm7L0jX79fHKwR7/qrOBpSFggyaI0=";
+   };
+ 
++  # Workaround for pkgsMusl.wxGTK32 failing as:
++  #   "./src/unix/uilocale.cpp:650:37: error: ‘_NL_IDENTIFICATION_TERRITORY’ was not declared in this scope"
++  # On upgrade, please test building wxwidgets for pkgsMusl, and remove this patch if unnecessary.
++  patches = lib.optional stdenv.hostPlatform.isMusl [
++    (fetchpatch {
++      url = "https://github.com/wxWidgets/wxWidgets/commit/1faf1796b23b2503296d9b1e9ad39047d633f8c9.patch";
++      sha256 = "sha256-0FbfzGzzkriLD2iDcRcBXgYqjHtxFsmSlhGE5d18/bo=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
