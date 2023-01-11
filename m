@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] marksman: init at 2022-07-31
-Date: Sun, 08 Jan 2023 18:53:07 +0000
-Message-ID: <185100.closed.1673203987@nixpkgs.nixlore.dev>
-In-Reply-To: <185100@nixpkgs.nixlore.dev>
-References: <185100@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config generates double entry preventing me from rebuilding
+Date: Wed, 11 Jan 2023 14:48:16 +0000
+Message-ID: <185151.c1378863564@nixpkgs.nixlore.dev>
+In-Reply-To: <185151@nixpkgs.nixlore.dev>
+References: <185151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185100
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185151#issuecomment-1378863564
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same here on Parallels VM on macOS M1
