@@ -1,23 +1,28 @@
-From: "jparris" <jparris@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SuperNote Tool
-Date: Wed, 11 Jan 2023 16:51:36 +0000
-Message-ID: <210229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: 3.9.0 -> 3.9.2
+Date: Wed, 11 Jan 2023 16:53:15 +0000
+Message-ID: <210181.rc1067232324@nixpkgs.nixlore.dev>
+In-Reply-To: <210181.patch.eb9c93b9bd7b@nixpkgs.nixlore.dev>
+References: <210181@nixpkgs.nixlore.dev> <210181.patch.eb9c93b9bd7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210229
-X-GitHub-Login: jparris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210181#discussion_r1067232324
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-SuperNote-tool is an unofficial python tool for [Ratta Supernote](https://supernote.com/). It allows converting a Supernote's *.note file into PNG, SVGs, and PDFs.
+> diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+> @@ -14,13 +33,13 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "afdko";
+> -  version = "3.9.0";
+> +  version = "3.9.2";
 
-**Metadata**
-* homepage URL: https://github.com/jya-dev/supernote-tool
-* source URL: https://github.com/jya-dev/supernote-tool
-* license:  Apache-2.0 
-* platforms: unix, linux, darwin, ...
+```suggestion
+  version = "3.9.2";
+  format = "pyproject";
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/210229
+Move the format up here.
