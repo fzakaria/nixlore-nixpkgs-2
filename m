@@ -1,60 +1,103 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] electron: add missing wayland runtimeDependency
-Date: Wed, 11 Jan 2023 12:04:25 +0000
-Message-ID: <210192.patch.fc7e46afbcd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixos/test-driver: add optional address arg to wait_for_{open,closed}_port
+Date: Wed, 11 Jan 2023 12:04:26 +0000
+Message-ID: <210192.patch.386834b3665c@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/fc7e46afbcd640a8ec9300fea2b32a4ebf68ba2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/386834b3665c2c305a567adad2a3c6f5d1e5e662
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when using --ozone-platform-hint=wayland it will dlopen this library.
+This is useful for testing servers configured to listen on specific
+addresses.
 
-Adding wayland to rpath does not increase the closure size since gtk3
-already should have wayland in its closure.
-
-This fixes element-desktop for example.
-
-(cherry picked from commit 3905ea888e9cc5f74c5f138709970d33ab4fe213)
+(cherry picked from commit dba49a43a08eb3b384c37a0ccb94530d6d974158)
 ---
- pkgs/development/tools/electron/default.nix | 1 +
- pkgs/development/tools/electron/generic.nix | 3 ++-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ .../development/writing-nixos-tests.section.md     |  7 ++++---
+ .../development/writing-nixos-tests.section.xml    |  7 ++++---
+ nixos/lib/test-driver/test_driver/machine.py       | 14 ++++++++------
+ 3 files changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index c197aa8b9ec5..5c0838fce73f 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -16,6 +16,7 @@
- , libappindicator-gtk3
- , libxshmfence
- , libglvnd
-+, wayland
- }@args:
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
+index 2efe52b9883c..a2e25f84b650 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.section.md
++++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
+@@ -273,12 +273,13 @@ The following methods are available on machine objects:
  
- let
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index 8c64b86b43a1..76f2bc427590 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -16,6 +16,7 @@
- , libappindicator-gtk3
- , libxshmfence
- , libglvnd
-+, wayland
- }:
+ `wait_for_open_port`
  
- version: hashes:
-@@ -64,7 +65,7 @@ let
-   };
+-:   Wait until a process is listening on the given TCP port (on
+-    `localhost`, at least).
++:   Wait until a process is listening on the given TCP port and IP address
++    (default `localhost`).
  
-   electronLibPath = with lib; makeLibraryPath (
--    [ libuuid at-spi2-atk at-spi2-core libappindicator-gtk3 ]
-+    [ libuuid at-spi2-atk at-spi2-core libappindicator-gtk3 wayland ]
-     ++ optionals (versionAtLeast version "9.0.0") [ libdrm mesa ]
-     ++ optionals (versionOlder version "10.0.0") [ libXScrnSaver ]
-     ++ optionals (versionAtLeast version "11.0.0") [ libxkbcommon ]
+ `wait_for_closed_port`
+ 
+-:   Wait until nobody is listening on the given TCP port.
++:   Wait until nobody is listening on the given TCP port and IP address
++    (default `localhost`).
+ 
+ `wait_for_x`
+ 
+diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
+index 4db196273dad..1d277dd20df3 100644
+--- a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
++++ b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
+@@ -483,8 +483,8 @@ start_all()
+         </term>
+         <listitem>
+           <para>
+-            Wait until a process is listening on the given TCP port (on
+-            <literal>localhost</literal>, at least).
++            Wait until a process is listening on the given TCP port and
++            IP address (default <literal>localhost</literal>).
+           </para>
+         </listitem>
+       </varlistentry>
+@@ -494,7 +494,8 @@ start_all()
+         </term>
+         <listitem>
+           <para>
+-            Wait until nobody is listening on the given TCP port.
++            Wait until nobody is listening on the given TCP port and IP
++            address (default <literal>localhost</literal>).
+           </para>
+         </listitem>
+       </varlistentry>
+diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+index ffbc7c18e42b..c59ef3b17262 100644
+--- a/nixos/lib/test-driver/test_driver/machine.py
++++ b/nixos/lib/test-driver/test_driver/machine.py
+@@ -699,20 +699,22 @@ class Machine:
+         with self.nested("waiting for file ‘{}‘".format(filename)):
+             retry(check_file)
+ 
+-    def wait_for_open_port(self, port: int) -> None:
++    def wait_for_open_port(self, port: int, addr: str = "localhost") -> None:
+         def port_is_open(_: Any) -> bool:
+-            status, _ = self.execute("nc -z localhost {}".format(port))
++            status, _ = self.execute("nc -z {} {}".format(addr, port))
+             return status == 0
+ 
+-        with self.nested("waiting for TCP port {}".format(port)):
++        with self.nested("waiting for TCP port {} on {}".format(port, addr)):
+             retry(port_is_open)
+ 
+-    def wait_for_closed_port(self, port: int) -> None:
++    def wait_for_closed_port(self, port: int, addr: str = "localhost") -> None:
+         def port_is_closed(_: Any) -> bool:
+-            status, _ = self.execute("nc -z localhost {}".format(port))
++            status, _ = self.execute("nc -z {} {}".format(addr, port))
+             return status != 0
+ 
+-        with self.nested("waiting for TCP port {} to be closed".format(port)):
++        with self.nested(
++            "waiting for TCP port {} on {} to be closed".format(port, addr)
++        ):
+             retry(port_is_closed)
+ 
+     def start_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
