@@ -1,39 +1,39 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] mousai: Fix 'Namespace Gtk not available'
-Date: Wed, 11 Jan 2023 12:04:31 +0000
-Message-ID: <210192.patch.66375de8fe90@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] rubyPackages.nokogiri: 1.13.9 -> 1.13.10
+Date: Wed, 11 Jan 2023 12:04:32 +0000
+Message-ID: <210192.patch.670092318241@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/66375de8fe90b0b6566bac007c29795228c0caf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/6700923182411cc36375822c78a1ea3384b5b275
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 548539679c2b9c6d0584e3ab7d9b63a787a9f58e)
----
- pkgs/applications/audio/mousai/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fixes CVE-2022-23476.
 
-diff --git a/pkgs/applications/audio/mousai/default.nix b/pkgs/applications/audio/mousai/default.nix
-index 96d686864fbc..51b5aa037f06 100644
---- a/pkgs/applications/audio/mousai/default.nix
-+++ b/pkgs/applications/audio/mousai/default.nix
-@@ -50,6 +50,7 @@ python3.pkgs.buildPythonApplication rec {
-     desktop-file-utils
-     gettext
-     glib
-+    gobject-introspection
-     gtk4
-     meson
-     ninja
-@@ -58,7 +59,6 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    gobject-introspection
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
+https://github.com/sparklemotion/nokogiri/releases/tag/v1.13.10
+(cherry picked from commit f5bacb577bd0404c9ca999eab9c0fbfa10336d86)
+---
+ pkgs/top-level/ruby-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index 2b5d1349d177..9d80f3935691 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -2124,10 +2124,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0cam1455nmi3fzzpa9ixn2hsim10fbprmj62ajpd6d02mwdprwwn";
++      sha256 = "sha256-0+4A8mwVF2PaFpHH/Ghx3dA+Uy90+FEB9aztwtCZ6Vg=";
+       type = "gem";
+     };
+-    version = "1.13.9";
++    version = "1.13.10";
+   };
+   octokit = {
+     dependencies = ["faraday" "sawyer"];
