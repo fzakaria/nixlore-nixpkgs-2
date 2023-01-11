@@ -1,15 +1,57 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Merge pull request #208191 from NixOS/backport-207983-to-release-22.11
-Date: Wed, 11 Jan 2023 12:03:30 +0000
-Message-ID: <210192.patch.ad3583065bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] dvc: remove anthonyroussel from maintainers
+Date: Wed, 11 Jan 2023 12:03:31 +0000
+Message-ID: <210192.patch.4d723e0a763f@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/ad3583065bff3ac96bbd0740705985c66d138867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/4d723e0a763fa33040ff1e4d912eb76d31af9adb
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ad3583065bff3ac96bbd0740705985c66d138867 is a merge and has no patch of its own.]
+(cherry picked from commit b9cbb8a4e6b125b399f3439abb56186c355cf78c)
+---
+ pkgs/applications/version-management/dvc/default.nix   | 2 +-
+ pkgs/development/python-modules/dvc-render/default.nix | 2 +-
+ pkgs/development/python-modules/dvc-task/default.nix   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
+index 40b550cb9e38..f76f413ea661 100644
+--- a/pkgs/applications/version-management/dvc/default.nix
++++ b/pkgs/applications/version-management/dvc/default.nix
+@@ -97,6 +97,6 @@ python3.pkgs.buildPythonApplication rec {
+     description = "Version Control System for Machine Learning Projects";
+     homepage = "https://dvc.org";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ cmcdragonkai fab anthonyroussel ];
++    maintainers = with maintainers; [ cmcdragonkai fab ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/dvc-render/default.nix b/pkgs/development/python-modules/dvc-render/default.nix
+index b6da5663f41a..3b85d63e8bba 100644
+--- a/pkgs/development/python-modules/dvc-render/default.nix
++++ b/pkgs/development/python-modules/dvc-render/default.nix
+@@ -58,6 +58,6 @@ buildPythonPackage rec {
+     description = "Library for rendering DVC plots";
+     homepage = "https://github.com/iterative/dvc-render";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ fab anthonyroussel ];
++    maintainers = with maintainers; [ fab ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
+index b71cf3175e2b..6c9eb60c6c54 100644
+--- a/pkgs/development/python-modules/dvc-task/default.nix
++++ b/pkgs/development/python-modules/dvc-task/default.nix
+@@ -55,6 +55,6 @@ buildPythonPackage rec {
+     description = "Celery task queue used in DVC";
+     homepage = "https://github.com/iterative/dvc-task";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ anthonyroussel ];
++    maintainers = with maintainers; [ ];
+   };
+ }
