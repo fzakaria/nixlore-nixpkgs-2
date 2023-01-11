@@ -1,13 +1,13 @@
-From: "JakDar" <JakDar@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zap: fix wrapper always overwritting user config
-Date: Wed, 11 Jan 2023 21:53:21 +0000
-Message-ID: <164777.rc1067493208@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 21:58:55 +0000
+Message-ID: <164777.rc1067497399@nixpkgs.nixlore.dev>
 In-Reply-To: <164777.rc1064203314@nixpkgs.nixlore.dev>
 References: <164777@nixpkgs.nixlore.dev> <164777.rc1064203314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164777#discussion_r1067493208
-X-GitHub-Login: JakDar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164777#discussion_r1067497399
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # issues if zap tries to copy config on it's own.
 > +  runner = writeScriptBin "zap" ''
 
-Thanks.
-I think we can stop now 😅 This looks good enough IMO.
-Btw, thanks for showing me the ropes with `writeScriptBin` and `writeShellApplication` ;)
+Ok yes it is a minor change. I already approved the PR but I haven't the right to merge so you can close this remark and wait for a committer to see this PR.
