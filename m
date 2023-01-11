@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.110.1 -> 0.111.0
-Date: Wed, 11 Jan 2023 15:54:03 +0000
-Message-ID: <210211.merged.1673452443@nixpkgs.nixlore.dev>
-In-Reply-To: <210211@nixpkgs.nixlore.dev>
-References: <210211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] evcc: 0.110.1 -> 0.111.0
+Date: Wed, 11 Jan 2023 15:54:42 +0000
+Message-ID: <210216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210211
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210216
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10be82858cf8d2cb8eb70f714c78f4203649eb44.
+Bot-based backport to `release-22.11`, triggered by a label in #210211.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210216
+base-commit: 7505db1471ac429afb2848240c865ac7fe185966
