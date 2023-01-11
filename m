@@ -1,33 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
-Date: Wed, 11 Jan 2023 13:16:45 +0000
-Message-ID: <209063.rc1066981002@nixpkgs.nixlore.dev>
-In-Reply-To: <209063.rc1062971193@nixpkgs.nixlore.dev>
-References: <209063@nixpkgs.nixlore.dev> <209063.rc1062971193@nixpkgs.nixlore.dev>
+Subject: Re: doc: base installed tools should not be wrapped
+Date: Wed, 11 Jan 2023 13:17:15 +0000
+Message-ID: <209374.c1378738903@nixpkgs.nixlore.dev>
+In-Reply-To: <209374@nixpkgs.nixlore.dev>
+References: <209374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#discussion_r1066981002
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209374#issuecomment-1378738903
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-> @@ -109,12 +106,13 @@ let
-> [...]
-> -
-> +  # The bootstrap process proceeds in several steps. Our high-level plan
-> +  # is the following:
-> +  #
-> +  # - build binutils with bootstrapTools
-> +  # - build gcc with bootstrapTools
-> +  # - build glibc with bootstrapTools + gcc from nixpkgs (embed libgcc_s.so.1)
-> +  # - build gcc with nixpkgs toolchain
+> I don't agree. There are a number of situations where programs are run in nearly empty paths (notably systemd units), so wrapping even basic tools is useful. Besides, makeWrapper now dedupes entries, iirc.
 
-> As the boostrapTools version is v9 it does not know those architectures
+systemd units have a default of coreutils, findutils, gnugrep, gnused, systemd for bin and sbin. Wrapping those tools is not required.
 
-You mean `boostrapTools` is on `gcc-8` and it might not be enough to generate the code for `-v3`? It depends. If `gcc-8` supports `-mavx2`, `-mmovbe` and friends that might be good enough. Worth checking by trying to build a simple program.
+> as a meta point, maintainers have the option to also replace bare program names with /nix/store paths, as is done for shared objects; generally this is a lot of work, and wrapping is just easier
 
-But generally yes, you need to make sure not to pass unsupported flags to `gcc`.
+That is not generally correct. For example for libraries it is general way easier to hardcode the store path to avoid having to wrap every program that links against the program.
 
-Another note: it should be fine to mix code from a default ISA implied by `gcc` and fresh `v3` set that adds extra instructions on top. No need to do anything beyond the bootstrap .
+> Instead of wrapping by adding each individual item to PATH, how about building an environment using `symlinkJoin` or similar and than add that instead? That's what I've been doing in general to avoid exactly the issue of PATH length limitations.
+
+Thats a really good idea. We should be able to migrate almost all makeBinPath to that.
+
+---
+
+You're code example has several problems which make it harder to work with NixOS. If we formalize this, it is the perfect time to do it right.
+
+- They ignore users PATH priority and tool choice. If I have another compatible implementation in my PATH already or use a wrapper then they are overwritten. If there is no need to overlay a binary such fallback paths should be always suffixed. We had this problem with xdg-utils already and suffix is in most cases the correct choice. 
+- it makes delivering security updates for programs harder because they will trigger more rebuilds for more packages. See the recent openssh removal from rustPlatforms inner workings.
+- it will make using overlays harder because they would cause more rebuilds which are not justified.
+	- maybe we can implement this in a way to avoid rebuilding packages completely.
+	- Maybe saving phases to the nix store could help but that's in the work for a long time and will probably not ready in the next months.
+- there might be infinite recursions
+- not every program works with wrapping and we are not there yet that the wrappers are completely hidden. Also we want to migrate to binary wrappers by default before starting with this.
+
+How about we expose the default path in top-level as some core package and advice people to install that on anything that is not a recent linux with gnu tools?
