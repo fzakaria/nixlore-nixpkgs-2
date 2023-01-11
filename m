@@ -1,45 +1,57 @@
-From: "santry" <santry@users.noreply.github.com>
+From: "Sean Santry" <sean@seansantry.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ruby: 2.7.6 -> 2.7.7, 3.0.4 -> 3.0.5, 3.1.2 -> 3.1.3
-Date: Wed, 11 Jan 2023 03:03:12 +0000
-Message-ID: <210145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ruby_2_7: 2.7.6 -> 2.7.7
+Date: Wed, 11 Jan 2023 03:03:13 +0000
+Message-ID: <210145.patch.5b59a24ba74f@nixpkgs.nixlore.dev>
+In-Reply-To: <210145@nixpkgs.nixlore.dev>
+References: <210145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210145/commits/5b59a24ba74faf9d8efd2254856c260dae5cc1b7
 X-GitHub-Login: santry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://www.ruby-lang.org/en/news/2022/11/24/ruby-2-7-7-released/
-https://www.ruby-lang.org/en/news/2022/11/24/ruby-3-0-5-released/
-https://www.ruby-lang.org/en/news/2022/11/24/ruby-3-1-3-released/
-
-This is an update to https://github.com/NixOS/nixpkgs/pull/202772, which @marsam closed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210145
-base-commit: b0644b461f97d4f7240b089074084c18f521f497
+ pkgs/development/interpreters/ruby/default.nix   |  4 ++--
+ pkgs/development/interpreters/ruby/patchsets.nix | 11 +++++------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 04ed31bbf3aa..7c73f7027b50 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -261,8 +261,8 @@ in {
+   mkRuby = generic;
+ 
+   ruby_2_7 = generic {
+-    version = rubyVersion "2" "7" "6" "";
+-    sha256 = "042xrdk7hsv4072bayz3f8ffqh61i8zlhvck10nfshllq063n877";
++    version = rubyVersion "2" "7" "7" "";
++    sha256 = "sha256-4QEn22kdf/NkAs/oj0GMjQJaPx7qkgRLFi3XLwuMe5A=";
+   };
+ 
+   ruby_3_0 = generic {
+diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
+index bdc4cf3690fe..569c04da5839 100644
+--- a/pkgs/development/interpreters/ruby/patchsets.nix
++++ b/pkgs/development/interpreters/ruby/patchsets.nix
+@@ -1,12 +1,11 @@
+ { patchSet, useRailsExpress, ops, patchLevel, fetchpatch }:
+ 
+ {
+-  "2.7.6" = ops useRailsExpress [
+-    "${patchSet}/patches/ruby/2.7/head/railsexpress/01-fix-with-openssl-dir-option.patch"
+-    "${patchSet}/patches/ruby/2.7/head/railsexpress/02-fix-broken-tests-caused-by-ad.patch"
+-    "${patchSet}/patches/ruby/2.7/head/railsexpress/03-improve-gc-stats.patch"
+-    "${patchSet}/patches/ruby/2.7/head/railsexpress/04-more-detailed-stacktrace.patch"
+-    "${patchSet}/patches/ruby/2.7/head/railsexpress/05-malloc-trim.patch"
++  "2.7.7" = ops useRailsExpress [
++    "${patchSet}/patches/ruby/2.7/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
++    "${patchSet}/patches/ruby/2.7/head/railsexpress/02-improve-gc-stats.patch"
++    "${patchSet}/patches/ruby/2.7/head/railsexpress/03-more-detailed-stacktrace.patch"
++    "${patchSet}/patches/ruby/2.7/head/railsexpress/04-malloc-trim.patch"
+   ];
+   "3.0.4" = ops useRailsExpress [
+     "${patchSet}/patches/ruby/3.0/head/railsexpress/01-fix-with-openssl-dir-option.patch"
