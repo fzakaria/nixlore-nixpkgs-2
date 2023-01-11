@@ -1,62 +1,60 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_068/100]_ocamlPackages.parany:_12.1.2_=E2=86=92_{12.2.2,?= =?utf-8?q?_13.0.1}?=
-Date: Wed, 11 Jan 2023 12:04:24 +0000
-Message-ID: <210192.patch.6c432c54d8c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] electron: add missing wayland runtimeDependency
+Date: Wed, 11 Jan 2023 12:04:25 +0000
+Message-ID: <210192.patch.fc7e46afbcd6@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/6c432c54d8c50edbd3af385aef5353d5bcab9b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/fc7e46afbcd640a8ec9300fea2b32a4ebf68ba2f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e2fcbcadd0e359baf5c3fdfc800dd362d2eb5ab)
----
- .../ocaml-modules/parany/default.nix          | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+when using --ozone-platform-hint=wayland it will dlopen this library.
 
-diff --git a/pkgs/development/ocaml-modules/parany/default.nix b/pkgs/development/ocaml-modules/parany/default.nix
-index 4f072391deb0..f5af16167955 100644
---- a/pkgs/development/ocaml-modules/parany/default.nix
-+++ b/pkgs/development/ocaml-modules/parany/default.nix
-@@ -1,20 +1,32 @@
--{ lib, buildDunePackage, fetchFromGitHub, ocamlnet, cpu }:
-+{ lib, buildDunePackage, fetchFromGitHub, ocaml, cpu, domainslib }:
-+
-+let params =
-+  if lib.versionAtLeast ocaml.version "5.00" then {
-+    version = "13.0.1";
-+    hash = "sha256-OYa0uLsDyzjmXZgWcYUxLhqco4Kp/icfDamNe3En5JQ=";
-+    propagatedBuildInputs = [ domainslib ];
-+  } else {
-+    version = "12.2.2";
-+    hash = "sha256-woZ4XJqqoRr/7mDurXYvTbSUUcLBEylzVYBQp1BAOqc=";
-+    propagatedBuildInputs = [ cpu ];
-+  }
-+; in
+Adding wayland to rpath does not increase the closure size since gtk3
+already should have wayland in its closure.
+
+This fixes element-desktop for example.
+
+(cherry picked from commit 3905ea888e9cc5f74c5f138709970d33ab4fe213)
+---
+ pkgs/development/tools/electron/default.nix | 1 +
+ pkgs/development/tools/electron/generic.nix | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index c197aa8b9ec5..5c0838fce73f 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -16,6 +16,7 @@
+ , libappindicator-gtk3
+ , libxshmfence
+ , libglvnd
++, wayland
+ }@args:
  
- buildDunePackage rec {
-   pname = "parany";
--  version = "12.1.2";
-+  inherit (params) version;
+ let
+diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
+index 8c64b86b43a1..76f2bc427590 100644
+--- a/pkgs/development/tools/electron/generic.nix
++++ b/pkgs/development/tools/electron/generic.nix
+@@ -16,6 +16,7 @@
+ , libappindicator-gtk3
+ , libxshmfence
+ , libglvnd
++, wayland
+ }:
  
--  useDune2 = true;
--  minimumOCamlVersion = "4.03.0";
-+  duneVersion = "3";
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchFromGitHub {
-     owner = "UnixJunkie";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "yOeJzb2Wr6jA4efI9/fuqDCl/Tza3zxT3YjAiJmhHHg=";
-+    inherit (params) hash;
+ version: hashes:
+@@ -64,7 +65,7 @@ let
    };
  
--  propagatedBuildInputs = [ ocamlnet cpu ];
-+  inherit (params) propagatedBuildInputs;
- 
-   meta = with lib; {
-     inherit (src.meta) homepage;
+   electronLibPath = with lib; makeLibraryPath (
+-    [ libuuid at-spi2-atk at-spi2-core libappindicator-gtk3 ]
++    [ libuuid at-spi2-atk at-spi2-core libappindicator-gtk3 wayland ]
+     ++ optionals (versionAtLeast version "9.0.0") [ libdrm mesa ]
+     ++ optionals (versionOlder version "10.0.0") [ libXScrnSaver ]
+     ++ optionals (versionAtLeast version "11.0.0") [ libxkbcommon ]
