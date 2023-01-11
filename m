@@ -1,27 +1,15 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: update recommended gzip settings
-Date: Wed, 11 Jan 2023 13:04:24 +0000
-Message-ID: <187994.rc1066967204@nixpkgs.nixlore.dev>
-In-Reply-To: <187994.rc1066933174@nixpkgs.nixlore.dev>
-References: <187994@nixpkgs.nixlore.dev> <187994.rc1066933174@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 13:08:10 +0000
+Message-ID: <187994.c1378724816@nixpkgs.nixlore.dev>
+In-Reply-To: <187994@nixpkgs.nixlore.dev>
+References: <187994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187994#discussion_r1066967204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187994#issuecomment-1378724816
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -189,20 +189,15 @@ let
-> [...]
-> -          image/svg+xml
-> -          text/css
-> -          text/javascript
-> -          text/plain
-> -          text/xml;
-> +        gzip_static on;
->          gzip_vary on;
-> +        gzip_disable "MSIE [1-6]\.";
-
-Ok, i will removed this parameter.
+Updated PR.
