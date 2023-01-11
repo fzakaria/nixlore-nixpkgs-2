@@ -1,18 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] networking/nftables: add .tables property and disable ruleset flushing by default
-Date: Wed, 11 Jan 2023 01:04:47 +0000
-Message-ID: <207758.c1378102452@nixpkgs.nixlore.dev>
-In-Reply-To: <207758@nixpkgs.nixlore.dev>
-References: <207758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuifimanager: init at 2.3.4
+Date: Wed, 11 Jan 2023 01:27:03 +0000
+Message-ID: <208023.rc1066493153@nixpkgs.nixlore.dev>
+In-Reply-To: <208023.rc1061756798@nixpkgs.nixlore.dev>
+References: <208023@nixpkgs.nixlore.dev> <208023.rc1061756798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758#issuecomment-1378102452
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023#discussion_r1066493153
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a couple of questions:
+> diff --git a/pkgs/development/python-modules/uni-curses/default.nix b/pkgs/development/python-modules/uni-curses/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  propagatedBuildInputs = [ x256 ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace './unicurses/__init__.py' \
+> +      --replace "find_library('ncursesw')" '"${ncurses}/lib/libncursesw.so.6"' \
+> +      --replace "find_library('panelw')" '"${ncurses}/lib/libpanelw.so.6"'
+> +  '';
+> +
 
-1. what is the usecase for `extraRules` and `extraDeletions` considering everything is manageable through `.tables` and thus handled automatically? Same thing for the `flushRulesets` option.
-2. I guess we need to flag all the various modules that currently manipulate the firewall but assume `iptables`.
+I believe unicurses does have tests, but tuifi does not.
