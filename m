@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/generators: add RFC42-style libconfig format
-Date: Tue, 10 Jan 2023 23:17:58 +0000
-Message-ID: <208747.rc1066436385@nixpkgs.nixlore.dev>
-In-Reply-To: <208747.rc1064207990@nixpkgs.nixlore.dev>
-References: <208747@nixpkgs.nixlore.dev> <208747.rc1064207990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Wed, 11 Jan 2023 00:05:44 +0000
+Message-ID: <208594.c1378058124@nixpkgs.nixlore.dev>
+In-Reply-To: <208594@nixpkgs.nixlore.dev>
+References: <208594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208747#discussion_r1066436385
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#issuecomment-1378058124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -402,6 +402,139 @@ rec {
-> [...]
-> +        else if isBool x then
-> +          bool ind x
-> +        else if isInt x then
-> +          num ind x
-> +        else if isFloat x then
-> +          num ind x
-> +        else if isString x then
-> +          if isNumber x then
+We wait until that is fixed :P
 
-That's not to say that a `formats.libconfig.mkOctal` wouldn't be nice to have.
+@ofborg eval
