@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix dcmkt build
-Date: Wed, 11 Jan 2023 19:30:33 +0000
-Message-ID: <206265.rc1067382061@nixpkgs.nixlore.dev>
-In-Reply-To: <206265.patch.5d2936b3da2d@nixpkgs.nixlore.dev>
-References: <206265@nixpkgs.nixlore.dev> <206265.patch.5d2936b3da2d@nixpkgs.nixlore.dev>
+Date: Wed, 11 Jan 2023 20:53:20 +0000
+Message-ID: <206265.rc1067447291@nixpkgs.nixlore.dev>
+In-Reply-To: <206265.rc1067382061@nixpkgs.nixlore.dev>
+References: <206265@nixpkgs.nixlore.dev> <206265.rc1067382061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206265#discussion_r1067382061
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206265#discussion_r1067447291
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +- libdir="${prefix}/@CMAKE_INSTALL_LIBDIR@"
 > ++ libdir=@CMAKE_INSTALL_FULL_LIBDIR@"
 
-The upstream PR has two hunks (https://github.com/DCMTK/dcmtk/pull/75/files), does this really work when only having one hunk?
+this PR as is seems to work, perhaps the other hunk is specific to non-nix builds
