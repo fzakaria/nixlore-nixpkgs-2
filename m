@@ -1,17 +1,27 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 389-ds-base: 2.3.0 -> 2.3.1
-Date: Wed, 11 Jan 2023 15:36:27 +0000
-Message-ID: <210167.c1378969009@nixpkgs.nixlore.dev>
-In-Reply-To: <210167@nixpkgs.nixlore.dev>
-References: <210167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsMusl.wxGTK32: fix build for musl (dynamic)
+Date: Wed, 11 Jan 2023 15:37:11 +0000
+Message-ID: <210213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210167#issuecomment-1378969009
-X-GitHub-Login: the-argus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210213
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to update the cargodeps hash lol
+pkgsMusl.wxGTK32: fix building musl dynamic
+* Fixes: Erlang / Elixir and it's downstream projects for Musl dynamic.
+* Note: Won't fix static, because `wxGTK32` depends on `elfutils`, which is broken for static:
+    - Errors as:
+      - checking for __thread support... no
+        configure: error: __thread support required
+    - But elfutils upstream on IRC, informed that:
+      - "ebl modules being dlopened, is no longer true, they are build into libdw these days. [static] might just work."
+    - As it's an unrelated problem a new PR can be opened for fixing `elfutils` & static.
 
-``sha256-C7HFv6tTBXoi0a1yEQeGjcKjruvBrm/kiu5zgUUTse0=`` is the correct one for this new version. After you do that, everything should work, the build succeeded when I changed that on my end. I have no clue why updating the version number didn't change the hash of ``src`` though?
+Feel free to review/merge this PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210213
+base-commit: 6c8644fc37b6e141cbfa6c7dc8d98846c4ff0c2e
