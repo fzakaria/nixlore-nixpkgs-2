@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission leaks memory
-Date: Wed, 11 Jan 2023 06:38:27 +0000
-Message-ID: <207047.c1378301812@nixpkgs.nixlore.dev>
-In-Reply-To: <207047@nixpkgs.nixlore.dev>
-References: <207047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_6.0: 6.0.403 -> 6.0.405
+Date: Wed, 11 Jan 2023 06:55:50 +0000
+Message-ID: <206767.r1243369191@nixpkgs.nixlore.dev>
+In-Reply-To: <206767@nixpkgs.nixlore.dev>
+References: <206767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207047#issuecomment-1378301812
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206767#pullrequestreview-1243369191
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uh, that's a surprise to me. We've been using "3.00" version in nixpkgs for years (in stable 20.09 already).
+Approved.
 
-You're right, I implicitly assumed it was a new update but it isn't: the trouble started with NixOS 22.11.
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
