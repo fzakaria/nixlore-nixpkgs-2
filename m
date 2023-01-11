@@ -1,43 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.gcal-sync: 4.1.1 -> 4.1.2
-Date: Wed, 11 Jan 2023 03:10:25 +0000
-Message-ID: <210147.patch.8ccc44260538@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pyopenuv: 2022.10.0 -> 2023.01.0
+Date: Wed, 11 Jan 2023 03:10:26 +0000
+Message-ID: <210147.patch.2f2a2a708509@nixpkgs.nixlore.dev>
 In-Reply-To: <210147@nixpkgs.nixlore.dev>
 References: <210147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210147/commits/8ccc44260538f9ae98506ff864869dee0f832006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210147/commits/2f2a2a708509f666a35cc1115adacb287f3cf153
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/gcal_sync/compare/refs/tags/4.1.1...4.1.2
-
-Changelog: https://github.com/allenporter/gcal_sync/releases/tag/4.1.2
+Diff: https://github.com/bachya/pyopenuv/compare/refs/tags/2022.10.0...2023.01.0
 ---
- pkgs/development/python-modules/gcal-sync/default.nix | 4 ++--
+ pkgs/development/python-modules/pyopenuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
-index 036e62348fc8..c1f15d6953ad 100644
---- a/pkgs/development/python-modules/gcal-sync/default.nix
-+++ b/pkgs/development/python-modules/gcal-sync/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pyopenuv/default.nix b/pkgs/development/python-modules/pyopenuv/default.nix
+index 8de86af1fbc8..d841db17d2b6 100644
+--- a/pkgs/development/python-modules/pyopenuv/default.nix
++++ b/pkgs/development/python-modules/pyopenuv/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "gcal-sync";
--  version = "4.1.1";
-+  version = "4.1.2";
-   format = "setuptools";
+   pname = "pyopenuv";
+-  version = "2022.10.0";
++  version = "2023.01.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "gcal_sync";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "bachya";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-gRIioR0TrvxTEd572AEuWlamlEaNOoOcXNten5AAAkA=";
-+    hash = "sha256-xUU+Bbc0NJBdGXNne/b8kClPNR3REAPiOTAzTDbdU+Q=";
+-    hash = "sha256-g89UV3rQc6WP6xU4x07Vdgp6plTH1BVdwxmjE2ocnp4=";
++    hash = "sha256-qPLfah35E0vX2tQhGw4wTSMyE4nIyWMDIaKlJePVSd4=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
