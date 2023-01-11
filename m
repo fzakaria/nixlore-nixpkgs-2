@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 11 Jan 2023 18:30:41 +0000
-Message-ID: <209870.c1379315382@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
+Date: Wed, 11 Jan 2023 19:48:10 +0000
+Message-ID: <209733.rc1067395752@nixpkgs.nixlore.dev>
+In-Reply-To: <209733.rc1066456713@nixpkgs.nixlore.dev>
+References: <209733@nixpkgs.nixlore.dev> <209733.rc1066456713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1379315382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1067395752
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was testing with `nix build gcc`, which works, but `nix build stdenv` fails with a reference to the bootstrap-files.  Just a moment...
+> diff --git a/nixos/modules/programs/qdmr.nix b/nixos/modules/programs/qdmr.nix
+> @@ -0,0 +1,29 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
 
-Edit: when I removed the hack that links the final `gcc` against a special static build of `lib{mpfr,mpc,gmp,isl}`, it wound up using versions of those libraries built by the *bootstrapTools compiler*, which uses the bootstrapTools' `libstdc++`.  The fix is to build those with the first build of `nixpkgs-gcc`.  I'm testing that now.
-
-Edit: fixed at baa0bde831cddc0504f3c55f28a4640300779a26.
+Is [this](https://github.com/NixOS/nixpkgs/compare/7971374641bd1a2ab2848b17263cbfa719b99613..c049bb77a227ea7593640e36f557a1fee318eec5) better now?
