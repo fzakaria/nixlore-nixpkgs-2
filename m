@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: don't use deprecated alias
-Date: Wed, 11 Jan 2023 09:38:10 +0000
-Message-ID: <210168.c1378475281@nixpkgs.nixlore.dev>
-In-Reply-To: <210168@nixpkgs.nixlore.dev>
-References: <210168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-utils: 0.14.1 -> 0.15.0
+Date: Wed, 11 Jan 2023 09:47:25 +0000
+Message-ID: <210171.c1378486318@nixpkgs.nixlore.dev>
+In-Reply-To: <210171@nixpkgs.nixlore.dev>
+References: <210171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210168#issuecomment-1378475281
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210171#issuecomment-1378486318
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :)
+Mh, aarch64-* is failing? In the last update this didn't seem to be the case. https://github.com/NixOS/nixpkgs/pull/200346/checks?check_run_id=9381202978
