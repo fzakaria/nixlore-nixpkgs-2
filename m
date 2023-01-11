@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python310Packages.statmake: 0.5.1 -> 0.6.0
-Date: Wed, 11 Jan 2023 12:03:48 +0000
-Message-ID: <210192.patch.cb8823aedad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] rubyPackages.rails-html-sanitizer: 1.4.3 -> 1.4.4
+Date: Wed, 11 Jan 2023 12:03:49 +0000
+Message-ID: <210192.patch.baeb8f89f72c@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/cb8823aedad1851fc57e06ba06a75819e807c749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/baeb8f89f72c5f9420b2496c7a5b69702275d280
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b06eba978ee1445345e47a5a46a391069b63cb09)
+Fixes CVE-2022-23517, CVE-2022-23518, CVE-2022-23519 and CVE-2022-23520.
+
+https://github.com/rails/rails-html-sanitizer/releases/tag/v1.4.4
+(cherry picked from commit c8980dbb3edf5312e932f0c1a2d54c001cc364f6)
 ---
- pkgs/development/python-modules/statmake/default.nix | 4 ++--
+ pkgs/top-level/ruby-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/statmake/default.nix b/pkgs/development/python-modules/statmake/default.nix
-index b603011320f3..4d4874034d23 100644
---- a/pkgs/development/python-modules/statmake/default.nix
-+++ b/pkgs/development/python-modules/statmake/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "statmake";
--  version = "0.5.1";
-+  version = "0.6.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "daltonmaag";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-BpxjAr65ZQEJ0PSUIPtS78UvJbMG91qkV8py2K/+W2E=";
-+    hash = "sha256-3BZ71JVvj7GCojM8ycu160viPj8BLJ1SiW86Df2fzsw=";
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index d702c04dac15..2b5d1349d177 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -2442,10 +2442,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1mj0b7ay10a2fgwj70kjw7mlyrp7a5la8lx8zmwhy40bkansdfrf";
++      sha256 = "sha256-iV0Mh6K2YjiR6FwdUHx/FqzaTnfZRpL1N981unE5i9U=";
+       type = "gem";
+     };
+-    version = "1.4.3";
++    version = "1.4.4";
    };
- 
-   nativeBuildInputs = [
+   rainbow = {
+     groups = ["default"];
