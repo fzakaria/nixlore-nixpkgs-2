@@ -1,41 +1,69 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.wheel: 0.37.1 -> 0.38.4
-Date: Wed, 11 Jan 2023 00:12:35 +0000
-Message-ID: <210131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.wheel: 0.37.1 -> 0.38.4
+Date: Wed, 11 Jan 2023 00:12:36 +0000
+Message-ID: <210131.patch.cc69ffa15cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <210131@nixpkgs.nixlore.dev>
+References: <210131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210131/commits/cc69ffa15cc79114f3ca56323a80044b29ec272a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/wheel/blob/main/docs/news.rst
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210131
-base-commit: 8240bc77e8987acef800ffb4f7efda92710d4a6c
+ .../0001-tests-Rename-a-a-o-_-.py-_-.py.patch     | 15 ++++++---------
+ pkgs/development/python-modules/wheel/default.nix |  4 ++--
+ 2 files changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch b/pkgs/development/python-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch
+index 93db54b0c6e6..8e70f0069d65 100644
+--- a/pkgs/development/python-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch
++++ b/pkgs/development/python-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch
+@@ -20,18 +20,15 @@ name that has the same encoding in each normal form.
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/tests/test_bdist_wheel.py b/tests/test_bdist_wheel.py
+-index 651c034..9b94ac8 100644
++index 5a6db16..42cf121 100644
+ --- a/tests/test_bdist_wheel.py
+ +++ b/tests/test_bdist_wheel.py
+-@@ -58,7 +58,7 @@ def test_unicode_record(wheel_paths):
++@@ -69,7 +69,7 @@ def test_unicode_record(wheel_paths):
+      with ZipFile(path) as zf:
+-         record = zf.read('unicode.dist-0.1.dist-info/RECORD')
++         record = zf.read("unicode.dist-0.1.dist-info/RECORD")
+  
+--    assert u'åäö_日本語.py'.encode('utf-8') in record
+-+    assert u'æɐø_日本價.py'.encode('utf-8') in record
++-    assert "åäö_日本語.py".encode() in record
+++    assert "æɐø_日本價.py".encode() in record
+  
+  
+- def test_licenses_default(dummy_dist, monkeypatch, tmpdir):
+--- 
+-2.17.2 (Apple Git-113)
+-
++ UTF8_PKG_INFO = """\
+diff --git a/pkgs/development/python-modules/wheel/default.nix b/pkgs/development/python-modules/wheel/default.nix
+index 8735a37b21ff..3be508a0ec59 100644
+--- a/pkgs/development/python-modules/wheel/default.nix
++++ b/pkgs/development/python-modules/wheel/default.nix
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "wheel";
+-  version = "0.37.1";
++  version = "0.38.4";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-JlTmUPY3yo/uROyd3nW1dJa23zbLhgQTwcmqZkPOrHs=";
++    hash = "sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=";
+     name = "${pname}-${version}-source";
+     postFetch = ''
+       cd $out
