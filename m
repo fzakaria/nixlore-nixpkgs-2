@@ -1,15 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jparris" <jparris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.5.5 -> 0.5.7
-Date: Wed, 11 Jan 2023 16:42:40 +0000
-Message-ID: <210204.merged.1673455360@nixpkgs.nixlore.dev>
-In-Reply-To: <210204@nixpkgs.nixlore.dev>
-References: <210204@nixpkgs.nixlore.dev>
+Subject: SuperNote Tool
+Date: Wed, 11 Jan 2023 16:51:36 +0000
+Message-ID: <210229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210204
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210229
+X-GitHub-Login: jparris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a33466f87ece61963b6d71c2fa1c8c51f35f23ad.
+**Project description**
+SuperNote-tool is an unofficial python tool for [Ratta Supernote](https://supernote.com/). It allows converting a Supernote's *.note file into PNG, SVGs, and PDFs.
+
+**Metadata**
+* homepage URL: https://github.com/jya-dev/supernote-tool
+* source URL: https://github.com/jya-dev/supernote-tool
+* license:  Apache-2.0 
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210229
