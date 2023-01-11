@@ -1,19 +1,19 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marvin: 22.13.0 -> 23.4.0
-Date: Sun, 08 Jan 2023 10:38:31 +0000
-Message-ID: <192219.r1239762299@nixpkgs.nixlore.dev>
-In-Reply-To: <192219@nixpkgs.nixlore.dev>
-References: <192219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt-6/modules/qtbase: add systemdSupport parameter
+Date: Wed, 11 Jan 2023 23:05:50 +0000
+Message-ID: <192057.c1379595046@nixpkgs.nixlore.dev>
+In-Reply-To: <192057@nixpkgs.nixlore.dev>
+References: <192057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192219#pullrequestreview-1239762299
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192057#issuecomment-1379595046
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Notice that udev is also systemd under the hood, better check if that matters.
+> 
+> Ah yes, I keep forgetting about that. Such a footgun. Why can't we just call `udev` `udev` anymore...
 
-Approved.
-
-Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
+because udev was merged in to systemd in 2012
