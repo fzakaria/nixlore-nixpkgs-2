@@ -1,19 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: add enableCopyLibGccHack
-Date: Wed, 11 Jan 2023 18:40:13 +0000
-Message-ID: <210112.c1379325866@nixpkgs.nixlore.dev>
-In-Reply-To: <210112@nixpkgs.nixlore.dev>
-References: <210112@nixpkgs.nixlore.dev>
+Subject: openjdk, jdk, jre, java missing cacert
+Date: Wed, 11 Jan 2023 18:59:14 +0000
+Message-ID: <210241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210112#issuecomment-1379325866
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210241
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the plan to turn this flag off?
+### Describe the bug
+Only `jdk8`/`jre8` use `cacert` from nixpkgs. 
+Just asking why this "future" was removed?
+It would be nice just to overlay `cacert` and java will use my "new" certs, now it is a bit complicated. 
 
-This PR turns off `enableCopyLibGccHack` when you turn on `gcc.enableExternalBootstrap`:
+Removed at: https://github.com/NixOS/nixpkgs/commit/5a53b98248d76ad2ec5a6457f208af8890e308f6
 
-- https://github.com/NixOS/nixpkgs/pull/209870
+### Notify maintainers
+@NeQuissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210241
