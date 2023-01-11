@@ -1,42 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] kodi: 19.4 -> 19.5
-Date: Wed, 11 Jan 2023 12:03:26 +0000
-Message-ID: <210192.patch.6a186d4d06fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] Merge pull request #208104 from NixOS/backport-205005-to-release-22.11
+Date: Wed, 11 Jan 2023 12:03:27 +0000
+Message-ID: <210192.patch.addda756ff8d@nixpkgs.nixlore.dev>
 In-Reply-To: <210192@nixpkgs.nixlore.dev>
 References: <210192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/6a186d4d06fd95419e27d1a5b5c1da60e1ea92ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210192/commits/addda756ff8d1981f424314a19aeb9b7db2def9c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b3b95355a65ecc81cb6b46aab82ede4dd4a4af8)
----
- pkgs/applications/video/kodi/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index 6eadd06af0fb..be3ac631416f 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -38,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
- assert gbmSupport || waylandSupport || x11Support;
- 
- let
--  kodiReleaseDate = "20220303";
--  kodiVersion = "19.4";
-+  kodiReleaseDate = "20221204";
-+  kodiVersion = "19.5";
-   rel = "Matrix";
- 
-   kodi_src = fetchFromGitHub {
-     owner  = "xbmc";
-     repo   = "xbmc";
-     rev    = "${kodiVersion}-${rel}";
--    sha256 = "sha256-XDtmY3KthiD91kvueQRSamBcdM7fBpRntmZX6KRsCzE=";
-+    sha256 = "sha256-vprhEPxYpY3/AsUgvPNnhBlh0Dl73ekALAblHaUKzd0=";
-   };
- 
-   ffmpeg = stdenv.mkDerivation rec {
+[nixlore: commit addda756ff8d1981f424314a19aeb9b7db2def9c is a merge and has no patch of its own.]
