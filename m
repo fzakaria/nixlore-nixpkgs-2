@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
-Date: Wed, 11 Jan 2023 00:05:44 +0000
-Message-ID: <208594.c1378058124@nixpkgs.nixlore.dev>
-In-Reply-To: <208594@nixpkgs.nixlore.dev>
-References: <208594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: convert NIX_CFLAGS_COMPILE to a list
+Date: Wed, 11 Jan 2023 00:55:38 +0000
+Message-ID: <208704.c1378095069@nixpkgs.nixlore.dev>
+In-Reply-To: <208704@nixpkgs.nixlore.dev>
+References: <208704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#issuecomment-1378058124
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208704#issuecomment-1378095069
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We wait until that is fixed :P
-
-@ofborg eval
+See #210137 for said update
