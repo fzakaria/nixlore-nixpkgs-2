@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 11 Jan 2023 07:42:23 +0000
-Message-ID: <209870.c1378349314@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages_8_13.smtcoq: fix build by using older make
+Date: Wed, 11 Jan 2023 07:43:14 +0000
+Message-ID: <210013.merged.1673422994@nixpkgs.nixlore.dev>
+In-Reply-To: <210013@nixpkgs.nixlore.dev>
+References: <210013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1378349314
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210013
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bootstraps correctly on `powerpc64le` and `x86_64` at ~9c7e9ef256714455914180c0bcb434e014e5b75a~ baa0bde831cddc0504f3c55f28a4640300779a26.  `aarch64` is up next.
+Merged into master as 290df59e84517eae482a0c6b2dc47f44f82f3f3a.
