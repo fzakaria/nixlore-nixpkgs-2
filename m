@@ -1,17 +1,17 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [rose-pine-gtk] unstable-2021-02-22 -> unstable-2022-09-01 (new variants)
-Date: Wed, 11 Jan 2023 17:28:36 +0000
-Message-ID: <208903.c1379237265@nixpkgs.nixlore.dev>
-In-Reply-To: <208903@nixpkgs.nixlore.dev>
-References: <208903@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: lookatme
+Date: Wed, 11 Jan 2023 20:48:49 +0000
+Message-ID: <208969.c1379467002@nixpkgs.nixlore.dev>
+In-Reply-To: <208969@nixpkgs.nixlore.dev>
+References: <208969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208903#issuecomment-1379237265
-X-GitHub-Login: the-argus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208969#issuecomment-1379467002
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens if you do everything in one package, then users have to inspect the files in their /run/current-system/sw/share/themes in order to figure out what GTK theme name to use. In this case I've named everything ``rose-pine``.
+PR is here: https://github.com/NixOS/nixpkgs/pull/209302
 
-Also, users might not know that the dawn and moon variants are available. I think its nice to do ``nix search nixpkgs gtk theme`` and to see everything that's available to you that way.
+@d0c-s4vage: Apparently there's an issue with Python <3.10: https://github.com/NixOS/nixpkgs/pull/209302#issuecomment-1374027225
