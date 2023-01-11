@@ -1,110 +1,39 @@
-From: "Candy Cloud" <candyc1oud@outlook.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-premium: init at 2022.11.25
-Date: Wed, 11 Jan 2023 12:20:21 +0000
-Message-ID: <210195.patch.d477e6cc2482@nixpkgs.nixlore.dev>
-In-Reply-To: <210195@nixpkgs.nixlore.dev>
-References: <210195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django-scim2: fix use of deprecated aliases
+Date: Wed, 11 Jan 2023 12:24:29 +0000
+Message-ID: <210196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210195/commits/d477e6cc24828015a6749501e8e2e9f4672f727d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210196
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/clash-premium/default.nix      | 71 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/tools/networking/clash-premium/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/clash-premium/default.nix b/pkgs/tools/networking/clash-premium/default.nix
-new file mode 100644
-index 000000000000..997b179b832e
---- /dev/null
-+++ b/pkgs/tools/networking/clash-premium/default.nix
-@@ -0,0 +1,71 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, gzip
-+, writeShellScript
-+, curl
-+, jq
-+, common-updater-scripts
-+, coreutils
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "clash-premium";
-+  version = "2022.11.25";
-+
-+  src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-+
-+  unpackPhase = ''
-+    ${gzip}/bin/gzip -dc $src > clash
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm 755 clash $out/bin/clash-premium
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    sources = {
-+      "aarch64-darwin" = fetchurl {
-+        url = "https://github.com/Dreamacro/clash/releases/download/premium/clash-darwin-arm64-${version}.gz";
-+        sha256 = "gQb6l4H8ZjroAC7TEAm2LTWsnCS7CEXmitVOgso55Qk=";
-+      };
-+      "aarch64-linux" = fetchurl {
-+        url = "https://github.com/Dreamacro/clash/releases/download/premium/clash-linux-arm64-${version}.gz";
-+        sha256 = "rLHyBKHiJ2sh3u1enMbCnuj9cvrblsG+6b+ItKaM8FU=";
-+      };
-+      "x86_64-darwin" = fetchurl {
-+        url = "https://github.com/Dreamacro/clash/releases/download/premium/clash-darwin-amd64-${version}.gz";
-+        sha256 = "aXs3/sJAfZDEpOnXY6RfMs6EHyNbUYOx7ZQJ4ONDMCM=";
-+      };
-+      "x86_64-linux" = fetchurl {
-+        url = "https://github.com/Dreamacro/clash/releases/download/premium/clash-linux-amd64-${version}.gz";
-+        sha256 = "1s4K+rjlwWqXrCE2L8QveFL8CTgvGMYzniuZMgY1+eE=";
-+      };
-+    };
-+    updateScript = writeShellScript "update-clash-premium" ''
-+      set -o errexit
-+      export PATH="${lib.makeBinPath [ curl jq common-updater-scripts coreutils ]}"
-+      TITLE=$(curl "https://api.github.com/repos/Dreamacro/clash/releases/26312156" | jq -r .name)
-+      NEW_VERSION=$(echo $TITLE | cut -b 9-18)
-+      if [[ "${version}" = "$NEW_VERSION" ]]; then
-+          echo "The new version same as the old version."
-+          exit 0
-+      fi
-+      for platform in ${lib.escapeShellArgs meta.platforms}; do
-+        update-source-version "clash-premium" "0" "${lib.fakeSha256}" --source-key="sources.$platform"
-+        update-source-version "clash-premium" "$NEW_VERSION" --source-key="sources.$platform"
-+      done
-+    '';
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Dreamacro/clash/releases/tag/premium";
-+    description = "Close-sourced pre-built Clash binary with TUN support";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ candyc1oud ];
-+    platforms = builtins.attrNames passthru.sources;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5971d6bbb3ae..57d64fd7266e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3873,6 +3873,8 @@ with pkgs;
- 
-   clash-geoip = callPackage ../data/misc/clash-geoip { };
- 
-+  clash-premium = callPackage ../tools/networking/clash-premium { };
-+
-   clevercsv = with python3Packages; toPythonApplication clevercsv;
- 
-   clevis = callPackage ../tools/security/clevis {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210196
+base-commit: 294ba76d44abc92f549a712a388e9669a2abecdf
