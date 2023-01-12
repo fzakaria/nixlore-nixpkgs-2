@@ -1,17 +1,149 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.14.0 -> 0.15.0
-Date: Thu, 12 Jan 2023 22:46:31 +0000
-Message-ID: <210437.r1246688980@nixpkgs.nixlore.dev>
-In-Reply-To: <210437@nixpkgs.nixlore.dev>
-References: <210437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] graphicsmagick: 1.3.38 -> 1.3.39
+Date: Thu, 12 Jan 2023 22:48:15 +0000
+Message-ID: <210432.c1381078499@nixpkgs.nixlore.dev>
+In-Reply-To: <210432@nixpkgs.nixlore.dev>
+References: <210432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210437#pullrequestreview-1246688980
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210432#issuecomment-1381078499
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 210432` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NobbZ <NobbZ@users.noreply.github.com>
+  5 packages marked as broken and skipped:
+
+- gmic_krita_qt
+- octavePackages.fem-fenics
+- octavePackages.octproj
+- octavePackages.vibes
+- octavePackages.vrml
+
+  10 packages failed to build:
+
+- octavePackages.communications
+- octavePackages.geometry
+- octavePackages.image
+- octavePackages.mapping
+- octavePackages.sparsersb
+- openems
+- python310Packages.python-csxcad
+- python310Packages.python-openems
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+
+  110 packages built:
+
+- auto-multiple-choice
+- aws-workspaces
+- darktable
+- dosbox
+- fastlane
+- fileshelter
+- galaxy-buds-client
+- gama
+- gimp-with-plugins
+- gimpPlugins.gmic
+- gitlab
+- gitlab-ee
+- glsurf
+- gmic
+- gmic-qt
+- gmic-qt-krita
+- gnudatalanguage
+- graphicsmagick
+- graphicsmagick-imagemagick-compat
+- graphicsmagick_q16
+- herwig
+- keen4
+- librsb
+- megapixels
+- minc_widgets
+- obsidian
+- octave
+- octaveFull
+- octavePackages.arduino
+- octavePackages.audio
+- octavePackages.bim
+- octavePackages.bsltl
+- octavePackages.cgi
+- octavePackages.control
+- octavePackages.data-smoothing
+- octavePackages.database
+- octavePackages.dataframe
+- octavePackages.dicom
+- octavePackages.divand
+- octavePackages.doctest
+- octavePackages.econometrics
+- octavePackages.financial
+- octavePackages.fits
+- octavePackages.fpl
+- octavePackages.fuzzy-logic-toolkit
+- octavePackages.ga
+- octavePackages.general
+- octavePackages.generate_html
+- octavePackages.gsl
+- octavePackages.image-acquisition
+- octavePackages.instrument-control
+- octavePackages.interval
+- octavePackages.io
+- octavePackages.level-set
+- octavePackages.linear-algebra
+- octavePackages.lssa
+- octavePackages.ltfat
+- octavePackages.matgeom
+- octavePackages.miscellaneous
+- octavePackages.msh
+- octavePackages.mvn
+- octavePackages.nan
+- octavePackages.ncarray
+- octavePackages.netcdf
+- octavePackages.nurbs
+- octavePackages.ocl
+- octavePackages.octclip
+- octavePackages.optics
+- octavePackages.optim
+- octavePackages.optiminterp
+- octavePackages.parallel
+- octavePackages.quaternion
+- octavePackages.queueing
+- octavePackages.signal
+- octavePackages.sockets
+- octavePackages.splines
+- octavePackages.statistics
+- octavePackages.stk
+- octavePackages.strings
+- octavePackages.struct
+- octavePackages.symbolic
+- octavePackages.tisean
+- octavePackages.tsa
+- octavePackages.video
+- octavePackages.windows
+- octavePackages.zeromq
+- offpunk
+- open-watcom-v2
+- open-watcom-v2-unwrapped
+- pdf2djvu
+- photoflare
+- photoprism
+- photoqt
+- rivet (python310Packages.rivet)
+- python39Packages.rivet
+- redmine
+- rubyPackages.jekyll-favicon
+- rubyPackages.mini_magick
+- rubyPackages_3_0.jekyll-favicon
+- rubyPackages_3_0.mini_magick
+- rubyPackages_3_1.jekyll-favicon
+- rubyPackages_3_1.mini_magick
+- scarab
+- sherpa
+- thepeg
+- timg
+- vdrPlugins.text2skin
+- wt
+- wt3
+- xcode-install
