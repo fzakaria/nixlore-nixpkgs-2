@@ -1,36 +1,38 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.hidapi: 0.12.0.post2 -> 0.13.1
-Date: Thu, 12 Jan 2023 12:53:27 +0000
-Message-ID: <210349.patch.ad068a815c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <210349@nixpkgs.nixlore.dev>
-References: <210349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kappanhang: restrict platforms to linux-only
+Date: Thu, 12 Jan 2023 13:08:58 +0000
+Message-ID: <210350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210349/commits/ad068a815c9be0458b0364642667c3327fd4cd89
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210350
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hidapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+According to the README:
 
-diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
-index 977d94e8a20c..bbbcdfb5267d 100644
---- a/pkgs/development/python-modules/hidapi/default.nix
-+++ b/pkgs/development/python-modules/hidapi/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "hidapi";
--  version = "0.12.0.post2";
-+  version = "0.13.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "8ebb2117be8b27af5c780936030148e1971b6b7fda06e0581ff0bfb15e94ed76";
-+    sha256 = "99b18b28ec414ef9b604ddaed08182e486a400486f31ca56f61d537eed1d17cf";
-   };
- 
-   nativeBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
+kappanhang currently only supports Linux, but support for other platforms can be easily added if anyone is interested and has the skills (volunteers needed, as I'm only developing the Linux version).
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210350
+base-commit: 92f9580a4c369b4b51a7b6a5e77da43720134c9f
