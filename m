@@ -1,65 +1,42 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lens: 5.5.3 -> 6.3.0
-Date: Thu, 12 Jan 2023 17:32:30 +0000
-Message-ID: <210396.patch.39d228cf6b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <210396@nixpkgs.nixlore.dev>
-References: <210396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
+Date: Thu, 12 Jan 2023 17:35:14 +0000
+Message-ID: <210397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210396/commits/39d228cf6b8e6961dd97050a9fbebe8ff09893d5
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210397
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/lens/default.nix           | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/lens/default.nix b/pkgs/applications/networking/cluster/lens/default.nix
-index ef70e2832800..cd75bad0a0f3 100644
---- a/pkgs/applications/networking/cluster/lens/default.nix
-+++ b/pkgs/applications/networking/cluster/lens/default.nix
-@@ -1,14 +1,14 @@
--{ lib, fetchurl, appimageTools, wrapGAppsHook }:
-+{ lib, fetchurl, appimageTools, wrapGAppsHook, makeWrapper }:
- 
- let
-   pname = "lens";
--  version = "5.5.3";
--  build = "${version}-latest.20220602.2";
-+  version = "6.3.0";
-+  build = "2022.12.221341-latest";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://api.k8slens.dev/binaries/Lens-${build}.x86_64.AppImage";
--    sha256 = "sha256-lwiwyXoO+7KgDnQ2Ly0QK0oEVHR73nsMZMGOd2j48dg=";
-+    sha256 = "sha256-IJkm2Woz362jydFph9ek+5Jh2jtDH8kKvWoLQhTZPvc=";
-     name = "${pname}.AppImage";
-   };
- 
-@@ -23,11 +23,12 @@ appimageTools.wrapType2 {
-   extraInstallCommands =
-     ''
-       mv $out/bin/${name} $out/bin/${pname}
--
-+      source "${makeWrapper}/nix-support/setup-hook"
-+      wrapProgram $out/bin/${pname} \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-       install -m 444 -D ${appimageContents}/lens.desktop $out/share/applications/${pname}.desktop
-       install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/lens.png \
-          $out/share/icons/hicolor/512x512/apps/${pname}.png
--
-       substituteInPlace $out/share/applications/${pname}.desktop \
-         --replace 'Icon=lens' 'Icon=${pname}' \
-         --replace 'Exec=AppRun' 'Exec=${pname}'
-@@ -37,7 +38,7 @@ appimageTools.wrapType2 {
-     description = "The Kubernetes IDE";
-     homepage = "https://k8slens.dev/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ dbirks ];
-+    maintainers = with maintainers; [ dbirks RossComputerGuy ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+Rebased version of #206005 which applies cleanly to master.
+@RaitoBezarius @SuperSandro2000
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210397
+base-commit: e22f213ae1b81b9635e32c27f032e246f276f2d8
