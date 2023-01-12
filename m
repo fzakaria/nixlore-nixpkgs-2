@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.2.0 -> 0.2.1
-Date: Thu, 12 Jan 2023 20:38:17 +0000
-Message-ID: <209772.c1380969007@nixpkgs.nixlore.dev>
-In-Reply-To: <209772@nixpkgs.nixlore.dev>
-References: <209772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] megam: add darwin support
+Date: Thu, 12 Jan 2023 20:42:28 +0000
+Message-ID: <209898.rc1068634786@nixpkgs.nixlore.dev>
+In-Reply-To: <209898.rc1067671456@nixpkgs.nixlore.dev>
+References: <209898@nixpkgs.nixlore.dev> <209898.rc1067671456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209772#issuecomment-1380969007
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209898#discussion_r1068634786
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/science/misc/megam/default.nix b/pkgs/applications/science/misc/megam/default.nix
+> @@ -12,11 +12,17 @@ stdenv.mkDerivation {
+> [...]
+>  
+> -  makeFlags = [ "CAML_INCLUDES=${ocaml}/lib/ocaml/caml" ];
+> +  buildInputs = [ ncurses ];
+> +
+> +  makeFlags = [
+> +    "CAML_INCLUDES=${ocaml}/lib/ocaml/caml"
+> +    "WITHBIGARRAY=bigarray.cma"
+> +    "WITHUNIX=unix.cma"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1692
+No it is fine. My comment was only for the removed line.
