@@ -1,31 +1,54 @@
-From: "Michael Lohmann" <michael.lohmann@bevuta.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos-version: print error for missing revision to stderr
-Date: Thu, 12 Jan 2023 12:30:31 +0000
-Message-ID: <210346.patch.3b5456608a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] dynamips: 0.2.22 -> 0.2.23
+Date: Thu, 12 Jan 2023 12:30:32 +0000
+Message-ID: <210346.patch.7a5b362ea109@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/3b5456608a680a0cf7e488c7ddd250b6fef3eac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/7a5b362ea10978a00dde812922388db2956dcb09
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/tools/nixos-version.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/emulators/dynamips/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
-index 8727cd2f876f..39e34a3718cb 100644
---- a/nixos/modules/installer/tools/nixos-version.sh
-+++ b/nixos/modules/installer/tools/nixos-version.sh
-@@ -8,7 +8,7 @@ case "$1" in
-     ;;
-   --hash|--revision)
-     if ! [[ @revision@ =~ ^[0-9a-f]+$ ]]; then
--      echo "$0: Nixpkgs commit hash is unknown"
-+      echo "$0: Nixpkgs commit hash is unknown" >&2
-       exit 1
-     fi
-     echo "@revision@"
+diff --git a/pkgs/applications/emulators/dynamips/default.nix b/pkgs/applications/emulators/dynamips/default.nix
+index 9c7261f09301..80910700da93 100644
+--- a/pkgs/applications/emulators/dynamips/default.nix
++++ b/pkgs/applications/emulators/dynamips/default.nix
+@@ -4,17 +4,18 @@
+ , cmake
+ , libelf
+ , libpcap
++, nix-update-script
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dynamips";
+-  version = "0.2.22";
++  version = "0.2.23";
+ 
+   src = fetchFromGitHub {
+     owner = "GNS3";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fjjjdaxlw1k95kyq73fndn21qfhrm4cn79av0i4sn7anhg8m83f";
++    hash = "sha256-+h+WsZ/QrDd+dNrR6CJb2uMG+vbUvK8GTxFJZOxknL0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -22,6 +23,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DDYNAMIPS_CODE=stable" ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = with lib; {
+     inherit (src.meta) homepage;
+     description = "A Cisco router emulator";
