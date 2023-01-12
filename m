@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chibi Scheme does not start on Mac OS due to missing (probably misplaced) dylib
-Date: Tue, 03 Jan 2023 22:22:41 +0000
-Message-ID: <190889.closed.1672784561@nixpkgs.nixlore.dev>
-In-Reply-To: <190889@nixpkgs.nixlore.dev>
-References: <190889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 2.0.7 -> unstable-2022-09-11
+Date: Thu, 12 Jan 2023 23:53:20 +0000
+Message-ID: <190727.closed.1673567600@nixpkgs.nixlore.dev>
+In-Reply-To: <190727@nixpkgs.nixlore.dev>
+References: <190727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190889
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190727
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
