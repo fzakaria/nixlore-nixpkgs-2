@@ -1,17 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotrue-supabase: 2.35.0 -> 2.40.1
-Date: Thu, 12 Jan 2023 00:02:20 +0000
-Message-ID: <210277.r1244786417@nixpkgs.nixlore.dev>
-In-Reply-To: <210277@nixpkgs.nixlore.dev>
-References: <210277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: make bazel explicit
+Date: Thu, 12 Jan 2023 00:03:34 +0000
+Message-ID: <210269.c1379637430@nixpkgs.nixlore.dev>
+In-Reply-To: <210269@nixpkgs.nixlore.dev>
+References: <210269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210277#pullrequestreview-1244786417
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1379637430
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+@ofborg python3Packages.jaxlib
