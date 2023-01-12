@@ -1,27 +1,38 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Allow local builds when --target-host is used again
-Date: Thu, 12 Jan 2023 20:56:18 +0000
-Message-ID: <210382.rc1068645525@nixpkgs.nixlore.dev>
-In-Reply-To: <210382.rc1068367953@nixpkgs.nixlore.dev>
-References: <210382@nixpkgs.nixlore.dev> <210382.rc1068367953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
+Date: Thu, 12 Jan 2023 21:00:08 +0000
+Message-ID: <210423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210382#discussion_r1068645525
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -67,6 +67,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - In `mastodon` it is now necessary to specify location of file with `PostgreSQL` database password. In `services.mastodon.database.passwordFile` parameter default value `/var/lib/mastodon/secrets/db-password` has been changed to `null`.
->  
-> +- The `--target-host` and `--build-host` options of `nixos-rebuild` don't treat the `localhost` value special anymore. The empty string must now be used to force a local deployment/build.
+###### Description of changes
 
-> Specifying a target host without a build host will not default the latter to the former
+Adds two new path library functions:
+- `lib.path.hasPrefix :: Path -> Path -> Bool`: Whether the second path is a prefix of the first path, or equal to it:
+  ```nix
+  lib.path.hasPrefix ./. ./lib
+  -> true
+  ```
+- `lib.path.removePrefix :: Path -> Path -> String`: Remove a first prefix path from a second path, the result is a normalised subpath string, see [`lib.path.subpath.normalise`](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.path.subpath.normalise):
+  ```nix
+  lib.path.removePrefix ./. ./lib
+  -> "./lib"
+  ```
 
-This wasn't the case before #148921, both values defaulted to local, even if only one was specified.
-So this was also true before:
+This relates to other work in [the path library effort](https://github.com/NixOS/nixpkgs/issues/210426).
+This PR depended on https://github.com/NixOS/nixpkgs/pull/221204, which is now merged.
 
-> to build on/deploy to local machine, omit the relevant flag.
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles: 
+
+###### Things done
+- [x] Wrote docs
+- [x] Wrote tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210423
+base-commit: 42c8e4dd18002f20fc8a5507cdaea59ecc581072
