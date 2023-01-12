@@ -1,113 +1,43 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6: 6.4.1 -> 6.4.2
-Date: Thu, 12 Jan 2023 05:10:35 +0000
-Message-ID: <210290.c1379822043@nixpkgs.nixlore.dev>
-In-Reply-To: <210290@nixpkgs.nixlore.dev>
-References: <210290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] volantes-cursors: init at 2022-08-27
+Date: Thu, 12 Jan 2023 05:16:48 +0000
+Message-ID: <210309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210290#issuecomment-1379822043
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210309
+X-GitHub-Login: jordanisaacs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package marked as broken and skipped:
+Init [volantes-cursors](https://www.pling.com/p/1356095/). It is a cursor theme.
 
-- obs-studio-plugins.obs-hyperion
+###### Things done
 
-  91 packages built:
+Been running the theme built with nix for a few months now.
 
-- adwaita-qt6
-- beamerpresenter (beamerpresenter-mupdf)
-- beamerpresenter-poppler
-- calcmysky
-- calibre
-- cudaPackages.nsight_compute
-- cutemaze
-- duckstation
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-unikey
-- fcitx5-with-addons
-- gpxsee-qt6
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- jami-client
-- ladybird
-- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
-- maestral-gui
-- mediaelch-qt6
-- mozillavpn
-- obs-studio
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.wlrobs
-- pokefinder
-- prismlauncher
-- python310Packages.pyqt6
-- python310Packages.pyqt6-webengine
-- python39Packages.pyqt6
-- python39Packages.pyqt6-webengine
-- qMasterPassword
-- qalculate-qt
-- qgnomeplatform-qt6
-- qmmp
-- qt6.full (qt6Packages.full)
-- qt6.qmake (qt6Packages.qmake)
-- qt6.qt3d (qt6Packages.qt3d)
-- qt6.qt5compat (qt6Packages.qt5compat)
-- qt6.qtbase (qt6Packages.qtbase)
-- qt6.qtcharts (qt6Packages.qtcharts)
-- qt6.qtconnectivity (qt6Packages.qtconnectivity)
-- qt6.qtdatavis3d (qt6Packages.qtdatavis3d)
-- qt6.qtdeclarative (qt6Packages.qtdeclarative)
-- qt6.qtdoc (qt6Packages.qtdoc)
-- qt6.qthttpserver (qt6Packages.qthttpserver)
-- qt6.qtimageformats (qt6Packages.qtimageformats)
-- qt6.qtlanguageserver (qt6Packages.qtlanguageserver)
-- qt6.qtlottie (qt6Packages.qtlottie)
-- qt6.qtmultimedia (qt6Packages.qtmultimedia)
-- qt6.qtnetworkauth (qt6Packages.qtnetworkauth)
-- qt6.qtpositioning (qt6Packages.qtpositioning)
-- qt6.qtquick3d (qt6Packages.qtquick3d)
-- qt6.qtquick3dphysics (qt6Packages.qtquick3dphysics)
-- qt6.qtquicktimeline (qt6Packages.qtquicktimeline)
-- qt6.qtremoteobjects (qt6Packages.qtremoteobjects)
-- qt6.qtscxml (qt6Packages.qtscxml)
-- qt6.qtsensors (qt6Packages.qtsensors)
-- qt6.qtserialbus (qt6Packages.qtserialbus)
-- qt6.qtserialport (qt6Packages.qtserialport)
-- qt6.qtshadertools (qt6Packages.qtshadertools)
-- qt6.qtspeech (qt6Packages.qtspeech)
-- qt6.qtsvg (qt6Packages.qtsvg)
-- qt6.qttools (qt6Packages.qttools)
-- qt6.qttranslations (qt6Packages.qttranslations)
-- qt6.qtvirtualkeyboard (qt6Packages.qtvirtualkeyboard)
-- qt6.qtwayland (qt6Packages.qtwayland)
-- qt6.qtwebchannel (qt6Packages.qtwebchannel)
-- qt6.qtwebengine (qt6Packages.qtwebengine)
-- qt6.qtwebsockets (qt6Packages.qtwebsockets)
-- qt6.qtwebview (qt6Packages.qtwebview)
-- qt6Packages.kcoreaddons
-- qt6Packages.poppler
-- qt6Packages.qtpbfimageplugin
-- qt6Packages.quazip
-- qt6Packages.qxlsx
-- qutebrowser-qt6
-- retext
-- stellarium
-- tdesktop
-- zeal-qt6
-- zint
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210309
+base-commit: b9d9fd0e82a0db1fa0522863d3f61888d3b06dba
