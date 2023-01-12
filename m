@@ -1,41 +1,50 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fail2ban: add manpages to output
-Date: Thu, 12 Jan 2023 03:46:54 +0000
-Message-ID: <210300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fail2ban: add manpages to output
+Date: Thu, 12 Jan 2023 03:46:55 +0000
+Message-ID: <210300.patch.bf22adffaba1@nixpkgs.nixlore.dev>
+In-Reply-To: <210300@nixpkgs.nixlore.dev>
+References: <210300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210300/commits/bf22adffaba1f2b4952c2c39ddefecf50214e4c0
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I noticed fail2ban is missing manual pages which is available from the source so I added them.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210300
-base-commit: bc0944c06f75a65817a0640bdb67f3b1b4bb0af2
+ pkgs/tools/security/fail2ban/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+index 459f9f12c1ea..daa0e8471158 100644
+--- a/pkgs/tools/security/fail2ban/default.nix
++++ b/pkgs/tools/security/fail2ban/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchFromGitHub
+ , python3
+ , fetchpatch
++, installShellFiles
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -14,6 +15,10 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "q4U9iWCa1zg8sA+6pPNejt6v/41WGIKN5wITJCrCqQE=";
+   };
+ 
++  outputs = [ "out" "man" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
+   pythonPath = with python3.pkgs;
+     lib.optionals stdenv.isLinux [
+       systemd
+@@ -71,6 +76,8 @@ python3.pkgs.buildPythonApplication rec {
+     ''
+       # see https://github.com/NixOS/nixpkgs/issues/4968
+       rm -r "${sitePackages}/etc"
++
++      installManPage man/*.[1-9]
+     '' + lib.optionalString stdenv.isLinux ''
+       # see https://github.com/NixOS/nixpkgs/issues/4968
+       rm -r "${sitePackages}/usr"
