@@ -1,81 +1,17 @@
-From: "Yaya" <mak@nyantec.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 15.7.2 -> 15.7.3
-Date: Thu, 12 Jan 2023 02:02:27 +0000
-Message-ID: <210289.patch.6034fddc8dec@nixpkgs.nixlore.dev>
-In-Reply-To: <210289@nixpkgs.nixlore.dev>
-References: <210289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotrue-supabase: 2.35.0 -> 2.40.1
+Date: Thu, 12 Jan 2023 02:06:01 +0000
+Message-ID: <210277.c1379719437@nixpkgs.nixlore.dev>
+In-Reply-To: <210277@nixpkgs.nixlore.dev>
+References: <210277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210289/commits/6034fddc8dec68a0420a24a81939a0fc20c2b25b
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210277#issuecomment-1379719437
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2023/01/11/gitlab-15-7-3-released/
----
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 3 files changed, 9 insertions(+), 9 deletions(-)
+To me the discourse threads serves more as a second pull request dashboard, where older pull requests can stand out from the other old pull requests. I would imagine most people that are looking to review pull requests would look at the first page or so and go to the threads as a fallback. No idea if there are policies for those threads, just my two cents
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 7547a779cfb4..f3409d88ec70 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "15.7.2",
--  "repo_hash": "sha256-XfGQkbJs9AyU+aljfcE1Di8d9zQ6CoTo9I1INE2+4/U=",
-+  "version": "15.7.3",
-+  "repo_hash": "sha256-uB9LC5S/zxb8fwwvLjKRkZ1DOVKLnjYKAE2LeHXdP5E=",
-   "yarn_hash": "086v3lr4hnz8z8pla1d3mi2smldidmx2z2cmffn830ianpqkk83l",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v15.7.2-ee",
-+  "rev": "v15.7.3-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "15.7.2",
--    "GITLAB_PAGES_VERSION": "15.7.2",
-+    "GITALY_SERVER_VERSION": "15.7.3",
-+    "GITLAB_PAGES_VERSION": "15.7.3",
-     "GITLAB_SHELL_VERSION": "14.14.0",
--    "GITLAB_WORKHORSE_VERSION": "15.7.2"
-+    "GITLAB_WORKHORSE_VERSION": "15.7.3"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 778c206dedf8..3cc28e49ba24 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -11,7 +11,7 @@ let
-     gemdir = ./.;
-   };
- 
--  version = "15.7.2";
-+  version = "15.7.3";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -22,7 +22,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      sha256 = "sha256-IROyq3YVMFzykWluGl3et3hf7L0IfhGrn3zLR1j1hto=";
-+      sha256 = "sha256-AcEjwq5dcNsPc3wQJNU1oiGAAqWIFNk8868Xw5ZC/g8=";
-     };
- 
-     vendorSha256 = "sha256-UEEM0mv7d0gmDcsSKbeh4JcTnX4f5oogZnhRpqaNxwY=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index ef0dda83ddcc..53c9db51a6df 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "15.7.2";
-+  version = "15.7.3";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+You can also add the `12.approved-by: package maintainer` or `12.approvals` labels to make your pull request stand out a little more without needing to comment on the threads.
