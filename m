@@ -1,17 +1,20 @@
-From: "ngiger" <ngiger@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: add ruby-3.2
-Date: Thu, 12 Jan 2023 22:04:04 +0000
-Message-ID: <210252.c1381043733@nixpkgs.nixlore.dev>
-In-Reply-To: <210252@nixpkgs.nixlore.dev>
-References: <210252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] unzip: apply patch for CVE-2022-0529 and CVE-2022-0530
+Date: Thu, 12 Jan 2023 22:04:54 +0000
+Message-ID: <210436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210252#issuecomment-1381043733
-X-GitHub-Login: ngiger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210436
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just stumpled over [Add support for Ruby 3.2 YJIT](https://github.com/bobvanderlinden/nixpkgs-ruby/commit/6d63f96bed170a2e24918dd5e4d0ba159b03b153)
-where  [bobvanderlinden](https://github.com/bobvanderlinden/nixpkgs-ruby/commits?author=bobvanderlinden) seems to have solved porting ruby to 3.2.0. Also to enable YJIT one needs rustc.
-Thanks for your guys bringing ruby 3.2 to nixos!
+Bot-based backport to `staging-22.11`, triggered by a label in #209367.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210436
+base-commit: 804d8429758e44351283eb207f37c319305114cc
