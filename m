@@ -1,155 +1,43 @@
-From: "Airradda" <git@airradda.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/stash-bin: init
-Date: Thu, 12 Jan 2023 04:57:53 +0000
-Message-ID: <210307.patch.b12ca265772f@nixpkgs.nixlore.dev>
-In-Reply-To: <210307@nixpkgs.nixlore.dev>
-References: <210307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.218 -> 0.0.219
+Date: Thu, 12 Jan 2023 05:02:46 +0000
+Message-ID: <210308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307/commits/b12ca265772f439f76c443d443356850934d2bc1
-X-GitHub-Login: Airradda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210308
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/misc/stash-bin.nix | 117 ++++++++++++++++++++++
- 2 files changed, 118 insertions(+)
- create mode 100644 nixos/modules/services/misc/stash-bin.nix
+Diff: https://github.com/charliermarsh/ruff/compare/v0.0.218...v0.0.219
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 75dabe772ea7..f84b5419d945 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -671,6 +671,7 @@
-   ./services/misc/spice-webdavd.nix
-   ./services/misc/ssm-agent.nix
-   ./services/misc/sssd.nix
-+  ./services/misc/stash-bin.nix
-   ./services/misc/subsonic.nix
-   ./services/misc/sundtek.nix
-   ./services/misc/svnserve.nix
-diff --git a/nixos/modules/services/misc/stash-bin.nix b/nixos/modules/services/misc/stash-bin.nix
-new file mode 100644
-index 000000000000..2477b0e21063
---- /dev/null
-+++ b/nixos/modules/services/misc/stash-bin.nix
-@@ -0,0 +1,117 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+
-+  cfg = config.services.stash;
-+  opt = options.services.stash;
-+
-+in
-+{
-+
-+  options.services.stash = {
-+    enable = mkEnableOption (mdDoc "Stash");
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "stash";
-+      description = mdDoc "User account under which Stash runs.";
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = "stash";
-+      description = mdDoc "Group under which Stash runs.";
-+    };
-+
-+    host = mkOption {
-+      type = types.str;
-+      default = "0.0.0.0";
-+      description = mdDoc "The ip address for the host that stash is listening to.";
-+    };
-+
-+    port = mkOption {
-+      type = types.port;
-+      default = 9999;
-+      description = mdDoc "The port that stash serves to.";
-+    };
-+
-+    externalHost = mkOption {
-+      type = types.str;
-+      default = "";
-+      description = mdDoc "Needed in some cases when you use a reverse proxy.";
-+    };
-+
-+    dataDir = mkOption {
-+      type = types.path;
-+      default = "/var/lib/stash";
-+      description = mdDoc "Path where to store data files.";
-+    };
-+
-+    package = mkPackageOptionMD pkgs "stash" {};
-+};
-+
-+  config = mkIf cfg.enable (
-+    let
-+      stashPython = pkgs.python3.withPackages (ps: with ps; [
-+        cloudscraper
-+        configparser
-+        progressbar
-+        requests
-+      ]);
-+      stashPackages = with pkgs; [
-+        stashPython
-+        bashInteractive
-+        openssl
-+        sqlite
-+        ffmpeg
-+      ];
-+    in
-+    {
-+      systemd.services.stash = {
-+        description = mdDoc "Stash daemon";
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        environment = {
-+          HOME = "%S/stash";
-+          STASH_HOST = cfg.host;
-+          STASH_PORT = toString cfg.port;
-+          STASH_EXTERNAL_HOST = toString cfg.externalHost;
-+        };
-+
-+        path = stashPackages;
-+
-+        preStart = ''
-+          mkdir -p ~/.stash && chmod 0700 ~/.stash;
-+          rm -f ~/.stash/ffmpeg && ln -s ${cfg.ffmpegPkg}/bin/ffmpeg ~/.stash/ffmpeg;
-+          rm -f ~/.stash/ffprobe && ln -s ${cfg.ffmpegPkg}/bin/ffprobe ~/.stash/ffprobe;
-+        '';
-+
-+        serviceConfig = {
-+          Type = "simple";
-+          Restart = "on-failure";
-+          DynamicUser = true;
-+          StateDirectory = "stash";
-+          ExecStart = "${cfg.package}/bin/stash --nowbrowser";
-+        };
-+      };
-+
-+      users.users = mkMerge [
-+        (mkIf (cfg.user == "stash") {
-+          stash = {
-+            isSystemUser = true;
-+            group = cfg.group;
-+            home = cfg.dataDir;
-+            createHome = true;
-+          };
-+        })
-+        (attrsets.setAttrByPath [ cfg.user "packages" ] ([ cfg.package ] ++ stashPackages))
-+      ];
-+
-+      users.groups = optionalAttrs (cfg.group == "stash") {
-+        stash = { };
-+      };
-+    }
-+  );
-+}
+Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.219
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210308
+base-commit: e8455518c24305c4561540c0054e97026a229359
