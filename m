@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ansible-later: 3.0.2 -> 3.1.0
-Date: Thu, 12 Jan 2023 04:46:52 +0000
-Message-ID: <210305.patch.1f8f2ca19a51@nixpkgs.nixlore.dev>
-In-Reply-To: <210305@nixpkgs.nixlore.dev>
-References: <210305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.217 -> 0.0.218
+Date: Thu, 12 Jan 2023 04:55:46 +0000
+Message-ID: <210143.merged.1673499346@nixpkgs.nixlore.dev>
+In-Reply-To: <210143@nixpkgs.nixlore.dev>
+References: <210143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210305/commits/1f8f2ca19a51c768eda06e3ebd6f1b16eaa633c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210143
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-later/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index 15234692a8a2..ace3d711b9ca 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-later";
--  version = "3.0.2";
-+  version = "3.1.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "thegeeklab";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+UcrkITiRrAKo5MFcsSqEpvzuo4Czv+rHMWsnuvVx5o=";
-+    hash = "sha256-Mi8CJ3OU27zJ2PNkrqu0BytTI5ZaQezi8DIW3yXCzDI=";
-   };
- 
-   postPatch = ''
+Merged into master as e8455518c24305c4561540c0054e97026a229359.
