@@ -1,20 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Clicking Stream to start steam play in the classic UI gives 'Cannot read property TakeFocus of undefined'
-Date: Thu, 12 Jan 2023 17:20:38 +0000
-Message-ID: <210369.c1380751264@nixpkgs.nixlore.dev>
-In-Reply-To: <210369@nixpkgs.nixlore.dev>
-References: <210369@nixpkgs.nixlore.dev>
+Subject: Re: prometheus-rspamd-exporter broken on 22.11 and unstable
+Date: Thu, 12 Jan 2023 17:20:39 +0000
+Message-ID: <210390.c1380751287@nixpkgs.nixlore.dev>
+In-Reply-To: <210390@nixpkgs.nixlore.dev>
+References: <210390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210369#issuecomment-1380751264
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210390#issuecomment-1380751287
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a workaround to this problem.
+I think the easiest/quickest way to fix this is probably to just wrap the current config in
+```json
+{
+  "modules": {
+    "default": ?
+  }
+}
+```
 
-Steam play works nice if you open Steam in Big Picture
-
-Works awesomely well
-![Captura de tela_2023-01-12_14-18-02](https://user-images.githubusercontent.com/15693688/212135705-ccf39913-cb5c-4ebd-9832-6cf3f32d2475.png)
+That would fix the immediate issue AFAICT.
