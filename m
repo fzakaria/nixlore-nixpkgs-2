@@ -1,54 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.b64-nvim: init at 2022-08-22
-Date: Thu, 12 Jan 2023 20:22:44 +0000
-Message-ID: <210421.patch.100ee47ee848@nixpkgs.nixlore.dev>
-In-Reply-To: <210421@nixpkgs.nixlore.dev>
-References: <210421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-22.11] nss_esr: 3.79.2 -> 3.79.3
+Date: Thu, 12 Jan 2023 20:25:31 +0000
+Message-ID: <210214.merged.1673555131@nixpkgs.nixlore.dev>
+In-Reply-To: <210214@nixpkgs.nixlore.dev>
+References: <210214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210421/commits/100ee47ee8488b0fd5dab22a5a2f96a976e952e6
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210214
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 6481c992e229..68afc4812068 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -821,6 +821,18 @@ final: prev:
-     meta.homepage = "https://github.com/ayu-theme/ayu-vim/";
-   };
- 
-+  b64-nvim = buildVimPluginFrom2Nix {
-+    pname = "b64.nvim";
-+    version = "2022-08-22";
-+    src = fetchFromGitHub {
-+      owner = "taybart";
-+      repo = "b64.nvim";
-+      rev = "12dde6ebc3035f010833f513cfbd9abad92b28b3";
-+      sha256 = "0h3ghaddqf00q7gih53ni7mx0iw5k9m616j34yg6hdf6s12zp5qw";
-+    };
-+    meta.homepage = "https://github.com/taybart/b64.nvim/";
-+  };
-+
-   barbar-nvim = buildVimPluginFrom2Nix {
-     pname = "barbar.nvim";
-     version = "2023-01-03";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 36ef070fb765..30a191de7b1a 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -67,6 +67,7 @@ https://github.com/rmagatti/auto-session/,,
- https://github.com/vim-scripts/autoload_cscope.vim/,,
- https://github.com/rafi/awesome-vim-colorschemes/,,
- https://github.com/ayu-theme/ayu-vim/,,
-+https://github.com/taybart/b64.nvim/,HEAD,
- https://github.com/romgrk/barbar.nvim/,,
- https://github.com/utilyre/barbecue.nvim/,,
- https://github.com/chriskempson/base16-vim/,,
+Merged into staging-22.11 as 804d8429758e44351283eb207f37c319305114cc.
