@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Allow local builds when --target-host is used again
-Date: Thu, 12 Jan 2023 20:04:28 +0000
-Message-ID: <210382.r1246399834@nixpkgs.nixlore.dev>
-In-Reply-To: <210382@nixpkgs.nixlore.dev>
-References: <210382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: allow overriding common.nix
+Date: Thu, 12 Jan 2023 20:08:08 +0000
+Message-ID: <210325.rc1068598480@nixpkgs.nixlore.dev>
+In-Reply-To: <210325.rc1068593824@nixpkgs.nixlore.dev>
+References: <210325@nixpkgs.nixlore.dev> <210325.rc1068593824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210382#pullrequestreview-1246399834
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210325#discussion_r1068598480
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -14,16 +14,19 @@ let
+> [...]
+>  in
+>  
+> -callPackage ./common.nix { inherit stdenv; } {
+> -    pname = "glibc" + lib.optionalString withGd "-gd";
+> +(lib.makeOverridable (callPackage ./common.nix { inherit stdenv; }) {
+> +  inherit withLinuxHeaders withGd;
+> +  pname = "glibc" + lib.optionalString withGd "-gd";
+> +}).overrideAttrs(previousAttrs: {
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Thanks, I can never seem to figure out when it is or isn't required.
