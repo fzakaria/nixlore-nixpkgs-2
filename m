@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roc-toolkit: 0.1.5 -> 0.2.1
-Date: Thu, 12 Jan 2023 13:13:29 +0000
-Message-ID: <208828.c1380335026@nixpkgs.nixlore.dev>
-In-Reply-To: <208828@nixpkgs.nixlore.dev>
-References: <208828@nixpkgs.nixlore.dev>
+Subject: Re: julia unable to find compatible target in system image
+Date: Thu, 12 Jan 2023 13:34:11 +0000
+Message-ID: <208700.c1380364760@nixpkgs.nixlore.dev>
+In-Reply-To: <208700@nixpkgs.nixlore.dev>
+References: <208700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208828#issuecomment-1380335026
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208700#issuecomment-1380364760
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pipewire 0.3.64 is out, I'll pick this into that branch.
+hi @NickCao, just curious. how to find out the status of binary julia has entered the 22.11 repo like in the unstable repo?
