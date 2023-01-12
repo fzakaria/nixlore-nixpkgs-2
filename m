@@ -1,36 +1,39 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_084/100]_terraform-providers.tencentcloud:_1.79.4_?= =?utf-8?q?=E2=86=92_1.79.5?=
-Date: Thu, 12 Jan 2023 12:31:48 +0000
-Message-ID: <210346.patch.fd52463324e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] cri-o: 1.26.0 -> 1.26.1
+Date: Thu, 12 Jan 2023 12:31:49 +0000
+Message-ID: <210346.patch.15b8157fefe8@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/fd52463324e2fcb4336d1beca10ff7d908720446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/15b8157fefe8d9ea8aa4d1ba7f69c8a8281dcb73
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/applications/virtualization/cri-o/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 05beb1fabbcd..a7be53563107 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1095,11 +1095,11 @@
-     "vendorHash": "sha256-2wPmLpjhG6QgG+BUCO0oIzHjBOWIOYuptgdtSIm9TZw="
-   },
-   "tencentcloud": {
--    "hash": "sha256-6rwpOXd/1iCgCDhWI7e5GuQu112KaYIvkgdyRpehI7I=",
-+    "hash": "sha256-jCtTe1Wi9gvNd1IP+3kYlPYVBT45UkdjlhmNLhEgA10=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.79.4",
-+    "rev": "v1.79.5",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/applications/virtualization/cri-o/default.nix b/pkgs/applications/virtualization/cri-o/default.nix
+index 19097ae1d99e..9031f941ab34 100644
+--- a/pkgs/applications/virtualization/cri-o/default.nix
++++ b/pkgs/applications/virtualization/cri-o/default.nix
+@@ -15,13 +15,13 @@
+ 
+ buildGoModule rec {
+   pname = "cri-o";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cri-o";
+     repo = "cri-o";
+     rev = "v${version}";
+-    sha256 = "sha256-XVg1TBYD6Y/EByKnnD+mFL/qA6IqBohuEvUgjwN962g=";
++    sha256 = "sha256-7tbnnERV+dYtEXzloHgWeSFpe8Dl18tiNWoAhIALWjE=";
+   };
+   vendorSha256 = null;
+ 
