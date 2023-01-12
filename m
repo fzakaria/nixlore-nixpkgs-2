@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Qt5 spring cleaning
-Date: Thu, 12 Jan 2023 08:27:02 +0000
-Message-ID: <210062.c1379969809@nixpkgs.nixlore.dev>
-In-Reply-To: <210062@nixpkgs.nixlore.dev>
-References: <210062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: allow overriding common.nix
+Date: Thu, 12 Jan 2023 08:27:43 +0000
+Message-ID: <210325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210062#issuecomment-1379969809
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210325
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me as well (on commit 69d28a482a14).
+###### Description of changes
+
+This PR allows `glibc/default.nix` to append to or modify -- rather than only replace -- attributes defined in `glibc/common.nix`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [  aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210325
+base-commit: 9b896acabe4332fee1939c33a310e17ee62e81bb
