@@ -1,44 +1,35 @@
 From: "Ben Orchard" <thefirstmuffinman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/43] haskellPackages.binrep: unmark broken
-Date: Thu, 12 Jan 2023 13:45:02 +0000
-Message-ID: <210353.patch.865a8f2861f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/43] maintainers: add raehik
+Date: Thu, 12 Jan 2023 13:45:03 +0000
+Message-ID: <210353.patch.b4f681d5d004@nixpkgs.nixlore.dev>
 In-Reply-To: <210353@nixpkgs.nixlore.dev>
 References: <210353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210353/commits/865a8f2861f2bd2dadd474fc489aae86f4ffe066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210353/commits/b4f681d5d004fccb399fe4eb7bf00b8b0cef667e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 22ce6fd8f9e8..6f9fb3bbb8d3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -400,7 +400,6 @@ broken-packages:
-   - bindings-wlc
-   - bind-marshal
-   - binembed
--  - binrep
-   - binsm
-   - bio
-   - BiobaseNewick
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 4ce82b962bb2..62894e222998 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -44366,8 +44366,6 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Encode precise binary representations directly in types";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "bins" = callPackage
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9c3eda660e93..e22c357b1c6f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11667,6 +11667,12 @@
+     githubId = 131856;
+     name = "Arnout Engelen";
+   };
++  raehik = {
++    email = "thefirstmuffinman@gmail.com";
++    github = "raehik";
++    githubId = 3764592;
++    name = "Ben Orchard";
++  };
+   rafael = {
+     name = "Rafael";
+     email = "pr9@tuta.io";
