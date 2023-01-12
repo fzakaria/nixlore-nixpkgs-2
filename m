@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: don't solicit or accept ipv6 router advertisements if use static addresses
-Date: Thu, 12 Jan 2023 06:57:48 +0000
-Message-ID: <209045.rc1067762620@nixpkgs.nixlore.dev>
-In-Reply-To: <209045.rc1067591339@nixpkgs.nixlore.dev>
-References: <209045@nixpkgs.nixlore.dev> <209045.rc1067591339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Thu, 12 Jan 2023 09:27:06 +0000
+Message-ID: <208594.c1380037388@nixpkgs.nixlore.dev>
+In-Reply-To: <208594@nixpkgs.nixlore.dev>
+References: <208594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209045#discussion_r1067762620
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#issuecomment-1380037388
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -102,6 +102,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - `services.chronyd` is now started with additional systemd sandbox/hardening options for better security.
->  
-> +- `services.dhcpcd` service now don't solicit or accept IPv6 Router Advertisements on interfaces with use static IPv6 addresses.
-
-Thanks, fixed.
+https://github.com/sphinx-doc/sphinx/commit/965768bfda2a00ba6466cdb12a7a46efdce47023
