@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pv-migrate: init at 1.0.1
-Date: Thu, 12 Jan 2023 15:45:14 +0000
-Message-ID: <210373.c1380588470@nixpkgs.nixlore.dev>
-In-Reply-To: <210373@nixpkgs.nixlore.dev>
-References: <210373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-22.11] kernel updates
+Date: Thu, 12 Jan 2023 15:45:28 +0000
+Message-ID: <210347.c1380588783@nixpkgs.nixlore.dev>
+In-Reply-To: <210347@nixpkgs.nixlore.dev>
+References: <210347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210373#issuecomment-1380588470
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210347#issuecomment-1380588783
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hehe
+```
+nix-repl> linux_testing_hardened
+error: linux_testing_hardened has been removed, please use linux_latest_hardened
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1690
+nix-repl> linux_latest_hardened
+error: The attribute `linuxPackages_hardened_latest' was dropped because [...]
+```
+Well, if hardened 6.0 exists there, perhaps it's not so important to test it?
