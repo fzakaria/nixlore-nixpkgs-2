@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceship-prompt: 4.12.0 -> 4.13.1
-Date: Thu, 12 Jan 2023 14:56:29 +0000
-Message-ID: <210370.patch.f7670281600a@nixpkgs.nixlore.dev>
-In-Reply-To: <210370@nixpkgs.nixlore.dev>
-References: <210370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] sphinx: 5.3.0 -> 6.1.3
+Date: Thu, 12 Jan 2023 14:59:48 +0000
+Message-ID: <210338.rc1068229660@nixpkgs.nixlore.dev>
+In-Reply-To: <210338@nixpkgs.nixlore.dev>
+References: <210338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210370/commits/f7670281600aa3fd46b087dbee7938fd5e680959
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210338#discussion_r1068229660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/spaceship-prompt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+> @@ -32,33 +28,35 @@
+> [...]
+> +    /* One of the test images used a combining character `ä` that can be
+> +       encoded multiple ways. This means the file's name can end up encoded
+> +       differently depending on whether/which normal form the filesystem uses.
+> +
+> +       For Nix this causes a different hash for a FOD depending on the
+> +       filesystem where it is evaluated. This is problematic because hashes
+> +       fail to match up when evaluating the FOD across multiple platforms.
+> +    */
 
-diff --git a/pkgs/shells/zsh/spaceship-prompt/default.nix b/pkgs/shells/zsh/spaceship-prompt/default.nix
-index 1328020d96d4..8956b54932a8 100644
---- a/pkgs/shells/zsh/spaceship-prompt/default.nix
-+++ b/pkgs/shells/zsh/spaceship-prompt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "spaceship-prompt";
--  version = "4.12.0";
-+  version = "4.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "denysdovhan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZL6z5pj2xbnUZl4SK7wxiJjheUY79hwDNVYm9+biKZU=";
-+    sha256 = "sha256-NGm5uM85ThVBSnwMF//drr4GBiYv5JXZU6ZmbjQ2fLU=";
-   };
- 
-   strictDeps = true;
+Very lengthy commit for that it causes different FODs on different file systems/normalizations but fine for me.
