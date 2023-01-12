@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "rodrgz" <rodrgz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/12]_ocamlPackages.dns:_6.3.0_=E2=86=92_6.4.1?=
-Date: Thu, 12 Jan 2023 16:56:26 +0000
-Message-ID: <209853.merged.1673542586@nixpkgs.nixlore.dev>
-In-Reply-To: <209853@nixpkgs.nixlore.dev>
-References: <209853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.2.0 -> 0.2.1
+Date: Thu, 12 Jan 2023 17:04:17 +0000
+Message-ID: <209772.rc1068378324@nixpkgs.nixlore.dev>
+In-Reply-To: <209772.patch.0bbb9414d400@nixpkgs.nixlore.dev>
+References: <209772@nixpkgs.nixlore.dev> <209772.patch.0bbb9414d400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209853
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209772#discussion_r1068378324
+X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2f0148a2052cb6d948d7f5326cde18391f48f5f.
+> diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+> @@ -20,13 +20,14 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "riverwm";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-BrOZch6wkiBB4rk0M7Aoy8sZh8uOTQFOPxd3xLyy/K0=";
+> +    rev = "refs/tags/v${version}";
+> +    # sha256 = "sha256-BrOZch6wkiBB4rk0M7Aoy8sZh8uOTQFOPxd3xLyy/K0=";
+
+What is the purpose of this line?
