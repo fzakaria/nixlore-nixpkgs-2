@@ -1,40 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-appengine-logging: 1.2.0 -> 1.3.0
-Date: Thu, 12 Jan 2023 16:52:19 +0000
-Message-ID: <210384.patch.0d09f1cdc3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <210384@nixpkgs.nixlore.dev>
-References: <210384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Allow local builds when --target-host is used again
+Date: Thu, 12 Jan 2023 16:54:37 +0000
+Message-ID: <210382.rc1068367953@nixpkgs.nixlore.dev>
+In-Reply-To: <210382.patch.cc4de1aa3ad3@nixpkgs.nixlore.dev>
+References: <210382@nixpkgs.nixlore.dev> <210382.patch.cc4de1aa3ad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210384/commits/0d09f1cdc3e2dd46cbfd34c6606961301ef5c197
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210382#discussion_r1068367953
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-appengine-logging/blob/v1.3.0/CHANGELOG.md
----
- .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -67,6 +67,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - In `mastodon` it is now necessary to specify location of file with `PostgreSQL` database password. In `services.mastodon.database.passwordFile` parameter default value `/var/lib/mastodon/secrets/db-password` has been changed to `null`.
+>  
+> +- The `--target-host` and `--build-host` options of `nixos-rebuild` don't treat the `localhost` value special anymore. The empty string must now be used to force a local deployment/build.
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index 8b75007f5b17..18ab0a7078b3 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.2.0";
-+  version = "1.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pvao522dfnRx6JJe4osRgU+q1LpBvdOTP4W9UVVZNiY=";
-+    hash = "sha256-1S8U4empk3l6CG7/PUdy3qeQg5DGrWEtJigTQfF8mkk=";
-   };
- 
-   propagatedBuildInputs = [
+The empty string is default so there is no need to force anything with this change.
