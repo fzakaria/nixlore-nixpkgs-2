@@ -1,31 +1,67 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 22.05.0 -> 22.12.0
-Date: Thu, 12 Jan 2023 18:28:25 +0000
-Message-ID: <210361.c1380831371@nixpkgs.nixlore.dev>
-In-Reply-To: <210361@nixpkgs.nixlore.dev>
-References: <210361@nixpkgs.nixlore.dev>
+Subject: linuxKernel.packages.linux_zen.ddcci-driver_6.1.3-0.4.2 fails to build
+Date: Thu, 12 Jan 2023 18:32:27 +0000
+Message-ID: <210408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210361#issuecomment-1380831371
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210408
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `linuxKernel.packages.linux_zen.ddcci-driver`
 
-Thanks for addressing the issue and updating `wxmaxima`! The update looks good to me and works fine.
+### Build log
+```
+building '/nix/store/pcmvhp8j00b7cjfx76708wg7w4acjviw-ddcci-driver-6.1.3-0.4.2.drv'...
+unpacking sources
+unpacking source archive /nix/store/jrv2whqlhxxw10gm9d8w787ck7pfck61-source
+source root is source
+patching sources
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/4xw8n979xpivdc46a9ndcvyhwgif00hz-bash-5.1-p16/bin/bash O=\$\(buildRoot\) CC=/nix/store/wn31i3dzwahz6ccws8bs1nwyqrpgsvj7-gcc-wrapper-11.3.0/bin/cc HOSTCC=/nix/store/wn31i3dzwahz6ccws8bs1nwyqrpgsvj7-gcc-wrapper-11.3.0/bin/cc HOSTLD=/nix/store/62
+fb427ncxaaksa2k59rhbilfg68v20x-binutils-wrapper-2.39/bin/ld ARCH=x86_64 KDIR=/nix/store/nmjdxpbwy3jawa9h9kfzw51z31kch7ai-linux-6.1.3-dev/lib/modules/6.1.3-zen1/build KVER=6.1.3-zen1 KERNEL_MODLIB=\$\(out\)/lib/modules/6.1.3-zen1 INCLUDEDIR=\$\(out\)/include
+make -C "ddcci"
+make[1]: Entering directory '/build/source/ddcci'
+make -C "/nix/store/nmjdxpbwy3jawa9h9kfzw51z31kch7ai-linux-6.1.3-dev/lib/modules/6.1.3-zen1/build" M=/build/source/ddcci modules
+make[2]: Entering directory '/nix/store/nmjdxpbwy3jawa9h9kfzw51z31kch7ai-linux-6.1.3-dev/lib/modules/6.1.3-zen1/build'
+  CC [M]  /build/source/ddcci/ddcci.o
+/build/source/ddcci/ddcci.c:1809:27: error: initialization of 'void (*)(struct i2c_client *)' from incompatible pointer type 'int (*)(struct i2c_client *)' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Werror=incompatible-poi
+nter-types8;;]
+ 1809 |         .remove         = ddcci_remove,
+      |                           ^~~~~~~~~~~~
+/build/source/ddcci/ddcci.c:1809:27: note: (near initialization for 'ddcci_driver.remove')
+cc1: some warnings being treated as errors
+make[3]: *** [/nix/store/nmjdxpbwy3jawa9h9kfzw51z31kch7ai-linux-6.1.3-dev/lib/modules/6.1.3-zen1/source/scripts/Makefile.build:250: /build/source/ddcci/ddcci.o] Error 1
+make[2]: *** [/nix/store/nmjdxpbwy3jawa9h9kfzw51z31kch7ai-linux-6.1.3-dev/lib/modules/6.1.3-zen1/source/Makefile:1990: /build/source/ddcci] Error 2
+make[2]: Leaving directory '/nix/store/nmjdxpbwy3jawa9h9kfzw51z31kch7ai-linux-6.1.3-dev/lib/modules/6.1.3-zen1/build'
+make[1]: *** [Makefile:38: ddcci.ko] Error 2
+make[1]: Leaving directory '/build/source/ddcci'
+make: *** [Makefile:28: ddcci] Error 2
+error: builder for '/nix/store/pcmvhp8j00b7cjfx76708wg7w4acjviw-ddcci-driver-6.1.3-0.4.2.drv' failed with exit code 2
+```
+### Additional context
+Add any other context about the problem here.
 
+### Notify maintainers
 
-While testing `wxmaxima` with `sway` as the window manager I encountered two issues (that were already present before the version bump, so they might be resolved in a separate pr):
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.86, NixOS, 23.05 (Stoat), 23.05pre441223.35f1f865c03`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos-22.11, nixos-unstable, nixpkgs"`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
+```
 
-1. Trying to open or save files crashes the application
-
-       (wxmaxima:196949): GLib-GIO-ERROR **: 18:51:23.726: No GSettings schemas are installed on the system
-
-    This is fixed by setting `XDG_DATA_DIRS` as proposed in #72282.
-1. The input field for Greek letters is either transparent (when the window isn't in full screen)
-   ![transparent background](https://user-images.githubusercontent.com/105428155/212144619-c55f6083-31af-4f87-8a7c-8b633a0ac26b.png)
-    or just black (when the window is in full screen)
-    ![Black background](https://user-images.githubusercontent.com/105428155/212144632-613e3916-0e4d-4313-93ff-6c6ee20a6c21.png)
-
-   I'm not sure what's the reason for this behavior and if it's related to packaging. A similar issue occurs while using `gnome`. The UI for Greek letters just flickers constantly.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210408
