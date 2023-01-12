@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
-Date: Tue, 10 Jan 2023 15:33:49 +0000
-Message-ID: <199965.rc1065930745@nixpkgs.nixlore.dev>
-In-Reply-To: <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
-References: <199965@nixpkgs.nixlore.dev> <199965.patch.6859de6992d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma: leave `displayManager.setupCommands` alone
+Date: Thu, 12 Jan 2023 03:20:41 +0000
+Message-ID: <199881.r1244902915@nixpkgs.nixlore.dev>
+In-Reply-To: <199881@nixpkgs.nixlore.dev>
+References: <199881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965#discussion_r1065930745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199881#pullrequestreview-1244902915
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
-> @@ -27,24 +26,13 @@ let
-> [...]
-> -  '';
-> -
->  in
->  {
->    imports = [
-> -    ./dnsname.nix
-> +    (lib.mkRemovedOptionModule [ "virtualisation" "podman" "defaultNetwork" "dnsname" ]
-> +      "Use virtualisation.podman.defaultNetwork.settings.dns_enabled instead.")
-
-Why is this not a rename instead?
+Not a serious review, but this patch is really helpful for me.
