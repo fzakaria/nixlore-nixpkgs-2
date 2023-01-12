@@ -1,143 +1,39 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-utils: expose `toExtensionJson`
-Date: Thu, 12 Jan 2023 14:09:16 +0000
-Message-ID: <210358.patch.7305aa4e4877@nixpkgs.nixlore.dev>
-In-Reply-To: <210358@nixpkgs.nixlore.dev>
-References: <210358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] baserow: 1.12.1 -> 1.13.3
+Date: Thu, 12 Jan 2023 14:12:23 +0000
+Message-ID: <210359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210358/commits/7305aa4e4877d396d3d409766baff79bc8abb764
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210359
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/vscode-utils.nix        | 34 ++++++++++++++-
- .../editors/vscode/with-extensions.nix        | 43 +++----------------
- 2 files changed, 38 insertions(+), 39 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-index a9f66d8e9d48..6559bc370baf 100644
---- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-+++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-@@ -90,7 +90,6 @@ let
-    vscodeDefault = vscode;
-   };
- 
--
-   vscodeExts2nix = import ./vscodeExts2nix.nix {
-     inherit lib writeShellScriptBin;
-     vscodeDefault = vscode;
-@@ -100,10 +99,41 @@ let
-     inherit lib buildEnv writeShellScriptBin extensionsFromVscodeMarketplace jq;
-     vscodeDefault = vscode;
-   };
-+
-+  toExtensionJsonEntry = ext: rec {
-+    identifier = {
-+      id = ext.vscodeExtUniqueId;
-+      uuid = "";
-+    };
-+
-+    version = ext.version;
-+
-+    location = {
-+      "$mid" = 1;
-+      fsPath = ext.outPath + "/share/vscode/extensions/${ext.vscodeExtUniqueId}";
-+      path = location.fsPath;
-+      scheme = "file";
-+    };
-+
-+    metadata = {
-+      id = "";
-+      publisherId = "";
-+      publisherDisplayName = ext.vscodeExtPublisher;
-+      targetPlatform = "undefined";
-+      isApplicationScoped = false;
-+      updated = false;
-+      isPreReleaseVersion = false;
-+      installedTimestamp = 0;
-+      preRelease = false;
-+    };
-+  };
-+
-+  toExtensionJson = extensions: builtins.toJSON (map toExtensionJsonEntry extensions);
- in
- {
-   inherit fetchVsixFromVscodeMarketplace buildVscodeExtension
-           buildVscodeMarketplaceExtension extensionFromVscodeMarketplace
-           extensionsFromVscodeMarketplace
--          vscodeWithConfiguration vscodeExts2nix vscodeEnv;
-+          vscodeWithConfiguration vscodeExts2nix vscodeEnv
-+          toExtensionJsonEntry toExtensionJson;
- }
-diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
-index b748a8dee976..7cd5b4e267d6 100644
---- a/pkgs/applications/editors/vscode/with-extensions.nix
-+++ b/pkgs/applications/editors/vscode/with-extensions.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, runCommand, buildEnv, vscode, makeWrapper, writeText
-+{ lib, stdenv, runCommand, buildEnv, vscode, vscode-utils, makeWrapper, writeTextFile
- , vscodeExtensions ? [] }:
- 
- /*
-@@ -46,44 +46,15 @@ let
-   wrappedPkgVersion = lib.getVersion vscode;
-   wrappedPkgName = lib.removeSuffix "-${wrappedPkgVersion}" vscode.name;
- 
--  toExtensionJsonEntry = drv: rec {
--    identifier = {
--      id = "${drv.vscodeExtPublisher}.${drv.vscodeExtName}";
--      uuid = "";
--    };
--
--    version = drv.version;
--
--    location = {
--      "$mid" = 1;
--      fsPath = drv.outPath + "/share/vscode/extensions/${drv.vscodeExtUniqueId}";
--      path = location.fsPath;
--      scheme = "file";
--    };
--
--    metadata = {
--      id = identifier.uuid;
--      publisherId = "";
--      publisherDisplayName = drv.vscodeExtPublisher;
--      targetPlatform = "undefined";
--      isApplicationScoped = false;
--      updated = false;
--      isPreReleaseVersion = false;
--      installedTimestamp = 0;
--      preRelease = false;
--    };
-+  extensionJsonFile = writeTextFile {
-+    name = "vscode-extensions-json";
-+    destination = "/share/vscode/extensions/extensions.json";
-+    text = vscode-utils.toExtensionJson vscodeExtensions;
-   };
- 
--  extensionJson = builtins.toJSON (map toExtensionJsonEntry vscodeExtensions);
--  extensionJsonFile = writeText "extensions.json" extensionJson;
--  extensionJsonOutput = runCommand "vscode-extensions-json" {} ''
--    mkdir -p $out/share/vscode/extensions
--    cp ${extensionJsonFile} $out/share/vscode/extensions/extensions.json
--  '';
--
-   combinedExtensionsDrv = buildEnv {
-     name = "vscode-extensions";
--    paths = vscodeExtensions ++ [ extensionJsonOutput ];
-+    paths = vscodeExtensions ++ [ extensionJsonFile ];
-   };
- 
-   extensionsFlag = ''
-@@ -91,8 +62,6 @@ let
-   '';
- in
- 
--# When no extensions are requested, we simply redirect to the original
--# non-wrapped vscode executable.
- runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ vscode ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210359
+base-commit: 832bdf74072489b8da042f9769a0a2fac9b579c7
