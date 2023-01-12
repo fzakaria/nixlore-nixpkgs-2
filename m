@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-source-release: deprecate phases
-Date: Sat, 07 Jan 2023 22:20:01 +0000
-Message-ID: <161535.merged.1673130001@nixpkgs.nixlore.dev>
-In-Reply-To: <161535@nixpkgs.nixlore.dev>
-References: <161535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-version: output configurationRevision
+Date: Thu, 12 Jan 2023 11:30:59 +0000
+Message-ID: <161237.c1380192692@nixpkgs.nixlore.dev>
+In-Reply-To: <161237@nixpkgs.nixlore.dev>
+References: <161237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161535
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161237#issuecomment-1380192692
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1302f3bd2780629a06778bd3162db9d33af6b9cf.
+@RaitoBezarius @ncfavier Do you know who can merge this? Apart from commits by Eelco, the earliest thing apart from treewide shellcheck/shebang changes in this file are from 2016, so I don't really know who to ping...
