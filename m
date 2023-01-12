@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [next] rustPlatform.buildRustPackage: fix cross compiling auditable packages
-Date: Thu, 12 Jan 2023 17:42:42 +0000
-Message-ID: <210394.r1246138138@nixpkgs.nixlore.dev>
-In-Reply-To: <210394@nixpkgs.nixlore.dev>
-References: <210394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 0.210.1 -> 0.210.2
+Date: Thu, 12 Jan 2023 17:48:17 +0000
+Message-ID: <210377.merged.1673545697@nixpkgs.nixlore.dev>
+In-Reply-To: <210377@nixpkgs.nixlore.dev>
+References: <210377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210394#pullrequestreview-1246138138
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210377
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM but hopefully someone else has a better idea how to review this
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Merged into master as 125494437bfead5cbd6b30781fa20aece4bab4dd.
