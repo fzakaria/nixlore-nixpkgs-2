@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vegerot" <vegerot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pv-migrate: init at 1.0.1
-Date: Thu, 12 Jan 2023 22:30:05 +0000
-Message-ID: <210373.rc1068733230@nixpkgs.nixlore.dev>
-In-Reply-To: <210373.patch.37b7d4da729e@nixpkgs.nixlore.dev>
-References: <210373@nixpkgs.nixlore.dev> <210373.patch.37b7d4da729e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
+Date: Thu, 12 Jan 2023 22:31:44 +0000
+Message-ID: <210324.c1381066817@nixpkgs.nixlore.dev>
+In-Reply-To: <210324@nixpkgs.nixlore.dev>
+References: <210324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210373#discussion_r1068733230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1381066817
+X-GitHub-Login: vegerot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/pv-migrate/default.nix b/pkgs/applications/networking/cluster/pv-migrate/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    "-w"
-> +    "-X main.version=v${version}"
-> +    "-X main.commit=${src.rev}"
-> +  ];
-> +
-> +  preBuild = ''
-> +    ldflags+=" -X main.date=$(date +%Y-%m-%d-%T)"
-> +  '';
-
-This should be hardcoded to ``1970-01-01-00:00:01``
+(or look into a tool like ReviewStack / Sapling) that is more capable of handling these kinds of reviews
