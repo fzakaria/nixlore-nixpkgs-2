@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: add patch fix startup error
-Date: Thu, 12 Jan 2023 16:29:42 +0000
-Message-ID: <208734.c1380685198@nixpkgs.nixlore.dev>
-In-Reply-To: <208734@nixpkgs.nixlore.dev>
-References: <208734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
+Date: Thu, 12 Jan 2023 17:29:57 +0000
+Message-ID: <208964.rc1068405832@nixpkgs.nixlore.dev>
+In-Reply-To: <208964.rc1068227014@nixpkgs.nixlore.dev>
+References: <208964@nixpkgs.nixlore.dev> <208964.rc1068227014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208734#issuecomment-1380685198
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#discussion_r1068405832
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #210379 for `release-22.11`.
+> diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
+> @@ -0,0 +1,51 @@
+> +{ lib, buildGoModule, fetchFromGitHub, esbuild, buildNpmPackage, fetchFromGitea }:
+> +
+> +let
+> +  esbuild' = esbuild.override {
+> +    buildGoModule = args: buildGoModule (args // rec {
+
+Why is that better than the current way?
