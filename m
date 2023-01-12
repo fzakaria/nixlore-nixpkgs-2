@@ -1,27 +1,24 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "ThatsNoMoon" <ThatsNoMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.siuba: init at 0.4.2
-Date: Thu, 12 Jan 2023 01:10:36 +0000
-Message-ID: <210154.rc1067609737@nixpkgs.nixlore.dev>
-In-Reply-To: <210154.patch.e83d207a0082@nixpkgs.nixlore.dev>
-References: <210154@nixpkgs.nixlore.dev> <210154.patch.e83d207a0082@nixpkgs.nixlore.dev>
+Subject: Photonix
+Date: Thu, 12 Jan 2023 01:12:16 +0000
+Message-ID: <210286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210154#discussion_r1067609737
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210286
+X-GitHub-Login: ThatsNoMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/siuba/default.nix b/pkgs/development/python-modules/siuba/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  ];
-> +
-> +  checkInputs = [
-> +    hypothesis
-> +    pytestCheckHook
-> +  ];
-> +  doCheck = false;
-> +  # requires running mysql and postgres instances; see docker-compose.yml
+**Project description**
+> A modern, web-based photo management server. Run it on your home server and it will let you find the right photo from your collection on any device. Smart filtering is made possible by object recognition, face recognition, location awareness, color analysis and other ML algorithms. 
 
-is it possible to disable just the db based tests?
+**Metadata**
+
+* homepage URL: https://photonix.org/
+* source URL: https://github.com/photonixapp/photonix
+* license: AGPL-3.0
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210286
