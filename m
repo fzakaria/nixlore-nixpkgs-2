@@ -1,15 +1,16 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Tue, 27 Dec 2022 03:01:54 +0000
-Message-ID: <106055.c1365572318@nixpkgs.nixlore.dev>
-In-Reply-To: <106055@nixpkgs.nixlore.dev>
-References: <106055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos:nixos-rebuild: allow switching to a specific generation number
+Date: Thu, 12 Jan 2023 15:37:09 +0000
+Message-ID: <105910.c1380577212@nixpkgs.nixlore.dev>
+In-Reply-To: <105910@nixpkgs.nixlore.dev>
+References: <105910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106055#issuecomment-1365572318
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105910#issuecomment-1380577212
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo Regarding #107032, what is the intended mechanism for setting custom vmoptions? I don't want to have to modify my `flake.nix` where I `import nixpkgs`, I would much prefer to have a package override.
+Hi @Profpatsch!
+Could you take a look at this PR? Thank you very much!
