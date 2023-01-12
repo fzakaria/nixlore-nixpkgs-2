@@ -1,46 +1,40 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python310Packages.email-validator: 1.2.1 -> 1.3.0
-Date: Thu, 12 Jan 2023 12:30:34 +0000
-Message-ID: <210346.patch.c0c6e9252cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] timescaledb: 2.9.0 -> 2.9.1
+Date: Thu, 12 Jan 2023 12:30:35 +0000
+Message-ID: <210346.patch.56f3cb523ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/c0c6e9252cf598989c9e44ee940ed414054c2c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/56f3cb523ec8224099663f35a0e27a4aabbfc033
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/email-validator/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/email-validator/default.nix b/pkgs/development/python-modules/email-validator/default.nix
-index cb553c4fd5f6..1307f4039ec9 100644
---- a/pkgs/development/python-modules/email-validator/default.nix
-+++ b/pkgs/development/python-modules/email-validator/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+index 4c612c8b8e9f..52a3ff1b6824 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage rec {
-   pname = "email-validator";
--  version = "1.2.1";
-+  version = "1.3.0";
+ stdenv.mkDerivation rec {
+   pname = "timescaledb";
+-  version = "2.9.0";
++  version = "2.9.1";
  
-   src = fetchFromGitHub {
-     owner = "JoshData";
-     repo = "python-${pname}";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-Avsqaev3LMoymU06y+u8MMv38ZI2cWk5tc/MkO+9oyA=";
-+    hash = "sha256-mflUF2ZKYhCiQEoG+fKI+K266dukuSzG9cyg6gwBcTo=";
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ postgresql openssl libkrb5 ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     owner = "timescale";
+     repo = "timescaledb";
+     rev = version;
+-    sha256 = "sha256-N/syMGr4NUiiP8J3cD7yhJW8nuYsTBSsuFYHdNeb16Y=";
++    sha256 = "sha256-fvVSxDiGZAewyuQ2vZDb0I6tmlDXl6trjZp8+qDBtb8=";
    };
  
-   propagatedBuildInputs = [
-@@ -47,6 +47,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A robust email syntax and deliverability validation library";
-     homepage    = "https://github.com/JoshData/python-email-validator";
-+    changelog   = "https://github.com/JoshData/python-email-validator/releases/tag/v${version}";
-     license     = licenses.cc0;
-     maintainers = with maintainers; [ siddharthist ];
-   };
+   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
