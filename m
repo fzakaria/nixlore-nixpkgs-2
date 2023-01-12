@@ -1,41 +1,79 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wxmaxima: 22.05.0 -> 22.12.0
-Date: Thu, 12 Jan 2023 14:18:33 +0000
-Message-ID: <210361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wxmaxima: 22.05.0 -> 22.12.0
+Date: Thu, 12 Jan 2023 14:18:34 +0000
+Message-ID: <210361.patch.89d4b2b4df27@nixpkgs.nixlore.dev>
+In-Reply-To: <210361@nixpkgs.nixlore.dev>
+References: <210361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210361/commits/89d4b2b4df27a62600fe45ee824643c59a28ed34
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #210224.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210361
-base-commit: 21453aa6d889f0a311a086d68a1dc8a5944cea8d
+ pkgs/applications/science/math/wxmaxima/default.nix | 11 +++++++++--
+ pkgs/top-level/all-packages.nix                     |  4 +++-
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
+index aea24b84d1d4..205fe3ebed5d 100644
+--- a/pkgs/applications/science/math/wxmaxima/default.nix
++++ b/pkgs/applications/science/math/wxmaxima/default.nix
+@@ -7,17 +7,18 @@
+ , maxima
+ , wxGTK
+ , gnome
++, glib
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wxmaxima";
+-  version = "22.05.0";
++  version = "22.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wxMaxima-developers";
+     repo = "wxmaxima";
+     rev = "Version-${version}";
+-    sha256 = "sha256-pcKnEjJmvMXCBpjtOSLyl4I0x3fjh0os9Sdp39I2Re0=";
++    sha256 = "sha256-RT6y4M6LQD1fXJcjtdSXnDmoJvv160g2asdV4WtTcok=";
+   };
+ 
+   buildInputs = [
+@@ -25,6 +26,8 @@ stdenv.mkDerivation rec {
+     maxima
+     # So it won't embed svg files into headers.
+     gnome.adwaita-icon-theme
++    # So it won't crash under Sway.
++    glib
+   ];
+ 
+   nativeBuildInputs = [
+@@ -33,6 +36,10 @@ stdenv.mkDerivation rec {
+     gettext
+   ];
+ 
++  cmakeFlags = [
++    "-DwxWidgets_LIBRARIES=${wxGTK}/lib"
++  ];
++
+   preConfigure = ''
+     gappsWrapperArgs+=(--prefix PATH ":" ${maxima}/bin)
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 212f49362096..50f0d7a9cb07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36556,7 +36556,9 @@ with pkgs;
+   };
+ 
+   wxmaxima = callPackage ../applications/science/math/wxmaxima {
+-    wxGTK = wxGTK32;
++    wxGTK = wxGTK32.override {
++      withWebKit = true;
++    };
+   };
+ 
+   pari = callPackage ../applications/science/math/pari { tex = texlive.combined.scheme-basic; };
