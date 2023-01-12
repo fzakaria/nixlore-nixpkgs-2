@@ -1,40 +1,36 @@
-From: "Eric Wolf" <ericwolf42@gmail.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] timescaledb: 2.9.0 -> 2.9.1
-Date: Thu, 12 Jan 2023 12:30:35 +0000
-Message-ID: <210346.patch.56f3cb523ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] exiftool: 12.52 -> 12.54
+Date: Thu, 12 Jan 2023 12:30:36 +0000
+Message-ID: <210346.patch.38477e3df0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/56f3cb523ec8224099663f35a0e27a4aabbfc033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/38477e3df0a98329abdddb23448ad01da52d002b
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
+ pkgs/top-level/perl-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 4c612c8b8e9f..52a3ff1b6824 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 624eacbd26f1..94d65dc5a66d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12507,11 +12507,11 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "timescaledb";
--  version = "2.9.0";
-+  version = "2.9.1";
+   ImageExifTool = buildPerlPackage rec {
+     pname = "Image-ExifTool";
+-    version = "12.52";
++    version = "12.54";
  
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ postgresql openssl libkrb5 ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     owner = "timescale";
-     repo = "timescaledb";
-     rev = version;
--    sha256 = "sha256-N/syMGr4NUiiP8J3cD7yhJW8nuYsTBSsuFYHdNeb16Y=";
-+    sha256 = "sha256-fvVSxDiGZAewyuQ2vZDb0I6tmlDXl6trjZp8+qDBtb8=";
-   };
+     src = fetchurl {
+       url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
+-      hash = "sha256-yH8RlkTRAanHYNyq5Vi52W8mGKIJwmGZsWhzyokz+ao=";
++      hash = "sha256-KnT6le0CfqS8yP/qpx4HgVsJmp38oPQIc36tNUzpfc8=";
+     };
  
-   cmakeFlags = [ "-DSEND_TELEMETRY_DEFAULT=OFF" "-DREGRESS_CHECKS=OFF" "-DTAP_CHECKS=OFF" ]
+     nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
