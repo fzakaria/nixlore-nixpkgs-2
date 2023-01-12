@@ -1,47 +1,42 @@
-From: "Alyssa Ross" <alyssa.ross@unikie.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] hivex: build OCaml bindings
-Date: Thu, 12 Jan 2023 12:31:07 +0000
-Message-ID: <210346.patch.94ba10552392@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] oculante: 0.6.38 -> 0.6.39
+Date: Thu, 12 Jan 2023 12:31:08 +0000
+Message-ID: <210346.patch.ad9f07825f16@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/94ba1055239297f21cdbb275027604d88722cd10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/ad9f07825f16d4f79dafeb44dab572c27c052c4a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are used by libguestfs's optional appliance builder program.  I
-haven't been able to get that working yet, but this is a prerequisite.
 ---
- pkgs/development/libraries/hivex/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/oculante/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/hivex/default.nix b/pkgs/development/libraries/hivex/default.nix
-index ec94e53afa2c..650fd5bb6df1 100644
---- a/pkgs/development/libraries/hivex/default.nix
-+++ b/pkgs/development/libraries/hivex/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, autoreconfHook, makeWrapper, perlPackages
--, libxml2, libintl
-+, ocamlPackages, libxml2, libintl
- }:
+diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
+index 65300df69048..041b311ce1b6 100644
+--- a/pkgs/applications/graphics/oculante/default.nix
++++ b/pkgs/applications/graphics/oculante/default.nix
+@@ -18,16 +18,16 @@
  
- stdenv.mkDerivation rec {
-@@ -13,8 +13,14 @@ stdenv.mkDerivation rec {
+ rustPlatform.buildRustPackage rec {
+   pname = "oculante";
+-  version = "0.6.38";
++  version = "0.6.39";
  
-   patches = [ ./hivex-syms.patch ];
+   src = fetchFromGitHub {
+     owner = "woelper";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-0msPeW0FoBzHBDfX2iFH4HzAknaGPNThuCLi2vhdK08=";
++    sha256 = "sha256-5onRdxfI5RPa2/Ou9pH84u83Dg79+eMIIYhcEnZrP8A=";
+   };
  
-+  postPatch = ''
-+    substituteInPlace ocaml/Makefile.am \
-+        --replace '$(DESTDIR)$(OCAMLLIB)' '$(out)/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib'
-+  '';
-+
-   strictDeps = true;
--  nativeBuildInputs = [ autoreconfHook makeWrapper perlPackages.perl pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook makeWrapper perlPackages.perl pkg-config ]
-+  ++ (with ocamlPackages; [ ocaml findlib ]);
-   buildInputs = [
-     libxml2
-   ]
+-  cargoSha256 = "sha256-eKRn8MC4/jjPRoajhwrtXsa8n9bGO5MAKjDuwHWs7Oc=";
++  cargoHash = "sha256-Mf2WuTctF0a6YNquntTizRxwq6aqTTnr8QRS/BBVqCo=";
+ 
+   nativeBuildInputs = [
+     cmake
