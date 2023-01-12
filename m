@@ -1,57 +1,40 @@
-From: "kilianar" <mail@kilianar.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] calibre: 6.10.0 -> 6.11.0
-Date: Thu, 12 Jan 2023 12:30:49 +0000
-Message-ID: <210346.patch.aa1620e124d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] mdbook-katex: 0.2.21 -> 0.3.0
+Date: Thu, 12 Jan 2023 12:30:50 +0000
+Message-ID: <210346.patch.c9e560430fe4@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/aa1620e124d72cae78ff33807654a32f207da2c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/c9e560430fe43e57ee592e712238c59cbcde5f99
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v6.11.0
 ---
- pkgs/applications/misc/calibre/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/text/mdbook-katex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index f9a1faaf036d..acfe1d9284e5 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -31,11 +31,11 @@
+diff --git a/pkgs/tools/text/mdbook-katex/default.nix b/pkgs/tools/text/mdbook-katex/default.nix
+index c269287ff8db..9a8e9d7c75e3 100644
+--- a/pkgs/tools/text/mdbook-katex/default.nix
++++ b/pkgs/tools/text/mdbook-katex/default.nix
+@@ -2,14 +2,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "calibre";
--  version = "6.10.0";
-+  version = "6.11.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-katex";
+-  version = "0.2.21";
++  version = "0.3.0";
  
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-JE5AnaCMfe9mI+qLe1LdbbHAdC5X5wLo/zFhcJLLAhk=";
-+    hash = "sha256-ylOZ5ljA5uBb2bX/qFhsmPQW6dJVEH9jxQaR2u8C4Wc=";
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-cJRO/HHxujSL5YTM4e+HMRsItlEe1OYn8rSqnwcqbgU=";
++    hash = "sha256-s3ZR1fQ5x6FiHzoiDCqZahQCjhtuOoeDM32w/16DEmk=";
    };
  
-   # https://sources.debian.org/patches/calibre/${version}+dfsg-1
-@@ -47,8 +47,8 @@ stdenv.mkDerivation rec {
-       hash = "sha256-uL1mSjgCl5ZRLbSuKxJM6XTfvVwog70F7vgKtQzQNEQ=";
-     })
-     (fetchpatch {
--      name = "0006-Hardening-Qt-code.patch";
--      url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${version}%2Bdfsg-1/debian/patches/0006-Hardening-Qt-code.patch";
-+      name = "0007-Hardening-Qt-code.patch";
-+      url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${version}%2Bdfsg-1/debian/patches/0007-Hardening-Qt-code.patch";
-       hash = "sha256-CutVTb7K4tjewq1xAjHEGUHFcuuP/Z4FFtj4xQb4zKQ=";
-     })
-   ]
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-     xdg-utils
-   ] ++ (
-     with python3Packages; [
--      (apsw.overrideAttrs (oldAttrs: rec {
-+      (apsw.overrideAttrs (oldAttrs: {
-         setupPyBuildFlags = [ "--enable=load_extension" ];
-       }))
-       beautifulsoup4
+-  cargoHash = "sha256-FPoSye+wD/MPR5fCrQ212W4iYoJLWOFXgeStcg0GEHw=";
++  cargoHash = "sha256-/fO+ozw6dg8TeIYQ3R7LWT+acDToNcGFvceV8YojVCw=";
+ 
+   OPENSSL_DIR = "${lib.getDev openssl}";
+   OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
