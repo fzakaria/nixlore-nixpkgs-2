@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] doggo: 0.5.4 -> 0.5.5
-Date: Thu, 12 Jan 2023 12:31:22 +0000
-Message-ID: <210346.patch.d837321d0952@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] vscode: 1.74.2 -> 1.74.3
+Date: Thu, 12 Jan 2023 12:31:23 +0000
+Message-ID: <210346.patch.f9b4295a83be@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/d837321d0952aa8d49f07293e2dca05174c2adb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/f9b4295a83bea4ada78d27d1dcb2f75e6ab08cfc
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/doggo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
-index 68ac50221b68..d267cf276c49 100644
---- a/pkgs/tools/networking/doggo/default.nix
-+++ b/pkgs/tools/networking/doggo/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 16f723020d8a..1d684f3ee3f3 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -18,17 +18,17 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
  
- buildGoModule rec {
-   pname = "doggo";
--  version = "0.5.4";
-+  version = "0.5.5";
+   sha256 = {
+-    x86_64-linux = "0xdj5v2n34d6p49ng13qr9d4yyyvqr96qv15la2fda9s7n1s659c";
+-    x86_64-darwin = "0jgrf534qy39nki0rfc8lrdbdb8ghzarckd3cx9fzq6bw1p2jy1f";
+-    aarch64-linux = "133577j6i709dq4ircnh2yklylcmy0kgs6lhly7mx8nrag8qi9c1";
+-    aarch64-darwin = "18346igq8b1d0kywy9alvzm0glb46aalznnhr5mql5rhaana92xw";
+-    armv7l-linux = "0l0wvgi981ryqbhyh5qalr8lasyf3pg4pzqs9f9hc75ppk4d6sny";
++    x86_64-linux = "192csxsvxdnizdi2jnh0w243h54cb4r99y4p9mnck813bnlcplf5";
++    x86_64-darwin = "0l5n7ba3gd7f73dag52ccd26076a37jvr5a3npyd0078nby0d5n4";
++    aarch64-linux = "073czaap96ddchmsdx7wjqfm68pgimwrngmy2rfgj4b7a0iw3jg6";
++    aarch64-darwin = "1nl3xpjw4ci0z0g7jx5z3v9j6l4vka5w1ijsf2qvrwa27pp8n6hk";
++    armv7l-linux = "10vcmicrk19qi8l01hkvxlay8gqk5qlkx0kpax0blkk91cifqzg7";
+   }.${system} or throwSystem;
+ in
+   callPackage ./generic.nix rec {
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.74.2";
++    version = "1.74.3";
+     pname = "vscode";
  
-   src = fetchFromGitHub {
-     owner = "mr-karan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6jNs8vigrwKk47Voe42J9QYMTP7KnNAtJ5vFZTUW680=";
-+    sha256 = "sha256-qc6RYz2bVaY/IBGIXUYO6wyh7iUDAJ1ASCK0dFwZo6s=";
-   };
- 
--  vendorSha256 = "sha256-pyzu89HDFrMQqYJZC2vdqzOc6PiAbqhaTgYakmN0qj8=";
-+  vendorHash = "sha256-UhSdYpK54c4+BAP/d/zU91LIBE05joOLHoV1XkNMYNw=";
-   nativeBuildInputs = [ installShellFiles ];
-   subPackages = [ "cmd/doggo" ];
- 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
