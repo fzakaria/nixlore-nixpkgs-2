@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ATS2: add support for Darwin platform with a GCC toolchain
-Date: Sun, 08 Jan 2023 14:55:19 +0000
-Message-ID: <89283.closed.1673189719@nixpkgs.nixlore.dev>
-In-Reply-To: <89283@nixpkgs.nixlore.dev>
-References: <89283@nixpkgs.nixlore.dev>
+Subject: Re: Unable to fetch Rust/Cargo dependencies through TLS-intercepting proxy
+Date: Thu, 12 Jan 2023 13:01:48 +0000
+Message-ID: <89526.c1380307206@nixpkgs.nixlore.dev>
+In-Reply-To: <89526@nixpkgs.nixlore.dev>
+References: <89526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89283
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89526#issuecomment-1380307206
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A easier workaround which doesn't rebuild the cargo:
+
+```nix
+  buildRustPackage = rustPlatform.buildRustPackage.override {
+    fetchCargoTarball = rustPlatform.fetchCargoTarball.override {
+      cargo = writeShellScriptBin "cargo" ''
+        export CARGO_HTTP_CAINFO="${cacert}/etc/ssl/certs/ca-bundle.crt"
+        export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+        ${cargo}/bin/.cargo-wrapped "$@"
+      '';
+    };
+  };
+```
