@@ -1,38 +1,36 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hidapi: 0.12.0 -> 0.13.1
-Date: Thu, 12 Jan 2023 12:17:01 +0000
-Message-ID: <210344.patch.3333a789edaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.hidapi: 0.12.0.post2 -> 0.13.1
+Date: Thu, 12 Jan 2023 12:17:02 +0000
+Message-ID: <210344.patch.1826af47ae14@nixpkgs.nixlore.dev>
 In-Reply-To: <210344@nixpkgs.nixlore.dev>
 References: <210344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210344/commits/3333a789edaf7c1ef3e558d15512149bbbf3d56f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210344/commits/1826af47ae147ee9196bd813745c65e96c72e055
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/hidapi/default.nix | 4 ++--
+ pkgs/development/python-modules/hidapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/hidapi/default.nix b/pkgs/development/libraries/hidapi/default.nix
-index b29b64c2a757..2a6483d77b2a 100644
---- a/pkgs/development/libraries/hidapi/default.nix
-+++ b/pkgs/development/libraries/hidapi/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
+index 977d94e8a20c..bbbcdfb5267d 100644
+--- a/pkgs/development/python-modules/hidapi/default.nix
++++ b/pkgs/development/python-modules/hidapi/default.nix
+@@ -11,11 +11,11 @@
  
- stdenv.mkDerivation rec {
+ buildPythonPackage rec {
    pname = "hidapi";
--  version = "0.12.0";
+-  version = "0.12.0.post2";
 +  version = "0.13.1";
  
-   src = fetchFromGitHub {
-     owner = "libusb";
-     repo = "hidapi";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-SMhlcB7LcViC6UFVYACjunxsGkvSOKC3mbLBH4XQSzM=";
-+    sha256 = "sha256-CEZP5n8qEAzsqn8dz3u1nG0YoT7J1P+WfN7urkRTuVg=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8ebb2117be8b27af5c780936030148e1971b6b7fda06e0581ff0bfb15e94ed76";
++    sha256 = "99b18b28ec414ef9b604ddaed08182e486a400486f31ca56f61d537eed1d17cf";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [ xcbuild ];
