@@ -1,27 +1,27 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: v2rayA should start after nftables
-Date: Wed, 11 Jan 2023 11:47:50 +0000
-Message-ID: <205784.rc1066899012@nixpkgs.nixlore.dev>
-In-Reply-To: <205784.patch.e78f2115bf0c@nixpkgs.nixlore.dev>
-References: <205784@nixpkgs.nixlore.dev> <205784.patch.e78f2115bf0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_18-bin: add darwin support
+Date: Thu, 12 Jan 2023 01:08:50 +0000
+Message-ID: <205584.rc1067608326@nixpkgs.nixlore.dev>
+In-Reply-To: <205584.patch.a862d89303f2@nixpkgs.nixlore.dev>
+References: <205584@nixpkgs.nixlore.dev> <205584.patch.a862d89303f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205784#discussion_r1066899012
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205584#discussion_r1067608326
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
-> @@ -16,7 +16,12 @@ with lib;
+> diff --git a/pkgs/development/compilers/julia/1.8-bin.nix b/pkgs/development/compilers/julia/1.8-bin.nix
+> @@ -1,5 +1,28 @@
 > [...]
->          Description = "v2rayA service";
->          Documentation = "https://github.com/v2rayA/v2rayA/wiki";
-> -        After = [ "network.target" "nss-lookup.target" "iptables.service" "ip6tables.service" ];
-> +        After = [
-> +          "network.target"
-> +          "nss-lookup.target"
-> +          "iptables.service"
-> +          "nftables.service"
+> +    # Tests require network access
+> +    "Artifacts"
+> +    "Downloads"
+> +    "LazyArtifacts"
+> +    "LibCURL"
+> +    "LibGit2"
+> +    "Sockets"
+> +    "download"
 
-Why dose v2raya start after both nftables and iptables? Usually, only one of them is used, and v2raya will never be started if both of them are in after. It is better to use `config.networking.nftables.enable` or something like it to determine which one is used.
+IIUC these tests are currently being run on linux. why disable them universally now?
