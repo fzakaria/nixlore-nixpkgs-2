@@ -1,17 +1,21 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
-Date: Thu, 12 Jan 2023 15:57:18 +0000
-Message-ID: <157862.c1380608212@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2023 22:26:27 +0000
+Message-ID: <157862.c1381063204@nixpkgs.nixlore.dev>
 In-Reply-To: <157862@nixpkgs.nixlore.dev>
 References: <157862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#issuecomment-1380608212
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#issuecomment-1381063204
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Per [70f3863](https://github.com/NixOS/nixpkgs/commit/70f3863540a8c6350b92b93cb5c13a66e54200d2) it seems like it's okay to refer to the systemwide one -- my read of this is that something QGIS is calling in Qt is leading to this crashing during the invocation of `QGuiApplicationPrivate::createPlatformIntegration()`. @LnL7 or @worldofpeace do either of you have a hunch?
-
-@willcohen , quite old but maybe - https://bugreports.qt.io/browse/QTBUG-48015
+darwin is not completely pure unfortunately. The `/usr/lib/libSystem` and probably some other references will be present in nix builds. This affects close to all packages:
+```
+$ otool -L /nix/store/067f780bk90ghn7yhz914d5fykmll7a4-bash-5.1-p16/bin/bash
+/nix/store/067f780bk90ghn7yhz914d5fykmll7a4-bash-5.1-p16/bin/bash:
+	@rpath/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1454.90.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1238.60.2)
+```
