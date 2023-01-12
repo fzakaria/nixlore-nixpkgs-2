@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] quodlibet: Add WMA support
-Date: Thu, 12 Jan 2023 22:20:40 +0000
-Message-ID: <204878.c1381059126@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2023 23:33:10 +0000
+Message-ID: <204878.merged.1673566390@nixpkgs.nixlore.dev>
 In-Reply-To: <204878@nixpkgs.nixlore.dev>
 References: <204878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204878#issuecomment-1381059126
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204878
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1693
+Merged into master as bbde45ac42f9b4a310cad92b32ca04e76d75bebb.
