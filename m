@@ -1,15 +1,45 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Merge pull request #210143 from figsoda/ruff
-Date: Thu, 12 Jan 2023 12:31:52 +0000
-Message-ID: <210346.patch.e8455518c243@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] ruff: 0.0.218 -> 0.0.219
+Date: Thu, 12 Jan 2023 12:31:53 +0000
+Message-ID: <210346.patch.41801c0f7bd0@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/e8455518c24305c4561540c0054e97026a229359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/41801c0f7bd061659e5e1a12af2e5d6aad1e08c6
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e8455518c24305c4561540c0054e97026a229359 is a merge and has no patch of its own.]
+Diff: https://github.com/charliermarsh/ruff/compare/v0.0.218...v0.0.219
+
+Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.219
+---
+ pkgs/development/tools/ruff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+index eaa41e9e024a..76c09c064e53 100644
+--- a/pkgs/development/tools/ruff/default.nix
++++ b/pkgs/development/tools/ruff/default.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ruff";
+-  version = "0.0.218";
++  version = "0.0.219";
+ 
+   src = fetchFromGitHub {
+     owner = "charliermarsh";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-H3ZvtYAKF32yqsKOKolA+mqKK+BdxrKW+aWem0b/Hww=";
++    sha256 = "sha256-Aw3IjU1gBkWOMkHnjs/tddFPax588tsdlamhLJoq9HM=";
+   };
+ 
+-  cargoSha256 = "sha256-+r3kQ9WnVyNZlae5PtZ6SZR7VWqSm+sgHItHUN9Acog=";
++  cargoSha256 = "sha256-W3t1sAwQx9a7qkM9OcEZ6datdkpxqRi5wwqZglKoK2A=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.CoreServices
