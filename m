@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers:*: remove meta.broken
-Date: Thu, 12 Jan 2023 06:58:21 +0000
-Message-ID: <210304.merged.1673506701@nixpkgs.nixlore.dev>
-In-Reply-To: <210304@nixpkgs.nixlore.dev>
-References: <210304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: fix cross-compilation by adding missing zlib dependency
+Date: Thu, 12 Jan 2023 07:01:37 +0000
+Message-ID: <210248.c1379894005@nixpkgs.nixlore.dev>
+In-Reply-To: <210248@nixpkgs.nixlore.dev>
+References: <210248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210304
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210248#issuecomment-1379894005
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d16a369880c94977aaf41b1e92eedcc9b80f11ea.
+This improved the situation somewhat, but didn't totally resolve it. Probably need https://github.com/NixOS/nixpkgs/pull/196333 for a full fix, but it's a bit in a limbo.
