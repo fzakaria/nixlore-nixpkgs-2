@@ -1,42 +1,41 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nushell: 0.73.0 -> 0.74.0
-Date: Thu, 12 Jan 2023 12:31:35 +0000
-Message-ID: <210346.patch.71c0ce962e03@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] gnome-secrets: 7.0 -> 7.2
+Date: Thu, 12 Jan 2023 12:31:36 +0000
+Message-ID: <210346.patch.a5dcbfc488f6@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/71c0ce962e039ac3f8ce4c1f6cd3bd3bf479470d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/a5dcbfc488f6cd42677c7afd212fb772135f9403
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.gnome.org/World/secrets/-/compare/7.0...7.2
 ---
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/gnome-secrets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 4e510d47dea6..68b2f95a4034 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -26,16 +26,16 @@
+diff --git a/pkgs/applications/misc/gnome-secrets/default.nix b/pkgs/applications/misc/gnome-secrets/default.nix
+index d39ed4faf4dc..1b8a7e706dde 100644
+--- a/pkgs/applications/misc/gnome-secrets/default.nix
++++ b/pkgs/applications/misc/gnome-secrets/default.nix
+@@ -16,7 +16,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.73.0";
-+  version = "0.74.0";
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-secrets";
+-  version = "7.0";
++  version = "7.2";
+   format = "other";
+   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
+@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "World";
+     repo = "secrets";
      rev = version;
--    sha256 = "sha256-hxcB5nzhVjsC5XYR4Pt3GN4ZEgWpetQQZr0mj3bAnRc=";
-+    sha256 = "sha256-KFCsZmD83FqnB553Tbub95I7s8QGBMZ3rviKAQNcKqA=";
+-    sha256 = "sha256-P/1lKmWpwidW3fz2zxgVnFoHmROTVB//byDedoOC4u0=";
++    hash = "sha256-CE0iuXYHBhu07mjfXCnAPZQUD1Wy95L+tvBT+uepbrk=";
    };
  
--  cargoSha256 = "sha256-pw+pBZeXuKSaP/qC3aiauXAH/BRR1rQZ2jVVmR1JQhU=";
-+  cargoSha256 = "sha256-DpPyvNr1gh7w9HesmkH6N3ZGOmoZx/BDOQ0fQk84bE8=";
- 
-   # enable pkg-config feature of zstd
-   cargoPatches = [ ./zstd-pkg-config.patch ];
+   nativeBuildInputs = [
