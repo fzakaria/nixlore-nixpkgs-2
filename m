@@ -1,30 +1,31 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] https://github.com/NixOS/nixpkgs/pull/208685#pullrequestreview-1245858860
-Date: Thu, 12 Jan 2023 19:47:35 +0000
-Message-ID: <210416.patch.3488cde70161@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] https://github.com/NixOS/nixpkgs/pull/208685#pullrequestreview-1245860509
+Date: Thu, 12 Jan 2023 19:47:36 +0000
+Message-ID: <210416.patch.c69df126292f@nixpkgs.nixlore.dev>
 In-Reply-To: <210416@nixpkgs.nixlore.dev>
 References: <210416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210416/commits/3488cde701612a610709edeba9fc11525cf892bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210416/commits/c69df126292fa96ec6151f6734fdf7664bd4005b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firmware/ath9k/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/linux/firmware/ath9k/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
-index e3a1d6a13e81..a40ca4601762 100644
+index a40ca4601762..ba037ad25da8 100644
 --- a/pkgs/os-specific/linux/firmware/ath9k/default.nix
 +++ b/pkgs/os-specific/linux/firmware/ath9k/default.nix
-@@ -116,7 +116,6 @@ stdenv.mkDerivation (finalAttrs: {
-       ];
-     */
- 
--    sourceProvenance = [ lib.sourceTypes.fromSource ];
-     homepage = "https://wireless.wiki.kernel.org/en/developers/gsoc/2012/ath9k_htc_open_firmware";
-     downloadPage = "https://github.com/qca/open-ath9k-htc-firmware";
-     changelog = "https://github.com/qca/open-ath9k-htc-firmware/tags";
+@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+       extraHashes = "";
+       shellHook = ''
+         echo 'rec {'
+-        echo '  BASEDIR = "$NIX_BUILD_TOP";'
++        echo '  BASEDIR = ".";'
+         make --dry-run --print-data-base -f ${finalAttrs.src}/Makefile download \
+           | egrep    '^[A-Z]+_(VER|URL|SUM|DIR) = ' \
+           | sed 's_\([^ ]*\) = \(.*\)_  \1 = "\2\";_' \
