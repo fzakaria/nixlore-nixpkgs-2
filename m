@@ -1,36 +1,30 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fancontrol: restart service after suspend
-Date: Thu, 12 Jan 2023 19:47:34 +0000
-Message-ID: <210417.patch.8ce3ba01718f@nixpkgs.nixlore.dev>
-In-Reply-To: <210417@nixpkgs.nixlore.dev>
-References: <210417@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] https://github.com/NixOS/nixpkgs/pull/208685#pullrequestreview-1245858860
+Date: Thu, 12 Jan 2023 19:47:35 +0000
+Message-ID: <210416.patch.3488cde70161@nixpkgs.nixlore.dev>
+In-Reply-To: <210416@nixpkgs.nixlore.dev>
+References: <210416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210417/commits/8ce3ba01718fbe187291b92ea3c45fed284c47a8
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210416/commits/3488cde701612a610709edeba9fc11525cf892bd
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/fancontrol.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/firmware/ath9k/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
-index e7eb8ebf92be..993c37b2364f 100644
---- a/nixos/modules/services/hardware/fancontrol.nix
-+++ b/nixos/modules/services/hardware/fancontrol.nix
-@@ -42,6 +42,13 @@ in
-         ExecStart = "${pkgs.lm_sensors}/sbin/fancontrol ${configFile}";
-       };
-     };
-+
-+    # On some systems, the fancontrol service does not resume properly after sleep because the pwm status of the fans
-+    # is not reset properly. Restarting the service fixes this, in accordance with https://github.com/lm-sensors/lm-sensors/issues/172.
-+    powerManagement.resumeCommands = ''
-+      systemctl restart fancontrol.service
-+    '';
-+
-   };
+diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+index e3a1d6a13e81..a40ca4601762 100644
+--- a/pkgs/os-specific/linux/firmware/ath9k/default.nix
++++ b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+@@ -116,7 +116,6 @@ stdenv.mkDerivation (finalAttrs: {
+       ];
+     */
  
-   meta.maintainers = [ maintainers.evils ];
+-    sourceProvenance = [ lib.sourceTypes.fromSource ];
+     homepage = "https://wireless.wiki.kernel.org/en/developers/gsoc/2012/ath9k_htc_open_firmware";
+     downloadPage = "https://github.com/qca/open-ath9k-htc-firmware";
+     changelog = "https://github.com/qca/open-ath9k-htc-firmware/tags";
