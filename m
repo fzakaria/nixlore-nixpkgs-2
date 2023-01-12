@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] pcal: init at 4.11.0
-Date: Wed, 11 Jan 2023 14:35:06 +0000
-Message-ID: <203258.closed.1673447706@nixpkgs.nixlore.dev>
-In-Reply-To: <203258@nixpkgs.nixlore.dev>
-References: <203258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] mautrix-telegram: 0.12.1 -> 0.12.2
+Date: Thu, 12 Jan 2023 22:29:35 +0000
+Message-ID: <203271.c1381065369@nixpkgs.nixlore.dev>
+In-Reply-To: <203271@nixpkgs.nixlore.dev>
+References: <203271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203258
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203271#issuecomment-1381065369
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build mautrix-telegram
