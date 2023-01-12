@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doggo: 0.5.4 -> 0.5.5
-Date: Thu, 12 Jan 2023 00:25:40 +0000
-Message-ID: <210280.patch.d837321d0952@nixpkgs.nixlore.dev>
-In-Reply-To: <210280@nixpkgs.nixlore.dev>
-References: <210280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: make bazel explicit
+Date: Thu, 12 Jan 2023 00:28:06 +0000
+Message-ID: <210269.c1379654876@nixpkgs.nixlore.dev>
+In-Reply-To: <210269@nixpkgs.nixlore.dev>
+References: <210269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210280/commits/d837321d0952aa8d49f07293e2dca05174c2adb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1379654876
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/doggo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
-index 68ac50221b68..d267cf276c49 100644
---- a/pkgs/tools/networking/doggo/default.nix
-+++ b/pkgs/tools/networking/doggo/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "doggo";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "mr-karan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6jNs8vigrwKk47Voe42J9QYMTP7KnNAtJ5vFZTUW680=";
-+    sha256 = "sha256-qc6RYz2bVaY/IBGIXUYO6wyh7iUDAJ1ASCK0dFwZo6s=";
-   };
- 
--  vendorSha256 = "sha256-pyzu89HDFrMQqYJZC2vdqzOc6PiAbqhaTgYakmN0qj8=";
-+  vendorHash = "sha256-UhSdYpK54c4+BAP/d/zU91LIBE05joOLHoV1XkNMYNw=";
-   nativeBuildInputs = [ installShellFiles ];
-   subPackages = [ "cmd/doggo" ];
- 
+cc @NixOS/bazel
