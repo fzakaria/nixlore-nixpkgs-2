@@ -1,40 +1,45 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-generate-from-cpan: deprecate phases
-Date: Thu, 12 Jan 2023 22:10:46 +0000
-Message-ID: <210438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-generate-from-cpan: deprecate phases
+Date: Thu, 12 Jan 2023 22:10:47 +0000
+Message-ID: <210438.patch.e54888312c41@nixpkgs.nixlore.dev>
+In-Reply-To: <210438@nixpkgs.nixlore.dev>
+References: <210438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210438/commits/e54888312c4158a5c4a29eb2b3985315f6d6e145
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-#28910
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210438
-base-commit: da93de31ffcd986f36647488251878966cc78cd9
+ maintainers/scripts/nix-generate-from-cpan.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/maintainers/scripts/nix-generate-from-cpan.nix b/maintainers/scripts/nix-generate-from-cpan.nix
+index 9f9833d40607..bf48a5318611 100644
+--- a/maintainers/scripts/nix-generate-from-cpan.nix
++++ b/maintainers/scripts/nix-generate-from-cpan.nix
+@@ -9,15 +9,14 @@ stdenv.mkDerivation {
+     perl GetoptLongDescriptive CPANPLUS Readonly LogLog4perl
+   ];
+ 
+-  phases = [ "installPhase" ];
++  dontUnpack = true;
+ 
+-  installPhase =
+-    ''
+-      mkdir -p $out/bin
+-      cp ${./nix-generate-from-cpan.pl} $out/bin/nix-generate-from-cpan
+-      patchShebangs $out/bin/nix-generate-from-cpan
+-      wrapProgram $out/bin/nix-generate-from-cpan --set PERL5LIB $PERL5LIB
+-    '';
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ${./nix-generate-from-cpan.pl} $out/bin/nix-generate-from-cpan
++    patchShebangs $out/bin/nix-generate-from-cpan
++    wrapProgram $out/bin/nix-generate-from-cpan --set PERL5LIB $PERL5LIB
++  '';
+ 
+   meta = {
+     maintainers = with lib.maintainers; [ eelco ];
