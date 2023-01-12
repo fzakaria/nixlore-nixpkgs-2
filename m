@@ -1,41 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] oh-my-zsh: 2022-11-08 -> 2023-01-09 (#210105)
-Date: Thu, 12 Jan 2023 12:31:02 +0000
-Message-ID: <210346.patch.b53f7b3cfeea@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] simpleBuildTool: 1.7.3 -> 1.8.2 (#209607)
+Date: Thu, 12 Jan 2023 12:31:03 +0000
+Message-ID: <210346.patch.9c66fd5c7e17@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/b53f7b3cfeeaf788ff799cb8f7541c53039282be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/9c66fd5c7e176095552d180547b29e678fa9071d
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 15ac49c80fff..32c08d3dddc3 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 16528cbfc2fd..5d7175fe9e80 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -8,11 +8,11 @@
  
  stdenv.mkDerivation rec {
--  version = "2022-11-08";
-+  version = "2023-01-09";
-   pname = "oh-my-zsh";
--  rev = "1f30c1a079cd10030578e38f8562dc5be53d0fd3";
-+  rev = "4181e8a2cc936bc7b7a89d674bf261023159ed35";
+   pname = "sbt";
+-  version = "1.7.3";
++  version = "1.8.2";
  
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "qwRUzH1R/K5Y3bpzkgJWSyI+aBHRmrycNKlRAjjmv0w=";
-+    sha256 = "kne/2ErEqUqBx1xzQrvk6scrhOZYJDlUnNOlx0MbqNQ=";
+   src = fetchurl {
+     url = "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz";
+-    sha256 = "sha256-J4bDI5bLiH9Gz8OlU5eHJRPsdahJ6uqfTwFGkoycsGA=";
++    sha256 = "sha256-H2U0TaB029Zt/vqTwO/40xnXcuXK1H/L62rheLvfRoY=";
    };
  
-   strictDeps = true;
+   postPatch = ''
