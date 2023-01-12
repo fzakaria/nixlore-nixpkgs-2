@@ -1,55 +1,17 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/activemq: deprecate phases
-Date: Thu, 12 Jan 2023 22:03:41 +0000
-Message-ID: <210435.patch.9a13c5514c92@nixpkgs.nixlore.dev>
-In-Reply-To: <210435@nixpkgs.nixlore.dev>
-References: <210435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: add ruby-3.2
+Date: Thu, 12 Jan 2023 22:04:04 +0000
+Message-ID: <210252.c1381043733@nixpkgs.nixlore.dev>
+In-Reply-To: <210252@nixpkgs.nixlore.dev>
+References: <210252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210435/commits/9a13c5514c920a9b86714047f28f44e2d0f63f19
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210252#issuecomment-1381043733
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/amqp/activemq/default.nix        | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
-
-diff --git a/nixos/modules/services/amqp/activemq/default.nix b/nixos/modules/services/amqp/activemq/default.nix
-index bd37fe3b5574..b1f9b7a3bb1f 100644
---- a/nixos/modules/services/amqp/activemq/default.nix
-+++ b/nixos/modules/services/amqp/activemq/default.nix
-@@ -7,20 +7,19 @@ let
- 
-   cfg = config.services.activemq;
- 
--  activemqBroker = stdenv.mkDerivation {
--    name = "activemq-broker";
--    phases = [ "installPhase" ];
--    buildInputs = [ jdk ];
--    installPhase = ''
--      mkdir -p $out/lib
--      source ${activemq}/lib/classpath.env
--      export CLASSPATH
--      ln -s "${./ActiveMQBroker.java}" ActiveMQBroker.java
--      javac -d $out/lib ActiveMQBroker.java
--    '';
--  };
-+  activemqBroker = runCommand "activemq-broker"
-+    {
-+      nativeBuildInputs = [ jdk ];
-+    } ''
-+    mkdir -p $out/lib
-+    source ${activemq}/lib/classpath.env
-+    export CLASSPATH
-+    ln -s "${./ActiveMQBroker.java}" ActiveMQBroker.java
-+    javac -d $out/lib ActiveMQBroker.java
-+  '';
- 
--in {
-+in
-+{
- 
-   options = {
-     services.activemq = {
+I just stumpled over [Add support for Ruby 3.2 YJIT](https://github.com/bobvanderlinden/nixpkgs-ruby/commit/6d63f96bed170a2e24918dd5e4d0ba159b03b153)
+where  [bobvanderlinden](https://github.com/bobvanderlinden/nixpkgs-ruby/commits?author=bobvanderlinden) seems to have solved porting ruby to 3.2.0. Also to enable YJIT one needs rustc.
+Thanks for your guys bringing ruby 3.2 to nixos!
