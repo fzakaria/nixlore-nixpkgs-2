@@ -1,42 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] julia_18-bin: 1.8.4 -> 1.8.5
-Date: Thu, 12 Jan 2023 12:31:21 +0000
-Message-ID: <210346.patch.dab251a32af9@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] doggo: 0.5.4 -> 0.5.5
+Date: Thu, 12 Jan 2023 12:31:22 +0000
+Message-ID: <210346.patch.d837321d0952@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/dab251a32af94e12d67535cf60060e702cec0fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/d837321d0952aa8d49f07293e2dca05174c2adb5
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/julia/1.8-bin.nix | 6 +++---
+ pkgs/tools/networking/doggo/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/julia/1.8-bin.nix b/pkgs/development/compilers/julia/1.8-bin.nix
-index b72cb8f18743..01806fc208a1 100644
---- a/pkgs/development/compilers/julia/1.8-bin.nix
-+++ b/pkgs/development/compilers/julia/1.8-bin.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/networking/doggo/default.nix b/pkgs/tools/networking/doggo/default.nix
+index 68ac50221b68..d267cf276c49 100644
+--- a/pkgs/tools/networking/doggo/default.nix
++++ b/pkgs/tools/networking/doggo/default.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "julia-bin";
--  version = "1.8.4";
-+  version = "1.8.5";
+ buildGoModule rec {
+   pname = "doggo";
+-  version = "0.5.4";
++  version = "0.5.5";
  
-   src = {
-     x86_64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
--      sha256 = "sha256-8EJ6TXkQxH3Hwx9lun7Kr+27wOzrOcMgo3+jNZgAT9U=";
-+      sha256 = "sha256-5xokgW6P6dX0gHZky7tCc49aqf4FOX01yB1MXWSbnQU=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
--      sha256 = "sha256-3EeYwc6HaPo1ly6LFJyjqF/GnhB0tgmnKyz+1cSqcFA=";
-+      sha256 = "sha256-ofY3tExx6pvJbXw+80dyTAVKHlInuYCt6/wzWZ5RU6Q=";
-     };
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   src = fetchFromGitHub {
+     owner = "mr-karan";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-6jNs8vigrwKk47Voe42J9QYMTP7KnNAtJ5vFZTUW680=";
++    sha256 = "sha256-qc6RYz2bVaY/IBGIXUYO6wyh7iUDAJ1ASCK0dFwZo6s=";
+   };
+ 
+-  vendorSha256 = "sha256-pyzu89HDFrMQqYJZC2vdqzOc6PiAbqhaTgYakmN0qj8=";
++  vendorHash = "sha256-UhSdYpK54c4+BAP/d/zU91LIBE05joOLHoV1XkNMYNw=";
+   nativeBuildInputs = [ installShellFiles ];
+   subPackages = [ "cmd/doggo" ];
  
