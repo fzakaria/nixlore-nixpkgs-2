@@ -1,15 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] polychromatic: 0.7.3 -> 0.8.0
-Date: Wed, 11 Jan 2023 22:45:19 +0000
-Message-ID: <206347.c1379579437@nixpkgs.nixlore.dev>
-In-Reply-To: <206347@nixpkgs.nixlore.dev>
-References: <206347@nixpkgs.nixlore.dev>
+Subject: Re: nicotine-plus fail at start
+Date: Thu, 12 Jan 2023 11:02:19 +0000
+Message-ID: <206303.c1380159024@nixpkgs.nixlore.dev>
+In-Reply-To: <206303@nixpkgs.nixlore.dev>
+References: <206303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206347#issuecomment-1379579437
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206303#issuecomment-1380159024
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should also go through the checklist. Not every single item needs to be addressed, but for this one, you should run `nixpkgs-review` (which should easily pass), test basic functionality of binary files (post a description of what you tested and maybe a screenshot), and read over `CONTRIBUTING.md`. Without those items checked, it looks like a work-in-progress.
+Fixed with https://github.com/NixOS/nixpkgs/pull/209549
