@@ -1,41 +1,33 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llpp: mark as broken
-Date: Thu, 12 Jan 2023 08:47:21 +0000
-Message-ID: <210327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llpp: mark as broken
+Date: Thu, 12 Jan 2023 08:47:22 +0000
+Message-ID: <210327.patch.6986b50df946@nixpkgs.nixlore.dev>
+In-Reply-To: <210327@nixpkgs.nixlore.dev>
+References: <210327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210327/commits/6986b50df9466b95a81eaf8020585e2bf2c23f81
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 See discussion in #188525
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210327
-base-commit: e39c39072026604eaaa244fc8f28e44c1051e74c
+ pkgs/applications/misc/llpp/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
+index 7004d0dce34f..b1d3a5c0d6fc 100644
+--- a/pkgs/applications/misc/llpp/default.nix
++++ b/pkgs/applications/misc/llpp/default.nix
+@@ -51,6 +51,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://repo.or.cz/w/llpp.git";
+     description = "A MuPDF based PDF pager written in OCaml";
+     platforms = platforms.linux;
++    # Project is unmaintained and fails to build:
++    # link.c:987:27: error: invalid operands to binary >= (have 'fz_location' and 'int')
++    broken = true;
+     maintainers = with maintainers; [ pSub ];
+     license = licenses.gpl3;
+   };
