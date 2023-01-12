@@ -1,24 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] squeezelite: add gpio support
-Date: Sun, 08 Jan 2023 01:22:54 +0000
-Message-ID: <190378.rc1064067636@nixpkgs.nixlore.dev>
-In-Reply-To: <190378.rc1064040566@nixpkgs.nixlore.dev>
-References: <190378@nixpkgs.nixlore.dev> <190378.rc1064040566@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2023 20:38:18 +0000
+Message-ID: <190378.c1380969018@nixpkgs.nixlore.dev>
+In-Reply-To: <190378@nixpkgs.nixlore.dev>
+References: <190378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190378#discussion_r1064067636
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190378#issuecomment-1380969018
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-> @@ -67,7 +68,8 @@ stdenv.mkDerivation {
->      ++ optional opusSupport "-DOPUS"
->      ++ optional pulseSupport "-DPULSEAUDIO"
->      ++ optional resampleSupport "-DRESAMPLE"
-> -    ++ optional sslSupport "-DUSE_SSL";
-> +    ++ optional sslSupport "-DUSE_SSL"
-> +    ++ optional gpioSupport "-DGPIO";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Correct, no extra dependencies and minimal change in binary size. I've updated the PR to reflect this suggestion.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1692
