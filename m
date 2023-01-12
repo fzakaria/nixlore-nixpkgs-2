@@ -1,57 +1,30 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreddit: 0.27.0 -> 0.27.1
-Date: Thu, 12 Jan 2023 18:22:56 +0000
-Message-ID: <210407.patch.df4b8ca2ef45@nixpkgs.nixlore.dev>
-In-Reply-To: <210407@nixpkgs.nixlore.dev>
-References: <210407@nixpkgs.nixlore.dev>
+Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
+Date: Thu, 12 Jan 2023 18:27:09 +0000
+Message-ID: <210375.c1380829008@nixpkgs.nixlore.dev>
+In-Reply-To: <210375@nixpkgs.nixlore.dev>
+References: <210375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210407/commits/df4b8ca2ef45f9f690779d935ff4b95d5350b59e
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1380829008
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/libreddit/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+Working this minimal configuration from terminal?:
+```
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryFlavor = "tty";
+  };
 
-diff --git a/pkgs/servers/libreddit/default.nix b/pkgs/servers/libreddit/default.nix
-index 4dbc9f6a5050..60c073e3a828 100644
---- a/pkgs/servers/libreddit/default.nix
-+++ b/pkgs/servers/libreddit/default.nix
-@@ -3,31 +3,21 @@
- , nixosTests
- , rustPlatform
- , fetchFromGitHub
--, fetchpatch
- , Security
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "libreddit";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "libreddit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+sSzYewqN3VjTl+wjgan3yxlFiuCg2rprJDpDktuQHo=";
-+    hash = "sha256-3Q/Vl126EMRSNdStpZqFEkA0Kjzu6BeyBhokTQrrQXE=";
-   };
- 
--  cargoSha256 = "sha256-HhtslN6JV9DUBhuyesciZGGYVz7mvpdyxVps9xAc+Rs=";
--
--  patches = [
--    # https://github.com/libreddit/libreddit/pull/687
--    (fetchpatch {
--      name = "fix-cfg-test.patch";
--      url = "https://github.com/libreddit/libreddit/commit/dff91da8777dc42d38abf8b5d63addbd71fdabff.patch";
--      sha256 = "sha256-6np5gf8cyKotF7KJ19mCtRAF7SxDpNFpQCgdy/XDsng=";
--    })
--  ];
-+  cargoSha256 = "sha256-TA0Rsya3vx6N/iAWpRmB7Byz7AIR0sdfk3kJ8wgvWHY=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     Security
+  nixpkgs.overlays = [
+     (self: super: {
+      pinentry = super.pinentry.override {
+        enabledFlavors = [ "curses" "tty" ];
+      };
+    })
+  ];
+
+```
