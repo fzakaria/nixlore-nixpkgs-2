@@ -1,35 +1,22 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kappanhang: restrict platforms to linux-only
-Date: Thu, 12 Jan 2023 13:08:59 +0000
-Message-ID: <210350.patch.9bbd0e3bdf96@nixpkgs.nixlore.dev>
-In-Reply-To: <210350@nixpkgs.nixlore.dev>
-References: <210350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocaml: add unsafe string support
+Date: Thu, 12 Jan 2023 13:18:08 +0000
+Message-ID: <210138.rc1068111046@nixpkgs.nixlore.dev>
+In-Reply-To: <210138.rc1067608681@nixpkgs.nixlore.dev>
+References: <210138@nixpkgs.nixlore.dev> <210138.rc1067608681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210350/commits/9bbd0e3bdf96348b541d34d00399c961494abfaa
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210138#discussion_r1068111046
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the README:
+> diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+> @@ -59,6 +61,7 @@ stdenv.mkDerivation (args // {
+>    ++ optional aflSupport (flags "--with-afl" "-afl-instrument")
+>    ++ optional flambdaSupport (flags "--enable-flambda" "-flambda")
+>    ++ optional spaceTimeSupport (flags "--enable-spacetime" "-spacetime")
+> +  ++ optional unsafeStringSupport "--disable-force-safe-string DEFAULT_STRING=unsafe"
 
-kappanhang currently only supports Linux, but support for other platforms
-can be easily added if anyone is interested and has the skills
-(volunteers needed, as I'm only developing the Linux version).
----
- pkgs/applications/radio/kappanhang/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/radio/kappanhang/default.nix b/pkgs/applications/radio/kappanhang/default.nix
-index a236de8d9468..9146bfd781c9 100644
---- a/pkgs/applications/radio/kappanhang/default.nix
-+++ b/pkgs/applications/radio/kappanhang/default.nix
-@@ -20,6 +20,7 @@ buildGoModule rec {
-     homepage = "https://github.com/nonoo/kappanhang";
-     description = "Remote control for Icom radio transceivers";
-     license = licenses.mit;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ mvs ];
-   };
- }
+Done.
