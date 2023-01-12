@@ -1,50 +1,19 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "nrbray" <nrbray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
-Date: Thu, 12 Jan 2023 20:52:50 +0000
-Message-ID: <210397.c1380981495@nixpkgs.nixlore.dev>
-In-Reply-To: <210397@nixpkgs.nixlore.dev>
-References: <210397@nixpkgs.nixlore.dev>
+Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
+Date: Thu, 12 Jan 2023 20:55:21 +0000
+Message-ID: <210375.c1380983620@nixpkgs.nixlore.dev>
+In-Reply-To: <210375@nixpkgs.nixlore.dev>
+References: <210375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210397#issuecomment-1380981495
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1380983620
+X-GitHub-Login: nrbray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+re: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1380829008
 
-  2 packages failed to build:
+@Izorkin   Thank you very much for the view.  I built what you gave me on the headless vps and it errored out the same way but a small change at the beginning of the message sequence:
 
-- faustStk
-- magnetophonDSP.ConstantDetuneChorus
-
-  27 packages built:
-
-- emscripten
-- faust (faust2)
-- faust2alqt
-- faust2alsa
-- faust2csound
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faustPhysicalModeling
-- faustlive
-- guitarix
-- kapitonov-plugins-pack
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- open-music-kontrollers.mephisto
-- tambura
+![image](https://user-images.githubusercontent.com/1032934/212179060-440ad146-b552-411a-a574-c0c6eb187e77.png)
