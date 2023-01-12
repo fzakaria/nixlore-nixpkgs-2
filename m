@@ -1,49 +1,21 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.qxlsx: 1.4.4 -> 1.4.5
-Date: Thu, 12 Jan 2023 02:12:24 +0000
-Message-ID: <210291.patch.b320df8745c4@nixpkgs.nixlore.dev>
-In-Reply-To: <210291@nixpkgs.nixlore.dev>
-References: <210291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add enableCopyLibGccHack
+Date: Thu, 12 Jan 2023 02:13:06 +0000
+Message-ID: <210112.c1379724201@nixpkgs.nixlore.dev>
+In-Reply-To: <210112@nixpkgs.nixlore.dev>
+References: <210112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210291/commits/b320df8745c443820e0542313b186bc7d0962c6e
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210112#issuecomment-1379724201
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qxlsx/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+> guix have their gcc patched so it will add libgcc to all libraries they build btw: https://github.com/guix-mirror/guix/blob/5e4ec8218142eee8e6e148e787381a5ef891c5b1/gnu/packages/gcc.scm#L243
 
-diff --git a/pkgs/development/libraries/qxlsx/default.nix b/pkgs/development/libraries/qxlsx/default.nix
-index b077b77517b8..6251689d0e23 100644
---- a/pkgs/development/libraries/qxlsx/default.nix
-+++ b/pkgs/development/libraries/qxlsx/default.nix
-@@ -7,24 +7,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qxlsx";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "QtExcel";
-     repo = "QXlsx";
-     rev = "v${version}";
--    hash = "sha256-01G7eJRrnee/acEeobYAYMY+93y+I0ASOTVRGuO+IcA=";
-+    hash = "sha256-T+PUeml4O6uwY6DCAsBer4gDo+nrSGGus+yQv02CJcE=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ qtbase ];
- 
--  # Don't force Qt definitions onto users: https://github.com/QtExcel/QXlsx/commit/8e83402d
--  postPatch = ''
--    substituteInPlace QXlsx/CMakeLists.txt \
--     --replace 'target_compile_definitions(QXlsx PUBLIC' 'target_compile_definitions(QXlsx PRIVATE'
--  '';
--
-   preConfigure = ''
-     cd QXlsx
-   '';
+@Mic92, thank you **so much** for this link.
+
+The most important part of that link is that it links to [this mailing list posting](https://sourceware.org/legacy-ml/libc-help/2013-11/msg00026.html).  That was incredibly helpful.
+
+I bet that explains why all previous attempts to pull `libgcc_s` from anywhere other than the exact same directory that contains `glibc` had failed.  It also explains how to make them not fail.
