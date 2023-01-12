@@ -1,12 +1,12 @@
 From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cloudlog: init at 2.3
-Date: Thu, 12 Jan 2023 18:29:43 +0000
-Message-ID: <208712.rc1068478182@nixpkgs.nixlore.dev>
-In-Reply-To: <208712.rc1064216422@nixpkgs.nixlore.dev>
-References: <208712@nixpkgs.nixlore.dev> <208712.rc1064216422@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2023 18:30:22 +0000
+Message-ID: <208712.rc1068479294@nixpkgs.nixlore.dev>
+In-Reply-To: <208712.rc1064216209@nixpkgs.nixlore.dev>
+References: <208712@nixpkgs.nixlore.dev> <208712.rc1064216209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712#discussion_r1068478182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712#discussion_r1068479294
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
 > @@ -0,0 +1,395 @@
 > [...]
-> +      ln -s ${cfg.dataDir}/uploads $out/uploads
-> +      ln -s ${cfg.dataDir}/backup $out/backup
-> +      ln -s ${cfg.dataDir}/logbook $out/logbook
-> +
-> +      rm -f $out/assets/json/{dok,sota,wwff}.txt
-> +      ln -s ${cfg.dataDir}/assets/json/dok.txt $out/assets/json/dok.txt
-> +      ln -s ${cfg.dataDir}/assets/json/sota.txt $out/assets/json/sota.txt
-> +      ln -s ${cfg.dataDir}/assets/json/wwff.txt $out/assets/json/wwff.txt
+> +        "pm.max_children" = 32;
+> +        "pm.start_servers" = 2;
+> +        "pm.min_spare_servers" = 2;
+> +        "pm.max_spare_servers" = 4;
+> +        "pm.max_requests" = 500;
+> +      };
+> +      description = mdDoc ''
+> +        Options for the Cloudlog PHP pool. See the documentation on `php-fpm.conf`
 
-I've rewritten this to make it a little cleaner.
+I've rewritten this to reflect what other modules are doing.
