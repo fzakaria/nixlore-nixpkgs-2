@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
-Date: Thu, 12 Jan 2023 06:54:01 +0000
-Message-ID: <209506.c1379888421@nixpkgs.nixlore.dev>
-In-Reply-To: <209506@nixpkgs.nixlore.dev>
-References: <209506@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_ocamlPackages.cryptokit:_1.17_=E2=86=92_1.18_(a?= =?utf-8?q?nd_use_dune_3)?=
+Date: Thu, 12 Jan 2023 08:08:03 +0000
+Message-ID: <209150.merged.1673510883@nixpkgs.nixlore.dev>
+In-Reply-To: <209150@nixpkgs.nixlore.dev>
+References: <209150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#issuecomment-1379888421
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209150
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we went full circle to the redundant checks again. What happened?
-
-https://github.com/NixOS/nixpkgs/pull/209506#issuecomment-1376272123
+Merged into master as 586aea4c8ab1b850d2ecb28ee25720adc8096dee.
