@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] promql-cli: 0.2.1 -> 0.3.0
-Date: Thu, 12 Jan 2023 00:39:10 +0000
-Message-ID: <210282.patch.0c5559cf4f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <210282@nixpkgs.nixlore.dev>
-References: <210282@nixpkgs.nixlore.dev>
+Subject: tensorboard: build with buildBazelPackage
+Date: Thu, 12 Jan 2023 00:40:36 +0000
+Message-ID: <210283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210282/commits/0c5559cf4f2ed17653ba267f3fda1b229033a9c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210283
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/promql-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+The comment in https://github.com/NixOS/nixpkgs/blob/28c94a90d128f76af48703ebc4ae4544d06ec12d/pkgs/development/python-modules/tensorboard/default.nix#L20-L22 references https://github.com/tensorflow/tensorboard/issues/719 as the reason for not using `buildBazelPackage`, but that issue has been resolved.
 
-diff --git a/pkgs/tools/misc/promql-cli/default.nix b/pkgs/tools/misc/promql-cli/default.nix
-index 8bb8222c5df0..a65dfb87ea0a 100644
---- a/pkgs/tools/misc/promql-cli/default.nix
-+++ b/pkgs/tools/misc/promql-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "promql-cli";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "nalbury";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-uuoUvEBnLxopdt6u4vX6pYnuyOATwJFJo9ozQ9jhSyo=";
-+    hash = "sha256-EV63fdG+GF+kVLH2TxHPhRcUU5xBvkW5bhHC1lEoj84=";
-   };
- 
--  vendorHash = "sha256-OLkOyeLyBnNmijNYFrXIZ4nbOvV/65KIKjOFOVS9Yiw=";
-+  vendorHash = "sha256-jhNll04xGaxS6NJTh4spSW9zPrff8jk5OEQiRevPQwU=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+If it shouldn't use `buildBazelPackage` then the comment should be removed.
+
+### Notify maintainers
+@abbradar @veprbl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210283
