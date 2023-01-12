@@ -1,119 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.fssspec: Expose optional-dependencies
-Date: Thu, 12 Jan 2023 04:30:27 +0000
-Message-ID: <210303.patch.2daf31d0aa60@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pytorch-lightning: Fix build
+Date: Thu, 12 Jan 2023 04:30:28 +0000
+Message-ID: <210303.patch.9ecd6c4c2d84@nixpkgs.nixlore.dev>
 In-Reply-To: <210303@nixpkgs.nixlore.dev>
 References: <210303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210303/commits/2daf31d0aa604f95cdce4376565e54a6924fdce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210303/commits/9ecd6c4c2d848254716a5ef91d9dde5eebb5df24
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fsspec/default.nix         | 83 +++++++++++++++++++
- 1 file changed, 83 insertions(+)
+ .../pytorch-lightning/default.nix             | 50 +++++++++++++------
+ 1 file changed, 34 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
-index 452d9b49edfe..4eebfdf5d0a5 100644
---- a/pkgs/development/python-modules/fsspec/default.nix
-+++ b/pkgs/development/python-modules/fsspec/default.nix
-@@ -13,6 +13,20 @@
- , requests
- , smbprotocol
- , tqdm
+diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
+index 55e580308aa8..b5957968ba55 100644
+--- a/pkgs/development/python-modules/pytorch-lightning/default.nix
++++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
+@@ -1,47 +1,65 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
+-, future
++, pythonOlder
+ , fsspec
++, lightning-utilities
++, numpy
+ , packaging
+-, pytestCheckHook
+-, torch
+ , pyyaml
+-, tensorboard
++, tensorboardx
++, torch
+ , torchmetrics
+-, tqdm }:
++, tqdm
++, traitlets
 +
-+# optionals
-+, adlfs
-+, dask
-+, distributed
-+, dropbox
-+, fusepy
-+, gcsfs
-+, libarchive-c
-+, ocifs
-+, panel
-+, pyarrow
-+, pygit2
-+, s3fs
- }:
++# tests
++, psutil
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-@@ -37,6 +51,75 @@ buildPythonPackage rec {
+   pname = "pytorch-lightning";
+   version = "1.8.6";
+-
+-  disabled = isPy27;
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+-    owner = "PyTorchLightning";
+-    repo = pname;
++    owner = "Lightning-AI";
++    repo = "pytorch-lightning";
+     rev = "refs/tags/${version}";
+     hash = "sha256-5AyOCeRFiV7rdmoBPx03Xju6eTR/3jiE+HQBiEmdzmo=";
+   };
+ 
++  preConfigure = ''
++    export PACKAGE_NAME=pytorch
++ '';
++
+   propagatedBuildInputs = [
+-    packaging
+-    future
+     fsspec
+-    torch
++    numpy
++    packaging
+     pyyaml
+-    tensorboard
++    tensorboardx
++    torch
++    lightning-utilities
+     torchmetrics
      tqdm
++    traitlets
++  ]
++  ++ fsspec.optional-dependencies.http;
++
++  checkInputs = [
++    psutil
++    pytestCheckHook
    ];
  
-+  passthru.optional-dependencies = {
-+    entrypoints = [
-+    ];
-+    abfs = [
-+      adlfs
-+    ];
-+    adl = [
-+      adlfs
-+    ];
-+    dask = [
-+      dask
-+      distributed
-+    ];
-+    dropbox = [
-+      # missing dropboxdrivefs
-+      requests
-+      dropbox
-+    ];
-+    gcs = [
-+      gcsfs
-+    ];
-+    git = [
-+      pygit2
-+    ];
-+    github = [
-+      requests
-+    ];
-+    gs = [
-+      gcsfs
-+    ];
-+    hdfs = [
-+      pyarrow
-+    ];
-+    arrow = [
-+      pyarrow
-+    ];
-+    http = [
-+      aiohttp
-+      requests
-+    ];
-+    sftp = [
-+      paramiko
-+    ];
-+    s3 = [
-+      s3fs
-+    ];
-+    oci = [
-+      ocifs
-+    ];
-+    smb = [
-+      smbprotocol
-+    ];
-+    ssh = [
-+      paramiko
-+    ];
-+    fuse = [
-+      fusepy
-+    ];
-+    libarchive = [
-+      libarchive-c
-+    ];
-+    gui = [
-+      panel
-+    ];
-+    tqdm = [
-+      tqdm
-+    ];
-+  };
-+
-   checkInputs = [
-     numpy
-     pytest-asyncio
+-  checkInputs = [ pytestCheckHook ];
+   # Some packages are not in NixPkgs; other tests try to build distributed
+   # models, which doesn't work in the sandbox.
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pytorch_lightning" ];
++  pythonImportsCheck = [
++    "pytorch_lightning"
++  ];
+ 
+   meta = with lib; {
+     description = "Lightweight PyTorch wrapper for machine learning researchers";
