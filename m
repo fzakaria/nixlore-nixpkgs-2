@@ -1,15 +1,20 @@
-From: "vegerot" <vegerot@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
-Date: Thu, 12 Jan 2023 22:31:44 +0000
-Message-ID: <210324.c1381066817@nixpkgs.nixlore.dev>
-In-Reply-To: <210324@nixpkgs.nixlore.dev>
-References: <210324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.14.0 -> 0.15.0
+Date: Thu, 12 Jan 2023 22:34:01 +0000
+Message-ID: <210437.c1381068442@nixpkgs.nixlore.dev>
+In-Reply-To: <210437@nixpkgs.nixlore.dev>
+References: <210437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1381066817
-X-GitHub-Login: vegerot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210437#issuecomment-1381068442
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(or look into a tool like ReviewStack / Sapling) that is more capable of handling these kinds of reviews
+Result of `nixpkgs-review pr 210437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- restic
+- restique
