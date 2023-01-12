@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcium: init at 0.4.1
-Date: Thu, 12 Jan 2023 13:42:04 +0000
-Message-ID: <209645.c1380374450@nixpkgs.nixlore.dev>
-In-Reply-To: <209645@nixpkgs.nixlore.dev>
-References: <209645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: pass dependencies as environment variables
+Date: Thu, 12 Jan 2023 15:20:47 +0000
+Message-ID: <209562.c1380553595@nixpkgs.nixlore.dev>
+In-Reply-To: <209562@nixpkgs.nixlore.dev>
+References: <209562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209645#issuecomment-1380374450
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209562#issuecomment-1380553595
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> Makes sense to me, thanks.
+> 
+> Would you be interested in adding a Hometown package to Nixpkgs? We could then add a `services.mastodon.package` option to allow users easily to use Hometown instead of upstream Mastodom.
+
+Yep, I'd be happy to! Since it'd be an override of the existing Mastodon package, any suggestions on how to lay it out? Is it an issue to create `pkgs/servers/hometown/` and put everything there, but use `mastodon.override` to define the package?
