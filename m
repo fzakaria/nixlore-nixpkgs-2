@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BlueZ: Auxiliary config files are loaded from the package directory (`input.conf` / `network.conf`)
-Date: Thu, 12 Jan 2023 08:25:28 +0000
-Message-ID: <204418.c1379968206@nixpkgs.nixlore.dev>
-In-Reply-To: <204418@nixpkgs.nixlore.dev>
-References: <204418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodeenv: allow versions higher than specified
+Date: Thu, 12 Jan 2023 11:03:11 +0000
+Message-ID: <204278.c1380160174@nixpkgs.nixlore.dev>
+In-Reply-To: <204278@nixpkgs.nixlore.dev>
+References: <204278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204418#issuecomment-1379968206
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204278#issuecomment-1380160174
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/204653
+I'd appreciate a review @svanderburg. Not sure who else to ping since you're the only one that worked on this.
