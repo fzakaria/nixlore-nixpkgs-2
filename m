@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] cinnamon.cinnamon-common: 5.6.5 -> 5.6.6
-Date: Thu, 12 Jan 2023 12:30:55 +0000
-Message-ID: <210346.patch.35a8632ee1d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] cinnamon.xreader: 3.6.2 -> 3.6.3
+Date: Thu, 12 Jan 2023 12:30:56 +0000
+Message-ID: <210346.patch.c41e15834fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/35a8632ee1d99808e2fbb53930f39f217d0a8406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/c41e15834fa2069a98fb716eb53aeea47bd3e7f5
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/5.6.5...5.6.6
+https://github.com/linuxmint/xreader/compare/3.6.2...3.6.3
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/xreader/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index c0c63675cb50..6e49671f48bb 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -54,13 +54,13 @@
+diff --git a/pkgs/desktops/cinnamon/xreader/default.nix b/pkgs/desktops/cinnamon/xreader/default.nix
+index b03035bb0e1b..eea8ead9ac76 100644
+--- a/pkgs/desktops/cinnamon/xreader/default.nix
++++ b/pkgs/desktops/cinnamon/xreader/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "5.6.5";
-+  version = "5.6.6";
+   pname = "xreader";
+-  version = "3.6.2";
++  version = "3.6.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = pname;
      rev = version;
--    hash = "sha256-UAPzB4Ps/w0VQjbbVl4KMRghwMc4roJR2/ZWkmwOSos=";
-+    hash = "sha256-BRknGZOaN156fyETworGIdEiJWrf5uqFD/Nc88LcNcg=";
+-    sha256 = "sha256-cQ8ofBTOzHD1te2lXuCgJImgK3M1/lXmnh4yL4LfYx4=";
++    sha256 = "sha256-KuCcOnhM8AzKC8hfBpdcnC/ubDVsElKMZuxEnTcJLn0=";
    };
  
-   patches = [
+   nativeBuildInputs = [
