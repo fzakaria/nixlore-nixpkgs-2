@@ -1,31 +1,18 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emscripten: add raitobezarius as maintainer
-Date: Thu, 12 Jan 2023 17:35:16 +0000
-Message-ID: <210397.patch.6eaebaf95a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <210397@nixpkgs.nixlore.dev>
-References: <210397@nixpkgs.nixlore.dev>
+Subject: Re: Dangerous race conditions and non-atomic procedures in luksroot.nix HMAC-SHA1 procedure leads to data loss
+Date: Thu, 12 Jan 2023 17:36:50 +0000
+Message-ID: <210329.c1380769028@nixpkgs.nixlore.dev>
+In-Reply-To: <210329@nixpkgs.nixlore.dev>
+References: <210329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210397/commits/6eaebaf95a2b93b4ee7f86a01b896a588b69cbbe
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210329#issuecomment-1380769028
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> But no matter what we do, it seems like this code will always be destined to lose user data
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index d55ab92f3937..3daaccd7e0b3 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -133,7 +133,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/emscripten-core/emscripten";
-     description = "An LLVM-to-JavaScript Compiler";
-     platforms = platforms.all;
--    maintainers = with maintainers; [ qknight matthewbauer ];
-+    maintainers = with maintainers; [ qknight matthewbauer raitobezarius ];
-     license = licenses.ncsa;
-   };
- }
+Only lose the ability to boot, right? You did say manual recovery was possible.
+Can't we make the boot process detect this scenario and recover automatically? It could be tested by "configuring" the script to insert an `exit 1` or worse at that critical moment.
