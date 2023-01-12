@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotrue-supabase: 2.35.0 -> 2.40.1
-Date: Thu, 12 Jan 2023 00:01:49 +0000
-Message-ID: <210277.patch.f967b6a8e60c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotrue-supabase: 2.35.0 -> 2.40.1
+Date: Thu, 12 Jan 2023 00:02:20 +0000
+Message-ID: <210277.r1244786417@nixpkgs.nixlore.dev>
 In-Reply-To: <210277@nixpkgs.nixlore.dev>
 References: <210277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210277/commits/f967b6a8e60cfaade97bc0181d3b879252859674
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210277#pullrequestreview-1244786417
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gotrue/supabase.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/gotrue/supabase.nix b/pkgs/tools/security/gotrue/supabase.nix
-index 5cdbe402501c..5ae79472c949 100644
---- a/pkgs/tools/security/gotrue/supabase.nix
-+++ b/pkgs/tools/security/gotrue/supabase.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gotrue";
--  version = "2.35.0";
-+  version = "2.40.1";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-uFE2pcEpGhrl8LcZLvYEMlq8sgRmFkltf3H8huZzXpM=";
-+    hash = "sha256-PXWGjuLUHo+adlomL2HqdY7cPqFIS0ttg7hYHNbAWP4=";
-   };
- 
--  vendorHash = "sha256-uchgHxUczb4IIUkUdHWyeXWr2LXda6eWwjQxUBcPDoA=";
-+  vendorHash = "sha256-3dXfg9tblPx9V5LzzVm3UtCwGcPIAm2MaKm9JQi69mU=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
