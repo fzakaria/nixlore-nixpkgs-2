@@ -1,31 +1,41 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] flutter.mkFlutterApp: allow setting additional NIX_CFLAGS_COMPILE
-Date: Thu, 12 Jan 2023 01:43:23 +0000
-Message-ID: <210287.patch.eb900ab1072d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] flutter.mkFlutterApp: fix nondeterminism in deps fetching
+Date: Thu, 12 Jan 2023 01:43:24 +0000
+Message-ID: <210287.patch.103dbfece097@nixpkgs.nixlore.dev>
 In-Reply-To: <210287@nixpkgs.nixlore.dev>
 References: <210287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210287/commits/eb900ab1072dfe2ffeccea36e38c6a96346a32f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210287/commits/103dbfece097f044545dbfeef8468b4e411cd01d
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/flutter/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/flutter/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index a5d6108513ce..2f126ac10e91 100644
+index 2f126ac10e91..57327b103b95 100644
 --- a/pkgs/build-support/flutter/default.nix
 +++ b/pkgs/build-support/flutter/default.nix
-@@ -187,7 +187,7 @@ let
+@@ -114,6 +114,18 @@ let
+         make_deterministic_repo "$(dirname "$repoGit")"
+       done
  
-   # TODO: do we need this?
-   NIX_LDFLAGS = "-rpath ${lib.makeLibraryPath self.buildInputs}";
--  NIX_CFLAGS_COMPILE = "-I${xorg.libX11}/include";
-+  NIX_CFLAGS_COMPILE = toString (args.NIX_CFLAGS_COMPILE or "") + " -I${xorg.libX11}/include";
-   LD_LIBRARY_PATH = lib.makeLibraryPath self.buildInputs;
- 
-   configurePhase = ''
++      if [ -d "$RES/.pub-cache/git/cache" ]; then
++        find "$RES/.pub-cache/git/cache" -mindepth 1 -maxdepth 1 -type d | while read -r repoGit; do
++          (
++            cd "$repoGit"
++            git config pack.threads 1
++            git repack -A -d -f
++            rm -f config
++            git gc --prune=all --keep-largest-pack
++          )
++        done
++      fi
++
+       # dart _fetchedAt, etc
+       DART_DATE=$(date --date="@$SOURCE_DATE_EPOCH" -In | sed "s|,|.|g" | sed "s|+.*||g")
+       find "$RES/.pub-cache" -iname "*.json" -exec sed -r 's|.*_fetchedAt.*|    "_fetchedAt": "'"$DART_DATE"'",|g' -i {} +
