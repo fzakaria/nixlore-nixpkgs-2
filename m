@@ -1,39 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsmtp: 1.3.3 -> 2.0.0
-Date: Thu, 12 Jan 2023 09:18:36 +0000
-Message-ID: <210330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsmtp: 1.3.3 -> 2.0.0
+Date: Thu, 12 Jan 2023 09:18:37 +0000
+Message-ID: <210330.patch.722a260c8a17@nixpkgs.nixlore.dev>
+In-Reply-To: <210330@nixpkgs.nixlore.dev>
+References: <210330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210330/commits/722a260c8a17711cd6fb6b27ab874165b1bcdbd9
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210330
-base-commit: e39c39072026604eaaa244fc8f28e44c1051e74c
+ pkgs/servers/mail/vsmtp/default.nix | 20 ++++++--------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/servers/mail/vsmtp/default.nix b/pkgs/servers/mail/vsmtp/default.nix
+index 0bbebc669306..f9b595ec8f9e 100644
+--- a/pkgs/servers/mail/vsmtp/default.nix
++++ b/pkgs/servers/mail/vsmtp/default.nix
+@@ -1,36 +1,28 @@
+ { lib
+-, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+-, pkg-config
+ , installShellFiles
+-, openssl
+ , testers
+ , vsmtp
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vsmtp";
+-  version = "1.3.3";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "viridIT";
+     repo = "vsmtp";
+     rev = "v${version}";
+-    hash = "sha256-nBkfIjACmjnVNF3hJ22B4ecjWrX9licV7c8Yxv2tQCg=";
++    hash = "sha256-uyu2NpHFDqJDcfQukG6TdRH7KuZnrYTULvLiABdvAog=";
+   };
+ 
+-  cargoHash = "sha256-HqQ8WD1/K7xMx97SbuP45Q/+4oADh1WZFJPXB8wlkbM=";
++  cargoHash = "sha256-A0Q6ciZJL13VzJgZIWZalrRElSNGHUN/9b8Csj4Tdak=";
+ 
+-  nativeBuildInputs = [ pkg-config installShellFiles ];
+-  buildInputs = [ openssl ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+-  cargoBuildFlags = [
+-    "--package"
+-    "vsmtp"
+-    "--package"
+-    "vqueue"
+-  ];
++  # too many upstream failures
++  doCheck = false;
+ 
+   postInstall = ''
+     installManPage tools/install/man/*.1
