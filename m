@@ -1,19 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services/backup/syncoid: add per-command user option
-Date: Thu, 12 Jan 2023 08:43:15 +0000
-Message-ID: <208121.r1245173341@nixpkgs.nixlore.dev>
-In-Reply-To: <208121@nixpkgs.nixlore.dev>
-References: <208121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms2: 2.13.1 -> 2.14
+Date: Thu, 12 Jan 2023 12:18:22 +0000
+Message-ID: <208291.rc1068054671@nixpkgs.nixlore.dev>
+In-Reply-To: <208291.rc1067563199@nixpkgs.nixlore.dev>
+References: <208291@nixpkgs.nixlore.dev> <208291.rc1067563199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208121#pullrequestreview-1245173341
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208291#discussion_r1068054671
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My initial impression without trying it is that it looks like a good change that is worth to implement.
+> diff --git a/pkgs/development/libraries/lcms2/default.nix b/pkgs/development/libraries/lcms2/default.nix
+> @@ -1,24 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "mm2";
+> +    repo = "Little-CMS";
+> +    rev = "lcms${version}";
+> +    sha256 = "sha256-E4D25wRUPNvcaCR9Hx72Hfsb3sc7P5yb8EgfExFxZFg=";
+> +  };
+> +
+>    propagatedBuildInputs = [ libtiff libjpeg zlib ];
 
-I just want to try it before I give an approval :slightly_smiling_face: 
-
-In the meanwhile before I have time to try it out I would like to ask/request for a test case for this usage since we have tests for syncoid/sanoid :slightly_smiling_face:
+Looks like yes: https://github.com/mm2/Little-CMS/blob/lcms2.14/configure.ac
