@@ -1,41 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] gnome-secrets: 7.0 -> 7.2
-Date: Thu, 12 Jan 2023 12:31:36 +0000
-Message-ID: <210346.patch.a5dcbfc488f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] gallery-dl: 1.24.2 -> 1.24.4
+Date: Thu, 12 Jan 2023 12:31:37 +0000
+Message-ID: <210346.patch.9afc5a23d5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/a5dcbfc488f6cd42677c7afd212fb772135f9403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/9afc5a23d5c4fcc2c804207a6614ff2370076c7a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/World/secrets/-/compare/7.0...7.2
+https://github.com/mikf/gallery-dl/releases/tag/v1.24.4
 ---
- pkgs/applications/misc/gnome-secrets/default.nix | 4 ++--
+ pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gnome-secrets/default.nix b/pkgs/applications/misc/gnome-secrets/default.nix
-index d39ed4faf4dc..1b8a7e706dde 100644
---- a/pkgs/applications/misc/gnome-secrets/default.nix
-+++ b/pkgs/applications/misc/gnome-secrets/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index 2ec4d7df2402..41dab24db353 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -2,13 +2,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-secrets";
--  version = "7.0";
-+  version = "7.2";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
+ buildPythonApplication rec {
+   pname = "gallery-dl";
+-  version = "1.24.2";
++  version = "1.24.4";
+   format = "setuptools";
  
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "secrets";
-     rev = version;
--    sha256 = "sha256-P/1lKmWpwidW3fz2zxgVnFoHmROTVB//byDedoOC4u0=";
-+    hash = "sha256-CE0iuXYHBhu07mjfXCnAPZQUD1Wy95L+tvBT+uepbrk=";
+   src = fetchPypi {
+     inherit version;
+     pname = "gallery_dl";
+-    sha256 = "sha256-KqDprKoqpbNpUrM7nAYj71cuMh6U3s65kqVTW2cHeLc=";
++    sha256 = "sha256-g+nbHpbo6O4zoDJm6MRwCXY9pM73NV7RKR59s+8LM10=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
