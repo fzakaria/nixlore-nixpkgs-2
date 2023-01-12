@@ -1,25 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: allow overriding common.nix
-Date: Thu, 12 Jan 2023 19:54:32 +0000
-Message-ID: <210325.rc1068581411@nixpkgs.nixlore.dev>
-In-Reply-To: <210325.rc1068561488@nixpkgs.nixlore.dev>
-References: <210325@nixpkgs.nixlore.dev> <210325.rc1068561488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] evcc: 0.111.0 -> 0.111.1
+Date: Thu, 12 Jan 2023 19:54:50 +0000
+Message-ID: <210411.merged.1673553290@nixpkgs.nixlore.dev>
+In-Reply-To: <210411@nixpkgs.nixlore.dev>
+References: <210411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210325#discussion_r1068581411
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210411
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-> @@ -14,16 +14,19 @@ let
->    ];
->  in
->  
-> -callPackage ./common.nix { inherit stdenv; } {
-> +((lib.makeOverridable (callPackage ./common.nix { inherit stdenv; }) {
-> +  inherit withLinuxHeaders withGd;
-> +}).override(prev: {
-
-Ah, thanks for catching that.
+Merged into release-22.11 as 559cf99f6d895b7a3e80e07a2e478b81cca871f7.
