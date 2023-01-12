@@ -1,42 +1,21 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia_18-bin: 1.8.4 -> 1.8.5
-Date: Thu, 12 Jan 2023 00:34:43 +0000
-Message-ID: <210281.patch.dab251a32af9@nixpkgs.nixlore.dev>
-In-Reply-To: <210281@nixpkgs.nixlore.dev>
-References: <210281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: add enableCopyLibGccHack
+Date: Thu, 12 Jan 2023 00:39:08 +0000
+Message-ID: <210112.c1379661461@nixpkgs.nixlore.dev>
+In-Reply-To: <210112@nixpkgs.nixlore.dev>
+References: <210112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210281/commits/dab251a32af94e12d67535cf60060e702cec0fdc
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210112#issuecomment-1379661461
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/1.8-bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**As explained in my previous comments and commits**
 
-diff --git a/pkgs/development/compilers/julia/1.8-bin.nix b/pkgs/development/compilers/julia/1.8-bin.nix
-index b72cb8f18743..01806fc208a1 100644
---- a/pkgs/development/compilers/julia/1.8-bin.nix
-+++ b/pkgs/development/compilers/julia/1.8-bin.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "julia-bin";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = {
-     x86_64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
--      sha256 = "sha256-8EJ6TXkQxH3Hwx9lun7Kr+27wOzrOcMgo3+jNZgAT9U=";
-+      sha256 = "sha256-5xokgW6P6dX0gHZky7tCc49aqf4FOX01yB1MXWSbnQU=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
--      sha256 = "sha256-3EeYwc6HaPo1ly6LFJyjqF/GnhB0tgmnKyz+1cSqcFA=";
-+      sha256 = "sha256-ofY3tExx6pvJbXw+80dyTAVKHlInuYCt6/wzWZ5RU6Q=";
-     };
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
+- `pthread_**cancel**()` is asynchronous if `PTHREAD_CANCEL_ASYNCHRONOUS` is used.
+- if `PTHREAD_CANCEL_ASYNCHRONOUS` is not used, there is no need for stack unwinding, and no need for `libgcc_s`.
+- Real-world code rarely, if ever, uses `PTHREAD_CANCEL_ASYNCHRONOUS`.  No examples have been presented in this thread.
+
+We seem to be talking past each other.
