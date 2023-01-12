@@ -1,12 +1,12 @@
 From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_081/100]_terraform-providers.local:_2.2.3_=E2=86=92_2.3.?= =?utf-8?q?0?=
-Date: Thu, 12 Jan 2023 12:31:45 +0000
-Message-ID: <210346.patch.fbdb0a48573f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_082/100]_terraform-providers.opentelekomcloud:_1.32.1_?= =?utf-8?q?=E2=86=92_1.32.2?=
+Date: Thu, 12 Jan 2023 12:31:46 +0000
+Message-ID: <210346.patch.0664976e1396@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/fbdb0a48573f5ce0c0a42d00f32b962adc8b31fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/0664976e13962773db06b38ef1ba4ed488a6fa34
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3b37fd0927c6..03eef4c689a4 100644
+index 03eef4c689a4..1bcd12622e7a 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -688,13 +688,13 @@
-     "vendorHash": "sha256-Jlg3a91pOhMC5SALzL9onajZUZ2H9mXfU5CKvotbCbw="
+@@ -861,13 +861,13 @@
+     "vendorHash": "sha256-hHwFm+gSMjN4YQEFd/dd50G0uZsxzqi21tHDf4mPBLY="
    },
-   "local": {
--    "hash": "sha256-l9XQpIMMar7ForZuBcGOmqrRuSnthIrilr4CHJ5SiaU=",
-+    "hash": "sha256-7P6p23lQ/2Ko/RKETVe7oSZUDwKeGdznUSvbxPWds+Y=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/local",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-local",
--    "rev": "v2.2.3",
-+    "rev": "v2.3.0",
+   "opentelekomcloud": {
+-    "hash": "sha256-UCnFMsxYD0eGJCtdbV77T62lpmfUH7OZlfL5YEYwcnA=",
++    "hash": "sha256-brODSqSwZXy3B/F5jqPz1h5UJ2hNncG7tIpICJjoBW4=",
+     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
+     "owner": "opentelekomcloud",
+     "repo": "terraform-provider-opentelekomcloud",
+-    "rev": "v1.32.1",
++    "rev": "v1.32.2",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-5rqn9/NE7Q0VI6SRd2VFKJl4npz9Y0Qp1pEpfj9KxrQ="
-+    "vendorHash": "sha256-NXSquRqBaENxWX+ZukDJie/EU+wdEQSxvZQEZqjL+ug="
+-    "vendorHash": "sha256-gVkbVF2eG8k9vy4BuuoY+s5Uw1QMJ0Q2BHtHDMRpDvY="
++    "vendorHash": "sha256-p01ZIAt8cUv/UklRnMu+TTmfEw8jdde9C4nUJrhA7wE="
    },
-   "lxd": {
-     "hash": "sha256-2YqziG5HZbD/Io/vKYZFZK1PFYVYHOjzHah7s3xEtR0=",
+   "opsgenie": {
+     "hash": "sha256-6lbJyBppfRqqmYpPgyzUTvnvHPSWjE3SJULqliZ2iUI=",
