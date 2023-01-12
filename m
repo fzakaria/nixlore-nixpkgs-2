@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nodejs: 14.21.1 -> 14.21.2, 16.18.1 -> 16.19.0, 18.12.1 -> 18.13.0, 19.2.0 -> 19.4.0
-Date: Thu, 12 Jan 2023 12:09:52 +0000
-Message-ID: <209766.c1380234893@nixpkgs.nixlore.dev>
-In-Reply-To: <209766@nixpkgs.nixlore.dev>
-References: <209766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: always use profile_path() for system closure paths
+Date: Thu, 12 Jan 2023 12:57:22 +0000
+Message-ID: <209829.c1380298406@nixpkgs.nixlore.dev>
+In-Reply-To: <209829@nixpkgs.nixlore.dev>
+References: <209829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209766#issuecomment-1380234893
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209829#issuecomment-1380298406
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you! Please target it to `staging-next`
-
-@marsam Thanks for the review. I retargeted the PR to staging-next.
+Initial testing looks good.
