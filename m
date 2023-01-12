@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] augeas: various small improvements
-Date: Thu, 12 Jan 2023 00:52:51 +0000
-Message-ID: <204097.c1379669735@nixpkgs.nixlore.dev>
-In-Reply-To: <204097@nixpkgs.nixlore.dev>
-References: <204097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supermin: init at 5.2.2
+Date: Thu, 12 Jan 2023 01:12:51 +0000
+Message-ID: <204096.merged.1673485971@nixpkgs.nixlore.dev>
+In-Reply-To: <204096@nixpkgs.nixlore.dev>
+References: <204096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204097#issuecomment-1379669735
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204096
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #210285 for `release-22.11`.
+Merged into master as cbf163490ee48213eb8fe8e75623fc0aaeade0f5.
