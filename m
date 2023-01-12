@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon RX 7900 XTX not supported
-Date: Thu, 12 Jan 2023 19:26:43 +0000
-Message-ID: <207552.c1380903582@nixpkgs.nixlore.dev>
-In-Reply-To: <207552@nixpkgs.nixlore.dev>
-References: <207552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-beta: 5.0-17269 -> 5.0-17995
+Date: Thu, 12 Jan 2023 21:14:39 +0000
+Message-ID: <207394.c1381001218@nixpkgs.nixlore.dev>
+In-Reply-To: <207394@nixpkgs.nixlore.dev>
+References: <207394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1380903582
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207394#issuecomment-1381001218
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@athas put `"zink"` in our mesa's `galliumDrivers` and set `MESA_LOADER_DRIVER_OVERRIDE=zink` globally.
+There's a way to work around the Qt 6 problem by setting an environment variable (see upstream bug report linked above). Any thoughts to adding that through makeWrapper / wrapProgram?
