@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-iot: 2.7.0 -> 2.8.0
-Date: Thu, 12 Jan 2023 16:48:03 +0000
-Message-ID: <210381.patch.b82416c9f209@nixpkgs.nixlore.dev>
-In-Reply-To: <210381@nixpkgs.nixlore.dev>
-References: <210381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.13.5 -> 0.13.7
+Date: Thu, 12 Jan 2023 16:49:08 +0000
+Message-ID: <210217.merged.1673542148@nixpkgs.nixlore.dev>
+In-Reply-To: <210217@nixpkgs.nixlore.dev>
+References: <210217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210381/commits/b82416c9f2093b98904fe1af3cec94de4f8bf6cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210217
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-iot/default.nix b/pkgs/development/python-modules/google-cloud-iot/default.nix
-index 4cbfcbe42423..b973d1a95da7 100644
---- a/pkgs/development/python-modules/google-cloud-iot/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iot/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-iot";
--  version = "2.7.0";
-+  version = "2.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vV5emuGcFwUctnPNRW1NSFej599Lc6rFSKAlaaCatZw=";
-+    hash = "sha256-YckGLp3A4rngs/KXOg3/AE4RyboUIoy0NGf44unn/ns=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 65c841d1e4b71a22ae7d8209772a1aaa636f3b69.
