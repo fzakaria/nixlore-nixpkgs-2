@@ -1,33 +1,42 @@
-From: "Uri Baghin" <uri@canva.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] envoy: fix deps hashes
-Date: Thu, 12 Jan 2023 12:31:20 +0000
-Message-ID: <210346.patch.5fe2aa39debf@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] julia_18-bin: 1.8.4 -> 1.8.5
+Date: Thu, 12 Jan 2023 12:31:21 +0000
+Message-ID: <210346.patch.dab251a32af9@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/5fe2aa39debf398d0053b0c475de7cf37ef8fece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/dab251a32af94e12d67535cf60060e702cec0fdc
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/envoy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/julia/1.8-bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
-index 709726bc846d..aed6a36be1d7 100644
---- a/pkgs/servers/http/envoy/default.nix
-+++ b/pkgs/servers/http/envoy/default.nix
-@@ -83,8 +83,8 @@ buildBazelPackage rec {
+diff --git a/pkgs/development/compilers/julia/1.8-bin.nix b/pkgs/development/compilers/julia/1.8-bin.nix
+index b72cb8f18743..01806fc208a1 100644
+--- a/pkgs/development/compilers/julia/1.8-bin.nix
++++ b/pkgs/development/compilers/julia/1.8-bin.nix
+@@ -2,16 +2,16 @@
  
-   fetchAttrs = {
-     sha256 = {
--      x86_64-linux = "sha256-drgZSTCDcef9jNZ6E8KtqxqkxhnQ+UiYo5CeUPBPryE=";
--      aarch64-linux = "sha256-FJwLUT3NVEH6u9756n2+J83FiKGsvIvlllbDvW+wpSI=";
-+      x86_64-linux = "sha256-UXTh5sCN7PJxNbTaG47YnW7aQBBtu101UjfsWU1CtBw=";
-+      aarch64-linux = "sha256-uynV2/RWBybR2bjErDjcfoacv5vsI4GJ3SL4OF1kFOE=";
-     }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
-     dontUseCmakeConfigure = true;
-     dontUseGnConfigure = true;
+ stdenv.mkDerivation rec {
+   pname = "julia-bin";
+-  version = "1.8.4";
++  version = "1.8.5";
+ 
+   src = {
+     x86_64-linux = fetchurl {
+       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
+-      sha256 = "sha256-8EJ6TXkQxH3Hwx9lun7Kr+27wOzrOcMgo3+jNZgAT9U=";
++      sha256 = "sha256-5xokgW6P6dX0gHZky7tCc49aqf4FOX01yB1MXWSbnQU=";
+     };
+     aarch64-linux = fetchurl {
+       url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
+-      sha256 = "sha256-3EeYwc6HaPo1ly6LFJyjqF/GnhB0tgmnKyz+1cSqcFA=";
++      sha256 = "sha256-ofY3tExx6pvJbXw+80dyTAVKHlInuYCt6/wzWZ5RU6Q=";
+     };
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
