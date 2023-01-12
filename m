@@ -1,132 +1,139 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.home-assistant-chip-core: init at 2022.12.0
-Date: Thu, 12 Jan 2023 03:27:20 +0000
-Message-ID: <210297.patch.2ec1b3609aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.python-matter-server: init at 1.0.8
+Date: Thu, 12 Jan 2023 03:27:21 +0000
+Message-ID: <210297.patch.b2a31645aad4@nixpkgs.nixlore.dev>
 In-Reply-To: <210297@nixpkgs.nixlore.dev>
 References: <210297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210297/commits/2ec1b3609aed22f2efe58769acdad20dfeaac05d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210297/commits/b2a31645aad4f300076baf1b37ef20543de1d8d3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../home-assistant-chip-core/default.nix      | 93 +++++++++++++++++++
+ .../python-matter-server/default.nix          | 86 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 95 insertions(+)
- create mode 100644 pkgs/development/python-modules/home-assistant-chip-core/default.nix
+ 3 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-matter-server/default.nix
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
 new file mode 100644
-index 000000000000..1394eef5cbdb
+index 000000000000..06d96a6d6dfc
 --- /dev/null
-+++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-@@ -0,0 +1,93 @@
++++ b/pkgs/development/python-modules/python-matter-server/default.nix
+@@ -0,0 +1,86 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, pythonOlder
 +
 +# build
-+, autoPatchelfHook
-+
-+# runtime
-+, openssl_1_1
++, setuptools
 +
 +# propagates
++, aiohttp
++, aiorun
 +, coloredlogs
-+, construct
 +, dacite
-+, rich
-+, pyyaml
-+, ipdb
-+, deprecation
-+, mobly
-+, pygobject3
++, orjson
++, home-assistant-chip-clusters
++
++# optionals
++, home-assistant-chip-core
++
++# tests
++, python
++, pytest
++, pytest-aiohttp
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "home-assistant-chip-core";
-+  version = "2022.12.0";
-+  format = "wheel";
++  pname = "python-matter-server";
++  version = "1.0.8";
++  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
-+  src = let
-+    system = {
-+      "aarch64-linux" = {
-+        name = "aarch64";
-+        hash = "sha256-oNqrvbzXeXpMG3v9RK6kppONH4n7xLVaJCEFXxVj2jE=";
-+      };
-+      "x86_64-linux" = {
-+        name = "x86_64";
-+        hash = "sha256-S5n1MUig8ZDSLgWeVmu+5qLZ4kfHQUC9qZcVfM8rPvw=";
-+      };
-+    }.${stdenv.system} or (throw "Unsupported system");
-+  in fetchPypi {
-+    pname = "home_assistant_chip_core";
-+    inherit version format;
-+    dist = "cp37";
-+    python = "cp37";
-+    abi = "abi3";
-+    platform = "manylinux_2_31_${system.name}";
-+    hash = system.hash;
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "python-matter-server";
++    rev = "refs/tags/${version}";
++    hash = "sha256-7w2Gg70Sl84zs55z6Hg8JPtkY9dNzyb1iBC6O4ulr1M=";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    openssl_1_1
++    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
++    aiohttp
++    aiorun
 +    coloredlogs
-+    construct
 +    dacite
-+    rich
-+    pyyaml
-+    ipdb
-+    deprecation
-+    mobly
-+    pygobject3
++    orjson
++    home-assistant-chip-clusters
 +  ];
 +
-+  pythonImportsCheck = [
-+    "chip"
-+    "chip.ble"
-+    # https://github.com/project-chip/connectedhomeip/pull/24376
-+    #"chip.configuration"
-+    "chip.discovery"
-+    "chip.native"
-+    "chip.storage"
-+  ];
++  passthru.optional-dependencies = {
++    server = [
++      home-assistant-chip-core
++    ];
++  };
 +
-+  doCheck = false; # no tests
++  checkInputs = [
++    pytest-aiohttp
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++
++  preCheck = let
++    pythonEnv = python.withPackages (_: propagatedBuildInputs ++ checkInputs ++ [ pytest ]);
++  in
++  ''
++    export PYTHONPATH=${pythonEnv}/${python.sitePackages}
++  '';
++
++  pytestFlagsArray = [
++    # Upstream theymselves limit the test scope
++    # https://github.com/home-assistant-libs/python-matter-server/blob/main/.github/workflows/test.yml#L65
++    "tests/server"
++  ];
 +
 +  meta = with lib; {
-+    description = "Python-base APIs and tools for CHIP";
-+    homepage = "https://github.com/home-assistant-libs/chip-wheels";
++    changelog = "https://github.com/home-assistant-libs/python-matter-server/releases/tag/${version}";
++    description = "Python server to interact with Matter";
++    homepage = "https://github.com/home-assistant-libs/python-matter-server";
 +    license = licenses.asl20;
 +    maintainers = teams.home-assistant.members;
-+    platforms = platforms.linux;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1034c5c363c..726005ac20aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17845,6 +17845,8 @@ with pkgs;
+ 
+   python-language-server = callPackage ../development/dotnet-modules/python-language-server { };
+ 
++  python-matter-server = with python3Packages; toPythonApplication python-matter-server;
++
+   minify = callPackage ../development/web/minify { };
+ 
+   minizinc = callPackage ../development/tools/minizinc { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20cf8fcdce23..d29101025ae0 100644
+index d29101025ae0..9463b4734a26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4299,6 +4299,8 @@ self: super: with self; {
+@@ -9227,6 +9227,8 @@ self: super: with self; {
  
-   home-assistant-chip-clusters = callPackage ../development/python-modules/home-assistant-chip-clusters { };
+   python-markdown-math = callPackage ../development/python-modules/python-markdown-math { };
  
-+  home-assistant-chip-core = callPackage ../development/python-modules/home-assistant-chip-core { };
++  python-matter-server = callPackage ../development/python-modules/python-matter-server { };
 +
-   homeassistant-pyozw = callPackage ../development/python-modules/homeassistant-pyozw { };
+   python-miio = callPackage ../development/python-modules/python-miio { };
  
-   homeconnect = callPackage ../development/python-modules/homeconnect { };
+   python-mimeparse = callPackage ../development/python-modules/python-mimeparse { };
