@@ -1,27 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: pass through meta
-Date: Thu, 12 Jan 2023 20:38:43 +0000
-Message-ID: <210418.rc1068631948@nixpkgs.nixlore.dev>
-In-Reply-To: <210418.rc1068631013@nixpkgs.nixlore.dev>
-References: <210418@nixpkgs.nixlore.dev> <210418.rc1068631013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.cubical: clean up
+Date: Thu, 12 Jan 2023 20:42:16 +0000
+Message-ID: <210405.rc1068634644@nixpkgs.nixlore.dev>
+In-Reply-To: <210405.patch.1bc5ddcff407@nixpkgs.nixlore.dev>
+References: <210405@nixpkgs.nixlore.dev> <210405.patch.1bc5ddcff407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210418#discussion_r1068631948
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210405#discussion_r1068634644
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-> @@ -22,13 +22,14 @@ let
+> diff --git a/pkgs/development/libraries/agda/cubical/default.nix b/pkgs/development/libraries/agda/cubical/default.nix
+> @@ -11,15 +11,15 @@ mkDerivation rec {
 > [...]
->    } ''
->      mkdir -p $out/bin
->      makeWrapper ${Agda}/bin/agda $out/bin/agda \
->        --add-flags "--with-compiler=${ghc}/bin/ghc" \
->        --add-flags "--library-file=${library-file}" \
->        --add-flags "--local-interfaces"
-> -    makeWrapper ${Agda}/bin/agda-mode $out/bin/agda-mode
-> +    ln -s ${Agda}/bin/agda-mode $out/bin/agda-mode
+> +  LC_ALL = "C.UTF-8";
+>  
+>    # The cubical library has several `Everything.agda` files, which are
+>    # compiled through the make file they provide.
+> -  nativeBuildInputs = [ ghc glibcLocales ];
+> +  nativeBuildInputs = [ ghc ];
+>    buildPhase = ''
+> +    runHook preBuild
 
-Yes.
+Are these needed to get the locale to work?
