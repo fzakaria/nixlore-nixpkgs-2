@@ -1,19 +1,41 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
-Date: Thu, 12 Jan 2023 10:07:00 +0000
-Message-ID: <210205.c1380091892@nixpkgs.nixlore.dev>
-In-Reply-To: <210205@nixpkgs.nixlore.dev>
-References: <210205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] sphinx: 5.3.0 -> 6.1.3
+Date: Thu, 12 Jan 2023 10:10:32 +0000
+Message-ID: <210338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#issuecomment-1380091892
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210338
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more research notes:
-- It seems all the in-kernel fonts are [CP437](https://en.wikipedia.org/wiki/Code_page_437#Character_set), which makes sense given Linux's history. This charset has basic Latin support (with a few accented letters), and a subset of the Greek alphabet (useless for i18n purposes).
-- NixOS's current default `console.font` is [Latin-2](https://en.wikipedia.org/wiki/ISO/IEC_8859-2), which is designed for Central and Eastern-European languages using the Latin script. It doesn't cover enough characters for French, for example. Hardly an upgrade over the above, I don't think changing this would break much.
-- The current hidpi default (Terminus's v variant, uses the uni/xos4-2.uni character table in source) is a 512 character font. This covers about a third of Terminus's full set, and includes a whopping 225 Latin, 47 Greek, and 101 Cyrillic characters. The remaining 139 are special characters and are less relevant to i18n support. This should easily cover most European languages, but it's still very euro-centric. It's also inconsistent with the base default.
-- The kernel console deliberately has limited unicode support, and as far as I can tell, it can only handle 256 and 512 character fonts, plus a simple codepoint to glyph mapping. It's not really suited for casual use, and i18n support can only go so far (for example, I'm not sure it's possible to reasonably support CJK scripts). Proper i18n can only happen in userspace.
+https://www.sphinx-doc.org/en/master/changes.html#release-6-1-3-released-jan-10-2023
+
+Unblocks https://github.com/NixOS/nixpkgs/pull/208594#issuecomment-1380037388
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210338
+base-commit: 789dec3d9d7538a940f7113b204524f3824b00b0
