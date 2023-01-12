@@ -1,54 +1,50 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] dynamips: 0.2.22 -> 0.2.23
-Date: Thu, 12 Jan 2023 12:30:32 +0000
-Message-ID: <210346.patch.7a5b362ea109@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] usql: 0.13.4 -> 0.13.5
+Date: Thu, 12 Jan 2023 12:30:33 +0000
+Message-ID: <210346.patch.974ed2cc0764@nixpkgs.nixlore.dev>
 In-Reply-To: <210346@nixpkgs.nixlore.dev>
 References: <210346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/7a5b362ea10978a00dde812922388db2956dcb09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210346/commits/974ed2cc0764ce906765365b7d97ee957f01a716
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/dynamips/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/usql/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/emulators/dynamips/default.nix b/pkgs/applications/emulators/dynamips/default.nix
-index 9c7261f09301..80910700da93 100644
---- a/pkgs/applications/emulators/dynamips/default.nix
-+++ b/pkgs/applications/emulators/dynamips/default.nix
-@@ -4,17 +4,18 @@
- , cmake
- , libelf
- , libpcap
-+, nix-update-script
- }:
+diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+index edee8a37fe7a..95c3153eeb08 100644
+--- a/pkgs/applications/misc/usql/default.nix
++++ b/pkgs/applications/misc/usql/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , fetchFromGitHub
+ , buildGoModule
+ , unixODBC
+@@ -11,18 +10,18 @@
  
- stdenv.mkDerivation rec {
-   pname = "dynamips";
--  version = "0.2.22";
-+  version = "0.2.23";
+ buildGoModule rec {
+   pname = "usql";
+-  version = "0.13.4";
++  version = "0.13.5";
  
    src = fetchFromGitHub {
-     owner = "GNS3";
-     repo = pname;
+     owner = "xo";
+     repo = "usql";
      rev = "v${version}";
--    sha256 = "1fjjjdaxlw1k95kyq73fndn21qfhrm4cn79av0i4sn7anhg8m83f";
-+    hash = "sha256-+h+WsZ/QrDd+dNrR6CJb2uMG+vbUvK8GTxFJZOxknL0=";
+-    hash = "sha256-YshGqp27N1iOBWSE9UH1zsQlFar2uKf4Jq2W8kSN0Qc=";
++    hash = "sha256-Tsv2nUlxu/nUsupQgYn1CAy/mrwq14OEFZErgO34thU=";
    };
  
-   nativeBuildInputs = [ cmake ];
-@@ -22,6 +23,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ unixODBC icu ];
  
-   cmakeFlags = [ "-DDYNAMIPS_CODE=stable" ];
+-  vendorHash = "sha256-qHs5Z7NRdQKPOmYSozhSVQfINMxJewVwQ1Gi4SMWT+8=";
++  vendorHash = "sha256-Zd8/1i9YwVoOoJ1NG5gMGB781IbNBL5lfkrSwYNn9Hg=";
+   proxyVendor = true;
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = with lib; {
-     inherit (src.meta) homepage;
-     description = "A Cisco router emulator";
+   # Exclude broken impala & hive driver
