@@ -1,78 +1,55 @@
 From: "Matthew \"strager\" Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zig: rename to zig_0_9 to prepare for version 0.10
-Date: Thu, 12 Jan 2023 08:09:07 +0000
-Message-ID: <210324.patch.aea9b201cbbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zig_0_10: init at 0.10.1
+Date: Thu, 12 Jan 2023 08:09:08 +0000
+Message-ID: <210324.patch.db76c9e04a75@nixpkgs.nixlore.dev>
 In-Reply-To: <210324@nixpkgs.nixlore.dev>
 References: <210324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324/commits/aea9b201cbbe9b04bfdf7b5b76f50f8fc9a86ed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324/commits/db76c9e04a75599c094d6ffccfcbf40c17004207
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Several Zig-using packages are broken with a newer version of Zig, and
-other packages are blocked on a Zig upgrade.
+On Linux, upgrade Zig to version 0.10.1.
 
-Prepare for two Zig versions side-by-side by renaming default.nix to
-0.9.1.nix.
+On macOS/Darwin, Zig version 0.10.1 is broken, so keep 0.9.1.
+
+Several Zig-using packages are broken with Zig version 0.10.1, so pin
+those packages to Zig version 0.9.1.
 ---
- pkgs/development/compilers/zig/0.9.1.nix   | 82 ++++++++++++++++++++++
- pkgs/development/compilers/zig/default.nix | 82 ----------------------
- pkgs/top-level/all-packages.nix            |  3 +-
- 3 files changed, 84 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/development/compilers/zig/0.9.1.nix
- delete mode 100644 pkgs/development/compilers/zig/default.nix
+ pkgs/development/compilers/zig/0.10.nix | 69 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         | 39 ++++++++++----
+ 2 files changed, 99 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/compilers/zig/0.10.nix
 
-diff --git a/pkgs/development/compilers/zig/0.9.1.nix b/pkgs/development/compilers/zig/0.9.1.nix
+diff --git a/pkgs/development/compilers/zig/0.10.nix b/pkgs/development/compilers/zig/0.10.nix
 new file mode 100644
-index 000000000000..e7c62a4cf938
+index 000000000000..89f23b9ca25d
 --- /dev/null
-+++ b/pkgs/development/compilers/zig/0.9.1.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/compilers/zig/0.10.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
++, coreutils
 +, llvmPackages
 +, libxml2
 +, zlib
 +}:
 +
-+let
-+  zig_0_10_0 = fetchFromGitHub {
-+    owner = "ziglang";
-+    repo = "zig";
-+    rev = "0.10.0";
-+    hash = "sha256-DNs937N7PLQimuM2anya4npYXcj6cyH+dRS7AiOX7tw=";
-+  };
-+in
 +stdenv.mkDerivation rec {
 +  pname = "zig";
-+  version = "0.9.1";
++  version = "0.10.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "ziglang";
 +    repo = pname;
 +    rev = version;
-+    hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
++    hash = "sha256-69QIkkKzApOGfrBdgtmxFMDytRkSh+0YiaJQPbXsBeo=";
 +  };
-+
-+  patches = [
-+    # Fix index out of bounds reading RPATH (cherry-picked from 0.10-dev)
-+    ./rpath.patch
-+    # Fix build on macOS 13 (cherry-picked from 0.10-dev)
-+    ./ventura.patch
-+  ];
-+
-+  # TODO: remove on next upgrade
-+  prePatch = ''
-+    cp -R ${zig_0_10_0}/lib/libc/include/any-macos.13-any lib/libc/include/any-macos.13-any
-+    cp -R ${zig_0_10_0}/lib/libc/include/aarch64-macos.13-none lib/libc/include/aarch64-macos.13-gnu
-+    cp -R ${zig_0_10_0}/lib/libc/include/x86_64-macos.13-none lib/libc/include/x86_64-macos.13-gnu
-+    cp ${zig_0_10_0}/lib/libc/darwin/libSystem.13.tbd lib/libc/darwin/
-+  '';
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -80,6 +57,7 @@ index 000000000000..e7c62a4cf938
 +  ];
 +
 +  buildInputs = [
++    coreutils
 +    libxml2
 +    zlib
 +  ] ++ (with llvmPackages; [
@@ -92,16 +70,20 @@ index 000000000000..e7c62a4cf938
 +    export HOME=$TMPDIR;
 +  '';
 +
++  postPatch = ''
++    # Zig's build looks at /usr/bin/env to find dynamic linking info. This
++    # doesn't work in Nix' sandbox. Use env from our coreutils instead.
++    substituteInPlace lib/std/zig/system/NativeTargetInfo.zig --replace "/usr/bin/env" "${coreutils}/bin/env"
++  '';
++
 +  cmakeFlags = [
 +    # file RPATH_CHANGE could not write new RPATH
 +    "-DCMAKE_SKIP_BUILD_RPATH=ON"
 +  ];
 +
 +  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
-+    runHook postCheck
++  installCheckPhase = ''
++    $out/bin/zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
 +  '';
 +
 +  meta = with lib; {
@@ -111,109 +93,109 @@ index 000000000000..e7c62a4cf938
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
 +    platforms = platforms.unix;
++    # Build fails on Darwin on both AArch64 and x86_64:
++    # https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1381313616
++    # https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1381236045
++    broken = stdenv.isDarwin;
 +  };
 +}
-diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-deleted file mode 100644
-index e7c62a4cf938..000000000000
---- a/pkgs/development/compilers/zig/default.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, llvmPackages
--, libxml2
--, zlib
--}:
--
--let
--  zig_0_10_0 = fetchFromGitHub {
--    owner = "ziglang";
--    repo = "zig";
--    rev = "0.10.0";
--    hash = "sha256-DNs937N7PLQimuM2anya4npYXcj6cyH+dRS7AiOX7tw=";
--  };
--in
--stdenv.mkDerivation rec {
--  pname = "zig";
--  version = "0.9.1";
--
--  src = fetchFromGitHub {
--    owner = "ziglang";
--    repo = pname;
--    rev = version;
--    hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
--  };
--
--  patches = [
--    # Fix index out of bounds reading RPATH (cherry-picked from 0.10-dev)
--    ./rpath.patch
--    # Fix build on macOS 13 (cherry-picked from 0.10-dev)
--    ./ventura.patch
--  ];
--
--  # TODO: remove on next upgrade
--  prePatch = ''
--    cp -R ${zig_0_10_0}/lib/libc/include/any-macos.13-any lib/libc/include/any-macos.13-any
--    cp -R ${zig_0_10_0}/lib/libc/include/aarch64-macos.13-none lib/libc/include/aarch64-macos.13-gnu
--    cp -R ${zig_0_10_0}/lib/libc/include/x86_64-macos.13-none lib/libc/include/x86_64-macos.13-gnu
--    cp ${zig_0_10_0}/lib/libc/darwin/libSystem.13.tbd lib/libc/darwin/
--  '';
--
--  nativeBuildInputs = [
--    cmake
--    llvmPackages.llvm.dev
--  ];
--
--  buildInputs = [
--    libxml2
--    zlib
--  ] ++ (with llvmPackages; [
--    libclang
--    lld
--    llvm
--  ]);
--
--  preBuild = ''
--    export HOME=$TMPDIR;
--  '';
--
--  cmakeFlags = [
--    # file RPATH_CHANGE could not write new RPATH
--    "-DCMAKE_SKIP_BUILD_RPATH=ON"
--  ];
--
--  doCheck = true;
--  checkPhase = ''
--    runHook preCheck
--    ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
--    runHook postCheck
--  '';
--
--  meta = with lib; {
--    homepage = "https://ziglang.org/";
--    description =
--      "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
--    license = licenses.mit;
--    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
--    platforms = platforms.unix;
--  };
--}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 21635140ebbf..1e347014a840 100644
+index 1e347014a840..97f577b3c49e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23742,9 +23742,10 @@ with pkgs;
-   libzra = callPackage ../development/libraries/libzra { };
+@@ -5355,9 +5355,13 @@ with pkgs;
  
-   # requires a newer Apple SDK
--  zig = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig {
-+  zig_0_9 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.9.1.nix {
+   rex = callPackage ../tools/system/rex { };
+ 
+-  river = callPackage ../applications/window-managers/river { };
++  river = callPackage ../applications/window-managers/river {
++    zig = zig_0_9;
++  };
+ 
+-  rivercarro = callPackage ../applications/misc/rivercarro { };
++  rivercarro = callPackage ../applications/misc/rivercarro {
++    zig = zig_0_9;
++  };
+ 
+   rmapi = callPackage ../applications/misc/remarkable/rmapi { };
+ 
+@@ -7201,7 +7205,9 @@ with pkgs;
+ 
+   findutils = callPackage ../tools/misc/findutils { };
+ 
+-  findup = callPackage ../tools/misc/findup { };
++  findup = callPackage ../tools/misc/findup {
++    zig = zig_0_9;
++  };
+ 
+   bsd-finger = callPackage ../tools/networking/bsd-finger { };
+   bsd-fingerd = bsd-finger.override({ buildClient = false; });
+@@ -18732,7 +18738,9 @@ with pkgs;
+ 
+   ytt = callPackage ../development/tools/ytt {};
+ 
+-  zls = callPackage ../development/tools/zls { };
++  zls = callPackage ../development/tools/zls {
++    zig = zig_0_9;
++  };
+ 
+   zydis = callPackage ../development/libraries/zydis { };
+ 
+@@ -23745,7 +23753,12 @@ with pkgs;
+   zig_0_9 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.9.1.nix {
      llvmPackages = llvmPackages_13;
    };
-+  zig = zig_0_9;
+-  zig = zig_0_9;
++  # requires a newer Apple SDK
++  zig_0_10 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.10.nix {
++    llvmPackages = llvmPackages_15;
++  };
++  # Zig 0.10.1 is broken on Darwin, so use 0.9.1 on Darwin instead.
++  zig = if stdenv.isDarwin then zig_0_9 else zig_0_10;
  
    zimlib = callPackage ../development/libraries/zimlib { };
+ 
+@@ -30078,7 +30091,9 @@ with pkgs;
+ 
+   waybar = callPackage ../applications/misc/waybar {};
+ 
+-  waylock = callPackage ../applications/misc/waylock {};
++  waylock = callPackage ../applications/misc/waylock {
++    zig = zig_0_9;
++  };
+ 
+   wayshot = callPackage ../tools/misc/wayshot { };
+ 
+@@ -30995,7 +31010,9 @@ with pkgs;
+ 
+   merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
+ 
+-  mepo = callPackage ../applications/misc/mepo { };
++  mepo = callPackage ../applications/misc/mepo {
++    zig = zig_0_9;
++  };
+ 
+   meshcentral = callPackage ../tools/admin/meshcentral { };
+ 
+@@ -31635,7 +31652,9 @@ with pkgs;
+ 
+   netcoredbg = callPackage ../development/tools/misc/netcoredbg { };
+ 
+-  ncdu = callPackage ../tools/misc/ncdu { };
++  ncdu = callPackage ../tools/misc/ncdu {
++    zig = zig_0_9;
++  };
+   ncdu_1 = callPackage ../tools/misc/ncdu/1.nix { };
+ 
+   ncdc = callPackage ../applications/networking/p2p/ncdc { };
+@@ -34656,7 +34675,9 @@ with pkgs;
+     inherit (perlPackages) PathTiny;
+   };
+ 
+-  blackshades = callPackage ../games/blackshades { };
++  blackshades = callPackage ../games/blackshades {
++    zig = zig_0_9;
++  };
+ 
+   blobby = callPackage ../games/blobby { };
  
