@@ -1,39 +1,219 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "Matthew \"strager\" Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
-Date: Thu, 12 Jan 2023 08:09:06 +0000
-Message-ID: <210324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zig: rename to zig_0_9 to prepare for version 0.10
+Date: Thu, 12 Jan 2023 08:09:07 +0000
+Message-ID: <210324.patch.aea9b201cbbe@nixpkgs.nixlore.dev>
+In-Reply-To: <210324@nixpkgs.nixlore.dev>
+References: <210324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324/commits/aea9b201cbbe9b04bfdf7b5b76f50f8fc9a86ed5
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Several Zig-using packages are broken with a newer version of Zig, and
+other packages are blocked on a Zig upgrade.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prepare for two Zig versions side-by-side by renaming default.nix to
+0.9.1.nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210324
-base-commit: c71193894e15cace4a47a1affb8fafe9fff909c8
+ pkgs/development/compilers/zig/0.9.1.nix   | 82 ++++++++++++++++++++++
+ pkgs/development/compilers/zig/default.nix | 82 ----------------------
+ pkgs/top-level/all-packages.nix            |  3 +-
+ 3 files changed, 84 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/development/compilers/zig/0.9.1.nix
+ delete mode 100644 pkgs/development/compilers/zig/default.nix
+
+diff --git a/pkgs/development/compilers/zig/0.9.1.nix b/pkgs/development/compilers/zig/0.9.1.nix
+new file mode 100644
+index 000000000000..e7c62a4cf938
+--- /dev/null
++++ b/pkgs/development/compilers/zig/0.9.1.nix
+@@ -0,0 +1,82 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, llvmPackages
++, libxml2
++, zlib
++}:
++
++let
++  zig_0_10_0 = fetchFromGitHub {
++    owner = "ziglang";
++    repo = "zig";
++    rev = "0.10.0";
++    hash = "sha256-DNs937N7PLQimuM2anya4npYXcj6cyH+dRS7AiOX7tw=";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "zig";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "ziglang";
++    repo = pname;
++    rev = version;
++    hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
++  };
++
++  patches = [
++    # Fix index out of bounds reading RPATH (cherry-picked from 0.10-dev)
++    ./rpath.patch
++    # Fix build on macOS 13 (cherry-picked from 0.10-dev)
++    ./ventura.patch
++  ];
++
++  # TODO: remove on next upgrade
++  prePatch = ''
++    cp -R ${zig_0_10_0}/lib/libc/include/any-macos.13-any lib/libc/include/any-macos.13-any
++    cp -R ${zig_0_10_0}/lib/libc/include/aarch64-macos.13-none lib/libc/include/aarch64-macos.13-gnu
++    cp -R ${zig_0_10_0}/lib/libc/include/x86_64-macos.13-none lib/libc/include/x86_64-macos.13-gnu
++    cp ${zig_0_10_0}/lib/libc/darwin/libSystem.13.tbd lib/libc/darwin/
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    llvmPackages.llvm.dev
++  ];
++
++  buildInputs = [
++    libxml2
++    zlib
++  ] ++ (with llvmPackages; [
++    libclang
++    lld
++    llvm
++  ]);
++
++  preBuild = ''
++    export HOME=$TMPDIR;
++  '';
++
++  cmakeFlags = [
++    # file RPATH_CHANGE could not write new RPATH
++    "-DCMAKE_SKIP_BUILD_RPATH=ON"
++  ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    homepage = "https://ziglang.org/";
++    description =
++      "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
++    license = licenses.mit;
++    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
+deleted file mode 100644
+index e7c62a4cf938..000000000000
+--- a/pkgs/development/compilers/zig/default.nix
++++ /dev/null
+@@ -1,82 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, llvmPackages
+-, libxml2
+-, zlib
+-}:
+-
+-let
+-  zig_0_10_0 = fetchFromGitHub {
+-    owner = "ziglang";
+-    repo = "zig";
+-    rev = "0.10.0";
+-    hash = "sha256-DNs937N7PLQimuM2anya4npYXcj6cyH+dRS7AiOX7tw=";
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "zig";
+-  version = "0.9.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "ziglang";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-x2c4c9RSrNWGqEngio4ArW7dJjW0gg+8nqBwPcR721k=";
+-  };
+-
+-  patches = [
+-    # Fix index out of bounds reading RPATH (cherry-picked from 0.10-dev)
+-    ./rpath.patch
+-    # Fix build on macOS 13 (cherry-picked from 0.10-dev)
+-    ./ventura.patch
+-  ];
+-
+-  # TODO: remove on next upgrade
+-  prePatch = ''
+-    cp -R ${zig_0_10_0}/lib/libc/include/any-macos.13-any lib/libc/include/any-macos.13-any
+-    cp -R ${zig_0_10_0}/lib/libc/include/aarch64-macos.13-none lib/libc/include/aarch64-macos.13-gnu
+-    cp -R ${zig_0_10_0}/lib/libc/include/x86_64-macos.13-none lib/libc/include/x86_64-macos.13-gnu
+-    cp ${zig_0_10_0}/lib/libc/darwin/libSystem.13.tbd lib/libc/darwin/
+-  '';
+-
+-  nativeBuildInputs = [
+-    cmake
+-    llvmPackages.llvm.dev
+-  ];
+-
+-  buildInputs = [
+-    libxml2
+-    zlib
+-  ] ++ (with llvmPackages; [
+-    libclang
+-    lld
+-    llvm
+-  ]);
+-
+-  preBuild = ''
+-    export HOME=$TMPDIR;
+-  '';
+-
+-  cmakeFlags = [
+-    # file RPATH_CHANGE could not write new RPATH
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-  ];
+-
+-  doCheck = true;
+-  checkPhase = ''
+-    runHook preCheck
+-    ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/behavior.zig
+-    runHook postCheck
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://ziglang.org/";
+-    description =
+-      "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ aiotter andrewrk AndersonTorres ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 21635140ebbf..1e347014a840 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23742,9 +23742,10 @@ with pkgs;
+   libzra = callPackage ../development/libraries/libzra { };
+ 
+   # requires a newer Apple SDK
+-  zig = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig {
++  zig_0_9 = darwin.apple_sdk_11_0.callPackage ../development/compilers/zig/0.9.1.nix {
+     llvmPackages = llvmPackages_13;
+   };
++  zig = zig_0_9;
+ 
+   zimlib = callPackage ../development/libraries/zimlib { };
+ 
