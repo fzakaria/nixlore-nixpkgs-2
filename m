@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-katex: 0.2.21 -> 0.3.0
-Date: Thu, 12 Jan 2023 07:43:57 +0000
-Message-ID: <210120.merged.1673509437@nixpkgs.nixlore.dev>
-In-Reply-To: <210120@nixpkgs.nixlore.dev>
-References: <210120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.16.15 -> 0.16.17
+Date: Thu, 12 Jan 2023 07:46:05 +0000
+Message-ID: <210317.merged.1673509565@nixpkgs.nixlore.dev>
+In-Reply-To: <210317@nixpkgs.nixlore.dev>
+References: <210317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210317
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958883598f585ff7d4df5dc7032e89a79259bc6c.
+Merged into master as f07d4b584faa9c785c34ed67c10e512b8a9261ee.
