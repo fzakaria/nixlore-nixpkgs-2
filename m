@@ -1,27 +1,57 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.3.2 -> 5.4.0
-Date: Thu, 12 Jan 2023 00:12:04 +0000
-Message-ID: <207870.c1379643620@nixpkgs.nixlore.dev>
-In-Reply-To: <207870@nixpkgs.nixlore.dev>
-References: <207870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vaultwarden: 1.26.0 -> 1.27.0
+Date: Thu, 12 Jan 2023 07:26:25 +0000
+Message-ID: <207595.c1379913662@nixpkgs.nixlore.dev>
+In-Reply-To: <207595@nixpkgs.nixlore.dev>
+References: <207595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207870#issuecomment-1379643620
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207595#issuecomment-1379913662
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke envoy: https://hydra.nixos.org/job/nixpkgs/trunk/envoy.x86_64-linux, but the hashes were updated so I'm not sure whether the hashes in this PR were out of date from a previous rebase, or they're non-deterministic. I'll try updating them based on what I got from ofborg:
+The following patch fixes the tests
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/10yp6hv7rzbilzik6rjrwsfqz7b7yfyh-envoy-1.23.3-deps.tar.gz.drv':
-         specified: sha256-FJwLUT3NVEH6u9756n2+J83FiKGsvIvlllbDvW+wpSI=
-            got:    sha256-uynV2/RWBybR2bjErDjcfoacv5vsI4GJ3SL4OF1kFOE=
-```
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/xsw14ivkbmwcy4bvvh06ynfalz919s14-envoy-1.23.3-deps.tar.gz.drv':
-         specified: sha256-drgZSTCDcef9jNZ6E8KtqxqkxhnQ+UiYo5CeUPBPryE=
-            got:    sha256-UXTh5sCN7PJxNbTaG47YnW7aQBBtu101UjfsWU1CtBw=
+```patch
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index c0e1d0585b9..d0b11e00538 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -107,7 +107,7 @@ let
+ 
+                   wait = WebDriverWait(driver, 10)
+ 
+-                  wait.until(EC.title_contains("Create Account"))
++                  wait.until(EC.title_contains("Create account"))
+ 
+                   driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
+                       '${userEmail}'
+@@ -122,18 +122,20 @@ let
+                       '${userPassword}'
+                   )
+ 
+-                  driver.find_element(By.XPATH, "//button[contains(., 'Create Account')]").click()
++                  driver.find_element(By.XPATH, "//button[contains(., 'Create account')]").click()
+ 
+-                  wait.until_not(EC.title_contains("Create Account"))
++                  wait.until_not(EC.title_contains("Create account"))
++
++                  driver.find_element(By.XPATH, "//button[contains(., 'Continue')]").click()
+ 
+                   driver.find_element(By.CSS_SELECTOR, 'input#login_input_master-password').send_keys(
+                       '${userPassword}'
+                   )
+-                  driver.find_element(By.XPATH, "//button[contains(., 'Log In')]").click()
++                  driver.find_element(By.XPATH, "//button[contains(., 'Log in')]").click()
+ 
+-                  wait.until(EC.title_contains("Bitwarden Web Vault"))
++                  wait.until(EC.title_contains("Vaultwarden Web Vault"))
+ 
+-                  driver.find_element(By.XPATH, "//button[contains(., 'Add Item')]").click()
++                  driver.find_element(By.XPATH, "//button[contains(., 'Add item')]").click()
+ 
+                   driver.find_element(By.CSS_SELECTOR, 'input#name').send_keys(
+                       'secrets'
 ```
