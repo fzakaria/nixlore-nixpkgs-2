@@ -1,15 +1,24 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: pass through meta
-Date: Thu, 12 Jan 2023 21:26:05 +0000
-Message-ID: <210418.merged.1673558765@nixpkgs.nixlore.dev>
-In-Reply-To: <210418@nixpkgs.nixlore.dev>
-References: <210418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capitaine-cursors-themed: init at r5
+Date: Thu, 12 Jan 2023 21:27:07 +0000
+Message-ID: <210419.rc1068672401@nixpkgs.nixlore.dev>
+In-Reply-To: <210419.patch.1d852d7bcd6c@nixpkgs.nixlore.dev>
+References: <210419@nixpkgs.nixlore.dev> <210419.patch.1d852d7bcd6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210418
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210419#discussion_r1068672401
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bbb6af88eb51061ff6256f4ad7c96df5517e3fec.
+> diff --git a/pkgs/data/icons/capitaine-cursors-themed/default.nix b/pkgs/data/icons/capitaine-cursors-themed/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchzip }:
+> +let
+> +  version = "5";
+> +in
+> +fetchzip {
+> +  name = "capitaine-cursors-themed-${version}";
+
+Nowadays fetchzip should support pname and version.
