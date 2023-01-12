@@ -1,76 +1,90 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.pyyaml-include: init at 1.3
-Date: Thu, 12 Jan 2023 17:07:23 +0000
-Message-ID: <210389.patch.a3ff34620d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] copier: init at 7.0.1
+Date: Thu, 12 Jan 2023 17:07:24 +0000
+Message-ID: <210389.patch.6a17f834d80d@nixpkgs.nixlore.dev>
 In-Reply-To: <210389@nixpkgs.nixlore.dev>
 References: <210389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210389/commits/a3ff34620d9cce0a5709ca6f64ebf8e1490b87dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210389/commits/6a17f834d80d9e890de0d86992521fbdcec86717
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyyaml-include/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyyaml-include/default.nix
+ pkgs/tools/misc/copier/default.nix | 51 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/tools/misc/copier/default.nix
 
-diff --git a/pkgs/development/python-modules/pyyaml-include/default.nix b/pkgs/development/python-modules/pyyaml-include/default.nix
+diff --git a/pkgs/tools/misc/copier/default.nix b/pkgs/tools/misc/copier/default.nix
 new file mode 100644
-index 000000000000..c1b3c834d72d
+index 000000000000..55d1ea6693e7
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyyaml-include/default.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, pytestCheckHook
-+, pyyaml
-+, setuptools-scm
-+, setuptools-scm-git-archive
-+, toml
-+}:
++++ b/pkgs/tools/misc/copier/default.nix
+@@ -0,0 +1,51 @@
++{ lib, git, python3, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "pyyaml-include";
-+  version = "1.3";
++python3.pkgs.buildPythonApplication rec {
++  pname = "copier";
++  version = "7.0.1";
++  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-9/vrjnG1C+Dm4HRy98edv7GhW63pyToHg2n/SeV+Z3E=";
++  src = fetchFromGitHub {
++    owner = "copier-org";
++    repo = "copier";
++    rev = "v${version}";
++    sha256 = "sha256-8lTvyyKfAkvnUvw3e+r9C/49QASR8Zeokm509jxGK2g=";
 +  };
 +
++  POETRY_DYNAMIC_VERSIONING_BYPASS = version;
++
 +  nativeBuildInputs = [
++    python3.pkgs.poetry-core
++    python3.pkgs.poetry-dynamic-versioning
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    colorama
++    dunamai
++    iteration-utilities
++    jinja2
++    jinja2-ansible-filters
++    mkdocs-material
++    mkdocs-mermaid2-plugin
++    mkdocstrings
++    packaging
++    pathspec
++    plumbum
++    pydantic
++    pygments
 +    pyyaml
-+    setuptools-scm
-+    setuptools-scm-git-archive
-+    toml
++    pyyaml-include
++    questionary
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
++  makeWrapperArgs = [
++    "--suffix PATH : ${lib.makeBinPath [ git ] }"
 +  ];
-+
-+  pythonImportsCheck = [ "yamlinclude" ];
 +
 +  meta = with lib; {
-+    description = "Extending PyYAML with a custom constructor for including YAML files within YAML files";
-+    homepage = "https://github.com/tanbro/pyyaml-include";
-+    license = licenses.gpl3Plus;
++    description = "Library and command-line utility for rendering projects templates";
++    homepage = "https://copier.readthedocs.io";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1672a415720b..07bf34a832c5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9598,6 +9598,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 133ff0345018..b70b00fb4b31 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1349,6 +1349,8 @@ with pkgs;
  
-   pyyaml-env-tag = callPackage ../development/python-modules/pyyaml-env-tag { };
+   dwarfs = callPackage ../tools/filesystems/dwarfs { };
  
-+  pyyaml-include = callPackage ../development/python-modules/pyyaml-include { };
++  copier = callPackage ../tools/misc/copier { };
 +
-   pyzerproc = callPackage ../development/python-modules/pyzerproc { };
- 
-   pyzmq = callPackage ../development/python-modules/pyzmq { };
+   gamemode = callPackage ../tools/games/gamemode {
+     libgamemode32 = pkgsi686Linux.gamemode.lib;
+   };
