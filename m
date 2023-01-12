@@ -1,54 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "counterposition" <counterposition@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: Add matter support
-Date: Thu, 12 Jan 2023 03:36:31 +0000
-Message-ID: <210297.c1379769964@nixpkgs.nixlore.dev>
-In-Reply-To: <210297@nixpkgs.nixlore.dev>
-References: <210297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.doctoc: init at 2.2.1
+Date: Thu, 12 Jan 2023 03:36:48 +0000
+Message-ID: <210298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210297#issuecomment-1379769964
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210298
+X-GitHub-Login: counterposition
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two packages are providing parts to the `chip`module, and there are imports from one into the other. The packages are
+###### Description of changes
 
-- home-assistant-chip-core
-- home-assistant-chip-clusters
+[GitHub repository](https://github.com/thlorenz/doctoc) for doctoc
+[npm page](https://www.npmjs.com/package/doctoc) for doctoc
+###### Things done
 
-In the test phase of `python-matter-server` the `home-assistant-chip-core` package tries to import bits that should be provided by `home-assistant-chip-clusters`, but it fails to find them.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-In `python-matter-server` the `home-assistant-chip-clusters` package is propagated, and the `home-assistant-chip-core` package is optional and passed into `checkInputs`.
-```pytb
-_________________ ERROR collecting tests/server/test_server.py _________________
-ImportError while importing test module '/build/source/tests/server/test_server.py'.
-Hint: make sure your test modules/packages have valid Python names.
-Traceback:
-/nix/store/al6g1zbk8li6p8mcyp0h60d08jaahf8c-python3-3.10.9/lib/python3.10/importlib/__init__.py:126: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-tests/server/test_server.py:8: in <module>
-    from chip.clusters import ClusterCommand
-/nix/store/92n7kjlhvda17lnvnal47alnq4y5gw8y-python3.10-home-assistant-chip-core-2022.12.0/lib/python3.10/site-packages/chip/clusters/__init__.py:24: in <module>
-    from . import Command
-/nix/store/92n7kjlhvda17lnvnal47alnq4y5gw8y-python3.10-home-assistant-chip-core-2022.12.0/lib/python3.10/site-packages/chip/clusters/Command.py:26: in <module>
-    from .ClusterObjects import ClusterCommand
-E   ModuleNotFoundError: No module named 'chip.clusters.ClusterObjects'
-=========================== short test summary info ============================
-ERROR tests/server/test_server.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-```
-When I create a nix-shell using `python3.withPackages (ps: with ps; [ home-assistant-chip-core home-assistant-chip-clusters ])` I can do the import just fine.
-```shell
-❯ nix-shell -I nixpkgs=$(pwd) -p "python3.withPackages (ps: with ps; [ home-assistant-chip-clusters home-assistant-chip-core ])"
-this derivation will be built:
-  /nix/store/j6hk7yk3vhkn7201ansy0ys7834zrd67-python3-3.10.9-env.drv
-building '/nix/store/j6hk7yk3vhkn7201ansy0ys7834zrd67-python3-3.10.9-env.drv'...
-created 466 symlinks in user environment
-❯ python3
-Python 3.10.9 (main, Dec  6 2022, 18:44:57) [GCC 11.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> from chip.clusters import ClusterCommand
->>> 
-```
-Why does it fail during check phase?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210298
+base-commit: c9c4aea7ab0d137c62e09300d874be8a9a6820fc
