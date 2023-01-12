@@ -1,76 +1,90 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.home-assistant-chip-clusters: init at 2022.12.0
-Date: Thu, 12 Jan 2023 03:27:18 +0000
-Message-ID: <210297.patch.7991fc074046@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.mobly: init at 1.12
+Date: Thu, 12 Jan 2023 03:27:19 +0000
+Message-ID: <210297.patch.76e064820342@nixpkgs.nixlore.dev>
 In-Reply-To: <210297@nixpkgs.nixlore.dev>
 References: <210297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210297/commits/7991fc0740469b85b48dcde70d362c5f133875d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210297/commits/76e064820342405771ef6336b30f70f59457e1a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../home-assistant-chip-clusters/default.nix  | 37 +++++++++++++++++++
+ .../python-modules/mobly/default.nix          | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mobly/default.nix
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix b/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
+diff --git a/pkgs/development/python-modules/mobly/default.nix b/pkgs/development/python-modules/mobly/default.nix
 new file mode 100644
-index 000000000000..0cf52ad3d08f
+index 000000000000..76f4e4fd9f29
 --- /dev/null
-+++ b/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/mobly/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, dacite
++, fetchFromGitHub
++
++# runtime
++, portpicker
++, pyserial
++, pyyaml
++, timeout-decorator
++, typing-extensions
++
++# tests
++, procps
++, pytestCheckHook
++, pytz
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "home-assistant-chip-clusters";
-+  version = "2022.12.0";
-+  format = "wheel";
++  pname = "mobly";
++  version = "1.12";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit format version;
-+    pname = "home_assistant_chip_clusters";
-+    dist = "py3";
-+    python = "py3";
-+    hash = "sha256-zo54lRNyKXCCUUoYIiZmHZMqISim9QKEOnFbM/iBRqE=";
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "mobly";
++    rev = "refs/tags/${version}";
++    hash = "sha256-HAXm0/h5jbgVuIwP7IZ1ffUs92gcpOPiM2VgT38r8Go=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    dacite
++    portpicker
++    pyserial
++    pyyaml
++    timeout-decorator
++    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [
-+    "chip.clusters"
++  checkInputs = [
++    procps
++    pytestCheckHook
++    pytz
 +  ];
-+
-+  doCheck = false; # no tests
 +
 +  meta = with lib; {
-+    description = "Python-base APIs and tools for CHIP";
-+    homepage = "https://github.com/home-assistant-libs/chip-wheels";
++    changelog = "https://github.com/google/mobly/blob/";
++    description = "Automation framework for special end-to-end test cases";
++    homepage = "https://github.com/google/mobly";
 +    license = licenses.asl20;
-+    maintainers = teams.home-assistant.members;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0fc94994a679..2832d26d069c 100644
+index 2832d26d069c..20cf8fcdce23 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4297,6 +4297,8 @@ self: super: with self; {
+@@ -5888,6 +5888,8 @@ self: super: with self; {
  
-   home-assistant-bluetooth = callPackage ../development/python-modules/home-assistant-bluetooth { };
+   moat-ble = callPackage ../development/python-modules/moat-ble { };
  
-+  home-assistant-chip-clusters = callPackage ../development/python-modules/home-assistant-chip-clusters { };
++  mobly = callPackage ../development/python-modules/mobly { };
 +
-   homeassistant-pyozw = callPackage ../development/python-modules/homeassistant-pyozw { };
+   mocket = callPackage ../development/python-modules/mocket { };
  
-   homeconnect = callPackage ../development/python-modules/homeconnect { };
+   mock = callPackage ../development/python-modules/mock { };
