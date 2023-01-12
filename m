@@ -1,26 +1,27 @@
-From: "Math-42" <Math-42@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capitaine-cursors-themed: init at r5
-Date: Thu, 12 Jan 2023 20:56:14 +0000
-Message-ID: <210419.rc1068645471@nixpkgs.nixlore.dev>
-In-Reply-To: <210419.rc1068621535@nixpkgs.nixlore.dev>
-References: <210419@nixpkgs.nixlore.dev> <210419.rc1068621535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Allow local builds when --target-host is used again
+Date: Thu, 12 Jan 2023 20:56:18 +0000
+Message-ID: <210382.rc1068645525@nixpkgs.nixlore.dev>
+In-Reply-To: <210382.rc1068367953@nixpkgs.nixlore.dev>
+References: <210382@nixpkgs.nixlore.dev> <210382.rc1068367953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210419#discussion_r1068645471
-X-GitHub-Login: Math-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210382#discussion_r1068645525
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/capitaine-cursors-themed/default.nix b/pkgs/data/icons/capitaine-cursors-themed/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib
-> +, stdenvNoCC
-> +, fetchzip
-> +}:
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "capitaine-cursors-themed";
-> +  version = "5";
-> +  src = fetchzip {
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -67,6 +67,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - In `mastodon` it is now necessary to specify location of file with `PostgreSQL` database password. In `services.mastodon.database.passwordFile` parameter default value `/var/lib/mastodon/secrets/db-password` has been changed to `null`.
+>  
+> +- The `--target-host` and `--build-host` options of `nixos-rebuild` don't treat the `localhost` value special anymore. The empty string must now be used to force a local deployment/build.
 
-I think it's done, can you review it again?
+> Specifying a target host without a build host will not default the latter to the former
+
+This wasn't the case before #148921, both values defaulted to local, even if only one was specified.
+So this was also true before:
+
+> to build on/deploy to local machine, omit the relevant flag.
