@@ -1,41 +1,86 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opera: 90.0.4480.84 -> 94.0.4606.54
-Date: Thu, 12 Jan 2023 16:12:45 +0000
-Message-ID: <210376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opera: 90.0.4480.84 -> 94.0.4606.54
+Date: Thu, 12 Jan 2023 16:12:46 +0000
+Message-ID: <210376.patch.97255b0701c9@nixpkgs.nixlore.dev>
+In-Reply-To: <210376@nixpkgs.nixlore.dev>
+References: <210376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210376/commits/97255b0701c96a0aa8b9db11577d62410780d7f0
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Close https://github.com/NixOS/nixpkgs/pull/192517
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210376
-base-commit: 1ace3e3c5b29fdb77d49b241044eca1efbaddf41
+ .../networking/browsers/opera/default.nix     | 29 ++++++++++++-------
+ 1 file changed, 19 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+index 92afe2f4baa0..2de8192150ec 100644
+--- a/pkgs/applications/networking/browsers/opera/default.nix
++++ b/pkgs/applications/networking/browsers/opera/default.nix
+@@ -41,27 +41,30 @@
+ , at-spi2-core
+ , autoPatchelfHook
+ , wrapGAppsHook
++, qt5
++, proprietaryCodecs ? false
++, vivaldi-ffmpeg-codecs
+ }:
+ 
+ let
+-
+   mirror = "https://get.geo.opera.com/pub/opera/desktop";
+-
+-in stdenv.mkDerivation rec {
+-
++in
++stdenv.mkDerivation rec {
+   pname = "opera";
+-  version = "90.0.4480.84";
++  version = "94.0.4606.54";
+ 
+   src = fetchurl {
+     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
+-    sha256 = "sha256-GMcBTY3Ab8lYWv1IPdCeKPZwbY19NPHYmK7ATzvq0cg=";
++    hash = "sha256-IMWIkJHKaE7n5Rll4ZExE6PQB9a2fz0hLx4vckbROgk=";
+   };
+ 
+-  unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
++  unpackPhase = "dpkg-deb -x $src .";
+ 
+   nativeBuildInputs = [
++    dpkg
+     autoPatchelfHook
+     wrapGAppsHook
++    qt5.wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -115,16 +118,22 @@ in stdenv.mkDerivation rec {
+     # "Illegal instruction (core dumped)"
+     gtk3
+     gtk4
++  ] ++ lib.optional proprietaryCodecs [
++    vivaldi-ffmpeg-codecs
+   ];
+ 
++  dontWrapQtApps = true;
++
+   installPhase = ''
+-    mkdir -p $out
+-    cp -r . $out/
++    mkdir -p $out/bin
++    cp -r usr $out
++    cp -r usr/share $out/share
++    ln -s $out/usr/bin/opera $out/bin/opera
+   '';
+ 
+   meta = with lib; {
+     homepage = "https://www.opera.com";
+-    description = "Web browser";
++    description = "Faster, safer and smarter web browser";
+     platforms = [ "x86_64-linux" ];
+     license = licenses.unfree;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
