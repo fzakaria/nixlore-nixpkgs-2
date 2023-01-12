@@ -1,19 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capitaine-cursors-themed: init at r5
-Date: Thu, 12 Jan 2023 21:51:42 +0000
-Message-ID: <210419.r1246604349@nixpkgs.nixlore.dev>
-In-Reply-To: <210419@nixpkgs.nixlore.dev>
-References: <210419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] graphicsmagick: 1.3.38 -> 1.3.39
+Date: Thu, 12 Jan 2023 21:52:55 +0000
+Message-ID: <210432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210419#pullrequestreview-1246604349
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210432
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #209831.
 
-LGTM.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210432
+base-commit: 559cf99f6d895b7a3e80e07a2e478b81cca871f7
