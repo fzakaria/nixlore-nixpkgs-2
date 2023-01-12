@@ -1,17 +1,21 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 11 Jan 2023 23:45:29 +0000
-Message-ID: <209870.c1379625677@nixpkgs.nixlore.dev>
+Date: Thu, 12 Jan 2023 02:05:20 +0000
+Message-ID: <209870.c1379718900@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1379625677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1379718900
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current ofborg failure is due to `dejagnu`, which is a dependency of `nix` and therefore part of the IFD for`ofborg-eval-lib-tests`.
+`aarch64` builds with `gcc11` at 4d5bc7dabfbe1f8758559390e373b91dda9d401e:
 
-I'm working on the [fix described here](https://github.com/NixOS/nixpkgs/pull/210112#issuecomment-1379622862)
+```
+nix build -f . -L stdenv --argstr system aarch64-linux
+```
+
+OfBorg CI will still fail because of `dejagnu`.  I'm testing a fix for that.
