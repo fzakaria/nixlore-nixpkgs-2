@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobgp: 3.9.0 -> 3.10.0
-Date: Thu, 12 Jan 2023 22:51:52 +0000
-Message-ID: <210084.merged.1673563912@nixpkgs.nixlore.dev>
-In-Reply-To: <210084@nixpkgs.nixlore.dev>
-References: <210084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-beta: 5.0-17269 -> 5.0-17995
+Date: Thu, 12 Jan 2023 22:53:30 +0000
+Message-ID: <210428.c1381082076@nixpkgs.nixlore.dev>
+In-Reply-To: <210428@nixpkgs.nixlore.dev>
+References: <210428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210084
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210428#issuecomment-1381082076
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ab468270b10ef733fd7942ae64f7268d425d108.
+> I think the issue is Nixpkgs' `minizip-ng`, then?
+
+I don't think so, the minizip-ng repo installs "minizip.pc", not "minizip-ng.pc". Probably deliberately, for transparent compatibility with pre-existing minizip users?
