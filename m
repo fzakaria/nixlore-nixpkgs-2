@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xgboost: R Package Support
-Date: Thu, 12 Jan 2023 00:22:13 +0000
-Message-ID: <208446.c1379650779@nixpkgs.nixlore.dev>
-In-Reply-To: <208446@nixpkgs.nixlore.dev>
-References: <208446@nixpkgs.nixlore.dev>
+Subject: Re: Bootstrap Reform and aarch64-linux's GCC Upgrade
+Date: Thu, 12 Jan 2023 02:39:19 +0000
+Message-ID: <208412.c1379738948@nixpkgs.nixlore.dev>
+In-Reply-To: <208412@nixpkgs.nixlore.dev>
+References: <208412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208446#issuecomment-1379650779
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208412#issuecomment-1379738948
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no need to have the R output from this derivation be part of rPackages, indeed as rPackages is generated from CRAN it would be best not to and to keep rPackages purely CRAN/BioC, allowing users a choice between CRAN official and this GPU accelerated version. If this derivation propagates `R_LIBS_SITE` as the generic CRAN builder does it can be used with `rWrapper`.
+I was able to come up with a proof of concept of option 2 [here](https://github.com/tpwrules/nixpkgs/compare/d4513957f671620cbc768cd2b823139f105921e3...tpwrules:nixpkgs:c9d529c0c6e0e145a71f5b84f00ca543aec62517?expand=1). Too janky and unknown to be a PR yet, but it does fix the two identified symptoms. Worth noting that guix does this same thing, but [patches GCC](https://github.com/guix-mirror/guix/blob/5e4ec8218142eee8e6e148e787381a5ef891c5b1/gnu/packages/gcc.scm#L243) instead of using a wrapper.
