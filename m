@@ -1,41 +1,33 @@
-From: "Airradda" <Airradda@users.noreply.github.com>
+From: "Airradda" <git@airradda.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Stash-bin: Init at 0.18.0
-Date: Thu, 12 Jan 2023 04:57:49 +0000
-Message-ID: <210307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Maintainers: Add Airradda
+Date: Thu, 12 Jan 2023 04:57:50 +0000
+Message-ID: <210307.patch.1808cd4e49f3@nixpkgs.nixlore.dev>
+In-Reply-To: <210307@nixpkgs.nixlore.dev>
+References: <210307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307/commits/1808cd4e49f3879619cd106d870576f3fe2ee232
 X-GitHub-Login: Airradda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stash is "An organizer for your porn, written in Go."
-
-This is simply a slightly modified version of nocoolnametom's PR (#173799) updated to version 0.18.0 and with most of the suggestions made by @oxzi and @mweinelt.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210307
-base-commit: ac7a109da40bd843a4c5e5d2ba6f69d6b8e145f7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9c3eda660e93..db21775c13ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16265,4 +16265,10 @@
+     github = "Detegr";
+     githubId = 724433;
+   };
++  airradda = {
++    name = "Airradda";
++    email = "nix@airradda.com";
++    github = "Airradda";
++    githubId = 3744856;
++  };
+ }
