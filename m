@@ -1,20 +1,27 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.14.0 -> 0.15.0
-Date: Thu, 12 Jan 2023 22:29:49 +0000
-Message-ID: <210437.c1381065562@nixpkgs.nixlore.dev>
-In-Reply-To: <210437@nixpkgs.nixlore.dev>
-References: <210437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pv-migrate: init at 1.0.1
+Date: Thu, 12 Jan 2023 22:30:05 +0000
+Message-ID: <210373.rc1068733230@nixpkgs.nixlore.dev>
+In-Reply-To: <210373.patch.37b7d4da729e@nixpkgs.nixlore.dev>
+References: <210373@nixpkgs.nixlore.dev> <210373.patch.37b7d4da729e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210437#issuecomment-1381065562
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210373#discussion_r1068733230
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210437` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cluster/pv-migrate/default.nix b/pkgs/applications/networking/cluster/pv-migrate/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "-w"
+> +    "-X main.version=v${version}"
+> +    "-X main.commit=${src.rev}"
+> +  ];
+> +
+> +  preBuild = ''
+> +    ldflags+=" -X main.date=$(date +%Y-%m-%d-%T)"
+> +  '';
 
-  2 packages built:
-
-- restic
-- restique
+This should be hardcoded to ``1970-01-01-00:00:01``
