@@ -1,15 +1,15 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinyMediaManager
-Date: Thu, 12 Jan 2023 10:53:02 +0000
-Message-ID: <210273.c1380147794@nixpkgs.nixlore.dev>
-In-Reply-To: <210273@nixpkgs.nixlore.dev>
-References: <210273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.74.2 -> 1.74.3
+Date: Thu, 12 Jan 2023 11:00:33 +0000
+Message-ID: <210279.merged.1673521233@nixpkgs.nixlore.dev>
+In-Reply-To: <210279@nixpkgs.nixlore.dev>
+References: <210279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210273#issuecomment-1380147794
-X-GitHub-Login: pinn3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210279
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/191163
+Merged into master as 8b55fbc055a268a38ff3f901f113fac6864b1827.
