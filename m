@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] locate-dominating-file: init 0.0.1
-Date: Thu, 12 Jan 2023 14:08:27 +0000
-Message-ID: <210256.c1380408247@nixpkgs.nixlore.dev>
-In-Reply-To: <210256@nixpkgs.nixlore.dev>
-References: <210256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-utils: expose `toExtensionJson`
+Date: Thu, 12 Jan 2023 14:09:15 +0000
+Message-ID: <210358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#issuecomment-1380408247
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210358
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a general-purpose tool, not restricted to Nix ecosystem. Indeed you cited an Emacs Lisp code that does the same.
+Needed to avoid duplication in https://github.com/nix-community/home-manager/pull/3588#discussion_r1068076130.
 
-I suggest you to create a Github repository for it before package it, instead of creating such an internalized package.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210358
+base-commit: 682381bf3f24c4d2ddeace757ce506c69b8f7c07
