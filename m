@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.74.2 -> 1.74.3
-Date: Thu, 12 Jan 2023 11:00:33 +0000
-Message-ID: <210279.merged.1673521233@nixpkgs.nixlore.dev>
-In-Reply-To: <210279@nixpkgs.nixlore.dev>
-References: <210279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: 2.3.9 -> 2.4.0
+Date: Thu, 12 Jan 2023 11:01:20 +0000
+Message-ID: <210328.merged.1673521280@nixpkgs.nixlore.dev>
+In-Reply-To: <210328@nixpkgs.nixlore.dev>
+References: <210328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210279
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210328
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b55fbc055a268a38ff3f901f113fac6864b1827.
+Merged into master as 23e2f33e5234bec07a7a0db95b7c2695802cb8ca.
