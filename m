@@ -1,27 +1,19 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/java: add binfmt option
-Date: Fri, 13 Jan 2023 21:29:42 +0000
-Message-ID: <208414.rc1070085558@nixpkgs.nixlore.dev>
-In-Reply-To: <208414.rc1070070193@nixpkgs.nixlore.dev>
-References: <208414@nixpkgs.nixlore.dev> <208414.rc1070070193@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 21:29:53 +0000
+Message-ID: <208414.r1248555795@nixpkgs.nixlore.dev>
+In-Reply-To: <208414@nixpkgs.nixlore.dev>
+References: <208414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1070085558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#pullrequestreview-1248555795
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/java.nix b/nixos/modules/programs/java.nix
-> @@ -40,12 +39,35 @@ in
-> [...]
-> +      java-class = {
-> +        recognitionType = "extension";
-> +        magicOrExtension = "class";
-> +        interpreter = pkgs.writeShellScript "java-class-wrapper" ''
-> +          test -e ${cfg.package}/nix-support/setup-hook && source ${cfg.package}/nix-support/setup-hook
-> +          classpath=$(dirname "$1")
-> +          class=$(basename "''${1%%.class}")
-> +          $JAVA_PATH -classpath "$classpath" "$class" "''${@:2}"
+Approved.
 
-They don't rely on each other functionally (one adds a binfmt registration regardless of the system PATH and the other adds java to system PATH and makes sure JAVA_HOME is globally set), but that sounds fine enough to me
+If you could squash all of these commits, that would make this merge-ready as far as I can tell, because I can confirm it works correctly and the diff looks reasonable
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
