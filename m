@@ -1,26 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
-Date: Fri, 13 Jan 2023 05:27:33 +0000
-Message-ID: <210375.c1381332845@nixpkgs.nixlore.dev>
-In-Reply-To: <210375@nixpkgs.nixlore.dev>
-References: <210375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auth0-cli, macchina: fix erroneous rev
+Date: Fri, 13 Jan 2023 05:33:17 +0000
+Message-ID: <210465.merged.1673587997@nixpkgs.nixlore.dev>
+In-Reply-To: <210465@nixpkgs.nixlore.dev>
+References: <210465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1381332845
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210465
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not autostart `gpg-agent.service`:
-```
-systemctl --user status gpg-agent.service
-○ gpg-agent.service - GnuPG cryptographic agent and passphrase cache
-     Loaded: loaded (/run/current-system/sw/share/systemd/user/gpg-agent.service; static)
-    Drop-In: /nix/store/xc24h8142gdzzm2zwnd1h1jb8iix7xrg-user-units/gpg-agent.service.d
-             └─overrides.conf
-     Active: inactive (dead)
-TriggeredBy: ● gpg-agent.socket
-       Docs: man:gpg-agent(1)
-
-```
+Merged into master as 5d131c2a77cff9425f3d364d74cfaacff0d3617e.
