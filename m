@@ -1,12 +1,12 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Fri, 13 Jan 2023 17:28:05 +0000
-Message-ID: <209733.rc1069740740@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 17:30:11 +0000
+Message-ID: <209733.rc1069744360@nixpkgs.nixlore.dev>
 In-Reply-To: <209733.rc1069712343@nixpkgs.nixlore.dev>
 References: <209733@nixpkgs.nixlore.dev> <209733.rc1069712343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069740740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069744360
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.maintainers = [ lib.maintainers.janik ];
 > +    lib.mainProgram = "qdmr";
 
-I just pushed the suggested changes myself so the commit history stays clean
+jup would also say it's GPL version 3 so if you want i can change the license to gpl3Plus in the meta information
