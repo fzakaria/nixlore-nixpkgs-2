@@ -1,78 +1,23 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser: Process xxx (QtWebEngineProc) of user xxx dumped core.
-Date: Fri, 13 Jan 2023 16:17:36 +0000
-Message-ID: <204541.c1382075537@nixpkgs.nixlore.dev>
-In-Reply-To: <204541@nixpkgs.nixlore.dev>
-References: <204541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
+Date: Fri, 13 Jan 2023 20:06:44 +0000
+Message-ID: <204198.rc1069973245@nixpkgs.nixlore.dev>
+In-Reply-To: <204198@nixpkgs.nixlore.dev>
+References: <204198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/204541#issuecomment-1382075537
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1069973245
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found more information regarding the coredumps in my systemd journal. The errors are:
+> diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
+> @@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+>      "-Denable_examples=${lib.boolToString withExamples}"
+>    ];
+>  
+> -  doCheck = true;
+> +  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
 
-1. terminate called after throwing an instance of 'std::logic_error
-2.   what():  basic_string::_M_construct null not valid
-
-```
-Fri 2023-01-13 01:38:30.407816 EST 
-    _TRANSPORT=stdout
-    PRIORITY=6
-    _UID=1000
-    _GID=100
-    _CAP_EFFECTIVE=0
-    _MACHINE_ID=xxx
-    _HOSTNAME=xxx
-    _RUNTIME_SCOPE=system
-    SYSLOG_IDENTIFIER=xsession
-    _AUDIT_SESSION=1
-    _AUDIT_LOGINUID=1000
-    _SYSTEMD_CGROUP=/user.slice/user-1000.slice/session-1.scope
-    _SYSTEMD_SESSION=1
-    _SYSTEMD_OWNER_UID=1000
-    _SYSTEMD_UNIT=session-1.scope
-    _SYSTEMD_SLICE=user-1000.slice
-    _SYSTEMD_USER_SLICE=-.slice
-    _COMM=QtWebEngineProc
-    _EXE=/nix/store/67m3pzzlmjsd22s5nqxr6lx5ikcipwvp-qtwebengine-5.15.11/libexec/QtWebEngineProcess
-    MESSAGE=terminate called after throwing an instance of 'std::logic_error'
-    _CMDLINE="/nix/store/67m3pzzlmjsd22s5nqxr6lx5ikcipwvp-qtwebengine-5.15.11/libexec/QtWebEngineProcess --type=utility --utility-sub-type=audio.m>
-    _BOOT_ID=xxx
-    _STREAM_ID=xxx
-    _SYSTEMD_INVOCATION_ID=xxx
-    _PID=4937
-
-```
-
-
-```
-Fri 2023-01-13 01:38:30.407816 EST 
-    _TRANSPORT=stdout
-    PRIORITY=6
-    _UID=1000
-    _GID=100
-    _CAP_EFFECTIVE=0
-    _MACHINE_ID=xxx
-    _HOSTNAME=xxx
-    _RUNTIME_SCOPE=system
-    SYSLOG_IDENTIFIER=xsession
-    _AUDIT_SESSION=1
-    _AUDIT_LOGINUID=1000
-    _SYSTEMD_CGROUP=/user.slice/user-1000.slice/session-1.scope
-    _SYSTEMD_SESSION=1
-    _SYSTEMD_OWNER_UID=1000
-    _SYSTEMD_UNIT=session-1.scope
-    _SYSTEMD_SLICE=user-1000.slice
-    _SYSTEMD_USER_SLICE=-.slice
-    _COMM=QtWebEngineProc
-    _EXE=/nix/store/67m3pzzlmjsd22s5nqxr6lx5ikcipwvp-qtwebengine-5.15.11/libexec/QtWebEngineProcess
-    _CMDLINE="/nix/store/67m3pzzlmjsd22s5nqxr6lx5ikcipwvp-qtwebengine-5.15.11/libexec/QtWebEngineProcess --type=utility --utility-sub-type=audio.m>
-    MESSAGE=  what():  basic_string::_M_construct null not valid
-    _BOOT_ID=xxx
-    _STREAM_ID=xxx
-    _SYSTEMD_INVOCATION_ID=xxx
-    _PID=4937
-```
+in `buildPythonPackage` we could also convert `true` to `stdenv.hostPlatform == stdenv.buildPlatform;`. I highly doubt we're going to see the use of an emulator in the `checkPhase` anytime soon.
