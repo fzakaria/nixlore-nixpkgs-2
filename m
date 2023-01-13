@@ -1,15 +1,31 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupdf: 1.20.3 -> 1.21.1
-Date: Fri, 13 Jan 2023 19:02:23 +0000
-Message-ID: <210157.merged.1673636543@nixpkgs.nixlore.dev>
-In-Reply-To: <210157@nixpkgs.nixlore.dev>
-References: <210157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: init at 0.7.0
+Date: Fri, 13 Jan 2023 19:03:02 +0000
+Message-ID: <210219.rc1069888468@nixpkgs.nixlore.dev>
+In-Reply-To: <210219.patch.9f5fc1ba37ae@nixpkgs.nixlore.dev>
+References: <210219@nixpkgs.nixlore.dev> <210219.patch.9f5fc1ba37ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210157
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#discussion_r1069888468
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3156375ce503eac4897811541fe5f41d07517f8.
+> diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, buildPythonPackage
+> +, fetchPypi
+> +, python-dateutil
+> +, requests
+> +, ffmpeg-python
+> +, keyring
+> +, pillow
+> +, pytest
+
+Use `pytestCheckHook` instead.
+
+```suggestion
+, pytestCheckHook
+```
