@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: 0.1.3 -> 0.1.4
-Date: Fri, 13 Jan 2023 15:01:31 +0000
-Message-ID: <210529.c1381985952@nixpkgs.nixlore.dev>
-In-Reply-To: <210529@nixpkgs.nixlore.dev>
-References: <210529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange: 1.14.1 -> 1.14.2
+Date: Fri, 13 Jan 2023 15:06:08 +0000
+Message-ID: <210540.merged.1673622368@nixpkgs.nixlore.dev>
+In-Reply-To: <210540@nixpkgs.nixlore.dev>
+References: <210540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210529#issuecomment-1381985952
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210540
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was supposed to be fixed in Nix 2.4... You're not on 2.3 are you @teto ?
+Merged into master as f13f7c822a29482782b378509ef6c62b0a29d201.
