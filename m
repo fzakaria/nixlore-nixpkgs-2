@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferium: 4.2.2 -> 4.3.3
-Date: Fri, 13 Jan 2023 00:53:53 +0000
-Message-ID: <210427.merged.1673571233@nixpkgs.nixlore.dev>
-In-Reply-To: <210427@nixpkgs.nixlore.dev>
-References: <210427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter: add darwin support
+Date: Fri, 13 Jan 2023 00:54:46 +0000
+Message-ID: <210067.rc1068813174@nixpkgs.nixlore.dev>
+In-Reply-To: <210067.patch.77702747e7f2@nixpkgs.nixlore.dev>
+References: <210067@nixpkgs.nixlore.dev> <210067.patch.77702747e7f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210427
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067#discussion_r1068813174
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 306dab3b50b29063865c8f0107a7012b213b0b6f.
+> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+> @@ -17,12 +17,34 @@ let
+> [...]
+> +        url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz";
+> +        sha256 = flutterHash.x86_64-linux;
+> +      };
+> +      aarch64-linux = fetchurl {
+> +        url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz";
+> +        sha256 = flutterHash.aarch64-linux;
+> +      };
+> +      x86_64-darwin = fetchzip {
+
+Can `fetchurl` be used here?
