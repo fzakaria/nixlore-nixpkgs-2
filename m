@@ -1,43 +1,39 @@
-From: "ChaosAttractor" <46527539+LostAttractor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] qq: 3.0.0-565 -> 3.0.0-571
-Date: Fri, 13 Jan 2023 13:01:10 +0000
-Message-ID: <210527.patch.8dc0e09a1b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python310Packages.google-cloud-language: 2.7.0 -> 2.8.0
+Date: Fri, 13 Jan 2023 13:01:11 +0000
+Message-ID: <210527.patch.23c9dc154d2d@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/8dc0e09a1b0179e5602f3544837cbfa6ed9df11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/23c9dc154d2d4a85f17a7950586456eb7a74998c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/qq/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/google-cloud-language/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
-index 42b8a929a213..d74f7a0530c8 100644
---- a/pkgs/applications/networking/instant-messengers/qq/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/qq/default.nix
-@@ -20,15 +20,15 @@
- }:
+diff --git a/pkgs/development/python-modules/google-cloud-language/default.nix b/pkgs/development/python-modules/google-cloud-language/default.nix
+index 21db9ecf9dfb..7eb18967031e 100644
+--- a/pkgs/development/python-modules/google-cloud-language/default.nix
++++ b/pkgs/development/python-modules/google-cloud-language/default.nix
+@@ -11,14 +11,14 @@
  
- let
--  version = "3.0.0-565";
-+  version = "3.0.0-571";
-   srcs = {
-     x86_64-linux = fetchurl {
--      url = "https://dldir1.qq.com/qqfile/qq/QQNT/64bd2578/linuxqq_${version}_amd64.deb";
--      sha256 = "sha256-IfBbheVwg4b5PuLX9bzqSuTcElxNaV3tmbGd3v/NkCY=";
-+      url = "https://dldir1.qq.com/qqfile/qq/QQNT/c005c911/linuxqq_${version}_amd64.deb";
-+      sha256 = "sha256-8KcUhZwgeFzGyrQITWnJUzEPGZOCj0LIHLmRuKqkgmQ=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://dldir1.qq.com/qqfile/qq/QQNT/64bd2578/linuxqq_${version}_arm64.deb";
--      sha256 = "sha256-6IlAJdPknaQzOE48sdxb5QbB+ZF1xKstF3ARGHM30GY=";
-+      url = "https://dldir1.qq.com/qqfile/qq/QQNT/c005c911/linuxqq_${version}_arm64.deb";
-+      sha256 = "sha256-LvE+Pryq4KLu+BFYVrGiTwBdgOrBguPHQd73MMFlfiY=";
-     };
+ buildPythonPackage rec {
+   pname = "google-cloud-language";
+-  version = "2.7.0";
++  version = "2.8.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-2BVkbQt6y9WGLjFBCt4pXPtGcmcsF8FxThOUIu7CgR8=";
++    hash = "sha256-LEExcED6vlv2Lhto+KyLiz8uyDTa+rHLySUNDZpHGe4=";
    };
-   src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   propagatedBuildInputs = [
