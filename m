@@ -1,26 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Fri, 13 Jan 2023 11:49:53 +0000
-Message-ID: <210423.rc1069318065@nixpkgs.nixlore.dev>
-In-Reply-To: <210423.patch.e797a07a75e2@nixpkgs.nixlore.dev>
-References: <210423@nixpkgs.nixlore.dev> <210423.patch.e797a07a75e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Stash-bin: Init at 0.18.0
+Date: Fri, 13 Jan 2023 11:50:03 +0000
+Message-ID: <210307.rc1069318311@nixpkgs.nixlore.dev>
+In-Reply-To: <210307.patch.1808cd4e49f3@nixpkgs.nixlore.dev>
+References: <210307@nixpkgs.nixlore.dev> <210307.patch.1808cd4e49f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1069318065
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307#discussion_r1069318311
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -92,8 +95,114 @@ let
->      # An empty string is not a valid relative path, so we need to return a `.` when we have no components
->      (if components == [] then "." else concatStringsSep "/" components);
->  
-> +  # Takes a Nix path value and deconstructs it into:
-> +  # - root: The filesystem root of the path, generally `/`
-> +  # - components: All the path components of the path
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16265,4 +16265,10 @@
+> [...]
+>      githubId = 724433;
+>    };
+> +  airradda = {
+> +    name = "Airradda";
+> +    email = "nix@airradda.com";
+> +    github = "Airradda";
+> +    githubId = 3744856;
+> +  };
 
-```suggestion
-  # - segments: All the path segments
-```
+please add this at the appropriate alphabetical position in the file :)
