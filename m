@@ -1,15 +1,15 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-exporters: fix rspamd exporter
-Date: Fri, 13 Jan 2023 13:58:17 +0000
-Message-ID: <208715.c1381896507@nixpkgs.nixlore.dev>
-In-Reply-To: <208715@nixpkgs.nixlore.dev>
-References: <208715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-bindata: Use buildGoModule
+Date: Fri, 13 Jan 2023 16:07:11 +0000
+Message-ID: <208837.merged.1673626031@nixpkgs.nixlore.dev>
+In-Reply-To: <208837@nixpkgs.nixlore.dev>
+References: <208837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208715#issuecomment-1381896507
-X-GitHub-Login: whentze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #210390.
+Merged into master as dd79045dde4e5787b2b7b74079614065bc4208b3.
