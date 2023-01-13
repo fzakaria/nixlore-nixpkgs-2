@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Fri, 13 Jan 2023 02:45:53 +0000
-Message-ID: <209733.rc1068867248@nixpkgs.nixlore.dev>
-In-Reply-To: <209733.patch.68e10c242b23@nixpkgs.nixlore.dev>
-References: <209733@nixpkgs.nixlore.dev> <209733.patch.68e10c242b23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.8.52 -> 0.8.56
+Date: Fri, 13 Jan 2023 03:04:09 +0000
+Message-ID: <210007.merged.1673579049@nixpkgs.nixlore.dev>
+In-Reply-To: <210007@nixpkgs.nixlore.dev>
+References: <210007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1068867248
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210007
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/qdmr.nix b/nixos/modules/programs/qdmr.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +        '';
-> +      };
-> +    };
-> +  };
-> +
-> +  ###### implementation
-> +  config = lib.mkIf config.programs.qdmr.enable {
-> +    services.udev.packages = [ pkgs.qdmr ];
-
-use `cfg.package` idiom.
+Merged into master as 0b71f973527514b7c5fba09482c16eefc3ad1756.
