@@ -1,12 +1,12 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] gio-qt: init at 0.0.11
-Date: Fri, 13 Jan 2023 03:32:37 +0000
-Message-ID: <210477.patch.e4352b39a9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] image-editor: init at 1.0.24
+Date: Fri, 13 Jan 2023 03:32:38 +0000
+Message-ID: <210477.patch.70fc129915e1@nixpkgs.nixlore.dev>
 In-Reply-To: <210477@nixpkgs.nixlore.dev>
 References: <210477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/e4352b39a9e2e98984afa54e87553aaf233b4958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/70fc129915e13885caa26493da3869e86cfd94af
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,93 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/deepin/default.nix              |  1 +
- .../deepin/library/gio-qt/default.nix         | 42 +++++++++++++++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/desktops/deepin/library/gio-qt/default.nix
+ .../deepin/library/image-editor/default.nix   | 69 +++++++++++++++++++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/image-editor/default.nix
 
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 69ecdb4a8150..9081f1c17306 100644
+index 9081f1c17306..d23909bba0a1 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -14,6 +14,7 @@ let
-     dde-qt-dbus-factory = callPackage ./library/dde-qt-dbus-factory { };
+@@ -15,6 +15,7 @@ let
      disomaster = callPackage ./library/disomaster { };
      docparser = callPackage ./library/docparser { };
-+    gio-qt = callPackage ./library/gio-qt { };
+     gio-qt = callPackage ./library/gio-qt { };
++    image-editor = callPackage ./library/image-editor { };
    };
  in
  lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/deepin/library/gio-qt/default.nix b/pkgs/desktops/deepin/library/gio-qt/default.nix
+diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
 new file mode 100644
-index 000000000000..a38e89bfc5bd
+index 000000000000..ec5f3568fbd6
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/gio-qt/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/desktops/deepin/library/image-editor/default.nix
+@@ -0,0 +1,69 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
++, fetchpatch
++, dtkwidget
 +, cmake
++, qttools
 +, pkg-config
 +, wrapQtAppsHook
-+, glibmm
-+, doxygen
-+, buildDocs ? false
++, opencv
++, freeimage
++, libmediainfo
++, ffmpegthumbnailer
++, pcre
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "gio-qt";
-+  version = "0.0.11";
++  pname = "image-editor";
++  version = "1.0.24";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-dlY1CTlXywgGZUonBBe3cDwx8h2xXrPY6Ft/D59nlug=";
++    sha256 = "sha256-0p/aicuBfaEyvfZomnz49IJLospWIdl23ZreDe+Bzqc=";
 +  };
 +
-+  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
++  patches = [
++    (fetchpatch {
++      name = "feat_check_PREFIX_value_before_set";
++      url = "https://github.com/linuxdeepin/image-editor/commit/dae86e848cf53ba0ece879d81e8d5335d61a7473.patch";
++      sha256 = "sha256-lxmR+nIrMWVyhl1jpA17x2yqJ40h5vnpqKKcjd8j9RY=";
++    })
++    (fetchpatch {
++      name = "feat_use_FULL_install_path";
++      url = "https://github.com/linuxdeepin/image-editor/commit/855ae53a0444ac628aa0fe893932df6263b82e2e.patch";
++      sha256 = "sha256-3Dynlwl/l/b6k6hOHjTdoDQ/VGBDfyRz9b8QY8FEsCc=";
++    })
++  ];
 +
-+  cmakeFlags = [
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DPROJECT_VERSION=${version}"
-+  ]
-+  ++ lib.optional (!buildDocs) [ "-DBUILD_DOCS=OFF" ];
++  postPatch = ''
++    substituteInPlace libimageviewer/service/ffmpegvideothumbnailer.cpp \
++        --replace 'libPath("libffmpegthumbnailer.so")'  'QString("${ffmpegthumbnailer.out}/lib/libffmpegthumbnailer.so")'
 +
-+  buildInputs = lib.optional buildDocs doxygen;
++    substituteInPlace libimageviewer/CMakeLists.txt --replace '/usr' '$out'
++    substituteInPlace libimagevisualresult/CMakeLists.txt --replace '/usr' '$out'
++  '';
 +
-+  propagatedBuildInputs = [ glibmm ];
++  nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
++
++  buildInputs = [
++    dtkwidget
++    opencv
++    freeimage
++    libmediainfo
++    ffmpegthumbnailer
++    pcre
++  ];
++
++  cmakeFlags = [ "-DVERSION=${version}" ];
 +
 +  meta = with lib; {
-+    description = "Gio wrapper for Qt applications";
-+    homepage = "https://github.com/linuxdeepin/gio-qt";
-+    license = licenses.lgpl3Plus;
++    description = "Image editor lib for dtk";
++    homepage = "https://github.com/linuxdeepin/image-editor";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
