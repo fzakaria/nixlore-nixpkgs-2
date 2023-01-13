@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simple-dlna-browser: Add new package
-Date: Fri, 13 Jan 2023 13:54:11 +0000
-Message-ID: <209769.rc1069487472@nixpkgs.nixlore.dev>
-In-Reply-To: <209769.rc1069405247@nixpkgs.nixlore.dev>
-References: <209769@nixpkgs.nixlore.dev> <209769.rc1069405247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
+Date: Fri, 13 Jan 2023 13:55:39 +0000
+Message-ID: <209733.rc1069489801@nixpkgs.nixlore.dev>
+In-Reply-To: <209733.patch.d0c759feae0e@nixpkgs.nixlore.dev>
+References: <209733@nixpkgs.nixlore.dev> <209733.patch.d0c759feae0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209769#discussion_r1069487472
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069489801
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/simple-dlna-browser/default.nix b/pkgs/tools/networking/simple-dlna-browser/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/applications/radio/qdmr/default.nix b/pkgs/applications/radio/qdmr/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    sparseCheckout = [
-> +      "sh/tools/simple-dlna-browser"
-> +    ];
-> +    rev = "666e2c402723251ba19ce9d7c11b83b06c15a2c5";
-> +    sha256 = "sha256-jwPAEgti5DrjNnNVW/61GGTP+QedGAjz9kPwYhMAdTk=";
-> +  };
-> +
-> +  inherit (buildInputs);
+> +  fetchFromGitHub,
+> +  makeDesktopItem,
+> +  writeText,
+> +  cmake,
+> +  wrapQtAppsHook,
+> +  libusb1,
+> +  libyamlcpp,
+> +  libsForQt5,
 
-`sed` is used in the install phase and `socat` is necessary for the script's full functionality.
+since you're using `libsForQt5.callPackage`, you can/should add `qtlocation`, `qtserialport` etc here directly.
