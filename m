@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
-Date: Fri, 13 Jan 2023 10:46:35 +0000
-Message-ID: <210205.rc1069234505@nixpkgs.nixlore.dev>
-In-Reply-To: <210205.rc1069143268@nixpkgs.nixlore.dev>
-References: <210205@nixpkgs.nixlore.dev> <210205.rc1069143268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3_4_4_0: remove, z3_4_7: remove
+Date: Fri, 13 Jan 2023 11:00:17 +0000
+Message-ID: <210209.merged.1673607617@nixpkgs.nixlore.dev>
+In-Reply-To: <210209@nixpkgs.nixlore.dev>
+References: <210209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#discussion_r1069234505
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210209
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -46,7 +46,7 @@ in
->  
->      font = mkOption {
->        type = with types; either str path;
-> -      default = "Lat2-Terminus16";
-> +      default = "";
-
-Yeah that would be helpful.
+Merged into master as ee3a1bac144742b8cb5a408f357446da8dfaff6b.
