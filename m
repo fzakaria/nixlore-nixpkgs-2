@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pachyderm: 2.4.2 -> 2.4.4
-Date: Fri, 13 Jan 2023 01:35:10 +0000
-Message-ID: <210466.patch.96f9166f6887@nixpkgs.nixlore.dev>
-In-Reply-To: <210466@nixpkgs.nixlore.dev>
-References: <210466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.pnpm: 7.19.0 -> 7.24.3
+Date: Fri, 13 Jan 2023 01:38:29 +0000
+Message-ID: <210467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210466/commits/96f9166f68878087b27b4c10ae1d67e491024e51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210467
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pachyderm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/pachyderm/default.nix b/pkgs/applications/networking/cluster/pachyderm/default.nix
-index a7544e50b380..ce363080f459 100644
---- a/pkgs/applications/networking/cluster/pachyderm/default.nix
-+++ b/pkgs/applications/networking/cluster/pachyderm/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pachyderm";
--  version = "2.4.2";
-+  version = "2.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "pachyderm";
-     repo = "pachyderm";
-     rev = "v${version}";
--    hash = "sha256-IzZBs6g6MQKofhMIdLr7ty7HzwF+SoyzCJ6RDMHt0mo=";
-+    hash = "sha256-53VUZHA+yURikVtcXXa/fZqwAqwjukBKS4NQEBBoHew=";
-   };
- 
--  vendorHash = "sha256-j7zg0vIhdYbzyi4owdVEF4XyUNwGds6J01+3k5K90Yg=";
-+  vendorHash = "sha256-k6ODl+whgeeyd8XaOjTDjxfShpOztirjq/Tg98YP8Hs=";
- 
-   subPackages = [ "src/server/cmd/pachctl" ];
- 
+Resolves https://github.com/NixOS/nixpkgs/issues/210293.
+
+https://github.com/pnpm/pnpm/releases/tag/v7.24.3
+https://github.com/pnpm/pnpm/releases/tag/v7.24.2
+https://github.com/pnpm/pnpm/releases/tag/v7.23.0
+https://github.com/pnpm/pnpm/releases/tag/v7.22.0
+https://github.com/pnpm/pnpm/releases/tag/v7.21.0
+https://github.com/pnpm/pnpm/releases/tag/v7.20.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210467
+base-commit: 43a15b04016dc847ec8c1a24059183f9c804b3b0
