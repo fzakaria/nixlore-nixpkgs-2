@@ -1,27 +1,19 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
-Date: Fri, 13 Jan 2023 16:18:04 +0000
-Message-ID: <209725.rc1069653149@nixpkgs.nixlore.dev>
-In-Reply-To: <209725.rc1064312723@nixpkgs.nixlore.dev>
-References: <209725@nixpkgs.nixlore.dev> <209725.rc1064312723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation.man.mandb: Add skipPackages option, and include nixos-version
+Date: Fri, 13 Jan 2023 16:20:28 +0000
+Message-ID: <209939.c1382078838@nixpkgs.nixlore.dev>
+In-Reply-To: <209939@nixpkgs.nixlore.dev>
+References: <209939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1069653149
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209939#issuecomment-1382078838
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/cookbook.nix b/nixos/modules/services/web-apps/cookbook.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +
-> +    services.nginx = {
-> +      enable = true;
-> +      virtualHosts."${cfg.vhost}" = mkMerge [
-> +        (mkIf (cfg.useACMEHost != null) {
-> +          forceSSL = true;
-> +          useACMEHost = cfg.useACMEHost;
-> +        })
+Somehow I had missed until now that the nixos-version manpage wasn't part of the nixos-version package in the first place.
 
-At this point, is it recommended to forward options at all? All of these could be set directly on the nginx vhost too, so the only use I see in option forwarding is if it simplifies it to some degree. Or should I set `forceSSL` and `useACME` by default and let users opt-out explicitly?
+So no modification was necessary. That's your patch unmodified.
+
+Anyway, this version doesn't avoiding updating as many things as the other method, but it does sidestep the man cache generation, which was the big time waster.
