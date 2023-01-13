@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/java: add binfmt option
-Date: Fri, 13 Jan 2023 20:12:28 +0000
-Message-ID: <208414.rc1069978925@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 20:15:11 +0000
+Message-ID: <208414.rc1069981664@nixpkgs.nixlore.dev>
 In-Reply-To: <208414.rc1069861727@nixpkgs.nixlore.dev>
 References: <208414@nixpkgs.nixlore.dev> <208414.rc1069861727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1069978925
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1069981664
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          file=''${1%%.class}
 > +          file=''${file/.\//}
 
-Yeah that's correct. That second `file=` line is not going to work right unless the file is executed as `./FileName.class`. We should be extracting the basename without the .class to pass to `java` and then setting the classpath to the directory that file is in. So something like this:
-
-```sh
-classpath="$(dirname "$1")"
-class="$(basename "${1%%.class}")"
-$JAVA_PATH -classpath "$classpath" "$class" "${@:2}"
-```
-
-instead of the 3 lines currently used
+Alright, newest commit has that now.
