@@ -1,23 +1,16 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.edlib: init at 1.3.9
-Date: Tue, 10 Jan 2023 21:35:21 +0000
-Message-ID: <192695.rc1066369247@nixpkgs.nixlore.dev>
-In-Reply-To: <192695.rc1066357379@nixpkgs.nixlore.dev>
-References: <192695@nixpkgs.nixlore.dev> <192695.rc1066357379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: add vscode-with-extensions compatibility
+Date: Fri, 13 Jan 2023 04:50:59 +0000
+Message-ID: <192889.c1381312520@nixpkgs.nixlore.dev>
+In-Reply-To: <192889@nixpkgs.nixlore.dev>
+References: <192889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695#discussion_r1066369247
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192889#issuecomment-1381312520
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/biology/edlib/default.nix b/pkgs/development/libraries/science/biology/edlib/default.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, stdenv, fetchFromGitHub, cmake }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "edlib";
-> +  version = "unstable-2021-08-20";
-
-See below.
+ofborg seems happy
+why no merge?
