@@ -1,15 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brillo: 1.4.11 -> 1.4.12
-Date: Fri, 13 Jan 2023 09:53:17 +0000
-Message-ID: <208583.merged.1673603597@nixpkgs.nixlore.dev>
-In-Reply-To: <208583@nixpkgs.nixlore.dev>
-References: <208583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.path.append: init
+Date: Fri, 13 Jan 2023 10:09:49 +0000
+Message-ID: <208887.rc1069181712@nixpkgs.nixlore.dev>
+In-Reply-To: <208887.patch.eac2538707ee@nixpkgs.nixlore.dev>
+References: <208887@nixpkgs.nixlore.dev> <208887.patch.eac2538707ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208583
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208887#discussion_r1069181712
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8978ddee4d51cab71b81afe363fa1be3f9a3e73.
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -94,6 +95,47 @@ let
+>  
+>  in /* No rec! Add dependencies on this file at the top. */ {
+>  
+> +  /* Append a subpath string to an absolute path value, the result is an absolute path value.
+> +
+> +    Like `path + ("/" + string)` but safer, because it errors for potentially unexpected results.
+
+```suggestion
+    Like `path + ("/" + string)` but safer, because it errors instead of returning potentially surprising results.
+```
