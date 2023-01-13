@@ -1,155 +1,262 @@
-From: "tross" <tross@ezoic.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos: pass lib from args
+Subject: [PATCH 2/2] treewide: remove replacements of '$(shell uname -r)' with '${kernel.modDirVersion}'
 Date: Fri, 13 Jan 2023 19:26:31 +0000
-Message-ID: <210568.patch.0bfcf8510192@nixpkgs.nixlore.dev>
-In-Reply-To: <210568@nixpkgs.nixlore.dev>
-References: <210568@nixpkgs.nixlore.dev>
+Message-ID: <210569.patch.6e3bff617fa2@nixpkgs.nixlore.dev>
+In-Reply-To: <210569@nixpkgs.nixlore.dev>
+References: <210569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210568/commits/0bfcf8510192974ea0a3ff2a6b34ff4ceb0342cf
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210569/commits/6e3bff617fa22d2e1e7265ff69e9cb00f77b46a7
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+after adding deterministic-uname to kernel.moduleBuildDependencies this
+is unnecessary
 ---
- flake.nix                    |  1 +
- nixos/lib/testing-python.nix |  3 ++-
- nixos/release-combined.nix   | 11 +++++++----
- nixos/release-small.nix      | 12 +++++++-----
- nixos/release.nix            |  4 ++--
- nixos/tests/all-tests.nix    |  1 +
- 6 files changed, 20 insertions(+), 12 deletions(-)
+ pkgs/os-specific/linux/bbswitch/default.nix            | 1 -
+ pkgs/os-specific/linux/mxu11x0/default.nix             | 4 ++--
+ pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix | 5 +----
+ pkgs/os-specific/linux/rtl8189es/default.nix           | 1 -
+ pkgs/os-specific/linux/rtl8723ds/default.nix           | 4 +---
+ pkgs/os-specific/linux/rtl8812au/default.nix           | 5 +----
+ pkgs/os-specific/linux/rtl8814au/default.nix           | 1 -
+ pkgs/os-specific/linux/rtl8821au/default.nix           | 5 +----
+ pkgs/os-specific/linux/rtl8821ce/default.nix           | 1 -
+ pkgs/os-specific/linux/rtl8821cu/default.nix           | 1 -
+ pkgs/os-specific/linux/rtl88x2bu/default.nix           | 1 -
+ pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix  | 3 +--
+ pkgs/os-specific/linux/vmware/default.nix              | 2 --
+ 13 files changed, 7 insertions(+), 27 deletions(-)
 
-diff --git a/flake.nix b/flake.nix
-index ba57c9c62e55..5afd333c92fe 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -11,6 +11,7 @@
-         nixosSystem = args:
-           import ./nixos/lib/eval-config.nix (
-             args // {
-+              lib = args.lib or final;
-               modules = args.modules ++ [{
-                 system.nixos.versionSuffix =
-                   ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
-diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index 4904ad6e3591..2ea57c203edb 100644
---- a/nixos/lib/testing-python.nix
-+++ b/nixos/lib/testing-python.nix
-@@ -1,6 +1,7 @@
- args@
- { system
--, pkgs ? import ../.. { inherit system config; }
-+, lib ? import ../../lib
-+, pkgs ? import ../.. { inherit system config lib; }
-   # Use a minimal kernel?
- , minimal ? false
-   # Ignored
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 337b5192776f..6374dd2c1d99 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -2,7 +2,8 @@
- # and nixos-14.04). The channel is updated every time the ‘tested’ job
- # succeeds, and all other jobs have finished (they may fail).
+diff --git a/pkgs/os-specific/linux/bbswitch/default.nix b/pkgs/os-specific/linux/bbswitch/default.nix
+index 886bf3e6fee8..8312d64acddc 100644
+--- a/pkgs/os-specific/linux/bbswitch/default.nix
++++ b/pkgs/os-specific/linux/bbswitch/default.nix
+@@ -31,7 +31,6 @@ stdenv.mkDerivation {
  
--{ nixpkgs ? { outPath = (import ../lib).cleanSource ./..; revCount = 56789; shortRev = "gfedcba"; }
-+{ lib ? import ../lib
-+, nixpkgs ? { outPath = lib.cleanSource ./..; revCount = 56789; shortRev = "gfedcba"; }
- , stableBranch ? false
- , supportedSystems ? [ "aarch64-linux" "x86_64-linux" ]
- , limitedSupportedSystems ? [ "i686-linux" ]
-@@ -12,7 +13,9 @@ let
+   preBuild = ''
+     substituteInPlace Makefile \
+-      --replace "\$(shell uname -r)" "${kernel.modDirVersion}" \
+       --replace "/lib/modules" "${kernel.dev}/lib/modules"
+   '';
  
-   nixpkgsSrc = nixpkgs; # urgh
+diff --git a/pkgs/os-specific/linux/mxu11x0/default.nix b/pkgs/os-specific/linux/mxu11x0/default.nix
+index ee29180a8d9d..17d0c6938206 100644
+--- a/pkgs/os-specific/linux/mxu11x0/default.nix
++++ b/pkgs/os-specific/linux/mxu11x0/default.nix
+@@ -11,9 +11,9 @@ stdenv.mkDerivation rec {
  
--  pkgs = import ./.. {};
-+  pkgs = import ./.. {
-+    inherit lib;
-+  };
+   version = mxu_version + "-${kernel.version}";
  
-   removeMaintainers = set: if builtins.isAttrs set
-     then if (set.type or "") == "derivation"
-@@ -23,13 +26,13 @@ let
- in rec {
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
+   preBuild = ''
+-    sed -i -e "s/\$(uname -r).*/${kernel.modDirVersion}/g" driver/mxconf
+-    sed -i -e "s/\$(shell uname -r).*/${kernel.modDirVersion}/g" driver/Makefile
+     sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' driver/mxconf
+     sed -i -e 's|/lib/modules|${kernel.dev}/lib/modules|' driver/Makefile
+   '';
+diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+index 0f2e00c8382f..ecfd6a87e6b4 100644
+--- a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+@@ -14,7 +14,6 @@ stdenv.mkDerivation {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+@@ -30,9 +29,7 @@ stdenv.mkDerivation {
  
-   nixos = removeMaintainers (import ./release.nix {
--    inherit stableBranch;
-+    inherit stableBranch lib;
-     supportedSystems = supportedSystems ++ limitedSupportedSystems;
-     nixpkgs = nixpkgsSrc;
-   });
+   enableParallelBuilding = true;
  
-   nixpkgs = builtins.removeAttrs (removeMaintainers (import ../pkgs/top-level/release.nix {
--    inherit supportedSystems;
-+    inherit supportedSystems lib;
-     nixpkgs = nixpkgsSrc;
-   })) [ "unstable" ];
- 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index edd8a94b2221..3e9100e57a6d 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -2,7 +2,8 @@
- # small subset of Nixpkgs, mostly useful for servers that need fast
- # security updates.
- 
--{ nixpkgs ? { outPath = (import ../lib).cleanSource ./..; revCount = 56789; shortRev = "gfedcba"; }
-+{ lib ? import ../lib
-+, nixpkgs ? { outPath = lib.cleanSource ./..; revCount = 56789; shortRev = "gfedcba"; }
- , stableBranch ? false
- , supportedSystems ? [ "aarch64-linux" "x86_64-linux" ] # no i686-linux
- }:
-@@ -11,12 +12,13 @@ let
- 
-   nixpkgsSrc = nixpkgs; # urgh
- 
--  pkgs = import ./.. { system = "x86_64-linux"; };
+-  nativeBuildInputs = [ bc ];
 -
--  lib = pkgs.lib;
-+  pkgs = import ./.. {
-+    inherit lib;
-+    system = "x86_64-linux";
-+  };
+-  buildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
  
-   nixos' = import ./release.nix {
--    inherit stableBranch supportedSystems;
-+    inherit stableBranch supportedSystems lib;
-     nixpkgs = nixpkgsSrc;
+   preInstall = ''
+     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+diff --git a/pkgs/os-specific/linux/rtl8189es/default.nix b/pkgs/os-specific/linux/rtl8189es/default.nix
+index f53ed777d08c..bc15c3c969cf 100644
+--- a/pkgs/os-specific/linux/rtl8189es/default.nix
++++ b/pkgs/os-specific/linux/rtl8189es/default.nix
+@@ -17,7 +17,6 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = ''
+     substituteInPlace ./Makefile --replace /lib/modules/ "${kernel.dev}/lib/modules/"
+-    substituteInPlace ./Makefile --replace '$(shell uname -r)' "${kernel.modDirVersion}"
+     substituteInPlace ./Makefile --replace /sbin/depmod \#
+     substituteInPlace ./Makefile --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl8723ds/default.nix b/pkgs/os-specific/linux/rtl8723ds/default.nix
+index a732d1c5d8e5..1f2c074f3e71 100644
+--- a/pkgs/os-specific/linux/rtl8723ds/default.nix
++++ b/pkgs/os-specific/linux/rtl8723ds/default.nix
+@@ -13,8 +13,7 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "pic" ];
+ 
+-  nativeBuildInputs = [ bc ];
+-  buildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
+ 
+   makeFlags = [
+     "ARCH=${stdenv.hostPlatform.linuxArch}"
+@@ -25,7 +24,6 @@ stdenv.mkDerivation {
+   postPatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace "/sbin/depmod" "#" \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 6a1c4fc80dae..9475b667fa18 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -11,21 +11,18 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-BHC1DpWHv/1UvSfj6S5fo/ODZ1VDgLQO2A9EC+BR1JE=";
    };
  
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 175e756895a5..bbfffc8199d6 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -21,7 +21,7 @@ let
-   allTestsForSystem = system:
-     import ./tests/all-tests.nix {
-       inherit system;
--      pkgs = import ./.. { inherit system; };
-+      pkgs = import ./.. { inherit system lib; };
-       callTest = config: {
-         ${system} = hydraJob config.test;
-       };
-@@ -31,7 +31,7 @@ let
-       allDrivers =
-         import ./tests/all-tests.nix {
-         inherit system;
--        pkgs = import ./.. { inherit system; };
-+        pkgs = import ./.. { inherit system lib; };
-         callTest = config: {
-           ${system} = hydraJob config.driver;
-         };
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 070c19eed92b..69f0d5a81b58 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -36,6 +36,7 @@ let
-     if elem system systems then handleTest path args
-     else {};
+-  nativeBuildInputs = [ bc nukeReferences ];
+-  buildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
+   hardeningDisable = [ "pic" "format" ];
  
-+  # TODO: make this overridable?
-   nixosLib = import ../lib {
-     # Experimental features need testing too, but there's no point in warning
-     # about it, so we enable the feature flag.
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+ 
+   makeFlags = [
+     "ARCH=${stdenv.hostPlatform.linuxArch}"
+-    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     ("CONFIG_PLATFORM_I386_PC=" + (if stdenv.hostPlatform.isx86 then "y" else "n"))
+     ("CONFIG_PLATFORM_ARM_RPI=" + (if stdenv.hostPlatform.isAarch then "y" else "n"))
+   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index 5e4b764431f4..d269a3e59fbd 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -21,7 +21,6 @@ stdenv.mkDerivation {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl8821au/default.nix b/pkgs/os-specific/linux/rtl8821au/default.nix
+index 6a0da0c5e19b..7ba338d37859 100644
+--- a/pkgs/os-specific/linux/rtl8821au/default.nix
++++ b/pkgs/os-specific/linux/rtl8821au/default.nix
+@@ -11,8 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-wx7xQBCfLu3UWB7ghp8dZ7OB2MFd5i8X0/ygyvW2K50=";
+   };
+ 
+-  nativeBuildInputs = [ bc nukeReferences ];
+-  buildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
+ 
+   hardeningDisable = [ "pic" "format" ];
+ 
+@@ -20,7 +19,6 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [
+     "ARCH=${stdenv.hostPlatform.linuxArch}"
+-    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     ("CONFIG_PLATFORM_I386_PC=" + (if stdenv.hostPlatform.isx86 then "y" else "n"))
+     ("CONFIG_PLATFORM_ARM_RPI=" + (if (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) then "y" else "n"))
+   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) [
+@@ -30,7 +28,6 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
+index 0e80a70fd57c..0c1899f2c8a9 100644
+--- a/pkgs/os-specific/linux/rtl8821ce/default.nix
++++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
+@@ -30,7 +30,6 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
+index edc2d5bc44c0..35b068fd8d08 100644
+--- a/pkgs/os-specific/linux/rtl8821cu/default.nix
++++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
+@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+index 38ded6041f59..d3560aca91ad 100644
+--- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
++++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
+@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+index de5c79a56013..9d9b3936049c 100644
+--- a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-TpmpueKAaCe7Nlmv8pMvgMXGVmXVa/1mBwtEoy4JyCY=";
+   };
+ 
+-  buildInputs = kernel.moduleBuildDependencies;
++  nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+   hardeningDisable = [ "pic" ];
+ 
+@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     substituteInPlace ./Makefile \
+       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/depmod \# \
+       --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+   '';
+diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
+index 162ae766a845..73c579288bca 100644
+--- a/pkgs/os-specific/linux/vmware/default.nix
++++ b/pkgs/os-specific/linux/vmware/default.nix
+@@ -20,14 +20,12 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace Makefile \
+       --replace '/lib/modules/$(VM_UNAME)/misc' "$out/lib/modules/${kernel.modDirVersion}/misc" \
+-      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+       --replace /sbin/modinfo "${kmod}/bin/modinfo" \
+       --replace 'test -z "$(DESTDIR)"' "0"
+ 
+     for module in "vmmon-only" "vmnet-only"; do
+       substituteInPlace "./$module/Makefile" \
+         --replace '/lib/modules/' "${kernel.dev}/lib/modules/" \
+-        --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+         --replace /bin/grep "${gnugrep}/bin/grep"
+     done
+   '';
