@@ -1,49 +1,85 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] deepin: init at 20.8
-Date: Fri, 13 Jan 2023 03:32:27 +0000
-Message-ID: <210477.patch.c7742aa032f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] dtkcommon: init at 5.6.3
+Date: Fri, 13 Jan 2023 03:32:28 +0000
+Message-ID: <210477.patch.021437ea7bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <210477@nixpkgs.nixlore.dev>
 References: <210477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/c7742aa032f590cd3e52f86f581a00b51e209a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/021437ea7bd4d20e9ad5b5766c71096f4531b54c
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/desktops/deepin/default.nix
+ pkgs/desktops/deepin/default.nix              |  3 +-
+ .../deepin/library/dtkcommon/default.nix      | 45 +++++++++++++++++++
+ 2 files changed, 47 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/deepin/library/dtkcommon/default.nix
 
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-new file mode 100644
-index 000000000000..98a1daadfe2d
---- /dev/null
+index 98a1daadfe2d..1f111e11242e 100644
+--- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -0,0 +1,10 @@
-+{ lib, pkgs, libsForQt5 }:
-+let
-+  packages = self:
-+  let
-+    inherit (self) callPackage;
-+  in {
+@@ -4,7 +4,8 @@ let
+   let
+     inherit (self) callPackage;
+   in {
+-
++    #### LIBRARIES
++    dtkcommon = callPackage ./library/dtkcommon { };
+   };
+ in
+ lib.makeScope libsForQt5.newScope packages
+diff --git a/pkgs/desktops/deepin/library/dtkcommon/default.nix b/pkgs/desktops/deepin/library/dtkcommon/default.nix
+new file mode 100644
+index 000000000000..24e22e99c502
+--- /dev/null
++++ b/pkgs/desktops/deepin/library/dtkcommon/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, pkg-config
++, cmake
++, qtbase
++, qttools
++, wrapQtAppsHook
++, glib
++}:
 +
++stdenv.mkDerivation rec {
++  pname = "dtkcommon";
++  version = "5.6.3";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-9gFJ0Uun0q/XVaegxTUu4Kkc+/GE09eAV68VZgWurrM=";
 +  };
-+in
-+lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b15a51fbcb9a..526ee30534a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35393,6 +35393,8 @@ with pkgs;
-   cinnamon = recurseIntoAttrs (callPackage ../desktops/cinnamon { });
-   inherit (cinnamon) mint-x-icons mint-y-icons;
- 
-+  deepin = recurseIntoAttrs (callPackage ../desktops/deepin { });
 +
-   enlightenment = recurseIntoAttrs (callPackage ../desktops/enlightenment { });
- 
-   gnome2 = recurseIntoAttrs (callPackage ../desktops/gnome-2 { });
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qttools
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [ qtbase ];
++
++  qmakeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  preFixup = ''
++    glib-compile-schemas ${glib.makeSchemaPath "$out" "${pname}-${version}"}
++  '';
++
++  meta = with lib; {
++    description = "A public project for building DTK Library";
++    homepage = "https://github.com/linuxdeepin/dtkcommon";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = teams.deepin.members;
++  };
++}
