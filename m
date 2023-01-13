@@ -1,28 +1,31 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] qt6.qtvirtualkeyboard: add dev output
-Date: Fri, 13 Jan 2023 13:02:10 +0000
-Message-ID: <210527.patch.f55e7b742628@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] qt6Packages.quazip: add dev output
+Date: Fri, 13 Jan 2023 13:02:11 +0000
+Message-ID: <210527.patch.096d359e1071@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/f55e7b742628158894a8d606f7ccf2690d0437ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/096d359e1071eba09f3a045c00a4230513a19137
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/quazip/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
-index bb868dc61829..9c53f11e1a3c 100644
---- a/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtvirtualkeyboard.nix
-@@ -11,5 +11,4 @@ qtModule {
-   qtInputs = [ qtbase qtdeclarative qtsvg ];
-   propagatedBuildInputs = [ hunspell ];
-   nativeBuildInputs = [ pkg-config ];
--  outputs = [ "out" ];
- }
+diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
+index 610f408e4419..31bcdc374d7a 100644
+--- a/pkgs/development/libraries/quazip/default.nix
++++ b/pkgs/development/libraries/quazip/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+ 
+   dontWrapQtApps = true;
+ 
++  outputs = [ "out" "dev" ];
++
+   meta = with lib; {
+     description = "Provides access to ZIP archives from Qt programs";
+     license = licenses.lgpl21Plus;
