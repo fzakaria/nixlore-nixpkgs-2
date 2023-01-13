@@ -1,27 +1,27 @@
 From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gmrender-resurrect: Add gmediarender service
-Date: Fri, 13 Jan 2023 15:35:00 +0000
-Message-ID: <210469.rc1069600340@nixpkgs.nixlore.dev>
-In-Reply-To: <210469.rc1069304983@nixpkgs.nixlore.dev>
-References: <210469@nixpkgs.nixlore.dev> <210469.rc1069304983@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 15:36:26 +0000
+Message-ID: <210469.rc1069602049@nixpkgs.nixlore.dev>
+In-Reply-To: <210469.rc1069535326@nixpkgs.nixlore.dev>
+References: <210469@nixpkgs.nixlore.dev> <210469.rc1069535326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210469#discussion_r1069600340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210469#discussion_r1069602049
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/audio/gmediarender.nix b/nixos/modules/services/audio/gmediarender.nix
-> @@ -0,0 +1,103 @@
+> @@ -0,0 +1,90 @@
 > [...]
-> +        multiple renderers on your network, you MUST set this.
-> +      '';
-> +    };
-> +  };
+> +with lib;
 > +
-> +  config = mkIf cfg.enable {
-> +    systemd = {
-> +      packages = [ pkgs.gmrender-resurrect ];
+> +let
+> +  cfg = config.services.gmediarender;
+> +in
+> +{
+> +  options.services.gmediarender = {
+> +    enable = mkEnableOption (mdDoc "Enable gmediarender DLNA renderer service");
 
-Ah, I understand now, and I believe you are correct, there is no actual need for this to be there.
+Sorry, when applying this I was paying more attention to the `mdDoc` that caused the problem with the manual build than the wording change (even though i noticed it and figured that was why you made it).
