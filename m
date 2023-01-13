@@ -1,45 +1,38 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] haskellPackages.sockets: mark as broken
-Date: Fri, 13 Jan 2023 13:01:00 +0000
-Message-ID: <210527.patch.94f88c9c0928@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] oh-my-posh: 12.35.2 -> 12.36.0
+Date: Fri, 13 Jan 2023 13:01:01 +0000
+Message-ID: <210527.patch.057a537be41c@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/94f88c9c092836a67e4716fd4d2a97ff3e1ef81c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/057a537be41ce50fc28af652585ed5da7548a60b
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build https://hydra.nixos.org/build/205128495/nixlog/2
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 ++
- 2 files changed, 3 insertions(+)
+ pkgs/development/tools/oh-my-posh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index da69fbb2ecea..22ce6fd8f9e8 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4907,6 +4907,7 @@ broken-packages:
-   - socket-activation
-   - socketed
-   - socketio
-+  - sockets
-   - sockets-and-pipes
-   - socket-sctp
-   - socket-unix
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index d52cc75bb1fd..175ffe274db0 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -265525,6 +265525,8 @@ self: {
-        doHaddock = false;
-        description = "High-level network sockets";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-+       broken = true;
-      }) {};
+diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
+index 45abd9cd83b4..049eefedbd4b 100644
+--- a/pkgs/development/tools/oh-my-posh/default.nix
++++ b/pkgs/development/tools/oh-my-posh/default.nix
+@@ -6,13 +6,13 @@
  
-   "sockets-and-pipes" = callPackage
+ buildGoModule rec {
+   pname = "oh-my-posh";
+-  version = "12.35.2";
++  version = "12.36.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jandedobbeleer";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-6w8m7AuSEFhoYhjAJMXmwpsYuIMCvTiFKasUnBgYYCM=";
++    hash = "sha256-T2oxpWAbdoNzRnTzM7Uw8jkiui5l8BypNMMhpr49XQk=";
+   };
+ 
+   vendorHash = "sha256-WiH4qu8DODEhAkxUm6VDcBwFyQO7kNjaiaWPDHCHj9E=";
