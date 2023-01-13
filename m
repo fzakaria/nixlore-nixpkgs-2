@@ -1,12 +1,12 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] udisks2-qt5: init at 5.0.6
-Date: Fri, 13 Jan 2023 03:32:39 +0000
-Message-ID: <210477.patch.b1bda0a354c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] deepin-wayland-protocols: init 1.6.0-deepin.1.2
+Date: Fri, 13 Jan 2023 03:32:40 +0000
+Message-ID: <210477.patch.b904688e476f@nixpkgs.nixlore.dev>
 In-Reply-To: <210477@nixpkgs.nixlore.dev>
 References: <210477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/b1bda0a354c82a804e229bf23b5fdb2f4cc24dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/b904688e476f250561250c2c32ac4594b9f408cb
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/desktops/deepin/default.nix              |  1 +
- .../deepin/library/udisks2-qt5/default.nix    | 34 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/desktops/deepin/library/udisks2-qt5/default.nix
+ .../deepin-wayland-protocols/default.nix      | 31 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix
 
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index d23909bba0a1..660004821345 100644
+index 660004821345..bb46234092ac 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -16,6 +16,7 @@ let
+@@ -11,6 +11,7 @@ let
+     dtkwidget = callPackage ./library/dtkwidget { };
+     qt5platform-plugins = callPackage ./library/qt5platform-plugins { };
+     qt5integration = callPackage ./library/qt5integration { };
++    deepin-wayland-protocols = callPackage ./library/deepin-wayland-protocols { };
+     dde-qt-dbus-factory = callPackage ./library/dde-qt-dbus-factory { };
+     disomaster = callPackage ./library/disomaster { };
      docparser = callPackage ./library/docparser { };
-     gio-qt = callPackage ./library/gio-qt { };
-     image-editor = callPackage ./library/image-editor { };
-+    udisks2-qt5 = callPackage ./library/udisks2-qt5 { };
-   };
- in
- lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/deepin/library/udisks2-qt5/default.nix b/pkgs/desktops/deepin/library/udisks2-qt5/default.nix
+diff --git a/pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix b/pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix
 new file mode 100644
-index 000000000000..84321809ebeb
+index 000000000000..ad3dce815c91
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/udisks2-qt5/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/desktops/deepin/library/deepin-wayland-protocols/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, qmake
-+, pkg-config
-+, wrapQtAppsHook
-+, udisks
++, cmake
++, extra-cmake-modules
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "udisks2-qt5";
-+  version = "5.0.6";
++  pname = "deepin-wayland-protocols";
++  version = "1.6.0-deepin.1.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-WS4fmqEYXi5dkn8RvyJBzy3+r+UgFcGDFFpQlbblLu4=";
++    sha256 = "sha256-8Im3CueC8sYA5mwRU/Z7z8HA4mPQvVSqcTD813QCYxo=";
 +  };
 +
-+  nativeBuildInputs = [ qmake pkg-config wrapQtAppsHook ];
-+
-+  buildInputs = [ udisks ];
-+
-+  qmakeFlags = [ "VERSION=${version}" ];
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++  ];
 +
 +  meta = with lib; {
-+    description = "UDisks2 D-Bus interfaces binding for Qt5";
-+    homepage = "https://github.com/linuxdeepin/udisks2-qt5";
-+    license = licenses.gpl3Plus;
++    description = "XML files of the non-standard wayland protocols use in deepin";
++    homepage = "https://github.com/linuxdeepin/deepin-wayland-protocols";
++    license = licenses.lgpl21Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
