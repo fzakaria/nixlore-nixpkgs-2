@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Allen Short" <ashort@mozilla.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] bind: 9.18.9 -> 9.18.10
-Date: Fri, 13 Jan 2023 13:01:35 +0000
-Message-ID: <210527.patch.5dc09707477a@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] typescript-language-server: include typescript
+Date: Fri, 13 Jan 2023 13:01:36 +0000
+Message-ID: <210527.patch.955c7ff73c00@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/5dc09707477a86a5853a38bd8aa34ee442873c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/955c7ff73c00bb7a7bb7e291d7c8707d876d811a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This became a hard dependency in 2.2.0.
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 0d38dcbf02d5..7a7a6de5dad4 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.9";
-+  version = "9.18.10";
- 
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-apZlmY1WhgRGDfCRj8jM+tfSk4jU2EJWDAVswhHLskM=";
-+    sha256 = "sha256-9BWpL+tiVotQhUoGPLIx4lc1H4ZyGG0KsDGkmz3iysY=";
+Fixes #210051.
+---
+ pkgs/development/node-packages/overrides.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+index 51eaf99eea81..f7bab3a9321f 100644
+--- a/pkgs/development/node-packages/overrides.nix
++++ b/pkgs/development/node-packages/overrides.nix
+@@ -581,8 +581,7 @@ final: prev: {
+   typescript-language-server = prev.typescript-language-server.override {
+     nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+     postInstall = ''
+-      wrapProgram "$out/bin/typescript-language-server" \
+-        --suffix PATH : ${lib.makeBinPath [ final.typescript ]}
++      ${pkgs.xorg.lndir}/bin/lndir ${final.typescript} $out
+     '';
    };
  
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
