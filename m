@@ -1,17 +1,21 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuifimanager: init at 2.3.4
-Date: Fri, 13 Jan 2023 03:40:50 +0000
-Message-ID: <208023.c1381277237@nixpkgs.nixlore.dev>
-In-Reply-To: <208023@nixpkgs.nixlore.dev>
-References: <208023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/photoprism: init module
+Date: Fri, 13 Jan 2023 04:41:15 +0000
+Message-ID: <207567.r1246834823@nixpkgs.nixlore.dev>
+In-Reply-To: <207567@nixpkgs.nixlore.dev>
+References: <207567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208023#issuecomment-1381277237
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207567#pullrequestreview-1246834823
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The Send2Trash version in nixpkgs is `1.8.1b0`, whereas TUFIManager is looking for an exact match on version `1.8.0`. Take a look at the section "Using pythonRelaxDepsHook" in the [nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/).
+Changes requested.
 
-Thanks, I gave that a look. I think I'm using it correctly, but I'm getting the same error. Do you see anything I'm missing?
+About the commit sequence:
+
+- a commit to add the package
+- a commit to add module(s)
+- a commit to add test(s)
