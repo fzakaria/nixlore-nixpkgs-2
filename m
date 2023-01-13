@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/java: add binfmt option
-Date: Fri, 13 Jan 2023 19:24:23 +0000
-Message-ID: <208414.rc1069922841@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 19:25:50 +0000
+Message-ID: <208414.rc1069924518@nixpkgs.nixlore.dev>
 In-Reply-To: <208414.rc1069867764@nixpkgs.nixlore.dev>
 References: <208414@nixpkgs.nixlore.dev> <208414.rc1069867764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1069922841
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1069924518
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +
 
-Yeah it's not really a concern, just a quick note. `mkEnableOption` automatically makes a description of "Whether to enable {whatever you put in the function argument}", so keep that in mind when using it
+Ah, gotcha
