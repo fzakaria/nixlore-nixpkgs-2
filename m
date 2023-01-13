@@ -1,39 +1,81 @@
-From: "benwbooth" <benwbooth@users.noreply.github.com>
+From: "Ben Booth" <benwbooth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] JXplorer: init at 3.3.1.2
-Date: Fri, 13 Jan 2023 00:25:59 +0000
-Message-ID: <210460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openlens: init at 6.3.0
+Date: Fri, 13 Jan 2023 00:26:00 +0000
+Message-ID: <210460.patch.f487e20e5f40@nixpkgs.nixlore.dev>
+In-Reply-To: <210460@nixpkgs.nixlore.dev>
+References: <210460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210460/commits/f487e20e5f40690c304788fcf6a569ae7b02a59a
 X-GitHub-Login: benwbooth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210460
-base-commit: e5c10c91bd8c45f24d5064f7b3a0b71b6c8b343b
+ .../networking/cluster/openlens/default.nix   | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/openlens/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/openlens/default.nix b/pkgs/applications/networking/cluster/openlens/default.nix
+new file mode 100644
+index 000000000000..92a0724506f6
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/openlens/default.nix
+@@ -0,0 +1,42 @@
++{ lib, fetchurl, appimageTools, wrapGAppsHook }:
++
++let
++  pname = "openlens";
++  version = "6.3.0";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/MuhammedKalkan/OpenLens/releases/download/v${version}/OpenLens-${version}.x86_64.AppImage";
++    sha256 = "sha256-QnMhbBqqk4mmtV23el1HgHdn/Q1jPvUbCHz9V7Kb/Dg=";
++    name = "${pname}.AppImage";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit name src;
++  };
++
++in
++appimageTools.wrapType2 {
++  inherit name src;
++
++  extraInstallCommands =
++    ''
++      mv $out/bin/${name} $out/bin/${pname}
++
++      install -m 444 -D ${appimageContents}/open-lens.desktop $out/share/applications/${pname}.desktop
++      install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/open-lens.png \
++         $out/share/icons/hicolor/512x512/apps/${pname}.png
++
++      substituteInPlace $out/share/applications/${pname}.desktop \
++        --replace 'Icon=open-lens' 'Icon=${pname}' \
++        --replace 'Exec=AppRun' 'Exec=${pname}'
++    '';
++
++  meta = with lib; {
++    description = "The Kubernetes IDE";
++    homepage = "https://github.com/MuhammedKalkan/OpenLens";
++    license = licenses.mit;
++    maintainers = with maintainers; [ benwbooth ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63344ea39a38..ed9afef7b6e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30362,6 +30362,8 @@ with pkgs;
+ 
+   lens = callPackage ../applications/networking/cluster/lens { };
+ 
++  openlens = callPackage ../applications/networking/cluster/openlens { };
++
+   leo-editor = libsForQt5.callPackage ../applications/editors/leo-editor { };
+ 
+   libowfat = callPackage ../development/libraries/libowfat { };
