@@ -1,27 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Fri, 13 Jan 2023 16:31:24 +0000
-Message-ID: <209733.rc1069666114@nixpkgs.nixlore.dev>
-In-Reply-To: <209733.patch.d0c759feae0e@nixpkgs.nixlore.dev>
-References: <209733@nixpkgs.nixlore.dev> <209733.patch.d0c759feae0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs: 14.21.1 -> 14.21.2, 16.18.1 -> 16.19.0, 18.12.1 -> 18.13.0, 19.2.0 -> 19.4.0
+Date: Fri, 13 Jan 2023 16:34:42 +0000
+Message-ID: <209766.c1382097861@nixpkgs.nixlore.dev>
+In-Reply-To: <209766@nixpkgs.nixlore.dev>
+References: <209766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069666114
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209766#issuecomment-1382097861
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/qdmr/default.nix b/pkgs/applications/radio/qdmr/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    cmake
-> +    wrapQtAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    libyamlcpp
-> +    libusb1
-> +    libsForQt5.qt5.qtlocation
+Fixed the failing build for nodejs-19_x, cause was patches in pkgs/development/web/nodejs/npm-patches.nix are now useless for nodejs-19_x because they are merged upstream.
 
-with the change above, you can also drop `libForQt5` here
+They are still required for NodeJS 14, 16, 18 however.
