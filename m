@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auth0-cli, macchina: fix erroneous rev
-Date: Fri, 13 Jan 2023 05:33:17 +0000
-Message-ID: <210465.merged.1673587997@nixpkgs.nixlore.dev>
-In-Reply-To: <210465@nixpkgs.nixlore.dev>
-References: <210465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6: 6.4.1 -> 6.4.2
+Date: Fri, 13 Jan 2023 05:34:07 +0000
+Message-ID: <210290.c1381335992@nixpkgs.nixlore.dev>
+In-Reply-To: <210290@nixpkgs.nixlore.dev>
+References: <210290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210465
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210290#issuecomment-1381335992
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d131c2a77cff9425f3d364d74cfaacff0d3617e.
+hi, probably best to request review from a @NixOS/qt-kde member.
