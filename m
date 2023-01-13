@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swayr: 0.22.0 -> 0.24.0
-Date: Fri, 13 Jan 2023 19:59:30 +0000
-Message-ID: <210573.patch.956e68f8efa7@nixpkgs.nixlore.dev>
-In-Reply-To: <210573@nixpkgs.nixlore.dev>
-References: <210573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel: add deterministic-uname to moduleBuildDependencies
+Date: Fri, 13 Jan 2023 20:04:18 +0000
+Message-ID: <210569.rc1069970764@nixpkgs.nixlore.dev>
+In-Reply-To: <210569.patch.221ef67e1c12@nixpkgs.nixlore.dev>
+References: <210569@nixpkgs.nixlore.dev> <210569.patch.221ef67e1c12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210573/commits/956e68f8efa7a0a47d8ea5229dfbabeba0e01ea2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210569#discussion_r1069970764
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/swayr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -57,8 +57,12 @@ let
+>      hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
+>  
+>    # Dependencies that are required to build kernel modules
+> -  moduleBuildDependencies = [ perl libelf ]
+> -    ++ optional (lib.versionAtLeast version "5.13") zstd;
+> +  moduleBuildDependencies = [
 
-diff --git a/pkgs/tools/wayland/swayr/default.nix b/pkgs/tools/wayland/swayr/default.nix
-index c42a9cbf9c4f..789ca9a3216e 100644
---- a/pkgs/tools/wayland/swayr/default.nix
-+++ b/pkgs/tools/wayland/swayr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "swayr";
--  version = "0.22.0";
-+  version = "0.24.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~tsdh";
-     repo = "swayr";
-     rev = "swayr-${version}";
--    sha256 = "sha256-HThKeuFe4slqakQE1QAfu3SMUL/Gq9DodnAKcU/gTEY=";
-+    sha256 = "sha256-Cl/c8KfBfrBIL/AqhZK7DfEcMQNLvxOoWvAq9qqLQDQ=";
-   };
- 
--  cargoSha256 = "sha256-c13u5EWRrTd9HbL6oLMd4xeQyAncrx5OjzW7FwPIBsE=";
-+  cargoHash = "sha256-+z/Ru1c4U/v8EDtz5uUPy/qQu47p1BzdCIWhsHWViGY=";
- 
-   patches = [
-     ./icon-paths.patch
+Are these nativeBuildDependencies or buildDependencies?
