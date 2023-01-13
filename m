@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-iot: 2.7.0 -> 2.8.0
-Date: Fri, 13 Jan 2023 18:07:13 +0000
-Message-ID: <210381.merged.1673633233@nixpkgs.nixlore.dev>
-In-Reply-To: <210381@nixpkgs.nixlore.dev>
-References: <210381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deterministic-uname: init
+Date: Fri, 13 Jan 2023 18:20:26 +0000
+Message-ID: <210102.merged.1673634026@nixpkgs.nixlore.dev>
+In-Reply-To: <210102@nixpkgs.nixlore.dev>
+References: <210102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17537f4586e661a7b57168d6b2e312e54abc13f5.
+Merged into master as 567e81c3630a8b69d6494b109c0da5072f7bb5b7.
