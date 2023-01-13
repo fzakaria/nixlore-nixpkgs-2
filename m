@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python310Packages.ansible-later: 3.0.2 -> 3.1.0
-Date: Fri, 13 Jan 2023 13:01:18 +0000
-Message-ID: <210527.patch.150b619d36f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] cargo-deny: 0.13.5 -> 0.13.7
+Date: Fri, 13 Jan 2023 13:01:19 +0000
+Message-ID: <210527.patch.87742c4a2a1b@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/150b619d36f4d9ac5a2a555599e733fc13ed8d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/87742c4a2a1be37bbc4e8740900c985bc2dfa992
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-later/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/EmbarkStudios/cargo-deny/compare/0.13.5...0.13.7
 
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index 15234692a8a2..ace3d711b9ca 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -24,7 +24,7 @@
+Changelog: https://github.com/EmbarkStudios/cargo-deny/blob/0.13.7/CHANGELOG.md
+---
+ pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
+index 3d4b82b8edee..531772889558 100644
+--- a/pkgs/development/tools/rust/cargo-deny/default.nix
++++ b/pkgs/development/tools/rust/cargo-deny/default.nix
+@@ -11,19 +11,19 @@
  
- buildPythonPackage rec {
-   pname = "ansible-later";
--  version = "3.0.2";
-+  version = "3.1.0";
-   format = "pyproject";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-deny";
+-  version = "0.13.5";
++  version = "0.13.7";
  
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "thegeeklab";
+   src = fetchFromGitHub {
+     owner = "EmbarkStudios";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+UcrkITiRrAKo5MFcsSqEpvzuo4Czv+rHMWsnuvVx5o=";
-+    hash = "sha256-Mi8CJ3OU27zJ2PNkrqu0BytTI5ZaQezi8DIW3yXCzDI=";
+     rev = version;
+-    sha256 = "sha256-fwuAUsqVEL9MCjNoUBPQI78u+c289cbNCB4Kh8VM/vo=";
++    sha256 = "sha256-E9tFzac6WkEGfsXj1nykQAR20+5Pi5xMd82MeDed9qg=";
    };
  
-   postPatch = ''
+   # enable pkg-config feature of zstd
+   cargoPatches = [ ./zstd-pkg-config.patch ];
+ 
+-  cargoSha256 = "sha256-hnD/xZtQRVABTtdxqNcJYIsGuklNT8dxr5wpAlP/Qqs=";
++  cargoSha256 = "sha256-E3Gg7PwBNVkvX2vqtbCxz0kbe1ZWrcAWxj6OJtENBe0=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
