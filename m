@@ -1,33 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: get rid of `with lib;` and friends
-Date: Fri, 13 Jan 2023 14:27:49 +0000
-Message-ID: <209325.rc1069524887@nixpkgs.nixlore.dev>
-In-Reply-To: <209325.rc1064223409@nixpkgs.nixlore.dev>
-References: <209325@nixpkgs.nixlore.dev> <209325.rc1064223409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqitch: 1.1.0 -> 1.3.1
+Date: Fri, 13 Jan 2023 14:32:52 +0000
+Message-ID: <209174.rc1069530297@nixpkgs.nixlore.dev>
+In-Reply-To: <209174.rc1067191271@nixpkgs.nixlore.dev>
+References: <209174@nixpkgs.nixlore.dev> <209174.rc1067191271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209325#discussion_r1069524887
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209174#discussion_r1069530297
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-> @@ -1,8 +1,9 @@
->  { config, lib, pkgs, ... }:
->  
-> -with lib;
-> -
->  let
-> +  inherit (lib)
-> +    literalExpression mdDoc mkIf mkMerge mkOption mkRenamedOptionModule types;
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -915,11 +915,11 @@ let
+> [...]
+>    AppSqitch = buildPerlModule {
+> -    version = "1.1.0";
+> +    version = "1.3.1";
+>      pname = "App-Sqitch";
+>      src = fetchurl {
+> -      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.1.0.tar.gz";
+> -      hash = "sha256-7hRs111jAIN+bKVZuwveJH1CEjyWssXUsoAPONPj0as=";
+> +      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.3.1.tar.gz";
 
-The "idea" of my change is just getting rid of `with`. 
-
-For this draft phase, I believe it is easier to use `inherit (lib) every thing that was called;`. It will help a future automation.
-
-I have no problem in prefixing `lib.` This can be done with the help of an Emacs quick&dirty magic keystroke. Indeed I will do this tonight.
-
-I am more reticent about "using lib more locally". It is becoming ridiculous to see "mkDefault" in a line and "lib.mdDoc" in the next one.
-
-And it is depressing to look at `meta = with pkgs.lib.maintainers; { maintainers = []; };`. Such a heavy machinery to empty lists?
+Yeah, I think that pattern in `perl-packages.nix` isn't so good. So, I'm trying to spread some improvement. But, if it's not recommended for some reason that I didn't consider then I'm happy to edit.
