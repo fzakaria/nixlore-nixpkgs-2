@@ -1,24 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jc:_1.22.4_=E2=86=92_1.22.5?=
-Date: Fri, 13 Jan 2023 14:05:39 +0000
-Message-ID: <210531.r1247692416@nixpkgs.nixlore.dev>
-In-Reply-To: <210531@nixpkgs.nixlore.dev>
-References: <210531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] cargo-deny: 0.13.5 -> 0.13.7
+Date: Fri, 13 Jan 2023 14:09:59 +0000
+Message-ID: <210537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210531#pullrequestreview-1247692416
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210537
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #210217.
 
-Result of `nixpkgs-review pr 210531` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-  2 packages built:
-
-- jc (python310Packages.jc)
-- python39Packages.jc
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210537
+base-commit: e285dd0ca97c264003867c7329f0d1f4f028739c
