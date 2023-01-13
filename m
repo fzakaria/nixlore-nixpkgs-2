@@ -1,29 +1,30 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pv-migrate: init at 1.0.1
-Date: Fri, 13 Jan 2023 09:43:21 +0000
-Message-ID: <210373.rc1069152574@nixpkgs.nixlore.dev>
-In-Reply-To: <210373.patch.37b7d4da729e@nixpkgs.nixlore.dev>
-References: <210373@nixpkgs.nixlore.dev> <210373.patch.37b7d4da729e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oauth2l: init at 1.3.0
+Date: Fri, 13 Jan 2023 09:50:52 +0000
+Message-ID: <210442.rc1069160799@nixpkgs.nixlore.dev>
+In-Reply-To: <210442.patch.a9fe3a8a6fc1@nixpkgs.nixlore.dev>
+References: <210442@nixpkgs.nixlore.dev> <210442.patch.a9fe3a8a6fc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210373#discussion_r1069152574
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210442#discussion_r1069160799
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/pv-migrate/default.nix b/pkgs/applications/networking/cluster/pv-migrate/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/tools/networking/oauth2l/default.nix b/pkgs/tools/networking/oauth2l/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=v${version}"
-> +    "-X main.commit=${src.rev}"
-> +  ];
 > +
-> +  preBuild = ''
-> +    ldflags+=" -X main.date=$(date +%Y-%m-%d-%T)"
+> +let
+> +  version = "1.3.0";
+> +in
+> +
+> +buildGoModule {
+> +  pname = "oauth2l";
+> +  inherit version;
 
 ```suggestion
-    ldflags+=" -X main.date=1970-01-01-00:00:01"
+  inherit version;
+  version = "1.3.0";
 ```
