@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ath9k-htc-blobless-firmware: @SuperSandro2000's suggestions
-Date: Fri, 13 Jan 2023 13:43:15 +0000
-Message-ID: <210416.c1381867567@nixpkgs.nixlore.dev>
-In-Reply-To: <210416@nixpkgs.nixlore.dev>
-References: <210416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmrender-resurrect: Add gmediarender service
+Date: Fri, 13 Jan 2023 13:49:38 +0000
+Message-ID: <210469.rc1069482094@nixpkgs.nixlore.dev>
+In-Reply-To: <210469.rc1069304983@nixpkgs.nixlore.dev>
+References: <210469@nixpkgs.nixlore.dev> <210469.rc1069304983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210416#issuecomment-1381867567
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210469#discussion_r1069482094
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, @SuperSandro2000, I think I have implemented five of your nine comments.  Regarding the remaining four:
+> diff --git a/nixos/modules/services/audio/gmediarender.nix b/nixos/modules/services/audio/gmediarender.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +        multiple renderers on your network, you MUST set this.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd = {
+> +      packages = [ pkgs.gmrender-resurrect ];
 
-- For your last two comments I need some clarification before proceeding
-- Your third comment asked why I had two `update` attributes; if [my explanation](https://github.com/NixOS/nixpkgs/pull/208685#discussion_r1068558638) is satisfactory please resolve the issue.  If not, please explain further.
-- Regarding your sixth comment, I have [explained the situation here](https://github.com/NixOS/nixpkgs/pull/208685#discussion_r1068564170).
+Good point about using `cfg.package`.  I'm afraid I don't understand your question about putting the package in the `path`, though?
