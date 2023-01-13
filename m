@@ -1,24 +1,17 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel: add deterministic-uname to moduleBuildDependencies
-Date: Fri, 13 Jan 2023 20:34:18 +0000
-Message-ID: <210569.rc1070004912@nixpkgs.nixlore.dev>
-In-Reply-To: <210569.rc1069970764@nixpkgs.nixlore.dev>
-References: <210569@nixpkgs.nixlore.dev> <210569.rc1069970764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Pass lib throughout NixOS and pkgs
+Date: Fri, 13 Jan 2023 20:38:27 +0000
+Message-ID: <210568.c1382362455@nixpkgs.nixlore.dev>
+In-Reply-To: <210568@nixpkgs.nixlore.dev>
+References: <210568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210569#discussion_r1070004912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210568#issuecomment-1382362455
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-> @@ -57,8 +57,12 @@ let
->      hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
->  
->    # Dependencies that are required to build kernel modules
-> -  moduleBuildDependencies = [ perl libelf ]
-> -    ++ optional (lib.versionAtLeast version "5.13") zstd;
-> +  moduleBuildDependencies = [
+> The idea for this PR is to allow people to override lib
 
-yep but thats the way it was before this pr
+dupe of https://github.com/NixOS/nixpkgs/pull/157056
