@@ -1,13 +1,13 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Fri, 13 Jan 2023 17:08:37 +0000
-Message-ID: <209733.rc1069712343@nixpkgs.nixlore.dev>
-In-Reply-To: <209733.patch.d0c759feae0e@nixpkgs.nixlore.dev>
-References: <209733@nixpkgs.nixlore.dev> <209733.patch.d0c759feae0e@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 17:28:05 +0000
+Message-ID: <209733.rc1069740740@nixpkgs.nixlore.dev>
+In-Reply-To: <209733.rc1069712343@nixpkgs.nixlore.dev>
+References: <209733@nixpkgs.nixlore.dev> <209733.rc1069712343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069712343
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069740740
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.maintainers = [ lib.maintainers.janik ];
 > +    lib.mainProgram = "qdmr";
 
-```suggestion
-    description = "A codeplug programming tool for DMR radios";
-    homepage = "https://dm3mat.darc.de/qdmr/";
-    license = lib.licenses.gpl3;
-    maintainers = [ lib.maintainers.janik ];
-    mainProgram = "qdmr";
-```
-
-interesting that ofborg doesn't complain about this…
-
-We're also trying to phase out licenses like `gpl3`, because they're imprecise. This programs seems to be `gpl3Plus` meaning, GPL version 3 or later.
+I just pushed the suggested changes myself so the commit history stays clean
