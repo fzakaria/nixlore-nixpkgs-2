@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.traitsui: 7.4.2 -> 7.4.3
-Date: Fri, 13 Jan 2023 12:39:15 +0000
-Message-ID: <210525.patch.3b81aaec128e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.traitsui: add changelog to meta
+Date: Fri, 13 Jan 2023 12:39:16 +0000
+Message-ID: <210525.patch.a3a05e053282@nixpkgs.nixlore.dev>
 In-Reply-To: <210525@nixpkgs.nixlore.dev>
 References: <210525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210525/commits/3b81aaec128eee9e8abd60a67417c7dc48d46bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210525/commits/a3a05e0532821dcf4a5eb0d4b04c972b9e894394
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/traitsui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/traitsui/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/traitsui/default.nix b/pkgs/development/python-modules/traitsui/default.nix
-index 58808d81ce9a..03065aa672be 100644
+index 03065aa672be..de0928508844 100644
 --- a/pkgs/development/python-modules/traitsui/default.nix
 +++ b/pkgs/development/python-modules/traitsui/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "traitsui";
--  version = "7.4.2";
-+  version = "7.4.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IEcb8znD7ed/BrL6l76Qrj0Wbr78zBZ7y9oifHWxZj8=";
-+    hash = "sha256-2zJRfpYioFgMIyCeE/gDLOoA5hxndJNnCf9F52M11bk=";
+@@ -33,6 +33,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Traits-capable windowing framework";
+     homepage = "https://github.com/enthought/traitsui";
++    changelog = "https://github.com/enthought/traitsui/releases/tag/${version}";
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ knedlsepp ];
    };
- 
-   propagatedBuildInputs = [
