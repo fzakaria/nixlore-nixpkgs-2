@@ -1,33 +1,39 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/minecraft-server: should executable path be hardcoded?
-Date: Fri, 13 Jan 2023 17:30:23 +0000
-Message-ID: <210562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dvdstyler: 3.1.2 -> 3.2.1
+Date: Fri, 13 Jan 2023 17:32:26 +0000
+Message-ID: <210563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210562
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210563
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it stands currently, the [minecraft-server](https://github.com/NixOS/nixpkgs/blob/9b896acabe4332fee1939c33a310e17ee62e81bb/nixos/modules/services/games/minecraft-server.nix) module hard-codes the executable path to be `${cfg.package}/bin/minecraft-server`.
-This makes sense in the context of the original `minecraft-server` package, however it does get a little stranger for packages that provide different server types that are also run as a Minecraft server (`papermc` and `purpur`, for example) which are forced to name the start script in `./bin/` `minecraft-server`.
+###### Description of changes
 
-My question is:
-Should the `minecraft-server` module be changed to not hard-code the executable path for running the server?
+###### Things done
 
-
-This would allow packages to name their startup executable however they wish (`papermc` could have its script just named `paper`, for example).
-Plus, since this would be using `getExe`, it would respect the `meta.mainProgram` of the package.
-
-One small downside, however, would be that if you fed in a package that wasn't a Minecraft server, it would attempt to run its executable in the `minecraft-server` service, instead of erroring out because the `minecraft-server` executable wasn't found.
-
-
-I've gone ahead and made a branch that does this here: https://github.com/Infinidoge/nixpkgs/commit/9fee2d13387da30ecbaf1fbc2d500adb1150d428
-It passes the module test, which can be done with this command:
-```
-nix build github:Infinidoge/nixpkgs/nixos/minecraft-server/getExe#nixosTests.minecraft-server
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/210562
+GitHub: https://github.com/NixOS/nixpkgs/pull/210563
+base-commit: 9b896acabe4332fee1939c33a310e17ee62e81bb
