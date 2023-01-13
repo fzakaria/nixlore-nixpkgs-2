@@ -1,30 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] locate-dominating-file: init 0.0.1
-Date: Fri, 13 Jan 2023 02:18:27 +0000
-Message-ID: <210256.rc1068852200@nixpkgs.nixlore.dev>
-In-Reply-To: <210256.r1246814375@nixpkgs.nixlore.dev>
-References: <210256@nixpkgs.nixlore.dev> <210256.r1246814375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] resholve: mark it as knownVulnerabilities, allow resholve-utils usage
+Date: Fri, 13 Jan 2023 02:19:12 +0000
+Message-ID: <210078.r1246816009@nixpkgs.nixlore.dev>
+In-Reply-To: <210078@nixpkgs.nixlore.dev>
+References: <210078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#discussion_r1068852200
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210078#pullrequestreview-1246816009
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/locate-dominating-file/default.nix b/pkgs/development/tools/locate-dominating-file/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  bats,
-> +  bash,
-> +  lib,
-> +  stdenv,
-> +  getopt,
-> +  fetchFromGitHub,
-> +}: let
-> +  batsPkg = bats.withLibraries (p: [p.bats-support p.bats-assert]);
-
-```suggestion
-```
-
-You can put this in checkInputs (see below).
+Generally on board. Thanks for getting the CLI tests working :)
