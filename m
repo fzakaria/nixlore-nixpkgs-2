@@ -1,81 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnat10, gnat9, gnat6: drop the packages
-Date: Fri, 13 Jan 2023 17:39:54 +0000
-Message-ID: <210564.patch.474e29c66f46@nixpkgs.nixlore.dev>
-In-Reply-To: <210564@nixpkgs.nixlore.dev>
-References: <210564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irrd: init at 4.2.6
+Date: Fri, 13 Jan 2023 17:44:38 +0000
+Message-ID: <210565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210564/commits/474e29c66f46fff284d5b6bed9dd0e3aef52e575
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210565
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They haven't succeeded for half a year and people don't seem
-to miss them, so let's reduce the clutter on Hydra, etc.
-https://hydra.nixos.org/job/nixpkgs/trunk/gnat10.x86_64-linux/all
----
- pkgs/top-level/all-packages.nix | 49 ---------------------------------
- 1 file changed, 49 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b78cb7e02726..28869e929737 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14439,55 +14439,6 @@ with pkgs;
- 
-   gnat = gnat12;
- 
--  gnat6 = wrapCC (gcc6.cc.override {
--    name = "gnat";
--    langC = true;
--    langCC = false;
--    langAda = true;
--    profiledCompiler = false;
--    # As per upstream instructions building a cross compiler
--    # should be done with a (native) compiler of the same version.
--    # If we are cross-compiling GNAT, we may as well go the same
--    # route (especially as gnatboot can't cross-compile).
--    gnatboot =
--      if stdenv.hostPlatform == stdenv.targetPlatform
--         && stdenv.buildPlatform == stdenv.hostPlatform
--      then buildPackages.gnatboot
--      else buildPackages.gnat6;
--  });
--
--  gnat9 = wrapCC (gcc9.cc.override {
--    name = "gnat";
--    langC = true;
--    langCC = false;
--    langAda = true;
--    profiledCompiler = false;
--    # As per upstream instructions building a cross compiler
--    # should be done with a (native) compiler of the same version.
--    # If we are cross-compiling GNAT, we may as well do the same.
--    gnatboot =
--      if stdenv.hostPlatform == stdenv.targetPlatform
--         && stdenv.buildPlatform == stdenv.hostPlatform
--      then buildPackages.gnatboot
--      else buildPackages.gnat9;
--  });
--
--  gnat10 = wrapCC (gcc10.cc.override {
--    name = "gnat";
--    langC = true;
--    langCC = false;
--    langAda = true;
--    profiledCompiler = false;
--    # As per upstream instructions building a cross compiler
--    # should be done with a (native) compiler of the same version.
--    # If we are cross-compiling GNAT, we may as well do the same.
--    gnatboot =
--      if stdenv.hostPlatform == stdenv.targetPlatform
--         && stdenv.buildPlatform == stdenv.hostPlatform
--      then buildPackages.gnatboot
--      else buildPackages.gnat10;
--  });
--
-   gnat11 = wrapCC (gcc11.cc.override {
-     name = "gnat";
-     langC = true;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210565
+base-commit: befc83905c965adfd33e5cae49acb0351f6e0404
