@@ -1,27 +1,32 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "simonwjackson" <simonwjackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Fri, 13 Jan 2023 17:44:28 +0000
-Message-ID: <209733.rc1069765596@nixpkgs.nixlore.dev>
-In-Reply-To: <209733.rc1069712343@nixpkgs.nixlore.dev>
-References: <209733@nixpkgs.nixlore.dev> <209733.rc1069712343@nixpkgs.nixlore.dev>
+Subject: Re: tsserver starts with `Cannot find package 'typescript'`
+Date: Fri, 13 Jan 2023 17:46:36 +0000
+Message-ID: <210051.c1382186601@nixpkgs.nixlore.dev>
+In-Reply-To: <210051@nixpkgs.nixlore.dev>
+References: <210051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069765596
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210051#issuecomment-1382186601
+X-GitHub-Login: simonwjackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/qdmr/default.nix b/pkgs/applications/radio/qdmr/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    lib.description = "A codeplug programming tool for DMR radios";
-> +    lib.homepage = "https://dm3mat.darc.de/qdmr/";
-> +    lib.license = lib.licenses.gpl3;
-> +    lib.maintainers = [ lib.maintainers.janik ];
-> +    lib.mainProgram = "qdmr";
+None of the previous solutions worked for me. Here is a quick fix to get back up and running until the package is fixed:
 
-https://github.com/hmatuschek/qdmr/blob/master/LICENSE the license file in the git repo says it's gpl3
+##### Terminal:
+```bash
+$ npm i --global typescript-language-server typescript
+```
+##### Neovim Config (lua):
+```lua
+require('lspconfig')['tsserver'].setup {
+  -- your configs here
+  cmd = {
+    os.getenv("HOME") .. "/.npm-packages/bin/typescript-language-server",
+    "--stdio",
+    "--tsserver-path",
+    os.getenv("HOME") .. "/.npm-packages/lib/node_modules/typescript-language-server/lib"
+  }
+}
+```
