@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "hmatuschek" <hmatuschek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Fri, 13 Jan 2023 19:31:44 +0000
-Message-ID: <209733.rc1069931954@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 19:40:14 +0000
+Message-ID: <209733.rc1069942564@nixpkgs.nixlore.dev>
 In-Reply-To: <209733.rc1069712343@nixpkgs.nixlore.dev>
 References: <209733@nixpkgs.nixlore.dev> <209733.rc1069712343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069931954
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1069942564
+X-GitHub-Login: hmatuschek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    lib.maintainers = [ lib.maintainers.janik ];
 > +    lib.mainProgram = "qdmr";
 
-Okay I just asked in the [qdmr-matirx](https://matrix.to/#/#qdmr:darc.de) the developer confirmed that the license is GPLv3+
+Yes I did.
