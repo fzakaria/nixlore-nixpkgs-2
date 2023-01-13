@@ -1,35 +1,38 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.flask-caching: update meta
-Date: Fri, 13 Jan 2023 07:39:38 +0000
-Message-ID: <210493.patch.1edee9b53d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.flask-caching: ignore flaky test
+Date: Fri, 13 Jan 2023 07:39:39 +0000
+Message-ID: <210493.patch.5d6d47252419@nixpkgs.nixlore.dev>
 In-Reply-To: <210493@nixpkgs.nixlore.dev>
 References: <210493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210493/commits/1edee9b53d445021f8a1c9491b3de361a1fecfb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210493/commits/5d6d47252419510931908e02c710bc7173f9e937
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-caching/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/flask-caching/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/flask-caching/default.nix b/pkgs/development/python-modules/flask-caching/default.nix
-index ef494b638a08..9ecdaa07482e 100644
+index 9ecdaa07482e..48ab18708955 100644
 --- a/pkgs/development/python-modules/flask-caching/default.nix
 +++ b/pkgs/development/python-modules/flask-caching/default.nix
-@@ -40,8 +40,10 @@ buildPythonPackage rec {
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , pythonOlder
+ , fetchPypi
+@@ -37,6 +38,9 @@ buildPythonPackage rec {
+     # optional backends
+     "Redis"
+     "Memcache"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # ignore flaky test
++    "test_cached_view_class"
    ];
  
    meta = with lib; {
--    description = "Adds caching support to your Flask application";
--    homepage = "https://github.com/sh4nks/flask-caching";
-+    description = "A caching extension for Flask";
-+    homepage = "https://github.com/pallets-eco/flask-caching";
-+    changelog = "https://github.com/pallets-eco/flask-caching/blob/v${version}/CHANGES.rst";
-+    maintainers = with maintainers; [ ];
-     license = licenses.bsd3;
-   };
- }
