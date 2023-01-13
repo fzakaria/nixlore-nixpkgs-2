@@ -1,30 +1,39 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ocamlPackages.dune-release: use dune 3
-Date: Fri, 13 Jan 2023 13:01:24 +0000
-Message-ID: <210527.patch.05b0a2f3856b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] ocamlPackages.curly: use dune 3
+Date: Fri, 13 Jan 2023 13:01:25 +0000
+Message-ID: <210527.patch.0c8587ab9c11@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/05b0a2f3856b88e640e62a52259a573c1a26b203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/0c8587ab9c11f70f655b0030cafda368365a1334
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune-release/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/ocaml-modules/curly/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
-index 20aec3d171ff..a2b4ddabafca 100644
---- a/pkgs/development/tools/ocaml/dune-release/default.nix
-+++ b/pkgs/development/tools/ocaml/dune-release/default.nix
-@@ -11,6 +11,7 @@ let runtimeInputs = [ opam findlib git mercurial bzip2 gnutar coreutils ];
- in buildDunePackage rec {
-   pname = "dune-release";
-   version = "1.6.2";
+diff --git a/pkgs/development/ocaml-modules/curly/default.nix b/pkgs/development/ocaml-modules/curly/default.nix
+index 20197e207af3..35e275f52f1b 100644
+--- a/pkgs/development/ocaml-modules/curly/default.nix
++++ b/pkgs/development/ocaml-modules/curly/default.nix
+@@ -6,13 +6,13 @@ buildDunePackage rec {
+   pname = "curly";
+   version = "0.2.0";
+ 
+-  minimumOCamlVersion = "4.02";
++  minimalOCamlVersion = "4.02";
+ 
+-  useDune2 = true;
 +  duneVersion = "3";
  
-   minimalOCamlVersion = "4.06";
+   src = fetchurl {
+     url = "https://github.com/rgrinberg/curly/releases/download/${version}/curly-${version}.tbz";
+-    sha256 = "07vqdrklar0d5i83ip7sjw2c1v18a9m3anw07vmi5ay29pxzal6k";
++    hash = "sha256-01D1+03CqxLrPoBbNWpSKOzABJf63DhQLA1kRWdueB8=";
+   };
  
+   propagatedBuildInputs = [ result ];
