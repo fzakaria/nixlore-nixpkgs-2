@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: Add gmediarender service
-Date: Fri, 13 Jan 2023 16:58:48 +0000
-Message-ID: <210469.r1248038895@nixpkgs.nixlore.dev>
-In-Reply-To: <210469@nixpkgs.nixlore.dev>
-References: <210469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/acme/generate-certs: deprecate phases
+Date: Fri, 13 Jan 2023 16:59:06 +0000
+Message-ID: <210434.merged.1673629146@nixpkgs.nixlore.dev>
+In-Reply-To: <210434@nixpkgs.nixlore.dev>
+References: <210434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210469#pullrequestreview-1248038895
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking pretty good! could you also add a note to the changelog, and maybe a test? not sure how useful a test would be since this involves audio, so that idea might be no good.
+Merged into master as ba33f2979238205e8a92978346ef3252f4672260.
