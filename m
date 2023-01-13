@@ -1,15 +1,15 @@
-From: "hcur" <hcur@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warpd: 1.3.4 -> 1.3.5
-Date: Fri, 13 Jan 2023 00:25:49 +0000
-Message-ID: <207065.c1381148963@nixpkgs.nixlore.dev>
-In-Reply-To: <207065@nixpkgs.nixlore.dev>
-References: <207065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash: 5.1 -> 5.2, readline: 8.1 -> 8.2
+Date: Fri, 13 Jan 2023 04:24:05 +0000
+Message-ID: <207083.c1381300620@nixpkgs.nixlore.dev>
+In-Reply-To: <207083@nixpkgs.nixlore.dev>
+References: <207083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207065#issuecomment-1381148963
-X-GitHub-Login: hcur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207083#issuecomment-1381300620
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added your changes to the commit :+1:
+This broke `pkgsStatic.bash`.  Fix is https://github.com/NixOS/nixpkgs/pull/210480.
