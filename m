@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "devholic" <devholic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flutter: add darwin support
-Date: Fri, 13 Jan 2023 13:10:38 +0000
-Message-ID: <210067.rc1069429798@nixpkgs.nixlore.dev>
-In-Reply-To: <210067@nixpkgs.nixlore.dev>
-References: <210067@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 13:14:59 +0000
+Message-ID: <210067.rc1069435746@nixpkgs.nixlore.dev>
+In-Reply-To: <210067.rc1069429798@nixpkgs.nixlore.dev>
+References: <210067@nixpkgs.nixlore.dev> <210067.rc1069429798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067#discussion_r1069429798
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067#discussion_r1069435746
+X-GitHub-Login: devholic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   # Add search paths from $FLUTTER_ROOT/bin/cache/artifacts/engine.
 > +-  artifacts_dir = File.join('..', '..', '..', '..', 'bin', 'cache', 'artifacts', 'engine')
 
-I would like the patch to be made unconditional, i.e. also apply the darwin patch on Linux, since these parts seem perfectly reasonable. Maybe @thiagokokada could take a look?
+cc @tanshihaj
