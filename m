@@ -1,27 +1,29 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
-Date: Fri, 13 Jan 2023 09:39:16 +0000
-Message-ID: <209099.rc1069148454@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 09:42:01 +0000
+Message-ID: <209099.rc1069151195@nixpkgs.nixlore.dev>
 In-Reply-To: <209099@nixpkgs.nixlore.dev>
 References: <209099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1069148454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1069151195
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/tests/prop.sh b/lib/path/tests/prop.sh
-> @@ -53,29 +55,53 @@ fi
+> diff --git a/lib/path/tests/prop.nix b/lib/path/tests/prop.nix
+> @@ -57,4 +67,33 @@ let
 > [...]
-> +mkdir -p "$tmp/strings/$listIndex"
->  while IFS= read -r -d $'\0' str; do
-> -    echo -n "$str" > "$tmp/strings/${#strings[@]}"
-> +    if [[ -z "$str" ]]; then
 > +
-> +        if [[ "$debug" -ge 2 ]]; then
-> +            echo >&2 "Generated list separator"
-> +        fi
+> +      try = builtins.tryEval (path.subpath.join list);
+> +      normalisedConcat = path.subpath.normalise (concatStringsSep "/" list);
+> +    in
+> +      # It should only succeed when there's only valid subpaths passed
+> +      assert assertMsg
+> +        (allValid -> try.success)
+> +        "Even though all strings ${pretty list} are valid as a subpath, subpath.join failed";
 
-I think we should just have a `debug` function that takes a string and does the check. The conditional is an implementation detail of how the verbosity value works, and exposing it makes the surrounding business logic harder to read due to the visual noise.
+```suggestion
+        "`subpath.join` failed, but all strings are valid subpaths: ${pretty list}";
+```
