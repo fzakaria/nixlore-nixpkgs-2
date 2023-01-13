@@ -1,35 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] xorg.libpciaccess: broaden platforms
-Date: Fri, 13 Jan 2023 04:15:55 +0000
-Message-ID: <210485.patch.abdc781d4c41@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] xorg.libpciaccess: fix build on NetBSD
+Date: Fri, 13 Jan 2023 04:15:56 +0000
+Message-ID: <210485.patch.13d80683544b@nixpkgs.nixlore.dev>
 In-Reply-To: <210485@nixpkgs.nixlore.dev>
 References: <210485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210485/commits/abdc781d4c41bb9cbbb68919980d7dff5db8fda8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210485/commits/13d80683544bae37716b6f16a7201935948b49c8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/servers/x11/xorg/overrides.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 6de759498b21..0e75b57345ab 100644
+index 0e75b57345ab..9c4f62e3d244 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -328,7 +328,11 @@ self: super:
+@@ -3,7 +3,7 @@
+   lib, stdenv, makeWrapper, fetchurl, fetchpatch, fetchFromGitLab, buildPackages,
+   automake, autoconf, libiconv, libtool, intltool,
+   freetype, tradcpp, fontconfig, meson, ninja, ed, fontforge,
+-  libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
++  libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm, netbsd,
+   mesa, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
+   mcpp, libepoxy, openssl, pkg-config, llvm, libxslt, libxcrypt,
+   ApplicationServices, Carbon, Cocoa, Xplugin,
+@@ -328,6 +328,8 @@ self: super:
    });
  
    libpciaccess = super.libpciaccess.overrideAttrs (attrs: {
--    meta = attrs.meta // { platforms = lib.platforms.linux; };
-+    meta = attrs.meta // {
-+      # https://gitlab.freedesktop.org/xorg/lib/libpciaccess/-/blob/master/configure.ac#L108-114
-+      platforms = lib.fold (os: ps: ps ++ lib.platforms.${os}) []
-+        [ "cygwin" "freebsd" "linux" "netbsd" "openbsd" "illumos" ];
-+    };
-   });
- 
-   setxkbmap = super.setxkbmap.overrideAttrs (attrs: {
++    buildInputs = lib.optionals stdenv.hostPlatform.isNetBSD (with netbsd; [ libarch libpci ]);
++
+     meta = attrs.meta // {
+       # https://gitlab.freedesktop.org/xorg/lib/libpciaccess/-/blob/master/configure.ac#L108-114
+       platforms = lib.fold (os: ps: ps ++ lib.platforms.${os}) []
