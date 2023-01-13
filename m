@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kluctl: 2.18.3 -> 2.18.4
-Date: Fri, 13 Jan 2023 16:01:09 +0000
-Message-ID: <210551.patch.566d6acb9688@nixpkgs.nixlore.dev>
-In-Reply-To: <210551@nixpkgs.nixlore.dev>
-References: <210551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] eks-node-viewer: init at 0.2.0
+Date: Fri, 13 Jan 2023 16:04:06 +0000
+Message-ID: <210510.rc1069635684@nixpkgs.nixlore.dev>
+In-Reply-To: <210510.patch.d52fbe60ff18@nixpkgs.nixlore.dev>
+References: <210510@nixpkgs.nixlore.dev> <210510.patch.d52fbe60ff18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210551/commits/566d6acb96884cde4c4d2a6120eb1252d8d28a36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210510#discussion_r1069635684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kluctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/eks-node-viewer/default.nix b/pkgs/applications/networking/cluster/eks-node-viewer/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "eks-node-viewer";
+> +  version = "6a915ff6c89b00d5e8ff90e3fe0ce65dd12eca17";
 
-diff --git a/pkgs/applications/networking/cluster/kluctl/default.nix b/pkgs/applications/networking/cluster/kluctl/default.nix
-index d297c48f80bd..aefcef2baccc 100644
---- a/pkgs/applications/networking/cluster/kluctl/default.nix
-+++ b/pkgs/applications/networking/cluster/kluctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kluctl";
--  version = "2.18.3";
-+  version = "2.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "kluctl";
-     repo = "kluctl";
-     rev = "v${version}";
--    hash = "sha256-vlNFIxhytgRtECj42Xng+j69JPciID26g1q8w9K14xY=";
-+    hash = "sha256-nHfJ7Dt9nAY4fY+U7W46cPRwWSgtGvwdbUjQAynOQdw=";
-   };
- 
--  vendorHash = "sha256-JpAQ8tyGJXOUH13uHHCtaYd/jbqZ8zZNCNq7ddPf6U8=";
-+  vendorHash = "sha256-ADYXLcCYmlQim9KvqkXGdEXJ9cACBsRCb3emcmrL0kg=";
- 
-   ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
- 
+Please move the hash to rev a d apply the following
+
+```suggestion
+  version = "2022-12-10";
+```
