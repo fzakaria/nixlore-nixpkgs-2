@@ -1,30 +1,38 @@
-From: "Matheus Vieira" <matheus.v4200@gmail.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] quartus-prime-lite: add missing libcrypt.so.1
-Date: Fri, 13 Jan 2023 13:01:49 +0000
-Message-ID: <210527.patch.3f33d6328265@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] agda: pass through meta
+Date: Fri, 13 Jan 2023 13:01:50 +0000
+Message-ID: <210527.patch.284e393b2909@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/3f33d63282654eb6fb3129fdc752048f26111326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/284e393b290949b7d77bb5b4bd5044c4d4ccf8fc
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/quartus-prime/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/build-support/agda/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-index d8e57fdb508f..50eacf97bf85 100644
---- a/pkgs/applications/editors/quartus-prime/default.nix
-+++ b/pkgs/applications/editors/quartus-prime/default.nix
-@@ -44,6 +44,7 @@ in buildFHSUserEnv rec {
-     xorg.libXext
-     xorg.libXrender
-     libudev0-shim
-+    libxcrypt
-   ];
+diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+index 9fe9aa457987..fed0f6cb3441 100644
+--- a/pkgs/build-support/agda/default.nix
++++ b/pkgs/build-support/agda/default.nix
+@@ -22,13 +22,14 @@ let
+       unwrapped = Agda;
+       tests = { inherit (nixosTests) agda; };
+     };
++    inherit (Agda) meta;
+   } ''
+     mkdir -p $out/bin
+     makeWrapper ${Agda}/bin/agda $out/bin/agda \
+       --add-flags "--with-compiler=${ghc}/bin/ghc" \
+       --add-flags "--library-file=${library-file}" \
+       --add-flags "--local-interfaces"
+-    makeWrapper ${Agda}/bin/agda-mode $out/bin/agda-mode
++    ln -s ${Agda}/bin/agda-mode $out/bin/agda-mode
+     ''; # Local interfaces has been added for now: See https://github.com/agda/agda/issues/4526
  
-   passthru = { inherit unwrapped; };
+   withPackages = arg: if builtins.isAttrs arg then withPackages' arg else withPackages' { pkgs = arg; };
