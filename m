@@ -1,116 +1,97 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] imag: drop
-Date: Fri, 13 Jan 2023 00:21:43 +0000
-Message-ID: <210458.patch.d22575be494d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] firmware-manager: 0.1.2 -> unstable-2022-12-09
+Date: Fri, 13 Jan 2023 00:21:44 +0000
+Message-ID: <210458.patch.03214405bbfb@nixpkgs.nixlore.dev>
 In-Reply-To: <210458@nixpkgs.nixlore.dev>
 References: <210458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458/commits/d22575be494d6aa5f69f8112af98e8d16f58c750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458/commits/03214405bbfb25e6a7168e98715afb19dcfa6dba
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/imag/default.nix | 61 -------------------------
- pkgs/top-level/aliases.nix              |  1 +
- pkgs/top-level/all-packages.nix         |  5 --
- 3 files changed, 1 insertion(+), 66 deletions(-)
- delete mode 100644 pkgs/applications/misc/imag/default.nix
+ .../firmware/firmware-manager/default.nix     | 60 +++++++++++++------
+ 1 file changed, 42 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/misc/imag/default.nix b/pkgs/applications/misc/imag/default.nix
-deleted file mode 100644
-index d923dc9bfedb..000000000000
---- a/pkgs/applications/misc/imag/default.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{ lib, stdenv
--, rustPlatform
--, fetchFromGitHub
--, llvmPackages
--, openssl
--, pkg-config
--, installShellFiles
--, Security
--, gitMinimal
--, util-linuxMinimal
--}:
--
+diff --git a/pkgs/os-specific/linux/firmware/firmware-manager/default.nix b/pkgs/os-specific/linux/firmware/firmware-manager/default.nix
+index ee36ab574426..3ae23aa56071 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-manager/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-manager/default.nix
+@@ -1,32 +1,56 @@
+-{ rustPlatform, lib, fetchFromGitHub, xz, pkg-config, openssl, dbus, glib, udev, cairo, pango, atk, gdk-pixbuf, gtk3, wrapGAppsHook }:
 -rustPlatform.buildRustPackage rec {
--  pname = "imag";
--  version = "0.10.1";
--
--  src = fetchFromGitHub {
--    owner = "matthiasbeyer";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "0f9915f083z5qqcxyavj0w6m973c8m1x7kfb89pah5agryy5mkaq";
--  };
--
--  nativeBuildInputs = [ installShellFiles pkg-config rustPlatform.bindgenHook ];
--  buildInputs = [ openssl ]
--    ++ lib.optional stdenv.isDarwin Security;
--  nativeCheckInputs = [ gitMinimal util-linuxMinimal ];
--
--  cargoSha256 = "1vnrc72g2271i2p847z30kplxmdpi60n3dzpw0s7dahg33g14ai6";
--
--  checkPhase = ''
--    export HOME=$TMPDIR
--    git config --global user.email "nobody@example.com"
--    git config --global user.name "Nobody"
--
--    # UI tests uses executables directly, so we need to build them before
--    # launching the tests
--    cargo build
--  '' + (
--    # CLI uses the presence of a controlling TTY to check if arguments are
--    # passed in stdin, or in the command-line, so we use script to create
--    # a PTY for us.
--    if !stdenv.isDarwin then ''
--      script -qfec "cargo test --workspace"
--    '' else ''
--      script -q "cargo test --workspace"
--    ''
--  );
--
--  postInstall = ''
--    installShellCompletion target/imag.{bash,fish} --zsh target/_imag
--  '';
--
--  meta = with lib; {
--    description = "Commandline personal information management suite";
--    homepage = "https://imag-pim.org/";
--    license = licenses.lgpl21;
--    maintainers = with maintainers; [ Br1ght0ne minijackson ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7cde84f5295b..14c0f0002a2a 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -652,6 +652,7 @@ mapAliases ({
-   idea = throw "'idea' has been renamed to/replaced by 'jetbrains'"; # Converted to throw 2022-02-22
-   ike = throw "ike has been removed, because it was unmaintained"; # Added 2022-05-26
-   imapproxy = throw "imapproxy has been removed because it did not support a supported openssl version"; # added 2021-12-15
-+  imag = throw "'imag' has been removed, upstream gone"; # Added 2023-01-13
-   imagemagick7Big = imagemagickBig; # Added 2021-02-22
-   imagemagick7 = imagemagick; # Added 2021-02-22
-   imagemagick7_light = imagemagick_light; # Added 2021-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index daec05886d77..6a21d40cc040 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30072,11 +30072,6 @@ with pkgs;
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, xz
++, pkg-config
++, openssl
++, dbus
++, glib
++, udev
++, cairo
++, pango
++, atk
++, gdk-pixbuf
++, gtk3
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
+   pname = "firmware-manager";
+-  version = "0.1.2";
++  version = "unstable-2022-12-09";
  
-   avalonia-ilspy = callPackage ../applications/misc/avalonia-ilspy { };
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-aKatdjHa/k7j48upkR1O6PFxCUfJYE3KhhzZ9Ohe0Jc=";
++    rev = "9be8160346689bd74f95db7897884a91fa48afe3";
++    sha256 = "sha256-zZk2RVghhKxETSVv/Jtv8Wq6+ITx/BudE/o7h4jKk5M=";
+   };
  
--  imag = callPackage ../applications/misc/imag {
--    inherit (darwin.apple_sdk.frameworks) Security;
--    openssl = openssl_1_1;
--  };
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
 -
-   image-roll = callPackage ../applications/graphics/image-roll { };
+-  buildInputs = [ xz openssl dbus glib udev cairo pango atk gdk-pixbuf gtk3 ];
+-
+-  depsExtraArgs.postPatch = "make prefix='$(out)' toml-gen";
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    sha256 = "sha256-3drsOmlmy1xXRWg7WMDNN+iuVmPYf60sDLIdCvu4rEw=";
++  };
  
-   imagej = callPackage ../applications/graphics/imagej { };
+   postPatch = ''
+-    sed -i 's|etc|$(prefix)/etc|' Makefile
++    substituteInPlace Makefile --replace '$(DESTDIR)/etc' '$(DESTDIR)$(prefix)/etc'
+   '';
+ 
+-  buildPhase = "make prefix='$(out)'";
+-
+-  installPhase = "make prefix='$(out)' install";
+-
+-  cargoSha256 = "sha256-BUo77ERHvuc8IkDdU3Z/gZZicNHT26IbAgEBnVM3O4U=";
+-
+-  doCheck = false;
++  nativeBuildInputs = with rustPlatform; [
++    rust.cargo
++    rust.rustc
++    pkg-config
++    cargoSetupHook
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    openssl
++    gtk3
++    udev
++  ];
++
++  makeFlags = [ "prefix=$(out)" ];
+ 
+   meta = {
+     description = "Graphical frontend for firmware management";
