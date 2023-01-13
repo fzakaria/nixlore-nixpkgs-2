@@ -1,41 +1,53 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "shticker-book-unwritten: pin to openssl_1_1"
-Date: Fri, 13 Jan 2023 00:13:52 +0000
-Message-ID: <210456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "shticker-book-unwritten: pin to openssl_1_1"
+Date: Fri, 13 Jan 2023 00:13:53 +0000
+Message-ID: <210456.patch.4f16cd58e5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <210456@nixpkgs.nixlore.dev>
+References: <210456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210456/commits/4f16cd58e5b3f59feee8e64a1ff39d39ac2c405a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 This reverts commit ceb1673ca7a187471ae071a6fb1af0b7cd070e72.
 
 Seems fine after 653e881d1c2b340b4cbdc08ce6bf8a5e8ba5d7c2
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210456
-base-commit: 1246250561197bdc60e4a7c025e1fa4030624096
+ pkgs/games/shticker-book-unwritten/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                | 4 +---
+ 2 files changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/games/shticker-book-unwritten/default.nix b/pkgs/games/shticker-book-unwritten/default.nix
+index 651481a5a0db..aa02087a75aa 100644
+--- a/pkgs/games/shticker-book-unwritten/default.nix
++++ b/pkgs/games/shticker-book-unwritten/default.nix
+@@ -1,9 +1,7 @@
+-{ buildFHSUserEnv, callPackage, lib, openssl }:
++{ buildFHSUserEnv, callPackage, lib }:
+ let
+ 
+-  shticker-book-unwritten-unwrapped = callPackage ./unwrapped.nix {
+-    inherit openssl;
+-  };
++  shticker-book-unwritten-unwrapped = callPackage ./unwrapped.nix { };
+ 
+ in buildFHSUserEnv {
+   name = "shticker_book_unwritten";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6387dbc3390e..bf494a41aa6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35099,9 +35099,7 @@ with pkgs;
+ 
+   shattered-pixel-dungeon = callPackage ../games/shattered-pixel-dungeon { };
+ 
+-  shticker-book-unwritten = callPackage ../games/shticker-book-unwritten {
+-    openssl = openssl_1_1;
+-  };
++  shticker-book-unwritten = callPackage ../games/shticker-book-unwritten { };
+ 
+   sienna = callPackage ../games/sienna { };
+ 
