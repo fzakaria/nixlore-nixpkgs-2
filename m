@@ -1,33 +1,35 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "Joe DeVivo" <joe@devivo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] llpp: mark as broken
-Date: Fri, 13 Jan 2023 13:01:04 +0000
-Message-ID: <210527.patch.d5d7f7f85152@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] maintainers: add joedevivo
+Date: Fri, 13 Jan 2023 13:01:05 +0000
+Message-ID: <210527.patch.8a05722eaf9b@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/d5d7f7f85152759163ce6e213da0387e6d3d3e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/8a05722eaf9bcb0f6d5dd8397232df284dab0c99
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See discussion in #188525
 ---
- pkgs/applications/misc/llpp/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/misc/llpp/default.nix b/pkgs/applications/misc/llpp/default.nix
-index 7004d0dce34f..b1d3a5c0d6fc 100644
---- a/pkgs/applications/misc/llpp/default.nix
-+++ b/pkgs/applications/misc/llpp/default.nix
-@@ -51,6 +51,9 @@ stdenv.mkDerivation rec {
-     homepage = "https://repo.or.cz/w/llpp.git";
-     description = "A MuPDF based PDF pager written in OCaml";
-     platforms = platforms.linux;
-+    # Project is unmaintained and fails to build:
-+    # link.c:987:27: error: invalid operands to binary >= (have 'fz_location' and 'int')
-+    broken = true;
-     maintainers = with maintainers; [ pSub ];
-     license = licenses.gpl3;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9c3eda660e93..cb621e5762b0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6852,6 +6852,12 @@
+     githubId = 3967312;
+     name = "Jocelyn Thode";
    };
++  joedevivo = {
++     email = "55951+joedevivo@users.noreply.github.com";
++     github = "joedevivo";
++     githubId = 55951;
++     name = "Joe DeVivo";
++   };
+   joelancaster = {
+     email = "joe.a.lancas@gmail.com";
+     github = "JoeLancaster";
