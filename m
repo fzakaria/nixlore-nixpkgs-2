@@ -1,23 +1,27 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
-Date: Fri, 13 Jan 2023 10:37:28 +0000
-Message-ID: <210205.rc1069223183@nixpkgs.nixlore.dev>
-In-Reply-To: <210205.rc1069143268@nixpkgs.nixlore.dev>
-References: <210205@nixpkgs.nixlore.dev> <210205.rc1069143268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter: add darwin support
+Date: Fri, 13 Jan 2023 10:39:53 +0000
+Message-ID: <210067.rc1069226179@nixpkgs.nixlore.dev>
+In-Reply-To: <210067.rc1068813174@nixpkgs.nixlore.dev>
+References: <210067@nixpkgs.nixlore.dev> <210067.rc1068813174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#discussion_r1069223183
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210067#discussion_r1069226179
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -46,7 +46,7 @@ in
->  
->      font = mkOption {
->        type = with types; either str path;
-> -      default = "Lat2-Terminus16";
-> +      default = "";
+> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+> @@ -17,12 +17,34 @@ let
+> [...]
+> +        url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz";
+> +        sha256 = flutterHash.x86_64-linux;
+> +      };
+> +      aarch64-linux = fetchurl {
+> +        url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz";
+> +        sha256 = flutterHash.aarch64-linux;
+> +      };
+> +      x86_64-darwin = fetchzip {
 
-Maybe the doc string should be updated to clarify this.
+Oh, I guess you need to add `unzip` to `nativeBuildInputs`.
