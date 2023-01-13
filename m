@@ -1,41 +1,122 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "tross" <tross@ezoic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Pass lib throughout NixOS and pkgs
-Date: Fri, 13 Jan 2023 19:26:27 +0000
-Message-ID: <210568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pkgs: make lib overridable
+Date: Fri, 13 Jan 2023 19:26:28 +0000
+Message-ID: <210568.patch.c304d018202d@nixpkgs.nixlore.dev>
+In-Reply-To: <210568@nixpkgs.nixlore.dev>
+References: <210568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210568/commits/c304d018202d84b91f2b0a838e40c117bd0030e6
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The idea for this PR is to allow people to override `lib`, this is great for people who wish to hack onto `nixpkgs` and helps ensure they don't have to copy files from `nixpkgs` into their own code to pass their replacement `lib`.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210568
-base-commit: c3156375ce503eac4897811541fe5f41d07517f8
+ pkgs/top-level/default.nix       | 5 +++--
+ pkgs/top-level/impure.nix        | 1 +
+ pkgs/top-level/release-lib.nix   | 7 ++-----
+ pkgs/top-level/release-small.nix | 5 +++--
+ pkgs/top-level/release.nix       | 5 +++--
+ 5 files changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index b32aabc3a1fd..fd427809eb4a 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -38,6 +38,9 @@
+   # list it returns.
+   stdenvStages ? import ../stdenv
+ 
++, # Library functions for Nixpkgs
++  lib ? import ../../lib
++
+ , # Ignore unexpected args.
+   ...
+ } @ args:
+@@ -47,8 +50,6 @@ let # Rename the function arguments
+   crossSystem0 = crossSystem;
+ 
+ in let
+-  lib = import ../../lib;
+-
+   inherit (lib) throwIfNot;
+ 
+   checked =
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index 4d847e280f4b..065d785b3f7c 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -75,6 +75,7 @@ in
+       else []
+ 
+ , crossOverlays ? []
++, lib ? import ../../lib
+ 
+ , ...
+ } @ args:
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index 38e6f8072776..e6f1a7912f41 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -1,14 +1,11 @@
+ { supportedSystems
++, lib ? import ../../lib
+ , packageSet ? (import ../..)
+ , scrubJobs ? true
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+   nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
+ }:
+-
+-let
+-  lib = import ../../lib;
+-in with lib;
+-
++with lib;
+ rec {
+ 
+   pkgs = packageSet (lib.recursiveUpdate { system = "x86_64-linux"; config.allowUnsupportedSystem = true; } nixpkgsArgs);
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index 7bf4a234bb65..a2c401044c2d 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -1,13 +1,14 @@
+ /* A small release file, with few packages to be built.  The aim is to reduce
+    the load on Hydra when testing the `stdenv-updates' branch. */
+ 
+-{ nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; }
++{ lib ? import ../../lib
++, nixpkgs ? { outPath = lib.cleanSource ../..; revCount = 1234; shortRev = "abcdef"; }
+ , supportedSystems ? [ "x86_64-linux" "x86_64-darwin" ]
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+   nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
+ }:
+ 
+-with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
++with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs lib; };
+ 
+ {
+ 
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 374a308ac141..aaa7afe55c44 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -8,7 +8,8 @@
+ 
+    $ nix-build pkgs/top-level/release.nix -A coreutils.x86_64-linux
+ */
+-{ nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
++{ lib ? import ../../lib
++, nixpkgs ? { outPath = lib.cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
+ , officialRelease ? false
+   # The platforms for which we build Nixpkgs.
+ , supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
+@@ -19,7 +20,7 @@
+ , nixpkgsArgs ? { config = { allowUnfree = false; inHydra = true; }; }
+ }:
+ 
+-with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs; };
++with import ./release-lib.nix { inherit supportedSystems scrubJobs nixpkgsArgs lib; };
+ 
+ let
+ 
