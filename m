@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3_4_4_0: remove, z3_4_7: remove
-Date: Fri, 13 Jan 2023 11:00:17 +0000
-Message-ID: <210209.merged.1673607617@nixpkgs.nixlore.dev>
-In-Reply-To: <210209@nixpkgs.nixlore.dev>
-References: <210209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lens: 5.5.3 -> 6.3.0
+Date: Fri, 13 Jan 2023 11:06:01 +0000
+Message-ID: <210396.r1247437557@nixpkgs.nixlore.dev>
+In-Reply-To: <210396@nixpkgs.nixlore.dev>
+References: <210396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210209
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210396#pullrequestreview-1247437557
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee3a1bac144742b8cb5a408f357446da8dfaff6b.
+Approved.
+
+Thanks for re-opening 👍
+
+Result of `nixpkgs-review pr 210396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lens
+
+Reviewed-by: dbirks <dbirks@users.noreply.github.com>
