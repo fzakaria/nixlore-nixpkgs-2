@@ -1,19 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: 1.36.1 -> 1.37.1
-Date: Fri, 13 Jan 2023 19:53:45 +0000
-Message-ID: <207270.c1382323213@nixpkgs.nixlore.dev>
-In-Reply-To: <207270@nixpkgs.nixlore.dev>
-References: <207270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gnupg: 2.3.7 -> 2.4.0
+Date: Fri, 13 Jan 2023 22:16:56 +0000
+Message-ID: <207071.c1382455477@nixpkgs.nixlore.dev>
+In-Reply-To: <207071@nixpkgs.nixlore.dev>
+References: <207071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207270#issuecomment-1382323213
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207071#issuecomment-1382455477
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, I'd like to propose that we just merge as-is, to attain maximum benefit for the most users.
+I don't have an opinion on re-introducing `gnupg-2.2`. However, we already missed that boat when we replaced it with 2.3. Thus, I'm in favor of merging this as-is (unless there's some thought that 2.3->2.4 was riskier than 2.2->2.3, but I don't see anyone trying to argue that).
 
-I don't like getting into the business of making assumptions about what features our users are and aren't using.
-
-And "maximum benefit for most users" feels a bit like the tyranny of the majority to me.
+Maybe a separate issue could be opened justifying the re-introduction of gnupg-2.2? In particular, I'd be curious if someone could round up what package other distros give you if you just try to install gpg latest.
