@@ -1,20 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] cargo-deny: 0.13.5 -> 0.13.7
-Date: Fri, 13 Jan 2023 14:09:59 +0000
-Message-ID: <210537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-deny: 0.13.5 -> 0.13.7
+Date: Fri, 13 Jan 2023 14:10:00 +0000
+Message-ID: <210537.patch.dcc3c192d63d@nixpkgs.nixlore.dev>
+In-Reply-To: <210537@nixpkgs.nixlore.dev>
+References: <210537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210537/commits/dcc3c192d63dbda5a58c4b7ea0fc22e04d1f9895
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #210217.
+Diff: https://github.com/EmbarkStudios/cargo-deny/compare/0.13.5...0.13.7
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+Changelog: https://github.com/EmbarkStudios/cargo-deny/blob/0.13.7/CHANGELOG.md
+(cherry picked from commit 520dd5604ff73c473d3d06a9413e26d64f1bc6b3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210537
-base-commit: e285dd0ca97c264003867c7329f0d1f4f028739c
+ pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
+index 3d4b82b8edee..531772889558 100644
+--- a/pkgs/development/tools/rust/cargo-deny/default.nix
++++ b/pkgs/development/tools/rust/cargo-deny/default.nix
+@@ -11,19 +11,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-deny";
+-  version = "0.13.5";
++  version = "0.13.7";
+ 
+   src = fetchFromGitHub {
+     owner = "EmbarkStudios";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-fwuAUsqVEL9MCjNoUBPQI78u+c289cbNCB4Kh8VM/vo=";
++    sha256 = "sha256-E9tFzac6WkEGfsXj1nykQAR20+5Pi5xMd82MeDed9qg=";
+   };
+ 
+   # enable pkg-config feature of zstd
+   cargoPatches = [ ./zstd-pkg-config.patch ];
+ 
+-  cargoSha256 = "sha256-hnD/xZtQRVABTtdxqNcJYIsGuklNT8dxr5wpAlP/Qqs=";
++  cargoSha256 = "sha256-E3Gg7PwBNVkvX2vqtbCxz0kbe1ZWrcAWxj6OJtENBe0=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
