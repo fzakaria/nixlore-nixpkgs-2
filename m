@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] automatic-timezoned: 1.0.53 -> 1.0.55
-Date: Fri, 13 Jan 2023 13:02:16 +0000
-Message-ID: <210527.patch.3f193b59eb7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] gobgp: 3.9.0 -> 3.10.0
+Date: Fri, 13 Jan 2023 13:02:17 +0000
+Message-ID: <210527.patch.5f13b3bc8e16@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/3f193b59eb7b1dfb226a4adb7d1e61032e470fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/5f13b3bc8e1670d069e19e8755a03759a9ac084a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
+ pkgs/tools/networking/gobgp/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
-index 3a985bee371d..cea88a31f600 100644
---- a/pkgs/tools/system/automatic-timezoned/default.nix
-+++ b/pkgs/tools/system/automatic-timezoned/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/tools/networking/gobgp/default.nix b/pkgs/tools/networking/gobgp/default.nix
+index 0cb2fcf3b9b7..9e27cf7039f4 100644
+--- a/pkgs/tools/networking/gobgp/default.nix
++++ b/pkgs/tools/networking/gobgp/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "1.0.53";
-+  version = "1.0.55";
+ buildGoModule rec {
+   pname = "gobgp";
+-  version = "3.9.0";
++  version = "3.10.0";
  
    src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = pname;
+     owner = "osrg";
+     repo = "gobgp";
      rev = "v${version}";
--    sha256 = "sha256-HxlaJwrek01yM8CDeaZ24lKBsA3VuanTcMNxnf4MwZc=";
-+    sha256 = "sha256-80GP7w3YF7RNMTlSI5SCQfugjkNBweX5BcYk4ODimBQ=";
+-    sha256 = "sha256-W03RUxuDo5+YiHAf7yIfzYl0zXi7fwQf1DBqcgLejJs=";
++    sha256 = "sha256-aVvzbWMh/r1k3AKDHipWkwEevYPj8Xfix8PfIMYXiTM=";
    };
  
--  cargoSha256 = "sha256-jz58E7t8UfYezVozc95ncK96Sv3zHv4jSzgNQjsGc+k=";
-+  cargoHash = "sha256-WtqK8T/3Mo/y3cPn8d6kDzC59qE70JUHFdHk7mFpP1k=";
+-  vendorSha256 = "sha256-FxfER3THsA7NRuQKEdWQxgUN0SiNI00hGUMVD+3BaG4=";
++  vendorHash = "sha256-9Vi8qrcFC2SazcGVgAf1vbKvxd8rTMgye63wSCaFonk=";
  
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+   postConfigure = ''
+     export CGO_ENABLED=0
