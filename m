@@ -1,15 +1,15 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: request: add llvmPackages_15
-Date: Thu, 12 Jan 2023 16:58:31 +0000
-Message-ID: <191132.c1380721871@nixpkgs.nixlore.dev>
-In-Reply-To: <191132@nixpkgs.nixlore.dev>
-References: <191132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: fix with openssl 3
+Date: Fri, 13 Jan 2023 03:22:15 +0000
+Message-ID: <191494.c1381265929@nixpkgs.nixlore.dev>
+In-Reply-To: <191494@nixpkgs.nixlore.dev>
+References: <191494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191132#issuecomment-1380721871
-X-GitHub-Login: nektro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191494#issuecomment-1381265929
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/llvm/llvm-project/releases/tag/llvmorg-15.0.7
+superseded by #194196
