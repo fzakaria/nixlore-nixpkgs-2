@@ -1,53 +1,55 @@
 From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] ocamlPackages.bjack: fix build on darwin
-Date: Fri, 13 Jan 2023 13:01:56 +0000
-Message-ID: <210527.patch.65caae9e767d@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] ocamlPackages.ffmpeg-avcodec: fix build on darwin
+Date: Fri, 13 Jan 2023 13:01:57 +0000
+Message-ID: <210527.patch.28970aa49d93@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/65caae9e767db1053a4e90b57e667cd9300056e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/28970aa49d937604637d0ae8ebd2eac42dcc4d0c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/bjack/default.nix | 4 ++--
- pkgs/top-level/ocaml-packages.nix                | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix | 6 +++++-
+ pkgs/top-level/ocaml-packages.nix                        | 1 +
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/bjack/default.nix b/pkgs/development/ocaml-modules/bjack/default.nix
-index fa03194bde4a..a102d27c2879 100644
---- a/pkgs/development/ocaml-modules/bjack/default.nix
-+++ b/pkgs/development/ocaml-modules/bjack/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, fetchFromGitHub, dune-configurator, libsamplerate, libjack2 }:
-+{ lib, stdenv, buildDunePackage, fetchFromGitHub, Accelerate, CoreAudio, dune-configurator, libsamplerate, libjack2 }:
+diff --git a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix
+index 8ee5428c473e..442c80ab6a12 100644
+--- a/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix
++++ b/pkgs/development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix
+@@ -1,6 +1,9 @@
+ { lib, buildDunePackage, dune-configurator, pkg-config, fetchFromGitHub, callPackage
++, AudioToolbox
+ , ffmpeg-base ? callPackage ./base.nix { }
+ , ffmpeg-avutil, ffmpeg
++, stdenv
++, VideoToolbox
+ }:
  
- buildDunePackage rec {
-   pname = "bjack";
-@@ -13,7 +13,7 @@ buildDunePackage rec {
-     sha256 = "1gf31a8i9byp6npn0x6gydcickn6sf5dnzmqr2c1b9jn2nl7334c";
-   };
+ buildDunePackage {
+@@ -11,7 +14,8 @@ buildDunePackage {
+   inherit (ffmpeg-base) version src useDune2;
  
+   nativeBuildInputs = [ pkg-config ];
 -  buildInputs = [ dune-configurator ];
-+  buildInputs = [ dune-configurator ] ++ lib.optionals stdenv.isDarwin [ Accelerate CoreAudio ];
-   propagatedBuildInputs = [ libsamplerate libjack2 ];
++  buildInputs = [ dune-configurator ]
++    ++ lib.optionals stdenv.isDarwin [ AudioToolbox VideoToolbox ];
+   propagatedBuildInputs = [ ffmpeg-avutil ffmpeg.dev ];
  
-   meta = with lib; {
+   doCheck = true;
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 30959f2202da..a73b05f5538d 100644
+index a73b05f5538d..c892119607d8 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -86,7 +86,9 @@ let
- 
-     bitv = callPackage ../development/ocaml-modules/bitv { };
- 
--    bjack = callPackage ../development/ocaml-modules/bjack { };
-+    bjack = callPackage ../development/ocaml-modules/bjack {
-+      inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate CoreAudio;
-+    };
- 
-     bls12-381 = callPackage ../development/ocaml-modules/bls12-381 { };
-     bls12-381-gen = callPackage ../development/ocaml-modules/bls12-381/gen.nix { };
+@@ -456,6 +456,7 @@ let
+     };
+     ffmpeg-avcodec = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avcodec.nix {
+       inherit (pkgs) ffmpeg;
++      inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox VideoToolbox;
+     };
+     ffmpeg-avfilter = callPackage ../development/ocaml-modules/ffmpeg/ffmpeg-avfilter.nix {
+       inherit (pkgs) ffmpeg;
