@@ -1,39 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] evcc: 0.111.0 -> 0.111.1
-Date: Fri, 13 Jan 2023 13:01:42 +0000
-Message-ID: <210527.patch.162c1dc265e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.aiowebostv: 0.2.1 -> 0.3.0
+Date: Fri, 13 Jan 2023 13:01:43 +0000
+Message-ID: <210527.patch.cd316ed8f39b@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/162c1dc265e2be360c3e8bf7359ddd39c5406e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/cd316ed8f39bc559f423bcfa87e17cfed62602d6
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.111.1
+Diff: https://github.com/home-assistant-libs/aiowebostv/compare/refs/tags/v0.2.1...v0.3.0
 ---
- pkgs/servers/home-automation/evcc/default.nix | 4 ++--
+ pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index 5870e1c3029a..88c7c5a3def9 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
+index 436014106066..a5d7d153cf03 100644
+--- a/pkgs/development/python-modules/aiowebostv/default.nix
++++ b/pkgs/development/python-modules/aiowebostv/default.nix
+@@ -7,7 +7,7 @@
  
- buildGoModule rec {
-   pname = "evcc";
--  version = "0.111.0";
-+  version = "0.111.1";
+ buildPythonPackage rec {
+   pname = "aiowebostv";
+-  version = "0.2.1";
++  version = "0.3.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "evcc-io";
+   disabled = pythonOlder "3.8";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
      repo = pname;
-     rev = version;
--    hash = "sha256-amXB4iLZJXJuU4gaTSpDc+kNoTVx08EUis0ld0XtcMs=";
-+    hash = "sha256-2ZxEUhDNF2E5http8Pz21L0tw6r4UOK5XYDXbHJDnEU=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-r/XdxF7/g6uDQIATi/OC6lNTUtBZg1jdgZHZilPPFNc=";
++    hash = "sha256-W9RexBXo0yZStyFEAf7z5ki8tTHkc2RLD3wkX6nQsCE=";
    };
  
-   vendorHash = "sha256-+qne/eB+z8e0vStC9V0w7jgWgo3vvkaR42dUe+/eXDE=";
+   propagatedBuildInputs = [
