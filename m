@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] pkgsStatic.bash: fix build
-Date: Fri, 13 Jan 2023 09:58:22 +0000
-Message-ID: <210480.c1381575064@nixpkgs.nixlore.dev>
-In-Reply-To: <210480@nixpkgs.nixlore.dev>
-References: <210480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.arabic-reshaper: 2.1.4 -> 3.0.0
+Date: Fri, 13 Jan 2023 10:06:25 +0000
+Message-ID: <210494.r1247265010@nixpkgs.nixlore.dev>
+In-Reply-To: <210494@nixpkgs.nixlore.dev>
+References: <210494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210480#issuecomment-1381575064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210494#pullrequestreview-1247265010
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsStatic.bash
+Approved.
+
+LGTM
+
+Reviewed-by: freezeboy <freezeboy@users.noreply.github.com>
