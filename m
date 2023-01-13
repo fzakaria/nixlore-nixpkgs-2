@@ -1,58 +1,37 @@
-From: "tross" <tross@ezoic.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] flake: pass lib
+Subject: [PATCH 1/2] kernel: add deterministic-uname to moduleBuildDependencies
 Date: Fri, 13 Jan 2023 19:26:30 +0000
-Message-ID: <210568.patch.4e4f9e66cfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <210568@nixpkgs.nixlore.dev>
-References: <210568@nixpkgs.nixlore.dev>
+Message-ID: <210569.patch.221ef67e1c12@nixpkgs.nixlore.dev>
+In-Reply-To: <210569@nixpkgs.nixlore.dev>
+References: <210569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210568/commits/4e4f9e66cfd6b0983152fce9fe2aedf55b322129
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210569/commits/221ef67e1c12f3c374ec0737445e1a62fa6f6806
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- flake.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/kernel/manual-config.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/flake.nix b/flake.nix
-index f9442d8ea2d2..ba57c9c62e55 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -5,17 +5,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 310178b9a1fd..18c32930f368 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -57,8 +57,12 @@ let
+     hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
  
-   outputs = { self }:
+   # Dependencies that are required to build kernel modules
+-  moduleBuildDependencies = [ perl libelf ]
+-    ++ optional (lib.versionAtLeast version "5.13") zstd;
++  moduleBuildDependencies = [
++    perl
++    libelf
++    # module makefiles often run uname commands to find out the kernel version
++    (buildPackages.deterministic-uname.override { inherit modDirVersion; })
++  ] ++ optional (lib.versionAtLeast version "5.13") zstd;
+ 
+   drvAttrs = config_: kernelConf: kernelPatches: configfile:
      let
--      jobs = import ./pkgs/top-level/release.nix {
--        nixpkgs = self;
--      };
--
--      lib = import ./lib;
--
--      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
--    in
--    {
--      lib = lib.extend (final: prev: {
--
-+      lib = (import ./lib).extend (final: prev: {
-         nixos = import ./nixos/lib { lib = final; };
- 
-         nixosSystem = args:
-@@ -35,6 +25,16 @@
-           );
-       });
- 
-+      jobs = import ./pkgs/top-level/release.nix {
-+        inherit lib;
-+        nixpkgs = self;
-+      };
-+
-+      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
-+    in
-+    {
-+      inherit lib;
-+
-       checks.x86_64-linux.tarball = jobs.tarball;
- 
-       htmlDocs = {
