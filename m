@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] MariaDB: 10.9.4, 10.8.6, 10.6.11, 10.5.18 and 10.4.27
-Date: Thu, 12 Jan 2023 23:00:49 +0000
-Message-ID: <200197.c1381087016@nixpkgs.nixlore.dev>
-In-Reply-To: <200197@nixpkgs.nixlore.dev>
-References: <200197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-web: export unwrapped
+Date: Fri, 13 Jan 2023 03:28:43 +0000
+Message-ID: <200336.merged.1673580523@nixpkgs.nixlore.dev>
+In-Reply-To: <200336@nixpkgs.nixlore.dev>
+References: <200336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197#issuecomment-1381087016
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200336
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #210447 for `release-22.11`.
+Merged into master as 7a79aed149de96446fcbb214d558bb62e33b8413.
