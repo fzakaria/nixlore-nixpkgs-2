@@ -1,27 +1,27 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
-Date: Fri, 13 Jan 2023 10:49:47 +0000
-Message-ID: <207308.rc1069237631@nixpkgs.nixlore.dev>
-In-Reply-To: <207308.rc1068999645@nixpkgs.nixlore.dev>
-References: <207308@nixpkgs.nixlore.dev> <207308.rc1068999645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: 1.36.1 -> 1.37.1
+Date: Fri, 13 Jan 2023 14:50:13 +0000
+Message-ID: <207270.c1381971905@nixpkgs.nixlore.dev>
+In-Reply-To: <207270@nixpkgs.nixlore.dev>
+References: <207270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#discussion_r1069237631
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207270#issuecomment-1381971905
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -23,104 +23,133 @@ rec {
-> [...]
-> +                done
-> +
-> +                # The scanner doesn't pick up the runtime dependency in the jar.
-> +                # Manually add a reference where it will be found.
-> +                mkdir $out/nix-support
-> +                echo ${stdenv.cc.cc} > $out/nix-support/manual-runtime-dependencies
-> +                # Gradle will refuse to start without _both_ 5 and 6 versions of ncurses.
-> +                { echo "${ncurses5}"; echo "${ncurses6}"; } >> $out/nix-support/manual-runtime-dependencies
+So the situation is that strictly speaking, we cannot merge as-is because for a subset of users this will cause netdata to crash on startup. Presumably. It's also possible that it will just work but with the default configuration.
 
-The command before can also be merged
+This subset of users needs to have changed the netdata configuration so it specifically configures the already-deprecated postgres monitor.
+
+Doing this with the current netdata module is very hard.
+
+It is my suspicion that we have exactly 0 users that are in this subset. If we do have some users in this subset, they should have ample skill to switch to the new monitor instead.
+
+Conversely, we'd need to have netdata-137 and _all_ our users will have to start using that instead or suffer security issues. Then, when they upgrade to 23.05, they will have to switch back again.
+
+And, again, we don't know that this change crashes the wrong setup, it might just silently ignore it and use the default settings instead.
+
+So, I'd like to propose that we just merge as-is, to attain maximum benefit for the most users.
