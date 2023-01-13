@@ -1,41 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] cargo-hack: 0.5.25 -> 0.5.26
-Date: Fri, 13 Jan 2023 13:02:08 +0000
-Message-ID: <210527.patch.18587774b657@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] qt6.qtbase: remove valgrind from propagatedBuildInputs
+Date: Fri, 13 Jan 2023 13:02:09 +0000
+Message-ID: <210527.patch.a6f8b1f7d8fb@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/18587774b6570ea1ebaa469b90bfe8c407790ca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/a6f8b1f7d8fb274c5ebd8f7dfbe88e77fab40852
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.5.26/CHANGELOG.md
+reduces the build-time closure and the runtime closure of packages accidentally referencing qtbase.dev by nearly 600M
 ---
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/qt-6/modules/qtbase.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index 85015e713d52..a63af2476557 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.5.25";
-+  version = "0.5.26";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-1X2/C9JNTuRWY9nke3c7S1x5HuomDs0Em+v0P1HU4aQ=";
-+    sha256 = "sha256-ZVR3bycEWpOV4T/85OsERNjKooz2rwBF5kMSEfHnmEI=";
-   };
- 
--  cargoSha256 = "sha256-Ylo0HeIlXEJg6g93u4QMGTbzBtU2EpHW5BWIBDCX+EU=";
-+  cargoSha256 = "sha256-4TChr6dKxUerpuaX63WShrWyXTLH4m85P6E30a5rmH8=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+index 93801ae51a3f..3d6f148d5390 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
+@@ -32,7 +32,6 @@
+ , libsepol
+ , vulkan-headers
+ , vulkan-loader
+-, valgrind
+ , libthai
+ , libdrm
+ , libdatrie
+@@ -143,7 +142,6 @@ stdenv.mkDerivation rec {
+     libthai
+     libdrm
+     libdatrie
+-    valgrind
+     udev
+     # Text rendering
+     fontconfig
