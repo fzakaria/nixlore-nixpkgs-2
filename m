@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwenhywfar: 5.9.0 -> 5.10.1
-Date: Fri, 13 Jan 2023 11:27:18 +0000
-Message-ID: <207013.merged.1673609238@nixpkgs.nixlore.dev>
-In-Reply-To: <207013@nixpkgs.nixlore.dev>
-References: <207013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] helmfile: 0.145.2 -> 0.150.0
+Date: Fri, 13 Jan 2023 13:44:58 +0000
+Message-ID: <206734.c1381870648@nixpkgs.nixlore.dev>
+In-Reply-To: <206734@nixpkgs.nixlore.dev>
+References: <206734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207013
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206734#issuecomment-1381870648
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa22ac862f74252d896d4ac7b76e00034682eacf.
+Result of `nixpkgs-review pr 206734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helmfile
