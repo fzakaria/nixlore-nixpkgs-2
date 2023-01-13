@@ -1,15 +1,17 @@
-From: "jmoh932" <jmoh932@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build OSX Cocoa application with go_1_{18,19} will failed
-Date: Fri, 13 Jan 2023 17:48:13 +0000
-Message-ID: <210558.reopened.1673632093@nixpkgs.nixlore.dev>
-In-Reply-To: <210558@nixpkgs.nixlore.dev>
-References: <210558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: move gtk3 from runtimeDependencies to buildInputs
+Date: Fri, 13 Jan 2023 18:17:39 +0000
+Message-ID: <210559.r1248218636@nixpkgs.nixlore.dev>
+In-Reply-To: <210559@nixpkgs.nixlore.dev>
+References: <210559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210558
-X-GitHub-Login: jmoh932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210559#pullrequestreview-1248218636
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: fee1-dead <fee1-dead@users.noreply.github.com>
