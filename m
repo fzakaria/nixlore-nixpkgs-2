@@ -1,30 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Stash-bin: Init at 0.18.0
-Date: Fri, 13 Jan 2023 11:51:29 +0000
-Message-ID: <210307.rc1069320176@nixpkgs.nixlore.dev>
-In-Reply-To: <210307@nixpkgs.nixlore.dev>
-References: <210307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.67.0 -> 0.67.1
+Date: Fri, 13 Jan 2023 11:51:33 +0000
+Message-ID: <210355.c1381749598@nixpkgs.nixlore.dev>
+In-Reply-To: <210355@nixpkgs.nixlore.dev>
+References: <210355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307#discussion_r1069320176
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210355#issuecomment-1381749598
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/stash.nix b/nixos/modules/services/misc/stash.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +    };
-> +
-> +    ffmpegPkg = mkOption {
-> +      type = types.package;
-> +      default = pkgs.ffmpeg;
-> +      defaultText = literalExpression "pkgs.ffmpeg";
-> +      description = "FFMpeg package to use.";
-> +    };
-
-```suggestion
-    ffmpegPkg = mkPackageOptionMD pkgs "ffmpeg" {};
-```
-same for other package options.
+Thank you for testing :)
