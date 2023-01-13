@@ -1,19 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.67.0 -> 0.67.1
-Date: Fri, 13 Jan 2023 09:51:23 +0000
-Message-ID: <210355.r1247238946@nixpkgs.nixlore.dev>
-In-Reply-To: <210355@nixpkgs.nixlore.dev>
-References: <210355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oauth2l: init at 1.3.0
+Date: Fri, 13 Jan 2023 09:51:24 +0000
+Message-ID: <210442.r1247238247@nixpkgs.nixlore.dev>
+In-Reply-To: <210442@nixpkgs.nixlore.dev>
+References: <210442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210355#pullrequestreview-1247238946
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210442#pullrequestreview-1247238247
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me, thank you!
-
-Reviewed-by: yrd <yrd@users.noreply.github.com>
+I guess it would be easier to read if we put `version` into `buildGoModule`
