@@ -1,17 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.vite: init at 4.0.3
-Date: Fri, 13 Jan 2023 13:26:27 +0000
-Message-ID: <207708.c1381848956@nixpkgs.nixlore.dev>
-In-Reply-To: <207708@nixpkgs.nixlore.dev>
-References: <207708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
+Date: Fri, 13 Jan 2023 17:17:08 +0000
+Message-ID: <207893.c1382157230@nixpkgs.nixlore.dev>
+In-Reply-To: <207893@nixpkgs.nixlore.dev>
+References: <207893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207708#issuecomment-1381848956
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#issuecomment-1382157230
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any developments review-wise?
+Can you describe in a bit more detail what the resolution process at runtime looks like? In particular, what happens when `LD_LIBRARY_PATH` is set.
 
-No only added a line and executed the script. You can pin that branch to confirm it works correctly. In one project of mine it seems ok.
+In principle this approach seems good to me, though I'm slightly worried about maintaining a non-trivial patch to glibc. I wonder if upstream glibc might be interested in this...
