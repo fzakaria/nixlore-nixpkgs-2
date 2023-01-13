@@ -1,15 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapProgram: preserve the original program filename
-Date: Thu, 12 Jan 2023 20:35:17 +0000
-Message-ID: <192086.c1380966434@nixpkgs.nixlore.dev>
-In-Reply-To: <192086@nixpkgs.nixlore.dev>
-References: <192086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 22.13.0 -> 23.4.0
+Date: Fri, 13 Jan 2023 10:00:11 +0000
+Message-ID: <192219.c1381579040@nixpkgs.nixlore.dev>
+In-Reply-To: <192219@nixpkgs.nixlore.dev>
+References: <192219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192086#issuecomment-1380966434
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192219#issuecomment-1381579040
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but that is much more difficult to do. Just changing the naming scheme will be an partial improvement but a very easy one.
+```
+No suitable Java Virtual Machine could be found on your system.
+The version of the JVM must be at least 11 and at most 17.
+Please define INSTALL4J_JAVA_HOME to point to a suitable JVM.
+```
+
+Not a regression, but shouldn't we pin jre to a correct version?
+
+https://github.com/NixOS/nixpkgs/blob/0fb5ca33ac62c68a00bd68900d79320c9bfc99e5/pkgs/applications/science/chemistry/marvin/default.nix#L23-L24
