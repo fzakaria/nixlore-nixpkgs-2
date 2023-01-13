@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tidalapi: init at 0.7.0
-Date: Fri, 13 Jan 2023 19:06:02 +0000
-Message-ID: <210219.r1248317097@nixpkgs.nixlore.dev>
-In-Reply-To: <210219@nixpkgs.nixlore.dev>
-References: <210219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deterministic-uname: init
+Date: Fri, 13 Jan 2023 19:26:43 +0000
+Message-ID: <210102.c1382292698@nixpkgs.nixlore.dev>
+In-Reply-To: <210102@nixpkgs.nixlore.dev>
+References: <210102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#pullrequestreview-1248317097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#issuecomment-1382292698
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://github.com/NixOS/nixpkgs/pull/210569
