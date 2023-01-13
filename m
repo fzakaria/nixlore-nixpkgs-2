@@ -1,53 +1,39 @@
-From: "tross" <tross@ezoic.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos: make lib overridable
+Subject: [PATCH 0/2] kernel: add deterministic-uname to moduleBuildDependencies
 Date: Fri, 13 Jan 2023 19:26:29 +0000
-Message-ID: <210568.patch.46e9c62c5f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <210568@nixpkgs.nixlore.dev>
-References: <210568@nixpkgs.nixlore.dev>
+Message-ID: <210569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210568/commits/46e9c62c5f2c170266897999d7605e8a22e8ad4d
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210569
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release-small.nix | 2 +-
- nixos/release.nix       | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index deb428d1bec0..edd8a94b2221 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -21,7 +21,7 @@ let
-   };
- 
-   nixpkgs' = builtins.removeAttrs (import ../pkgs/top-level/release.nix {
--    inherit supportedSystems;
-+    inherit supportedSystems lib;
-     nixpkgs = nixpkgsSrc;
-   }) [ "unstable" ];
- 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 946379bcd661..175e756895a5 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -1,12 +1,12 @@
--with import ../lib;
--
--{ nixpkgs ? { outPath = cleanSource ./..; revCount = 130979; shortRev = "gfedcba"; }
-+{ lib ? import ../lib
-+, nixpkgs ? { outPath = lib.cleanSource ./..; revCount = 130979; shortRev = "gfedcba"; }
- , stableBranch ? false
- , supportedSystems ? [ "x86_64-linux" "aarch64-linux" ]
- , configuration ? {}
- }:
- 
--with import ../pkgs/top-level/release-lib.nix { inherit supportedSystems; };
-+with lib;
-+with import ../pkgs/top-level/release-lib.nix { inherit supportedSystems lib; };
- 
- let
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210569
+base-commit: 452c4de3fb4d296b925d1e366489d6540c2a1b2a
