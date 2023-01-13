@@ -1,91 +1,94 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] dtkcore: init at 5.6.3
-Date: Fri, 13 Jan 2023 03:32:29 +0000
-Message-ID: <210477.patch.919157fcbd75@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] dtkgui: init at 5.6.3
+Date: Fri, 13 Jan 2023 03:32:30 +0000
+Message-ID: <210477.patch.056add9b3f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <210477@nixpkgs.nixlore.dev>
 References: <210477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/919157fcbd75fb5552c4b8494a1768e890e4065a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477/commits/056add9b3f1dfad86540fdf35535c393c4098620
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix              |  1 +
- .../deepin/library/dtkcore/default.nix        | 55 +++++++++++++++++++
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/desktops/deepin/library/dtkcore/default.nix
+ pkgs/desktops/deepin/default.nix              |  2 +
+ .../deepin/library/dtkgui/default.nix         | 57 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/library/dtkgui/default.nix
 
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 1f111e11242e..f61c139497d1 100644
+index f61c139497d1..fe0f073a3ad3 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -6,6 +6,7 @@ let
-   in {
+@@ -7,6 +7,8 @@ let
      #### LIBRARIES
      dtkcommon = callPackage ./library/dtkcommon { };
-+    dtkcore = callPackage ./library/dtkcore { };
+     dtkcore = callPackage ./library/dtkcore { };
++    dtkgui = callPackage ./library/dtkgui { };
++
    };
  in
  lib.makeScope libsForQt5.newScope packages
-diff --git a/pkgs/desktops/deepin/library/dtkcore/default.nix b/pkgs/desktops/deepin/library/dtkcore/default.nix
+diff --git a/pkgs/desktops/deepin/library/dtkgui/default.nix b/pkgs/desktops/deepin/library/dtkgui/default.nix
 new file mode 100644
-index 000000000000..282d079570d3
+index 000000000000..0cc40768285a
 --- /dev/null
-+++ b/pkgs/desktops/deepin/library/dtkcore/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/desktops/deepin/library/dtkgui/default.nix
+@@ -0,0 +1,57 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, pkg-config
 +, cmake
-+, gsettings-qt
++, qttools
 +, wrapQtAppsHook
-+, lshw
-+, dtkcommon
++, librsvg
++, lxqt
++, dtkcore
++, qtimageformats
++, freeimage
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "dtkcore";
++  pname = "dtkgui";
 +  version = "5.6.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-DEpo/eKMjtTVGEkq5JofkRNSHtTOZ1t2QNjrdulUtPQ=";
++    sha256 = "sha256-r6ZwGPiK6CcKEg8RoHV07wJbQI3idJFV3WFtuKim8n4=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace src/dsysinfo.cpp \
-+      --replace "/usr/share/deepin/distribution.info" "/etc/distribution.info" \
-+  '';
 +
 +  nativeBuildInputs = [
 +    cmake
++    qttools
 +    pkg-config
 +    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    gsettings-qt
-+    lshw
++    lxqt.libqtxdg
 +  ];
 +
-+  propagatedBuildInputs = [ dtkcommon ];
++  propagatedBuildInputs = [
++    dtkcore
++    librsvg
++    qtimageformats
++    freeimage
++  ];
 +
 +  cmakeFlags = [
 +    "-DDVERSION=${version}"
 +    "-DBUILD_DOCS=OFF"
-+    "-DDSG_PREFIX_PATH='/run/current-system/sw'"
 +    "-DMKSPECS_INSTALL_DIR=${placeholder "out"}/mkspecs/modules"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Deepin tool kit core library";
-+    homepage = "https://github.com/linuxdeepin/dtkcore";
++    description = "Deepin Toolkit, gui module for DDE look and feel";
++    homepage = "https://github.com/linuxdeepin/dtkgui";
 +    license = licenses.lgpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
