@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Every NixOS module should have a section in the manual
-Date: Thu, 12 Jan 2023 02:34:41 +0000
-Message-ID: <193297.c1379736377@nixpkgs.nixlore.dev>
-In-Reply-To: <193297@nixpkgs.nixlore.dev>
-References: <193297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaiteki: init at 2022-09-03
+Date: Fri, 13 Jan 2023 05:49:49 +0000
+Message-ID: <193169.c1381345303@nixpkgs.nixlore.dev>
+In-Reply-To: <193169@nixpkgs.nixlore.dev>
+References: <193169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193297#issuecomment-1379736377
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193169#issuecomment-1381345303
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MichaelAkvo see [this discussion](https://discourse.nixos.org/t/how-to-generate-documentation-from-arbitrary-nix-code/22292).
+PR's gone stale. nixos flutter stuff was changing rapidly last time i checked, so i'm not sure how much work it would be to rebase. if anyone wants to pick up the packaging though, tag me & i'll test your results.
