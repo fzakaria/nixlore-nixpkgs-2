@@ -1,13 +1,13 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add 'cookbook', a simple recipe hoster
-Date: Fri, 13 Jan 2023 15:32:31 +0000
-Message-ID: <209725.rc1069597573@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 15:35:53 +0000
+Message-ID: <209725.rc1069601409@nixpkgs.nixlore.dev>
 In-Reply-To: <209725.rc1064311734@nixpkgs.nixlore.dev>
 References: <209725@nixpkgs.nixlore.dev> <209725.rc1064311734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1069597573
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209725#discussion_r1069601409
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = mdDoc "A random string used to sign session cookies (keep this secret).";
 > +        example = "builtins.readFile .secrets/cookbook-secret";
 
-Good point, thanks for the tip. I am still unsure about how to handle secrets with nix.
+[agenix](https://github.com/ryantm/agenix) is pretty nice, [sops-nix](https://github.com/Mic92/sops-nix) is kinda similar, and many others exist too. the wiki lists a few more options. if none works for you, you can always steal from them all to make a new one that does work ;)
