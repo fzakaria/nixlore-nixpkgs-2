@@ -1,23 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] shadow: only use tcb where available
-Date: Fri, 13 Jan 2023 10:00:24 +0000
-Message-ID: <210259.rc1069170931@nixpkgs.nixlore.dev>
-In-Reply-To: <210259.patch.c2ae1909f758@nixpkgs.nixlore.dev>
-References: <210259@nixpkgs.nixlore.dev> <210259.patch.c2ae1909f758@nixpkgs.nixlore.dev>
+Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
+Date: Fri, 13 Jan 2023 10:04:45 +0000
+Message-ID: <210375.c1381589352@nixpkgs.nixlore.dev>
+In-Reply-To: <210375@nixpkgs.nixlore.dev>
+References: <210375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210259#discussion_r1069170931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1381589352
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-> @@ -6,7 +6,7 @@
->  , libxcrypt
->  , glibcCross ? null
->  , pam ? null
-> -, withTcb ? stdenv.isLinux, tcb
-> +, withTcb ? lib.meta.availableOn stdenv.hostPlatform tcb, tcb
+Is the socket of gpg-agent used? Is gnupg creating an extra directory with a hash inside /run/user/$USER/gnupg?
 
-The problem with this is, that when we change the platform of tcb for some reason, we could trigger a mass rebuild or silently disable a feature without realizing it. Using isGnu here would duplicate code but IMO I would prefer it.
+I debugged such a case, where the GNUPGHOME env changed the socket location those not finding gpg-agent and starting it's own which can't find pinentry, recently. There is no easy fix to this other than symlinking the socket, changing the location in all unit files or reverting to the default gnupg home directory.
