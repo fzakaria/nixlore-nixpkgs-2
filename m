@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/java: add binfmt option
-Date: Fri, 13 Jan 2023 21:26:45 +0000
-Message-ID: <208414.rc1070081879@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 21:29:42 +0000
+Message-ID: <208414.rc1070085558@nixpkgs.nixlore.dev>
 In-Reply-To: <208414.rc1070070193@nixpkgs.nixlore.dev>
 References: <208414@nixpkgs.nixlore.dev> <208414.rc1070070193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1070081879
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1070085558
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          class=$(basename "''${1%%.class}")
 > +          $JAVA_PATH -classpath "$classpath" "$class" "''${@:2}"
 
-I think `bintfmt` should require `enable` because it's more like `binfmt` is a subset of java and `enable` enables Java.
+They don't rely on each other functionally (one adds a binfmt registration regardless of the system PATH and the other adds java to system PATH and makes sure JAVA_HOME is globally set), but that sounds fine enough to me
