@@ -1,53 +1,53 @@
 From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mtxclient: 0.8.2 -> 0.9.0
-Date: Fri, 13 Jan 2023 00:18:10 +0000
-Message-ID: <210457.patch.fe1f0d75c199@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nheko: 0.10.2 -> 0.11.0
+Date: Fri, 13 Jan 2023 00:18:11 +0000
+Message-ID: <210457.patch.3ce0da57f38e@nixpkgs.nixlore.dev>
 In-Reply-To: <210457@nixpkgs.nixlore.dev>
 References: <210457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210457/commits/fe1f0d75c1991c13053bef5b3ea0eefe24be947a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210457/commits/3ce0da57f38e339774c10486e71ab3c53d9899a6
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mtxclient/default.nix | 6 ++++--
+ .../networking/instant-messengers/nheko/default.nix         | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index 7f4585c640e1..f91c491e4650 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index 50d68eeeba1c..a5a7ad45c8f4 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -23,6 +23,7 @@
  , pkg-config
- , openssl
- , olm
-+, re2
- , spdlog
  , nlohmann_json
  , coeurl
-@@ -14,13 +15,13 @@
++, re2
+ , libevent
+ , curl
+ , voipSupport ? true
+@@ -32,13 +33,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.8.2";
-+  version = "0.9.0";
+ mkDerivation rec {
+   pname = "nheko";
+-  version = "0.10.2";
++  version = "0.11.0";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "mtxclient";
+     repo = "nheko";
      rev = "v${version}";
--    sha256 = "sha256-x2c+wZWAWYoKxSqEezoInw3SwcGo9dQNDvuq7racLBA=";
-+    sha256 = "sha256-39tdTY2emN3/FxZxwl6dcQn1bOgybws166wqFPJl68M=";
+-    sha256 = "sha256-gid8XOZ1/hMDGNbse4GYfcAdqHiySWyy4isBgcpekIQ=";
++    sha256 = "sha256-4Xe3eRnDkgyYB+hUP8TBWTt+m29HVtgcqVEQUUsIpCY=";
    };
  
-   postPatch = ''
-@@ -44,6 +45,7 @@ stdenv.mkDerivation rec {
-     nlohmann_json
-     openssl
-     olm
+   nativeBuildInputs = [
+@@ -64,6 +65,7 @@ mkDerivation rec {
+     qtquickcontrols2
+     qtgraphicaleffects
+     qtkeychain
 +    re2
      coeurl
      libevent
