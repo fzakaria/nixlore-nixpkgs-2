@@ -1,33 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] qt6.qtbase: patch QTEST_ASSERT and other macros to remove reference to qtbase.dev via __FILE__ macro
-Date: Fri, 13 Jan 2023 13:02:15 +0000
-Message-ID: <210527.patch.c0f2fff04ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] automatic-timezoned: 1.0.53 -> 1.0.55
+Date: Fri, 13 Jan 2023 13:02:16 +0000
+Message-ID: <210527.patch.3f193b59eb7b@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/c0f2fff04ddf90fb8e7b1ecb85586835dc3f61c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/3f193b59eb7b1dfb226a4adb7d1e61032e470fad
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is safe because they are only used for printing debug messages, alternatives are setting -fmacro-prefix-map=${qtbase.dev}=qtbase.dev in NIX_CFLAGS_COMPILE or injecting #line directives in all header files, but they would interfere with other usages of __FILE__ macro that might depend on the the path to actually point to a file.
 ---
- pkgs/development/libraries/qt-6/modules/qtbase.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/system/automatic-timezoned/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index 3d6f148d5390..8fec445fb94f 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -274,6 +274,9 @@ stdenv.mkDerivation rec {
-       -e "/^bindir=/ c bindir=$dev/bin"
+diff --git a/pkgs/tools/system/automatic-timezoned/default.nix b/pkgs/tools/system/automatic-timezoned/default.nix
+index 3a985bee371d..cea88a31f600 100644
+--- a/pkgs/tools/system/automatic-timezoned/default.nix
++++ b/pkgs/tools/system/automatic-timezoned/default.nix
+@@ -5,16 +5,16 @@
  
-     patchShebangs $out $dev
-+
-+    # QTEST_ASSERT and other macros keeps runtime reference to qtbase.dev
-+    substituteInPlace "$dev/include/QtTest/qtestassert.h" --replace "__FILE__" "__BASE_FILE__"
-   '';
+ rustPlatform.buildRustPackage rec {
+   pname = "automatic-timezoned";
+-  version = "1.0.53";
++  version = "1.0.55";
  
-   dontStrip = debugSymbols;
+   src = fetchFromGitHub {
+     owner = "maxbrunet";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-HxlaJwrek01yM8CDeaZ24lKBsA3VuanTcMNxnf4MwZc=";
++    sha256 = "sha256-80GP7w3YF7RNMTlSI5SCQfugjkNBweX5BcYk4ODimBQ=";
+   };
+ 
+-  cargoSha256 = "sha256-jz58E7t8UfYezVozc95ncK96Sv3zHv4jSzgNQjsGc+k=";
++  cargoHash = "sha256-WtqK8T/3Mo/y3cPn8d6kDzC59qE70JUHFdHk7mFpP1k=";
+ 
+   meta = with lib; {
+     description = "Automatically update system timezone based on location";
