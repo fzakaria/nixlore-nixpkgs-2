@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] locate-dominating-file: init 0.0.1
-Date: Fri, 13 Jan 2023 02:13:45 +0000
-Message-ID: <210256.rc1068850013@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 02:14:07 +0000
+Message-ID: <210256.rc1068850158@nixpkgs.nixlore.dev>
 In-Reply-To: <210256.r1246814375@nixpkgs.nixlore.dev>
 References: <210256@nixpkgs.nixlore.dev> <210256.r1246814375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#discussion_r1068850013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#discussion_r1068850158
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/locate-dominating-file/default.nix b/pkgs/development/tools/locate-dominating-file/default.nix
 > @@ -0,0 +1,48 @@
 > [...]
-> +      sha256 = "sha256-gwh6fAw7BV7VFIkQN02QIhK47uxpYheMk64UeLyp2IY=";
-> +    };
-> +
-> +    doCheck = true;
-> +
 > +    postPatch = ''
 > +      for file in $(find src tests -type f); do
 > +        substituteInPlace "$file" --replace "/bin/bash" "${bash}/bin/bash"
+> +        substituteInPlace "$file" --replace "#!/usr/bin/env bash" "#!${bash}/bin/bash"
+> +      done
+> +    '';
+> +
+> +    buildInputs = [getopt];
 
-We use `patchShebangs <file>` to this.
+```suggestion
+    buildInputs = [ getopt ];
+```
