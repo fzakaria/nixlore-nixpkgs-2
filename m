@@ -1,86 +1,67 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] devserver: drop
-Date: Fri, 13 Jan 2023 00:21:39 +0000
-Message-ID: <210458.patch.63dc4b38f3cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] coinlive: 0.2.1 -> 0.2.2
+Date: Fri, 13 Jan 2023 00:21:40 +0000
+Message-ID: <210458.patch.6a1f32b90dfa@nixpkgs.nixlore.dev>
 In-Reply-To: <210458@nixpkgs.nixlore.dev>
 References: <210458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458/commits/63dc4b38f3cf1ce17f778270adfa1422b1863a5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458/commits/6a1f32b90dfac17401968c172821234b756b8d5d
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/rust/devserver/default.nix          | 31 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  5 ---
- 3 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/development/tools/rust/devserver/default.nix
+ pkgs/tools/misc/coinlive/default.nix | 11 ++++++++---
+ pkgs/top-level/all-packages.nix      |  1 -
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/devserver/default.nix b/pkgs/development/tools/rust/devserver/default.nix
-deleted file mode 100644
-index 305a01b69991..000000000000
---- a/pkgs/development/tools/rust/devserver/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib
--, stdenv
--, fetchCrate
--, rustPlatform
--, openssl
--, pkg-config
--, CoreServices
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "devserver";
--  version = "0.4.0";
--
--  src = fetchCrate {
--    inherit pname version;
--    sha256 = "sha256-UcrLzsALwl0zqNRMS1kTTXsR6wN8XDd5Iq+yrudh6M4=";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin CoreServices;
--
--  cargoSha256 = "sha256-XlrQ6CvjeWnzvfaeNbe8FtMXMVSQNLxDVIEjyHm57Js=";
--
--  meta = with lib; {
--    description = "An extremely tiny tool to serve a static folder locally";
--    homepage = "https://github.com/kettle11/devserver";
--    license = licenses.zlib;
--    maintainers = with maintainers; [ nickhu ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 39f375fa9947..3a9aeed6b69f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -361,6 +361,7 @@ mapAliases ({
-   demjson = with python3Packages; toPythonApplication demjson; # Added 2022-01-18
-   desktop_file_utils = throw "'desktop_file_utils' has been renamed to/replaced by 'desktop-file-utils'"; # Converted to throw 2022-02-22
-   devicemapper = throw "'devicemapper' has been renamed to/replaced by 'lvm2'"; # Converted to throw 2022-02-22
-+  devserver = throw "'devserver' has been removed in favor of 'miniserve' or other alternatives"; # Added 2023-01-13
-   dfu-util-axoloti = throw "dfu-util-axoloti has been removed: abandoned by upstream"; # Added 2022-05-13
-   dhall-text = throw "'dhall-text' has been deprecated in favor of the 'dhall text' command from 'dhall'"; # Added 2022-03-26
-   digikam5 = throw "'digikam5' has been renamed to/replaced by 'digikam'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8733035de7c8..6946d45e3cbe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15701,11 +15701,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
+diff --git a/pkgs/tools/misc/coinlive/default.nix b/pkgs/tools/misc/coinlive/default.nix
+index a386853247dc..2d81a940dd57 100644
+--- a/pkgs/tools/misc/coinlive/default.nix
++++ b/pkgs/tools/misc/coinlive/default.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "coinlive";
+-  version = "0.2.1";
++  version = "0.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "mayeranalytics";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-i21C1ZSAPoUOBlnDQl40/17yRqmNx3wkjswHJeV9vko=";
++    hash = "sha256-llw97jjfPsDd4nYi6lb9ug6sApPoD54WlzpJswvdbRs=";
    };
  
--  devserver = callPackage ../development/tools/rust/devserver {
--    inherit (darwin.apple_sdk.frameworks) CoreServices;
--    openssl = openssl_1_1;
--  };
--
-   devspace = callPackage ../development/tools/misc/devspace { };
+-  cargoSha256 = "sha256-0pUXCY5rZWh26KGD2OU2+M9L0RtCIan6hmuNeIeBEHI=";
++  cargoSha256 = "sha256-T1TgwnohUDvfpn6GXNP4xJGHM3aenMK+ORxE3z3PPA4=";
  
-   maturin = callPackage ../development/tools/rust/maturin {
+   nativeBuildInputs = [
+     pkg-config
+@@ -30,6 +30,11 @@ rustPlatform.buildRustPackage rec {
+     Security
+   ];
+ 
++  checkFlags = [
++    # requires network access
++    "--skip=utils::test_get_infos"
++  ];
++
+   meta = with lib; {
+     description = "Live cryptocurrency prices CLI";
+     homepage = "https://github.com/mayeranalytics/coinlive";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6946d45e3cbe..78805ba3ae96 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19089,7 +19089,6 @@ with pkgs;
+ 
+   coinlive = callPackage ../tools/misc/coinlive {
+     inherit (darwin.apple_sdk.frameworks) Security;
+-    openssl = openssl_1_1;
+   };
+ 
+   cointop = callPackage ../applications/misc/cointop { };
