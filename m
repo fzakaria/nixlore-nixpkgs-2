@@ -1,39 +1,97 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dvdplusrwtools: add darwin support
-Date: Fri, 13 Jan 2023 17:30:22 +0000
-Message-ID: <210561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvdplusrwtools: add darwin support
+Date: Fri, 13 Jan 2023 17:30:23 +0000
+Message-ID: <210561.patch.225e81da264d@nixpkgs.nixlore.dev>
+In-Reply-To: <210561@nixpkgs.nixlore.dev>
+References: <210561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210561/commits/225e81da264db63393901ae43d0cd8eebf2298c3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210561
-base-commit: 0bd50d43d236c72108eed46c3533a369da41676f
+ pkgs/tools/cd-dvd/dvd+rw-tools/darwin.patch | 17 ++++++++++++++
+ pkgs/tools/cd-dvd/dvd+rw-tools/default.nix  | 25 ++++++++++++++++-----
+ 2 files changed, 37 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/tools/cd-dvd/dvd+rw-tools/darwin.patch
+
+diff --git a/pkgs/tools/cd-dvd/dvd+rw-tools/darwin.patch b/pkgs/tools/cd-dvd/dvd+rw-tools/darwin.patch
+new file mode 100644
+index 000000000000..7a7490c52673
+--- /dev/null
++++ b/pkgs/tools/cd-dvd/dvd+rw-tools/darwin.patch
+@@ -0,0 +1,17 @@
++diff --git a/Makefile.m4 b/Makefile.m4
++index a6a100b..bf7c041 100644
++--- a/Makefile.m4
+++++ b/Makefile.m4
++@@ -30,8 +32,10 @@ LINK.o	=$(LINK.cc)
++ # to install set-root-uid, `make BIN_MODE=04755 install'...
++ BIN_MODE?=0755
++ install:	dvd+rw-tools
++-	install -o root -m $(BIN_MODE) $(CHAIN) /usr/bin
++-	install -o root -m 0644 growisofs.1 /usr/share/man/man1
+++	install -d $(prefix)/bin
+++	install -d $(prefix)/share/man/man1
+++	install -m $(BIN_MODE) $(CHAIN) $(prefix)/bin
+++	install -m 0644 growisofs.1 $(prefix)/share/man/man1
++ ])
++ 
++ ifelse(OS,MINGW32,[
+diff --git a/pkgs/tools/cd-dvd/dvd+rw-tools/default.nix b/pkgs/tools/cd-dvd/dvd+rw-tools/default.nix
+index d396bf030ca6..a618d93214f6 100644
+--- a/pkgs/tools/cd-dvd/dvd+rw-tools/default.nix
++++ b/pkgs/tools/cd-dvd/dvd+rw-tools/default.nix
+@@ -1,5 +1,8 @@
+-{ lib, stdenv, fetchurl, fetchpatch, cdrtools, m4 }:
++{ lib, stdenv, fetchurl, fetchpatch, cdrtools, m4, darwin }:
+ 
++let
++  inherit (darwin.apple_sdk.frameworks) IOKit;
++in
+ stdenv.mkDerivation rec {
+   pname = "dvd+rw-tools";
+   version = "7.1";
+@@ -9,8 +12,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1jkjvvnjcyxpql97xjjx0kwvy70kxpiznr2zpjy2hhci5s10zmpq";
+   };
+ 
++  patches = [ ./darwin.patch ]
+   # Patches from Gentoo
+-  patches = [ ]
+   ++ builtins.map ({pfile, sha256}: fetchpatch {
+        url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-cdr/dvd+rw-tools/files/${pfile}?id=b510df361241e8f16314b1f14642305f0111dac6";
+        inherit sha256;
+@@ -28,14 +31,26 @@ stdenv.mkDerivation rec {
+      ];
+ 
+   nativeBuildInputs = [ m4 ];
+-  buildInputs = [ cdrtools ];
++  buildInputs = [ cdrtools ]
++    ++ lib.optionals stdenv.isDarwin [ IOKit ];
+ 
+-  makeFlags = [ "prefix=${placeholder "out"}" ];
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
++    # error: invalid suffix on literal; C++11 requires a space between literal and identifier
++    "-Wno-reserved-user-defined-literal"
++    # error: non-constant-expression cannot be narrowed from type 'size_t' (aka 'unsigned long') to 'IOByteCount' (aka 'unsigned int') in initializer list
++    "-Wno-c++11-narrowing"
++  ]);
+ 
+   meta = with lib; {
+     homepage = "http://fy.chalmers.se/~appro/linux/DVD+RW/tools";
+     description = "Tools for mastering Blu-ray and DVD+-RW/+-R media";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = with licenses; [ gpl2 publicDomain ];
+   };
+ }
