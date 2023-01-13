@@ -1,46 +1,42 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] vscode: 1.74.2 -> 1.74.3
-Date: Fri, 13 Jan 2023 13:00:47 +0000
-Message-ID: <210527.patch.ce87008eeb07@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] bazel-remote: 2.3.9 -> 2.4.0
+Date: Fri, 13 Jan 2023 13:00:48 +0000
+Message-ID: <210527.patch.b8d674e60aff@nixpkgs.nixlore.dev>
 In-Reply-To: <210527@nixpkgs.nixlore.dev>
 References: <210527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/ce87008eeb07fbb4f74213b9b05282fdda988d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527/commits/b8d674e60aff93322fea8b9576491dfbad5b65a8
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/vscode.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../tools/build-managers/bazel/bazel-remote/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 16f723020d8a..1d684f3ee3f3 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -18,17 +18,17 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+index 74c9de9f11f3..44da96d5b4b1 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+@@ -5,16 +5,16 @@
  
-   sha256 = {
--    x86_64-linux = "0xdj5v2n34d6p49ng13qr9d4yyyvqr96qv15la2fda9s7n1s659c";
--    x86_64-darwin = "0jgrf534qy39nki0rfc8lrdbdb8ghzarckd3cx9fzq6bw1p2jy1f";
--    aarch64-linux = "133577j6i709dq4ircnh2yklylcmy0kgs6lhly7mx8nrag8qi9c1";
--    aarch64-darwin = "18346igq8b1d0kywy9alvzm0glb46aalznnhr5mql5rhaana92xw";
--    armv7l-linux = "0l0wvgi981ryqbhyh5qalr8lasyf3pg4pzqs9f9hc75ppk4d6sny";
-+    x86_64-linux = "192csxsvxdnizdi2jnh0w243h54cb4r99y4p9mnck813bnlcplf5";
-+    x86_64-darwin = "0l5n7ba3gd7f73dag52ccd26076a37jvr5a3npyd0078nby0d5n4";
-+    aarch64-linux = "073czaap96ddchmsdx7wjqfm68pgimwrngmy2rfgj4b7a0iw3jg6";
-+    aarch64-darwin = "1nl3xpjw4ci0z0g7jx5z3v9j6l4vka5w1ijsf2qvrwa27pp8n6hk";
-+    armv7l-linux = "10vcmicrk19qi8l01hkvxlay8gqk5qlkx0kpax0blkk91cifqzg7";
-   }.${system} or throwSystem;
- in
-   callPackage ./generic.nix rec {
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.74.2";
-+    version = "1.74.3";
-     pname = "vscode";
+ buildGoModule rec {
+   pname = "bazel-remote";
+-  version = "2.3.9";
++  version = "2.4.0";
  
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+   src = fetchFromGitHub {
+     owner = "buchgr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Z6DCe2rkWnTaxvfhLd+ZGxLw2ldjaSPkPz/zHKzI1fs=";
++    sha256 = "sha256-aC1I+33jEmgjtidA5CQXpwePsavwlx97abpsc68RkBI=";
+   };
+ 
+-  vendorSha256 = "sha256-BThOF6Kodmq0PqofiS24GffmTFRangrf6Q1SJ7mDVvY=";
++  vendorHash = "sha256-4vNRtFqtzoDHjDQwPe1/sJNzcCU+b7XHgQ5YqEzNhjI=";
+ 
+   doCheck = false;
+ 
