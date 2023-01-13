@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/java: add binfmt option
-Date: Fri, 13 Jan 2023 19:21:56 +0000
-Message-ID: <208414.rc1069919522@nixpkgs.nixlore.dev>
+Date: Fri, 13 Jan 2023 19:23:02 +0000
+Message-ID: <208414.rc1069921168@nixpkgs.nixlore.dev>
 In-Reply-To: <208414.rc1069861727@nixpkgs.nixlore.dev>
 References: <208414@nixpkgs.nixlore.dev> <208414.rc1069861727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1069919522
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208414#discussion_r1069921168
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          file=''${1%%.class}
 > +          file=''${file/.\//}
 
-The first `file=` line does that right? I'm talking about the second
+Not sure.
