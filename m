@@ -1,30 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portmaster: init at 1.0.0
-Date: Thu, 12 Jan 2023 15:49:20 +0000
-Message-ID: <203020.c1380594600@nixpkgs.nixlore.dev>
-In-Reply-To: <203020@nixpkgs.nixlore.dev>
-References: <203020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-cts: init at 1.3.4.1
+Date: Fri, 13 Jan 2023 10:36:18 +0000
+Message-ID: <202854.rc1069222084@nixpkgs.nixlore.dev>
+In-Reply-To: <202854.rc1052508802@nixpkgs.nixlore.dev>
+References: <202854@nixpkgs.nixlore.dev> <202854.rc1052508802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203020#issuecomment-1380594600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202854#discussion_r1069222084
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there is not any official usage information on the discourse thread; do we need to add some? the latest information I was given was to wait a week before re-requesting a review on discourse. if this is not the case, please let me know how to use that thread.
+> diff --git a/pkgs/tools/graphics/vulkan-cts/default.nix b/pkgs/tools/graphics/vulkan-cts/default.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +    wrapProgram $out/bin/deqp-vk \
+> +      --add-flags '--deqp-vk-library-path=${vulkan-loader}/lib/libvulkan.so' \
+> +      --add-flags "--deqp-archive-dir=$out/archive-dir"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Khronos Vulkan Conformance Tests";
+> +    homepage = "https://github.com/KhronosGroup/VK-GL-CTS/blob/main/external/vulkancts/README.md";
 
-We don't need bureaucratize that, just don't post all your PRs every week.
-Pushing new commits is enough to trigger notifications but for me personally the notification list is currently just around 1000, so things slip by. Resolving conversations does not send any notifications.
+I think the readme in the subpath is more correct.
+The main repository readme is about deqp, vulkan-cts is a subproject of that repository.
+The only thing the main readme says is link to the readme in the subdirectory.
 
-
-
-
-
-> so, I am not a user of this tool, and thus cannot fully exercise all the functionality. what is the correct burden of proof for packaging?
-
-At least basic functionality should work before a PR is created unless stated somewhere visible.
-
-> that said, since there are some clear issues called out in [safing/portmaster#306](https://github.com/safing/portmaster/issues/306) and seems pretty active, I am happy to step back so one of them can drive this forward. this change is formally donated to anybody who wants to pick it up.
-
-FYI: all your contributions are licensed under MIT already anyway.
+> This repository includes Khronos Vulkan CTS under external/vulkancts directory. For more information see [Vulkan CTS README](https://github.com/KhronosGroup/VK-GL-CTS/blob/main/external/vulkancts/README.md).
