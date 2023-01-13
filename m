@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lagrange: 1.14.1 -> 1.14.2
-Date: Fri, 13 Jan 2023 14:45:25 +0000
-Message-ID: <210540.r1247753973@nixpkgs.nixlore.dev>
-In-Reply-To: <210540@nixpkgs.nixlore.dev>
-References: <210540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.6.1 -> 3.6.2
+Date: Fri, 13 Jan 2023 14:48:38 +0000
+Message-ID: <210522.c1381968309@nixpkgs.nixlore.dev>
+In-Reply-To: <210522@nixpkgs.nixlore.dev>
+References: <210522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210540#pullrequestreview-1247753973
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210522#issuecomment-1381968309
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There are CVE entries? Please include them in the body of the commit message.
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Also, add security and backport labels. (I'm on mobile now...)
