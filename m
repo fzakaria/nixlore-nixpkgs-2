@@ -1,15 +1,44 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nrbray" <nrbray@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhs: 0.1.1 -> 0.2.0
-Date: Fri, 13 Jan 2023 10:08:09 +0000
-Message-ID: <210165.merged.1673604489@nixpkgs.nixlore.dev>
-In-Reply-To: <210165@nixpkgs.nixlore.dev>
-References: <210165@nixpkgs.nixlore.dev>
+Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
+Date: Fri, 13 Jan 2023 10:10:45 +0000
+Message-ID: <210375.c1381602217@nixpkgs.nixlore.dev>
+In-Reply-To: <210375@nixpkgs.nixlore.dev>
+References: <210375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210165
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1381602217
+X-GitHub-Login: nrbray
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc0734833df097e07186fa1397f7ff0b165924b8.
+> Is the socket of gpg-agent used? Is gnupg creating an extra directory with a hash inside /run/user/$USER/gnupg?
+> 
+> I debugged such a case, where the GNUPGHOME env changed the socket location those not finding gpg-agent and starting it's own which can't find pinentry, recently. There is no easy fix to this other than symlinking the socket, changing the location in all unit files or reverting to the default gnupg home directory.
+
+Dear Sandro,  @SuperSandro2000 
+
+I am new to this so do not follow directly.  As far as I can see - while gpg is waiting for password - 
+
+```sh
+[nrb@vps-6ec22220:~]$ ls -la /run/user/1000/
+total 0
+drwx------ 4 nrb  users 100 Jan 12 15:09 .
+drwxr-xr-x 4 root root   80 Jan 12 20:27 ..
+srw-rw-rw- 1 nrb  users   0 Jan 12 15:09 bus
+drwx------ 3 nrb  users 100 Jan 12 15:10 gnupg
+drwxr-xr-x 4 nrb  users 120 Jan 13 09:54 systemd
+
+[nrb@vps-6ec22220:~]$ ls -la /run/user/1000/gnupg/
+d.pisx3d9ruh4ygwzicgmeb5rd/ S.gpg-agent                 S.gpg-agent.ssh             
+
+[nrb@vps-6ec22220:~]$ ls -la /run/user/1000/gnupg/
+total 0
+drwx------ 3 nrb users 100 Jan 12 15:10 .
+drwx------ 4 nrb users 100 Jan 12 15:09 ..
+drwx------ 2 nrb users 120 Jan 12 15:10 d.pisx3d9ruh4ygwzicgmeb5rd
+srw------- 1 nrb users   0 Jan 12 15:09 S.gpg-agent
+srw------- 1 nrb users   0 Jan 12 15:09 S.gpg-agent.ssh
+
+[nrb@vps-6ec22220:~]$ 
+```
