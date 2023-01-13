@@ -1,15 +1,15 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 5.7.18, nixos/firefly-iii: init
-Date: Fri, 13 Jan 2023 06:51:04 +0000
-Message-ID: <184362.c1381388560@nixpkgs.nixlore.dev>
-In-Reply-To: <184362@nixpkgs.nixlore.dev>
-References: <184362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.mlt: 7.0.1 -> 7.8.0
+Date: Fri, 13 Jan 2023 18:59:13 +0000
+Message-ID: <184366.closed.1673636353@nixpkgs.nixlore.dev>
+In-Reply-To: <184366@nixpkgs.nixlore.dev>
+References: <184366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#issuecomment-1381388560
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184366
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No packaging efforts from my side so far, simply running the data Importer with docker-compose works fine.
+Closed without merging.
