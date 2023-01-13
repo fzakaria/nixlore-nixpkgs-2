@@ -1,25 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add libpulseaudio to LD_LIBRARY_PATH
-Date: Fri, 13 Jan 2023 16:10:23 +0000
-Message-ID: <205790.r1247940180@nixpkgs.nixlore.dev>
-In-Reply-To: <205790@nixpkgs.nixlore.dev>
-References: <205790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.6.1 -> 3.6.2
+Date: Fri, 13 Jan 2023 22:50:58 +0000
+Message-ID: <205960.c1382552036@nixpkgs.nixlore.dev>
+In-Reply-To: <205960@nixpkgs.nixlore.dev>
+References: <205960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205790#pullrequestreview-1247940180
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205960#issuecomment-1382552036
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This builds and fixes all meeting issues that I see. Thank you @muscaln!
-
-Result of `nixpkgs-review pr 205790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- teams-for-linux
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+Flagging as security related as it contains the fix for CVE-2022-36227 (the CVSS score seems to have been [vastly exaggerated](https://github.com/libarchive/libarchive/issues/1754#issuecomment-1324450262)).
