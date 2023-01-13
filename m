@@ -1,22 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smlfmt: init at 1.0.0
-Date: Fri, 13 Jan 2023 11:15:59 +0000
-Message-ID: <210163.rc1069267372@nixpkgs.nixlore.dev>
-In-Reply-To: <210163.patch.d912468885f9@nixpkgs.nixlore.dev>
-References: <210163@nixpkgs.nixlore.dev> <210163.patch.d912468885f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmrender-resurrect: Add gmediarender service
+Date: Fri, 13 Jan 2023 11:27:41 +0000
+Message-ID: <210469.rc1069285469@nixpkgs.nixlore.dev>
+In-Reply-To: <210469.patch.f7668dceb7a8@nixpkgs.nixlore.dev>
+References: <210469@nixpkgs.nixlore.dev> <210469.patch.f7668dceb7a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210163#discussion_r1069267372
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210469#discussion_r1069285469
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9740,6 +9740,16 @@
->      githubId = 5047140;
->      name = "Victor Collod";
->    };
-> +  munksgaard = {
+> diff --git a/nixos/modules/services/audio/gmediarender.nix b/nixos/modules/services/audio/gmediarender.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.gmediarender;
+> +in
+> +{
+> +  options.services.gmediarender = {
+> +    enable = mkEnableOption "Enable gmediarender DLNA renderer service";
 
-Please use a different commit for this bit, with the commit message: `maintainers: add munksgaard`
+```suggestion
+    enable = mkEnableOption (mdDoc "the gmediarender DLNA renderer service");
+```
