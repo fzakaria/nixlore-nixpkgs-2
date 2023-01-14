@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] fmt: fmt_7 -> fmt_9
-Date: Sat, 14 Jan 2023 18:06:25 +0000
-Message-ID: <208834.c1382874183@nixpkgs.nixlore.dev>
-In-Reply-To: <208834@nixpkgs.nixlore.dev>
-References: <208834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: update sandboxing options
+Date: Sat, 14 Jan 2023 18:39:25 +0000
+Message-ID: <208751.c1382884124@nixpkgs.nixlore.dev>
+In-Reply-To: <208751@nixpkgs.nixlore.dev>
+References: <208751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208834#issuecomment-1382874183
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208751#issuecomment-1382884124
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/798
+@gkleen can you provide a minimum configuration to reproduce the error?
