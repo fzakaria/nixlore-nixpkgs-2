@@ -1,26 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: unpin openssl_1_1
-Date: Sat, 14 Jan 2023 14:22:33 +0000
-Message-ID: <210458.c1382752607@nixpkgs.nixlore.dev>
-In-Reply-To: <210458@nixpkgs.nixlore.dev>
-References: <210458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidel: update
+Date: Sat, 14 Jan 2023 14:35:14 +0000
+Message-ID: <210451.rc1070290517@nixpkgs.nixlore.dev>
+In-Reply-To: <210451.rc1068961078@nixpkgs.nixlore.dev>
+References: <210451@nixpkgs.nixlore.dev> <210451.rc1068961078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458#issuecomment-1382752607
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210451#discussion_r1070290517
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210458` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
+> @@ -72,20 +80,11 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    # As of 2021-08-15, all of 37 failed tests are linked with the lack of network access.
+>      ./tests/tests.sh
+>    '';
+>  
+> -  doInstallCheck = true;
+> -
+> -  installCheckPhase = ''
+> -    $out/bin/xidel --version | grep "${version}"
 
-  8 packages built:
-
-- cargo-bisect-rustc
-- cliscord
-- coinlive
-- finalfrontier
-- firmware-manager
-- git-trim
-- journaldriver
-- tunnelto
+Then we should update `version = ...`, even if disabling the test.
