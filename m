@@ -1,19 +1,26 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzen: 0.4.39 -> 0.4.40
-Date: Sat, 14 Jan 2023 12:36:24 +0000
-Message-ID: <210603.r1248760723@nixpkgs.nixlore.dev>
-In-Reply-To: <210603@nixpkgs.nixlore.dev>
-References: <210603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
+Date: Sat, 14 Jan 2023 12:38:42 +0000
+Message-ID: <210686.rc1070259834@nixpkgs.nixlore.dev>
+In-Reply-To: <210686.rc1070255996@nixpkgs.nixlore.dev>
+References: <210686@nixpkgs.nixlore.dev> <210686.rc1070255996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210603#pullrequestreview-1248760723
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1070259834
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+> @@ -106,62 +106,36 @@ let
+>          };
+>  
+>          plugins = mkOption {
+> -          type = types.listOf types.path;
+> -          default = [];
+> +          type = types.attrsOf types.path;
+> +          default = {};
 
-LGTM, thanks!
-
-Reviewed-by: devhell <devhell@users.noreply.github.com>
+If a third party provides wordpress modules, they'd have to pick a NixOS version to support, which is not great.
+`coercedTo` sounds good, especially with the warning. That way the list support can be removed after some time - no perpetuity.
