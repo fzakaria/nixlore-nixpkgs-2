@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 16.29.0 -> 16.30.0, 18.15.0 -> 18.16.0, 19.7.0 -> 19.8.0, 20.0.0 -> 20.1.0
-Date: Sat, 14 Jan 2023 12:25:59 +0000
-Message-ID: <210690.c1382726763@nixpkgs.nixlore.dev>
-In-Reply-To: <210690@nixpkgs.nixlore.dev>
-References: <210690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calico-pod2daemon: 3.24.5 -> 3.25.0
+Date: Sat, 14 Jan 2023 12:26:34 +0000
+Message-ID: <210636.r1248759993@nixpkgs.nixlore.dev>
+In-Reply-To: <210636@nixpkgs.nixlore.dev>
+References: <210636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210690#issuecomment-1382726763
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210636#pullrequestreview-1248759993
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build asterisk_16 asterisk_18 asterisk_19 asterisk_20
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
