@@ -1,17 +1,19 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokuwiki: Combine mechanism for plugins and templates
-Date: Sat, 14 Jan 2023 14:52:45 +0000
-Message-ID: <209246.c1382813636@nixpkgs.nixlore.dev>
-In-Reply-To: <209246@nixpkgs.nixlore.dev>
-References: <209246@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aerc:_0.13.0_=E2=86=92_0.14.0?=
+Date: Sat, 14 Jan 2023 15:20:31 +0000
+Message-ID: <209069.c1382820752@nixpkgs.nixlore.dev>
+In-Reply-To: <209069@nixpkgs.nixlore.dev>
+References: <209069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209246#issuecomment-1382813636
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209069#issuecomment-1382820752
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested a bit the code here : https://new.hackens.org and https://git.rz.ens.wtf/HackENS/hackens-org-configurations/src/branch/master/hosts/org/dokuwiki.nix
+Result of `nixpkgs-review pr 209069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is working on my setup
+  1 package built:
+
+- aerc
