@@ -1,57 +1,54 @@
-From: "AnzenKodo" <AnzenKodo@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jupyter Notebook with WolframEngine: Qt issued a fatal error: This application failed to start because no Qt platform plugin could be initialized.
-Date: Sat, 14 Jan 2023 18:39:13 +0000
-Message-ID: <210743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qt5.qtbase, qt6.qtbase: hardcode QT_QPA_PLATFORM_PLUGIN_PATH too avoid omitting
+Date: Sat, 14 Jan 2023 18:43:50 +0000
+Message-ID: <210744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210743
-X-GitHub-Login: AnzenKodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210744
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am using wolframlanguage13.1 in jupyter notebook but whenever try to start jupyter noteboot, it gives this error:
+###### Description of changes
+
+When debugging #157862
+
+I got:
 ```
-Kernel started: 225f453b-469e-4f45-8620-45b2d91a492f, name: wolframlanguage13.1
-Qt issued a fatal error: This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, wayland-egl, wayland, xcb.
-
-
-Qt tried to load plugins from:
-/nix/store/77qw0bbr8cjpn9pbz6jhaffl3xggjcfx-wolfram-engine-13.1.0/libexec/WolframEngine/SystemFiles/Libraries/Linux-x86-64/Qt/plugins
-/nix/store/77qw0bbr8cjpn9pbz6jhaffl3xggjcfx-wolfram-engine-13.1.0/libexec/WolframEngine/SystemFiles/FrontEnd/Binaries/Linux-x86-64
-
-Mathematica was installed in /nix/store/77qw0bbr8cjpn9pbz6jhaffl3xggjcfx-wolfram-engine-13.1.0/libexec/WolframEngine
-/nix/store/77qw0bbr8cjpn9pbz6jhaffl3xggjcfx-wolfram-engine-13.1.0/libexec/WolframEngine/Executables/WolframPlayer: line 154: 12602 Aborted                 (core dumped) "${MathematicaFE}" ${MESA_FLAG} -topDirectory "${TopDirectory}" "$@"
-[W 00:08:00.598 NotebookApp] Timeout waiting for kernel_info reply from 225f453b-469e-4f45-8620-45b2d91a492f
+Application path not initialized
+qt.qpa.plugin: Could not find the Qt platform plugin "cocoa" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 ```
+From this [post](https://forum.qt.io/topic/133532/how-to-solve-could-not-load-the-qt-platform-plugin-cocoa-in-even-though-it-was-found) and
+https://github.com/NixOS/nixpkgs/blob/f2f2a140ad9ac94ecaad1203e50bfab13f46e8e0/pkgs/applications/networking/p2p/tribler/default.nix#L89
 
-### Steps To Reproduce
-1. Install Jupyter notebook
-2. Install wolfram engine
-3. Install this with 1 method: https://github.com/WolframResearch/WolframLanguageForJupyter
-4. Start Jupyter Notebook and select wolfram 
+the patch seems correct. I can't build this version but I can't build the non-patched version either. It is still present in binary cache so I guess my machine is at fault. I checked I see a `qguiapplication.o` so compilation did succeed. I also checked the patched file and the path it contains is similar to what is found for tribler. Since I can't build I can't test that the line showed become useless in tribler (so maybe it has cleanup to be done).
 
-### Expected behavior
-Wolfram should run on Jupyter notebook
+META: No one in code owner of qt6 ?
 
-### Metadata
+###### Things done
 
-```console
-this path will be fetched (0.01 MiB download, 0.04 MiB unpacked):
-  /nix/store/cp65c8nk29qq5cl1wyy5qyw103cwmax7-stdenv-linux
-copying path '/nix/store/cp65c8nk29qq5cl1wyy5qyw103cwmax7-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.86, NixOS, 23.05 (Stoat), 23.05pre441903.0f213d0fee8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(ramen): `"nixos"`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/210743
+GitHub: https://github.com/NixOS/nixpkgs/pull/210744
+base-commit: ba0a640afd06deb62f88c93e9b4118036c1090fa
