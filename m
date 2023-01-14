@@ -1,17 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] just: 1.11.0 -> 1.12.0
-Date: Sat, 14 Jan 2023 01:46:05 +0000
-Message-ID: <210527.c1382628361@nixpkgs.nixlore.dev>
-In-Reply-To: <210527@nixpkgs.nixlore.dev>
-References: <210527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcpflow: broaden platforms
+Date: Sat, 14 Jan 2023 01:51:06 +0000
+Message-ID: <210513.rc1070192662@nixpkgs.nixlore.dev>
+In-Reply-To: <210513.patch.f59b2fbc630f@nixpkgs.nixlore.dev>
+References: <210513@nixpkgs.nixlore.dev> <210513.patch.f59b2fbc630f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527#issuecomment-1382628361
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210513#discussion_r1070192662
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream CI has now passed and the release has been cut: https://github.com/casey/just/releases/tag/1.11.0
+> diff --git a/pkgs/tools/networking/tcpflow/default.nix b/pkgs/tools/networking/tcpflow/default.nix
+> @@ -41,6 +41,6 @@ stdenv.mkDerivation rec {
+>      inherit (src.meta) homepage;
+>      license     = licenses.gpl3;
+>      maintainers = with maintainers; [ raskin obadz ];
+> -    platforms   = platforms.linux;
+> +    platforms   = platforms.linux ++ [ "aarch64-darwin" ];
 
-My rebuild on actual aarch64-linux passed, so I'm considering this ready again.
+```suggestion
+    platforms   = platforms.unix;
+```
