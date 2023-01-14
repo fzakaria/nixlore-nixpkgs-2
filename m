@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudfox: 1.8.1 -> 1.9.0
-Date: Sat, 14 Jan 2023 16:50:42 +0000
-Message-ID: <210545.merged.1673715042@nixpkgs.nixlore.dev>
-In-Reply-To: <210545@nixpkgs.nixlore.dev>
-References: <210545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.38.2 -> 0.38.3
+Date: Sat, 14 Jan 2023 20:55:16 +0000
+Message-ID: <210548.r1248998441@nixpkgs.nixlore.dev>
+In-Reply-To: <210548@nixpkgs.nixlore.dev>
+References: <210548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210545
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210548#pullrequestreview-1248998441
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac8c02ef204630cce8bcd99e7d8909ab79648fcb.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
