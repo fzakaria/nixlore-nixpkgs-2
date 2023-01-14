@@ -1,17 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: pass dependencies as environment variables
-Date: Sat, 14 Jan 2023 17:34:40 +0000
-Message-ID: <209562.c1382865942@nixpkgs.nixlore.dev>
-In-Reply-To: <209562@nixpkgs.nixlore.dev>
-References: <209562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/github-runners: use `mkMerge` for `serviceConfig`
+Date: Sat, 14 Jan 2023 18:57:28 +0000
+Message-ID: <209692.rc1070385155@nixpkgs.nixlore.dev>
+In-Reply-To: <209692.rc1070316778@nixpkgs.nixlore.dev>
+References: <209692@nixpkgs.nixlore.dev> <209692.rc1070316778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209562#issuecomment-1382865942
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209692#discussion_r1070385155
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it an issue to create `pkgs/servers/hometown/` and put everything there, but use `mastodon.override` to define the package?
+> diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
+> @@ -45,222 +45,224 @@ in
+> [...]
+> -  } // (
+> -    lib.optionalAttrs (cfg.user != null) { User = cfg.user; }
+> -  ) // cfg.serviceOverrides;
+> +      # Note that this has some interactions with the User setting; so you may
+> +      # want to consult the systemd docs if using both.
+> +      DynamicUser = mkDefault true;
+> +    }
+> +    (mkIf (cfg.user != null) { User = cfg.user; })
 
-No, I think that's how I would do it myself. The thinner the override the better, so it could become a problem if we would need to e.g. store another 33K of `gemset.nix` in Nixpkgs.
+That is a good point, your idea of an example in the documentation using service overrides sounds fine by me.
