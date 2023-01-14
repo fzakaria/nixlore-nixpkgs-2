@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-cursors: unstable-2022-08-23 -> 0.2.0
-Date: Sat, 14 Jan 2023 18:47:34 +0000
-Message-ID: <207094.merged.1673722054@nixpkgs.nixlore.dev>
-In-Reply-To: <207094@nixpkgs.nixlore.dev>
-References: <207094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: systemd: add systemd.user.tmpfiles.rules, systemd.user.tmpfiles.users.<name>.rules
+Date: Sat, 14 Jan 2023 20:57:03 +0000
+Message-ID: <207468.c1382915834@nixpkgs.nixlore.dev>
+In-Reply-To: <207468@nixpkgs.nixlore.dev>
+References: <207468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207094
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207468#issuecomment-1382915834
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21453aa6d889f0a311a086d68a1dc8a5944cea8d.
+I'll try to get to this tomorrow, sorry for the delay.
