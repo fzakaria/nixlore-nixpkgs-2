@@ -1,43 +1,59 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [22.11] openimageio: deprecate 1.x
-Date: Sat, 14 Jan 2023 14:35:09 +0000
-Message-ID: <210711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] embree, embree2: switch from openimageio to openimageio2
+Date: Sat, 14 Jan 2023 14:35:10 +0000
+Message-ID: <210711.patch.c3b741860bfe@nixpkgs.nixlore.dev>
+In-Reply-To: <210711@nixpkgs.nixlore.dev>
+References: <210711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210711/commits/c3b741860bfe29e8f1f8cadee27dadb61494b9a8
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is subtly different from unstable's #209104. Here I've done _effectively_ the same thing, only left the `openimageio` attribute pointing at 1.x and switched the consumers which work with 2.x to reference `openimageio2` (whereas in unstable I simply switched the aliases). This was done to reduce surprises for stable users. The `openimageio` attribute will however bring up `knownVulnerabilities` warnings.
-
-Consumers that I haven't switched to `openimageio2` are already broken for some other reason, so I'm unable to test whether they work with 2.x.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210711
-base-commit: a83ed85c14fcf242653df6f4b0974b7e1c73c6c6
+ pkgs/development/libraries/embree/2.x.nix     | 4 ++--
+ pkgs/development/libraries/embree/default.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/embree/2.x.nix b/pkgs/development/libraries/embree/2.x.nix
+index 12d4e2a87ccd..03f94c1009b4 100644
+--- a/pkgs/development/libraries/embree/2.x.nix
++++ b/pkgs/development/libraries/embree/2.x.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, cmake, pkg-config, ispc, tbb, glfw,
+-openimageio, libjpeg, libpng, libpthreadstubs, libX11
++openimageio2, libjpeg, libpng, libpthreadstubs, libX11
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+   cmakeFlags = [ "-DEMBREE_TUTORIALS=OFF" ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ ispc tbb glfw openimageio libjpeg libpng libX11 libpthreadstubs ];
++  buildInputs = [ ispc tbb glfw openimageio2 libjpeg libpng libX11 libpthreadstubs ];
+   meta = with lib; {
+     description = "High performance ray tracing kernels from Intel";
+     homepage = "https://embree.github.io/";
+diff --git a/pkgs/development/libraries/embree/default.nix b/pkgs/development/libraries/embree/default.nix
+index fb8db3a218e6..c4d12c74ec73 100644
+--- a/pkgs/development/libraries/embree/default.nix
++++ b/pkgs/development/libraries/embree/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, cmake, pkg-config, ispc, tbb, glfw,
+-  openimageio, libjpeg, libpng, libpthreadstubs, libX11, glib }:
++  openimageio2, libjpeg, libpng, libpthreadstubs, libX11, glib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "embree";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+ 
+   nativeBuildInputs = [ ispc pkg-config cmake ];
+-  buildInputs = [ tbb glfw openimageio libjpeg libpng libX11 libpthreadstubs ]
++  buildInputs = [ tbb glfw openimageio2 libjpeg libpng libX11 libpthreadstubs ]
+                 ++ lib.optionals stdenv.isDarwin [ glib ];
+ 
+   meta = with lib; {
