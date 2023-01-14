@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetAsyncHTTPServer: init at 0.13
-Date: Sat, 14 Jan 2023 15:39:40 +0000
-Message-ID: <210191.c1382824918@nixpkgs.nixlore.dev>
-In-Reply-To: <210191@nixpkgs.nixlore.dev>
-References: <210191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deterministic-uname: init
+Date: Sat, 14 Jan 2023 15:52:21 +0000
+Message-ID: <210102.rc1070307321@nixpkgs.nixlore.dev>
+In-Reply-To: <210102.rc1070288295@nixpkgs.nixlore.dev>
+References: <210102@nixpkgs.nixlore.dev> <210102.rc1070288295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210191#issuecomment-1382824918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#discussion_r1070307321
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/build-support/deterministic-uname/default.nix b/pkgs/build-support/deterministic-uname/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  # in os-specific/linux module packages
+> +  # --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+> +  # is a common thing to do.
+> +  modDirVersion = if modDirVersion != "" then modDirVersion else "unknown";
+> +
+> +  meta = with lib; {
+> +    description = "Print certain system information (hardcoded with <nixpkgs/lib/system> values)";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1702
+https://github.com/NixOS/nixpkgs/pull/210719
