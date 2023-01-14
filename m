@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editorconfig-checker: 2.6.0 -> 2.7.0
-Date: Sat, 14 Jan 2023 20:53:18 +0000
-Message-ID: <210622.r1248995981@nixpkgs.nixlore.dev>
-In-Reply-To: <210622@nixpkgs.nixlore.dev>
-References: <210622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xivlauncher: 1.0.2 -> 1.0.3
+Date: Sat, 14 Jan 2023 20:53:44 +0000
+Message-ID: <210737.c1382915297@nixpkgs.nixlore.dev>
+In-Reply-To: <210737@nixpkgs.nixlore.dev>
+References: <210737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210622#pullrequestreview-1248995981
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#issuecomment-1382915297
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Ah, assumed their entry was... oops. @witchof0x20 can you fix that, please? There are a lot of unsorted ones for whatever reason, but doesn't mean we should add to them.
