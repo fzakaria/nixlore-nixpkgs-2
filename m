@@ -1,46 +1,33 @@
-From: "pennae" <github@quasiparticle.net>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: pull OOMPolicy patches for sessions
-Date: Sat, 14 Jan 2023 11:56:00 +0000
-Message-ID: <210687.patch.6c8657b9c207@nixpkgs.nixlore.dev>
-In-Reply-To: <210687@nixpkgs.nixlore.dev>
-References: <210687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
+Date: Sat, 14 Jan 2023 11:58:59 +0000
+Message-ID: <210686.rc1070255996@nixpkgs.nixlore.dev>
+In-Reply-To: <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
+References: <210686@nixpkgs.nixlore.dev> <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210687/commits/6c8657b9c207a13ab9759c072e945f9069d71d22
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1070255996
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemd 252 will kill an entire user session if a single process in it
-is oom-killed. this is obviously not great, and upstream has fixed this
-since.
+> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+> @@ -106,62 +106,36 @@ let
+>          };
+>  
+>          plugins = mkOption {
+> -          type = types.listOf types.path;
+> -          default = [];
+> +          type = types.attrsOf types.path;
+> +          default = {};
 
-fixes #210680
----
- pkgs/os-specific/linux/systemd/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 4e3f3762370d..7cc5e1b0e5b3 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -174,6 +174,18 @@ stdenv.mkDerivation {
-     ./0016-pkg-config-derive-prefix-from-prefix.patch
-     ./0017-inherit-systemd-environment-when-calling-generators.patch
-     ./0018-core-don-t-taint-on-unmerged-usr.patch
-+  ] ++ [
-+    # systemd 252 propagates oom-kills to all processes of a login session.
-+    # fixes are merged in 253.
-+    # https://github.com/NixOS/nixpkgs/issues/210680
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/pull/25385.patch";
-+      sha256 = "sha256-4GVBW8EH5BsfAi2cWKgRJvnw+gWE/L31Qphy0OzDH1Y=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/pull/25725.patch";
-+      sha256 = "sha256-/I+XxeLQeDZl0bQ+kHuurLlpM7NGOb7y+zjR5HmaMuE=";
-+    })
-   ] ++ lib.optional stdenv.hostPlatform.isMusl (
-     let
-       oe-core = fetchzip {
+This would break existing configurations. Maybe something like
+```nix
+with types; coercedTo
+  (listOf path)
+  (l: warn "setting this option with a list is deprecated"
+    listToAttrs (map (p: nameValuePair (p.name or throw "${p} does not have a name") p) l))
+  (attrsOf path)
+```
+@roberth any thoughts?
