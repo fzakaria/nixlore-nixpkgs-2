@@ -1,8 +1,8 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: channel 22.05 broken for nvidia_x11{,_beta} users
-Date: Sat, 14 Jan 2023 08:39:51 +0000
-Message-ID: <200415.closed.1673685591@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 08:40:09 +0000
+Message-ID: <200415.closed.1673685609@nixpkgs.nixlore.dev>
 In-Reply-To: <200415@nixpkgs.nixlore.dev>
 References: <200415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
