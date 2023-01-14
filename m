@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-22.11] kernel updates
-Date: Sat, 14 Jan 2023 08:35:29 +0000
-Message-ID: <210347.merged.1673685329@nixpkgs.nixlore.dev>
-In-Reply-To: <210347@nixpkgs.nixlore.dev>
-References: <210347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "shticker-book-unwritten: pin to openssl_1_1"
+Date: Sat, 14 Jan 2023 08:52:18 +0000
+Message-ID: <210456.merged.1673686338@nixpkgs.nixlore.dev>
+In-Reply-To: <210456@nixpkgs.nixlore.dev>
+References: <210456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210347
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210456
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 332b371e6dc430438d77234b8fe59092a29da47d.
+Merged into master as e6643860cba5388bbdb92017aa58cbfa6f802be5.
