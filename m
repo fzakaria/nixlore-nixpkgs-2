@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfe: 1.44 -> 1.45
-Date: Sat, 14 Jan 2023 16:24:41 +0000
-Message-ID: <210729.patch.face67b312e0@nixpkgs.nixlore.dev>
-In-Reply-To: <210729@nixpkgs.nixlore.dev>
-References: <210729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix libdbusmenu on kde
+Date: Sat, 14 Jan 2023 16:29:10 +0000
+Message-ID: <210593.rc1070327684@nixpkgs.nixlore.dev>
+In-Reply-To: <210593.patch.d40141c72740@nixpkgs.nixlore.dev>
+References: <210593@nixpkgs.nixlore.dev> <210593.patch.d40141c72740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210729/commits/face67b312e0251ae610d5984b2362cd1633a069
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210593#discussion_r1070327684
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/file-managers/xfe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -108,6 +106,10 @@ let
+>  
+>      preFixup = ''
+>        gappsWrapperArgs+=(
+> +        --set GTK_USE_PORTAL 1
+> +        ${ # we cannot use runtimeDependencies otherwise libdbusmenu do not work on kde
 
-diff --git a/pkgs/applications/file-managers/xfe/default.nix b/pkgs/applications/file-managers/xfe/default.nix
-index 92b3fae31596..5ac0f5e3abab 100644
---- a/pkgs/applications/file-managers/xfe/default.nix
-+++ b/pkgs/applications/file-managers/xfe/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xfe";
--  version = "1.44";
-+  version = "1.45";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/xfe/xfe-${version}.tar.xz";
--    sha256 = "594c14d185bdfc7e3132aefda7cf4e233625258ca9a1939359944a2c07c030b6";
-+    sha256 = "sha256-RmvVUzqCsRRwXgC4Yabt46uFHnL0XFWncQfXDG+owDc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config intltool ];
+Can you link the ticket where it's explained why this is the case?
