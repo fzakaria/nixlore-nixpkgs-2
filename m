@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jmoh932" <jmoh932@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httplib: 0.11.3 -> 0.11.4
-Date: Sat, 14 Jan 2023 02:27:52 +0000
-Message-ID: <210609.patch.02a0d192c9ee@nixpkgs.nixlore.dev>
-In-Reply-To: <210609@nixpkgs.nixlore.dev>
-References: <210609@nixpkgs.nixlore.dev>
+Subject: Re: Build OSX Cocoa application with go_1_{18,19} will failed
+Date: Sat, 14 Jan 2023 02:31:05 +0000
+Message-ID: <210558.c1382639254@nixpkgs.nixlore.dev>
+In-Reply-To: <210558@nixpkgs.nixlore.dev>
+References: <210558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210609/commits/02a0d192c9eef092e7013b0c0045b496b13c8bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210558#issuecomment-1382639254
+X-GitHub-Login: jmoh932
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/httplib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks, @wegank , that seems work for me. Also additionally, we should remove `clang` dependency, seems `apple_sdk_11_0.stdenv` got the right `clang` wrapped.
 
-diff --git a/pkgs/development/libraries/httplib/default.nix b/pkgs/development/libraries/httplib/default.nix
-index 9df296c4a57c..5e6cef2aff67 100644
---- a/pkgs/development/libraries/httplib/default.nix
-+++ b/pkgs/development/libraries/httplib/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "httplib";
--  version = "0.11.3";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "yhirose";
-     repo = "cpp-httplib";
-     rev = "v${version}";
--    hash = "sha256-gly0AQ2DCZJQCAPQL5Xsc/kTvFK2twIDbHwbjvrW+P4=";
-+    hash = "sha256-RTC2Q8T5tvi27BuZuH++wmKZ3bvIHL09S4F8YeO5Fbg=";
-   };
- 
-   # Header-only library.
+And do we have any idea of the root cause? My original build file only needs to remove an unnecessary and useless `go_1_19` package, that's weird.
