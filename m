@@ -1,37 +1,34 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ldtk: 1.2.5 -> 1.3.0
-Date: Sat, 14 Jan 2023 10:31:38 +0000
-Message-ID: <210675.patch.cde25782ecef@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ldtk: add meta.changelog
+Date: Sat, 14 Jan 2023 10:31:39 +0000
+Message-ID: <210675.patch.68a6c768c7b7@nixpkgs.nixlore.dev>
 In-Reply-To: <210675@nixpkgs.nixlore.dev>
 References: <210675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210675/commits/cde25782ecefdc6f91c38bf61d49a21c8a59b629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210675/commits/68a6c768c7b76b835e6f73a0aeadf24308f02f61
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9d136b7467bd2bde6338ab98cff8056499c7e83e)
+(cherry picked from commit ebb1fb926ae4db2c07cd3329e8715affa39411b2)
 ---
- pkgs/applications/editors/ldtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/ldtk/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/ldtk/default.nix b/pkgs/applications/editors/ldtk/default.nix
-index 3e6346f57e41..8d6ec620e5c4 100644
+index 8d6ec620e5c4..ef21add4b32e 100644
 --- a/pkgs/applications/editors/ldtk/default.nix
 +++ b/pkgs/applications/editors/ldtk/default.nix
-@@ -3,11 +3,11 @@
+@@ -48,8 +48,9 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "ldtk";
--  version = "1.2.5";
-+  version = "1.3.0";
- 
-   src = fetchurl {
-     url = "https://github.com/deepnight/ldtk/releases/download/v${version}/ubuntu-distribution.zip";
--    sha256 = "sha256-kx4GOENYYbS09HxAiCCvqm/ztc32sdB39W8uv6D+R+A=";
-+    hash = "sha256-2gGxl6l7J/L0CfMJk6PVmc1ABQISzAnjKDJgnMyx2PM=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper copyDesktopItems appimage-run ];
+   meta = with lib; {
+-    homepage = "https://ldtk.io/";
+     description = "Modern, lightweight and efficient 2D level editor";
++    homepage = "https://ldtk.io/";
++    changelog = "https://github.com/deepnight/ldtk/releases/tag/v${version}";
+     license = licenses.mit;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ felschr ];
