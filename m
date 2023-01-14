@@ -1,63 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dogdns: fix build, add figsoda as a maintainer
-Date: Sat, 14 Jan 2023 18:08:27 +0000
-Message-ID: <210738.patch.c766d9dd8dad@nixpkgs.nixlore.dev>
-In-Reply-To: <210738@nixpkgs.nixlore.dev>
-References: <210738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] probe-rs-cli: 0.13.0 -> 0.14.0
+Date: Sat, 14 Jan 2023 18:12:07 +0000
+Message-ID: <210739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210738/commits/c766d9dd8dad7f7913dc91afd3b020cc569dc61f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210739
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dogdns/default.nix            |  8 +++++++-
- pkgs/tools/networking/dogdns/remove-date-info.patch | 11 +++++++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/dogdns/remove-date-info.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/networking/dogdns/default.nix b/pkgs/tools/networking/dogdns/default.nix
-index 288c5a073820..c69b3d1c74a9 100644
---- a/pkgs/tools/networking/dogdns/default.nix
-+++ b/pkgs/tools/networking/dogdns/default.nix
-@@ -21,6 +21,12 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-y3T0vXg7631FZ4bzcbQjz3Buui/DFxh9LG8BZWwynp0=";
-   };
- 
-+  patches = [
-+    # remove date info to make the build reproducible
-+    # remove commit hash to avoid dependency on git and the need to keep `.git`
-+    ./remove-date-info.patch
-+  ];
-+
-   nativeBuildInputs = [ installShellFiles just pandoc ]
-     ++ lib.optionals stdenv.isLinux [ pkg-config ];
-   buildInputs = lib.optionals stdenv.isLinux [ openssl ]
-@@ -43,7 +49,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Command-line DNS client";
-     homepage = "https://dns.lookup.dog";
-     license = licenses.eupl12;
--    maintainers = with maintainers; [ bbigras ];
-+    maintainers = with maintainers; [ bbigras figsoda ];
-     mainProgram = "dog";
-   };
- }
-diff --git a/pkgs/tools/networking/dogdns/remove-date-info.patch b/pkgs/tools/networking/dogdns/remove-date-info.patch
-new file mode 100644
-index 000000000000..539559a3911e
---- /dev/null
-+++ b/pkgs/tools/networking/dogdns/remove-date-info.patch
-@@ -0,0 +1,11 @@
-+--- a/build.rs
-++++ b/build.rs
-+@@ -34,7 +34,7 @@ fn main() -> io::Result<()> {
-+             format!("{}\nv{} \\1;31m(pre-release debug build!)\\0m\n\\1;4;34m{}\\0m", tagline, version_string(), url)
-+         }
-+         else if is_development_version() {
-+-            format!("{}\nv{} [{}] built on {} \\1;31m(pre-release!)\\0m\n\\1;4;34m{}\\0m", tagline, version_string(), git_hash(), build_date(), url)
-++            format!("{}\nv{} [nixpkgs] \\1;31m(pre-release!)\\0m\n\\1;4;34m{}\\0m", tagline, version_string(), url)
-+         }
-+         else {
-+             format!("{}\nv{}\n\\1;4;34m{}\\0m", tagline, version_string(), url)
+Release notes: https://github.com/probe-rs/probe-rs/releases/tag/v0.14.0
+Diff: https://github.com/probe-rs/probe-rs/compare/v0.13.0...v0.14.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210739
+base-commit: 12137f8bab600352d24ba25c534c44427b1517f2
