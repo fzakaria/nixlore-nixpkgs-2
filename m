@@ -1,15 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sapling: 0.1.20221118-210929-cfbb68aa -> 0.2.20221222-152408-ha6a66d09
-Date: Sat, 14 Jan 2023 17:32:44 +0000
-Message-ID: <210681.merged.1673717564@nixpkgs.nixlore.dev>
-In-Reply-To: <210681@nixpkgs.nixlore.dev>
-References: <210681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2022-10-19 -> 2023-02-26
+Date: Sat, 14 Jan 2023 17:33:35 +0000
+Message-ID: <210734.rc1070354666@nixpkgs.nixlore.dev>
+In-Reply-To: <210734.patch.b4ff692b80a0@nixpkgs.nixlore.dev>
+References: <210734@nixpkgs.nixlore.dev> <210734.patch.b4ff692b80a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210681
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210734#discussion_r1070354666
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ed32c567eac4067c1471c379f070aa34699a4c5.
+> diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+> @@ -6,29 +6,33 @@
+> [...]
+>  }:
+> 
+>  let
+> -  validTweaks = [ "solid" "compact" "black" "primary" ];
+> -  unknownTweaks = lib.subtractLists validTweaks tweaks;
+> +  pname = "orchis-theme";
+> +
+> +  validTweaks = [ "solid" "compact" "black" "primary" "macos" "submenu" "nord|dracula" ];
+
+This list should contain both `nord` and `dracula`. The mutual exclusivity is ensured by `nordOrBlack`.
