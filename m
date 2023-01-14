@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.2.34 -> 6.2.35
-Date: Sat, 14 Jan 2023 10:42:45 +0000
-Message-ID: <210673.c1382711132@nixpkgs.nixlore.dev>
-In-Reply-To: <210673@nixpkgs.nixlore.dev>
-References: <210673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldtk: 1.2.3 -> 1.2.5
+Date: Sat, 14 Jan 2023 10:42:48 +0000
+Message-ID: <210606.c1382711136@nixpkgs.nixlore.dev>
+In-Reply-To: <210606@nixpkgs.nixlore.dev>
+References: <210606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210673#issuecomment-1382711132
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210606#issuecomment-1382711136
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210673` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  3 packages built:
-
-- metasploit
-- msfpc
-- social-engineer-toolkit
+https://discourse.nixos.org/t/prs-already-reviewed/2617/796
