@@ -1,19 +1,27 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deterministic-uname: init
-Date: Sat, 14 Jan 2023 14:08:46 +0000
-Message-ID: <210102.c1382749738@nixpkgs.nixlore.dev>
-In-Reply-To: <210102@nixpkgs.nixlore.dev>
-References: <210102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidel: update
+Date: Sat, 14 Jan 2023 14:14:38 +0000
+Message-ID: <210451.rc1070287341@nixpkgs.nixlore.dev>
+In-Reply-To: <210451.rc1068961078@nixpkgs.nixlore.dev>
+References: <210451@nixpkgs.nixlore.dev> <210451.rc1068961078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#issuecomment-1382749738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210451#discussion_r1070287341
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken the tarball job:
-```
-Nixpkgs is not allowed to use <nixpkgs> to refer to itself.
-The offending files: /nix/store/79pm0hmza6jwi2swa62kzlh549ivy9jh-source/pkgs/build-support/deterministic-uname/default.nix
-```
+> diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
+> @@ -72,20 +80,11 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    # As of 2021-08-15, all of 37 failed tests are linked with the lack of network access.
+>      ./tests/tests.sh
+>    '';
+>  
+> -  doInstallCheck = true;
+> -
+> -  installCheckPhase = ''
+> -    $out/bin/xidel --version | grep "${version}"
+
+because this isn't a released version
