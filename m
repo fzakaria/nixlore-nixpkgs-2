@@ -1,17 +1,15 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [22.11] signal-desktop: backport various things
-Date: Sat, 14 Jan 2023 00:42:46 +0000
-Message-ID: <209351.r1248685235@nixpkgs.nixlore.dev>
-In-Reply-To: <209351@nixpkgs.nixlore.dev>
-References: <209351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.14.2 -> 2.15.1
+Date: Sat, 14 Jan 2023 01:16:45 +0000
+Message-ID: <209167.merged.1673659005@nixpkgs.nixlore.dev>
+In-Reply-To: <209167@nixpkgs.nixlore.dev>
+References: <209167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209351#pullrequestreview-1248685235
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Merged into master as f907e2ee5ed7a41e5c57f0d88f09a9fcb388ec0f.
