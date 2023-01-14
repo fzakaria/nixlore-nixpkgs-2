@@ -1,16 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-bootstrap-tools: fix test to include libstdc++ -rpath
-Date: Sat, 14 Jan 2023 19:43:51 +0000
-Message-ID: <210752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-bootstrap-tools: fix test to include libstdc++ -rpath
+Date: Sat, 14 Jan 2023 19:43:52 +0000
+Message-ID: <210752.patch.497033467f27@nixpkgs.nixlore.dev>
+In-Reply-To: <210752@nixpkgs.nixlore.dev>
+References: <210752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210752/commits/497033467f27e1063cee82ec64105a6d7ea74070
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After https://github.com/NixOS/nixpkgs/pull/209054 we started moving libstdc++.so out of default glibc's paths. This exposed bootstrap tools build failure as:
+After https://github.com/NixOS/nixpkgs/pull/209054 we started moving
+libstdc++.so out of default glibc's paths. This exposed bootstrap
+tools build failure as:
 
     $ nix build --no-link -f ./pkgs/stdenv/linux/make-bootstrap-tools.nix
     ...
@@ -18,32 +22,39 @@ After https://github.com/NixOS/nixpkgs/pull/209054 we started moving libstdc++.s
     .../bin/bar: error while loading shared libraries: libstdc++.so.6:
        cannot open shared object file: No such file or directory
 
-Note that bootstrap itself did not break. The change only expands handcrafted `-rpath` entries.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that bootstrap itself did not break. The change only expands
+handcrafted `-rpath` entries.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210752
-base-commit: ce4fce7847b0c74ef2b76361479cb40adca59c6c
+ pkgs/stdenv/linux/make-bootstrap-tools.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index c6112766781e..c087d016a2e6 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -272,16 +272,17 @@ in with pkgs; rec {
+       gcc --version
+ 
+     '' + lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
+-      ldlinux=$(echo ${bootstrapTools}/lib/${builtins.baseNameOf binutils.dynamicLinker})
+-      export CPP="cpp -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools}"
+-      export CC="gcc -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
+-      export CXX="g++ -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
++      rtld=$(echo ${bootstrapTools}/lib/${builtins.baseNameOf binutils.dynamicLinker})
++      libc_includes=${bootstrapTools}/include-glibc
+     '' + lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
+-      ldmusl=$(echo ${bootstrapTools}/lib/ld-musl*.so.?)
+-      export CPP="cpp -idirafter ${bootstrapTools}/include-libc -B${bootstrapTools}"
+-      export CC="gcc -idirafter ${bootstrapTools}/include-libc -B${bootstrapTools} -Wl,-dynamic-linker,$ldmusl -Wl,-rpath,${bootstrapTools}/lib"
+-      export CXX="g++ -idirafter ${bootstrapTools}/include-libc -B${bootstrapTools} -Wl,-dynamic-linker,$ldmusl -Wl,-rpath,${bootstrapTools}/lib"
++      rtld=$(echo ${bootstrapTools}/lib/ld-musl*.so.?)
++      libc_includes=${bootstrapTools}/include-libc
+     '' + ''
++      # path to version-specific libraries, like libstdc++.so
++      cxx_libs=$(echo ${bootstrapTools}/lib/gcc/*/*)
++      export CPP="cpp -idirafter $libc_includes -B${bootstrapTools}"
++      export  CC="gcc -idirafter $libc_includes -B${bootstrapTools} -Wl,-dynamic-linker,$rtld -Wl,-rpath,${bootstrapTools}/lib -Wl,-rpath,$cxx_libs"
++      export CXX="g++ -idirafter $libc_includes -B${bootstrapTools} -Wl,-dynamic-linker,$rtld -Wl,-rpath,${bootstrapTools}/lib -Wl,-rpath,$cxx_libs"
+ 
+       echo '#include <stdio.h>' >> foo.c
+       echo '#include <limits.h>' >> foo.c
