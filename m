@@ -1,19 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
-Date: Sat, 14 Jan 2023 00:04:37 +0000
-Message-ID: <210397.r1248673063@nixpkgs.nixlore.dev>
-In-Reply-To: <210397@nixpkgs.nixlore.dev>
-References: <210397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
+Date: Sat, 14 Jan 2023 00:46:59 +0000
+Message-ID: <210324.c1382612195@nixpkgs.nixlore.dev>
+In-Reply-To: <210324@nixpkgs.nixlore.dev>
+References: <210324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210397#pullrequestreview-1248673063
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1382612195
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+I updated this PR with a patch which keeps Zig 0.9.1 but defaults to Zig 0.10.0 on Linux. We needed Zig 0.9.1 anyway to avoid breaking packages such as ncdu.
