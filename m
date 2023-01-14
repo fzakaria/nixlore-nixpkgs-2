@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fluffychat: 1.2.0 -> 1.8.0
-Date: Sat, 14 Jan 2023 01:08:30 +0000
-Message-ID: <210287.c1382619070@nixpkgs.nixlore.dev>
-In-Reply-To: <210287@nixpkgs.nixlore.dev>
-References: <210287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98python-2.7.18.6=E2=80=99_in_cpython?= =?utf-8?q?/2.7/default.nix:341_is_marked_as_insecure,_refusing_to_evaluat?= =?utf-8?q?e.?=
+Date: Sat, 14 Jan 2023 01:40:28 +0000
+Message-ID: <210098.c1382627227@nixpkgs.nixlore.dev>
+In-Reply-To: <210098@nixpkgs.nixlore.dev>
+References: <210098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210287#issuecomment-1382619070
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210098#issuecomment-1382627227
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got a diffoscope comparison of the outputs, the difference is within `.pub-cache/git/cache/`, where a few git repos resides.
+There is a similar issue focusing on the error itself rather than the package marked as insecure: https://github.com/NixOS/nixpkgs/issues/209804
+
+>  "Package ... is marked as insecure" messages could be more actionable
