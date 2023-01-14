@@ -1,33 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
-Date: Sat, 14 Jan 2023 11:58:59 +0000
-Message-ID: <210686.rc1070255996@nixpkgs.nixlore.dev>
-In-Reply-To: <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
-References: <210686@nixpkgs.nixlore.dev> <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
+Date: Sat, 14 Jan 2023 11:59:37 +0000
+Message-ID: <210685.rc1070256033@nixpkgs.nixlore.dev>
+In-Reply-To: <210685.patch.331a96c699c4@nixpkgs.nixlore.dev>
+References: <210685@nixpkgs.nixlore.dev> <210685.patch.331a96c699c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1070255996
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1070256033
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
-> @@ -106,62 +106,36 @@ let
->          };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14743,15 +14743,20 @@ with pkgs;
+> [...]
 >  
->          plugins = mkOption {
-> -          type = types.listOf types.path;
-> -          default = [];
-> +          type = types.attrsOf types.path;
-> +          default = {};
+> -  julia_16-bin = callPackage ../development/compilers/julia/1.6-bin.nix { };
+> -  julia_18-bin = callPackage ../development/compilers/julia/1.8-bin.nix { };
+> +  julia_16-bin =  let julia_16-bin' = callPackage ../development/compilers/julia/1.6-bin.nix { };
+> +                  in callPackage ../development/compilers/julia/with-packages.nix { julia = julia_16-bin'; };
+> +
+> +  julia_18-bin = let julia_18-bin' = callPackage ../development/compilers/julia/1.8-bin.nix { };
+> +                 in callPackage ../development/compilers/julia/with-packages.nix { julia = julia_18-bin'; };
 
-This would break existing configurations. Maybe something like
-```nix
-with types; coercedTo
-  (listOf path)
-  (l: warn "setting this option with a list is deprecated"
-    listToAttrs (map (p: nameValuePair (p.name or throw "${p} does not have a name") p) l))
-  (attrsOf path)
-```
-@roberth any thoughts?
+We should do this in reverse, calling with-packages.nix from within 1.*.nix
