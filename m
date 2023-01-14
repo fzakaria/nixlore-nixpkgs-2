@@ -1,15 +1,15 @@
-From: "ghostbuster91" <ghostbuster91@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvim-treesitter: declarative install of parsers causes errors
-Date: Thu, 12 Jan 2023 19:42:42 +0000
-Message-ID: <189838.c1380918357@nixpkgs.nixlore.dev>
-In-Reply-To: <189838@nixpkgs.nixlore.dev>
-References: <189838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riff: init at 1.0.0
+Date: Sat, 14 Jan 2023 23:32:28 +0000
+Message-ID: <190026.closed.1673739148@nixpkgs.nixlore.dev>
+In-Reply-To: <190026@nixpkgs.nixlore.dev>
+References: <190026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189838#issuecomment-1380918357
-X-GitHub-Login: ghostbuster91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190026
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda Thanks, I appreciate it :)
+Closed without merging.
