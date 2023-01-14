@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 2.3.0 -> 2.4.0
-Date: Sat, 14 Jan 2023 18:20:36 +0000
-Message-ID: <210721.merged.1673720436@nixpkgs.nixlore.dev>
-In-Reply-To: <210721@nixpkgs.nixlore.dev>
-References: <210721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 1.1.0 -> 1.1.1
+Date: Sat, 14 Jan 2023 18:22:17 +0000
+Message-ID: <210699.r1248930451@nixpkgs.nixlore.dev>
+In-Reply-To: <210699@nixpkgs.nixlore.dev>
+References: <210699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210699#pullrequestreview-1248930451
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b838988bafe6a97c5d682c04ec3f7969a005dfa.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
