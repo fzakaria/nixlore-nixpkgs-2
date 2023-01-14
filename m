@@ -1,59 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid-mencia@inserm.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nimPackages.asynctools: init at 2021-07-06
-Date: Sat, 14 Jan 2023 22:45:17 +0000
-Message-ID: <210779.patch.5a79781dc6db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nimlsp: 0.4.1 -> 0.4.3
+Date: Sat, 14 Jan 2023 22:45:18 +0000
+Message-ID: <210779.patch.a11ea1e408f4@nixpkgs.nixlore.dev>
 In-Reply-To: <210779@nixpkgs.nixlore.dev>
 References: <210779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210779/commits/5a79781dc6db305055b2c348e9d47a5fb6b0af5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210779/commits/a11ea1e408f48efe7f4fd6386ed0f481ea0a06f1
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nim-packages/asynctools/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/nim-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/nim-packages/asynctools/default.nix
+ pkgs/development/tools/misc/nimlsp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/nim-packages/asynctools/default.nix b/pkgs/development/nim-packages/asynctools/default.nix
-new file mode 100644
-index 000000000000..54893d00a980
---- /dev/null
-+++ b/pkgs/development/nim-packages/asynctools/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildNimPackage, fetchFromGitHub, astpatternmatching }:
-+
-+buildNimPackage rec {
-+  pname = "asynctools";
-+  version = "unstable-2021-07-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "cheatfate";
-+    repo = "asynctools";
-+    rev = "84ced6d002789567f2396c75800ffd6dff2866f7";
-+    hash = "sha256-mrO+WeSzCBclqC2UNCY+IIv7Gs8EdTDaTeSgXy3TgNM=";
-+  };
-+
-+  meta = with lib; {
-+    description = "Various asynchronous tools for Nim language";
-+    homepage = "https://github.com/cheatfate/asynctools";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
-index ca52d7f52b56..67863c3ac06d 100644
---- a/pkgs/top-level/nim-packages.nix
-+++ b/pkgs/top-level/nim-packages.nix
-@@ -14,6 +14,8 @@ lib.makeScope newScope (self:
-     astpatternmatching =
-       callPackage ../development/nim-packages/astpatternmatching { };
+diff --git a/pkgs/development/tools/misc/nimlsp/default.nix b/pkgs/development/tools/misc/nimlsp/default.nix
+index af4ed6977b19..9c6505b3abd5 100644
+--- a/pkgs/development/tools/misc/nimlsp/default.nix
++++ b/pkgs/development/tools/misc/nimlsp/default.nix
+@@ -2,17 +2,17 @@
  
-+    asynctools = callPackage ../development/nim-packages/asynctools { };
-+
-     base32 = callPackage ../development/nim-packages/base32 { };
+ nimPackages.buildNimPackage rec {
+   pname = "nimlsp";
+-  version = "0.4.1";
++  version = "0.4.4";
+   nimBinOnly = true;
  
-     bumpy = callPackage ../development/nim-packages/bumpy { };
+   src = fetchFromGitHub {
+     owner = "PMunch";
+     repo = "nimlsp";
+     rev = "v${version}";
+-    sha256 = "sha256-LAtUGhYEcOwvZzexQ2y3/HPgOge2EsScCbujJ/hz5Ec=";
++    sha256 = "sha256-Z67iKlL+dnRbxdFt/n/fsUcb2wpZwzPpL/G29jfCaMY=";
+   };
+ 
+-  buildInputs = with nimPackages; [ jsonschema ];
++  buildInputs = with nimPackages; [ jsonschema asynctools ];
+ 
+   nimFlags = [
+     "--threads:on"
