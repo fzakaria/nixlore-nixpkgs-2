@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] terraform-providers.remote: init at 0.0.24
-Date: Sun, 01 Jan 2023 13:47:01 +0000
-Message-ID: <176632.closed.1672580821@nixpkgs.nixlore.dev>
-In-Reply-To: <176632@nixpkgs.nixlore.dev>
-References: <176632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
+Date: Sat, 14 Jan 2023 02:44:34 +0000
+Message-ID: <176828.c1382641487@nixpkgs.nixlore.dev>
+In-Reply-To: <176828@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176632
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1382641487
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@RaitoBezarius Updated the release notes doc and squashed the hanging merge commit
