@@ -1,45 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mtdev: add FreeBSD support
-Date: Sat, 14 Jan 2023 21:21:25 +0000
-Message-ID: <210764.patch.b994008cbf32@nixpkgs.nixlore.dev>
-In-Reply-To: <210764@nixpkgs.nixlore.dev>
-References: <210764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chia-dev-tools: init at 1.1.4
+Date: Sat, 14 Jan 2023 21:21:26 +0000
+Message-ID: <210765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210764/commits/b994008cbf32c291d5ae77768ed8e3c7deabb25f
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210765
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mtdev/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/mtdev/default.nix b/pkgs/development/libraries/mtdev/default.nix
-index 88de170ad606..9e6a45e2975a 100644
---- a/pkgs/development/libraries/mtdev/default.nix
-+++ b/pkgs/development/libraries/mtdev/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, evdev-proto }:
- 
- stdenv.mkDerivation rec {
-   pname = "mtdev";
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1q700h9dqcm3zl6c3gj0qxxjcx6ibw2c51wjijydhwdcm26v5mqm";
-   };
- 
-+  buildInputs = lib.optional stdenv.hostPlatform.isFreeBSD evdev-proto;
-+
-   meta = with lib; {
-     homepage = "https://bitmath.org/code/mtdev/";
-     description = "Multitouch Protocol Translation Library";
-@@ -20,6 +22,6 @@ stdenv.mkDerivation rec {
-       See the kernel documentation for further details.
-     '';
-     license = licenses.mit;
--    platforms = platforms.linux;
-+    platforms = with platforms; freebsd ++ linux;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210765
+base-commit: a21493d40d8e121bd3053e445e8c8e44ab66887f
