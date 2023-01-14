@@ -1,41 +1,89 @@
-From: "rodrgz" <rodrgz@users.noreply.github.com>
+From: "Erik Rodriguez" <erik@rodgz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: 0.9.16 -> 0.9.17
-Date: Sat, 14 Jan 2023 01:09:53 +0000
-Message-ID: <210600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.9.16 -> 0.9.17
+Date: Sat, 14 Jan 2023 01:09:54 +0000
+Message-ID: <210600.patch.60d89a0fc218@nixpkgs.nixlore.dev>
+In-Reply-To: <210600@nixpkgs.nixlore.dev>
+References: <210600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210600/commits/60d89a0fc218cdb3428be53c2d8ba3c63dc6881c
 X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 update waybar and add mprisSupport
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210600
-base-commit: 1306ce259551ca591773da71bf25d0c93633dd6c
+ pkgs/applications/misc/waybar/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 1bd63b77b139..64c9c13d8c28 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -20,6 +20,7 @@
+ , inputSupport    ? true,  libinput
+ , jackSupport     ? true,  libjack2
+ , mpdSupport      ? true,  libmpdclient
++, mprisSupport    ? stdenv.isLinux, playerctl ? false
+ , nlSupport       ? true,  libnl
+ , pulseSupport    ? true,  libpulseaudio
+ , rfkillSupport   ? true
+@@ -30,18 +31,18 @@
+ , udevSupport     ? true,  udev
+ , upowerSupport   ? true,  upower
+ , wireplumberSupport ? true, wireplumber
+-, withMediaPlayer ? false, glib, gobject-introspection, python3, playerctl
++, withMediaPlayer ? mprisSupport && false, glib, gobject-introspection, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "waybar";
+-  version = "0.9.16";
++  version = "0.9.17";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexays";
+     repo = "Waybar";
+     rev = version;
+-    sha256 = "sha256-hcU0ijWIN7TtIPkURVmAh0kanQWkBUa22nubj7rSfBs=";
++    hash = "sha256-sdNenmzI/yvN9w4Z83ojDJi+2QBx2hxhJQCFkc5kCZw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+     playerctl
+     python3.pkgs.pygobject3
+   ];
++
+   strictDeps = false;
+ 
+   buildInputs = with lib;
+@@ -62,6 +64,7 @@ stdenv.mkDerivation rec {
+     ++ optional  inputSupport  libinput
+     ++ optional  jackSupport   libjack2
+     ++ optional  mpdSupport    libmpdclient
++    ++ optional  mprisSupport  playerctl
+     ++ optional  nlSupport     libnl
+     ++ optional  pulseSupport  libpulseaudio
+     ++ optional  sndioSupport  sndio
+@@ -83,6 +86,7 @@ stdenv.mkDerivation rec {
+       libnl = nlSupport;
+       libudev = udevSupport;
+       mpd = mpdSupport;
++      mpris = mprisSupport;
+       pulseaudio = pulseSupport;
+       rfkill = rfkillSupport;
+       sndio = sndioSupport;
+@@ -104,9 +108,10 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   meta = with lib; {
++    changelog = "https://github.com/alexays/waybar/releases/tag/${version}";
+     description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault ];
++    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault rodrgz ];
+     platforms = platforms.unix;
+     homepage = "https://github.com/alexays/waybar";
+   };
