@@ -1,15 +1,23 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripasso-cursive: 0.5.2 -> 0.6.2
-Date: Sat, 14 Jan 2023 19:44:03 +0000
-Message-ID: <210750.c1382898928@nixpkgs.nixlore.dev>
-In-Reply-To: <210750@nixpkgs.nixlore.dev>
-References: <210750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xivlauncher: 1.0.2 -> 1.0.3
+Date: Sat, 14 Jan 2023 19:44:43 +0000
+Message-ID: <210737.rc1070397740@nixpkgs.nixlore.dev>
+In-Reply-To: <210737.rc1070390970@nixpkgs.nixlore.dev>
+References: <210737@nixpkgs.nixlore.dev> <210737.rc1070390970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210750#issuecomment-1382898928
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#discussion_r1070397740
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ripasso-cursive
+> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+> @@ -13,7 +13,7 @@ in
+>        owner = "goatcorp";
+>        repo = "XIVLauncher.Core";
+>        inherit rev;
+> -      sha256 = "DlSMxIbgzL5cy+A5nm7ZaA2A0TdINtq2GHW27uxORKI=";
+> +      sha256 = "aQVfW6Ef8X6L6hBEOCY/Py5tEyorXqtOO3v70mD7efA=";
+
+Was just keeping consistent with the previous file. updated!
