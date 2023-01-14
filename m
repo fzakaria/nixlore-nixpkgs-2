@@ -1,22 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Sat, 14 Jan 2023 00:42:52 +0000
-Message-ID: <206907.c1382610798@nixpkgs.nixlore.dev>
-In-Reply-To: <206907@nixpkgs.nixlore.dev>
-References: <206907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.25-14358-a00f9e421 -> 0.0.26-14568-1852b370d
+Date: Sat, 14 Jan 2023 05:13:26 +0000
+Message-ID: <206937.r1248727348@nixpkgs.nixlore.dev>
+In-Reply-To: <206937@nixpkgs.nixlore.dev>
+References: <206937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#issuecomment-1382610798
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206937#pullrequestreview-1248727348
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Status:
+Approved.
 
-Currently about ~1,000 breakages total on x86_64-linux, pushed some extra patches for packages and will keep at it for a bit while but this is almost ready for review.
-
-The 2 biggest issues:
-
-- vte no longer compiles with clang (which would require https://github.com/NixOS/nixpkgs/pull/207135 to push aarch64-linux forward)
-- xorg-server 1.20 doesn't compile with gcc12 and xorg-server 1.21 has some reported segfaults on NixOS (haven't experienced those through all this time using gcc12 by default)
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
