@@ -1,15 +1,23 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: don't start Plymouth on config switch
-Date: Sat, 14 Jan 2023 04:38:24 +0000
-Message-ID: <199784.c1382659507@nixpkgs.nixlore.dev>
-In-Reply-To: <199784@nixpkgs.nixlore.dev>
-References: <199784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imgproxy: 3.9.0 -> 3.13.0
+Date: Sat, 14 Jan 2023 11:45:52 +0000
+Message-ID: <199734.r1248756706@nixpkgs.nixlore.dev>
+In-Reply-To: <199734@nixpkgs.nixlore.dev>
+References: <199734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199784#issuecomment-1382659507
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199734#pullrequestreview-1248756706
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Is anything else needed for this to be merged?
+Approved.
+
+Result of `nixpkgs-review pr 199734` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- imgproxy
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
