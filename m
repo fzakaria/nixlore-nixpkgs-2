@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support/cc-wrapper:_pass_in_non-existent_?= =?utf-8?q?--sysroot=3D_to_untangle=E2=80=A6?=
-Date: Sat, 14 Jan 2023 08:18:56 +0000
-Message-ID: <210004.merged.1673684336@nixpkgs.nixlore.dev>
-In-Reply-To: <210004@nixpkgs.nixlore.dev>
-References: <210004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] media-downloader: 2.7.0 -> 2.8.0
+Date: Sat, 14 Jan 2023 09:36:33 +0000
+Message-ID: <209721.merged.1673688993@nixpkgs.nixlore.dev>
+In-Reply-To: <209721@nixpkgs.nixlore.dev>
+References: <209721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210004
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209721
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 67a3a14f240c8f2a0175b4af7f905acd57987716.
+Merged into master as b4b396098c966ff5405149946930e96fa3a26c00.
