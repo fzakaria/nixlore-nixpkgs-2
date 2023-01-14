@@ -1,8 +1,8 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
-Date: Sat, 14 Jan 2023 14:03:40 +0000
-Message-ID: <210452.closed.1673705020@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 14:03:47 +0000
+Message-ID: <210452.reopened.1673705027@nixpkgs.nixlore.dev>
 In-Reply-To: <210452@nixpkgs.nixlore.dev>
 References: <210452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
