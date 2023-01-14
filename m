@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 16.29.0 -> 16.30.0, 18.15.0 -> 18.16.0, 19.7.0 -> 19.8.0, 20.0.0 -> 20.1.0
-Date: Sat, 14 Jan 2023 14:15:30 +0000
-Message-ID: <210690.c1382751241@nixpkgs.nixlore.dev>
-In-Reply-To: <210690@nixpkgs.nixlore.dev>
-References: <210690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.tololib: 0.1.0b3 -> 0.1.0b4
+Date: Sat, 14 Jan 2023 14:16:36 +0000
+Message-ID: <210707.c1382751447@nixpkgs.nixlore.dev>
+In-Reply-To: <210707@nixpkgs.nixlore.dev>
+References: <210707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210690#issuecomment-1382751241
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210707#issuecomment-1382751447
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused about the removal of the pjsip patches as the derivation suggests it's still pjsip 2.12.1-based.
+Result of `nixpkgs-review pr 210707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(on top of that it reminds me that not even pjsip 0.13.0 is safe these days #209500)
+  3 packages built:
+
+- home-assistant-component-tests.tolo
+- python310Packages.tololib
+- python39Packages.tololib
