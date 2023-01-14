@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devbox: 0.2.0 -> 0.2.2
-Date: Sat, 14 Jan 2023 17:36:36 +0000
-Message-ID: <210735.c1382866308@nixpkgs.nixlore.dev>
-In-Reply-To: <210735@nixpkgs.nixlore.dev>
-References: <210735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2022-10-19 -> 2023-02-26
+Date: Sat, 14 Jan 2023 17:39:47 +0000
+Message-ID: <210734.rc1070356505@nixpkgs.nixlore.dev>
+In-Reply-To: <210734.patch.b4ff692b80a0@nixpkgs.nixlore.dev>
+References: <210734@nixpkgs.nixlore.dev> <210734.patch.b4ff692b80a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210735#issuecomment-1382866308
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210734#discussion_r1070356505
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+> @@ -6,29 +6,33 @@
+> [...]
+>  let
+> -  validTweaks = [ "solid" "compact" "black" "primary" ];
+> -  unknownTweaks = lib.subtractLists validTweaks tweaks;
+> +  pname = "orchis-theme";
+> +
+> +  validTweaks = [ "solid" "compact" "black" "primary" "macos" "submenu" "nord" "dracula" ];
+> +
+> +  nordOrBlack = with builtins; lib.assertMsg (!(elem "nord" tweaks) || !(elem "dracula" tweaks)) ''
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1703
+This should probably  be `nordOrDracula`? Furthermore, this might be a bit misleading because the logical operation is an exclusive or (xor).
