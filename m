@@ -1,41 +1,55 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "Tom" <twitchyliquid64@ciphersink.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mindustry:_140.4_=E2=86=92_141.2?=
-Date: Sat, 14 Jan 2023 04:20:58 +0000
-Message-ID: <210628@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mindustry:_140.4_=E2=86=92_141.2?=
+Date: Sat, 14 Jan 2023 04:20:59 +0000
+Message-ID: <210628.patch.3fb55f326825@nixpkgs.nixlore.dev>
+In-Reply-To: <210628@nixpkgs.nixlore.dev>
+References: <210628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210628/commits/3fb55f32682552197b48a230997f62fdd2588fa5
 X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bumped to latest stable. Can confirm it works, played a nice game on the Plague gamemode lol
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210628
-base-commit: b297a88a9fd173acc38c4dce60159e640c0763ea
+ pkgs/games/mindustry/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index 2a3177fdb9db..8e3f410632ba 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -32,20 +32,20 @@
+ 
+ let
+   pname = "mindustry";
+-  version = "140.4";
++  version = "141.2";
+   buildVersion = makeBuildVersion version;
+ 
+   Mindustry = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Mindustry";
+     rev = "v${version}";
+-    sha256 = "0lfDISvC5dOd76BuPPniPf+8hXWQ/wtreNHN75k2jVA=";
++    sha256 = "sha256-7olnyjkcT8OwokipDnLFW3rMOPljF6HvsU249SDvA3U=";
+   };
+   Arc = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Arc";
+     rev = "v${version}";
+-    sha256 = "lZ3ACijauUC9jVRq9I/QwX9ozFF/dw+ArEMND+RMItM=";
++    sha256 = "sha256-JYM2/dkrLFZz+oqOs8e+iTRG5Vv4oUcmpAavRQ7NMMM=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
+@@ -125,7 +125,7 @@ let
+     '';
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "FbLd3kk/awFz91o8pZcwJTFozwJ7R+RlDOsMRaala5Q=";
++    outputHash = "sha256-Eb+LyO1d2XwhAp9awgMlxs7dfZav0ja9kH7PaUJQOCo=";
+   };
+ 
+ in
