@@ -1,89 +1,29 @@
-From: "Erik Rodriguez" <erik@rodgz.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.9.16 -> 0.9.17
-Date: Sat, 14 Jan 2023 01:09:54 +0000
-Message-ID: <210600.patch.60d89a0fc218@nixpkgs.nixlore.dev>
-In-Reply-To: <210600@nixpkgs.nixlore.dev>
-References: <210600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-runner-docker: 1.8.2 -> 1.8.3
+Date: Sat, 14 Jan 2023 01:20:44 +0000
+Message-ID: <210599.c1382622294@nixpkgs.nixlore.dev>
+In-Reply-To: <210599@nixpkgs.nixlore.dev>
+References: <210599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210600/commits/60d89a0fc218cdb3428be53c2d8ba3c63dc6881c
-X-GitHub-Login: rodrgz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210599#issuecomment-1382622294
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update waybar and add mprisSupport
----
- pkgs/applications/misc/waybar/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+v1.8.2 and v1.8.3 are literally the same binary:
+```
+❯ sha256sum /nix/store/cvvn8lmrrsg5w3089zq9c9hk5rv6wck6-drone-runner-docker-1.8.2/bin/drone-runner-docker
+c8f944c7bec5ea689b11f9eae986067dbe8def3a4e443312f9abc05fd49912e7  /nix/store/cvvn8lmrrsg5w3089zq9c9hk5rv6wck6-drone-runner-docker-1.8.2/bin/drone-runner-docker
+❯ sha256sum /nix/store/5zp3dns6afngv0qar4l4gncmsf4dg9sv-drone-runner-docker-1.8.3/bin/drone-runner-docker
+c8f944c7bec5ea689b11f9eae986067dbe8def3a4e443312f9abc05fd49912e7  /nix/store/5zp3dns6afngv0qar4l4gncmsf4dg9sv-drone-runner-docker-1.8.3/bin/drone-runner-docker
+```
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 1bd63b77b139..64c9c13d8c28 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -20,6 +20,7 @@
- , inputSupport    ? true,  libinput
- , jackSupport     ? true,  libjack2
- , mpdSupport      ? true,  libmpdclient
-+, mprisSupport    ? stdenv.isLinux, playerctl ? false
- , nlSupport       ? true,  libnl
- , pulseSupport    ? true,  libpulseaudio
- , rfkillSupport   ? true
-@@ -30,18 +31,18 @@
- , udevSupport     ? true,  udev
- , upowerSupport   ? true,  upower
- , wireplumberSupport ? true, wireplumber
--, withMediaPlayer ? false, glib, gobject-introspection, python3, playerctl
-+, withMediaPlayer ? mprisSupport && false, glib, gobject-introspection, python3
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "waybar";
--  version = "0.9.16";
-+  version = "0.9.17";
- 
-   src = fetchFromGitHub {
-     owner = "Alexays";
-     repo = "Waybar";
-     rev = version;
--    sha256 = "sha256-hcU0ijWIN7TtIPkURVmAh0kanQWkBUa22nubj7rSfBs=";
-+    hash = "sha256-sdNenmzI/yvN9w4Z83ojDJi+2QBx2hxhJQCFkc5kCZw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
-     playerctl
-     python3.pkgs.pygobject3
-   ];
-+
-   strictDeps = false;
- 
-   buildInputs = with lib;
-@@ -62,6 +64,7 @@ stdenv.mkDerivation rec {
-     ++ optional  inputSupport  libinput
-     ++ optional  jackSupport   libjack2
-     ++ optional  mpdSupport    libmpdclient
-+    ++ optional  mprisSupport  playerctl
-     ++ optional  nlSupport     libnl
-     ++ optional  pulseSupport  libpulseaudio
-     ++ optional  sndioSupport  sndio
-@@ -83,6 +86,7 @@ stdenv.mkDerivation rec {
-       libnl = nlSupport;
-       libudev = udevSupport;
-       mpd = mpdSupport;
-+      mpris = mprisSupport;
-       pulseaudio = pulseSupport;
-       rfkill = rfkillSupport;
-       sndio = sndioSupport;
-@@ -104,9 +108,10 @@ stdenv.mkDerivation rec {
-     '';
- 
-   meta = with lib; {
-+    changelog = "https://github.com/alexays/waybar/releases/tag/${version}";
-     description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
-     license = licenses.mit;
--    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault ];
-+    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault rodrgz ];
-     platforms = platforms.unix;
-     homepage = "https://github.com/alexays/waybar";
-   };
+Diff is https://github.com/drone-runners/drone-runner-docker/compare/v1.8.2...v1.8.3
+
+They changed the Dockerfile and their CI/CD a bit, but nothing of interest nor that would require a change in nixpkgs.
+Safe to merge.
+
+The 22.11 backport for the previous version in #207889 is still open/unmerged.
+Guess this replaces it :)
