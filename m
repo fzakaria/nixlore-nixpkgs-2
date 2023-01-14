@@ -1,19 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Allow local builds when --target-host is used again
-Date: Sat, 14 Jan 2023 13:32:52 +0000
-Message-ID: <210382.r1248774837@nixpkgs.nixlore.dev>
-In-Reply-To: <210382@nixpkgs.nixlore.dev>
-References: <210382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] graphicsmagick: 1.3.38 -> 1.3.39
+Date: Sat, 14 Jan 2023 13:54:14 +0000
+Message-ID: <210432.merged.1673704454@nixpkgs.nixlore.dev>
+In-Reply-To: <210432@nixpkgs.nixlore.dev>
+References: <210432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210382#pullrequestreview-1248774837
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210432
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yes! Thank you! This fixes the problems I reported in https://github.com/NixOS/nixpkgs/pull/148921#issuecomment-1380667128 .
-
-Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>
+Merged into release-22.11 as a83ed85c14fcf242653df6f4b0974b7e1c73c6c6.
