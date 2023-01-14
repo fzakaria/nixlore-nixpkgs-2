@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hvm: 0.1.89 -> 1.0.0
-Date: Sat, 14 Jan 2023 23:28:49 +0000
-Message-ID: <210587.merged.1673738929@nixpkgs.nixlore.dev>
-In-Reply-To: <210587@nixpkgs.nixlore.dev>
-References: <210587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.9.16 -> 0.9.17
+Date: Sat, 14 Jan 2023 23:36:07 +0000
+Message-ID: <210600.merged.1673739367@nixpkgs.nixlore.dev>
+In-Reply-To: <210600@nixpkgs.nixlore.dev>
+References: <210600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210587
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210600
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e47b50d856a165f93fb83f4d360e4ff5407651b.
+Merged into master as 7887c2405e66d621ad3fb58ba417a2b257e6bb6d.
