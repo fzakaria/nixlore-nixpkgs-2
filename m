@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
-Date: Sat, 14 Jan 2023 12:38:42 +0000
-Message-ID: <210686.rc1070259834@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 12:41:21 +0000
+Message-ID: <210686.rc1070260102@nixpkgs.nixlore.dev>
 In-Reply-To: <210686.rc1070255996@nixpkgs.nixlore.dev>
 References: <210686@nixpkgs.nixlore.dev> <210686.rc1070255996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1070259834
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1070260102
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +          type = types.attrsOf types.path;
 > +          default = {};
 
-If a third party provides wordpress modules, they'd have to pick a NixOS version to support, which is not great.
-`coercedTo` sounds good, especially with the warning. That way the list support can be removed after some time - no perpetuity.
+to be clear, when I say "third party", I mean the the collection of "unofficial wordpress plugins" that we [recte I] maintain: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/wordpress/packages/thirdparty.nix
+
+EDIT: but if we want do this as a slowly breaking change, introduce the new syntax in `23.05`, and deprecate the old one in `23.11`, that seems reasonable.
