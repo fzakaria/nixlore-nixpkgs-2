@@ -1,23 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xivlauncher: 1.0.2 -> 1.0.3
-Date: Sat, 14 Jan 2023 19:44:43 +0000
-Message-ID: <210737.rc1070397740@nixpkgs.nixlore.dev>
-In-Reply-To: <210737.rc1070390970@nixpkgs.nixlore.dev>
-References: <210737@nixpkgs.nixlore.dev> <210737.rc1070390970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.omake_rc1: remove
+Date: Sat, 14 Jan 2023 19:53:07 +0000
+Message-ID: <210740.merged.1673725987@nixpkgs.nixlore.dev>
+In-Reply-To: <210740@nixpkgs.nixlore.dev>
+References: <210740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#discussion_r1070397740
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210740
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
-> @@ -13,7 +13,7 @@ in
->        owner = "goatcorp";
->        repo = "XIVLauncher.Core";
->        inherit rev;
-> -      sha256 = "DlSMxIbgzL5cy+A5nm7ZaA2A0TdINtq2GHW27uxORKI=";
-> +      sha256 = "aQVfW6Ef8X6L6hBEOCY/Py5tEyorXqtOO3v70mD7efA=";
-
-Was just keeping consistent with the previous file. updated!
+Merged into master as 145b75a0c6ec378095d4917f99639455931d6262.
