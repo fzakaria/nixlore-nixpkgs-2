@@ -1,27 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Sat, 14 Jan 2023 12:01:13 +0000
-Message-ID: <210685.rc1070256214@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 12:02:15 +0000
+Message-ID: <210685.rc1070256311@nixpkgs.nixlore.dev>
 In-Reply-To: <210685.patch.331a96c699c4@nixpkgs.nixlore.dev>
 References: <210685@nixpkgs.nixlore.dev> <210685.patch.331a96c699c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1070256214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1070256311
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14743,15 +14743,20 @@ with pkgs;
+> diff --git a/pkgs/top-level/julia-packages.nix b/pkgs/top-level/julia-packages.nix
+> @@ -0,0 +1,60 @@
 > [...]
->    julia_18 = callPackage ../development/compilers/julia/1.8.nix { };
->  
->    julia-lts-bin = julia_16-bin;
->    julia-stable-bin = julia_18-bin;
->    julia-bin = julia-stable-bin;
->  
-> +  julia2nix = callPackage ../development/julia-modules/julia2nix.nix { julia = julia-bin; };
-> +
+> +    # ALL required Julia packages needed for the ones specified to run.
+> +    computeRequiredJuliaPackages = with lib; packages:
+> +      let
+> +        hasJuliaPackage = drv: drv ? isJuliaPackage;
+> +        dependencies = packages':
+> +          unique (flatten (catAttrs "requiredJuliaPackages" packages')
+> +                  ++ (foldr (p: a: a ++ (dependencies p.requiredJuliaPackages)) [] (filter hasJuliaPackage  packages')));
+> +      in unique packages ++ (dependencies packages);
 
-The one build from source is equally usable as the binary one, AFAIK. And generally we should prefer source builds.
+This function of this is oddly identical to `propagatedBuildInputs`, maybe we really should copy what python is doing now.
