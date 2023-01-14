@@ -1,42 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
-Date: Sat, 14 Jan 2023 19:52:07 +0000
-Message-ID: <209063.c1382901316@nixpkgs.nixlore.dev>
-In-Reply-To: <209063@nixpkgs.nixlore.dev>
-References: <209063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
+Date: Sat, 14 Jan 2023 19:58:21 +0000
+Message-ID: <209099.rc1070400565@nixpkgs.nixlore.dev>
+In-Reply-To: <209099.rc1069177623@nixpkgs.nixlore.dev>
+References: <209099@nixpkgs.nixlore.dev> <209099.rc1069177623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#issuecomment-1382901316
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1070400565
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No functional change. No need to retest.
+> diff --git a/lib/path/tests/prop.nix b/lib/path/tests/prop.nix
+> @@ -57,4 +67,33 @@ let
+> [...]
+> +
+> +  # Check the properties for all lists of strings
+> +  subpathJoinCheckAll =
+> +    assert all subpathJoinCheck lists;
+> +    null;
+> +
+> +in builtins.seq subpathJoinCheckAll
+> +  (genAttrs strings normaliseAndCheck)
 
-Rebased against current `staging`. This left us with a single `gcc` stage addition change (if we ignore https://github.com/NixOS/nixpkgs/pull/210741)
+It would be nice not to have the generation logic in Nix expressions, to decouple the Nix tests from the test runner. However, we also use this pattern for invoking external commands that we model in Nix, such as `realpath`, so we can't easily get away from all coupling between framework and tests.
 
-While at it added missing minor rename:
-
-```diff
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -415,7 +415,7 @@ in
-       gcc-unwrapped =
-         let makeStaticLibrariesAndMark = pkg:
-               lib.makeOverridable (pkg.override { stdenv = self.makeStaticLibraries self.stdenv; })
--                .overrideAttrs (a: { pname = "${a.pname}-stage3"; });
-+                .overrideAttrs (a: { pname = "${a.pname}-stage4"; });
-         in super.gcc-unwrapped.override {
-         # Link GCC statically against GMP etc.  This makes sense because
-         # these builds of the libraries are only used by GCC, so it
-@@ -466,7 +466,7 @@ in
-       # force gmp to rebuild so we have the option of dynamically linking
-       # libgmp without creating a reference path from:
-       #   stage5.gcc -> stage4.coreutils -> stage3.glibc -> bootstrap
--      gmp = lib.makeOverridable (super.gmp.override { stdenv = self.stdenv; }).overrideAttrs (a: { pname = "${a.pname}-stage4"; });
-+      gmp = lib.makeOverridable (super.gmp.override { stdenv = self.stdenv; }).overrideAttrs (a: { pname = "${a.pname}-stage5"; });
-
-       # To allow users' overrides inhibit dependencies too heavy for
-       # bootstrap, like guile: https://github.com/NixOS/nixpkgs/issues/181188
-```
+I do think it's worth exploring for the sake of writing Nix-only tests in a consistent style where all domain-specific testing logic is in the same language.
+Instead of generating examples or a large chunk of randomness ahead of time, we could easily create a pseudorandom number generator by invoking `builtins.hashString "sha256"` repeatedly on a state variable, starting from a small seed that's generated outside of Nix. This achieves the goal without ever running out of randomness, and therefore without any coupling with the non-Nix world. The state variable can be handled by a simplified Nix equivalent of the [quickcheck `Gen`](https://hackage.haskell.org/package/QuickCheck-2.14.2/docs/Test-QuickCheck-Gen.html) library. Instead of applicative we could have a single function that takes an attrset of "gens" and a function matching those attr names, etc.
