@@ -1,25 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextflow: 22.04.5 -> 22.10.4
-Date: Sat, 14 Jan 2023 02:06:45 +0000
-Message-ID: <195835.c1382634051@nixpkgs.nixlore.dev>
-In-Reply-To: <195835@nixpkgs.nixlore.dev>
-References: <195835@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia-X11 build fails on 22.05 with kernel 6.0
+Date: Sat, 14 Jan 2023 08:41:49 +0000
+Message-ID: <195654.c1382693000@nixpkgs.nixlore.dev>
+In-Reply-To: <195654@nixpkgs.nixlore.dev>
+References: <195654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195835#issuecomment-1382634051
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195654#issuecomment-1382693000
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I added the github user names of those who wanted to be maintainers, but don't we need to also add our information to the `maintainer-list.nix` file? 
+I suppose we close this, as support of 22.05 ended with year 2022.
 
-Yes, that's why the metadata check fails.
-
-> Should that be part of this commit?
-
-Separate commit please.
-
-> Also I had to change the java dependency from jre to openjdk17 because jre is now version 19 which nextflow doesn't like. Is there a better way to do this?
-
-That's how you do it.
+BTW, I think you'll often get breakages when combining the nvidia drivers with `linuxPackages_latest`.  The upstream just doesn't fix compatibility so fast.
