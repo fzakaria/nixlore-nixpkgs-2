@@ -1,19 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 22.05.0 -> 22.12.0
-Date: Sat, 14 Jan 2023 19:12:33 +0000
-Message-ID: <210361.r1248962512@nixpkgs.nixlore.dev>
-In-Reply-To: <210361@nixpkgs.nixlore.dev>
-References: <210361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Qt5 spring cleaning
+Date: Sat, 14 Jan 2023 19:51:02 +0000
+Message-ID: <210062.c1382901129@nixpkgs.nixlore.dev>
+In-Reply-To: <210062@nixpkgs.nixlore.dev>
+References: <210062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210361#pullrequestreview-1248962512
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210062#issuecomment-1382901129
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now. Thanks again for your efforts!
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+Does this mean we should be building qt programs with SDK 11 from here on?
