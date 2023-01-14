@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcci-driver: patch to support linux 6.1
-Date: Sat, 14 Jan 2023 17:03:48 +0000
-Message-ID: <208775.merged.1673715828@nixpkgs.nixlore.dev>
-In-Reply-To: <208775@nixpkgs.nixlore.dev>
-References: <208775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] fmt: fmt_7 -> fmt_9
+Date: Sat, 14 Jan 2023 18:06:25 +0000
+Message-ID: <208834.c1382874183@nixpkgs.nixlore.dev>
+In-Reply-To: <208834@nixpkgs.nixlore.dev>
+References: <208834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208775
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208834#issuecomment-1382874183
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1353a4a4561c2cd0842428352b8d4fd0974358b2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/798
