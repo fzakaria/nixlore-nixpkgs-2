@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 1.1.0 -> 1.1.1
-Date: Sat, 14 Jan 2023 18:22:18 +0000
-Message-ID: <210699.merged.1673720538@nixpkgs.nixlore.dev>
-In-Reply-To: <210699@nixpkgs.nixlore.dev>
-References: <210699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchis-theme: 2022-10-19 -> 2023-02-26
+Date: Sat, 14 Jan 2023 18:22:19 +0000
+Message-ID: <210734.rc1070368595@nixpkgs.nixlore.dev>
+In-Reply-To: <210734.rc1070356505@nixpkgs.nixlore.dev>
+References: <210734@nixpkgs.nixlore.dev> <210734.rc1070356505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210699
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210734#discussion_r1070368595
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65bb8acddd6dfa9fc5f43f44ba7d0b0c1d081884.
+> diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+> @@ -6,29 +6,33 @@
+> [...]
+>  let
+> -  validTweaks = [ "solid" "compact" "black" "primary" ];
+> -  unknownTweaks = lib.subtractLists validTweaks tweaks;
+> +  pname = "orchis-theme";
+> +
+> +  validTweaks = [ "solid" "compact" "black" "primary" "macos" "submenu" "nord" "dracula" ];
+> +
+> +  nordOrBlack = with builtins; lib.assertMsg (!(elem "nord" tweaks) || !(elem "dracula" tweaks)) ''
+
+Yeah, another typo of mine. Also, what do you suggest I do about the xor?
