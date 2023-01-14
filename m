@@ -1,25 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: avoid texinfo dependency during bootstrap
-Date: Sat, 14 Jan 2023 03:30:26 +0000
-Message-ID: <210132.rc1070208754@nixpkgs.nixlore.dev>
-In-Reply-To: <210132.patch.1d5a8a5e43e5@nixpkgs.nixlore.dev>
-References: <210132@nixpkgs.nixlore.dev> <210132.patch.1d5a8a5e43e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fluffychat: 1.2.0 -> 1.8.0
+Date: Sat, 14 Jan 2023 03:32:25 +0000
+Message-ID: <210287.r1248719253@nixpkgs.nixlore.dev>
+In-Reply-To: <210287@nixpkgs.nixlore.dev>
+References: <210287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210132#discussion_r1070208754
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210287#pullrequestreview-1248719253
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-> @@ -144,6 +145,20 @@ stdenv.mkDerivation {
->      for i in binutils/Makefile.in gas/Makefile.in ld/Makefile.in gold/Makefile.in; do
->          sed -i "$i" -e 's|ln |ln -s |'
->      done
-> +
-> +    # autoreconfHook is not included for all targets.
-> +    # Call it here explicitly as well.
-> +    ${finalAttrs.postAutoreconf}
+Approved.
 
-:heavy_check_mark: it should be okay to run the touch commands twice
+LGTM
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
