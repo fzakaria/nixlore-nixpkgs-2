@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: don't run gitea-dump on activation
-Date: Sat, 14 Jan 2023 17:52:47 +0000
-Message-ID: <209495.c1382870437@nixpkgs.nixlore.dev>
-In-Reply-To: <209495@nixpkgs.nixlore.dev>
-References: <209495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-markdown-preview: init at 1.4.0
+Date: Sat, 14 Jan 2023 17:52:48 +0000
+Message-ID: <209542.c1382870440@nixpkgs.nixlore.dev>
+In-Reply-To: <209542@nixpkgs.nixlore.dev>
+References: <209542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209495#issuecomment-1382870437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209542#issuecomment-1382870440
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
