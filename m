@@ -1,41 +1,66 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orchis-theme: 2022-10-19 -> 2023-02-26
-Date: Sat, 14 Jan 2023 17:25:45 +0000
-Message-ID: <210734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orchis-theme: 2022-10-19 -> 2023-02-26
+Date: Sat, 14 Jan 2023 17:25:46 +0000
+Message-ID: <210734.patch.b4ff692b80a0@nixpkgs.nixlore.dev>
+In-Reply-To: <210734@nixpkgs.nixlore.dev>
+References: <210734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210734/commits/b4ff692b80a031fb0c9715208a4aca4398430fd9
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump version, add tweaks, simplify assert.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210734
-base-commit: 7f5639fa3b68054ca0b062866dc62b22c3f11505
+ pkgs/data/themes/orchis-theme/default.nix | 24 +++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+index 840072295aa7..bb196b26fb57 100644
+--- a/pkgs/data/themes/orchis-theme/default.nix
++++ b/pkgs/data/themes/orchis-theme/default.nix
+@@ -6,29 +6,33 @@
+ , gtk-engine-murrine
+ , sassc
+ , border-radius ? null # Suggested: 2 < value < 16
+-, tweaks ? [ ] # can be "solid" "compact" "black" "primary"
++, tweaks ? [ ] # can be "solid" "compact" "black" "primary" "macos" "submenu" "nord|dracula"
+ , withWallpapers ? false
+ }:
+ 
+ let
+-  validTweaks = [ "solid" "compact" "black" "primary" ];
+-  unknownTweaks = lib.subtractLists validTweaks tweaks;
++  pname = "orchis-theme";
++
++  validTweaks = [ "solid" "compact" "black" "primary" "macos" "submenu" "nord" "dracula" ];
++
++  nordXorDracula = with builtins; lib.assertMsg (!(elem "nord" tweaks) || !(elem "dracula" tweaks)) ''
++    ${pname}: dracula and nord cannot be mixed. Tweaks ${toString tweaks}
++  '';
+ in
+-assert lib.assertMsg (unknownTweaks == [ ]) ''
+-  You entered wrong tweaks: ${toString unknownTweaks}
+-  Valid tweaks are: ${toString validTweaks}
+-'';
++
++assert nordXorDracula;
++lib.checkListOfEnum "${pname}: theme tweaks" validTweaks tweaks
+ 
+ stdenvNoCC.mkDerivation
+ rec {
+-  pname = "orchis-theme";
+-  version = "2022-10-19";
++  inherit pname;
++  version = "2023-02-26";
+ 
+   src = fetchFromGitHub {
+     repo = "Orchis-theme";
+     owner = "vinceliuice";
+     rev = version;
+-    sha256 = "sha256-1lJUrWkb8IoUyCMn8J4Lwvs/pWsibrY0pSXrepuQcug=";
++    sha256 = "sha256-Qk5MK8S8rIcwO7Kmze6eAl5qcwnrGsiWbn0WNIPjRnA=";
+   };
+ 
+   nativeBuildInputs = [ gtk3 sassc ];
