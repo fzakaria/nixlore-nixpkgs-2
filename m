@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glitter: fix missing check input
-Date: Sat, 14 Jan 2023 19:26:15 +0000
-Message-ID: <210736.merged.1673724375@nixpkgs.nixlore.dev>
-In-Reply-To: <210736@nixpkgs.nixlore.dev>
-References: <210736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xivlauncher: 1.0.2 -> 1.0.3
+Date: Sat, 14 Jan 2023 19:26:37 +0000
+Message-ID: <210737.c1382894954@nixpkgs.nixlore.dev>
+In-Reply-To: <210737@nixpkgs.nixlore.dev>
+References: <210737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210736
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#issuecomment-1382894954
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12137f8bab600352d24ba25c534c44427b1517f2.
+@winterqt i confirm i asked to be removed as maintainer, if that helps. i can submit my own pr if you still want that.
