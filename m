@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Sat, 14 Jan 2023 15:43:42 +0000
-Message-ID: <209733.r1248822907@nixpkgs.nixlore.dev>
-In-Reply-To: <209733@nixpkgs.nixlore.dev>
-References: <209733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/github-runners: use `mkMerge` for `serviceConfig`
+Date: Sat, 14 Jan 2023 16:09:56 +0000
+Message-ID: <209692.rc1070316778@nixpkgs.nixlore.dev>
+In-Reply-To: <209692.patch.b634dbe576f2@nixpkgs.nixlore.dev>
+References: <209692@nixpkgs.nixlore.dev> <209692.patch.b634dbe576f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#pullrequestreview-1248822907
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209692#discussion_r1070316778
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/continuous-integration/github-runner/service.nix b/nixos/modules/services/continuous-integration/github-runner/service.nix
+> @@ -45,222 +45,224 @@ in
+> [...]
+> -  } // (
+> -    lib.optionalAttrs (cfg.user != null) { User = cfg.user; }
+> -  ) // cfg.serviceOverrides;
+> +      # Note that this has some interactions with the User setting; so you may
+> +      # want to consult the systemd docs if using both.
+> +      DynamicUser = mkDefault true;
+> +    }
+> +    (mkIf (cfg.user != null) { User = cfg.user; })
+
+Completely unrelated to this PR, but since I was reviewing I noticed this again... This is a bug, right?
