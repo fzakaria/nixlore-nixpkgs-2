@@ -1,17 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98python-2.7.18.6=E2=80=99_in_cpython?= =?utf-8?q?/2.7/default.nix:341_is_marked_as_insecure,_refusing_to_evaluat?= =?utf-8?q?e.?=
-Date: Sat, 14 Jan 2023 01:40:28 +0000
-Message-ID: <210098.c1382627227@nixpkgs.nixlore.dev>
-In-Reply-To: <210098@nixpkgs.nixlore.dev>
-References: <210098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: Add matter support
+Date: Sat, 14 Jan 2023 01:57:47 +0000
+Message-ID: <210297.rc1070193544@nixpkgs.nixlore.dev>
+In-Reply-To: <210297.rc1070071315@nixpkgs.nixlore.dev>
+References: <210297@nixpkgs.nixlore.dev> <210297.rc1070071315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210098#issuecomment-1382627227
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210297#discussion_r1070193544
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a similar issue focusing on the error itself rather than the package marked as insecure: https://github.com/NixOS/nixpkgs/issues/209804
+> diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  passthru.optional-dependencies = {
+> +    server = [
+> +      home-assistant-chip-core
+> +    ];
+> +  };
+> +
+> +  checkInputs = [
+> +    pytest
 
->  "Package ... is marked as insecure" messages could be more actionable
+Remove it and give it a try.
