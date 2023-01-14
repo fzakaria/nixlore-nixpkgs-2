@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hred: init at 1.5.0
-Date: Sat, 14 Jan 2023 11:45:12 +0000
-Message-ID: <210332.c1382720398@nixpkgs.nixlore.dev>
-In-Reply-To: <210332@nixpkgs.nixlore.dev>
-References: <210332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.14.0 -> 1.14.2
+Date: Sat, 14 Jan 2023 11:55:42 +0000
+Message-ID: <210472.c1382721886@nixpkgs.nixlore.dev>
+In-Reply-To: <210472@nixpkgs.nixlore.dev>
+References: <210472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210332#issuecomment-1382720398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210472#issuecomment-1382721886
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1701
+`passthru.tests` build happily on aarch64-linux
