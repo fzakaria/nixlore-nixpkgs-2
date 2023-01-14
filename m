@@ -1,17 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
-Date: Fri, 13 Jan 2023 16:04:54 +0000
-Message-ID: <157862.c1382060984@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 01:40:25 +0000
+Message-ID: <157862.c1382627211@nixpkgs.nixlore.dev>
 In-Reply-To: <157862@nixpkgs.nixlore.dev>
 References: <157862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#issuecomment-1382060984
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#issuecomment-1382627211
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix develop -i .#qgis.passthru.unwrapped
-
-I'm not sure that this will ever work with sandbox enabled. Before even anything about tests failing, with sandbox enabled I get `ld: warning: directory not found for option '-F/Library/Frameworks'` failures in the build. My post-fixup changes end up relinking all the dylibs around so that they're linked based on the symbolic links that get generated in the end, but it seems like keeping the build that pure might be a version 2.0 kind of task for this derivation.
+I think that without sandboxing you might get a dependencies that mismatch and it can cause failure. Once I got a build issue because of my locale that wasn't unset. But ok I will un sandbox for this derivation. I was able to launch some test in sandbox mode.
