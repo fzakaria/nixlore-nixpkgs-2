@@ -1,82 +1,21 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-embed: 0.13.0 -> 0.14.2
-Date: Sat, 14 Jan 2023 19:29:13 +0000
-Message-ID: <210748.patch.013c9128d8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <210748@nixpkgs.nixlore.dev>
-References: <210748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebp: 1.2.4 -> 1.3.0
+Date: Sat, 14 Jan 2023 19:34:35 +0000
+Message-ID: <210710.r1248969113@nixpkgs.nixlore.dev>
+In-Reply-To: <210710@nixpkgs.nixlore.dev>
+References: <210710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210748/commits/013c9128d8bb9dba00dbb0e1abe6b8a0e11c5312
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210710#pullrequestreview-1248969113
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-embed/default.nix        | 21 +++++++++----------
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 11 insertions(+), 11 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-embed/default.nix b/pkgs/development/tools/rust/cargo-embed/default.nix
-index 03eecf8a31ba..098f2ab41395 100644
---- a/pkgs/development/tools/rust/cargo-embed/default.nix
-+++ b/pkgs/development/tools/rust/cargo-embed/default.nix
-@@ -1,28 +1,27 @@
- { lib
- , stdenv
- , rustPlatform
--, fetchFromGitHub
-+, fetchCrate
- , libusb1
- , libftdi1
- , pkg-config
--, rustfmt
-+, DarwinTools
- , AppKit
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-embed";
--  version = "0.13.0";
-+  version = "0.14.2";
- 
--  src = fetchFromGitHub {
--    owner = "probe-rs";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-UlQ7KJmzPWu0vVsYPIkYeqkFFhxe7mEMfUVN7iMaUw0=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-rSixQ9ZGO5iqreW+WKdHx0vlwacJzJ2L7qPWVjT3Xls=";
-   };
- 
--  cargoSha256 = "sha256-RkYX5z764Kkr0xK7yYQ0lCw0/7KpmdJmKWqLzwkj4hs=";
-+  cargoSha256 = "sha256-O/vMXWyNUdMyH2Pb6DK2AbqOMagmsMNgp5OyIyAiiqg=";
-+
-+  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
- 
--  nativeBuildInputs = [ pkg-config rustfmt ];
-   buildInputs = [ libusb1 libftdi1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
- 
-   buildFeatures = [ "ftdi" ];
-@@ -30,7 +29,7 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A cargo extension for working with microcontrollers";
-     homepage = "https://probe.rs/";
--    changelog = "https://github.com/probe-rs/cargo-embed/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/probe-rs/probe-rs/blob/v${version}/cargo-embed/CHANGELOG.md";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ fooker newam ];
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c9a3a7787df..e8d4a5e82883 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15672,6 +15672,7 @@ with pkgs;
-   cargo-diet = callPackage ../development/tools/rust/cargo-diet { };
-   cargo-embed = callPackage ../development/tools/rust/cargo-embed {
-     inherit (darwin.apple_sdk.frameworks) AppKit;
-+    inherit (darwin) DarwinTools;
-   };
-   cargo-espmonitor = callPackage ../development/tools/rust/cargo-espmonitor { };
-   cargo-expand = callPackage ../development/tools/rust/cargo-expand { };
+`passthru.tests` build, macos 10.15, nixos x86_64 & aarch64-linux. `pkgsStatic` and `pkgsCross.aarch64-multiplatform` variants build.
+
+(cherry-picked to master for testing)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
