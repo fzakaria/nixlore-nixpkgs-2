@@ -1,41 +1,101 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.omake_rc1: remove
-Date: Sat, 14 Jan 2023 18:14:54 +0000
-Message-ID: <210740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omake_rc1: remove
+Date: Sat, 14 Jan 2023 18:14:55 +0000
+Message-ID: <210740.patch.de0a7795c3ca@nixpkgs.nixlore.dev>
+In-Reply-To: <210740@nixpkgs.nixlore.dev>
+References: <210740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210740/commits/de0a7795c3ca431948a9184e540fc7cac7ca64ee
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This was an old (0.9.8.6rc1) version of `omake` which is currently on 0.10.5, and was used only in `teyjus` until this dependency was removed in #209920.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210740
-base-commit: 1121c8fcb74f53340f044eff6fa47af449617e0d
+ .../tools/ocaml/omake/0.9.8.6-rc1.nix         | 44 -------------------
+ pkgs/development/tools/ocaml/omake/warn.patch | 10 -----
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 3 files changed, 56 deletions(-)
+ delete mode 100644 pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
+ delete mode 100644 pkgs/development/tools/ocaml/omake/warn.patch
+
+diff --git a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix b/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
+deleted file mode 100644
+index 090794b33116..000000000000
+--- a/pkgs/development/tools/ocaml/omake/0.9.8.6-rc1.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{lib, stdenv, fetchurl, makeWrapper, ocaml, ncurses}:
+-let
+-  pname = "omake";
+-  version = "0.9.8.6-0.rc1";
+-  webpage = "http://omake.metaprl.org";
+-in
+-
+-if lib.versionAtLeast ocaml.version "4.06"
+-then throw "${pname}-${version} is not available for OCaml ${ocaml.version}"
+-else
+-
+-stdenv.mkDerivation {
+-
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "https://src.fedoraproject.org/repo/pkgs/ocaml-omake/${pname}-${version}.tar.gz/fe39a476ef4e33b7ba2ca77a6bcaded2/${pname}-${version}.tar.gz";
+-    sha256 = "1sas02pbj56m7wi5vf3vqrrpr4ynxymw2a8ybvfj2dkjf7q9ii13";
+-  };
+-  patchFlags = [ "-p0" ];
+-  patches = [ ./warn.patch ];
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ ocaml ncurses ];
+-
+-  dontInstall = true;
+-  buildPhase = ''
+-    make bootstrap
+-    make PREFIX=$out all
+-    make PREFIX=$out install
+-  '';
+-#  prefixKey = "-prefix ";
+-#
+-#  configureFlags = if transitional then "--transitional" else "--strict";
+-#
+-#  buildFlags = [ "world.opt" ];
+-
+-  meta = {
+-    description = "Omake build system";
+-    homepage = webpage;
+-    license = "GPL";
+-    platforms = ocaml.meta.platforms or [];
+-  };
+-}
+diff --git a/pkgs/development/tools/ocaml/omake/warn.patch b/pkgs/development/tools/ocaml/omake/warn.patch
+deleted file mode 100644
+index 4459e89d7f9c..000000000000
+--- a/pkgs/development/tools/ocaml/omake/warn.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+-diff -p1 -aur ../omake-0.9.8.6.ori/lib/build/OCaml.om ./lib/build/OCaml.om
+---- ../omake-0.9.8.6.ori/lib/build/OCaml.om	2008-03-05 01:07:25.000000000 +0000
+-+++ ./lib/build/OCaml.om	2013-06-01 15:52:37.000000000 +0000
+-@@ -178,3 +178,3 @@ declare OCAMLDEPFLAGS
+- public.OCAMLPPFLAGS  =
+--public.OCAMLFLAGS    = -warn-error A
+-+public.OCAMLFLAGS    =
+- public.OCAMLCFLAGS   = -g
+-Seulement dans ./lib/build: OCaml.om~
+-Seulement dans .: warn.patch
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 0d1602377543..8fd6b40ef19d 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1632,8 +1632,6 @@ let
+ 
+     ocamlnat = callPackage  ../development/ocaml-modules/ocamlnat { };
+ 
+-    omake_rc1 = callPackage ../development/tools/ocaml/omake/0.9.8.6-rc1.nix { };
+-
+     google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
+ 
+     hol_light = callPackage ../applications/science/logic/hol_light { };
