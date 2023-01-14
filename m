@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_terraform-providers.flexibleengine:_1.35.1_?= =?utf-8?q?=E2=86=92_1.36.0?=
-Date: Sat, 14 Jan 2023 03:31:15 +0000
-Message-ID: <210619.patch.d8b3f78cad09@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_terraform-providers.aws:_4.49.0_=E2=86=92_4.50.0?=
+Date: Sat, 14 Jan 2023 03:31:16 +0000
+Message-ID: <210619.patch.17c84e5055ae@nixpkgs.nixlore.dev>
 In-Reply-To: <210619@nixpkgs.nixlore.dev>
 References: <210619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210619/commits/d8b3f78cad0973cc931eb9cc7c8c9375c2292025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210619/commits/17c84e5055aea0b65291d171958e552e862c0c04
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c3e9e64e3d02..b87aada39af3 100644
+index b87aada39af3..b65ea729c110 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -395,13 +395,13 @@
+@@ -112,13 +112,13 @@
      "vendorHash": null
    },
-   "flexibleengine": {
--    "hash": "sha256-ie7GbJxkB3wekGqA+S9wBWwRDAYK0RIzbFSG+VmTSjw=",
-+    "hash": "sha256-uT8BmACMMJKVPAhL/7rudCXG9AOb4kS1Lswr5ZxY6M4=",
-     "homepage": "https://registry.terraform.io/providers/FlexibleEngineCloud/flexibleengine",
-     "owner": "FlexibleEngineCloud",
-     "repo": "terraform-provider-flexibleengine",
--    "rev": "v1.35.1",
-+    "rev": "v1.36.0",
+   "aws": {
+-    "hash": "sha256-73g1/5JJ9OJ4LtImxIRQ+kwjT/vTyolFUScAcitZ+G4=",
++    "hash": "sha256-1ez/xzbFviTavUDfkCdI+s/r/NmaIMx+G8fiCTPAm9o=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-aws",
+-    "rev": "v4.49.0",
++    "rev": "v4.50.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-Q9xbrRhrq75yzjSK/LTP47xA9uP7PNBsEjTx3oNEwRY="
-+    "vendorHash": "sha256-obBN7Q/gKbvERJIUVz+GgPjn7/OKjXCiFI6WuOd0hic="
+-    "vendorHash": "sha256-L4EoUqkA5/nAs65G+mvXfFt/FzrCN/BmJoFSCP4PC7Q="
++    "vendorHash": "sha256-OhBrq6zHGBQYTXOxGih0O1udv9Rb1vcRBqD/zomKHww="
    },
-   "fortios": {
-     "deleteVendor": true,
+   "azuread": {
+     "hash": "sha256-N+ty5O7sJbCp/rdQrwytOHzPFkaIvT5+1pOcoBQF1aw=",
