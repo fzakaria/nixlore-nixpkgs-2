@@ -1,91 +1,72 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.mindustry: init
-Date: Sat, 14 Jan 2023 23:35:37 +0000
-Message-ID: <210785.patch.cbe58afca0bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mindustry: use SRI hashes
+Date: Sat, 14 Jan 2023 23:35:38 +0000
+Message-ID: <210785.patch.cd0e49f41945@nixpkgs.nixlore.dev>
 In-Reply-To: <210785@nixpkgs.nixlore.dev>
 References: <210785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210785/commits/cbe58afca0bb3a28038284f678ba97707efa1b59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210785/commits/cd0e49f419451fe79e15b39d74f404fa5aa6eb97
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/mindustry.nix        | 28 ++++++++++++++++++++++++++++
- pkgs/games/mindustry/default.nix |  6 ++++++
- 3 files changed, 35 insertions(+)
- create mode 100644 nixos/tests/mindustry.nix
+ pkgs/games/mindustry/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index acc42acf37a6..541b7199afe5 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -389,6 +389,7 @@ in {
-   memcached = handleTest ./memcached.nix {};
-   merecat = handleTest ./merecat.nix {};
-   metabase = handleTest ./metabase.nix {};
-+  mindustry = handleTest ./mindustry.nix {};
-   minecraft = handleTest ./minecraft.nix {};
-   minecraft-server = handleTest ./minecraft-server.nix {};
-   minidlna = handleTest ./minidlna.nix {};
-diff --git a/nixos/tests/mindustry.nix b/nixos/tests/mindustry.nix
-new file mode 100644
-index 000000000000..b3f5423c601b
---- /dev/null
-+++ b/nixos/tests/mindustry.nix
-@@ -0,0 +1,28 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "mindustry";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ fgaz ];
-+  };
-+
-+  nodes.machine = { config, pkgs, ... }: {
-+    imports = [
-+      ./common/x11.nix
-+    ];
-+
-+    services.xserver.enable = true;
-+    environment.systemPackages = [ pkgs.mindustry ];
-+  };
-+
-+  enableOCR = true;
-+
-+  testScript =
-+    ''
-+      machine.wait_for_x()
-+      machine.execute("mindustry >&2 &")
-+      machine.wait_for_window("Mindustry")
-+      # Loading can take a while. Avoid wasting cycles on OCR during that time
-+      machine.sleep(60)
-+      machine.wait_for_text(r"(Play|Database|Editor|Mods|Settings|Quit)")
-+      machine.screenshot("screen")
-+    '';
-+})
 diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index 8e3f410632ba..6b663150d922 100644
+index 6b663150d922..520b90f5185d 100644
 --- a/pkgs/games/mindustry/default.nix
 +++ b/pkgs/games/mindustry/default.nix
-@@ -20,6 +20,8 @@
- , libpulseaudio ? null
- , libjack2 ? null
+@@ -41,35 +41,35 @@ let
+     owner = "Anuken";
+     repo = "Mindustry";
+     rev = "v${version}";
+-    sha256 = "sha256-7olnyjkcT8OwokipDnLFW3rMOPljF6HvsU249SDvA3U=";
++    hash = "sha256-7olnyjkcT8OwokipDnLFW3rMOPljF6HvsU249SDvA3U=";
+   };
+   Arc = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "Arc";
+     rev = "v${version}";
+-    sha256 = "sha256-JYM2/dkrLFZz+oqOs8e+iTRG5Vv4oUcmpAavRQ7NMMM=";
++    hash = "sha256-JYM2/dkrLFZz+oqOs8e+iTRG5Vv4oUcmpAavRQ7NMMM=";
+   };
+   soloud = fetchFromGitHub {
+     owner = "Anuken";
+     repo = "soloud";
+     # This is pinned in Arc's arc-core/build.gradle
+     rev = "v0.9";
+-    sha256 = "6KlqOtA19MxeqZttNyNrMU7pKqzlNiA4rBZKp9ekanc=";
++    hash = "sha256-6KlqOtA19MxeqZttNyNrMU7pKqzlNiA4rBZKp9ekanc=";
+   };
+   freetypeSource = fetchurl {
+     # This is pinned in Arc's extensions/freetype/build.gradle
+     url = "https://download.savannah.gnu.org/releases/freetype/freetype-2.10.4.tar.gz";
+-    sha256 = "1b4dcngjcly9n80hnyr4d5s6qp8bspabfs7v3h07gb13pdg7kasy";
++    hash = "sha256-Xqt5XrsjrHcAHPtot9TVC11sdGkkewsBsslTJp9ljaw=";
+   };
+   glewSource = fetchurl {
+     # This is pinned in Arc's backends/backend-sdl/build.gradle
+     url = "https://github.com/nigels-com/glew/releases/download/glew-2.2.0/glew-2.2.0.zip";
+-    sha256 = "1m702jzfjhdr76cb71qplv6amhw15nnb1h6wbq4mlfbl6y8nl159";
++    hash = "sha256-qQRqkTd0OVoJXtzAsKwtgcOqzKYXh7OYOblB6b4U4NQ=";
+   };
+   SDLmingwSource = fetchurl {
+     # This is pinned in Arc's backends/backend-sdl/build.gradle
+     url = "https://www.libsdl.org/release/SDL2-devel-2.0.20-mingw.tar.gz";
+-    sha256 = "1lbbjxl3a8vdillvv7654m6mp34lfkncvig5a8iwdmjpm214s29q";
++    hash = "sha256-OAlNgqhX1sYjUuXFzex0lIxbTSXFnL0pjW0jNWiXa9E=";
+   };
  
-+, nixosTests
-+
- 
- # Make the build version easily overridable.
- # Server and client build versions must match, and an empty build version means
-@@ -215,6 +217,10 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = {
-+    nixosTest = nixosTests.mindustry;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://mindustrygame.github.io/";
-     downloadPage = "https://github.com/Anuken/Mindustry/releases";
+   patches = [
+@@ -125,7 +125,6 @@ let
+         | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
+         | sh
+     '';
+-    outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+     outputHash = "sha256-Eb+LyO1d2XwhAp9awgMlxs7dfZav0ja9kH7PaUJQOCo=";
+   };
