@@ -1,15 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt5.qtbase, qt6.qtbase: hardcode QT_QPA_PLATFORM_PLUGIN_PATH too avoid omitting
-Date: Sat, 14 Jan 2023 20:44:16 +0000
-Message-ID: <210744.closed.1673729056@nixpkgs.nixlore.dev>
-In-Reply-To: <210744@nixpkgs.nixlore.dev>
-References: <210744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzip: drop unused 'texinfo' input
+Date: Sat, 14 Jan 2023 20:49:36 +0000
+Message-ID: <210727.r1248994966@nixpkgs.nixlore.dev>
+In-Reply-To: <210727@nixpkgs.nixlore.dev>
+References: <210727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210744
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210727#pullrequestreview-1248994966
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: vlaci <vlaci@users.noreply.github.com>
