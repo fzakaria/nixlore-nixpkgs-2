@@ -1,20 +1,27 @@
-From: "BattleCh1cken" <BattleCh1cken@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino-language-server: 0.7.2 -> 0.7.4
-Date: Sat, 14 Jan 2023 19:19:08 +0000
-Message-ID: <210574.r1248964186@nixpkgs.nixlore.dev>
-In-Reply-To: <210574@nixpkgs.nixlore.dev>
-References: <210574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xivlauncher: 1.0.2 -> 1.0.3
+Date: Sat, 14 Jan 2023 19:19:15 +0000
+Message-ID: <210737.rc1070390970@nixpkgs.nixlore.dev>
+In-Reply-To: <210737.patch.2556ba08eef1@nixpkgs.nixlore.dev>
+References: <210737@nixpkgs.nixlore.dev> <210737.patch.2556ba08eef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210574#pullrequestreview-1248964186
-X-GitHub-Login: BattleCh1cken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#discussion_r1070390970
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+> @@ -13,7 +13,7 @@ in
+>        owner = "goatcorp";
+>        repo = "XIVLauncher.Core";
+>        inherit rev;
+> -      sha256 = "DlSMxIbgzL5cy+A5nm7ZaA2A0TdINtq2GHW27uxORKI=";
+> +      sha256 = "aQVfW6Ef8X6L6hBEOCY/Py5tEyorXqtOO3v70mD7efA=";
 
-Looks good.
-I built it on x86_64-linux, and it works normally.
+Why is the bare base-64 hash used? This would probably be better off using SRI:
 
-Reviewed-by: BattleCh1cken <BattleCh1cken@users.noreply.github.com>
+```suggestion
+      hash = "sha256-aQVfW6Ef8X6L6hBEOCY/Py5tEyorXqtOO3v70mD7efA=";
+```
