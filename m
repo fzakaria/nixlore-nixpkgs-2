@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erigon: 2.31.0 -> 2.34.0
-Date: Sat, 14 Jan 2023 17:31:58 +0000
-Message-ID: <210731.merged.1673717518@nixpkgs.nixlore.dev>
-In-Reply-To: <210731@nixpkgs.nixlore.dev>
-References: <210731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: 0.1.20221118-210929-cfbb68aa -> 0.2.20221222-152408-ha6a66d09
+Date: Sat, 14 Jan 2023 17:32:06 +0000
+Message-ID: <210681.r1248913055@nixpkgs.nixlore.dev>
+In-Reply-To: <210681@nixpkgs.nixlore.dev>
+References: <210681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210731
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210681#pullrequestreview-1248913055
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b857ec0251a5ecd938490b962e53d0a5e6bde95c.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
