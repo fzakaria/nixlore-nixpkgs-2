@@ -1,36 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmpc: 1.2.1 -> 1.3.1
-Date: Sat, 14 Jan 2023 17:08:36 +0000
-Message-ID: <209285.c1382859008@nixpkgs.nixlore.dev>
-In-Reply-To: <209285@nixpkgs.nixlore.dev>
-References: <209285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-01-05
+Date: Sat, 14 Jan 2023 17:11:03 +0000
+Message-ID: <209180.c1382859644@nixpkgs.nixlore.dev>
+In-Reply-To: <209180@nixpkgs.nixlore.dev>
+References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209285#issuecomment-1382859008
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1382859644
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after changing the hash
+Perhaps `libepoxy` regression on x86_64-darwin is notable, with review-tools reporting 452 builds just because of that.  Log: https://hydra.nixos.org/build/204450990
 
-```
-$ nix log /nix/store/hxdbsilsyad19irzccm17wc95w9c19z3-libmpc-stage3-1.3.1.drv
-got build log for '/nix/store/hxdbsilsyad19irzccm17wc95w9c19z3-libmpc-stage3-1.3.1.drv!*' from 'daemon'
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/br229vqvzh55lsvpk1qwn5bqqw33s2ny-mpc-1.3.1.tar.gz
-
-gzip: stdin: not in gzip format
-tar: Child returned status 1
-tar: Error is not recoverable: exiting now
-do not know how to unpack source archive /nix/store/br229vqvzh55lsvpk1qwn5bqqw33s2ny-mpc-1.3.1.tar.gz
-```
-
-i checked with file-roller and it contains the correct files
-
-file says tar archive so not compressed?
-```
-$ file /nix/store/br229vqvzh55lsvpk1qwn5bqqw33s2ny-mpc-1.3.1.tar.gz
-/nix/store/br229vqvzh55lsvpk1qwn5bqqw33s2ny-mpc-1.3.1.tar.gz: tar archive
-```
+EDIT: I forgot to say that Hydra reproduced that multiple times and on my machine it wouldn't reproduce at all over multiple attempts.  It might be due to emulation on aarch64, but I'm just guessing.
