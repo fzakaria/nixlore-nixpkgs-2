@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.74.2.22355 -> 1.74.3.23010
-Date: Sat, 14 Jan 2023 09:49:25 +0000
-Message-ID: <210000.merged.1673689765@nixpkgs.nixlore.dev>
-In-Reply-To: <210000@nixpkgs.nixlore.dev>
-References: <210000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: mark binutils-patchelfed
+Date: Sat, 14 Jan 2023 10:07:45 +0000
+Message-ID: <209600.merged.1673690865@nixpkgs.nixlore.dev>
+In-Reply-To: <209600@nixpkgs.nixlore.dev>
+References: <209600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210000
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209600
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b3cedde8e679c7363ca3426460b96c22581e554.
+Merged into staging as 58857196f10eb0553ad00e10d7cc6340b92f5d3a.
