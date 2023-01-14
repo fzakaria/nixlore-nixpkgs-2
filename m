@@ -1,38 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libc: wipe out all references from copied libgcc_s.so.1
-Date: Sat, 14 Jan 2023 18:24:47 +0000
-Message-ID: <210741.patch.6728277e199c@nixpkgs.nixlore.dev>
-In-Reply-To: <210741@nixpkgs.nixlore.dev>
-References: <210741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: 4.0.1 -> 4.0.2
+Date: Sat, 14 Jan 2023 18:25:36 +0000
+Message-ID: <210742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210741/commits/6728277e199c18b6e03bf123b84915743d1f2f23
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210742
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change a copy from freshly built `gcc` still retains a
-reference even after `patchelf --remove-rpath` because `patchelf` does
-not cleanup dynamic sprintgs section.
+###### Description of changes
 
-The change stubs the reference out and fixes build on bootstraps where
-`gcc` is built before `glibc`.
+https://nvd.nist.gov/vuln/detail/CVE-2022-4344
+https://nvd.nist.gov/vuln/detail/CVE-2022-4345
+
+`pyshark` tests as flaky and annoying as ever. `wireshark` is currently broken on x86_64 darwin so couldn't test there.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/glibc/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index dfe165c869d2..9193404d0123 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -86,6 +86,9 @@ in
-           # rely on default RUNPATHs of the binary and other libraries
-           # Do no force-pull wrong glibc.
-           patchelf --remove-rpath $out/lib/libgcc_s.so.1
-+          # 'patchelf' does not remove the string itself. Wipe out
-+          # string reference to avoid possible link to bootstrapTools
-+          ${buildPackages.nukeReferences}/bin/nuke-refs $out/lib/libgcc_s.so.1
-       fi
-     '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/210742
+base-commit: 65bb8acddd6dfa9fc5f43f44ba7d0b0c1d081884
