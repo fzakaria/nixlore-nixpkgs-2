@@ -1,27 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidel: update
-Date: Sat, 14 Jan 2023 14:14:38 +0000
-Message-ID: <210451.rc1070287341@nixpkgs.nixlore.dev>
-In-Reply-To: <210451.rc1068961078@nixpkgs.nixlore.dev>
-References: <210451@nixpkgs.nixlore.dev> <210451.rc1068961078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deterministic-uname: init
+Date: Sat, 14 Jan 2023 14:22:30 +0000
+Message-ID: <210102.rc1070288295@nixpkgs.nixlore.dev>
+In-Reply-To: <210102.patch.96ebc83053b1@nixpkgs.nixlore.dev>
+References: <210102@nixpkgs.nixlore.dev> <210102.patch.96ebc83053b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210451#discussion_r1070287341
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#discussion_r1070288295
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/xidel/default.nix b/pkgs/tools/text/xidel/default.nix
-> @@ -72,20 +80,11 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/build-support/deterministic-uname/default.nix b/pkgs/build-support/deterministic-uname/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> -    # As of 2021-08-15, all of 37 failed tests are linked with the lack of network access.
->      ./tests/tests.sh
->    '';
->  
-> -  doInstallCheck = true;
-> -
-> -  installCheckPhase = ''
-> -    $out/bin/xidel --version | grep "${version}"
+> +
+> +  # in os-specific/linux module packages
+> +  # --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
+> +  # is a common thing to do.
+> +  modDirVersion = if modDirVersion != "" then modDirVersion else "unknown";
+> +
+> +  meta = with lib; {
+> +    description = "Print certain system information (hardcoded with <nixpkgs/lib/system> values)";
 
-because this isn't a released version
+@ajs124 it's catching the <> here, it should be changed to `with lib/system values`
