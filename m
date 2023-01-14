@@ -1,25 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcpflow: broaden platforms
-Date: Sat, 14 Jan 2023 01:51:06 +0000
-Message-ID: <210513.rc1070192662@nixpkgs.nixlore.dev>
-In-Reply-To: <210513.patch.f59b2fbc630f@nixpkgs.nixlore.dev>
-References: <210513@nixpkgs.nixlore.dev> <210513.patch.f59b2fbc630f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rex: install shell completions
+Date: Sat, 14 Jan 2023 03:28:15 +0000
+Message-ID: <210526.rc1070208549@nixpkgs.nixlore.dev>
+In-Reply-To: <210526.patch.702e2477ded7@nixpkgs.nixlore.dev>
+References: <210526@nixpkgs.nixlore.dev> <210526.patch.702e2477ded7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210513#discussion_r1070192662
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210526#discussion_r1070208549
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/tcpflow/default.nix b/pkgs/tools/networking/tcpflow/default.nix
-> @@ -41,6 +41,6 @@ stdenv.mkDerivation rec {
->      inherit (src.meta) homepage;
->      license     = licenses.gpl3;
->      maintainers = with maintainers; [ raskin obadz ];
-> -    platforms   = platforms.linux;
-> +    platforms   = platforms.linux ++ [ "aarch64-darwin" ];
+> diff --git a/pkgs/tools/system/rex/default.nix b/pkgs/tools/system/rex/default.nix
+> @@ -44,6 +44,18 @@ perlPackages.buildPerlPackage rec {
+> [...]
+>  
+> +  outputs = [ "out" ];
+> +
+> +  fixupPhase = ''
+> +    for sh in bash zsh; do
+> +      substituteInPlace ./share/rex-tab-completion.$sh \
+> +        --replace 'perl' \
+> +          "${pkgs.perl}/bin/perl -I ${pkgs.perlPackages.YAML}/${pkgs.perlPackages.YAML.perlModule.libPrefix}"
 
-```suggestion
-    platforms   = platforms.unix;
-```
+`perl.withPackages (ps: [ ps.YAML ])` is more appropriate.
