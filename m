@@ -1,17 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] express #208478 as assertions
-Date: Sat, 14 Jan 2023 04:51:53 +0000
-Message-ID: <210019.c1382661250@nixpkgs.nixlore.dev>
-In-Reply-To: <210019@nixpkgs.nixlore.dev>
-References: <210019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Sat, 14 Jan 2023 05:53:14 +0000
+Message-ID: <209870.c1382669407@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210019#issuecomment-1382661250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1382669407
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The choice is arbitrary
-
-Somehow this reminds me of @trofi's avatar artwork. :smile:
+Resolved merge conflict and dropped #210111, which no longer seems to be necessary.
