@@ -1,23 +1,25 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
-Date: Sat, 14 Jan 2023 18:46:08 +0000
-Message-ID: <208964.rc1070381767@nixpkgs.nixlore.dev>
-In-Reply-To: <208964.rc1068227014@nixpkgs.nixlore.dev>
-References: <208964@nixpkgs.nixlore.dev> <208964.rc1068227014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/bootstrap-tools: move libstdc++ out of default library search path
+Date: Sat, 14 Jan 2023 19:31:37 +0000
+Message-ID: <209054.c1382895762@nixpkgs.nixlore.dev>
+In-Reply-To: <209054@nixpkgs.nixlore.dev>
+References: <209054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#discussion_r1070381767
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209054#issuecomment-1382895762
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kaufkauflist/default.nix b/pkgs/applications/misc/kaufkauflist/default.nix
-> @@ -0,0 +1,51 @@
-> +{ lib, buildGoModule, fetchFromGitHub, esbuild, buildNpmPackage, fetchFromGitea }:
-> +
-> +let
-> +  esbuild' = esbuild.override {
-> +    buildGoModule = args: buildGoModule (args // rec {
+This regressed tests for bootstrap tarball building:
 
-There's no concept of a web target in Nixpkgs. Essentially, every package is expected to be different for every supported system (aarch64-linux, aarch64-darwin, etc.). Given this, when building `pkgsCross.aarch64-linux.kaufkauflist` on an x86_64-linux system without referencing `buildPackages`, the esbuild binary will be for aarch64-linux, which can't be run on the build system.
+```
+$ nix build --no-link -f ./pkgs/stdenv/linux/make-bootstrap-tools.nix
+...
+       > /nix/store/82k0qrddaa84i5nl3zv3f3bcadwwcxli-test-bootstrap-tools/bin/bar: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory
+```
+
+I think it's a pure test issue. Test does not use any wrappers and assumes certain directory layout.
+
+Looking.
