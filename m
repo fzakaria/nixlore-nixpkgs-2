@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtool: drop unused auto* dependencies
-Date: Sat, 14 Jan 2023 03:40:11 +0000
-Message-ID: <210118.merged.1673667611@nixpkgs.nixlore.dev>
-In-Reply-To: <210118@nixpkgs.nixlore.dev>
-References: <210118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qxlsx: 1.4.4 -> 1.4.5
+Date: Sat, 14 Jan 2023 03:47:38 +0000
+Message-ID: <210291.merged.1673668058@nixpkgs.nixlore.dev>
+In-Reply-To: <210291@nixpkgs.nixlore.dev>
+References: <210291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210118
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210291
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5e2d7ff357082aa07c9821e0ec93df6adf87c550.
+Merged into master as 504ffaf0100dc588f2d13a47c8fe34b80e0c9f0d.
