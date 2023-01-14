@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden-mysql: 1.26.0 -> 1.27.0
-Date: Sat, 14 Jan 2023 04:43:17 +0000
-Message-ID: <210079.closed.1673671397@nixpkgs.nixlore.dev>
-In-Reply-To: <210079@nixpkgs.nixlore.dev>
-References: <210079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "shticker-book-unwritten: pin to openssl_1_1"
+Date: Sat, 14 Jan 2023 04:46:37 +0000
+Message-ID: <210456.c1382660603@nixpkgs.nixlore.dev>
+In-Reply-To: <210456@nixpkgs.nixlore.dev>
+References: <210456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210079
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210456#issuecomment-1382660603
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think it would be preferable for https://github.com/NixOS/nixpkgs/pull/210458 to be merged, but this is fine if that one gets stalled
