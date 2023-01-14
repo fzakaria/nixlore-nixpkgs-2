@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.gassist-text: init at 0.0.7
-Date: Sat, 14 Jan 2023 11:13:08 +0000
-Message-ID: <209097.c1382715957@nixpkgs.nixlore.dev>
-In-Reply-To: <209097@nixpkgs.nixlore.dev>
-References: <209097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqitch: 1.1.0 -> 1.3.1
+Date: Sat, 14 Jan 2023 11:34:51 +0000
+Message-ID: <209174.rc1070253525@nixpkgs.nixlore.dev>
+In-Reply-To: <209174.rc1067191271@nixpkgs.nixlore.dev>
+References: <209174@nixpkgs.nixlore.dev> <209174.rc1067191271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209097#issuecomment-1382715957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209174#discussion_r1070253525
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -915,11 +915,11 @@ let
+> [...]
+>    AppSqitch = buildPerlModule {
+> -    version = "1.1.0";
+> +    version = "1.3.1";
+>      pname = "App-Sqitch";
+>      src = fetchurl {
+> -      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.1.0.tar.gz";
+> -      hash = "sha256-7hRs111jAIN+bKVZuwveJH1CEjyWssXUsoAPONPj0as=";
+> +      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.3.1.tar.gz";
 
-  1 package failed to build:
-
-- home-assistant-component-tests.google_assistant_sdk
-
-  2 packages built:
-
-- python310Packages.gassist-text
-- python39Packages.gassist-text
+Hm, I actually wasn't doing what I said/thought I was. I pushed a commit to recycle `pname` and `version` based on this comment.
