@@ -1,33 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: copy libgcc_s.so from .lib output if it exists
-Date: Sat, 14 Jan 2023 11:59:19 +0000
-Message-ID: <209055.c1382722401@nixpkgs.nixlore.dev>
-In-Reply-To: <209055@nixpkgs.nixlore.dev>
-References: <209055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: update sandboxing options
+Date: Sat, 14 Jan 2023 14:36:55 +0000
+Message-ID: <208751.c1382755671@nixpkgs.nixlore.dev>
+In-Reply-To: <208751@nixpkgs.nixlore.dev>
+References: <208751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209055#issuecomment-1382722401
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208751#issuecomment-1382755671
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of force-pulling new libc's `RPATH` we can maintain status quo and use binary's default:
+Specifying both `PrivateDevices = true`, and `DeviceAllow` and `DevicePolicy` makes little sense IMO.
 
-```diff
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -83,7 +83,9 @@ in
-           cp -a ${lib.getLib stdenv.cc.cc}/lib/libgcc_s.so $out/lib/libgcc_s.so
-           # wipe out reference to previous libc it was built against
-           chmod +w $out/lib/libgcc_s.so.1
--          patchelf --set-rpath $out/lib $out/lib/libgcc_s.so.1
-+          # rely on default RUNPATHs of the binary and other libraries
-+          # Do no force-pull wrong glibc.
-+          patchelf --remove-rpath $out/lib/libgcc_s.so.1
-       fi
-     '';
+In particular the settings for `DeviceAllow` seem to be intended here to allow access to PTP devices; those device nodes aren't created when systemd creates a private `/dev` hierarchy due to `PrivateDevices = true`, though.  
+This broke my use of `ptp_kvm` in a qemu guest.
 
-```
-
-It's more forgiving and should not cause more breakage, than the variant with nuked reference.
+As a temporary fix: `systemd.services.chronyd.serviceConfig.PrivateDevices = mkForce false;`
