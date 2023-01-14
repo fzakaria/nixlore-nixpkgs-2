@@ -1,32 +1,19 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc.withPackages: set preferLocalBuild in the correct place
-Date: Sat, 14 Jan 2023 21:38:36 +0000
-Message-ID: <210770.patch.af3e04d3f646@nixpkgs.nixlore.dev>
-In-Reply-To: <210770@nixpkgs.nixlore.dev>
-References: <210770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_o:_2.57.0_=E2=86=92_2.58.0?=
+Date: Sat, 14 Jan 2023 21:54:03 +0000
+Message-ID: <210769.c1382932999@nixpkgs.nixlore.dev>
+In-Reply-To: <210769@nixpkgs.nixlore.dev>
+References: <210769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210770/commits/af3e04d3f646ae7d715d5c0689f1fcd85737a2ca
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210769#issuecomment-1382932999
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 210769` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index c478c875540d..94cee5c0c6d7 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -161,8 +161,8 @@ symlinkJoin {
-     ''}
-     $out/bin/${ghcCommand}-pkg check
-   '' + postBuild;
-+  preferLocalBuild = true;
-   passthru = {
--    preferLocalBuild = true;
-     inherit (ghc) version meta;
- 
-     # Inform users about backwards incompatibilities with <= 21.05
+  1 package built:
+
+- o
