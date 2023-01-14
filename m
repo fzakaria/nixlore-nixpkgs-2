@@ -1,29 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.66.0 -> 1.66.1
-Date: Sat, 14 Jan 2023 04:59:58 +0000
-Message-ID: <210139.c1382662252@nixpkgs.nixlore.dev>
-In-Reply-To: <210139@nixpkgs.nixlore.dev>
-References: <210139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: disable tests which fail in the sandbox (no uid==1000)
+Date: Sat, 14 Jan 2023 05:06:27 +0000
+Message-ID: <210111.c1382663265@nixpkgs.nixlore.dev>
+In-Reply-To: <210111@nixpkgs.nixlore.dev>
+References: <210111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210139#issuecomment-1382662252
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210111#issuecomment-1382663265
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > hook up the dependencies
-> 
-> any ideas why `cargoPatches` wouldn't work
+> Why hasn't this been failing before?
 
-Because the rustc source archive already contains dependencies (thus `cargoPatches` isn't relevant here); we don't want to blindly inject them into their vendor directory -- it'd be better to filter the dependency tree and use patch entries in the Cargo.toml (which is what the [1.66.0 patches](https://github.com/rust-lang/wg-security-response/blob/415438e12debf2c36a94a317ac1af1e1de1ca4f5/patches/CVE-2022-46176/0005-hook-up-vendored-dependencies-with-the-build-system.patch) do).
+I have two theories:
 
-> > zero breaking changes
-> 
-> I don't think that's true, there has been a handful a breakages fixed by @tjni: [NixOS/nixpkgs/pulls (fix rust 1.65)](https://github.com/NixOS/nixpkgs/pulls?q=fix+rust+1.65+sort%3Aupdated-desc) #207451
+1. This only happens on `powerpc64le-linux`, in which case it is not a nixpkgs issue
+2. Not all of my builders are running the latest `nix`, and some lack this commit: https://github.com/NixOS/nix/commit/2fde7e0108d70bcba64ebecc5e5c7ee2863e3446
 
-Ah, right. Good catch.
+I'm running some builds now to find out which one it is.  In either case I've draftified this PR and will remove it from the inclusion-set of https://github.com/NixOS/nixpkgs/pull/209870.
 
-> but still if we have to do the dependencies wizardry, I would prefer to backport this and the other fixes to 22.11 instead
-
-Agreed, I just don't think it's worth the complexity. 😕
+Does Hydra have the `uid-range` feature enabled?
