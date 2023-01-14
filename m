@@ -1,17 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
-Date: Sat, 14 Jan 2023 11:50:21 +0000
-Message-ID: <210579.c1382721136@nixpkgs.nixlore.dev>
-In-Reply-To: <210579@nixpkgs.nixlore.dev>
-References: <210579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
+Date: Sat, 14 Jan 2023 11:50:23 +0000
+Message-ID: <210686.rc1070255118@nixpkgs.nixlore.dev>
+In-Reply-To: <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
+References: <210686@nixpkgs.nixlore.dev> <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1382721136
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1070255118
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+> @@ -106,62 +106,36 @@ let
+> [...]
+> -                # Installing simply means copying all files to the output directory
+> -                installPhase = "mkdir -p $out; cp -R * $out/";
+> -              };
+> -            # And then pass this theme to the themes list like this:
+> -            in [ embedPdfViewerPlugin ]
+> +            with pkgs.wordpressPackages.plugins; {
+> +              inherit embed-pdf-viewer-plugin;
+> +            }
 
-Since ddev rely on Docker, I believe you should add it as a dependency, or else it won't work at all.
+```suggestion
+            {
+              inherit (pkgs.wordpressPackages.plugins) embed-pdf-viewer-plugin;
+            }
+```
+
+It's trivial to avoid `with` here, so we should
