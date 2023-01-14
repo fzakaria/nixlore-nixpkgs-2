@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kid3: 3.9.2 -> 3.9.3
-Date: Sat, 14 Jan 2023 15:44:02 +0000
-Message-ID: <210581.merged.1673711042@nixpkgs.nixlore.dev>
-In-Reply-To: <210581@nixpkgs.nixlore.dev>
-References: <210581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: 0.1.20221118-210929-cfbb68aa -> 0.2.20221222-152408-ha6a66d09
+Date: Sat, 14 Jan 2023 15:48:12 +0000
+Message-ID: <210681.c1382826464@nixpkgs.nixlore.dev>
+In-Reply-To: <210681@nixpkgs.nixlore.dev>
+References: <210681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210581
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210681#issuecomment-1382826464
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c2347a3e961a3dd30f4e8f3831738c787a3c497.
+Thanks, I was planning on tackling this myself. I'll take it for a whirl before merging.
