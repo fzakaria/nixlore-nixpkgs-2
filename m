@@ -1,114 +1,47 @@
-From: "happysalada" <raphael@megzari.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: 2.31.0 -> 2.34.0
-Date: Sat, 14 Jan 2023 16:45:22 +0000
-Message-ID: <210731.patch.0d383cb697b7@nixpkgs.nixlore.dev>
-In-Reply-To: <210731@nixpkgs.nixlore.dev>
-References: <210731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qq: fix input-method not work
+Date: Sat, 14 Jan 2023 16:50:07 +0000
+Message-ID: <210732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210731/commits/0d383cb697b7c937c56348c8c66f3d94340dd141
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210732
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/erigon/default.nix            | 16 ++++-----
- pkgs/applications/blockchains/erigon/pin.json |  5 ---
- .../applications/blockchains/erigon/update.sh | 33 -------------------
- 3 files changed, 8 insertions(+), 46 deletions(-)
- delete mode 100644 pkgs/applications/blockchains/erigon/pin.json
- delete mode 100755 pkgs/applications/blockchains/erigon/update.sh
+###### Description of changes
 
-diff --git a/pkgs/applications/blockchains/erigon/default.nix b/pkgs/applications/blockchains/erigon/default.nix
-index 5e1d0db82796..20a9efc19b17 100644
---- a/pkgs/applications/blockchains/erigon/default.nix
-+++ b/pkgs/applications/blockchains/erigon/default.nix
-@@ -1,21 +1,21 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, nix-update-script }:
- 
- let
--  pinData = lib.importJSON ./pin.json;
--in
--buildGoModule rec {
-   pname = "erigon";
--  version = pinData.version;
-+  version = "2.34.0";
-+in
-+buildGoModule {
-+  inherit pname version;
- 
-   src = fetchFromGitHub {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = pinData.sha256;
-+    sha256 = "sha256-oiFPnDzvLdVkGeflqUcB00peZyVLMzsXi7QzOjPlpHo=";
-     fetchSubmodules = true;
-   };
- 
--  vendorSha256 = pinData.vendorSha256;
-+  vendorSha256 = "sha256-x/ffvbBKzJrssOo+cuWIiwHWu9UfeBHSbgwmLE0340A=";
-   proxyVendor = true;
- 
-   # Build errors in mdbx when format hardening is enabled:
-@@ -29,7 +29,7 @@ buildGoModule rec {
-     "cmd/rlpdump"
-   ];
- 
--  passthru.updateScript = ./update.sh;
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     homepage = "https://github.com/ledgerwatch/erigon/";
-diff --git a/pkgs/applications/blockchains/erigon/pin.json b/pkgs/applications/blockchains/erigon/pin.json
-deleted file mode 100644
-index e274f307007a..000000000000
---- a/pkgs/applications/blockchains/erigon/pin.json
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  "version": "2.31.0",
--  "sha256": "sha256-+qVfujPKy/HAkMOJQdHI3G1pBoYG2Lhm5BKHrvf3lv0=",
--  "vendorSha256": "sha256-XTGbwMEuLBEXP/QAR8RLRPrbvz2ReCLg4tCogbqHiHg="
--}
-diff --git a/pkgs/applications/blockchains/erigon/update.sh b/pkgs/applications/blockchains/erigon/update.sh
-deleted file mode 100755
-index c50a7a20f29e..000000000000
---- a/pkgs/applications/blockchains/erigon/update.sh
-+++ /dev/null
-@@ -1,33 +0,0 @@
--#!/usr/bin/env nix-shell
--#! nix-shell -i oil -p jq sd nix-prefetch-github ripgrep
--
--# TODO set to `verbose` or `extdebug` once implemented in oil
--shopt --set xtrace
--# we need failures inside of command subs to get the correct vendorSha256
--shopt --unset inherit_errexit
--
--const directory = $(dirname $0 | xargs realpath)
--const owner = "ledgerwatch"
--const repo = "erigon"
--const latest_rev = $(curl -q https://api.github.com/repos/${owner}/${repo}/releases/latest | \
--  jq -r '.tag_name')
--const latest_version = $(echo $latest_rev | sd 'v' '')
--const current_version = $(jq -r '.version' $directory/pin.json)
--if ("$latest_version" === "$current_version") {
--  echo "$repo is already up-to-date"
--  return 0
--} else {
--  const tarball_meta = $(nix-prefetch-github $owner $repo --rev "$latest_rev" --fetch-submodules)
--  const tarball_hash = "sha256-$(echo $tarball_meta | jq -r '.sha256')"
--
--  jq ".version = \"$latest_version\" | \
--      .\"sha256\" = \"$tarball_hash\" | \
--      .\"vendorSha256\" = \"\"" $directory/pin.json | sponge $directory/pin.json
--
--  const new_vendor_sha256 = $(nix-build -A erigon 2>&1 | \
--    tail -n 2 | \
--    head -n 1 | \
--    sd '\s+got:\s+' '')
--
--  jq ".vendorSha256 = \"$new_vendor_sha256\"" $directory/pin.json | sponge $directory/pin.json
--}
+It seems that although QQ uses gtk3, it will not try to get immodules.cache from /run/current-system/sw/etc/gtk-3.0/immodules.cache
+QQ will only visit GTK3's GTK_PATH to find immodules.cache (/run/current-system/sw/lib/gtk-3.0/3.0.0/immodules.cache)
+This causes QQ to be unable to use the input-method (like ibus, fcitx seems to work)
+This may be caused by qq using an old version of gtk3 (idk)
+As for why nixos uses /etc/immodules.cache instead of overriding /lib/gtk-3.0/3.0.0/immodules.cache, please refer to the implementation of input-method module
+It seems that nix cannot allow multiple packages to modify the same file at the same time in $out (FHS environment)
+Fortunately, gtk allows us to use the GTK_IM_MODULE_FILE environment variable to force immodules.cache to be specified, so I try to temporarily solve this problem
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210732
+base-commit: 7219d14357d9397c15cfd437a0524f548cefca1e
