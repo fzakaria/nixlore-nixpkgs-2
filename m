@@ -1,31 +1,27 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/wordpress: fix minor syntax error
-Date: Sat, 14 Jan 2023 11:41:00 +0000
-Message-ID: <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
-In-Reply-To: <210686@nixpkgs.nixlore.dev>
-References: <210686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
+Date: Sat, 14 Jan 2023 11:45:39 +0000
+Message-ID: <210685.rc1070254613@nixpkgs.nixlore.dev>
+In-Reply-To: <210685.patch.331a96c699c4@nixpkgs.nixlore.dev>
+References: <210685@nixpkgs.nixlore.dev> <210685.patch.331a96c699c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686/commits/748c2b416c96658254976061736237251d754fbc
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1070254613
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/wordpress.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/julia/build-julia-package.nix b/pkgs/development/compilers/julia/build-julia-package.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +  juliaDepotPath = computeJuliaDepotPath requiredJuliaPackages';
+> +  juliaLoadPath = computeJuliaLoadPath requiredJuliaPackages';
+> +  juliaArtifacts = computeJuliaArtifacts requiredJuliaPackages';
+> +
+> +
+> +  # Must use attrs.nativeBuildInputs before they are removed by the removeAttrs
+> +  # below, or everything fails.
+> +  nativeBuildInputs' = [ julia patchelf ] ++ nativeBuildInputs;
 
-diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
-index a8788bf84403..aabfb2261bb6 100644
---- a/nixos/modules/services/web-apps/wordpress.nix
-+++ b/nixos/modules/services/web-apps/wordpress.nix
-@@ -154,7 +154,7 @@ let
-           type = with types; coercedTo
-             (listOf path)
-             (l: warn "setting this option with a list is deprecated"
--              listToAttrs (map (p: nameValuePair (p.name or throw "${p} does not have a name") p) l))
-+              listToAttrs (map (p: nameValuePair (p.name or (throw "${p} does not have a name")) p) l))
-             (attrsOf path);
-           default = {};
-           description = lib.mdDoc ''
+They are not actually *removed*, just handle it the same as `buildInputs` is fine.
