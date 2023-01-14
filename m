@@ -1,69 +1,39 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_o:_2.57.0_=E2=86=92_2.58.0?=
-Date: Sat, 14 Jan 2023 21:34:09 +0000
-Message-ID: <210769.patch.9b04ea4e2519@nixpkgs.nixlore.dev>
-In-Reply-To: <210769@nixpkgs.nixlore.dev>
-References: <210769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc.withPackages: set preferLocalBuild in the correct place
+Date: Sat, 14 Jan 2023 21:38:35 +0000
+Message-ID: <210770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210769/commits/9b04ea4e25193959bdcc72bc12df55d00d933acb
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210770
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/o/default.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/o/default.nix b/pkgs/applications/editors/o/default.nix
-index 5272ea3a5f1b..18654f3901e6 100644
---- a/pkgs/applications/editors/o/default.nix
-+++ b/pkgs/applications/editors/o/default.nix
-@@ -1,25 +1,29 @@
- { lib, stdenv, buildGoModule, fetchFromGitHub, installShellFiles, makeWrapper, pkg-config
--, tcsh
--, withGui ? stdenv.isLinux, vte # vte is broken on darwin
-+, withGui ? true, vte
- }:
- 
- buildGoModule rec {
-   pname = "o";
--  version = "2.57.0";
-+  version = "2.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "o";
-     rev = "v${version}";
--    hash = "sha256-UKFquf5h1e7gRAZgtcTdEpoNv+TOC8BYb2ED26X274s=";
-+    hash = "sha256-oYWlciTQ/4mm/gTSQEkD/xPeLfDjIAMksjj1DVodZW4=";
-   };
- 
--  postPatch = ''
--    substituteInPlace ko/main.cpp --replace '/bin/csh' '${tcsh}/bin/tcsh'
--  '';
--
-   vendorSha256 = null;
- 
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile \
-+      --replace "-Wl,--as-needed" ""
-+
-+    # Requires impure pbcopy and pbpaste
-+    substituteInPlace v2/pbcopy_test.go \
-+      --replace TestPBcopy SkipTestPBcopy
-+  '';
-+
-   nativeBuildInputs = [ installShellFiles makeWrapper pkg-config ];
- 
-   buildInputs = lib.optional withGui vte;
-@@ -31,7 +35,7 @@ buildGoModule rec {
-     installManPage o.1
-   '' + lib.optionalString withGui ''
-     make install-gui PREFIX=$out
--    wrapProgram $out/bin/ko --prefix PATH : $out/bin
-+    wrapProgram $out/bin/og --prefix PATH : $out/bin
-   '';
- 
-   meta = with lib; {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210770
+base-commit: 139ec83e3e28974d236343df979a20479ecc38d9
