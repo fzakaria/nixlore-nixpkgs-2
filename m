@@ -1,15 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "kim0" <kim0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openasar: unstable-2022-12-11 -> unstable-2023-01-13
-Date: Sat, 14 Jan 2023 15:11:17 +0000
-Message-ID: <210714.c1382818607@nixpkgs.nixlore.dev>
-In-Reply-To: <210714@nixpkgs.nixlore.dev>
-References: <210714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haven-cli: 3.0.0 -> 3.0.3
+Date: Sat, 14 Jan 2023 15:21:29 +0000
+Message-ID: <210715.r1248820051@nixpkgs.nixlore.dev>
+In-Reply-To: <210715@nixpkgs.nixlore.dev>
+References: <210715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210714#issuecomment-1382818607
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210715#pullrequestreview-1248820051
+X-GitHub-Login: kim0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: kim0 <kim0@users.noreply.github.com>
