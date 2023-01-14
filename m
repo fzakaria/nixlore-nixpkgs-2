@@ -1,28 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
-Date: Sat, 14 Jan 2023 19:26:50 +0000
-Message-ID: <209099.rc1070392738@nixpkgs.nixlore.dev>
-In-Reply-To: <209099.rc1068714681@nixpkgs.nixlore.dev>
-References: <209099@nixpkgs.nixlore.dev> <209099.rc1068714681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/linux/default.nix: add gcc rebuild during bootstrap
+Date: Sat, 14 Jan 2023 19:52:07 +0000
+Message-ID: <209063.c1382901316@nixpkgs.nixlore.dev>
+In-Reply-To: <209063@nixpkgs.nixlore.dev>
+References: <209063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1070392738
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209063#issuecomment-1382901316
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -137,6 +141,84 @@ in /* No rec! Add dependencies on this file at the top. */ {
-> [...]
-> +      => <error>
-> +      subpath.join [ "../foo" ]
-> +      => <error>
-> +  */
-> +  subpath.join = paths:
-> +    assert assertMsg
-> +      # Fast in case all paths are valid
-> +      (all (path: subpathInvalidReason path == null) paths)
+No functional change. No need to retest.
 
-We shouldn't use redundant parentheses here, because if anyone doubts their understanding of the language, they can use common sense to infer how the operator precedence works here.
-Yet, if someone sees redundant parentheses, they may start to think that their understanding of the language isn't good, even if they're already quite productive in it.
+Rebased against current `staging`. This left us with a single `gcc` stage addition change (if we ignore https://github.com/NixOS/nixpkgs/pull/210741)
+
+While at it added missing minor rename:
+
+```diff
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -415,7 +415,7 @@ in
+       gcc-unwrapped =
+         let makeStaticLibrariesAndMark = pkg:
+               lib.makeOverridable (pkg.override { stdenv = self.makeStaticLibraries self.stdenv; })
+-                .overrideAttrs (a: { pname = "${a.pname}-stage3"; });
++                .overrideAttrs (a: { pname = "${a.pname}-stage4"; });
+         in super.gcc-unwrapped.override {
+         # Link GCC statically against GMP etc.  This makes sense because
+         # these builds of the libraries are only used by GCC, so it
+@@ -466,7 +466,7 @@ in
+       # force gmp to rebuild so we have the option of dynamically linking
+       # libgmp without creating a reference path from:
+       #   stage5.gcc -> stage4.coreutils -> stage3.glibc -> bootstrap
+-      gmp = lib.makeOverridable (super.gmp.override { stdenv = self.stdenv; }).overrideAttrs (a: { pname = "${a.pname}-stage4"; });
++      gmp = lib.makeOverridable (super.gmp.override { stdenv = self.stdenv; }).overrideAttrs (a: { pname = "${a.pname}-stage5"; });
+
+       # To allow users' overrides inhibit dependencies too heavy for
+       # bootstrap, like guile: https://github.com/NixOS/nixpkgs/issues/181188
+```
