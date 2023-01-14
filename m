@@ -1,113 +1,41 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fstar: use proper z3 version and build .checked files
-Date: Sat, 14 Jan 2023 04:14:16 +0000
-Message-ID: <210627.patch.113cdbd29d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <210627@nixpkgs.nixlore.dev>
-References: <210627@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mindustry:_140.4_=E2=86=92_141.2?=
+Date: Sat, 14 Jan 2023 04:20:58 +0000
+Message-ID: <210628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210627/commits/113cdbd29d6b90bf430a0e32364cd9ed8775d25f
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210628
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/z3/default.nix | 9 +++++++--
- pkgs/development/compilers/fstar/default.nix   | 9 +++------
- pkgs/top-level/all-packages.nix                | 7 +++++--
- 3 files changed, 15 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
-index 928c0b6abebc..9ad48e79c933 100644
---- a/pkgs/applications/science/logic/z3/default.nix
-+++ b/pkgs/applications/science/logic/z3/default.nix
-@@ -18,14 +18,14 @@ assert ocamlBindings -> ocaml != null && findlib != null && zarith != null;
- 
- with lib;
- 
--let common = { version, sha256, patches ? [ ] }:
-+let common = { version, sha256, patches ? [ ], tag ? "z3" }:
-   stdenv.mkDerivation rec {
-     pname = "z3";
-     inherit version sha256 patches;
-     src = fetchFromGitHub {
-       owner = "Z3Prover";
-       repo = pname;
--      rev = "z3-${version}";
-+      rev = "${tag}-${version}";
-       sha256 = sha256;
-     };
- 
-@@ -95,4 +95,9 @@ in
-     version = "4.8.15";
-     sha256 = "0xkwqz0y5d1lfb6kfqy8wn8n2dqalzf4c8ghmjsajc1bpdl70yc5";
-   };
-+  z3_4_8_5 = common {
-+    tag = "Z3";
-+    version = "4.8.5";
-+    sha256 = "sha256-ytG5O9HczbIVJAiIGZfUXC/MuYH7d7yLApaeTRlKXoc=";
-+  };
- }
-diff --git a/pkgs/development/compilers/fstar/default.nix b/pkgs/development/compilers/fstar/default.nix
-index 748869ea63c5..a21aa31ef407 100644
---- a/pkgs/development/compilers/fstar/default.nix
-+++ b/pkgs/development/compilers/fstar/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-+    z3
-     makeWrapper
-     installShellFiles
-     removeReferencesTo
-@@ -24,9 +25,7 @@ stdenv.mkDerivation rec {
-     menhir
-   ]);
- 
--  buildInputs = [
--    z3
--  ] ++ (with ocamlPackages; [
-+  buildInputs = with ocamlPackages; [
-     batteries
-     zarith
-     stdint
-@@ -39,12 +38,10 @@ stdenv.mkDerivation rec {
-     ppx_deriving
-     ppx_deriving_yojson
-     process
--  ]);
-+  ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
--  buildFlags = [ "libs" ];
--
-   enableParallelBuilding = true;
- 
-   postPatch = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8ad2ba05d011..401d0c042981 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14861,7 +14861,9 @@ with pkgs;
- 
-   fsharp = callPackage ../development/compilers/fsharp { };
- 
--  fstar = callPackage ../development/compilers/fstar { };
-+  fstar = callPackage ../development/compilers/fstar {
-+    z3 = z3_4_8_5;
-+  };
- 
-   dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix {});
- 
-@@ -36876,7 +36878,8 @@ with pkgs;
- 
-   inherit (callPackages ../applications/science/logic/z3 { python = python3; })
-     z3_4_11
--    z3_4_8;
-+    z3_4_8
-+    z3_4_8_5;
-   z3 = z3_4_8;
-   z3-tptp = callPackage ../applications/science/logic/z3/tptp.nix {};
- 
+Bumped to latest stable. Can confirm it works, played a nice game on the Plague gamemode lol
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210628
+base-commit: b297a88a9fd173acc38c4dce60159e640c0763ea
