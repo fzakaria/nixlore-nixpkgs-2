@@ -1,42 +1,78 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-flash: 0.13.0 -> 0.14.2
-Date: Sat, 14 Jan 2023 19:42:43 +0000
-Message-ID: <210751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-flash: 0.13.0 -> 0.14.2
+Date: Sat, 14 Jan 2023 19:42:44 +0000
+Message-ID: <210751.patch.6e34cedf65d1@nixpkgs.nixlore.dev>
+In-Reply-To: <210751@nixpkgs.nixlore.dev>
+References: <210751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210751/commits/6e34cedf65d12287a5127e0c2de3a6ef7a2e8933
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes: https://github.com/probe-rs/probe-rs/releases/tag/v0.14.0
-Diff: https://github.com/probe-rs/probe-rs/compare/v0.13.0...v0.14.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210751
-base-commit: 1c18091308a907fc04481b83700870d059483dc1
+ .../tools/rust/cargo-flash/default.nix        | 20 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-flash/default.nix b/pkgs/development/tools/rust/cargo-flash/default.nix
+index 537392a65bbe..86b0a7ed6fbf 100644
+--- a/pkgs/development/tools/rust/cargo-flash/default.nix
++++ b/pkgs/development/tools/rust/cargo-flash/default.nix
+@@ -1,33 +1,31 @@
+ { lib
+ , stdenv
+ , rustPlatform
+-, fetchFromGitHub
++, fetchCrate
+ , libusb1
+ , pkg-config
+-, rustfmt
++, DarwinTools
+ , AppKit
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-flash";
+-  version = "0.13.0";
++  version = "0.14.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "probe-rs";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-O6T1Wul0nJaTVp9MEOj9FT+FUt4oYfqR5pGFaAxuK30=";
++  src = fetchCrate {
++    inherit pname version;
++    sha256 = "sha256-7sWfMFFjFUdnoMV1O8mzyHAAS8Pvvf1xsY717ZeD7i8=";
+   };
+ 
+-  cargoSha256 = "sha256-E2gBkr50hjkzY+ZVgMm7tpdwr9yuyFh65Ht6FAPvxYg=";
++  cargoSha256 = "sha256-yae+hh2jrQn6ryn/WPFZmiZrq7d+osegD/MyBk8OOLg=";
+ 
+-  nativeBuildInputs = [ pkg-config rustfmt ];
++  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
+   buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
+ 
+   meta = with lib; {
+     description = "A cargo extension for working with microcontrollers";
+     homepage = "https://probe.rs/";
+-    changelog = "https://github.com/probe-rs/cargo-flash/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/probe-rs/probe-rs/blob/v${version}/cargo-flash/CHANGELOG.md";
+     license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ fooker newam ];
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c9a3a7787df..7cdbc23758b1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15679,6 +15679,7 @@ with pkgs;
+   cargo-feature = callPackage ../development/tools/rust/cargo-feature { };
+   cargo-flash = callPackage ../development/tools/rust/cargo-flash {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
++    inherit (darwin) DarwinTools;
+   };
+   cargo-fund = callPackage ../development/tools/rust/cargo-fund {
+     inherit (darwin.apple_sdk.frameworks) Security;
