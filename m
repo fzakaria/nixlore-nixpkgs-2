@@ -1,58 +1,43 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openimageio: add many knownVulnerabilties
+Subject: [PATCH 0/2] [22.11] gitlab-runner: 15.5.1 -> 15.7.2
 Date: Sat, 14 Jan 2023 14:35:12 +0000
-Message-ID: <210711.patch.74de9a9cc78f@nixpkgs.nixlore.dev>
-In-Reply-To: <210711@nixpkgs.nixlore.dev>
-References: <210711@nixpkgs.nixlore.dev>
+Message-ID: <210712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210711/commits/74de9a9cc78f11b15c6feac3bc32db32db7b88da
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210712
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2de41666301f3e370c7b6ed736d0a1f5238d7122)
----
- .../graphics/openimageio/default.nix          | 29 +++++++++++++++++++
- 1 file changed, 29 insertions(+)
+Upstream support for gitlab-runner 15.5 will end soon.
 
-diff --git a/pkgs/applications/graphics/openimageio/default.nix b/pkgs/applications/graphics/openimageio/default.nix
-index e5262ab98d0a..62dd3f4cc2c9 100644
---- a/pkgs/applications/graphics/openimageio/default.nix
-+++ b/pkgs/applications/graphics/openimageio/default.nix
-@@ -44,5 +44,34 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     maintainers = [ maintainers.goibhniu ];
-     platforms = platforms.unix;
-+    knownVulnerabilities = [
-+      # all discovered in 2.x but there is no reason to
-+      # believe that these or similar vulnerabilties aren't
-+      # present in the totally unmaintained 1.x branch
-+      "CVE-2022-36354"
-+      "CVE-2022-38143"
-+      "CVE-2022-41639"
-+      "CVE-2022-41649"
-+      "CVE-2022-41684"
-+      "CVE-2022-41794"
-+      "CVE-2022-41837"
-+      "CVE-2022-41838"
-+      "CVE-2022-41977"
-+      "CVE-2022-41981"
-+      "CVE-2022-41988"
-+      "CVE-2022-41999"
-+      "CVE-2022-43592"
-+      "CVE-2022-43593"
-+      "CVE-2022-43594"
-+      "CVE-2022-43595"
-+      "CVE-2022-43596"
-+      "CVE-2022-43597"
-+      "CVE-2022-43598"
-+      "CVE-2022-43599"
-+      "CVE-2022-43600"
-+      "CVE-2022-43601"
-+      "CVE-2022-43602"
-+      "CVE-2022-43603"
-+    ];
-   };
- }
+Closes #206924
+###### Description of changes
+https://gitlab.com/gitlab-org/gitlab-runner/-/commit/181f788ed717327628f80cf34aec71980d4b1643
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210712
+base-commit: a83ed85c14fcf242653df6f4b0974b7e1c73c6c6
