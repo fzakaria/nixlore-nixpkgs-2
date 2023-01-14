@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-22.11] nixos/firefox: add more options
-Date: Sat, 14 Jan 2023 03:33:33 +0000
-Message-ID: <210557.merged.1673667213@nixpkgs.nixlore.dev>
-In-Reply-To: <210557@nixpkgs.nixlore.dev>
-References: <210557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.11.3 -> 0.11.4
+Date: Sat, 14 Jan 2023 03:37:04 +0000
+Message-ID: <210609.r1248719647@nixpkgs.nixlore.dev>
+In-Reply-To: <210609@nixpkgs.nixlore.dev>
+References: <210609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210557
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210609#pullrequestreview-1248719647
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 910dd09ac3190c0bf9b3fc70439c03f1612b7f3b.
+Approved.
+
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
