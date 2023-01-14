@@ -1,19 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_aerc:_0.13.0_=E2=86=92_0.14.0?=
-Date: Sat, 14 Jan 2023 15:20:31 +0000
-Message-ID: <209069.c1382820752@nixpkgs.nixlore.dev>
-In-Reply-To: <209069@nixpkgs.nixlore.dev>
-References: <209069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-01-05
+Date: Sat, 14 Jan 2023 16:26:33 +0000
+Message-ID: <209180.c1382844429@nixpkgs.nixlore.dev>
+In-Reply-To: <209180@nixpkgs.nixlore.dev>
+References: <209180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209069#issuecomment-1382820752
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209180#issuecomment-1382844429
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- aerc
+Most failed packages at this point are due to recursing into python311.pkgs, which will receive fixes over the next weeks and months, as libraries are catching up.
