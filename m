@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 389-ds-base: 2.3.0 -> 2.3.1
-Date: Sat, 14 Jan 2023 13:28:57 +0000
-Message-ID: <210167.c1382738678@nixpkgs.nixlore.dev>
-In-Reply-To: <210167@nixpkgs.nixlore.dev>
-References: <210167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: Allow local builds when --target-host is used again
+Date: Sat, 14 Jan 2023 13:32:52 +0000
+Message-ID: <210382.r1248774837@nixpkgs.nixlore.dev>
+In-Reply-To: <210382@nixpkgs.nixlore.dev>
+References: <210382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210167#issuecomment-1382738678
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210382#pullrequestreview-1248774837
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/797
+Yes! Thank you! This fixes the problems I reported in https://github.com/NixOS/nixpkgs/pull/148921#issuecomment-1380667128 .
+
+Reviewed-by: arjan-s <arjan-s@users.noreply.github.com>
