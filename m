@@ -1,27 +1,17 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] xivlauncher: 1.0.2 -> 1.0.3
-Date: Sat, 14 Jan 2023 19:19:15 +0000
-Message-ID: <210737.rc1070390970@nixpkgs.nixlore.dev>
-In-Reply-To: <210737.patch.2556ba08eef1@nixpkgs.nixlore.dev>
-References: <210737@nixpkgs.nixlore.dev> <210737.patch.2556ba08eef1@nixpkgs.nixlore.dev>
+Date: Sat, 14 Jan 2023 19:20:11 +0000
+Message-ID: <210737.c1382893763@nixpkgs.nixlore.dev>
+In-Reply-To: <210737@nixpkgs.nixlore.dev>
+References: <210737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#discussion_r1070390970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210737#issuecomment-1382893763
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
-> @@ -13,7 +13,7 @@ in
->        owner = "goatcorp";
->        repo = "XIVLauncher.Core";
->        inherit rev;
-> -      sha256 = "DlSMxIbgzL5cy+A5nm7ZaA2A0TdINtq2GHW27uxORKI=";
-> +      sha256 = "aQVfW6Ef8X6L6hBEOCY/Py5tEyorXqtOO3v70mD7efA=";
+> probably worth removing `ashkitten` from maintainers (per request on discord)
 
-Why is the bare base-64 hash used? This would probably be better off using SRI:
-
-```suggestion
-      hash = "sha256-aQVfW6Ef8X6L6hBEOCY/Py5tEyorXqtOO3v70mD7efA=";
-```
+@sersorrel Can you have them submit a PR themselves, if possible?
