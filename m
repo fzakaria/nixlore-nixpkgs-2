@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-nextest: 0.9.48 -> 0.9.49
-Date: Sat, 14 Jan 2023 02:45:59 +0000
-Message-ID: <210611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-nextest: 0.9.48 -> 0.9.49
+Date: Sat, 14 Jan 2023 02:46:00 +0000
+Message-ID: <210611.patch.d6592f72c382@nixpkgs.nixlore.dev>
+In-Reply-To: <210611@nixpkgs.nixlore.dev>
+References: <210611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210611/commits/d6592f72c382929fa72e3c7c2c035723d30e2d04
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/nextest-rs/nextest/compare/cargo-nextest-0.9.48...cargo-nextest-0.9.49
 
 Changelog: https://nexte.st/CHANGELOG.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210611
-base-commit: f907e2ee5ed7a41e5c57f0d88f09a9fcb388ec0f
+ pkgs/development/tools/rust/cargo-nextest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
+index 676a09bae86c..4d8e76b59e9a 100644
+--- a/pkgs/development/tools/rust/cargo-nextest/default.nix
++++ b/pkgs/development/tools/rust/cargo-nextest/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-nextest";
+-  version = "0.9.48";
++  version = "0.9.49";
+ 
+   src = fetchFromGitHub {
+     owner = "nextest-rs";
+     repo = "nextest";
+     rev = "cargo-nextest-${version}";
+-    sha256 = "sha256-y1Ka9XEXuwavAI23C4UmjTHraHHnbsA3QzDIkkSqfoU=";
++    sha256 = "sha256-QonjtUw9CAEcGkjyq5Iv5CTo4gGUuFXSS2QVi/Ub2j4=";
+   };
+ 
+-  cargoSha256 = "sha256-1LsAbBdRz5Xf+LF/eOc34d+SQ0Ein8JW5/4v7ZZEFqA=";
++  cargoSha256 = "sha256-+L6+hRCnYqWmO5G1nctT0Ly74DhvUYhMvQroSDFMREg=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
