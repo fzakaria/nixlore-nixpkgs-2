@@ -1,17 +1,19 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wordpress: DB_PASSWORD not always set
-Date: Sun, 15 Jan 2023 12:39:09 +0000
-Message-ID: <210893.c1383140747@nixpkgs.nixlore.dev>
-In-Reply-To: <210893@nixpkgs.nixlore.dev>
-References: <210893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: remove bundled plugins and themes
+Date: Sun, 15 Jan 2023 12:41:10 +0000
+Message-ID: <210873.c1383141108@nixpkgs.nixlore.dev>
+In-Reply-To: <210873@nixpkgs.nixlore.dev>
+References: <210873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210893#issuecomment-1383140747
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210873#issuecomment-1383141108
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not manually tested it, but as best as I can grok, they set whatever the user provides, so `define( 'DB_PASSWORD', "" );` seems more canonical?
+Result of `nixpkgs-review pr 210873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/WordPress/WordPress/blob/master/wp-admin/setup-config.php#L296
+  1 test built:
+
+- nixosTests.wordpress
