@@ -1,23 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpress: remove bundled plugins and themes
-Date: Sun, 15 Jan 2023 12:34:21 +0000
-Message-ID: <210873.c1383139847@nixpkgs.nixlore.dev>
-In-Reply-To: <210873@nixpkgs.nixlore.dev>
-References: <210873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.{nbclassic,notebook-shim,notebook,einops,xarray-einstats,arviz}: unbreak
+Date: Sun, 15 Jan 2023 12:34:30 +0000
+Message-ID: <210823.r1249210942@nixpkgs.nixlore.dev>
+In-Reply-To: <210823@nixpkgs.nixlore.dev>
+References: <210823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210873#issuecomment-1383139847
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210823#pullrequestreview-1249210942
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package blacklisted:
+LGTM about einops
 
-- nixos-install-tools
-
-  1 package built:
-
-- wordpress (wordpress6_1)
+Reviewed-by: yl3dy <yl3dy@users.noreply.github.com>
