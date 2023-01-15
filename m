@@ -1,104 +1,58 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] dtv-scan-tables: rename to `dtv-scan-tables_tvheadend`
-Date: Sun, 15 Jan 2023 12:52:47 +0000
-Message-ID: <210907.patch.0a2b99bbc2cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] dtv-scan-tables_linuxtv: init at 2022-04-30-57ed29822750
+Date: Sun, 15 Jan 2023 12:52:48 +0000
+Message-ID: <210907.patch.d425725ce325@nixpkgs.nixlore.dev>
 In-Reply-To: <210907@nixpkgs.nixlore.dev>
 References: <210907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210907/commits/0a2b99bbc2cc727dcdacb3196df67114269565f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210907/commits/d425725ce32504d43aa8e411d56c2b766314b9df
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens in preparation of the introduction
-of an alternate version, maintained by linuxtv.
+As this is the original repository of dtv scan tables,
+and is still actively maintained, it becomes
+the new default package for `dtv-scan-tables`.
 ---
- pkgs/data/misc/dtv-scan-tables/default.nix   | 45 --------------------
- pkgs/data/misc/dtv-scan-tables/tvheadend.nix | 45 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  6 ++-
- 3 files changed, 49 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/data/misc/dtv-scan-tables/default.nix
- create mode 100644 pkgs/data/misc/dtv-scan-tables/tvheadend.nix
+ pkgs/data/misc/dtv-scan-tables/linuxtv.nix | 54 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/data/misc/dtv-scan-tables/linuxtv.nix
 
-diff --git a/pkgs/data/misc/dtv-scan-tables/default.nix b/pkgs/data/misc/dtv-scan-tables/default.nix
-deleted file mode 100644
-index 0c53436f8e5f..000000000000
---- a/pkgs/data/misc/dtv-scan-tables/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, v4l-utils
--}:
--
--stdenv.mkDerivation rec {
--  pname = "dtv-scan-tables";
--  version = "20221027";
--
--  src = fetchFromGitHub {
--    owner = "tvheadend";
--    repo = "dtv-scan-tables";
--    rev = "2a3dbfbab129c00d3f131c9c2f06b2be4c06fec6";
--    hash = "sha256-bJ+naUs3TDFul4PmpnWYld3j1Se+1X6U9jnECe3sno0=";
--  };
--
--  nativeBuildInputs = [
--    v4l-utils
--  ];
--
--  makeFlags = [
--    "PREFIX=$(out)"
--  ];
--
--  allowedReferences = [ ];
--
--  meta = with lib; {
--    description = "Digital TV (DVB) channel/transponder scan tables";
--    homepage = "https://github.com/tvheadend/dtv-scan-tables";
--    license = with licenses; [ gpl2Only lgpl21Only ];
--    longDescription = ''
--      When scanning for dvb channels,
--      most applications require an initial set of
--      transponder coordinates (frequencies etc.).
--      These coordinates differ, depending of the
--      receiver's location or on the satellite.
--      The package delivers a collection of transponder
--      tables ready to be used by software like "dvbv5-scan".
--      The package at hand is maintained and used by tvheadend,
--      it is a fork of the original one hosted by linuxtv.org.
--    '';
--    maintainers = with maintainers; [ ];
--  };
--}
-diff --git a/pkgs/data/misc/dtv-scan-tables/tvheadend.nix b/pkgs/data/misc/dtv-scan-tables/tvheadend.nix
+diff --git a/pkgs/data/misc/dtv-scan-tables/linuxtv.nix b/pkgs/data/misc/dtv-scan-tables/linuxtv.nix
 new file mode 100644
-index 000000000000..b2edc34e5ea1
+index 000000000000..dcbf20c38e8d
 --- /dev/null
-+++ b/pkgs/data/misc/dtv-scan-tables/tvheadend.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/data/misc/dtv-scan-tables/linuxtv.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, stdenv
-+, fetchFromGitHub
++, fetchurl
 +, v4l-utils
 +}:
 +
++let
++
++  version_ = "2022-04-30-57ed29822750";
++
++in
++
 +stdenv.mkDerivation rec {
 +  pname = "dtv-scan-tables";
-+  version = "20221027-tvheadend";
++  version = "${version_}-linuxtv";
 +
-+  src = fetchFromGitHub {
-+    owner = "tvheadend";
-+    repo = "dtv-scan-tables";
-+    rev = "2a3dbfbab129c00d3f131c9c2f06b2be4c06fec6";
-+    hash = "sha256-bJ+naUs3TDFul4PmpnWYld3j1Se+1X6U9jnECe3sno0=";
++  src = fetchurl {
++    url = "https://linuxtv.org/downloads/${pname}/${pname}-${version_}.tar.bz2";
++    hash = "sha256-amJoqjkkWTePo6E5IvwBWj+mP/gi9LDWTTPXE1Cm7J4=";
 +  };
 +
 +  nativeBuildInputs = [
 +    v4l-utils
 +  ];
++
++  sourceRoot = "usr/share/dvb";
 +
 +  makeFlags = [
 +    "PREFIX=$(out)"
@@ -107,8 +61,13 @@ index 000000000000..b2edc34e5ea1
 +  allowedReferences = [ ];
 +
 +  meta = with lib; {
++    # git repo with current revision is here:
++    #downloadPage = "https://git.linuxtv.org/dtv-scan-tables.git";
++    # Weekly releases are supposed to be here
++    downloadPage = "https://linuxtv.org/downloads/dtv-scan-tables/";
++    # but sometimes they lag behind several weeks or even months.
 +    description = "Digital TV (DVB) channel/transponder scan tables";
-+    homepage = "https://github.com/tvheadend/dtv-scan-tables";
++    homepage = "https://www.linuxtv.org/wiki/index.php/Dtv-scan-tables";
 +    license = with licenses; [ gpl2Only lgpl21Only ];
 +    longDescription = ''
 +      When scanning for dvb channels,
@@ -118,33 +77,21 @@ index 000000000000..b2edc34e5ea1
 +      receiver's location or on the satellite.
 +      The package delivers a collection of transponder
 +      tables ready to be used by software like "dvbv5-scan".
-+      The package at hand is maintained and used by tvheadend,
-+      it is a fork of the original one hosted by linuxtv.org.
 +    '';
-+    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ yarny ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b78cb7e02726..0cf56a4936b1 100644
+index 0cf56a4936b1..822c98b306d3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -455,7 +455,7 @@ with pkgs;
+@@ -455,7 +455,9 @@ with pkgs;
  
    dsq = callPackage ../tools/misc/dsq { };
  
--  dtv-scan-tables = callPackage ../data/misc/dtv-scan-tables { };
-+  dtv-scan-tables_tvheadend = callPackage ../data/misc/dtv-scan-tables/tvheadend.nix { };
++  dtv-scan-tables_linuxtv = callPackage ../data/misc/dtv-scan-tables/linuxtv.nix { };
+   dtv-scan-tables_tvheadend = callPackage ../data/misc/dtv-scan-tables/tvheadend.nix { };
++  dtv-scan-tables = dtv-scan-tables_linuxtv;
  
    dufs = callPackage ../servers/http/dufs {
      inherit (darwin.apple_sdk.frameworks) Security;
-@@ -37818,7 +37818,9 @@ with pkgs;
- 
-   tvbrowser-bin = callPackage ../applications/misc/tvbrowser/bin.nix { };
- 
--  tvheadend = callPackage ../servers/tvheadend { };
-+  tvheadend = callPackage ../servers/tvheadend {
-+    dtv-scan-tables = dtv-scan-tables_tvheadend;
-+  };
- 
-   twiggy = callPackage ../development/tools/twiggy { };
- 
