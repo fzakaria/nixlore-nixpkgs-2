@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmarc-metrics-exporter: 0.8.0 -> 0.9.0
-Date: Sun, 15 Jan 2023 18:26:35 +0000
-Message-ID: <209702.merged.1673807195@nixpkgs.nixlore.dev>
-In-Reply-To: <209702@nixpkgs.nixlore.dev>
-References: <209702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime4-dev: 4141 -> 4147
+Date: Sun, 15 Jan 2023 19:37:02 +0000
+Message-ID: <209894.c1383233291@nixpkgs.nixlore.dev>
+In-Reply-To: <209894@nixpkgs.nixlore.dev>
+References: <209894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209702
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209894#issuecomment-1383233291
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e070c4002b0615ea09f90d7af8ef42f9f8a9a5e.
+Plug-in host now depends on SQLite, crashing otherwise:
+
+```
+error: plugin_host-3.3 has exited unexpectedly, some plugin functionality won't be available until Sublime Text has been restarted
+```
+
+Fixed it and seems to work.
