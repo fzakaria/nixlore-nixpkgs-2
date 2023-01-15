@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] treewide: remove myself (ma27) as maintainer from a bunch of pkgs I don't use anymore
-Date: Sun, 15 Jan 2023 18:47:25 +0000
-Message-ID: <210964.c1383222991@nixpkgs.nixlore.dev>
-In-Reply-To: <210964@nixpkgs.nixlore.dev>
-References: <210964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-docs: Various small improvements
+Date: Sun, 15 Jan 2023 18:48:29 +0000
+Message-ID: <210922.rc1070664407@nixpkgs.nixlore.dev>
+In-Reply-To: <210922.rc1070661456@nixpkgs.nixlore.dev>
+References: <210922@nixpkgs.nixlore.dev> <210922.rc1070661456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210964#issuecomment-1383222991
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210922#discussion_r1070664407
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To not get notifications for backport PRs of these packages.
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -519,7 +571,7 @@ enter a shell with all the package's dependencies available using `nix-shell
+>  -A env default.nix`. If you have `cabal-install` installed globally, it'll work
+>  inside the shell as expected.
+>  
+> -### shellFor {#ssec-haskell-shellFor}
+> +### shellFor {#sec-haskell-shellFor}
+
+I agree, since these anchors are semi user-facing.
