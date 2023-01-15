@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox-bin-unwrapped: 108.0 -> 108.0.2
-Date: Sun, 15 Jan 2023 08:56:41 +0000
-Message-ID: <209662.c1383093230@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2023 08:56:45 +0000
+Message-ID: <209662.c1383093255@nixpkgs.nixlore.dev>
 In-Reply-To: <209662@nixpkgs.nixlore.dev>
 References: <209662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209662#issuecomment-1383093230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209662#issuecomment-1383093255
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
