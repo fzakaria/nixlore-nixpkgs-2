@@ -1,24 +1,41 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: include a substitutable copy of the manual
-Date: Sun, 15 Jan 2023 22:14:15 +0000
-Message-ID: <210966.c1383267071@nixpkgs.nixlore.dev>
-In-Reply-To: <210966@nixpkgs.nixlore.dev>
-References: <210966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hannom: fix build
+Date: Sun, 15 Jan 2023 22:18:03 +0000
+Message-ID: <210994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383267071
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210994
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, here's what I've discovered:
+###### Description of changes
 
-- `isoImage` and friends do not actually make the manuals differ, because they're not included in the base modules (`module-list.nix`) and `includeAllModules` is off by default.
-- for the manual to be a cache miss on the ISO,
-  - it must not be cached in cache.nixos.org, which can happen if the ISO is built from an old revision
-  - AND it must not be included in the ISO, which happens when `documentation.doc.enable` is `false`, which is the case since https://github.com/NixOS/nixpkgs/pull/173661
+#210832
 
-So it seems like the obvious fix for the ISO is to reënable `documentation.doc.enable` in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix.
+###### Things done
 
-Not sure about the tests.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210994
+base-commit: 1cb8b4a401a3dbd952c4aff24441d5afa6d52335
