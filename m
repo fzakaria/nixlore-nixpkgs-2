@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "IllustratedMan-code" <IllustratedMan-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia-X11 build fails on 22.05 with kernel 6.0
-Date: Sun, 15 Jan 2023 07:57:57 +0000
-Message-ID: <195654.c1383082246@nixpkgs.nixlore.dev>
-In-Reply-To: <195654@nixpkgs.nixlore.dev>
-References: <195654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 22.04.5 -> 22.10.4
+Date: Sun, 15 Jan 2023 19:37:45 +0000
+Message-ID: <195835.rc1070674149@nixpkgs.nixlore.dev>
+In-Reply-To: <195835.rc1070195738@nixpkgs.nixlore.dev>
+References: <195835@nixpkgs.nixlore.dev> <195835.rc1070195738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195654#issuecomment-1383082246
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195835#discussion_r1070674149
+X-GitHub-Login: IllustratedMan-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, OK.  I didn't know details of current nvidia situation.
+> diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
+> @@ -2,55 +2,56 @@
+> [...]
+> +        Nextflow is a bioinformatics workflow manager that enables the development of portable and reproducible workflows.
+> +        It supports deploying workflows on a variety of execution platforms including local, HPC schedulers, AWS Batch, Google Cloud Life Sciences, and Kubernetes.
+> +        Additionally, it provides support for manage your workflow dependencies through built-in support for Conda, Docker, Singularity, and Modules.
+> +      '';
+> +      homepage = "https://www.nextflow.io/";
+> +      changelog = "https://github.com/nextflow-io/nextflow/releases";
+> +      license = licenses.asl20;
+> +      maintainers = [ maintainers.Etjean maintainers.IllustratedMan-code maintainers.Emiller88 maintainers.stianlagstad ];
+
+Done
