@@ -1,41 +1,125 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove myself (ma27) as maintainer from a bunch of pkgs I don't use anymore
-Date: Sun, 15 Jan 2023 17:53:37 +0000
-Message-ID: <210957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove myself (ma27) as maintainer from a bunch of pkgs I don't use anymore
+Date: Sun, 15 Jan 2023 17:53:38 +0000
+Message-ID: <210957.patch.52e277d501a8@nixpkgs.nixlore.dev>
+In-Reply-To: <210957@nixpkgs.nixlore.dev>
+References: <210957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210957/commits/52e277d501a856430ae446b017d023a2ac50a05d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Removed myself from as maintainer from packages I don't use anymore.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210957
-base-commit: e2ac17f781dda8eef54f166996bfcd315ddb591f
+ pkgs/applications/science/astronomy/stellarium/default.nix   | 2 +-
+ pkgs/applications/window-managers/i3/status-rust.nix         | 2 +-
+ pkgs/applications/window-managers/sway/lock-effects.nix      | 2 +-
+ pkgs/development/tools/language-servers/rnix-lsp/default.nix | 2 +-
+ pkgs/development/tools/misc/jiq/default.nix                  | 2 +-
+ pkgs/tools/misc/gotify-cli/default.nix                       | 2 +-
+ pkgs/tools/networking/dogdns/default.nix                     | 2 +-
+ pkgs/tools/wayland/clipman/default.nix                       | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index 559c36ece8c9..89ba8bf0e9d9 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -69,6 +69,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://stellarium.org/";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ ma27 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
+index ddc4383fbd73..d36ac492f985 100644
+--- a/pkgs/applications/window-managers/i3/status-rust.nix
++++ b/pkgs/applications/window-managers/i3/status-rust.nix
+@@ -57,7 +57,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Very resource-friendly and feature-rich replacement for i3status";
+     homepage = "https://github.com/greshake/i3status-rust";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ backuitist globin ma27 ];
++    maintainers = with maintainers; [ backuitist globin ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/window-managers/sway/lock-effects.nix b/pkgs/applications/window-managers/sway/lock-effects.nix
+index 52ff05a41878..b7e07444a06b 100644
+--- a/pkgs/applications/window-managers/sway/lock-effects.nix
++++ b/pkgs/applications/window-managers/sway/lock-effects.nix
+@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
+     inherit (src.meta) homepage;
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ gnxlxnxx ma27 ];
++    maintainers = with maintainers; [ gnxlxnxx ];
+   };
+ }
+diff --git a/pkgs/development/tools/language-servers/rnix-lsp/default.nix b/pkgs/development/tools/language-servers/rnix-lsp/default.nix
+index a587f87b3da7..7a05f2fa431d 100644
+--- a/pkgs/development/tools/language-servers/rnix-lsp/default.nix
++++ b/pkgs/development/tools/language-servers/rnix-lsp/default.nix
+@@ -18,6 +18,6 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "A work-in-progress language server for Nix, with syntax checking and basic completion";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ma27 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/development/tools/misc/jiq/default.nix b/pkgs/development/tools/misc/jiq/default.nix
+index 61477a4c7de0..2d566b0eac93 100644
+--- a/pkgs/development/tools/misc/jiq/default.nix
++++ b/pkgs/development/tools/misc/jiq/default.nix
+@@ -26,6 +26,6 @@ buildGoModule rec {
+     homepage = "https://github.com/fiatjaf/jiq";
+     license = licenses.mit;
+     description = "jid on jq - interactive JSON query tool using jq expressions";
+-    maintainers = with maintainers; [ ma27 ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/tools/misc/gotify-cli/default.nix b/pkgs/tools/misc/gotify-cli/default.nix
+index c544a70d8686..a171ba43d6d5 100644
+--- a/pkgs/tools/misc/gotify-cli/default.nix
++++ b/pkgs/tools/misc/gotify-cli/default.nix
+@@ -25,7 +25,7 @@ buildGoModule rec {
+     license = licenses.mit;
+     homepage = "https://github.com/gotify/cli";
+     description = "A command line interface for pushing messages to gotify/server";
+-    maintainers = with maintainers; [ ma27 ];
++    maintainers = with maintainers; [ ];
+     mainProgram = "gotify";
+   };
+ }
+diff --git a/pkgs/tools/networking/dogdns/default.nix b/pkgs/tools/networking/dogdns/default.nix
+index 0adca07798f2..288c5a073820 100644
+--- a/pkgs/tools/networking/dogdns/default.nix
++++ b/pkgs/tools/networking/dogdns/default.nix
+@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Command-line DNS client";
+     homepage = "https://dns.lookup.dog";
+     license = licenses.eupl12;
+-    maintainers = with maintainers; [ bbigras ma27 ];
++    maintainers = with maintainers; [ bbigras ];
+     mainProgram = "dog";
+   };
+ }
+diff --git a/pkgs/tools/wayland/clipman/default.nix b/pkgs/tools/wayland/clipman/default.nix
+index 3c974f4cb779..d91699ba7295 100644
+--- a/pkgs/tools/wayland/clipman/default.nix
++++ b/pkgs/tools/wayland/clipman/default.nix
+@@ -31,7 +31,7 @@ buildGoModule rec {
+     homepage = "https://github.com/yory8/clipman";
+     description = "A simple clipboard manager for Wayland";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ma27 ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }
