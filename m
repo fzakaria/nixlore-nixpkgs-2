@@ -1,15 +1,23 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: fix source url
-Date: Sun, 15 Jan 2023 16:32:05 +0000
-Message-ID: <210945.c1383194070@nixpkgs.nixlore.dev>
-In-Reply-To: <210945@nixpkgs.nixlore.dev>
-References: <210945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy-sh: Create data folder and auth database
+Date: Sun, 15 Jan 2023 16:32:36 +0000
+Message-ID: <210935.rc1070635807@nixpkgs.nixlore.dev>
+In-Reply-To: <210935.rc1070630108@nixpkgs.nixlore.dev>
+References: <210935@nixpkgs.nixlore.dev> <210935.rc1070630108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210945#issuecomment-1383194070
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210935#discussion_r1070635807
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+> @@ -59,6 +59,10 @@ in
+>          systemPackages = [ cfg.package ];
+>        };
+>  
+> +      services.uptime-kuma.settings = {
+> +        auth-file = "/var/lib/ntfy-sh/user.db";
+
+Can you rename the commit to match the PR title?
