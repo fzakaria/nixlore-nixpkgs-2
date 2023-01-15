@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-exporters: fix rspamd exporter
-Date: Sun, 15 Jan 2023 01:12:02 +0000
-Message-ID: <208715.r1249072040@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2023 01:12:41 +0000
+Message-ID: <208715.c1383011987@nixpkgs.nixlore.dev>
 In-Reply-To: <208715@nixpkgs.nixlore.dev>
 References: <208715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208715#pullrequestreview-1249072040
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208715#issuecomment-1383011987
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/803
