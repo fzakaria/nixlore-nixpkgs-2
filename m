@@ -1,17 +1,29 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Use dune 3 for a few OCaml tools
+Subject: Re: [PATCH 0/1] haskell-docs: Various small improvements
 Date: Sun, 15 Jan 2023 18:32:31 +0000
-Message-ID: <210884.r1249321152@nixpkgs.nixlore.dev>
-In-Reply-To: <210884@nixpkgs.nixlore.dev>
-References: <210884@nixpkgs.nixlore.dev>
+Message-ID: <210922.rc1070661753@nixpkgs.nixlore.dev>
+In-Reply-To: <210922.patch.26ef8978d859@nixpkgs.nixlore.dev>
+References: <210922@nixpkgs.nixlore.dev> <210922.patch.26ef8978d859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210884#pullrequestreview-1249321152
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210922#discussion_r1070661753
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -602,7 +653,51 @@ pkgs.haskellPackages.shellFor {
+> [...]
+> +
+> +```nix
+> +pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" "94" ]; }
+> +```
+> +
+> +When you run `haskell-language-server-wrapper` it will detect the GHC
+> +version used by the project you are working on (by asking e.g. cabal or
+> +stack) and pick the appropriate above mentioned binary from your path.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+```suggestion
+stack) and pick the appropriate versioned binary from your path.
+```
