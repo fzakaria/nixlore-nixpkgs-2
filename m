@@ -1,15 +1,23 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ntfy-sh: Nixos test is failing
-Date: Sun, 15 Jan 2023 16:06:51 +0000
-Message-ID: <210926.closed.1673798811@nixpkgs.nixlore.dev>
-In-Reply-To: <210926@nixpkgs.nixlore.dev>
-References: <210926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy-sh: Create data folder and auth database
+Date: Sun, 15 Jan 2023 16:07:30 +0000
+Message-ID: <210935.rc1070630108@nixpkgs.nixlore.dev>
+In-Reply-To: <210935.patch.d32f9548cbcc@nixpkgs.nixlore.dev>
+References: <210935@nixpkgs.nixlore.dev> <210935.patch.d32f9548cbcc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210935#discussion_r1070630108
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+> @@ -59,6 +59,10 @@ in
+>          systemPackages = [ cfg.package ];
+>        };
+>  
+> +      services.uptime-kuma.settings = {
+> +        auth-file = "/var/lib/ntfy-sh/user.db";
+
+`lib.mkDefault` would be good
