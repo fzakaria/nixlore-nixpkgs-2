@@ -1,15 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] Merge pull request #211166 from SuperSandro2000/archisteamfarm
-Date: Sun, 15 Jan 2023 04:50:26 +0000
-Message-ID: <210824.patch.ba7c6ef47b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nix-generate-from-cpan: deprecate phases
+Date: Sun, 15 Jan 2023 04:50:27 +0000
+Message-ID: <210824.patch.5156a73223bb@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/ba7c6ef47b14f054a4155aa75cf77742ad5a349b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/5156a73223bb0d38511cd8acb7aad011e0b41265
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ba7c6ef47b14f054a4155aa75cf77742ad5a349b is a merge and has no patch of its own.]
+---
+ maintainers/scripts/nix-generate-from-cpan.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/maintainers/scripts/nix-generate-from-cpan.nix b/maintainers/scripts/nix-generate-from-cpan.nix
+index 9f9833d40607..bf48a5318611 100644
+--- a/maintainers/scripts/nix-generate-from-cpan.nix
++++ b/maintainers/scripts/nix-generate-from-cpan.nix
+@@ -9,15 +9,14 @@ stdenv.mkDerivation {
+     perl GetoptLongDescriptive CPANPLUS Readonly LogLog4perl
+   ];
+ 
+-  phases = [ "installPhase" ];
++  dontUnpack = true;
+ 
+-  installPhase =
+-    ''
+-      mkdir -p $out/bin
+-      cp ${./nix-generate-from-cpan.pl} $out/bin/nix-generate-from-cpan
+-      patchShebangs $out/bin/nix-generate-from-cpan
+-      wrapProgram $out/bin/nix-generate-from-cpan --set PERL5LIB $PERL5LIB
+-    '';
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ${./nix-generate-from-cpan.pl} $out/bin/nix-generate-from-cpan
++    patchShebangs $out/bin/nix-generate-from-cpan
++    wrapProgram $out/bin/nix-generate-from-cpan --set PERL5LIB $PERL5LIB
++  '';
+ 
+   meta = {
+     maintainers = with lib.maintainers; [ eelco ];
