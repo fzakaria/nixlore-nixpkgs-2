@@ -1,28 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyahocorasick: 2.0.0b1 -> 2.0.0
-Date: Sun, 15 Jan 2023 10:44:13 +0000
-Message-ID: <210869.c1383116999@nixpkgs.nixlore.dev>
-In-Reply-To: <210869@nixpkgs.nixlore.dev>
-References: <210869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boot.initrd.secrets fixes
+Date: Sun, 15 Jan 2023 10:44:14 +0000
+Message-ID: <210812.r1249183683@nixpkgs.nixlore.dev>
+In-Reply-To: <210812@nixpkgs.nixlore.dev>
+References: <210812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210869#issuecomment-1383116999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210812#pullrequestreview-1249183683
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Not super happy about the bind mount thing but I don't see a better way.
 
-  3 packages failed to build:
+Could you rebase on master and change
 
-- checkov
-- python310Packages.scancode-toolkit
-- python311Packages.scancode-toolkit
+https://github.com/NixOS/nixpkgs/blob/2d798b38ac8473e7cc6a3d4b38d7651cbd56fda5/nixos/tests/installer.nix#L52
 
-  4 packages built:
-
-- detect-secrets (python310Packages.detect-secrets)
-- python310Packages.pyahocorasick
-- python311Packages.detect-secrets
-- python311Packages.pyahocorasick
+to a relative path?
