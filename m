@@ -1,27 +1,25 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monai: unbreak
-Date: Sun, 15 Jan 2023 07:22:56 +0000
-Message-ID: <205721.rc1070521434@nixpkgs.nixlore.dev>
-In-Reply-To: <205721.rc1070518849@nixpkgs.nixlore.dev>
-References: <205721@nixpkgs.nixlore.dev> <205721.rc1070518849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pynrrd: unbreak
+Date: Sun, 15 Jan 2023 09:00:35 +0000
+Message-ID: <205731.c1383094410@nixpkgs.nixlore.dev>
+In-Reply-To: <205731@nixpkgs.nixlore.dev>
+References: <205731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205721#discussion_r1070521434
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205731#issuecomment-1383094410
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/monai/default.nix b/pkgs/development/python-modules/monai/default.nix
-> @@ -12,19 +12,19 @@
-> [...]
-> -    hash = "sha256-BnsgZpkXsY2l6inuzOkuvK4zJqYs2dj7jF5gKKiLnZM=";
-> +    hash = "sha256-XTjZhynIiFtFjJSW6rRAnpErZvf6QHkuK4e2L6l3naM=";
->    };
->  
->    # Ninja is not detected by setuptools for some reason even though it's present:
->    postPatch = ''
-> -    substituteInPlace "setup.cfg" --replace "ninja" ""
-> +    substituteInPlace "setup.cfg" --replace "    ninja" ""
+Result of `nixpkgs-review pr 205731` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's because they added an installation option `monai[ninja]` so `setup.cfg` got a line `ninja =` which we don't want to match.
+  2 packages failed to build:
+
+- python311Packages.nptyping
+- python311Packages.pynrrd
+
+  2 packages built:
+
+- python310Packages.nptyping
+- python310Packages.pynrrd
