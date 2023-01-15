@@ -1,84 +1,42 @@
-From: "baronleonardo" <baronleonardo@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't run a simple example of SDL2 when using the static version
-Date: Sun, 15 Jan 2023 06:57:52 +0000
-Message-ID: <210836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discourse.plugins.discourse-reactions: Init
+Date: Sun, 15 Jan 2023 06:57:59 +0000
+Message-ID: <210837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210836
-X-GitHub-Login: baronleonardo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210837
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm currently trying this simple code
-```cpp
-#include <SDL2/SDL.h>
-#include <stdio.h>
+###### Description of changes
 
-#define SCREEN_WIDTH 640
-#define SCREEN_HEIGHT 480
+Add [Discourse Reactions](https://github.com/discourse/discourse-reactions) to list of discourse plugins.
 
-int main(int argc, char* args[]) {
-  SDL_Window* window = NULL;
-  SDL_Surface* screenSurface = NULL;
-  if (SDL_Init(SDL_INIT_VIDEO) < 0) {
-    fprintf(stderr, "could not initialize sdl2: %s\n", SDL_GetError());
-    return 1;
-  }
-  window = SDL_CreateWindow(
-			    "hello_sdl2",
-			    SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-			    SCREEN_WIDTH, SCREEN_HEIGHT,
-			    SDL_WINDOW_SHOWN
-			    );
-  if (window == NULL) {
-    fprintf(stderr, "could not create window: %s\n", SDL_GetError());
-    return 1;
-  }
-  screenSurface = SDL_GetWindowSurface(window);
-  SDL_FillRect(screenSurface, NULL, SDL_MapRGB(screenSurface->format, 0xFF, 0xFF, 0xFF));
-  SDL_UpdateWindowSurface(window);
-  SDL_Delay(2000);
-  SDL_DestroyWindow(window);
-  SDL_Quit();
-  return 0;
-}
-```
-with this cmake
-```cmake
-cmake_minimum_required(VERSION 3.16)
-project(t)
-add_executable(t main.cpp)
-find_package(SDL2 REQUIRED)
-include_directories(${SDL2_INCLUDE_DIRS})
-target_link_libraries(t ${SDL2_STATIC_LIBRARIES})
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p cmake "SDL2.override { withStatic = true; }"`
-2. `cmake -S. -B build`
-3. `cmake --build build`
-4. `SDL_VIDEODRIVER=wayland build/t`
-5. could not initialize sdl2: wayland not available
+###### Things done
 
-### Additional context
-If I replaced this line in cmake `target_link_libraries(t ${SDL2_STATIC_LIBRARIES})` with this `target_link_libraries(t ${SDL2_LIBRARIES})`, it will works but in this case it will link dynamically not statically
-
-### Notify maintainers
-@lovek323
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.86, NixOS, 22.11 (Raccoon), 22.11.1580.e285dd0ca97`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested in productive environment
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/210836
+GitHub: https://github.com/NixOS/nixpkgs/pull/210837
+base-commit: b926430adf3583e3236c68f4c4e3e3e7233e22eb
