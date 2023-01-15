@@ -1,31 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] orpie: use Dune 3
-Date: Sun, 15 Jan 2023 11:14:12 +0000
-Message-ID: <210884.patch.93df56918c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] opam-installer: use Dune 3
+Date: Sun, 15 Jan 2023 11:14:13 +0000
+Message-ID: <210884.patch.97ea0e7236f3@nixpkgs.nixlore.dev>
 In-Reply-To: <210884@nixpkgs.nixlore.dev>
 References: <210884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210884/commits/93df56918c571d5323468f8cec39986a93933a9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210884/commits/97ea0e7236f3cd189d2b9ed10449cb1b6ce5fd05
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/orpie/default.nix | 2 +-
+ pkgs/development/tools/ocaml/opam/installer.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/orpie/default.nix b/pkgs/applications/misc/orpie/default.nix
-index a1f119f6834c..ffb62dd6c199 100644
---- a/pkgs/applications/misc/orpie/default.nix
-+++ b/pkgs/applications/misc/orpie/default.nix
-@@ -4,7 +4,7 @@ ocamlPackages.buildDunePackage rec {
-   pname = "orpie";
-   version = "1.6.1";
+diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
+index 4501ddd63f04..9b3b7a5617ba 100644
+--- a/pkgs/development/tools/ocaml/opam/installer.nix
++++ b/pkgs/development/tools/ocaml/opam/installer.nix
+@@ -3,7 +3,7 @@
+ ocamlPackages.buildDunePackage {
+   pname = "opam-installer";
  
 -  useDune2 = true;
 +  duneVersion = "3";
  
-   src = fetchFromGitHub {
-     owner = "pelzlpj";
+   inherit (opam) version src;
+   nativeBuildInputs = [ unzip ];
