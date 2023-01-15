@@ -1,69 +1,47 @@
-From: "foolnotion" <foolnotion@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: elfutils-0.188: fails to compile against latest curl (7.87.0)
-Date: Sun, 15 Jan 2023 13:31:07 +0000
-Message-ID: <210911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.opencensus-context: init at 0.1.3
+Date: Sun, 15 Jan 2023 13:32:20 +0000
+Message-ID: <210912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210911
-X-GitHub-Login: foolnotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210912
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. build elfutils-0.188
+Split package into top-level Python library.
 
-### Build log
-```
-debuginfod-client.c: In function 'debuginfod_query_server':
-debuginfod-client.c:1330:7: error: 'CURLOPT_PROTOCOLS' is deprecated: since 7.85.0. Use CURLOPT_PROTOCOLS_STR [-Werror=deprecated-declarations]
- 1330 |       curl_easy_setopt_ck(data[i].handle, CURLOPT_PROTOCOLS,
-      |       ^~~~~~~~~~~~~~~~~~~
-In file included from debuginfod-client.c:94:
-/nix/store/arrxja9h6jxh9qs5iw3vxcznlkq0w00i-curl-7.87.0-dev/include/curl/curl.h:1749:3: note: declared here
- 1749 |   CURLOPTDEPRECATED(CURLOPT_PROTOCOLS, CURLOPTTYPE_LONG, 181,
-      |   ^~~~~~~~~~~~~~~~~
-debuginfod-client.c:1468:11: error: 'CURLINFO_CONTENT_LENGTH_DOWNLOAD' is deprecated: since 7.55.0. Use CURLINFO_CONTENT_LENGTH_DOWNLOAD_T [-Werror=deprecated-declarations]
- 1468 |           curl_res = curl_easy_getinfo(target_handle,
-      |           ^~~~~~~~
-In file included from debuginfod-client.c:94:
-/nix/store/arrxja9h6jxh9qs5iw3vxcznlkq0w00i-curl-7.87.0-dev/include/curl/curl.h:2853:3: note: declared here
- 2853 |   CURLINFO_CONTENT_LENGTH_DOWNLOAD
-      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-debuginfod-client.c:1503:15: error: 'CURLINFO_SIZE_DOWNLOAD' is deprecated: since 7.55.0. Use CURLINFO_SIZE_DOWNLOAD_T [-Werror=deprecated-declarations]
- 1503 |               curl_res = curl_easy_getinfo(target_handle,
-      |               ^~~~~~~~
-In file included from debuginfod-client.c:94:
-/nix/store/arrxja9h6jxh9qs5iw3vxcznlkq0w00i-curl-7.87.0-dev/include/curl/curl.h:2836:3: note: declared here
- 2836 |   CURLINFO_SIZE_DOWNLOAD
-      |   ^~~~~~~~~~~~~~~~~~~~~~
-cc1: all warnings being treated as errors
-make[2]: *** [Makefile:638: debuginfod-client.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [Makefile:533: all-recursive] Error 1
-make: *** [Makefile:449: all] Error 2
-```
-### Additional context
-Add any other context about the problem here.
+We need to propagate it just like any other package, otherwise dependents cannot detect it during installation.
 
-### Notify maintainers
+The `__init__.py` collide since it uses old-style namespaces so we get rid of those. In the future we may need to extend the namespaces. This was enough for my dependency `opencensus-ext-azure`.
 
-@eelco @r-burns @lovek323
+Having it as a top-level Python is just common practice; there is no good reason not to.
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-# warnings removed
-$ nix-shell -I nixpkgs=../nixpkgs/ -p nix-info --run "nix-info -m"                                                                                                                                                                                                                              
- - system: `0`
- - host os: `Linux 6.1.1, NixOS, 23.05 (Stoat), 23.05.20221231.9269a0e`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `""`
- - nixpkgs: `0`
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/210911
+GitHub: https://github.com/NixOS/nixpkgs/pull/210912
+base-commit: a2716b1423f9ebfdbe74a65f5f1e79ca42c4aa24
