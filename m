@@ -1,32 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python310Packages.paperwork-backend: use Levenshtein
-Date: Sun, 15 Jan 2023 04:49:21 +0000
-Message-ID: <210824.patch.b29b626423c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python311Packages.proto-plus: 1.22.1 -> 1.22.2
+Date: Sun, 15 Jan 2023 04:49:22 +0000
+Message-ID: <210824.patch.f43a7c17ef33@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/b29b626423c1f2d908adea0fc6421f32b5ddb200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/f43a7c17ef339cc04e6dfb092bc6fdb30e712e61
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/paperwork/paperwork-backend.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/proto-plus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/paperwork/paperwork-backend.nix b/pkgs/applications/office/paperwork/paperwork-backend.nix
-index 814ae5e51f5f..ed01fadb80ea 100644
---- a/pkgs/applications/office/paperwork/paperwork-backend.nix
-+++ b/pkgs/applications/office/paperwork/paperwork-backend.nix
-@@ -39,6 +39,9 @@ buildPythonPackage rec {
-   patchFlags = [ "-p2" ];
+diff --git a/pkgs/development/python-modules/proto-plus/default.nix b/pkgs/development/python-modules/proto-plus/default.nix
+index 3d3646d5c839..e0015a45cebf 100644
+--- a/pkgs/development/python-modules/proto-plus/default.nix
++++ b/pkgs/development/python-modules/proto-plus/default.nix
+@@ -10,12 +10,12 @@
  
-   postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace python-Levenshtein Levenshtein
-+
-     echo 'version = "${version}"' > src/paperwork_backend/_version.py
-     chmod a+w -R ..
-     patchShebangs ../tools
+ buildPythonPackage rec {
+   pname = "proto-plus";
+-  version = "1.22.1";
++  version = "1.22.2";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-bH39Ei3++AGf9lR0a+T1sdnIC7p4f+lhG1CN2Ivjovo=";
++    sha256 = "sha256-DozaPVpjTZiVt1xXPJNSwWSGy3XesOB4tf2jTbQkMWU=";
+   };
+ 
+   propagatedBuildInputs = [ protobuf ];
