@@ -1,42 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: 1.12.1 -> 1.13, nixos/services/autorandr: add ignoreLeadOption
-Date: Sun, 15 Jan 2023 15:59:03 +0000
-Message-ID: <210942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autorandr: 1.12.1 -> 1.13, nixos/services/autorandr: add ignoreLeadOption
+Date: Sun, 15 Jan 2023 15:59:04 +0000
+Message-ID: <210942.patch.d599e734e5de@nixpkgs.nixlore.dev>
+In-Reply-To: <210942@nixpkgs.nixlore.dev>
+References: <210942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210942/commits/d599e734e5de8f2cfbd143a218c50b48b3db40c4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR ships the last release of autorandr.
-One of the features of this release is the addition of the `--ignore-lid` cli option. I then added a corresponding `ignoreLid` option to the `services.autorandr` module.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210942
-base-commit: cf10d7aef8ff9ca0e178e87981d9e4fd3018193c
+ nixos/modules/services/misc/autorandr.nix | 14 +++++++++++++-
+ pkgs/tools/misc/autorandr/default.nix     |  4 ++--
+ 2 files changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+index 072064143dbd..aa96acb61306 100644
+--- a/nixos/modules/services/misc/autorandr.nix
++++ b/nixos/modules/services/misc/autorandr.nix
+@@ -254,6 +254,12 @@ in {
+         '';
+       };
+ 
++      ignoreLid = mkOption {
++        default = false;
++        type = types.bool;
++        description = lib.mdDoc "Treat outputs as connected even if their lids are closed";
++      };
++
+       hooks = mkOption {
+         type = hooksModule;
+         description = lib.mdDoc "Global hook scripts";
+@@ -340,7 +346,13 @@ in {
+       startLimitIntervalSec = 5;
+       startLimitBurst = 1;
+       serviceConfig = {
+-        ExecStart = "${pkgs.autorandr}/bin/autorandr --batch --change --default ${cfg.defaultTarget}";
++        ExecStart = ''
++          ${pkgs.autorandr}/bin/autorandr \
++            --batch \
++            --change \
++            --default ${cfg.defaultTarget} \
++            ${optionalString cfg.ignoreLid "--ignore-lid"}
++        '';
+         Type = "oneshot";
+         RemainAfterExit = false;
+         KillMode = "process";
+diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+index eb1ce13f3108..1f22401a4190 100644
+--- a/pkgs/tools/misc/autorandr/default.nix
++++ b/pkgs/tools/misc/autorandr/default.nix
+@@ -8,7 +8,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "autorandr";
+-  version = "1.12.1";
++  version = "1.13";
+   format = "other";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -59,7 +59,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "phillipberndt";
+     repo = "autorandr";
+     rev = version;
+-    sha256 = "sha256-7SNnbgV6PeseBD6wdilEIOfOL2KVDpnlkSn9SBgRhhM=";
++    sha256 = "sha256-pTWwDKBCZV3wkX/VHuWrwMFgUAMDvik11y+ysKiN3HU=";
+   };
+ 
+   meta = with lib; {
