@@ -1,57 +1,40 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] signal-desktop-beta: 6.2.0-beta.2 -> 6.3.0-beta.1
-Date: Sun, 15 Jan 2023 04:49:25 +0000
-Message-ID: <210824.patch.39ad68ad9973@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] dprint: 0.34.1 -> 0.34.4
+Date: Sun, 15 Jan 2023 04:49:26 +0000
+Message-ID: <210824.patch.0b1c0f42998d@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/39ad68ad9973bd4f77dca15917773e621c9ceb30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/0b1c0f42998d88006faf9f3a04af724bb9917ce5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that signal forked ringrtc within this release, so until they
-merge their changes upstream, or the stable release follows suit, we
-have another delta we need to inject and track.
 ---
- .../networking/instant-messengers/signal-desktop/default.nix | 5 +++--
- .../networking/instant-messengers/signal-desktop/generic.nix | 3 ++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/dprint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 307a11055ee4..78ac00d6080c 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -6,7 +6,8 @@
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.2.0-beta.2";
--    hash = "sha256-NVwX2xG8QGVjENy6fSA13WQyTlYuF5frcS3asDDg4Ik=";
-+    ringrtcPrefix = "@signalapp/";
-+    version = "6.3.0-beta.1";
-+    hash = "sha256-cYJWhnyiWULnIZvI2/k1koLCd2zrL4CVMohcnSZa/TY=";
-   };
- }
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index ee1d6b8aed1f..c3779fc9f479 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -1,5 +1,6 @@
- { pname
- , dir
-+, ringrtcPrefix ? ""
- , version
- , hash
- , stdenv
-@@ -160,7 +161,7 @@ stdenv.mkDerivation rec {
-       --replace "/opt/${dir}/${pname}" $out/bin/${pname}
+diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
+index 6f2928195cd4..cfbf2752c03a 100644
+--- a/pkgs/development/tools/dprint/default.nix
++++ b/pkgs/development/tools/dprint/default.nix
+@@ -2,14 +2,14 @@
  
-     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
--    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node"
-+    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/${ringrtcPrefix}ringrtc/build/linux/libringrtc-x64.node"
-   '';
+ rustPlatform.buildRustPackage rec {
+   pname = "dprint";
+-  version = "0.34.1";
++  version = "0.34.4";
  
-   # Tests if the application launches and waits for "Link your phone to Signal Desktop":
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-sdRmBzP5H/engoa68w1hYlzMgIrHhRltKYsMg/TGTv0=";
++    sha256 = "sha256-JCCmGlvL2OLkeq25lCzVRXvmVCAvkwO4yD81gbKmSsw=";
+   };
+ 
+-  cargoSha256 = "sha256-nkRD1Qx+OgqTwc/mfVa08d790yj/K7BJO4dqu5qig8o=";
++  cargoHash = "sha256-5biUsZTLoYcEqOPJnzR8YpdN7U1ztXjprRhHTUxKCl4=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
