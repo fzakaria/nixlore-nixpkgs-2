@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fixup build on aarch64-linux
-Date: Sun, 15 Jan 2023 09:45:03 +0000
-Message-ID: <210859.merged.1673775903@nixpkgs.nixlore.dev>
-In-Reply-To: <210859@nixpkgs.nixlore.dev>
-References: <210859@nixpkgs.nixlore.dev>
+Subject: Re: qq: inupt-method not work
+Date: Sun, 15 Jan 2023 09:45:27 +0000
+Message-ID: <210865.c1383104716@nixpkgs.nixlore.dev>
+In-Reply-To: <210865@nixpkgs.nixlore.dev>
+References: <210865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210859
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210865#issuecomment-1383104716
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d00dd3a8e9fe943e9871afe0f54e6228da49c4d.
+GTK allows us to use the GTK_IM_MODULE_FILE environment variable to force immodules.cache to be specified, so I try to temporarily solve this problem.
+https://github.com/NixOS/nixpkgs/pull/210732
