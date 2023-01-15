@@ -1,45 +1,39 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] tvbrowser: update meta.license and add other meta attributes
-Date: Sun, 15 Jan 2023 12:43:44 +0000
-Message-ID: <210902.patch.e2e9dc92d86a@nixpkgs.nixlore.dev>
-In-Reply-To: <210902@nixpkgs.nixlore.dev>
-References: <210902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mimalloc: fix static build
+Date: Sun, 15 Jan 2023 12:44:44 +0000
+Message-ID: <210903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210902/commits/e2e9dc92d86acf3a480202371d9ce0c77bc20c26
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210903
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file `txt/COPYRIGHT.txt` in the source archive states it as
-GPL3+-licensed.
----
- pkgs/applications/misc/tvbrowser/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/tvbrowser/default.nix b/pkgs/applications/misc/tvbrowser/default.nix
-index 18e06a42e573..f076a020e2ee 100644
---- a/pkgs/applications/misc/tvbrowser/default.nix
-+++ b/pkgs/applications/misc/tvbrowser/default.nix
-@@ -69,10 +69,19 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Electronic TV Program Guide";
-+    downloadPage = "https://www.tvbrowser.org/index.php?id=tv-browser";
-     homepage = "https://www.tvbrowser.org/";
-+    changelog = "https://www.tvbrowser.org/index.php?id=news";
-     sourceProvenance = with sourceTypes; [ binaryBytecode fromSource ];
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-+    mainProgram = pname;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ jfrankenau yarny ];
-+    longDescription = ''
-+      TV-Browser shows TV program data arranged like in printed
-+      TV programs after downloading it from the internet.
-+      Plugins are used to download program data
-+      and to provide additional functionality.
-+    '';
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210903
+base-commit: d06d765eeac716d8f1ca80f0935fd6fc951816ad
