@@ -1,15 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny: 2.2.2 -> 2.2.3
-Date: Sun, 15 Jan 2023 18:10:16 +0000
-Message-ID: <210949.merged.1673806216@nixpkgs.nixlore.dev>
-In-Reply-To: <210949@nixpkgs.nixlore.dev>
-References: <210949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/chrony: disable PrivateDevices setting
+Date: Sun, 15 Jan 2023 18:12:49 +0000
+Message-ID: <210959.c1383216164@nixpkgs.nixlore.dev>
+In-Reply-To: <210959@nixpkgs.nixlore.dev>
+References: <210959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210949
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210959#issuecomment-1383216164
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbc0da8f6cc43c6ff8073fde6b3b5dbf5b45a86e.
+> Thoughts about including [the nixos test I wrote](https://github.com/NixOS/nixpkgs/commit/a072d055e58587b6aba777545e62799071ba5287) to catch any future regressions in this area?
+
+I am unable to add this commit. Can you make a separate PR?
+```
+git cherry-pick a072d055e58587b6aba777545e62799071ba5287
+fatal: bad object a072d055e58587b6aba777545e62799071ba5287
+```
