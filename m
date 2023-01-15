@@ -1,32 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] deepin(library): init at 20.8
-Date: Sun, 15 Jan 2023 14:32:43 +0000
-Message-ID: <210477.rc1070608467@nixpkgs.nixlore.dev>
-In-Reply-To: <210477.rc1070472007@nixpkgs.nixlore.dev>
-References: <210477@nixpkgs.nixlore.dev> <210477.rc1070472007@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2023 15:08:05 +0000
+Message-ID: <210477.rc1070619389@nixpkgs.nixlore.dev>
+In-Reply-To: <210477.patch.70fc129915e1@nixpkgs.nixlore.dev>
+References: <210477@nixpkgs.nixlore.dev> <210477.patch.70fc129915e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477#discussion_r1070608467
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477#discussion_r1070619389
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +      for file in $(grep -rl "${x}")
-> +      do
-> +        echo -- $file
-> +        substituteInPlace $file \
-> +          --replace "${x}" "${y}"
-> +      done
-> +    '';
-> +  };
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "feat_check_PREFIX_value_before_set";
+> +      url = "https://github.com/linuxdeepin/image-editor/commit/dae86e848cf53ba0ece879d81e8d5335d61a7473.patch";
+> +      sha256 = "sha256-lxmR+nIrMWVyhl1jpA17x2yqJ40h5vnpqKKcjd8j9RY=";
+> +    })
+> +    (fetchpatch {
+> +      name = "feat: use FULL install path";
 
-There are too much  hardcode path in dde,  library in this pr does need these functions，but some of DDE core components need this function to generate the patch：
-
-https://github.com/linuxdeepin/dde-nixos/blob/main/packages/core/dde-file-manager/default.nix
-https://github.com/linuxdeepin/dde-nixos/blob/main/packages/go-package/dde-daemon/default.nix
-https://github.com/linuxdeepin/dde-nixos/blob/main/packages/core/dde-session-shell/default.nix
-https://github.com/linuxdeepin/dde-nixos/blob/main/packages/core/dde-session-ui/default.nix
+why put whitespaces here?
