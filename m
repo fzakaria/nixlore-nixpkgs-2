@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: generate package.xml in packages' directory
-Date: Sun, 15 Jan 2023 19:17:46 +0000
-Message-ID: <210372.c1383229559@nixpkgs.nixlore.dev>
-In-Reply-To: <210372@nixpkgs.nixlore.dev>
-References: <210372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eris-go: init at 20230114
+Date: Sun, 15 Jan 2023 20:13:31 +0000
+Message-ID: <210271.rc1070679259@nixpkgs.nixlore.dev>
+In-Reply-To: <210271.patch.2ffac7c98b95@nixpkgs.nixlore.dev>
+References: <210271@nixpkgs.nixlore.dev> <210271.patch.2ffac7c98b95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210372#issuecomment-1383229559
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210271#discussion_r1070679259
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/eris-go/default.nix b/pkgs/servers/eris-go/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  vendorHash = "sha256-DDV7LUnGnf24qQ2I9I4MDUx87s1+yDhisVz/Jw4XU6k=";
+> +
+> +  postInstall = "cp $out/bin/eris-get $out/bin/eris-put";
+> +  # eris-get is a multicall binary
+> +
+> +  checkPhase = "go test";
+> +
+> +  meta = src.meta // {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1708
+Why do this?
+
+```suggestion
+  meta = {
+```
