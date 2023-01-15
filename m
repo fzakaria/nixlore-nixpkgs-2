@@ -1,50 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python310Packages.pytelegrambotapi: 4.8.0 -> 4.9.0
-Date: Sun, 15 Jan 2023 04:49:33 +0000
-Message-ID: <210824.patch.a7a0a0aa6c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python310Packages.pytest-testmon: add changelog to meta
+Date: Sun, 15 Jan 2023 04:49:34 +0000
+Message-ID: <210824.patch.b86912e23a80@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/a7a0a0aa6c3b571dc3a888c4c1d93a5e53f3ba52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/b86912e23a8092b7a658d0816d327dca969a270b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eternnoir/pyTelegramBotAPI/compare/refs/tags/4.8.0...4.9.0
-
-Changelog: https://github.com/eternnoir/pyTelegramBotAPI/releases/tag/4.9.0
 ---
- .../python-modules/pyTelegramBotAPI/default.nix          | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pytest-testmon/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-index 006d42fc7c68..ab8492beab7f 100644
---- a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-+++ b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytelegrambotapi";
--  version = "4.8.0";
-+  version = "4.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,14 +27,9 @@ buildPythonPackage rec {
-     owner = "eternnoir";
-     repo = "pyTelegramBotAPI";
-     rev = "refs/tags/${version}";
--    hash = "sha256-BzCFhN/4EtmoOTdQ8faa4hV5sJIuGueeKeb//z2Roig=";
-+    hash = "sha256-OaJMNJqb3h16aZJYma8eXTEkAEbb8NgpVEEHmGvpxQg=";
+diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
+index 1b9ab4c8336c..528a7bde9ab5 100644
+--- a/pkgs/development/python-modules/pytest-testmon/default.nix
++++ b/pkgs/development/python-modules/pytest-testmon/default.nix
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Pytest plug-in which automatically selects and re-executes only tests affected by recent changes";
+     homepage = "https://github.com/tarpas/pytest-testmon/";
++    changelog = "https://github.com/tarpas/pytest-testmon/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dmvianna ];
    };
- 
--  propagatedBuildInputs = [
--    requests
--
--  ];
--
-   passthru.optional-dependencies = {
-     json = [
-       ujson
