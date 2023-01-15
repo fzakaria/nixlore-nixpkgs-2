@@ -1,15 +1,19 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/chrony: disable PrivateDevices setting
-Date: Sun, 15 Jan 2023 18:07:12 +0000
-Message-ID: <210959.c1383214959@nixpkgs.nixlore.dev>
-In-Reply-To: <210959@nixpkgs.nixlore.dev>
-References: <210959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny: 2.2.2 -> 2.2.3
+Date: Sun, 15 Jan 2023 18:09:41 +0000
+Message-ID: <210949.c1383215523@nixpkgs.nixlore.dev>
+In-Reply-To: <210949@nixpkgs.nixlore.dev>
+References: <210949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210959#issuecomment-1383214959
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210949#issuecomment-1383215523
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thoughts about including [the nixos test I wrote](https://github.com/NixOS/nixpkgs/commit/a072d055e58587b6aba777545e62799071ba5287) to catch any future regressions in this area?
+Result of `nixpkgs-review pr 210949` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cinny
