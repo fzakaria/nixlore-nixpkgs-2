@@ -1,41 +1,69 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toybox: unbreak on darwin
-Date: Sun, 15 Jan 2023 12:18:05 +0000
-Message-ID: <210894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toybox: unbreak on darwin
+Date: Sun, 15 Jan 2023 12:18:06 +0000
+Message-ID: <210894.patch.0c9f7eaae017@nixpkgs.nixlore.dev>
+In-Reply-To: <210894@nixpkgs.nixlore.dev>
+References: <210894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210894/commits/0c9f7eaae017b3a2e0071ac7eb53daf2a58de27d
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually didn't need an SDK update but was just missing iconv which Darwin's libc doesn't include apparently.
+Was also missing iconv which Darwin's libc doesn't include apparently.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We need to use a workaround for https://github.com/NixOS/nixpkgs/issues/210923
+here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210894
-base-commit: 162545d3fdf3c7c02ca8eb0d8dc3d6aec7cae2ea
+ pkgs/tools/misc/toybox/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix    | 4 +++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
+index c94537c0bfd2..212452001b8c 100644
+--- a/pkgs/tools/misc/toybox/default.nix
++++ b/pkgs/tools/misc/toybox/default.nix
+@@ -1,6 +1,6 @@
+ {
+   stdenv, lib, fetchFromGitHub, which,
+-  buildPackages, libxcrypt,
++  buildPackages, libxcrypt, libiconv, Libsystem,
+   enableStatic ? stdenv.hostPlatform.isStatic,
+   enableMinimal ? false,
+   extraConfig ? ""
+@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
+   depsBuildBuild = [ buildPackages.stdenv.cc ]; # needed for cross
+   buildInputs = [
+     libxcrypt
++  ] ++lib.optionals stdenv.isDarwin [
++    libiconv
++    Libsystem # This shouldn't be necessary, see https://github.com/NixOS/nixpkgs/issues/210923
+   ] ++lib.optionals (enableStatic && stdenv.cc.libc ? static) [
+     stdenv.cc.libc
+     stdenv.cc.libc.static
+@@ -67,8 +70,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://landley.net/toybox/";
+     license = licenses.bsd0;
+     platforms = with platforms; linux ++ darwin ++ freebsd;
+-    # https://github.com/NixOS/nixpkgs/issues/101229
+-    broken = stdenv.isDarwin;
+     maintainers = with maintainers; [ hhm ];
+     priority = 10;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 48097badba56..3e4e46c015de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12418,7 +12418,9 @@ with pkgs;
+ 
+   toxvpn = callPackage ../tools/networking/toxvpn { };
+ 
+-  toybox = callPackage ../tools/misc/toybox { };
++  toybox = darwin.apple_sdk_11_0.callPackage ../tools/misc/toybox {
++    inherit (darwin.apple_sdk_11_0) Libsystem;
++  };
+ 
+   trackma = callPackage ../tools/misc/trackma { };
+ 
