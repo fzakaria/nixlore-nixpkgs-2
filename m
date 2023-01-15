@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] copier: init at 7.0.1
-Date: Sun, 15 Jan 2023 07:37:37 +0000
-Message-ID: <210389.c1383079275@nixpkgs.nixlore.dev>
-In-Reply-To: <210389@nixpkgs.nixlore.dev>
-References: <210389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cyclonedx-python-lib: 3.1.2 -> 3.1.4
+Date: Sun, 15 Jan 2023 09:30:23 +0000
+Message-ID: <210320.closed.1673775023@nixpkgs.nixlore.dev>
+In-Reply-To: <210320@nixpkgs.nixlore.dev>
+References: <210320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210389#issuecomment-1383079275
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Why was this merged into staging-next?
-> 
-> Staging-next had the required python updates last I checked
-
-But it was merged into master before you merged the PR.
+Closed without merging.
