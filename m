@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: init at 0.13.0
-Date: Sun, 15 Jan 2023 18:08:56 +0000
-Message-ID: <209034.c1383215328@nixpkgs.nixlore.dev>
-In-Reply-To: <209034@nixpkgs.nixlore.dev>
-References: <209034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/stage-1: fix `modprobe` in initial ramdisk on systems w/glibc-2.34"
+Date: Sun, 15 Jan 2023 18:10:10 +0000
+Message-ID: <208803.merged.1673806210@nixpkgs.nixlore.dev>
+In-Reply-To: <208803@nixpkgs.nixlore.dev>
+References: <208803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#issuecomment-1383215328
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208803
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebased.
-
-Thanks a lot! Some trailing space here: https://github.com/NixOS/nixpkgs/actions/runs/3924668587/jobs/6709078357
+Merged into master as 9aa1391bdf321297c36ed5e4c6f59197366c3b19.
