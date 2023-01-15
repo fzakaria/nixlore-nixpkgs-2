@@ -1,15 +1,15 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into enable-httpie-tests
-Date: Sun, 15 Jan 2023 22:52:26 +0000
-Message-ID: <210996.patch.adcd08b73cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <210996@nixpkgs.nixlore.dev>
-References: <210996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: include a substitutable copy of the manual
+Date: Sun, 15 Jan 2023 22:56:55 +0000
+Message-ID: <210966.c1383275457@nixpkgs.nixlore.dev>
+In-Reply-To: <210966@nixpkgs.nixlore.dev>
+References: <210966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210996/commits/adcd08b73cf4037d65b2432098f00446d4b53af1
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383275457
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit adcd08b73cf4037d65b2432098f00446d4b53af1 is a merge and has no patch of its own.]
+`documentation.enable` and `documentation.nixos.enable` isn't enough to get the *HTML* manual, you also need `documentation.doc.enable`. While it's not useful to have it in the minimal installer, it might be justified if it avoids expensive cache misses.
