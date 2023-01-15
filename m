@@ -1,17 +1,20 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: include a substitutable copy of the manual
-Date: Sun, 15 Jan 2023 21:30:06 +0000
-Message-ID: <210966.c1383257742@nixpkgs.nixlore.dev>
-In-Reply-To: <210966@nixpkgs.nixlore.dev>
-References: <210966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] zimg: broaden platforms
+Date: Sun, 15 Jan 2023 21:31:50 +0000
+Message-ID: <210989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383257742
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210989
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-turns out we went in the completely wrong direction this is only a problem with the tests, not with the actual installer. :facepalm:
+Bot-based backport to `release-22.11`, triggered by a label in #210482.
 
-tests have a different modules tree, which is picked up by the manual build when options are referenced as `${options.module.something}`, adding a `nodes.<name>.` infix.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210989
+base-commit: f6198c78f73368dc7e44cd9e47e6e48858f9c55c
