@@ -1,46 +1,45 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] tvbrowser: use upstream wrapper script
-Date: Sun, 15 Jan 2023 12:43:43 +0000
-Message-ID: <210902.patch.62c02911b982@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] tvbrowser: update meta.license and add other meta attributes
+Date: Sun, 15 Jan 2023 12:43:44 +0000
+Message-ID: <210902.patch.e2e9dc92d86a@nixpkgs.nixlore.dev>
 In-Reply-To: <210902@nixpkgs.nixlore.dev>
 References: <210902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210902/commits/62c02911b982f7341ae280f3378cda17b8655d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210902/commits/e2e9dc92d86acf3a480202371d9ce0c77bc20c26
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The file `txt/COPYRIGHT.txt` in the source archive states it as
+GPL3+-licensed.
 ---
- pkgs/applications/misc/tvbrowser/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/tvbrowser/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/tvbrowser/default.nix b/pkgs/applications/misc/tvbrowser/default.nix
-index a4c193e67a93..18e06a42e573 100644
+index 18e06a42e573..f076a020e2ee 100644
 --- a/pkgs/applications/misc/tvbrowser/default.nix
 +++ b/pkgs/applications/misc/tvbrowser/default.nix
-@@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
+@@ -69,10 +69,19 @@ stdenv.mkDerivation rec {
  
-     mkdir -p $out/share/${pname}
-     cp -R runtime/tvbrowser_linux/* $out/share/${pname}
--    rm $out/share/${pname}/${pname}.sh
- 
-     mkdir -p $out/share/applications
-     mv -t $out/share/applications $out/share/${pname}/${pname}.desktop
-@@ -56,9 +55,12 @@ stdenv.mkDerivation rec {
-     done
- 
-     mkdir -p $out/bin
--    makeWrapper ${jdk}/bin/java $out/bin/${pname}  \
--      --add-flags "--module-path=lib:${pname}.jar -m ${pname}/tvbrowser.TVBrowser"  \
--      --chdir "$out/share/${pname}"
-+    makeWrapper  \
-+        $out/share/${pname}/${pname}.sh  \
-+        $out/bin/${pname}  \
-+        --prefix PATH : ${jdk}/bin  \
-+        --prefix XDG_DATA_DIRS : $out/share  \
-+        --set PROGRAM_DIR $out/share/${pname}
- 
-     runHook postInstall
-   '';
+   meta = with lib; {
+     description = "Electronic TV Program Guide";
++    downloadPage = "https://www.tvbrowser.org/index.php?id=tv-browser";
+     homepage = "https://www.tvbrowser.org/";
++    changelog = "https://www.tvbrowser.org/index.php?id=news";
+     sourceProvenance = with sourceTypes; [ binaryBytecode fromSource ];
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
++    mainProgram = pname;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ jfrankenau yarny ];
++    longDescription = ''
++      TV-Browser shows TV program data arranged like in printed
++      TV programs after downloading it from the internet.
++      Plugins are used to download program data
++      and to provide additional functionality.
++    '';
+   };
+ }
