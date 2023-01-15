@@ -1,89 +1,53 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] tvbrowser: add simple test
-Date: Sun, 15 Jan 2023 12:43:40 +0000
-Message-ID: <210902.patch.2d8e156a59f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] tvbrowser: move installation directory to /share/tvbrowser
+Date: Sun, 15 Jan 2023 12:43:41 +0000
+Message-ID: <210902.patch.f530d505d4b9@nixpkgs.nixlore.dev>
 In-Reply-To: <210902@nixpkgs.nixlore.dev>
 References: <210902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210902/commits/2d8e156a59f1806c12017a864bde8ed5fdcb7bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210902/commits/f530d505d4b95c8b836431974e8774972a67b073
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test starts tvbrowser with an Xvfb X server
-and verifies that all expected windows are created.
+In accordance to the conventions stated in the Nixpkgs manual:
+
+https://nixos.org/manual/nixpkgs/stable/#sec-language-java .
 ---
- pkgs/applications/misc/tvbrowser/default.nix |  3 ++
- pkgs/applications/misc/tvbrowser/test.nix    | 40 ++++++++++++++++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/applications/misc/tvbrowser/test.nix
+ pkgs/applications/misc/tvbrowser/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/misc/tvbrowser/default.nix b/pkgs/applications/misc/tvbrowser/default.nix
-index 0dceca70b096..9d8e387dc32b 100644
+index 9d8e387dc32b..d27974588633 100644
 --- a/pkgs/applications/misc/tvbrowser/default.nix
 +++ b/pkgs/applications/misc/tvbrowser/default.nix
-@@ -6,6 +6,7 @@
- , ant
- , jdk
- , makeWrapper
-+, callPackage
- }:
+@@ -53,22 +53,22 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
  
- let
-@@ -72,6 +73,8 @@ stdenv.mkDerivation rec {
+-    mkdir -p $out/share/java/${pname}
+-    cp -R runtime/tvbrowser_linux/* $out/share/java/${pname}
+-    rm $out/share/java/${pname}/${pname}.sh
++    mkdir -p $out/share/${pname}
++    cp -R runtime/tvbrowser_linux/* $out/share/${pname}
++    rm $out/share/${pname}/${pname}.sh
+ 
+     mkdir -p $out/share/applications
+     ln -s ${desktopItem}/share/applications/* $out/share/applications/
+ 
+     for i in 16 32 48 128; do
+       mkdir -p $out/share/icons/hicolor/''${i}x''${i}/apps
+-      ln -s $out/share/java/${pname}/imgs/${pname}$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/${pname}.png
++      ln -s $out/share/${pname}/imgs/${pname}$i.png $out/share/icons/hicolor/''${i}x''${i}/apps/${pname}.png
+     done
+ 
+     mkdir -p $out/bin
+     makeWrapper ${jdk}/bin/java $out/bin/${pname}  \
+       --add-flags "--module-path=lib:${pname}.jar -m ${pname}/tvbrowser.TVBrowser"  \
+-      --chdir "$out/share/java/${pname}"
++      --chdir "$out/share/${pname}"
+ 
      runHook postInstall
    '';
- 
-+  passthru.tests.startwindow = callPackage ./test.nix {};
-+
-   meta = with lib; {
-     description = "Electronic TV Program Guide";
-     homepage = "https://www.tvbrowser.org/";
-diff --git a/pkgs/applications/misc/tvbrowser/test.nix b/pkgs/applications/misc/tvbrowser/test.nix
-new file mode 100644
-index 000000000000..b5d12ac6bad9
---- /dev/null
-+++ b/pkgs/applications/misc/tvbrowser/test.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, xvfb-run
-+, tvbrowser
-+, runCommand
-+, writeShellApplication
-+, xorg
-+}:
-+
-+let
-+  testScript = writeShellApplication {
-+    name = "tvbrowser-test-script";
-+    runtimeInputs = [ xorg.xwininfo tvbrowser ];
-+    text = ''
-+      function find_tvbrowser_windows {
-+          for window_name in java tvbrowser-TVBrowser 'Setup assistant' ; do
-+              grep -q "$window_name" "$1"  ||  return 1
-+          done
-+      }
-+      tvbrowser &
-+      for _ in {0..900} ; do
-+          xwininfo -root -tree  \
-+              | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'  \
-+              | tee window-names
-+          echo
-+          if find_tvbrowser_windows window-names ; then
-+              break
-+          fi
-+          sleep 1
-+      done
-+      find_tvbrowser_windows window-names
-+    '';
-+  };
-+in
-+runCommand
-+"tvbrowser-test"
-+{ buildInputs = [ xvfb-run ]; }
-+''
-+  HOME=$PWD xvfb-run ${lib.getExe testScript}
-+  touch ${placeholder "out"}
-+''
