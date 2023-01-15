@@ -1,13 +1,13 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pynrrd: unbreak
-Date: Sun, 15 Jan 2023 07:04:17 +0000
-Message-ID: <205731.rc1070518973@nixpkgs.nixlore.dev>
-In-Reply-To: <205731.patch.f253a116935b@nixpkgs.nixlore.dev>
-References: <205731@nixpkgs.nixlore.dev> <205731.patch.f253a116935b@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2023 07:20:29 +0000
+Message-ID: <205731.rc1070521216@nixpkgs.nixlore.dev>
+In-Reply-To: <205731.rc1070518973@nixpkgs.nixlore.dev>
+References: <205731@nixpkgs.nixlore.dev> <205731.rc1070518973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205731#discussion_r1070518973
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205731#discussion_r1070521216
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = pname;
 > +    rev = "v${version}";
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
+Fixed.
