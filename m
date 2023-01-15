@@ -1,59 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python310Packages.hdate: update postPatch
-Date: Sun, 15 Jan 2023 04:49:30 +0000
-Message-ID: <210824.patch.831fc671124f@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3.pkgs.matrix-nio: 0.20.0 -> 0.20.1
+Date: Sun, 15 Jan 2023 04:49:31 +0000
+Message-ID: <210824.patch.9fb9343abc7c@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/831fc671124fe6a292924bd228bbdf82165117af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/9fb9343abc7c7e98e9f2333f0d792163d7752522
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/poljar/matrix-nio/compare/0.20.0...0.20.1
 ---
- pkgs/development/python-modules/hdate/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdate/default.nix b/pkgs/development/python-modules/hdate/default.nix
-index a2b2774020a1..d0ced2b6e7ca 100644
---- a/pkgs/development/python-modules/hdate/default.nix
-+++ b/pkgs/development/python-modules/hdate/default.nix
-@@ -11,10 +11,10 @@
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index a364b032ed9a..f149f78b37b8 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -29,14 +29,14 @@
+ 
  buildPythonPackage rec {
-   pname = "hdate";
-   version = "0.10.4";
--  disabled = pythonOlder "3.6";
--
+   pname = "matrix-nio";
+-  version = "0.20.0";
++  version = "0.20.1";
    format = "pyproject";
  
-+  disabled = pythonOlder "3.7";
-+
    src = fetchFromGitHub {
-     owner = "py-libhdate";
-     repo = "py-libhdate";
-@@ -22,6 +22,12 @@ buildPythonPackage rec {
-     hash = "sha256-NF2ZA9ruW7sL2tLY11VAtyPRxGg2o5/mpv3ZsH/Zxb8=";
+     owner = "poljar";
+     repo = "matrix-nio";
+     rev = version;
+-    hash = "sha256-7bYGMbNLAN48kfckCcNtnymvQHm9CSNsgy/soe14SII=";
++    hash = "sha256-6oMOfyl8yR8FMprPYD831eiXh9g/bqslvxDmVcrNK80=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'pytz = ">= 2020.0"' 'pytz = "*"' \
-+      --replace 'astral = {version = "^2.2", python = "^3.6"}' 'astral = "*"'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -35,10 +41,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml --replace "^2020.5" ">=2020.5"
--  '';
--
-   pytestFlagsArray = [
-     "tests"
-   ];
+   postPatch = ''
