@@ -1,15 +1,27 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ov: init at 0.13.0
-Date: Sun, 15 Jan 2023 18:10:14 +0000
-Message-ID: <209034.c1383215644@nixpkgs.nixlore.dev>
-In-Reply-To: <209034@nixpkgs.nixlore.dev>
-References: <209034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: copy libgcc_s.so from .lib output if it exists
+Date: Sun, 15 Jan 2023 18:27:10 +0000
+Message-ID: <209055.rc1070661094@nixpkgs.nixlore.dev>
+In-Reply-To: <209055.rc1070641284@nixpkgs.nixlore.dev>
+References: <209055@nixpkgs.nixlore.dev> <209055.rc1070641284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209034#issuecomment-1383215644
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209055#discussion_r1070661094
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, fixed.
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -76,11 +76,16 @@ in
+> [...]
+>            # the .so It used to be a symlink, but now it is a script
+> -          cp -a ${stdenv.cc.cc}/lib/libgcc_s.so $out/lib/libgcc_s.so
+> +          cp -a ${lib.getLib stdenv.cc.cc}/lib/libgcc_s.so $out/lib/libgcc_s.so
+> +          # wipe out reference to previous libc it was built against
+> +          chmod +w $out/lib/libgcc_s.so.1
+> +          # rely on default RUNPATHs of the binary and other libraries
+> +          # Do no force-pull wrong glibc.
+> +          patchelf --remove-rpath $out/lib/libgcc_s.so.1
+
+Yeah, I had to slap `nuke-refs` on top: https://github.com/NixOS/nixpkgs/pull/210741
