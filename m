@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libepoxy: disable more cgl tests on x86_64-darwin
-Date: Sun, 15 Jan 2023 19:02:03 +0000
-Message-ID: <210961.c1383226074@nixpkgs.nixlore.dev>
-In-Reply-To: <210961@nixpkgs.nixlore.dev>
-References: <210961@nixpkgs.nixlore.dev>
+Subject: Re: Packaging requests: acxi
+Date: Sun, 15 Jan 2023 19:06:00 +0000
+Message-ID: <210939.c1383226946@nixpkgs.nixlore.dev>
+In-Reply-To: <210939@nixpkgs.nixlore.dev>
+References: <210939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210961#issuecomment-1383226074
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210939#issuecomment-1383226946
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAIK it was fine on aarch64-darwin, in case you wanted to be a little more "precise".  But mainly I hope the failure really wasn't related to any practical issues.
+Thanks for the fast response.
+It does set some paths to encoders/decoders, though:
+```lang=perl
+my $COMMAND_FLAC = '/usr/bin/flac'; 
+my $COMMAND_FFMPEG = '/usr/bin/ffmpeg';
+my $COMMAND_FFPROBE = '/usr/bin/ffprobe';
+my $COMMAND_LAME = '/usr/bin/lame';
+my $COMMAND_OGG = '/usr/bin/oggenc';
+my $COMMAND_OPUS = '/usr/bin/opusenc';
+# If you are not generating checksums, you do not need this.
+my $COMMAND_MD5 = '/usr/bin/md5sum';
+# metaflac is required for flac to mp3, to copy over the ID3 tags, or
+# for ffp checksum generator.
+# If you are not doing either, you don't need this.
+my $COMMAND_METAFLAC = '/usr/bin/metaflac';
+```
+I guess those paths won't be correct for nixos. These are optional, but you would need at least one for the script to be useful.
