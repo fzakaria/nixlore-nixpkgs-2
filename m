@@ -1,78 +1,89 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] gnome2.gtkhtml4: remove
-Date: Sun, 15 Jan 2023 04:13:20 +0000
-Message-ID: <210822.patch.5418640b81fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] xfce.xfce4-hardware-monitor-plugin: remove
+Date: Sun, 15 Jan 2023 04:13:21 +0000
+Message-ID: <210822.patch.28dc202c353d@nixpkgs.nixlore.dev>
 In-Reply-To: <210822@nixpkgs.nixlore.dev>
 References: <210822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210822/commits/5418640b81fb505e3999089777cca78bbc76486d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210822/commits/28dc202c353db493f8b636fa409da066eadb6770
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained and no package depends on it.
----
- pkgs/desktops/gnome-2/default.nix             |  3 +-
- .../desktops/gnome-2/platform/gtkhtml/4.x.nix | 30 -------------------
- 2 files changed, 1 insertion(+), 32 deletions(-)
- delete mode 100644 pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix
+Abandoned by upstream and does not build.
 
-diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
-index ba863c08a2b1..8e82f4d0fe3d 100644
---- a/pkgs/desktops/gnome-2/default.nix
-+++ b/pkgs/desktops/gnome-2/default.nix
-@@ -35,8 +35,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin
+---
+ pkgs/desktops/xfce/default.nix                |  3 +-
+ .../xfce4-hardware-monitor-plugin/default.nix | 41 -------------------
+ 2 files changed, 1 insertion(+), 43 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 2e4adb61eed1..6ac119931424 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -135,8 +135,6 @@ makeScopeWithSplicing
  
-   libbonoboui = callPackage ./platform/libbonoboui { };
+       xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
  
--  gtkhtml4 = callPackage ./platform/gtkhtml/4.x.nix { enchant = pkgs.enchant2; };
+-      xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin { };
 -
-   gtkglext = callPackage ./platform/gtkglext { };
+       xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin { };
  
- #### DESKTOP
-@@ -70,6 +68,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome_python = throw "gnome2.gnome_python has been removed"; # 2023-01-14
-   gnome_python_desktop = throw "gnome2.gnome_python_desktop has been removed"; # 2023-01-14
-   gtkhtml = throw "gnome2.gtkhtml has been removed"; # 2023-01-15
-+  gtkhtml4 = throw "gnome2.gtkhtml4 has been removed"; # 2023-01-15
-   libglademm = throw "gnome2.libglademm has been removed"; # 2022-01-15
-   libgnomecups = throw "gnome2.libgnomecups has been removed"; # 2023-01-15
-   libgnomeprint = throw "gnome2.libgnomeprint has been removed"; # 2023-01-15
-diff --git a/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix b/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix
+       xfce4-namebar-plugin = callPackage ./panel-plugins/xfce4-namebar-plugin { };
+@@ -176,4 +174,5 @@ makeScopeWithSplicing
+ 
+       thunar-bare = self.thunar.override { thunarPlugins = [ ]; }; # added 2019-11-04
+ 
++      xfce4-hardware-monitor-plugin = throw "xfce.xfce4-hardware-monitor-plugin has been removed: abandoned by upstream and does not build"; # added 2023-01-15
+     })
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
 deleted file mode 100644
-index 72422cf41c35..000000000000
---- a/pkgs/desktops/gnome-2/platform/gtkhtml/4.x.nix
+index 3f1f9c25c509..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchFromGitLab, pkg-config, gtk3, intltool, autoreconfHook, fetchpatch
--, GConf, enchant, isocodes, gnome-icon-theme, gsettings-desktop-schemas }:
+@@ -1,41 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
+-  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
+-}:
 -
 -stdenv.mkDerivation rec {
--  version = "4.10.0";
--  pname = "gtkhtml";
+-  pname  = "xfce4-hardware-monitor-plugin";
+-  version = "1.6.0";
 -
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "Archive";
--    repo = "gtkhtml";
--    rev = "master";
--    sha256 = "sha256-jL8YADvhW0o6I/2Uo5FNARMAnSbvtmFp+zWH1yCVvQk=";
+-  src = fetchurl {
+-    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-aLpNY+qUhmobGb8OkbjtJxQMDO9xSlvurVjNLgOpZ4Y=";
 -  };
 -
--  patches = [
--    # Enables enchant2 support.
--    # Upstream is dead, no further releases are coming.
--    (fetchpatch {
--      name ="enchant-2.patch";
--      url = "https://aur.archlinux.org/cgit/aur.git/plain/enchant-2.patch?h=gtkhtml4&id=0218303a63d64c04d6483a6fe9bb55063fcfaa43";
--      sha256 = "f0OToWGHZwxvqf+0qosfA9FfwJ/IXfjIPP5/WrcvArI=";
--      extraPrefix = "";
--    })
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    intltool
 -  ];
 -
--  propagatedBuildInputs = [ gsettings-desktop-schemas gtk3 gnome-icon-theme GConf ];
--  nativeBuildInputs = [ pkg-config autoreconfHook intltool ];
--  buildInputs = [ enchant isocodes ];
+-  buildInputs = [
+-    gtkmm2
+-    gnome2.libgnomecanvas
+-    gnome2.libgnomecanvasmm
+-    libgtop
+-    libxfce4ui
+-    libxfce4util
+-    xfce4-panel
+-    lm_sensors
+-   ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin";
+-    description = "Hardware monitor plugin for the XFCE4 panel";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    broken = true; # unmaintained plugin; no longer compatible with xfce 4.16
+-    maintainers = with maintainers; [ ] ++ teams.xfce.members;
+-  };
 -}
