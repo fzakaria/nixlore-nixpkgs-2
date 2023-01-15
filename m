@@ -1,39 +1,53 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pydicom: 2.3.0 -> 2.3.1
-Date: Sun, 15 Jan 2023 18:14:05 +0000
-Message-ID: <210960.patch.75eef6086cf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.dipy: 1.4.1 -> 1.5.0
+Date: Sun, 15 Jan 2023 18:14:06 +0000
+Message-ID: <210960.patch.ef9c65fa435f@nixpkgs.nixlore.dev>
 In-Reply-To: <210960@nixpkgs.nixlore.dev>
 References: <210960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210960/commits/75eef6086cf1ed328dcf56bb67bccc991aad1fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210960/commits/ef9c65fa435fafa571c1ef17f473913d456be2a8
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydicom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dipy/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-index 9310d0cf5553..0edd92056c69 100644
---- a/pkgs/development/python-modules/pydicom/default.nix
-+++ b/pkgs/development/python-modules/pydicom/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/dipy/default.nix b/pkgs/development/python-modules/dipy/default.nix
+index 3712dfbaee1a..e644eceec378 100644
+--- a/pkgs/development/python-modules/dipy/default.nix
++++ b/pkgs/development/python-modules/dipy/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
++, pythonOlder
+ , packaging
+ , pytest
+ , cython
+@@ -14,15 +14,15 @@
  
- let
-   pname = "pydicom";
--  version = "2.3.0";
-+  version = "2.3.1";
+ buildPythonPackage rec {
+   pname = "dipy";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+-  disabled = isPy27;
++  disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "pydicom";
-     repo = "pydicom";
--    rev = "v${version}";
--    hash = "sha256-CAQWaBkzecJ1VXQ5BnAUjmBMjh0I8y+gT7I4P4o2gqI=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-xt0aK908lLgNlpcI86OSxy96Z/PZnQh7+GXzJ0VMQGA=";
+-    owner  = "dipy";
+-    repo   = pname;
+-    rev    = version;
+-    sha256 = "0zaqsiq73vprbqbzvzswjfmqgappl5vhpl2fwjrrda33c27klpzj";
++    owner = "dipy";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-kJ8JbnNpjTqGJXwwMTqZdgeN8fOEuxarycunDCRLB74=";
    };
  
-   # Pydicom needs pydicom-data to run some tests. If these files aren't downloaded
+   nativeBuildInputs = [ cython packaging ];
