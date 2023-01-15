@@ -1,92 +1,69 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cfitsio: clean up
-Date: Sun, 15 Jan 2023 10:31:25 +0000
-Message-ID: <210877.patch.ce6bf3bb54d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pkgsCross.mingwW64.popt: Fix build
+Date: Sun, 15 Jan 2023 10:31:26 +0000
+Message-ID: <210877.patch.2cb203a61d6e@nixpkgs.nixlore.dev>
 In-Reply-To: <210877@nixpkgs.nixlore.dev>
 References: <210877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210877/commits/ce6bf3bb54d95b7f8e9cc0e0506c123f8f349768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210877/commits/2cb203a61d6e4856f2ed84e4bfea9e7ccf563ed9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- format the expression
-- change spacing and split some attributes into multiple lines for cleaner diffs and blames
-- move `patches` atributes to a more conventional place
----
- .../science/astronomy/cfitsio/default.nix     | 45 ++++++++++++-------
- 1 file changed, 30 insertions(+), 15 deletions(-)
+First it fails to compile:
 
-diff --git a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-index 8a6b72f52130..87aa5a701c31 100644
---- a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-@@ -1,4 +1,9 @@
--{ stdenv, lib, fetchurl, bzip2, zlib }:
-+{ stdenv
-+, lib
+	popthelp.c:15:10: fatal error: sys/ioctl.h: No such file or directory
+	   15 | #include <sys/ioctl.h>
+	      |          ^~~~~~~~~~~~~
+
+And then it does not want to link:
+
+	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: .libs/popt.o: in function `execCommand':
+	/build/popt-1.19/src/popt.c:521: undefined reference to `getuid'
+	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: /build/popt-1.19/src/popt.c:521: undefined reference to `geteuid'
+	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: /build/popt-1.19/src/popt.c:521: undefined reference to `getgid'
+	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: /build/popt-1.19/src/popt.c:521: undefined reference to `getegid'
+---
+ pkgs/development/libraries/popt/default.nix | 23 ++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/popt/default.nix b/pkgs/development/libraries/popt/default.nix
+index 37d83ff5b2b2..fdccb4d09336 100644
+--- a/pkgs/development/libraries/popt/default.nix
++++ b/pkgs/development/libraries/popt/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
 +, fetchurl
-+, bzip2
-+, zlib
++, fetchpatch2
 +}:
  
  stdenv.mkDerivation rec {
-   pname = "cfitsio";
-@@ -9,31 +14,41 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-66U9Gz9uNFYyuwmnt1LsfO09Y+xRU6hIOA84gMXWGIk=";
-   };
- 
--  buildInputs = [ bzip2 zlib ];
-+  patches = [
-+    ./darwin-rpath-universal.patch
-+  ];
- 
--  patches = [ ./darwin-rpath-universal.patch ];
-+  buildInputs = [
-+    bzip2
-+    zlib
-+  ];
- 
--  configureFlags = [ "--with-bzip2=${bzip2.out}" "--enable-reentrant" ];
-+  configureFlags = [
-+    "--with-bzip2=${bzip2.out}"
-+    "--enable-reentrant"
-+  ];
- 
-   hardeningDisable = [ "format" ];
- 
-   # Shared-only build
-   buildFlags = [ "shared" ];
--  postPatch = '' sed -e '/^install:/s/libcfitsio.a //' -e 's@/bin/@@g' -i Makefile.in
--   '';
+   pname = "popt";
+@@ -12,6 +16,23 @@ stdenv.mkDerivation rec {
+   patches = lib.optionals stdenv.isCygwin [
+     ./1.16-cygwin.patch
+     ./1.16-vpath.patch
++  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
++    # Do not require <sys/ioctl.h>
++    (fetchpatch2 {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/get-w32-console-maxcols.mingw32.patch?h=mingw-w64-popt&id=63f2cdb0de116362c49681cef20f7a8b4355e85a";
++      sha256 = "zv43l1RBqNzT/JG+jQaMVFaFv+ZYPuIiAtKUDzJJBbc=";
++      stripLen = 1;
++      extraPrefix = "src/";
++    })
 +
-+  postPatch = ''
-+    sed -e '/^install:/s/libcfitsio.a //' -e 's@/bin/@@g' -i Makefile.in
-+  '';
++    # Do not try to detect setuid, it is not a thing.
++    (fetchpatch2 {
++      url = "https://github.com/rpm-software-management/popt/commit/905544c5d9767894edaf71a1e3ce5126944c5695.patch";
++      sha256 = "3PmcxeiEZ/Hof0zoVFSytEXvQ8gE8Sp5UdagExPVICU=";
++      stripLen = 1;
++      extraPrefix = "src/";
++      revert = true;
++    })
+   ];
  
-   meta = with lib; {
-     homepage = "https://heasarc.gsfc.nasa.gov/fitsio/";
-     description = "Library for reading and writing FITS data files";
--    longDescription =
--      '' CFITSIO is a library of C and Fortran subroutines for reading and
--         writing data files in FITS (Flexible Image Transport System) data
--         format.  CFITSIO provides simple high-level routines for reading and
--         writing FITS files that insulate the programmer from the internal
--         complexities of the FITS format.  CFITSIO also provides many
--         advanced features for manipulating and filtering the information in
--         FITS files.
--      '';
-+    longDescription = ''
-+      CFITSIO is a library of C and Fortran subroutines for reading and
-+      writing data files in FITS (Flexible Image Transport System) data
-+      format.  CFITSIO provides simple high-level routines for reading and
-+      writing FITS files that insulate the programmer from the internal
-+      complexities of the FITS format.  CFITSIO also provides many
-+      advanced features for manipulating and filtering the information in
-+      FITS files.
-+    '';
-     changelog = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/docs/changes.txt";
-     license = licenses.mit;
-     maintainers = with maintainers; [ xbreak hjones2199 ];
+   doCheck = false; # fails
