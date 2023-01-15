@@ -1,86 +1,39 @@
-From: "K900" <me@0upti.me>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux/hardened/patches/6.1: init at 6.1.6-hardened1
-Date: Sun, 15 Jan 2023 12:24:24 +0000
-Message-ID: <210897.patch.33b60cca1729@nixpkgs.nixlore.dev>
-In-Reply-To: <210897@nixpkgs.nixlore.dev>
-References: <210897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 109.0.5414.74 -> 110.0.5481.30
+Date: Sun, 15 Jan 2023 12:27:42 +0000
+Message-ID: <210898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210897/commits/33b60cca172932a8ac120b9994d00e6d91802aac
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210898
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kernel-generic.nix                      |  1 +
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ++++++++++
- pkgs/top-level/all-packages.nix                     |  2 ++
- pkgs/top-level/linux-kernels.nix                    |  2 ++
- 4 files changed, 15 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
-index 7ee734a1eff0..ae3d47a49bd3 100644
---- a/nixos/tests/kernel-generic.nix
-+++ b/nixos/tests/kernel-generic.nix
-@@ -31,6 +31,7 @@ let
-       linux_5_10_hardened
-       linux_5_15_hardened
-       linux_6_0_hardened
-+      linux_6_1_hardened
- 
-       linux_testing;
-   };
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 12727efc8a77..a6217e812d70 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -58,5 +58,15 @@
-         },
-         "sha256": "01q2sciv3l9brnsfcv9knx1ps3hq9rk1a08iqk3vscg3waq7xqxb",
-         "version": "6.0.19"
-+    },
-+    "6.1": {
-+        "patch": {
-+            "extra": "-hardened1",
-+            "name": "linux-hardened-6.1.6-hardened1.patch",
-+            "sha256": "1qj7fwz3mhw1qj5q6aqalrq0nsbfqs33jqg51w9pa1zv4z35n79m",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.6-hardened1/linux-hardened-6.1.6-hardened1.patch"
-+        },
-+        "sha256": "1qsygnsn67j843ywpswy5724zin5sszb5mz8b8h3lw553mb8wk9y",
-+        "version": "6.1.6"
-     }
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61a8fa4bc024..b29d1dee2848 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25776,6 +25776,8 @@ with pkgs;
-   linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
-   linuxPackages_5_15_hardened = linuxKernel.packages.linux_5_15_hardened;
-   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
-+  linuxPackages_6_1_hardened = linuxKernel.packages.linux_6_1_hardened;
-+  linux_6_1_hardened = linuxKernel.kernels.linux_6_1_hardened;
- 
-   # Hardkernel (Odroid) kernels.
-   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index a9e381adc88d..5de691a3b1d7 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -249,6 +249,7 @@ in {
-     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
-     linux_5_19_hardened = throw "linux 5.19 was removed because it has reached its end of life upstream";
-     linux_6_0_hardened = hardenedKernelFor kernels.linux_6_0 { };
-+    linux_6_1_hardened = hardenedKernelFor kernels.linux_6_1 { };
- 
-   }));
-   /*  Linux kernel modules are inherently tied to a specific kernel.  So
-@@ -577,6 +578,7 @@ in {
-     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
-     linux_5_19_hardened = throw "linux 5.19 was removed because it has reached its end of life upstream";
-     linux_6_0_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_0 { });
-+    linux_6_1_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_1 { });
- 
-     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
-     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210898
+base-commit: d06d765eeac716d8f1ca80f0935fd6fc951816ad
