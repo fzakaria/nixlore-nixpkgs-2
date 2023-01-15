@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: add system.nixos.distroName and system.nixos.distroId options
-Date: Sun, 15 Jan 2023 16:39:55 +0000
-Message-ID: <206655.merged.1673800795@nixpkgs.nixlore.dev>
-In-Reply-To: <206655@nixpkgs.nixlore.dev>
-References: <206655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gitlab-runner: 15.5.1 -> 15.7.1
+Date: Sun, 15 Jan 2023 20:37:39 +0000
+Message-ID: <206924.closed.1673815059@nixpkgs.nixlore.dev>
+In-Reply-To: <206924@nixpkgs.nixlore.dev>
+References: <206924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206655
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206924
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b42ea74b96e1f5e2a006a6afb95efc57de66ee05.
+Closed without merging.
