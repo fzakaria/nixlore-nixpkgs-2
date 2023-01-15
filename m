@@ -1,16 +1,20 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] forgejo: init at 1.18.0-rc1-1
-Date: Sat, 14 Jan 2023 23:52:30 +0000
-Message-ID: <206493.c1382967105@nixpkgs.nixlore.dev>
-In-Reply-To: <206493@nixpkgs.nixlore.dev>
-References: <206493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.meshcat: init at 0.3.2
+Date: Sun, 15 Jan 2023 02:53:20 +0000
+Message-ID: <206315.c1383037780@nixpkgs.nixlore.dev>
+In-Reply-To: <206315@nixpkgs.nixlore.dev>
+References: <206315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206493#issuecomment-1382967105
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206315#issuecomment-1383037780
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Went ahead and did the rebase and pulled out specifically the service functionality.
-Was doing to rename and reopen this PR, but I can't actually reopen it, so I'm going to go ahead and make a new PR.
+`nixpkgs-review` happy, x64-NixOS:
+
+```
+4 packages built:
+python310Packages.meshcat python310Packages.pyngrok python39Packages.meshcat python39Packages.pyngrok
+```
