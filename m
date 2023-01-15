@@ -1,20 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wordpress: DB_PASSWORD not always set
-Date: Sun, 15 Jan 2023 16:09:13 +0000
-Message-ID: <210893.c1383189278@nixpkgs.nixlore.dev>
-In-Reply-To: <210893@nixpkgs.nixlore.dev>
-References: <210893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.installer.*: disable documentation
+Date: Sun, 15 Jan 2023 16:11:21 +0000
+Message-ID: <210930.c1383189824@nixpkgs.nixlore.dev>
+In-Reply-To: <210930@nixpkgs.nixlore.dev>
+References: <210930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210893#issuecomment-1383189278
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210930#issuecomment-1383189824
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested in a VM and you're right, setting DB_PASSWORD to '' seems to be the default case
-
-![image](https://user-images.githubusercontent.com/757752/212552309-4e122027-a64a-4cb5-bb77-a537d2e2a48e.png)
-
-We should fix that and add a comment in the Wordpress module that this is the default behavior.
-Thanks for pointing that issue out!
+if the tests don't do anything to the manual that changes its contents vs hydra builds we could possibly add the entire manual to the installer closure. haven't checked that. anything that avoids the actual build would help a lot.
