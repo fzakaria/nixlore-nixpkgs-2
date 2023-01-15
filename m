@@ -1,17 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] haskellPackages: update stackage and hackage
-Date: Sun, 15 Jan 2023 21:57:50 +0000
-Message-ID: <210353.c1383263097@nixpkgs.nixlore.dev>
-In-Reply-To: <210353@nixpkgs.nixlore.dev>
-References: <210353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eris-go: init at 20230114
+Date: Sun, 15 Jan 2023 22:33:46 +0000
+Message-ID: <210271.rc1070703533@nixpkgs.nixlore.dev>
+In-Reply-To: <210271.rc1070680233@nixpkgs.nixlore.dev>
+References: <210271@nixpkgs.nixlore.dev> <210271.rc1070680233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210353#issuecomment-1383263097
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210271#discussion_r1070703533
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-w.r.t. `curl`: https://github.com/NixOS/nixpkgs/pull/207158#issuecomment-1383263006
+> diff --git a/pkgs/servers/eris-go/default.nix b/pkgs/servers/eris-go/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-DDV7LUnGnf24qQ2I9I4MDUx87s1+yDhisVz/Jw4XU6k=";
+> +
+> +  postInstall = "cp $out/bin/eris-get $out/bin/eris-put";
+> +  # eris-get is a multicall binary
+> +
+> +  checkPhase = "go test";
 
-Edit: Fixed on master.
+Which behavior? I don't see the tests run.
