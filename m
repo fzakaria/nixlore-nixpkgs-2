@@ -1,33 +1,18 @@
-From: "Elian Doran" <contact@eliandoran.me>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.piousdeer.adwaita-theme: 1.0.8 -> 1.1.0
-Date: Sun, 15 Jan 2023 14:44:21 +0000
-Message-ID: <210924.patch.f16bdcc60b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <210924@nixpkgs.nixlore.dev>
-References: <210924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: unbreak on darwin
+Date: Sun, 15 Jan 2023 14:44:50 +0000
+Message-ID: <210894.c1383168769@nixpkgs.nixlore.dev>
+In-Reply-To: <210894@nixpkgs.nixlore.dev>
+References: <210894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210924/commits/f16bdcc60b6feafc7ee94f86e2c773d359619c22
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210894#issuecomment-1383168769
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Whoops, totally forgot x86_64-darwin uses a different SDK by default. However, calling it with `darwin.apple_sdk_11_0.callPackage` somehow does not make a difference: It still tries to use `/nix/store/dm35436lwr5dyk6izqpjrhv6w5gx9gxx-Libsystem-1238.60.2` which is the same as regular `callPackage`?  
+That shouldn't happen. It should be Libsystem 1292.50.1 on the newer SDK.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 871a4c6c9995..ea6206bf39af 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2229,8 +2229,8 @@ let
-         mktplcRef = {
-           name = "adwaita-theme";
-           publisher = "piousdeer";
--          version = "1.0.8";
--          sha256 = "XyzxiwKQGDUIXp6rnt1BmPzfpd1WrG8HnEqYEOJV6P8=";
-+          version = "1.1.0";
-+          sha256 = "sha256-tKpKLUcc33YrgDS95PJu22ngxhwjqeVMC1Mhhy+IPGE=";
-         };
-         meta = with lib; {
-           description = "Theme for the GNOME desktop";
+Opened a bug report above.
