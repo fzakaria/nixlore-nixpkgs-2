@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prometheus-rspamd-exporter broken on 22.11 and unstable
-Date: Sun, 15 Jan 2023 01:49:54 +0000
-Message-ID: <210390.closed.1673747394@nixpkgs.nixlore.dev>
-In-Reply-To: <210390@nixpkgs.nixlore.dev>
-References: <210390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: generate package.xml in packages' directory
+Date: Sun, 15 Jan 2023 02:18:57 +0000
+Message-ID: <210372.r1249088126@nixpkgs.nixlore.dev>
+In-Reply-To: <210372@nixpkgs.nixlore.dev>
+References: <210372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210372#pullrequestreview-1249088126
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
