@@ -1,17 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] default-crate-overrides.nix: add gtk-sys (gtk3)
-Date: Sat, 14 Jan 2023 20:38:59 +0000
-Message-ID: <190610.c1382911699@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2023 23:49:27 +0000
+Message-ID: <190610.c1383288492@nixpkgs.nixlore.dev>
 In-Reply-To: <190610@nixpkgs.nixlore.dev>
 References: <190610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190610#issuecomment-1382911699
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190610#issuecomment-1383288492
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I should have just kept pushing more commits onto a single PR.
+> (Also, would you mind sticking to at most one commit per crate? The commits are a bit noisy to read through when they go back and redo earlier commits. Thanks!)
 
-Many PRs is fine — it's just the commit structure I was talking about.
+I think this is fallout from an earlier rebase I did wrong.  Sorry about that.
+
+> Many PRs is fine — it's just the commit structure I was talking about.
+
+I would like to split out `default-crate-overrides.nix` into separate files, so the `default-crate-overrides.nix` becomes just (roughly) `mapAttrs callPackage (builtins.readDir ./)`.  Sort of like we keep talking about doing to `all-packages.nix`.
