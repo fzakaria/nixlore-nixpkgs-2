@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.39.1 -> 0.41.0
-Date: Sun, 15 Jan 2023 23:55:21 +0000
-Message-ID: <210920.merged.1673826921@nixpkgs.nixlore.dev>
-In-Reply-To: <210920@nixpkgs.nixlore.dev>
-References: <210920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: unbreak on darwin
+Date: Sun, 15 Jan 2023 23:55:52 +0000
+Message-ID: <210894.rc1070717888@nixpkgs.nixlore.dev>
+In-Reply-To: <210894.rc1070716034@nixpkgs.nixlore.dev>
+References: <210894@nixpkgs.nixlore.dev> <210894.rc1070716034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210920
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210894#discussion_r1070717888
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69067a392143e6250f5968e19df5219a458fd054.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12418,7 +12418,9 @@ with pkgs;
+>  
+>    toxvpn = callPackage ../tools/networking/toxvpn { };
+>  
+> -  toybox = callPackage ../tools/misc/toybox { };
+> +  toybox = darwin.apple_sdk_11_0.callPackage ../tools/misc/toybox {
+
+It's a no-op on Linux.
