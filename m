@@ -1,41 +1,31 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exodus: fix source url
-Date: Sun, 15 Jan 2023 16:23:55 +0000
-Message-ID: <210945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exodus: fix source url
+Date: Sun, 15 Jan 2023 16:23:56 +0000
+Message-ID: <210945.patch.a935fde7916b@nixpkgs.nixlore.dev>
+In-Reply-To: <210945@nixpkgs.nixlore.dev>
+References: <210945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210945/commits/a935fde7916b36bcb0835f06649a11d67b1a6f09
 X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As stated in #189292, trying to fetch from the current URL leads to a 403 error. Updating the URL to the `.com` version fixes this issue.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210945
-base-commit: df1262baae9b310c0f4dcad35482465c267d3fbf
+ pkgs/applications/blockchains/exodus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
+index f3884106a4d9..1bc33588c42d 100644
+--- a/pkgs/applications/blockchains/exodus/default.nix
++++ b/pkgs/applications/blockchains/exodus/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   version = "22.8.12";
+ 
+   src = fetchzip {
+-    url = "https://downloads.exodus.io/releases/${pname}-linux-x64-${version}.zip";
++    url = "https://downloads.exodus.com/releases/${pname}-linux-x64-${version}.zip";
+     sha256 = "sha256-jNzHh4zYhFzpFZAC9rHmwjTdFkbpROSEN3qpL7geiOU=";
+   };
+ 
