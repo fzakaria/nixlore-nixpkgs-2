@@ -1,31 +1,20 @@
-From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodus: fix source url
-Date: Sun, 15 Jan 2023 16:23:56 +0000
-Message-ID: <210945.patch.a935fde7916b@nixpkgs.nixlore.dev>
-In-Reply-To: <210945@nixpkgs.nixlore.dev>
-References: <210945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchelfHook: fix symlink handling
+Date: Sun, 15 Jan 2023 16:24:17 +0000
+Message-ID: <210908.c1383192569@nixpkgs.nixlore.dev>
+In-Reply-To: <210908@nixpkgs.nixlore.dev>
+References: <210908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210945/commits/a935fde7916b36bcb0835f06649a11d67b1a6f09
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210908#issuecomment-1383192569
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/exodus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Now, improvements would be to either
+1. take the latest (most resolved folder) that still _contains_ the lib name.
+2. optimize for RPATH size by taking the smallest covering set of all the intermediate resolved RPATH components.
+3. even smarter thing ?
 
-diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index f3884106a4d9..1bc33588c42d 100644
---- a/pkgs/applications/blockchains/exodus/default.nix
-+++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   version = "22.8.12";
- 
-   src = fetchzip {
--    url = "https://downloads.exodus.io/releases/${pname}-linux-x64-${version}.zip";
-+    url = "https://downloads.exodus.com/releases/${pname}-linux-x64-${version}.zip";
-     sha256 = "sha256-jNzHh4zYhFzpFZAC9rHmwjTdFkbpROSEN3qpL7geiOU=";
-   };
- 
+Because as-is, this change risks to defeat the the optimization, as most links will be of the form /foo/lib.so.3 and resolved to lib.so.3.0.1.so, and as the names do not match, the optimization will be disabled. So implementing 1) is less overkill than it seems. But :shrug: . At least now the code is correct. Thanks again.
