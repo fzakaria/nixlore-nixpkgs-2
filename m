@@ -1,43 +1,54 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: fix build
-Date: Sun, 15 Jan 2023 15:55:24 +0000
-Message-ID: <210941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: fix build
+Date: Sun, 15 Jan 2023 15:55:25 +0000
+Message-ID: <210941.patch.55888e7a13fc@nixpkgs.nixlore.dev>
+In-Reply-To: <210941@nixpkgs.nixlore.dev>
+References: <210941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210941/commits/55888e7a13fcc67cbf148798d0da8fbdc8273896
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-while working on #210802 i noticed that our `kodi` build is failing
-i did a quick search and found [this](https://github.com/xbmc/xbmc/pull/22291) as a resolution
-seeing as the next major release of `kodi` this patch won't be needed for long
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210941
-base-commit: cf10d7aef8ff9ca0e178e87981d9e4fd3018193c
+ pkgs/applications/video/kodi/unwrapped.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 1dae66723379..525ac2400bb3 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
++{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, makeWrapper
+ , pkg-config, cmake, yasm, python3Packages
+ , libxcrypt, libgcrypt, libgpg-error, libunistring
+ , boost, avahi, lame
+@@ -107,13 +107,20 @@ in stdenv.mkDerivation {
+ 
+     src = kodi_src;
+ 
+-    # This is a backport of
+-    # https://github.com/xbmc/xbmc/commit/a6dedce7ba1f03bdd83b019941d1e369a06f7888
+-    # to Kodi 19.4 Matrix.
+-    # This can be removed once a new release of Kodi comes out and we upgrade
+-    # to it.
+     patches = [
++      # This is a backport of
++      # https://github.com/xbmc/xbmc/commit/a6dedce7ba1f03bdd83b019941d1e369a06f7888
++      # to Kodi 19.4 Matrix.
++      # This can be removed once a new major release of Kodi comes out and we upgrade
++      # to it.
+       ./add-KODI_WEBSERVER_EXTRA_WHITELIST.patch
++
++      # A patch to fix build until the next major release of Kodi comes out and we upgrade
++      # https://github.com/xbmc/xbmc/pull/22291
++      (fetchpatch {
++        url = "https://github.com/xbmc/xbmc/commit/5449652abf0bb9dddd0d796de4120e60f19f89a5.patch";
++        sha256 = "sha256-vqX08dTSPhIur4aVu2BzXEpAxMOjaadwRNI43GSV9Og=";
++      })
+     ];
+ 
+     buildInputs = [
