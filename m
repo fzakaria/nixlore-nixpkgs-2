@@ -1,89 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python310Packages.frozendict: disable test on Python 3.11
-Date: Sun, 15 Jan 2023 04:49:43 +0000
-Message-ID: <210824.patch.0838fa3abadd@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python311Packages.merkletools: remove pysha3
+Date: Sun, 15 Jan 2023 04:49:44 +0000
+Message-ID: <210824.patch.7221014609cd@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/0838fa3abaddd6207592fcdc982603c891f547a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/7221014609cddfac1a28eb44bfb5b28eb53d97fc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/frozendict/default.nix     | 38 ++++++++++++-------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+ .../python-modules/merkletools/default.nix    | 33 ++++++++++++++++---
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/frozendict/default.nix b/pkgs/development/python-modules/frozendict/default.nix
-index 6b47dc77c167..c826f0f71081 100644
---- a/pkgs/development/python-modules/frozendict/default.nix
-+++ b/pkgs/development/python-modules/frozendict/default.nix
-@@ -1,8 +1,9 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, isPy3k
+diff --git a/pkgs/development/python-modules/merkletools/default.nix b/pkgs/development/python-modules/merkletools/default.nix
+index a57f926a615f..b5dc5adf3dcc 100644
+--- a/pkgs/development/python-modules/merkletools/default.nix
++++ b/pkgs/development/python-modules/merkletools/default.nix
+@@ -1,19 +1,42 @@
+-{ lib, buildPythonPackage, fetchPypi, pysha3 }:
++{ lib
++, buildPythonPackage
 +, fetchFromGitHub
- , pytestCheckHook
-+, pythonAtLeast
 +, pythonOlder
- }:
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-@@ -10,32 +11,43 @@ buildPythonPackage rec {
-   version = "2.3.4";
-   format = "setuptools";
- 
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.7";
+   pname = "merkletools";
+   version = "1.0.3";
++  format = "setuptools";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "15b4b18346259392b0d27598f240e9390fafbff882137a9c48a1e0104fb17f78";
+-    sha256 = "0pdik5sil0xcrwdcgdfy86c5qcfrz24r0gfc8m8bxa0i7h7x2v9l";
++  disabled = pythonOlder "3.7";
++
 +  src = fetchFromGitHub {
-+    owner = "Marco-Sulla";
-+    repo = "python-frozendict";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-rDorFoVHiwbkRsIIA2MLKPHJ9HWJw2FKZ5iFHEiqzhg=";
++    owner = "Tierion";
++    repo = "pymerkletools";
++    rev = "refs/tags/${version}";
++    hash = "sha256-pd7Wxi7Sk95RcrFOTOtl725nIXidva3ftdKSGxHYPTA=";
    };
  
--  pythonImportsCheck = [
--    "frozendict"
--  ];
+-  propagatedBuildInputs = [ pysha3 ];
 +  postPatch = ''
-+    # https://github.com/Marco-Sulla/python-frozendict/pull/69
++    # pysha3 is deprecated and not needed for Python > 3.6
 +    substituteInPlace setup.py \
-+      --replace 'if impl == "PyPy":' 'if impl == "PyPy" or not src_path.exists():'
++      --replace "install_requires=install_requires" "install_requires=[],"
 +  '';
- 
-   checkInputs = [
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [
-+    "frozendict"
++
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-   preCheck = ''
-     pushd test
-   '';
- 
--  postCheck = ''
--    popd
--  '';
-+  disabledTests = lib.optionals (pythonAtLeast "3.11") [
-+    # https://github.com/Marco-Sulla/python-frozendict/issues/68
-+    "test_c_extension"
++  pythonImportsCheck = [
++    "merkletools"
 +  ];
  
    meta = with lib; {
-+    description = "Module for immutable dictionary";
-     homepage = "https://github.com/Marco-Sulla/python-frozendict";
--    description = "A simple immutable dictionary";
-+    changelog = "https://github.com/Marco-Sulla/python-frozendict/releases/tag/v${version}";
-     license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ ];
+     description = "Python tools for creating Merkle trees, generating Merkle proofs, and verification of Merkle proofs";
+     homepage = "https://github.com/Tierion/pymerkletools";
++    changelog = "https://github.com/Tierion/pymerkletools/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ Madouura ];
    };
- }
