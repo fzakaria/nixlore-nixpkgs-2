@@ -1,51 +1,31 @@
-From: "Gregor Kleen" <20089782+gkleen@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] chrony: add gkleen as maintainer for nixos test for ptp_kvm
-Date: Sun, 15 Jan 2023 18:04:56 +0000
-Message-ID: <210959.patch.bc87fc0b2746@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/gitea: update SystemCallFilter
+Date: Sun, 15 Jan 2023 18:04:57 +0000
+Message-ID: <210959.patch.9825f65bc910@nixpkgs.nixlore.dev>
 In-Reply-To: <210959@nixpkgs.nixlore.dev>
 References: <210959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210959/commits/bc87fc0b27460f3b6067973e7740c743a8e5e110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210959/commits/9825f65bc9104854d796f93e3107181c0746aa1a
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- nixos/tests/chrony-ptp.nix      | 4 ++++
- 2 files changed, 10 insertions(+)
+ nixos/modules/services/networking/ntp/chrony.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3f534813908c..3862c9cadbc5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5220,6 +5220,12 @@
-     githubId = 60962839;
-     name = "Mazen Zahr";
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index 69f0b36bf2a2..6c8d7b985d5f 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -203,7 +203,7 @@ in
+           PrivateMounts = true;
+           # System Call Filtering
+           SystemCallArchitectures = "native";
+-          SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "@clock" "@setuid" "capset" "chown" ];
++          SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "@clock" "@setuid" "capset" "chown" ] ++ lib.optional pkgs.stdenv.hostPlatform.isAarch64 "fchownat";
+         };
+       };
    };
-+  gkleen = {
-+    name = "Gregor Kleen";
-+    email = "xpnfr@bouncy.email";
-+    github = "gkleen";
-+    githubId = 20089782;
-+  };
-   gleber = {
-     email = "gleber.p@gmail.com";
-     github = "gleber";
-diff --git a/nixos/tests/chrony-ptp.nix b/nixos/tests/chrony-ptp.nix
-index c5904645fc4e..b2634a8cfc5c 100644
---- a/nixos/tests/chrony-ptp.nix
-+++ b/nixos/tests/chrony-ptp.nix
-@@ -2,6 +2,10 @@ import ./make-test-python.nix ({ lib, ... }:
- {
-   name = "chrony-ptp";
- 
-+  meta = {
-+    maintainers = with lib.maintainers; [ gkleen ];
-+  };
-+
-   nodes = {
-     qemuGuest = { lib, ... }: {
-       boot.kernelModules = [ "ptp_kvm" ];
