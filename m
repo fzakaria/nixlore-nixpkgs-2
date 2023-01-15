@@ -1,39 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cwltool: 3.1.20220224085855 -> 3.1.20221201130942
-Date: Sun, 15 Jan 2023 12:47:19 +0000
-Message-ID: <210904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python310Packages.cwl-upgrader: init at 1.2.4
+Date: Sun, 15 Jan 2023 12:47:20 +0000
+Message-ID: <210904.patch.e11e57088840@nixpkgs.nixlore.dev>
+In-Reply-To: <210904@nixpkgs.nixlore.dev>
+References: <210904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210904/commits/e11e570888402846cc24c1053488f267f274198b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210904
-base-commit: 1cc6404243d14a642fcdde044c4e7f81dc86baf7
+ .../python-modules/cwl-upgrader/default.nix   | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cwl-upgrader/default.nix
+
+diff --git a/pkgs/development/python-modules/cwl-upgrader/default.nix b/pkgs/development/python-modules/cwl-upgrader/default.nix
+new file mode 100644
+index 000000000000..1c63c6605da4
+--- /dev/null
++++ b/pkgs/development/python-modules/cwl-upgrader/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-xdist
++, pytestCheckHook
++, pythonOlder
++, ruamel-yaml
++, schema-salad
++}:
++
++buildPythonPackage rec {
++  pname = "cwl-upgrader";
++  version = "1.2.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "common-workflow-language";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-3pKnkU8lks3w+N7w2qST9jr4/CS6YzgnBVLTlgq1gf0=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "ruamel.yaml >= 0.15, < 0.17.22" "ruamel.yaml" \
++      --replace "setup_requires=PYTEST_RUNNER," ""
++    sed -i "/ruamel.yaml/d" setup.py
++  '';
++
++  propagatedBuildInputs = [
++    ruamel-yaml
++    schema-salad
++  ];
++
++  checkInputs = [
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "cwlupgrader"
++  ];
++
++  meta = with lib; {
++    description = "Library to interface with Yolink";
++    homepage = "https://github.com/common-workflow-language/cwl-utils";
++    changelog = "https://github.com/common-workflow-language/cwl-utils/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4b340a42ba5..72cc04a90b22 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2124,6 +2124,8 @@ self: super: with self; {
+ 
+   cwcwidth = callPackage ../development/python-modules/cwcwidth { };
+ 
++  cwl-upgrader = callPackage ../development/python-modules/cwl-upgrader { };
++
+   cx_Freeze = callPackage ../development/python-modules/cx_freeze { };
+ 
+   cx_oracle = callPackage ../development/python-modules/cx_oracle { };
