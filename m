@@ -1,41 +1,53 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgda: apply patch for CVE-2021-39359
-Date: Sun, 15 Jan 2023 11:50:09 +0000
-Message-ID: <210887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgda: apply patch for CVE-2021-39359
+Date: Sun, 15 Jan 2023 11:50:10 +0000
+Message-ID: <210887.patch.72faef96c6e9@nixpkgs.nixlore.dev>
+In-Reply-To: <210887@nixpkgs.nixlore.dev>
+References: <210887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210887/commits/72faef96c6e9265589e66fbe9a15dd1c62ac1265
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Upstream issue: https://gitlab.gnome.org/GNOME/libgda/-/issues/249
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210887
-base-commit: 020a541057b015c70097cd831fc962b07a175b85
+ pkgs/development/libraries/libgda/6.x.nix     | 6 ++++++
+ pkgs/development/libraries/libgda/default.nix | 5 +++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/libgda/6.x.nix b/pkgs/development/libraries/libgda/6.x.nix
+index c02c6116e648..1f551ec9b4b1 100644
+--- a/pkgs/development/libraries/libgda/6.x.nix
++++ b/pkgs/development/libraries/libgda/6.x.nix
+@@ -50,6 +50,12 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/libgda/-/commit/57f618a3b2a3758ee3dcbf9bbdc566122dd8566d.patch";
+       sha256 = "pyfymUd61m1kHaGyMbUQMma+szB8mlqGWwcFBBQawf8=";
+     })
++
++    (fetchpatch {
++      name = "CVE-2021-39359.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgda/-/commit/bebdffb4de586fb43fd07ac549121f4b22f6812d.patch";
++      sha256 = "sha256-UjHP1nhb5n6TOdaMdQeE2s828T4wv/0ycG3FAk+I1QA=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
+index e29482a34d4e..1ef0a397c8e7 100644
+--- a/pkgs/development/libraries/libgda/default.nix
++++ b/pkgs/development/libraries/libgda/default.nix
+@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/libgda/-/commit/9859479884fad5f39e6c37e8995e57c28b11b1b9.diff";
+       sha256 = "158sncc5bg9lkri1wb0i1ri1nhx4c34rzi47gbfkwphlp7qd4qqv";
+     })
++    (fetchpatch {
++      name = "CVE-2021-39359.patch";
++      url = "https://src.fedoraproject.org/rpms/libgda5/raw/72bb769f12e861e27e883dac5fab34f1ba4bd97e/f/bebdffb4de586fb43fd07ac549121f4b22f6812d.patch";
++      sha256 = "sha256-hIKuY5NEqOzntdlLb541bA4xZU5ypTRmV1u765K6KbM=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
