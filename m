@@ -1,23 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: Create data folder and auth database
-Date: Sun, 15 Jan 2023 16:07:30 +0000
-Message-ID: <210935.rc1070630108@nixpkgs.nixlore.dev>
-In-Reply-To: <210935.patch.d32f9548cbcc@nixpkgs.nixlore.dev>
-References: <210935@nixpkgs.nixlore.dev> <210935.patch.d32f9548cbcc@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wordpress: DB_PASSWORD not always set
+Date: Sun, 15 Jan 2023 16:09:13 +0000
+Message-ID: <210893.c1383189278@nixpkgs.nixlore.dev>
+In-Reply-To: <210893@nixpkgs.nixlore.dev>
+References: <210893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210935#discussion_r1070630108
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210893#issuecomment-1383189278
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
-> @@ -59,6 +59,10 @@ in
->          systemPackages = [ cfg.package ];
->        };
->  
-> +      services.uptime-kuma.settings = {
-> +        auth-file = "/var/lib/ntfy-sh/user.db";
+Tested in a VM and you're right, setting DB_PASSWORD to '' seems to be the default case
 
-`lib.mkDefault` would be good
+![image](https://user-images.githubusercontent.com/757752/212552309-4e122027-a64a-4cb5-bb77-a537d2e2a48e.png)
+
+We should fix that and add a comment in the Wordpress module that this is the default behavior.
+Thanks for pointing that issue out!
