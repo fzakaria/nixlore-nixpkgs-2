@@ -1,26 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add callPackageWithExtraSet
-Date: Sun, 15 Jan 2023 20:00:49 +0000
-Message-ID: <210970.rc1070677371@nixpkgs.nixlore.dev>
-In-Reply-To: <210970.patch.74b21e9e7352@nixpkgs.nixlore.dev>
-References: <210970@nixpkgs.nixlore.dev> <210970.patch.74b21e9e7352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tdlib:_1.8.8_=E2=86=92_1.8.10?=
+Date: Sun, 15 Jan 2023 20:01:15 +0000
+Message-ID: <210969.c1383238020@nixpkgs.nixlore.dev>
+In-Reply-To: <210969@nixpkgs.nixlore.dev>
+References: <210969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210970#discussion_r1070677371
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210969#issuecomment-1383238020
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-> @@ -146,6 +146,21 @@ in
->  
->    newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
->  
-> +  callPackageWithExtraSet = extraSetString:
+Result of `nixpkgs-review pr 210969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-it should take a `extraSetAttrpathList` but i had issues with converting the list from forEach to a set so i could `splicedPackages // extraSpliced` 
+  1 package marked as broken and skipped:
 
-```nix
-      extraSpliced = lib.forEach extraSetAttrpathList (extraSet: lib.attrByPath (lib.splitString "." extraSet) (throw "extraSet should be a attrpath relative to top-level") splicedPackages);
-```
+- tdlib-purple
+
+  5 packages built:
+
+- emacsPackages.telega
+- python310Packages.python-telegram
+- python311Packages.python-telegram
+- tdlib
+- tg
