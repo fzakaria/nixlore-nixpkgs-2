@@ -1,19 +1,22 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: add {pre,post}Install hooks
-Date: Sun, 15 Jan 2023 12:00:24 +0000
-Message-ID: <210880.c1383131667@nixpkgs.nixlore.dev>
-In-Reply-To: <210880@nixpkgs.nixlore.dev>
-References: <210880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gtk*: look for config files in /etc/
+Date: Sun, 15 Jan 2023 12:00:42 +0000
+Message-ID: <210824.rc1070573681@nixpkgs.nixlore.dev>
+In-Reply-To: <210824.rc1070542956@nixpkgs.nixlore.dev>
+References: <210824@nixpkgs.nixlore.dev> <210824.rc1070542956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210880#issuecomment-1383131667
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#discussion_r1070573681
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
+> @@ -67,6 +74,7 @@ stdenv.mkDerivation rec {
+>    '' else null;
+>  
+>    configureFlags = [
+> +    "--sysconfdir=/etc"
 
-  1 package built:
-
-- wordpress (wordpress6_1)
+We don't want the sysconfdir to be in `$out`, since that would mean that you still can't manage gtk config declaratively. (which this PR tries to change)
