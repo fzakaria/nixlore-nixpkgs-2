@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SkypeExport: add darwin support
-Date: Sun, 15 Jan 2023 01:51:24 +0000
-Message-ID: <209694.merged.1673747484@nixpkgs.nixlore.dev>
-In-Reply-To: <209694@nixpkgs.nixlore.dev>
-References: <209694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Sun, 15 Jan 2023 04:39:55 +0000
+Message-ID: <209870.c1383054517@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1383054517
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09091c7521e559542d0a720a9cccb363875d62e6.
+> I need to find a way to run `nuke-references` on the `.o` and `.a` files that are used to compute the checksum, _before_ the checksum is computed.
+
+Ugh, that's not enough.  All the absolute pathnames that get embedded into the binaries also need to have identical `pname`s.
+
+And, of course, that `-frandom-seed` nonsense.
