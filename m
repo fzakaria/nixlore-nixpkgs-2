@@ -1,15 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.22 -> 0.0.24
+Subject: [PATCH 0/1] [Backport release-22.11] discord: 0.0.22 -> 0.0.24
 Date: Sun, 15 Jan 2023 18:00:39 +0000
-Message-ID: <210882.c1383213432@nixpkgs.nixlore.dev>
-In-Reply-To: <210882@nixpkgs.nixlore.dev>
-References: <210882@nixpkgs.nixlore.dev>
+Message-ID: <210958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210882#issuecomment-1383213432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210958
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #210958 for `release-22.11`.
+Bot-based backport to `release-22.11`, triggered by a label in #210882.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210958
+base-commit: 2f9fd351ec37f5d479556cd48be4ca340da59b8f
