@@ -1,17 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: include a substitutable copy of the manual
-Date: Sun, 15 Jan 2023 20:57:33 +0000
-Message-ID: <210966.c1383251056@nixpkgs.nixlore.dev>
-In-Reply-To: <210966@nixpkgs.nixlore.dev>
-References: <210966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-22.11] Kernels for 2023-01-15
+Date: Sun, 15 Jan 2023 21:01:03 +0000
+Message-ID: <210971.merged.1673816463@nixpkgs.nixlore.dev>
+In-Reply-To: <210971@nixpkgs.nixlore.dev>
+References: <210971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383251056
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210971
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not entirely sure, to be honest? installer options will be mostly useful for people hacking on the installer, not for more general use. unlike the qemu options that are very useful for `nixos-rebuild build-vm`.
-
-dunno. don't want to decide this; we'd just add the appropriate manual to the installer as it seems to be the least fragile and most contained option.
+Merged into release-22.11 as 436e8369238e66fdd3fb3eae73ce3d6c53c65583.
