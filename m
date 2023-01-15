@@ -1,15 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi: kodi-send doesn't find python module 'kodi'
-Date: Sun, 15 Jan 2023 01:54:41 +0000
-Message-ID: <209190.c1383021883@nixpkgs.nixlore.dev>
-In-Reply-To: <209190@nixpkgs.nixlore.dev>
-References: <209190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.gassist-text: init at 0.0.7
+Date: Sun, 15 Jan 2023 02:50:23 +0000
+Message-ID: <209097.c1383036612@nixpkgs.nixlore.dev>
+In-Reply-To: <209097@nixpkgs.nixlore.dev>
+References: <209097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209190#issuecomment-1383021883
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209097#issuecomment-1383036612
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting. Sorry for the delay on this. Can you please give https://github.com/NixOS/nixpkgs/pull/210802 a quick test to confirm everything is working as expected? I was able to run the program with `--help` and it looked fine, and the source code is pretty simple so I feel like we're good here... but I would appreciate you actually running and confirming your case is fixed.
+Fails like so:
+
+```
+        if not await _get_platform(self.hass, domain):
+>           raise ValueError(f"No application_credentials platform for {domain}")
+E           ValueError: No application_credentials platform for google_assistant_sdk
