@@ -1,89 +1,62 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] xfce.xfce4-hardware-monitor-plugin: remove
-Date: Sun, 15 Jan 2023 04:13:21 +0000
-Message-ID: <210822.patch.28dc202c353d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] gnome2.libgnomecanvasmm: remove
+Date: Sun, 15 Jan 2023 04:13:22 +0000
+Message-ID: <210822.patch.9a03fd870922@nixpkgs.nixlore.dev>
 In-Reply-To: <210822@nixpkgs.nixlore.dev>
 References: <210822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210822/commits/28dc202c353db493f8b636fa409da066eadb6770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210822/commits/9a03fd870922125e2451a8a8ed09be83ac0e1504
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoned by upstream and does not build.
-
-https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin
+Unmaintained and no package depends on it.
 ---
- pkgs/desktops/xfce/default.nix                |  3 +-
- .../xfce4-hardware-monitor-plugin/default.nix | 41 -------------------
- 2 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+ pkgs/desktops/gnome-2/default.nix                  |  3 +--
+ .../gnome-2/platform/libgnomecanvasmm/default.nix  | 14 --------------
+ 2 files changed, 1 insertion(+), 16 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome-2/platform/libgnomecanvasmm/default.nix
 
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 2e4adb61eed1..6ac119931424 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -135,8 +135,6 @@ makeScopeWithSplicing
+diff --git a/pkgs/desktops/gnome-2/default.nix b/pkgs/desktops/gnome-2/default.nix
+index 8e82f4d0fe3d..b360924dc9ef 100644
+--- a/pkgs/desktops/gnome-2/default.nix
++++ b/pkgs/desktops/gnome-2/default.nix
+@@ -18,8 +18,6 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-       xfce4-genmon-plugin = callPackage ./panel-plugins/xfce4-genmon-plugin { };
+   libgnomecanvas = callPackage ./platform/libgnomecanvas { };
  
--      xfce4-hardware-monitor-plugin = callPackage ./panel-plugins/xfce4-hardware-monitor-plugin { };
+-  libgnomecanvasmm = callPackage ./platform/libgnomecanvasmm { };
 -
-       xfce4-i3-workspaces-plugin = callPackage ./panel-plugins/xfce4-i3-workspaces-plugin { };
+   # for git-head builds
+   gnome-common = callPackage platform/gnome-common { };
  
-       xfce4-namebar-plugin = callPackage ./panel-plugins/xfce4-namebar-plugin { };
-@@ -176,4 +174,5 @@ makeScopeWithSplicing
- 
-       thunar-bare = self.thunar.override { thunarPlugins = [ ]; }; # added 2019-11-04
- 
-+      xfce4-hardware-monitor-plugin = throw "xfce.xfce4-hardware-monitor-plugin has been removed: abandoned by upstream and does not build"; # added 2023-01-15
-     })
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+@@ -70,6 +68,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   gtkhtml = throw "gnome2.gtkhtml has been removed"; # 2023-01-15
+   gtkhtml4 = throw "gnome2.gtkhtml4 has been removed"; # 2023-01-15
+   libglademm = throw "gnome2.libglademm has been removed"; # 2022-01-15
++  libgnomecanvasmm = "gnome2.libgnomecanvasmm has been removed"; # 2022-01-15
+   libgnomecups = throw "gnome2.libgnomecups has been removed"; # 2023-01-15
+   libgnomeprint = throw "gnome2.libgnomeprint has been removed"; # 2023-01-15
+   libgnomeprintui = throw "gnome2.libgnomeprintui has been removed"; # 2023-01-15
+diff --git a/pkgs/desktops/gnome-2/platform/libgnomecanvasmm/default.nix b/pkgs/desktops/gnome-2/platform/libgnomecanvasmm/default.nix
 deleted file mode 100644
-index 3f1f9c25c509..000000000000
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin/default.nix
+index 9cc2d169b7c3..000000000000
+--- a/pkgs/desktops/gnome-2/platform/libgnomecanvasmm/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib, stdenv, fetchurl, pkg-config, intltool, autoreconfHook, gnome2, gtkmm2,
--  libgtop, libxfce4ui, libxfce4util, xfce4-panel, lm_sensors, xfce
--}:
+@@ -1,14 +0,0 @@
+-{ lib, stdenv, fetchurl, pkg-config, libgnomecanvas, gtkmm2 }:
 -
 -stdenv.mkDerivation rec {
--  pname  = "xfce4-hardware-monitor-plugin";
--  version = "1.6.0";
+-  pname = "libgnomecanvasmm";
+-  version = "2.26.0";
 -
 -  src = fetchurl {
--    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
--    sha256 = "sha256-aLpNY+qUhmobGb8OkbjtJxQMDO9xSlvurVjNLgOpZ4Y=";
+-    url = "mirror://gnome/sources/libgnomecanvasmm/${lib.versions.majorMinor version}/libgnomecanvasmm-${version}.tar.bz2";
+-    sha256 = "996577f97f459a574919e15ba7fee6af8cda38a87a98289e9a4f54752d83e918";
 -  };
 -
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--    intltool
--  ];
--
--  buildInputs = [
--    gtkmm2
--    gnome2.libgnomecanvas
--    gnome2.libgnomecanvasmm
--    libgtop
--    libxfce4ui
--    libxfce4util
--    xfce4-panel
--    lm_sensors
--   ];
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    homepage = "https://goodies.xfce.org/projects/panel-plugins/xfce4-hardware-monitor-plugin";
--    description = "Hardware monitor plugin for the XFCE4 panel";
--    license = licenses.gpl3Only;
--    platforms = platforms.unix;
--    broken = true; # unmaintained plugin; no longer compatible with xfce 4.16
--    maintainers = with maintainers; [ ] ++ teams.xfce.members;
--  };
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libgnomecanvas gtkmm2 ];
 -}
