@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monai: unbreak
-Date: Sun, 15 Jan 2023 09:03:25 +0000
-Message-ID: <205721.c1383095348@nixpkgs.nixlore.dev>
-In-Reply-To: <205721@nixpkgs.nixlore.dev>
-References: <205721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pynrrd: unbreak
+Date: Sun, 15 Jan 2023 14:24:37 +0000
+Message-ID: <205731.merged.1673792677@nixpkgs.nixlore.dev>
+In-Reply-To: <205731@nixpkgs.nixlore.dev>
+References: <205731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205721#issuecomment-1383095348
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205731
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 205721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python310Packages.monai
+Merged into master as f91966e1657b3c57195d143cc37b586ce4285224.
