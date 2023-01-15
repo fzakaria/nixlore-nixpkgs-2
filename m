@@ -1,40 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] dprint: 0.34.1 -> 0.34.4
-Date: Sun, 15 Jan 2023 04:49:26 +0000
-Message-ID: <210824.patch.0b1c0f42998d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python310Packages.oslo-db: 12.3.0 -> 12.3.1
+Date: Sun, 15 Jan 2023 04:49:27 +0000
+Message-ID: <210824.patch.77c6748a5e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/0b1c0f42998d88006faf9f3a04af724bb9917ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/77c6748a5e7dac3bbdf31c2717b601988c9364a3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dprint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
-index 6f2928195cd4..cfbf2752c03a 100644
---- a/pkgs/development/tools/dprint/default.nix
-+++ b/pkgs/development/tools/dprint/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
+index f9f0883b81d9..90a8b9639fed 100644
+--- a/pkgs/development/python-modules/oslo-db/default.nix
++++ b/pkgs/development/python-modules/oslo-db/default.nix
+@@ -16,12 +16,12 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "dprint";
--  version = "0.34.1";
-+  version = "0.34.4";
+ buildPythonPackage rec {
+   pname = "oslo-db";
+-  version = "12.3.0";
++  version = "12.3.1";
  
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-sdRmBzP5H/engoa68w1hYlzMgIrHhRltKYsMg/TGTv0=";
-+    sha256 = "sha256-JCCmGlvL2OLkeq25lCzVRXvmVCAvkwO4yD81gbKmSsw=";
+   src = fetchPypi {
+     pname = "oslo.db";
+     inherit version;
+-    sha256 = "sha256-egL5k/Y99DLYhGsvC3t0dluwFJRe21sBWI5qG5Gzuck=";
++    sha256 = "sha256-Gd7FAkDwj7q1rnZzVOtZF1oUdz8CcdeDpX/KxJ5KbaE=";
    };
  
--  cargoSha256 = "sha256-nkRD1Qx+OgqTwc/mfVa08d790yj/K7BJO4dqu5qig8o=";
-+  cargoHash = "sha256-5biUsZTLoYcEqOPJnzR8YpdN7U1ztXjprRhHTUxKCl4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
+   nativeBuildInputs = [ pbr ];
