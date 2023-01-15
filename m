@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] libsolv: Build without RPM dependency on darwin
-Date: Sun, 15 Jan 2023 16:38:37 +0000
-Message-ID: <210940.merged.1673800717@nixpkgs.nixlore.dev>
-In-Reply-To: <210940@nixpkgs.nixlore.dev>
-References: <210940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meson-python: Propagate typing-extensions
+Date: Sun, 15 Jan 2023 16:43:17 +0000
+Message-ID: <210878.c1383196772@nixpkgs.nixlore.dev>
+In-Reply-To: <210878@nixpkgs.nixlore.dev>
+References: <210878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210940
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210878#issuecomment-1383196772
+X-GitHub-Login: eli-schwartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 2f9fd351ec37f5d479556cd48be4ca340da59b8f.
+This may be able to be dropped soon, see https://github.com/mesonbuild/meson-python/pull/255
