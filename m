@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer.*: increase RAM for the VM
-Date: Sun, 15 Jan 2023 14:22:28 +0000
-Message-ID: <210919.c1383163707@nixpkgs.nixlore.dev>
-In-Reply-To: <210919@nixpkgs.nixlore.dev>
-References: <210919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.{nbclassic,notebook-shim,notebook,einops,xarray-einstats,arviz}: unbreak
+Date: Sun, 15 Jan 2023 14:23:37 +0000
+Message-ID: <210823.merged.1673792617@nixpkgs.nixlore.dev>
+In-Reply-To: <210823@nixpkgs.nixlore.dev>
+References: <210823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210919#issuecomment-1383163707
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210823
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought the usual problem is that configuration of a machine affects some details around what the manual contains.
-
-EDIT: but from my point of view it's more like _I don't know_ a different way than simply bumping the RAM like this.  Feel free to find a better way (anyone).
+Merged into master as 203709fe02a2df6c207c53fa42ac29a783d79402.
