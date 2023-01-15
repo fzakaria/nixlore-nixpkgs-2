@@ -1,15 +1,15 @@
-From: "peterwilli" <peterwilli@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
-Date: Sat, 14 Jan 2023 10:20:28 +0000
-Message-ID: <176828.c1382707772@nixpkgs.nixlore.dev>
+Date: Sun, 15 Jan 2023 16:43:06 +0000
+Message-ID: <176828.c1383196726@nixpkgs.nixlore.dev>
 In-Reply-To: <176828@nixpkgs.nixlore.dev>
 References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1382707772
-X-GitHub-Login: peterwilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1383196726
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it finally happening?! Finally, we merge?! I'd love to help! Do you need help with resolving merge conflicts?
+Thank you, I am a bit busy right now and I don't want to rush the merge button, so I will take some days to review this, if you don't hear me by next week, please spam me!
