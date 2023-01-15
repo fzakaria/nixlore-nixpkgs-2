@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: channel 22.05 broken for nvidia_x11{,_beta} users
-Date: Sat, 14 Jan 2023 08:40:09 +0000
-Message-ID: <200415.closed.1673685609@nixpkgs.nixlore.dev>
-In-Reply-To: <200415@nixpkgs.nixlore.dev>
-References: <200415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cotp: init at 1.1.0
+Date: Sun, 15 Jan 2023 00:10:09 +0000
+Message-ID: <200434.merged.1673741409@nixpkgs.nixlore.dev>
+In-Reply-To: <200434@nixpkgs.nixlore.dev>
+References: <200434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200415
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200434
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 2da37482b1c5d99851dc683c714429734cba4191.
