@@ -1,21 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.57.5 -> 0.58.5
-Date: Sun, 15 Jan 2023 16:57:47 +0000
-Message-ID: <210420.r1249291889@nixpkgs.nixlore.dev>
-In-Reply-To: <210420@nixpkgs.nixlore.dev>
-References: <210420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.17 -> 3.1.24
+Date: Sun, 15 Jan 2023 16:59:46 +0000
+Message-ID: <210397.c1383200314@nixpkgs.nixlore.dev>
+In-Reply-To: <210397@nixpkgs.nixlore.dev>
+References: <210397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210420#pullrequestreview-1249291889
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210397#issuecomment-1383200314
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:heavy_check_mark: sha256 values correct
-:heavy_check_mark: trilium-desktop launches and works correctly
-:heavy_check_mark: CI passes
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Many thanks!
