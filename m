@@ -1,16 +1,16 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "Matthew \"strager\" Glazar" <strager.nds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sapling: remove intermediate package
-Date: Sun, 15 Jan 2023 01:30:57 +0000
-Message-ID: <210799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sapling: remove intermediate package
+Date: Sun, 15 Jan 2023 01:30:58 +0000
+Message-ID: <210799.patch.5acc75ea6f19@nixpkgs.nixlore.dev>
+In-Reply-To: <210799@nixpkgs.nixlore.dev>
+References: <210799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210799/commits/5acc75ea6f193d499359d4184739a3b41ea20b37
 X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 The build for the sapling package happens in three steps:
 
@@ -24,29 +24,199 @@ patch sapling-main.
 
 Merge sapling-main and sapling so I can easily apply patches with my
 nixpkgs/config.nix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210799
-base-commit: e63fe191354ccc082199b550980e346597c52282
+ .../version-management/sapling/default.nix    | 170 ++++++++----------
+ 1 file changed, 76 insertions(+), 94 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
+index 8873e8c4718e..3436c1ecda6e 100644
+--- a/pkgs/applications/version-management/sapling/default.nix
++++ b/pkgs/applications/version-management/sapling/default.nix
+@@ -88,111 +88,93 @@ let
+       runHook postInstall
+     '';
+   };
+-
+-  # Builds the main `sl` binary and its Python extensions
+-  sapling = python3Packages.buildPythonPackage {
+-    pname = "sapling-main";
+-    inherit src version;
+-
+-    sourceRoot = "source/eden/scm";
+-
+-    # Upstream does not commit Cargo.lock
+-    cargoDeps = rustPlatform.importCargoLock {
+-      lockFile = ./Cargo.lock;
+-      outputHashes = {
+-        "cloned-0.1.0" = "sha256-DYQTK722wgeDUJtOVXHLt42G6gpe6A62rET+JH+bPKU=";
+-        "deltae-0.3.0" = "sha256-a9Skaqs+tVTw8x83jga+INBr+TdaMmo35Bf2wbfR6zs=";
+-        "fb303_core-0.0.0" = "sha256-YEFNTYvtgp8nc/1O7AbdyxCD3Xx2xCjbS17fTTEsUL0=";
+-        "fbthrift-0.0.1+unstable" = "sha256-mDoYhXOzQIDqP7XdmiBbmq5VmAKAgggTNH/kW2kHv4k=";
+-        "reqwest-0.11.11" = "sha256-uhc8XhkGW22XDNo0qreWdXeFF2cslOOZHfTRQ30IBcE=";
+-        "serde_bser-0.3.1" = "sha256-/zn1NfXWytXvnalkgPsg9BdujVV97PGkXwmPtQGVeCc=";
+-      };
+-    };
+-    postPatch = ''
+-      cp ${./Cargo.lock} Cargo.lock
+-    '';
+-
+-    # Since the derivation builder doesn't have network access to remain pure,
+-    # fetch the artifacts manually and link them. Then replace the hardcoded URLs
+-    # with filesystem paths for the curl calls.
+-    postUnpack = ''
+-      mkdir $sourceRoot/hack_pydeps
+-      ${lib.concatStrings (map (li: "ln -s ${fetchurl li} $sourceRoot/hack_pydeps/${baseNameOf li.url}\n") links)}
+-      sed -i "s|https://files.pythonhosted.org/packages/[[:alnum:]]*/[[:alnum:]]*/[[:alnum:]]*/|file://$NIX_BUILD_TOP/$sourceRoot/hack_pydeps/|g" $sourceRoot/setup.py
+-    '';
+-
+-    # Now, copy the "sl web" (aka edenscm-isl) results into the output of this
+-    # package, so that the command can actually work. NOTES:
+-    #
+-    # 1) This applies on all systems (so no conditional a la postFixup)
+-    # 2) This doesn't require any kind of fixup itself, so we leave it out
+-    #    of postFixup for that reason, too
+-    # 3) If asked, we optionally patch in a hardcoded path to the 'nodejs' package,
+-    #    so that 'sl web' always works
+-    # 4) 'sl web' will still work if 'nodejs' is in $PATH, just not OOTB
+-    preFixup = ''
+-      sitepackages=$out/lib/${python3Packages.python.libPrefix}/site-packages
+-      chmod +w $sitepackages
+-      cp -r ${isl} $sitepackages/edenscm-isl
+-    '' + lib.optionalString (!enableMinimal) ''
+-      chmod +w $sitepackages/edenscm-isl/run-isl
+-      substituteInPlace $sitepackages/edenscm-isl/run-isl \
+-        --replace 'NODE=node' 'NODE=${nodejs}/bin/node'
+-    '';
+-
+-    postFixup = lib.optionalString stdenv.isLinux ''
+-      wrapProgram $out/bin/sl \
+-        --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
+-    '';
+-
+-    nativeBuildInputs = [
+-      curl
+-      pkg-config
+-    ] ++ (with rustPlatform; [
+-      myCargoSetupHook
+-      rust.cargo
+-      rust.rustc
+-    ]);
+-
+-    buildInputs = [
+-      openssl
+-    ] ++ lib.optionals stdenv.isDarwin [
+-      curl
+-      libiconv
+-      CoreFoundation
+-      CoreServices
+-      Security
+-    ];
+-
+-    doCheck = false;
+-
+-    HGNAME = "sl";
+-    SAPLING_OSS_BUILD = "true";
+-    SAPLING_VERSION = version;
+-    SAPLING_VERSION_HASH = versionHash;
+-  };
+ in
+-stdenv.mkDerivation {
++# Builds the main `sl` binary and its Python extensions
++python3Packages.buildPythonApplication {
+   pname = "sapling";
+-  inherit version;
+-
+-  dontUnpack = true;
++  inherit src version;
++
++  sourceRoot = "source/eden/scm";
++
++  # Upstream does not commit Cargo.lock
++  cargoDeps = rustPlatform.importCargoLock {
++    lockFile = ./Cargo.lock;
++    outputHashes = {
++      "cloned-0.1.0" = "sha256-DYQTK722wgeDUJtOVXHLt42G6gpe6A62rET+JH+bPKU=";
++      "deltae-0.3.0" = "sha256-a9Skaqs+tVTw8x83jga+INBr+TdaMmo35Bf2wbfR6zs=";
++      "fb303_core-0.0.0" = "sha256-YEFNTYvtgp8nc/1O7AbdyxCD3Xx2xCjbS17fTTEsUL0=";
++      "fbthrift-0.0.1+unstable" = "sha256-mDoYhXOzQIDqP7XdmiBbmq5VmAKAgggTNH/kW2kHv4k=";
++      "reqwest-0.11.11" = "sha256-uhc8XhkGW22XDNo0qreWdXeFF2cslOOZHfTRQ30IBcE=";
++      "serde_bser-0.3.1" = "sha256-/zn1NfXWytXvnalkgPsg9BdujVV97PGkXwmPtQGVeCc=";
++    };
++  };
++  postPatch = ''
++    cp ${./Cargo.lock} Cargo.lock
++  '';
+ 
+-  installPhase = ''
+-    runHook preInstall
++  # Since the derivation builder doesn't have network access to remain pure,
++  # fetch the artifacts manually and link them. Then replace the hardcoded URLs
++  # with filesystem paths for the curl calls.
++  postUnpack = ''
++    mkdir $sourceRoot/hack_pydeps
++    ${lib.concatStrings (map (li: "ln -s ${fetchurl li} $sourceRoot/hack_pydeps/${baseNameOf li.url}\n") links)}
++    sed -i "s|https://files.pythonhosted.org/packages/[[:alnum:]]*/[[:alnum:]]*/[[:alnum:]]*/|file://$NIX_BUILD_TOP/$sourceRoot/hack_pydeps/|g" $sourceRoot/setup.py
++  '';
+ 
+-    mkdir -p $out
+-    cp -r ${sapling}/* $out
++  # Now, copy the "sl web" (aka edenscm-isl) results into the output of this
++  # package, so that the command can actually work. NOTES:
++  #
++  # 1) This applies on all systems (so no conditional a la postFixup)
++  # 2) This doesn't require any kind of fixup itself, so we leave it out
++  #    of postFixup for that reason, too
++  # 3) If asked, we optionally patch in a hardcoded path to the 'nodejs' package,
++  #    so that 'sl web' always works
++  # 4) 'sl web' will still work if 'nodejs' is in $PATH, just not OOTB
++  preFixup = ''
++    sitepackages=$out/lib/${python3Packages.python.libPrefix}/site-packages
++    chmod +w $sitepackages
++    cp -r ${isl} $sitepackages/edenscm-isl
++  '' + lib.optionalString (!enableMinimal) ''
++    chmod +w $sitepackages/edenscm-isl/run-isl
++    substituteInPlace $sitepackages/edenscm-isl/run-isl \
++      --replace 'NODE=node' 'NODE=${nodejs}/bin/node'
++  '';
+ 
+-    runHook postInstall
++  postFixup = lib.optionalString stdenv.isLinux ''
++    wrapProgram $out/bin/sl \
++      --set LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive"
+   '';
+ 
++  nativeBuildInputs = [
++    curl
++    pkg-config
++  ] ++ (with rustPlatform; [
++    myCargoSetupHook
++    rust.cargo
++    rust.rustc
++  ]);
++
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    curl
++    libiconv
++    CoreFoundation
++    CoreServices
++    Security
++  ];
++
++  HGNAME = "sl";
++  SAPLING_OSS_BUILD = "true";
++  SAPLING_VERSION = version;
++  SAPLING_VERSION_HASH = versionHash;
++
+   # just a simple check phase, until we have a running test suite. this should
+   # help catch issues like lack of a LOCALE_ARCHIVE setting (see GH PR #202760)
+   doCheck = true;
+-  checkPhase = ''
++  installCheckPhase = ''
+     echo -n "testing sapling version; should be \"${version}\"... "
+-    ${sapling}/bin/sl version | grep -qw "${version}"
++    $out/bin/sl version | grep -qw "${version}"
+     echo "OK!"
+   '';
+ 
