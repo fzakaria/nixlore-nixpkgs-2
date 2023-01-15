@@ -1,23 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: Create data folder and auth database
-Date: Sun, 15 Jan 2023 16:20:50 +0000
-Message-ID: <210935.rc1070633764@nixpkgs.nixlore.dev>
-In-Reply-To: <210935.rc1070630108@nixpkgs.nixlore.dev>
-References: <210935@nixpkgs.nixlore.dev> <210935.rc1070630108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.installer.*: disable documentation
+Date: Sun, 15 Jan 2023 16:21:26 +0000
+Message-ID: <210930.c1383191977@nixpkgs.nixlore.dev>
+In-Reply-To: <210930@nixpkgs.nixlore.dev>
+References: <210930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210935#discussion_r1070633764
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210930#issuecomment-1383191977
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
-> @@ -59,6 +59,10 @@ in
->          systemPackages = [ cfg.package ];
->        };
->  
-> +      services.uptime-kuma.settings = {
-> +        auth-file = "/var/lib/ntfy-sh/user.db";
-
-Also, is this needed for this PR? (which should only creates the data folder?)
+What prompts my asking is that I was testing an ISO image on a VPS earlier (I know, I should use QEMU...) and 1 GB turned out not to be enough RAM for the default configuration. Come to think of it, it's weird that the manual even got built, since it's supposed to be included in the ISO image so it should just have been copied from the local store...
