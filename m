@@ -1,91 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.cwl-upgrader: init at 1.2.4
-Date: Sun, 15 Jan 2023 12:47:20 +0000
-Message-ID: <210904.patch.e11e57088840@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.cwlformat: init at 2022.02.18
+Date: Sun, 15 Jan 2023 12:47:21 +0000
+Message-ID: <210904.patch.768366b645d8@nixpkgs.nixlore.dev>
 In-Reply-To: <210904@nixpkgs.nixlore.dev>
 References: <210904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210904/commits/e11e570888402846cc24c1053488f267f274198b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210904/commits/768366b645d8e69abe69c185d5b0cb59a90a54e6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cwl-upgrader/default.nix   | 53 +++++++++++++++++++
+ .../python-modules/cwlformat/default.nix      | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/cwl-upgrader/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cwlformat/default.nix
 
-diff --git a/pkgs/development/python-modules/cwl-upgrader/default.nix b/pkgs/development/python-modules/cwl-upgrader/default.nix
+diff --git a/pkgs/development/python-modules/cwlformat/default.nix b/pkgs/development/python-modules/cwlformat/default.nix
 new file mode 100644
-index 000000000000..1c63c6605da4
+index 000000000000..201155eac595
 --- /dev/null
-+++ b/pkgs/development/python-modules/cwl-upgrader/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/cwlformat/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytest-xdist
 +, pytestCheckHook
 +, pythonOlder
 +, ruamel-yaml
-+, schema-salad
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cwl-upgrader";
-+  version = "1.2.4";
++  pname = "cwlformat";
++  version = "2022.02.18";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "common-workflow-language";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3pKnkU8lks3w+N7w2qST9jr4/CS6YzgnBVLTlgq1gf0=";
++    owner = "rabix";
++    repo = "cwl-format";
++    rev = "refs/tags/${version}";
++    hash = "sha256-FI8hUgb/KglTkubZ+StzptoSsYal71ITyyFNg7j48yk=";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "ruamel.yaml >= 0.15, < 0.17.22" "ruamel.yaml" \
-+      --replace "setup_requires=PYTEST_RUNNER," ""
-+    sed -i "/ruamel.yaml/d" setup.py
-+  '';
 +
 +  propagatedBuildInputs = [
 +    ruamel-yaml
-+    schema-salad
 +  ];
 +
 +  checkInputs = [
-+    pytest-xdist
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "cwlupgrader"
++    "cwlformat"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library to interface with Yolink";
-+    homepage = "https://github.com/common-workflow-language/cwl-utils";
-+    changelog = "https://github.com/common-workflow-language/cwl-utils/releases/tag/v${version}";
++    description = "Code formatter for CWL";
++    homepage = "https://github.com/rabix/cwl-format";
++    changelog = "https://github.com/rabix/cwl-format/releases/tag/${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4b340a42ba5..72cc04a90b22 100644
+index 72cc04a90b22..bb5e0310b26c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2124,6 +2124,8 @@ self: super: with self; {
+@@ -2126,6 +2126,8 @@ self: super: with self; {
  
-   cwcwidth = callPackage ../development/python-modules/cwcwidth { };
+   cwl-upgrader = callPackage ../development/python-modules/cwl-upgrader { };
  
-+  cwl-upgrader = callPackage ../development/python-modules/cwl-upgrader { };
++  cwlformat = callPackage ../development/python-modules/cwlformat { };
 +
    cx_Freeze = callPackage ../development/python-modules/cx_freeze { };
  
