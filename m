@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldapmonitor: 1.3 -> 1.4
-Date: Sun, 15 Jan 2023 09:11:55 +0000
-Message-ID: <210679.merged.1673773915@nixpkgs.nixlore.dev>
-In-Reply-To: <210679@nixpkgs.nixlore.dev>
-References: <210679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: add missing python library
+Date: Sun, 15 Jan 2023 10:44:50 +0000
+Message-ID: <210705.c1383117137@nixpkgs.nixlore.dev>
+In-Reply-To: <210705@nixpkgs.nixlore.dev>
+References: <210705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210679
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210705#issuecomment-1383117137
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8eca3365d3ec607fc16b958deb0357a4dde4717.
+Can you add the error you saw in `ceph -s` as well as how you set up the dashboard? It would be good to know, so we can add a test to keep this working in the future.
+
+I would also be interested to know where ceph defines those python dependencies. Ideally we'd be looking them up, but I can't find `routes` anywhere in the 16.2.10 tarball.
