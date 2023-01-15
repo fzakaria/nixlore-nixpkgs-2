@@ -1,63 +1,41 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.notebook` build failure on x86_64-linux as of `2da37482`
-Date: Sun, 15 Jan 2023 04:22:36 +0000
-Message-ID: <210793.c1383052361@nixpkgs.nixlore.dev>
-In-Reply-To: <210793@nixpkgs.nixlore.dev>
-References: <210793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.{nbclassic,notebook-shim,notebook,einops,xarray-einstats,arviz}: unbreak
+Date: Sun, 15 Jan 2023 04:23:43 +0000
+Message-ID: <210823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210793#issuecomment-1383052361
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210823
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The exact source of this failure isn't entirely clear, but it's def coming from the latest staging merge. And it looks like it has something to do with `notebook-shim` not building:
-```
-❯ nix-build -A python3Packages.notebook-shim
-this derivation will be built:
-  /nix/store/6lkml1a93fqbkhijdzb64rravxgq27ri-python3.10-notebook-shim-0.2.2.drv
-building '/nix/store/6lkml1a93fqbkhijdzb64rravxgq27ri-python3.10-notebook-shim-0.2.2.drv'...
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Using setuptoolsShellHook
-Sourcing pip-install-hook
-Using pipInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-unpacking sources
-unpacking source archive /nix/store/jqd00g74yyphq2dac7zvhfbfh7sy372h-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/pyproject.toml
-patching sources
-configuring
-no configure script, doing nothing
-building
-Executing setuptoolsBuildPhase
-Traceback (most recent call last):
-  File "/build/source/nix_run_setup", line 8, in <module>
-    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-  File "/nix/store/abax98471z8fshv4b9p46bkh3lxmpy0z-python3-3.10.9/lib/python3.10/tokenize.py", line 394, in open
-    buffer = _builtin_open(filename, 'rb')
-FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
-/nix/store/chilfhdcsnmwjl7igrw26j1lrc0zar35-stdenv-linux/setup: line 1570: pop_var_context: head of shell_variables not a function context
-error: builder for '/nix/store/6lkml1a93fqbkhijdzb64rravxgq27ri-python3.10-notebook-shim-0.2.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > no configure script, doing nothing
-       > building
-       > Executing setuptoolsBuildPhase
-       > Traceback (most recent call last):
-       >   File "/build/source/nix_run_setup", line 8, in <module>
-       >     exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
-       >   File "/nix/store/abax98471z8fshv4b9p46bkh3lxmpy0z-python3-3.10.9/lib/python3.10/tokenize.py", line 394, in open
-       >     buffer = _builtin_open(filename, 'rb')
-       > FileNotFoundError: [Errno 2] No such file or directory: 'setup.py'
-       > /nix/store/chilfhdcsnmwjl7igrw26j1lrc0zar35-stdenv-linux/setup: line 1570: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/6lkml1a93fqbkhijdzb64rravxgq27ri-python3.10-notebook-shim-0.2.2.drv'.
-```
-@mweinelt Do you have any idea what might be causing this? (Not implying it's your fault, I just know that you're closely involved in the staging process.)
+###### Description of changes
+
+Fixes #210793.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210823
+base-commit: 24b160324c498dabf0aa41d8dbf80a3231ae8c40
