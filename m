@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: Create data folder and auth database
-Date: Sun, 15 Jan 2023 16:35:25 +0000
-Message-ID: <210935.c1383194916@nixpkgs.nixlore.dev>
-In-Reply-To: <210935@nixpkgs.nixlore.dev>
-References: <210935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: fix source url
+Date: Sun, 15 Jan 2023 16:35:52 +0000
+Message-ID: <210945.c1383195007@nixpkgs.nixlore.dev>
+In-Reply-To: <210945@nixpkgs.nixlore.dev>
+References: <210945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210935#issuecomment-1383194916
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210945#issuecomment-1383195007
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test ntfy-sh
+Maybe we should as well backport this to NixOS 22.11. What do you think?
