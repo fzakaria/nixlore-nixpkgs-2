@@ -1,15 +1,27 @@
-From: "skorpy2009" <skorpy2009@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flexoptix-app 5.13.0 -> 5.13.1
-Date: Sun, 15 Jan 2023 16:14:29 +0000
-Message-ID: <201695.c1383190549@nixpkgs.nixlore.dev>
-In-Reply-To: <201695@nixpkgs.nixlore.dev>
-References: <201695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Sun, 15 Jan 2023 17:10:58 +0000
+Message-ID: <201562.rc1070645200@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.rc1054988332@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.rc1054988332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201695#issuecomment-1383190549
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1070645200
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already done, can be closed.
+> diff --git a/nixos/modules/services/monitoring/osquery/default.nix b/nixos/modules/services/monitoring/osquery/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +      description = mdDoc ''
+> +        Configuration to be written to the osqueryd JSON configuration file.
+> +        To understand the configuration format, refer to https://osquery.readthedocs.io/en/stable/deployment/configuration/#configuration-components.
+> +      '';
+> +      example = {
+> +        options.utc = false;
+> +      };
+> +      type = types.attrs;
+
+Sorry for the comment, I thought `types` was in the context.
