@@ -1,72 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python310Packages.pytest-testmon: 1.4.3 -> 1.4.5
-Date: Sun, 15 Jan 2023 04:49:35 +0000
-Message-ID: <210824.patch.5e5036c7a7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python310Packages.pytest-isort: add changelog to meta
+Date: Sun, 15 Jan 2023 04:49:36 +0000
+Message-ID: <210824.patch.912b26aca06c@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/5e5036c7a7cdfeb8aa4168de9305a562da455b17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/912b26aca06c9cf78b40ce3ebeb31272603b2492
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tarpas/pytest-testmon/compare/refs/tags/v1.4.3...v1.4.5
-
-Changelog: https://github.com/tarpas/pytest-testmon/releases/tag/v1.4.5
 ---
- .../python-modules/pytest-testmon/default.nix | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pytest-isort/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index 528a7bde9ab5..dcdfba7285b5 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -1,23 +1,31 @@
- { lib
- , buildPythonPackage
- , coverage
--, fetchPypi
-+, fetchFromGitHub
-+, poetry-core
- , pytest
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-testmon";
--  version = "1.4.2";
--  format = "setuptools";
-+  version = "1.4.5";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3tYW0RWRbbGKbPpXWuqJ79sRWMj+vnffS0XNa7Yb0fw=";
-+  src = fetchFromGitHub {
-+    owner = "tarpas";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-RHzPLCC33bPEk59rin4CZD3F7fsT1qyRR2HRyDIwszo=";
+diff --git a/pkgs/development/python-modules/pytest-isort/default.nix b/pkgs/development/python-modules/pytest-isort/default.nix
+index 234742f2e6d7..562e77d8554d 100644
+--- a/pkgs/development/python-modules/pytest-isort/default.nix
++++ b/pkgs/development/python-modules/pytest-isort/default.nix
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "stephrdev";
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-gbEO3HBDeZ+nUACzpeV6iVuCdNHS5956wFzIYkbam+M=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   buildInputs = [
-     pytest
-   ];
-@@ -37,7 +45,7 @@ buildPythonPackage rec {
-     description = "Pytest plug-in which automatically selects and re-executes only tests affected by recent changes";
-     homepage = "https://github.com/tarpas/pytest-testmon/";
-     changelog = "https://github.com/tarpas/pytest-testmon/releases/tag/v${version}";
--    license = licenses.mit;
-+    license = licenses.agpl3Only;
-     maintainers = with maintainers; [ dmvianna ];
+@@ -58,6 +58,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Pytest plugin to perform isort checks (import ordering)";
+     homepage = "https://github.com/moccu/pytest-isort/";
++    changelog = "https://github.com/stephrdev/pytest-isort/blob/${version}/CHANGELOG.rst";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
    };
- }
