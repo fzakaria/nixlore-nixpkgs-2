@@ -1,27 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add franzmondlichtmann
-Date: Sun, 15 Jan 2023 11:22:51 +0000
-Message-ID: <210867.rc1070565637@nixpkgs.nixlore.dev>
-In-Reply-To: <210867.patch.780d7c790135@nixpkgs.nixlore.dev>
-References: <210867@nixpkgs.nixlore.dev> <210867.patch.780d7c790135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: Apply patch to fix unidecode>1.3.5 compat
+Date: Sun, 15 Jan 2023 11:23:02 +0000
+Message-ID: <210881.merged.1673781782@nixpkgs.nixlore.dev>
+In-Reply-To: <210881@nixpkgs.nixlore.dev>
+References: <210881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210867#discussion_r1070565637
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210881
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16313,4 +16313,10 @@
->      github = "RossComputerGuy";
->      githubId = 19699320;
->    };
-> +  franzmondlichtmann = {
-> +    name = "Franz Schroepf";
-> +    email = "franz-schroepf@t-online.de";
-> +    gthub = "franzmondlichtmann";
-
-```suggestion
-    github = "franzmondlichtmann";
-```
+Merged into master as a728ce407d9e4e372dd0313f3353a3a1e0138d09.
