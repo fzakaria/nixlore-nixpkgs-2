@@ -1,41 +1,41 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell/docs: Fix a link
-Date: Sun, 15 Jan 2023 21:16:15 +0000
-Message-ID: <210984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell/docs: Fix a link
+Date: Sun, 15 Jan 2023 21:16:16 +0000
+Message-ID: <210984.patch.fecbf169e2cd@nixpkgs.nixlore.dev>
+In-Reply-To: <210984@nixpkgs.nixlore.dev>
+References: <210984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210984/commits/fecbf169e2cdca7dfdf2d5168fc25b95dfefd9dc
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tiny fix.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210984
-base-commit: ef10ea96d8d8ed694be59735d47b74af686678a4
+ doc/languages-frameworks/haskell.section.md | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index ba7dfe47bc13..9c3ac6de620e 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -159,13 +159,12 @@ on Hackage and tries to pick for every (transitive) dependency of your build
+ exactly one version. Those versions need to satisfy all the version constraints
+ given in the `.cabal` file of your package and all its dependencies.
+ 
+-The Haskell builder in nixpkgs, (described in more detail in
+-[#haskell-mkderivation]), does no such thing. It will simply take as input
+-packages with names off the desired dependencies and just check whether they
+-fulfill the version bounds and (by default, see `jailbreak`) fail if they
+-don’t.
++The [Haskell builder in nixpkgs](#haskell-mkderivation) does no such thing.
++It will simply take as input packages with names off the desired dependencies
++and just check whether they fulfill the version bounds and (by default, see
++`jailbreak`) fail if they don’t.
+ 
+-The package resolution is done by the `haskellPackages.callPackage` function,
++The package resolution is done by the `haskellPackages.callPackage` function
+ which will, e.g., use `haskellPackages.aeson` for a package input of name
+ `aeson`.
+ While this is the default behavior, it is possible to override the dependencies
