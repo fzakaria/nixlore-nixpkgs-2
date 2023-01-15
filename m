@@ -1,28 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mskf1383" <mskf1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cwltool: 3.1.20220224085855 -> 3.1.20221201130942
-Date: Sun, 15 Jan 2023 14:00:28 +0000
-Message-ID: <210904.c1383157968@nixpkgs.nixlore.dev>
-In-Reply-To: <210904@nixpkgs.nixlore.dev>
-References: <210904@nixpkgs.nixlore.dev>
+Subject: Scilab unable to load shared library libtinfo.so.5
+Date: Sun, 15 Jan 2023 14:04:02 +0000
+Message-ID: <210916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210904#issuecomment-1383157968
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210916
+X-GitHub-Login: mskf1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+When I run Scilab it shows this error and does not run:
+```console
+scilab-bin: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory
+```
+This fixed when I installed `libtinfo5` from APT.
 
-  2 packages failed to build:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `scilab-bin`
+2. Run `scilab`
 
-- python311Packages.cwl-upgrader
-- python311Packages.cwl-utils
+### Expected behavior
+Run.
 
-  5 packages built:
+### Additional context
+`libtinfo` is not in nix repository.
 
-- cwltool
-- python310Packages.cwl-upgrader
-- python310Packages.cwl-utils
-- python310Packages.cwlformat
-- python311Packages.cwlformat
+### Notify maintainers
+
+@wegank
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.0-1-amd64, Debian GNU/Linux, noversion, nobuild`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/210916
