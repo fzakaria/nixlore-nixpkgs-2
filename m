@@ -1,15 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] discord: 0.0.22 -> 0.0.24
-Date: Sun, 15 Jan 2023 18:45:16 +0000
-Message-ID: <210958.merged.1673808316@nixpkgs.nixlore.dev>
-In-Reply-To: <210958@nixpkgs.nixlore.dev>
-References: <210958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-docs: Various small improvements
+Date: Sun, 15 Jan 2023 18:45:53 +0000
+Message-ID: <210922.rc1070663825@nixpkgs.nixlore.dev>
+In-Reply-To: <210922.rc1070662094@nixpkgs.nixlore.dev>
+References: <210922@nixpkgs.nixlore.dev> <210922.rc1070662094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210958
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210922#discussion_r1070663825
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d307f3138b58e808824d5c68e78dd2eabbf64cc2.
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -644,7 +739,7 @@ haskellPackages.haskell-ci.overrideScope (self: super: {
+>  
+>  The custom interface comes into play when you want to override the arguments
+>  passed to `haskellPackages.mkDerivation`. For this, the function `overrideCabal`
+> -from `haskell.lib.compose` is used. E.g. if you want to install a man page
+> +from `haskell.lib.compose` is used. E.g., if you want to install a man page
+
+My languagetool always claims that commata are needed after "e.g."
