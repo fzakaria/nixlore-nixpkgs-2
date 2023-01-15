@@ -1,15 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer.*: disable documentation
-Date: Sun, 15 Jan 2023 16:11:21 +0000
-Message-ID: <210930.c1383189824@nixpkgs.nixlore.dev>
-In-Reply-To: <210930@nixpkgs.nixlore.dev>
-References: <210930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ntfy-sh: Create data folder and auth database
+Date: Sun, 15 Jan 2023 16:14:35 +0000
+Message-ID: <210935.rc1070632723@nixpkgs.nixlore.dev>
+In-Reply-To: <210935.rc1070630108@nixpkgs.nixlore.dev>
+References: <210935@nixpkgs.nixlore.dev> <210935.rc1070630108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210930#issuecomment-1383189824
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210935#discussion_r1070632723
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if the tests don't do anything to the manual that changes its contents vs hydra builds we could possibly add the entire manual to the installer closure. haven't checked that. anything that avoids the actual build would help a lot.
+> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+> @@ -59,6 +59,10 @@ in
+>          systemPackages = [ cfg.package ];
+>        };
+>  
+> +      services.uptime-kuma.settings = {
+> +        auth-file = "/var/lib/ntfy-sh/user.db";
+
+Sure!
