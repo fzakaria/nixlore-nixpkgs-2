@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] github/workflows/editorconfig: add check for nixpkgs-fmt
-Date: Mon, 09 Jan 2023 09:18:24 +0000
-Message-ID: <121508.c1375314487@nixpkgs.nixlore.dev>
-In-Reply-To: <121508@nixpkgs.nixlore.dev>
-References: <121508@nixpkgs.nixlore.dev>
+Subject: Re: Bring the Haskell documentation back into nixpkgs
+Date: Sun, 15 Jan 2023 15:30:34 +0000
+Message-ID: <121403.c1383180697@nixpkgs.nixlore.dev>
+In-Reply-To: <121403@nixpkgs.nixlore.dev>
+References: <121403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121508#issuecomment-1375314487
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-1383180697
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could [Alejandra](https://github.com/kamadorueda/alejandra) be considered as an alternative? It seems to be much faster than `nixpkgs-fmt`, while producing (IMO, obviously) better-looking results.
+The documentation has landed in master now and can be iterated on. Some of the points mentioned above are still open. Maybe should create a new tracking issue with a checklist?
