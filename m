@@ -1,43 +1,43 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Sun, 15 Jan 2023 15:53:26 +0000
-Message-ID: <210940.patch.bccbaf8948d8@nixpkgs.nixlore.dev>
-In-Reply-To: <210940@nixpkgs.nixlore.dev>
-References: <210940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: fix build
+Date: Sun, 15 Jan 2023 15:55:24 +0000
+Message-ID: <210941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210940/commits/bccbaf8948d8ca6d6631a835af3f1b04101f393b
-X-GitHub-Login: cbourjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210941
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50b9e24d53fd2a1f9a493eb6955bb3658a061cb6)
----
- pkgs/development/libraries/libsolv/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libsolv/default.nix b/pkgs/development/libraries/libsolv/default.nix
-index 1c6a6370eb54..6ae972b51d9f 100644
---- a/pkgs/development/libraries/libsolv/default.nix
-+++ b/pkgs/development/libraries/libsolv/default.nix
-@@ -23,16 +23,16 @@ stdenv.mkDerivation rec {
-     "-DENABLE_ZSTD_COMPRESSION=true"
-     "-DENABLE_ZCHUNK_COMPRESSION=true"
-     "-DWITH_SYSTEM_ZCHUNK=true"
--  ] ++ lib.optionals ( withRpm ) [
-+  ] ++ lib.optionals withRpm [
-     "-DENABLE_PUBKEY=true"
-     "-DENABLE_RPMDB=true"
-     "-DENABLE_RPMDB_BYRPMHEADER=true"
-     "-DENABLE_RPMMD=true"
--  ] ;
-+  ];
- 
-   nativeBuildInputs = [ cmake ninja pkg-config ];
-   buildInputs = [ zlib xz bzip2 zchunk zstd expat db ]
--                ++ lib.optionals ( withRpm ) [ rpm ];
-+    ++ lib.optional withRpm rpm;
- 
-   meta = with lib; {
-     description = "A free package dependency solver";
+while working on #210802 i noticed that our `kodi` build is failing
+i did a quick search and found [this](https://github.com/xbmc/xbmc/pull/22291) as a resolution
+seeing as the next major release of `kodi` this patch won't be needed for long
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210941
+base-commit: cf10d7aef8ff9ca0e178e87981d9e4fd3018193c
