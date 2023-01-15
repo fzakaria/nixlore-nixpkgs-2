@@ -1,37 +1,25 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.mapAttrs': fix example
-Date: Sun, 15 Jan 2023 22:49:34 +0000
-Message-ID: <210995.patch.ebfd459e6eaf@nixpkgs.nixlore.dev>
-In-Reply-To: <210995@nixpkgs.nixlore.dev>
-References: <210995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: migrate to gcc12Stdenv
+Date: Sun, 15 Jan 2023 22:51:58 +0000
+Message-ID: <210979.rc1070706837@nixpkgs.nixlore.dev>
+In-Reply-To: <210979.rc1070703506@nixpkgs.nixlore.dev>
+References: <210979@nixpkgs.nixlore.dev> <210979.rc1070703506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210995/commits/ebfd459e6eafae35f6e980ae0355e05770793844
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210979#discussion_r1070706837
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+> @@ -93,7 +93,9 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    # error: argument unused during compilation: '-pie' [-Werror,-Wunused-command-line-argument]
+> -  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isMusl "-Wno-unused-command-line-argument";
+> +  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isMusl "-Wno-unused-command-line-argument"
+> +    # https://github.com/NixOS/nixpkgs/issues/201254
+> +    + lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 1a7b90593b1d..bd2f0d0c257f 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -440,11 +440,11 @@ rec {
- 
- 
-   /* Like `mapAttrs`, but allows the name of each attribute to be
--     changed in addition to the value.  The applied function should
--     return both the new name and value as a `nameValuePair`.
-+     changed in addition to the value. The applied function should
-+     return both the new name and new value.
- 
-      Example:
--       mapAttrs' (name: value: nameValuePair ("foo_" + name) ("bar-" + value))
-+       mapAttrs' (name: value: { name = "foo_" + name; value = "bar-" + value; })
-           { x = "a"; y = "b"; }
-        => { foo_x = "bar-a"; foo_y = "bar-b"; }
- 
+The latter. And the flag also seems to be needed when building with musl + aarch64 + gcc, according to https://github.com/NixOS/nixpkgs/pull/193930#issuecomment-1264706849.
