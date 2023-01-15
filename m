@@ -1,39 +1,50 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "Mason Mackaman" <masondeanm@aol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] HexGui: unstable-2022-5-30 -> unstable-2023-1-7
-Date: Sun, 15 Jan 2023 23:47:19 +0000
-Message-ID: <211004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] HexGui: unstable-2022-5-30 -> unstable-2023-1-7
+Date: Sun, 15 Jan 2023 23:47:20 +0000
+Message-ID: <211004.patch.309872444ecf@nixpkgs.nixlore.dev>
+In-Reply-To: <211004@nixpkgs.nixlore.dev>
+References: <211004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211004/commits/309872444ecfb5cd09ab5eb891d532a2caa0d002
 X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- New board design
+- Y and Go boards removed
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211004
-base-commit: eb95aa0392d4a6f0eb3ac66eb0329397eafde4fb
+ pkgs/games/hexgui/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/hexgui/default.nix b/pkgs/games/hexgui/default.nix
+index 1282f03a0eb4..49dae4217551 100644
+--- a/pkgs/games/hexgui/default.nix
++++ b/pkgs/games/hexgui/default.nix
+@@ -7,13 +7,13 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "hexgui";
+-  version = "unstable-2022-5-30";
++  version = "unstable-2023-1-7";
+ 
+   src = fetchFromGitHub {
+     owner = "selinger";
+     repo = "hexgui";
+-    rev = "d94ce1d35a22dad28d3e7def4d28e6bebd54da9d";
+-    hash = "sha256-1MroFH2JSEZHFigcsw1+xyHJWEnHTvHmRPVirUgwM6I=";
++    rev = "62f07ff51db0d4a945ad42f86167cc2f2ce65d90";
++    hash = "sha256-yEdZs9HUt3lcrdNO1OH8M8g71+2Ltf+v1RR1fKRDV0o=";
+   };
+ 
+   nativeBuildInputs = [ ant jdk makeWrapper ];
+@@ -28,7 +28,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
+-    description = "GUI for the board game Hex (and Y)";
++    description = "GUI for the board game Hex";
+     homepage = "https://github.com/selinger/hexgui";
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.ursi ];
