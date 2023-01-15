@@ -1,39 +1,86 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] linux/hardened/patches/6.0: 6.0.16-hardened1 -> 6.0.19-hardened1
-Date: Sun, 15 Jan 2023 12:24:23 +0000
-Message-ID: <210897.patch.6f0d5ff07ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] linux/hardened/patches/6.1: init at 6.1.6-hardened1
+Date: Sun, 15 Jan 2023 12:24:24 +0000
+Message-ID: <210897.patch.33b60cca1729@nixpkgs.nixlore.dev>
 In-Reply-To: <210897@nixpkgs.nixlore.dev>
 References: <210897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210897/commits/6f0d5ff07cedc9820c78974f242010053fe1fa68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210897/commits/33b60cca172932a8ac120b9994d00e6d91802aac
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/tests/kernel-generic.nix                      |  1 +
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 ++++++++++
+ pkgs/top-level/all-packages.nix                     |  2 ++
+ pkgs/top-level/linux-kernels.nix                    |  2 ++
+ 4 files changed, 15 insertions(+)
 
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index 7ee734a1eff0..ae3d47a49bd3 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -31,6 +31,7 @@ let
+       linux_5_10_hardened
+       linux_5_15_hardened
+       linux_6_0_hardened
++      linux_6_1_hardened
+ 
+       linux_testing;
+   };
 diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index c92736241090..12727efc8a77 100644
+index 12727efc8a77..a6217e812d70 100644
 --- a/pkgs/os-specific/linux/kernel/hardened/patches.json
 +++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.0": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.0.16-hardened1.patch",
--            "sha256": "19rakmfdkkbvvzphsksccgad3wc2khlcynzdqx10d7spldj8nkp1",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.16-hardened1/linux-hardened-6.0.16-hardened1.patch"
-+            "name": "linux-hardened-6.0.19-hardened1.patch",
-+            "sha256": "11yn5mrvs170685pwa9k7asxlv64vgfqfg2b6m5yn2a11pr1rxg5",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.19-hardened1/linux-hardened-6.0.19-hardened1.patch"
+@@ -58,5 +58,15 @@
          },
--        "sha256": "1r2wf3hf7yxl7lxma7plyi8pk3dmlsrpm763rf0g1h8ilsy72844",
--        "version": "6.0.16"
-+        "sha256": "01q2sciv3l9brnsfcv9knx1ps3hq9rk1a08iqk3vscg3waq7xqxb",
-+        "version": "6.0.19"
+         "sha256": "01q2sciv3l9brnsfcv9knx1ps3hq9rk1a08iqk3vscg3waq7xqxb",
+         "version": "6.0.19"
++    },
++    "6.1": {
++        "patch": {
++            "extra": "-hardened1",
++            "name": "linux-hardened-6.1.6-hardened1.patch",
++            "sha256": "1qj7fwz3mhw1qj5q6aqalrq0nsbfqs33jqg51w9pa1zv4z35n79m",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.6-hardened1/linux-hardened-6.1.6-hardened1.patch"
++        },
++        "sha256": "1qsygnsn67j843ywpswy5724zin5sszb5mz8b8h3lw553mb8wk9y",
++        "version": "6.1.6"
      }
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61a8fa4bc024..b29d1dee2848 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25776,6 +25776,8 @@ with pkgs;
+   linux_5_10_hardened = linuxKernel.kernels.linux_5_10_hardened;
+   linuxPackages_5_15_hardened = linuxKernel.packages.linux_5_15_hardened;
+   linux_5_15_hardened = linuxKernel.kernels.linux_5_15_hardened;
++  linuxPackages_6_1_hardened = linuxKernel.packages.linux_6_1_hardened;
++  linux_6_1_hardened = linuxKernel.kernels.linux_6_1_hardened;
+ 
+   # Hardkernel (Odroid) kernels.
+   linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index a9e381adc88d..5de691a3b1d7 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -249,6 +249,7 @@ in {
+     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
+     linux_5_19_hardened = throw "linux 5.19 was removed because it has reached its end of life upstream";
+     linux_6_0_hardened = hardenedKernelFor kernels.linux_6_0 { };
++    linux_6_1_hardened = hardenedKernelFor kernels.linux_6_1 { };
+ 
+   }));
+   /*  Linux kernel modules are inherently tied to a specific kernel.  So
+@@ -577,6 +578,7 @@ in {
+     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
+     linux_5_19_hardened = throw "linux 5.19 was removed because it has reached its end of life upstream";
+     linux_6_0_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_0 { });
++    linux_6_1_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_1 { });
+ 
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
