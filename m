@@ -1,45 +1,32 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] ruff: 0.0.227 -> 0.0.228
-Date: Sun, 15 Jan 2023 04:49:23 +0000
-Message-ID: <210824.patch.463f83c142be@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] paperwork: use Levenshtein
+Date: Sun, 15 Jan 2023 04:49:24 +0000
+Message-ID: <210824.patch.e360bcb53734@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/463f83c142be905903f47cb2e1ec455fc7a9f541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/e360bcb537344e11f8bd514c3f358278912c074d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/charliermarsh/ruff/compare/v0.0.227...v0.0.228
-
-Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.228
 ---
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/office/paperwork/paperwork-gtk.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 3f3218c7834b..152d0b494de3 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+index 387e6c2d7657..2f2075ce5851 100644
+--- a/pkgs/applications/office/paperwork/paperwork-gtk.nix
++++ b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+@@ -45,6 +45,9 @@ python3Packages.buildPythonApplication rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.227";
-+  version = "0.0.228";
+   # Patch out a few paths that assume that we're using the FHS:
+   postPatch = ''
++    substituteInPlace setup.py \
++      --replace python-Levenshtein Levenshtein
++
+     chmod a+w -R ..
+     patchShebangs ../tools
  
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tV8a90wTTU6/4StpGAgVvdmrmSFo/GGzyecUsMhM6Nk=";
-+    sha256 = "sha256-Dza6SRWYjegUaoZeWJCARdYUM5SY+2zHItYi87q8YLo=";
-   };
- 
--  cargoSha256 = "sha256-S3mbXlsQsJQpJNbJHfvXHH/mQJUNz0V0cENZi3ciF/s=";
-+  cargoSha256 = "sha256-+u2tJHqAnTaUGVfjTHGIZqIp5VJMoR/W76rSa6IaicU=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
