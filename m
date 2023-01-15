@@ -1,55 +1,65 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "Nathan Viets" <nathan.g.viets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: Adding MKL support
-Date: Sun, 15 Jan 2023 20:41:22 +0000
-Message-ID: <210977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Adding MKL support
+Date: Sun, 15 Jan 2023 20:41:23 +0000
+Message-ID: <210977.patch.aa62d056dac0@nixpkgs.nixlore.dev>
+In-Reply-To: <210977@nixpkgs.nixlore.dev>
+References: <210977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210977/commits/aa62d056dac06ca522b200db6ec08d702ea9e95d
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds option to build R to use oneMKL's BLAS and LAPACK. See:
-- [Using oneMKL with R](https://www.intel.com/content/www/us/en/developer/articles/technical/using-onemkl-with-r.html)
-- [Extending R with Intel MKL](https://www.intel.com/content/www/us/en/developer/articles/technical/extending-r-with-intel-mkl.html)
-- [R Admin's Intel MKL Section](https://cran.r-project.org/doc/manuals/r-release/R-admin.html#MKL)
-
-After building, you can verify oneMKL is active with ldd:
-```
-➜ ldd /nix/store/57hxm6piknq4b1rxxg1hka92a7ylxp3p-R-4.2.2/lib/R/lib/libR.so
-	linux-vdso.so.1 (0x00007fffb17a8000)
-	libmkl_gf_lp64.so.1 => /nix/store/77z026cccvjwgmm2ns06045grfijczp6-mkl-2021.1.1.52/lib/libmkl_gf_lp64.so.1 (0x00007f5d72a00000)
-	libmkl_gnu_thread.so.1 => /nix/store/77z026cccvjwgmm2ns06045grfijczp6-mkl-2021.1.1.52/lib/libmkl_gnu_thread.so.1 (0x00007f5d70c00000)
-	libmkl_core.so.1 => /nix/store/77z026cccvjwgmm2ns06045grfijczp6-mkl-2021.1.1.52/lib/libmkl_core.so.1 (0x00007f5d68c00000)
-...
-```
-@alexvorobiev @jbedo @bhipple
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210977
-base-commit: 7d3f7637c6a0ac08f953ed940449f6ca4cf4d5fb
+ pkgs/applications/science/math/R/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 83acfcfe9c37..ba923a53d985 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -1,13 +1,14 @@
+ { lib, stdenv, fetchurl, bzip2, gfortran, libX11, libXmu, libXt, libjpeg, libpng
+ , libtiff, ncurses, pango, pcre2, perl, readline, tcl, texLive, tk, xz, zlib
+ , less, texinfo, graphviz, icu, pkg-config, bison, imake, which, jdk, blas, lapack
+-, curl, Cocoa, Foundation, libobjc, libcxx, tzdata
++, curl, Cocoa, Foundation, libobjc, libcxx, tzdata, mkl
+ , withRecommendedPackages ? true
+ , enableStrictBarrier ? false
+ , enableMemoryProfiling ? false
+ # R as of writing does not support outputting both .so and .a files; it outputs:
+ #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
+ , static ? false
++, withMKL ? false
+ }:
+ 
+ assert (!blas.isILP64) && (!lapack.isILP64);
+@@ -28,7 +29,8 @@ stdenv.mkDerivation rec {
+     bzip2 gfortran libX11 libXmu libXt libXt libjpeg libpng libtiff ncurses
+     pango pcre2 perl readline texLive xz zlib less texinfo graphviz icu
+     bison imake which blas lapack curl tcl tk jdk
+-  ] ++ lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx ];
++  ] ++ lib.optionals stdenv.isDarwin [ Cocoa Foundation libobjc libcxx
++  ] ++ lib.optionals withMKL [ mkl ];
+ 
+   patches = [
+     ./no-usr-local-search-paths.patch
+@@ -48,11 +50,14 @@ stdenv.mkDerivation rec {
+   dontDisableStatic = static;
+ 
+   preConfigure = ''
++    ${lib.optionalString withMKL ''
++      MKL="-L${mkl}/lib -Wl,--no-as-needed -lmkl_gf_lp64 -Wl,--start-group -lmkl_gnu_thread  -lmkl_core  -Wl,--end-group -fopenmp  -ldl -lpthread -lm"
++    ''}
+     configureFlagsArray=(
+       --disable-lto
+       --with${lib.optionalString (!withRecommendedPackages) "out"}-recommended-packages
+-      --with-blas="-L${blas}/lib -lblas"
+-      --with-lapack="-L${lapack}/lib -llapack"
++      ${if withMKL then ''--with-blas="$MKL"'' else ''--with-blas="-L${blas}/lib -lblas"''}
++      ${if withMKL then "--with-lapack" else ''--with-lapack="-L${lapack}/lib -llapack"''}
+       --with-readline
+       --with-tcltk --with-tcl-config="${tcl}/lib/tclConfig.sh" --with-tk-config="${tk}/lib/tkConfig.sh"
+       --with-cairo
