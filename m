@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megam: add darwin support
-Date: Sat, 14 Jan 2023 23:39:00 +0000
-Message-ID: <209898.c1382964831@nixpkgs.nixlore.dev>
-In-Reply-To: <209898@nixpkgs.nixlore.dev>
-References: <209898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] express #208478 as assertions
+Date: Sun, 15 Jan 2023 00:13:36 +0000
+Message-ID: <210019.c1382976193@nixpkgs.nixlore.dev>
+In-Reply-To: <210019@nixpkgs.nixlore.dev>
+References: <210019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209898#issuecomment-1382964831
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210019#issuecomment-1382976193
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/800
+Resolved merge conflict.
