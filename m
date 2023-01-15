@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libglvnd: broaden platforms
-Date: Sun, 15 Jan 2023 12:20:32 +0000
-Message-ID: <210483.merged.1673785232@nixpkgs.nixlore.dev>
-In-Reply-To: <210483@nixpkgs.nixlore.dev>
-References: <210483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] deepin(library): init at 20.8
+Date: Sun, 15 Jan 2023 14:24:36 +0000
+Message-ID: <210477.rc1070606913@nixpkgs.nixlore.dev>
+In-Reply-To: <210477.rc1070547785@nixpkgs.nixlore.dev>
+References: <210477@nixpkgs.nixlore.dev> <210477.rc1070547785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210483
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477#discussion_r1070606913
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 395f587479c3140aec85f3104bf6349362d5f8b0.
+> diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    substituteInPlace libimageviewer/CMakeLists.txt --replace '/usr' '$out'
+> +    substituteInPlace libimagevisualresult/CMakeLists.txt --replace '/usr' '$out'
+> +  '';
+> +
+> +  nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
+> +
+> +  buildInputs = [
+> +    dtk
+
+Use `propagatedBuildInputs` should be more suitable for dtk components，I will delete this list
