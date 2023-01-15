@@ -1,35 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] ocamlPackages.rresult: 0.6.0 -> 0.7.0
-Date: Sun, 15 Jan 2023 04:49:08 +0000
-Message-ID: <210824.patch.7327f38ef494@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] ocamlPackages.ocaml_sqlite3: 5.0.2 -> 5.1.0
+Date: Sun, 15 Jan 2023 04:49:09 +0000
+Message-ID: <210824.patch.41e710b34ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/7327f38ef494f71bc884e41bdc72c90ccc98c9ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/41e710b34ea4b9d49cc5191bfba2b5594c8adaf3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/rresult/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/sqlite3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/rresult/default.nix b/pkgs/development/ocaml-modules/rresult/default.nix
-index cdc3a1dba68a..3184e460a9ac 100644
---- a/pkgs/development/ocaml-modules/rresult/default.nix
-+++ b/pkgs/development/ocaml-modules/rresult/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
+index 90b469288c7f..f20a6cff0a89 100644
+--- a/pkgs/development/ocaml-modules/sqlite3/default.nix
++++ b/pkgs/development/ocaml-modules/sqlite3/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-rresult";
--  version = "0.6.0";
-+  version = "0.7.0";
+ buildDunePackage rec {
+   pname = "sqlite3";
+-  version = "5.0.2";
++  version = "5.1.0";
+   useDune2 = true;
+   minimumOCamlVersion = "4.05";
+ 
    src = fetchurl {
-     url = "https://erratique.ch/software/rresult/releases/rresult-${version}.tbz";
--    sha256 = "1k69a3gvrk7f2cshwjzvk7818f0bwxhacgd14wxy6d4gmrggci86";
-+    sha256 = "sha256-Eap/W4NGDmBDHjFU4+MsBx1G4VHqV2DPJDd4Bb+XVUA=";
+     url = "https://github.com/mmottl/sqlite3-ocaml/releases/download/${version}/sqlite3-${version}.tbz";
+-    sha256 = "0sba74n0jvzxibrclhbpqscil36yfw7i9jj9q562yhza6rax9p82";
++    sha256 = "sha256-uw23EWkajfok/insTstpEkRK2Q4PTER6+Jgx5tHf/qU=";
    };
  
-   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
+   nativeBuildInputs = [ pkg-config ];
