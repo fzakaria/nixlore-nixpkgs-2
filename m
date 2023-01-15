@@ -1,39 +1,39 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-fzf-tab: unstable-2022-10-15 -> unstable-2022-12-08
-Date: Sun, 15 Jan 2023 08:01:38 +0000
-Message-ID: <210840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-fzf-tab: unstable-2022-10-15 -> unstable-2022-12-08
+Date: Sun, 15 Jan 2023 08:01:39 +0000
+Message-ID: <210840.patch.1ef83f9b11b8@nixpkgs.nixlore.dev>
+In-Reply-To: <210840@nixpkgs.nixlore.dev>
+References: <210840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210840/commits/1ef83f9b11b8465706f3c4d419dae1ae001d5ac1
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210840
-base-commit: fd82d2bf83fd38b36b463f2c5f956fc3bf900995
+ pkgs/shells/zsh/zsh-fzf-tab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+index 002990ddd950..319f8a870cae 100644
+--- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
++++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+@@ -4,13 +4,13 @@ let
+   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
+ in stdenv.mkDerivation rec {
+   pname = "zsh-fzf-tab";
+-  version = "unstable-2022-10-15";
++  version = "unstable-2022-12-08";
+ 
+   src = fetchFromGitHub {
+     owner = "Aloxaf";
+     repo = "fzf-tab";
+-    rev = "3aa44739958691c4de06496e5bb18e0a629edd6d";
+-    sha256 = "sha256-VK+qJsyo0rQ2FV6lzUPhGTYNznHCuu4eOCcREqaD8jQ=";
++    rev = "ffb7b776be492333b94cf0be87456b62a1f26e2f";
++    sha256 = "bIlnYKjjOC6h5/Gg7xBg+i2TBk+h82wmHgAJPhzMsek=";
+   };
+ 
+   strictDeps = true;
