@@ -1,17 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fixup build on aarch64-linux
-Date: Sun, 15 Jan 2023 09:20:48 +0000
-Message-ID: <210859.c1383099509@nixpkgs.nixlore.dev>
-In-Reply-To: <210859@nixpkgs.nixlore.dev>
-References: <210859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-nest-sdm: 2.1.2 -> 2.2.2
+Date: Sun, 15 Jan 2023 09:21:19 +0000
+Message-ID: <210858.c1383099659@nixpkgs.nixlore.dev>
+In-Reply-To: <210858@nixpkgs.nixlore.dev>
+References: <210858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210859#issuecomment-1383099509
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210858#issuecomment-1383099659
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example on Hydra: https://hydra.nixos.org/build/205354157
+Result of `nixpkgs-review pr 210858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Testing build's been in progress for almost an hour on `aarch64.nixos.community` machine, so I expect this will work and I'll undraft afterwards.
+  1 package failed to build:
+
+- python311Packages.google-nest-sdm
+
+  2 packages built:
+
+- home-assistant-component-tests.nest
+- python310Packages.google-nest-sdm
