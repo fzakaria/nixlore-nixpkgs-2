@@ -1,34 +1,24 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] stdenv: disable shellcheck rule SC2048
-Date: Sun, 15 Jan 2023 22:09:14 +0000
-Message-ID: <210993.patch.e58785bf417d@nixpkgs.nixlore.dev>
-In-Reply-To: <210993@nixpkgs.nixlore.dev>
-References: <210993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: include a substitutable copy of the manual
+Date: Sun, 15 Jan 2023 22:14:15 +0000
+Message-ID: <210966.c1383267071@nixpkgs.nixlore.dev>
+In-Reply-To: <210966@nixpkgs.nixlore.dev>
+References: <210966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210993/commits/e58785bf417dbb62611795a0187240600cc8685c
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383267071
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we use [*] to support structuredAttrs and non
+OK, here's what I've discovered:
 
-In pkgs/stdenv/generic/setup.sh line 1542:
-    for curPhase in ${phases[*]}; do
-                    ^----------^ SC2048 (warning): Use "${array[@]}" (with quotes) to prevent whitespace problems.
----
- pkgs/stdenv/generic/setup.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- `isoImage` and friends do not actually make the manuals differ, because they're not included in the base modules (`module-list.nix`) and `includeAllModules` is off by default.
+- for the manual to be a cache miss on the ISO,
+  - it must not be cached in cache.nixos.org, which can happen if the ISO is built from an old revision
+  - AND it must not be included in the ISO, which happens when `documentation.doc.enable` is `false`, which is the case since https://github.com/NixOS/nixpkgs/pull/173661
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 89a0dc1112d8..7e4c5edbc869 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1,5 +1,5 @@
- # shellcheck shell=bash
--# shellcheck disable=1090,2154,2123,2034,2178
-+# shellcheck disable=1090,2154,2123,2034,2178,2048
- __nixpkgs_setup_set_original=$-
- set -eu
- set -o pipefail
+So it seems like the obvious fix for the ISO is to reënable `documentation.doc.enable` in https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix.
+
+Not sure about the tests.
