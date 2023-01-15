@@ -1,52 +1,56 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autoPatchelfHook: fix symlink handling
-Date: Sun, 15 Jan 2023 12:56:21 +0000
-Message-ID: <210908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] auto-patchelf: don't resolve symlinks if basenames don't match
+Date: Sun, 15 Jan 2023 12:56:22 +0000
+Message-ID: <210908.patch.818d0f8cf1ae@nixpkgs.nixlore.dev>
+In-Reply-To: <210908@nixpkgs.nixlore.dev>
+References: <210908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210908/commits/818d0f8cf1aeec10c1370b5534c1393c4ced265b
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The auto-patchelf python script assembles a list of
+library (so=shared object) file names and their paths.
+This helps speed up the discovery of
+library files later when patching elf files.
+As further optimization, if a symlink points to a library file,
+the script uses the resolved path and file name.
+However, this produces a broken list entry if the
+symlink's target name doesn't match the symlink's name.
 
-The [new](https://github.com/NixOS/nixpkgs/pull/149731) `autoPatchelfHook` builds a list of library files/paths to speed up library discovery when patching elf files.  However, under certain circumstances, this list gets faulty entries, leading to broken RPATHs.
+A symptom of the bug, affecting the `tsm-client` package,
+is fixed in https://github.com/NixOS/nixpkgs/pull/172372 .
 
-In https://github.com/NixOS/nixpkgs/pull/172372 a workaround for `tsm-client` was implemented as its build process triggered the bug.  In https://github.com/NixOS/nixpkgs/pull/172372#issuecomment-1194687183 `autoPatchelfHook` author @layus uncovered and analysed the underlying bug, and drafted a patch to fix `auto-patchelf`.  Please see there or in the commit message for more details on the bug and the fix.
+The commit at hand stops resolving symlinks if
+the target name differs from the symlink's name.
+The commit has been authored by
+layus (Guillaume Maudoux <layus.on@gmail.com>)
+in pull request comment
 
-The pull-request at hand implements that patch, and removes the workaround from `tsm-client`.
-
-`autoPatchelfHook` does not have a maintainer. Notifying its author and CODEOWNER:
-
-Dear @layus , I took the liberty to wrap your patch in the pull request at hand.  Please have a look to verify if this is according to your intentions and could be merged.
-
-
-###### Things done
-
-I tested the fixed `autoPatchelfHook` with `tsm-client` and `zoom-us`:
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/pull/172372#issuecomment-1194687183
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210908
-base-commit: 9fa8315130cbf04771756ecd186c73f386e1f1d7
+ pkgs/build-support/setup-hooks/auto-patchelf.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
+index efb65a809962..e731feb1b125 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.py
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.py
+@@ -131,7 +131,14 @@ def populate_cache(initial: List[Path], recursive: bool =False) -> None:
+             if not path.is_file():
+                 continue
+ 
++            # As an optimisation, resolve the symlinks here, as the target is unique
++            # XXX: (layus, 2022-07-25) is this really an optimisation in all cases ?
++            # It could make the rpath bigger or break the fragile precedence of $out.
+             resolved = path.resolve()
++            # Do not use resolved paths when names do not match
++            if resolved.name != path.name:
++                resolved = path
++
+             try:
+                 with open_elf(path) as elf:
+                     osabi = get_osabi(elf)
