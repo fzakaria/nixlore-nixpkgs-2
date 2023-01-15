@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] keycloak: 20.0.1 -> 20.0.3
-Date: Sun, 15 Jan 2023 11:55:08 +0000
-Message-ID: <210889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keycloak: 20.0.1 -> 20.0.3
+Date: Sun, 15 Jan 2023 11:55:09 +0000
+Message-ID: <210889.patch.f88819248f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <210889@nixpkgs.nixlore.dev>
+References: <210889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210889/commits/f88819248f9c2a9f5ee9cd7c5f7f67fa328ae01c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #206543.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2def4d37cc4b95bb41607f0b5dbfd9d2053be0f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210889
-base-commit: 7c65528c3f8462b902e09d1ccca23bb9034665c2
+ pkgs/servers/keycloak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+index 9fac37bffbc9..bb0c14746891 100644
+--- a/pkgs/servers/keycloak/default.nix
++++ b/pkgs/servers/keycloak/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "keycloak";
+-  version = "20.0.1";
++  version = "20.0.3";
+ 
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
+-    sha256 = "sha256-UriiCCVKxdcaKEcDyn8HsS1S4zJAUC2chYu6iiNsJwA=";
++    sha256 = "sha256-dDB3jG3k3ZkAzsG4p3VHpMBM8nxvxQ2sxGeRXWI1Wm0=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper jre ];
