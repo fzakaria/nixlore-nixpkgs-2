@@ -1,43 +1,66 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python310Packages.yfinance: 0.2.3 -> 0.2.4
-Date: Sun, 15 Jan 2023 04:49:40 +0000
-Message-ID: <210824.patch.6854e0e1989a@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] bottles: 2022.12.14.1 -> 50.2
+Date: Sun, 15 Jan 2023 04:49:41 +0000
+Message-ID: <210824.patch.ece21d5730d5@nixpkgs.nixlore.dev>
 In-Reply-To: <210824@nixpkgs.nixlore.dev>
 References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/6854e0e1989aec22adf3acd25e30b2f8711a9c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824/commits/ece21d5730d56ff1cdaf0f6926945ef30516b8ee
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ranaroussi/yfinance/compare/refs/tags/0.2.3...0.2.4
-
-Changelog: https://github.com/ranaroussi/yfinance/blob/0.2.4/CHANGELOG.rst
 ---
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/bottles/default.nix | 5 +++--
+ pkgs/applications/misc/bottles/fhsenv.nix  | 6 ++----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index d0c030379d30..919937445064 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+index e39612f9ee1c..7fcd3e37481f 100644
+--- a/pkgs/applications/misc/bottles/default.nix
++++ b/pkgs/applications/misc/bottles/default.nix
+@@ -26,15 +26,16 @@
+ , vkbasalt-cli
+ , vmtouch
+ }:
++
+ python3Packages.buildPythonApplication rec {
+   pname = "bottles-unwrapped";
+-  version = "2022.12.14.1";
++  version = "50.2";
  
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.3";
-+  version = "0.2.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-1xO+zz+syuiWeZAxnRIV0va8WOIW2P9elRBtHDk7w1M=";
-+    hash = "sha256-WWqRj6It2sYZk1gV3+D94wFbOfzBhIngygalTSwVwaI=";
+   src = fetchFromGitHub {
+     owner = "bottlesdevs";
+     repo = "bottles";
+     rev = version;
+-    sha256 = "sha256-hoWyXCP7/0m8akUGBJyuF2yQcRKR8C7MDBLUdPdtBgE=";
++    sha256 = "sha256-+r/r3vExnvYQIicKAEmwZ+eRSep6kWte5k7gu9jC67w=";
    };
  
-   propagatedBuildInputs = [
+   patches = [ ./vulkan_icd.patch ];
+diff --git a/pkgs/applications/misc/bottles/fhsenv.nix b/pkgs/applications/misc/bottles/fhsenv.nix
+index 43923c99eae3..34036894d6e6 100644
+--- a/pkgs/applications/misc/bottles/fhsenv.nix
++++ b/pkgs/applications/misc/bottles/fhsenv.nix
+@@ -52,6 +52,7 @@ let fhsEnv = {
+       gst_all_1.gst-plugins-good
+       gst_all_1.gst-plugins-ugly
+       gst_all_1.gst-plugins-bad
++      gst_all_1.gst-libav
+       libgphoto2
+       libjpeg_turbo
+       libkrb5
+@@ -91,10 +92,7 @@ let fhsEnv = {
+     ++ extraLibraries pkgs;
+ 
+   profile = ''
+-    # Remove if merged https://github.com/bottlesdevs/Bottles/pull/2415
+-    export BOTTLES_USE_SYSTEM_GSTREAMER=1
+-    # Dirty hack, may be related with https://github.com/NixOS/nixpkgs/issues/148007
+-    export GST_PLUGIN_PATH=${ lib.makeSearchPath "lib/gstreamer-1.0" (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-ugly gst-plugins-bad ]) }
++    export GST_PLUGIN_PATH=/usr/lib32/gstreamer-1.0:/usr/lib64/gstreamer-1.0
+   '';
+ };
+ in
