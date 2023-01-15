@@ -1,26 +1,42 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pscript: 0.7.6 -> 0.7.7
-Date: Sun, 15 Jan 2023 18:24:33 +0000
-Message-ID: <210850.c1383218741@nixpkgs.nixlore.dev>
-In-Reply-To: <210850@nixpkgs.nixlore.dev>
-References: <210850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.8.0 -> 2.8.2
+Date: Sun, 15 Jan 2023 18:24:53 +0000
+Message-ID: <210892.c1383218811@nixpkgs.nixlore.dev>
+In-Reply-To: <210892@nixpkgs.nixlore.dev>
+References: <210892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210850#issuecomment-1383218741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210892#issuecomment-1383218811
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 210892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  2 packages marked as broken and skipped:
 
-- python310Packages.timetagger
-- python311Packages.timetagger
-- timetagger
+- linuxKernel.packages.hardkernel_4_14.ena
+- linuxPackages_hardkernel_latest.ena
 
-  2 packages built:
+  19 packages built:
 
-- python310Packages.pscript
-- python311Packages.pscript
+- linuxKernel.packages.linux_4_14.ena
+- linuxPackages_4_14_hardened.ena (linuxKernel.packages.linux_4_14_hardened.ena)
+- linuxKernel.packages.linux_4_19.ena
+- linuxPackages_4_19_hardened.ena (linuxKernel.packages.linux_4_19_hardened.ena)
+- linuxKernel.packages.linux_5_10.ena
+- linuxPackages_5_10_hardened.ena (linuxKernel.packages.linux_5_10_hardened.ena)
+- linuxPackages.ena (linuxKernel.packages.linux_5_15.ena)
+- linuxPackages_hardened.ena (linuxPackages_5_15_hardened.ena)
+- linuxKernel.packages.linux_5_4.ena
+- linuxKernel.packages.linux_6_0.ena
+- linuxKernel.packages.linux_6_0_hardened.ena
+- linuxPackages_latest.ena (linuxKernel.packages.linux_6_1.ena)
+- linuxPackages_latest-libre.ena (linuxKernel.packages.linux_latest_libre.ena)
+- linuxPackages-libre.ena (linuxKernel.packages.linux_libre.ena)
+- linuxPackages_lqx.ena (linuxKernel.packages.linux_lqx.ena)
+- linuxPackages_testing_bcachefs.ena (linuxKernel.packages.linux_testing_bcachefs.ena)
+- linuxPackages_xanmod.ena (linuxKernel.packages.linux_xanmod.ena)
+- linuxPackages_xanmod_latest.ena (linuxKernel.packages.linux_xanmod_latest.ena ,linuxPackages_xanmod_stable.ena)
+- linuxPackages_zen.ena (linuxKernel.packages.linux_zen.ena)
