@@ -1,69 +1,43 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pkgsCross.mingwW64.popt: Fix build
-Date: Sun, 15 Jan 2023 10:31:26 +0000
-Message-ID: <210877.patch.2cb203a61d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <210877@nixpkgs.nixlore.dev>
-References: <210877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.meson-python: Propagate typing-extensions
+Date: Sun, 15 Jan 2023 10:32:13 +0000
+Message-ID: <210878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210877/commits/2cb203a61d6e4856f2ed84e4bfea9e7ccf563ed9
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210878
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First it fails to compile:
+It is both a build and a runtime dependency for python<3.10.
 
-	popthelp.c:15:10: fatal error: sys/ioctl.h: No such file or directory
-	   15 | #include <sys/ioctl.h>
-	      |          ^~~~~~~~~~~~~
+Fixes the scipy build for python<3.10.
 
-And then it does not want to link:
+###### Description of changes
 
-	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: .libs/popt.o: in function `execCommand':
-	/build/popt-1.19/src/popt.c:521: undefined reference to `getuid'
-	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: /build/popt-1.19/src/popt.c:521: undefined reference to `geteuid'
-	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: /build/popt-1.19/src/popt.c:521: undefined reference to `getgid'
-	/nix/store/k35kvfyhzhlpx71gf05zm6gy23alg571-x86_64-w64-mingw32-binutils-2.39/bin/x86_64-w64-mingw32-ld: /build/popt-1.19/src/popt.c:521: undefined reference to `getegid'
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (`python39.pkgs.scipy`)
+  - [x] aarch64-linux (`python39.pkgs.scipy`)
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin  (`python39.pkgs.scipy`)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/popt/default.nix | 23 ++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/popt/default.nix b/pkgs/development/libraries/popt/default.nix
-index 37d83ff5b2b2..fdccb4d09336 100644
---- a/pkgs/development/libraries/popt/default.nix
-+++ b/pkgs/development/libraries/popt/default.nix
-@@ -1,4 +1,8 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch2
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "popt";
-@@ -12,6 +16,23 @@ stdenv.mkDerivation rec {
-   patches = lib.optionals stdenv.isCygwin [
-     ./1.16-cygwin.patch
-     ./1.16-vpath.patch
-+  ] ++ lib.optionals stdenv.hostPlatform.isMinGW [
-+    # Do not require <sys/ioctl.h>
-+    (fetchpatch2 {
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/get-w32-console-maxcols.mingw32.patch?h=mingw-w64-popt&id=63f2cdb0de116362c49681cef20f7a8b4355e85a";
-+      sha256 = "zv43l1RBqNzT/JG+jQaMVFaFv+ZYPuIiAtKUDzJJBbc=";
-+      stripLen = 1;
-+      extraPrefix = "src/";
-+    })
-+
-+    # Do not try to detect setuid, it is not a thing.
-+    (fetchpatch2 {
-+      url = "https://github.com/rpm-software-management/popt/commit/905544c5d9767894edaf71a1e3ce5126944c5695.patch";
-+      sha256 = "3PmcxeiEZ/Hof0zoVFSytEXvQ8gE8Sp5UdagExPVICU=";
-+      stripLen = 1;
-+      extraPrefix = "src/";
-+      revert = true;
-+    })
-   ];
- 
-   doCheck = false; # fails
+GitHub: https://github.com/NixOS/nixpkgs/pull/210878
+base-commit: 7b4bf87e27c59ef7a6627bcac34630d305864aa3
