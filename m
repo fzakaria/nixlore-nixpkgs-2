@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] zimg: broaden platforms
-Date: Sun, 15 Jan 2023 21:34:30 +0000
-Message-ID: <210989.r1249361922@nixpkgs.nixlore.dev>
-In-Reply-To: <210989@nixpkgs.nixlore.dev>
-References: <210989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add illustratedman-code
+Date: Sun, 15 Jan 2023 21:35:07 +0000
+Message-ID: <210967.c1383258870@nixpkgs.nixlore.dev>
+In-Reply-To: <210967@nixpkgs.nixlore.dev>
+References: <210967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210989#pullrequestreview-1249361922
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210967#issuecomment-1383258870
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+include this commit in #195835
