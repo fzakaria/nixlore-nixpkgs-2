@@ -1,43 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "alex-robbins" <alex-robbins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.aiowebostv: 0.3.0 -> 0.3.1
-Date: Sun, 15 Jan 2023 09:05:21 +0000
-Message-ID: <210855.patch.9fe2c8302c94@nixpkgs.nixlore.dev>
-In-Reply-To: <210855@nixpkgs.nixlore.dev>
-References: <210855@nixpkgs.nixlore.dev>
+Subject: `hardware.i2c.enable` incorrectly uses systemd's "uaccess" udev tag
+Date: Sun, 15 Jan 2023 09:08:14 +0000
+Message-ID: <210856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210855/commits/9fe2c8302c94e33395b0b0c1902b3c5cce104b29
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210856
+X-GitHub-Login: alex-robbins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aiowebostv/compare/refs/tags/v0.3.0...v0.3.1
+### Describe the bug
+The documentation for `hardware.i2c.enable` says that it grants access to i2c devices to "any user with a seat", but it doesn't. 
 
-Changelog: https://github.com/home-assistant-libs/aiowebostv/releases/tag/v0.3.1
+### Steps To Reproduce
+1. Set `hardware.i2c.enable = true`
+2. Plug in an i2c device while a user has a seat
+3. Run `getfacl` on the i2c device and notice that the user has not been given access
+
+### Additional context
+The problem is that the option [is implemented] by adding a rule with `TAG+="uaccess"` to `services.udev.extraRules`. However, this use of the uaccess tag is ineffective, because rules in `services.udev.extraRules` get written to `99-local.rules`, and according to [this comment] in systemd/systemd#4288, the uaccess tag should be set *before* `73-seat-late.rules` where it is used.
+
+[is implemented]: https://github.com/NixOS/nixpkgs/blob/befc83905c965adfd33e5cae49acb0351f6e0404/nixos/modules/hardware/i2c.nix#L34
+[this comment]: https://github.com/systemd/systemd/issues/4288#issuecomment-348166161
+
+I have confirmed that as a workaround, the following configuration can be used instead of, or in addition to, setting `hardware.i2c.enable`:
+```nix
+  services.udev.packages = [
+    (pkgs.writeTextFile {
+      name = "i2c-udev-rules";
+      text = ''ACTION=="add", KERNEL=="i2c-[0-9]*", TAG+="uaccess"'';
+      destination = "/etc/udev/rules.d/70-i2c.rules";
+    })
+  ];
+```
+
+I almost want to just submit a pull request to use exactly that instead of the current implementation (except not changing the original rule text, i.e. keeping its references to `cfg.groups`). However, I'm not sure if this is the appropriate method for adding this udev rule. I checked other parts of nixpkgs and in a lot of cases it seems like `mkDerivation` is being used for some reason.
+
+### Notify maintainers
+@rnhmjoj (who also implemented the option originally in #111996 to fix #91771)
+
 ---
- pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
-index d5de70c80c34..0275816692ac 100644
---- a/pkgs/development/python-modules/aiowebostv/default.nix
-+++ b/pkgs/development/python-modules/aiowebostv/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiowebostv";
--  version = "0.3.0";
-+  version = "0.3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-W9RexBXo0yZStyFEAf7z5ki8tTHkc2RLD3wkX6nQsCE=";
-+    hash = "sha256-MCAnJth08CcmJKgOyzHmIuCKuGX814qOA4FSsukIsQk=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/210856
