@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadbeef: 1.9.3 -> 1.9.4
-Date: Sun, 15 Jan 2023 04:08:04 +0000
-Message-ID: <210821.patch.2c7cc8989676@nixpkgs.nixlore.dev>
-In-Reply-To: <210821@nixpkgs.nixlore.dev>
-References: <210821@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] gnome2: remove some packages
+Date: Sun, 15 Jan 2023 04:13:11 +0000
+Message-ID: <210822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210821/commits/2c7cc8989676c7eeb41c2b437931abe87fe70d97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210822
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/deadbeef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
-index 13e258c61a90..d86d8c6c1adb 100644
---- a/pkgs/applications/audio/deadbeef/default.nix
-+++ b/pkgs/applications/audio/deadbeef/default.nix
-@@ -40,7 +40,7 @@ assert gtk2Support || gtk3Support;
- let
-   inherit (lib) optionals;
- 
--  version = "1.9.3";
-+  version = "1.9.4";
- in clangStdenv.mkDerivation {
-   pname = "deadbeef";
-   inherit version;
-@@ -50,7 +50,7 @@ in clangStdenv.mkDerivation {
-     repo = "deadbeef";
-     fetchSubmodules = true;
-     rev = version;
--    sha256 = "sha256-Vt5JHrkNyxerqlShIBVbzZaunG0ZbHm5qf3fq9kMMXc=";
-+    sha256 = "sha256-ow+Aw/lp+oe9GhbOWM7XcX/tJjfAAu7KOUY1us7+f84=";
-   };
- 
-   buildInputs = [
+- https://github.com/NixOS/nixpkgs/issues/39976
+- https://github.com/NixOS/nixpkgs/issues/38506
+
+All packages removed here are removed in debian:
+
+| NixOS | Debian | Debian bug |
+|---|---|---|
+| gnome2.libgnomeprintui | libgnomeprintui | https://bugs.debian.org/708535 (fixed in May 2013) |
+| gnome2.libgnomeprint | libgnomeprint | https://bugs.debian.org/707199 (fixed in May 2013) |
+| gnome2.libgnomecups | libgnomecups | https://bugs.debian.org/707881 (fixed in May 2013) |
+| gnome2.libgtkhtml | libgtkhtml2 | https://bugs.debian.org/582531 (fixed in May 2010) |
+| gnome2.gtkhtml | gtkhtml3.14 | https://bugs.debian.org/797441 (fixed in Sep 2015) |
+| gnome2.gtkhtml4 | gtkhtml4.0 | https://bugs.debian.org/797429 (fixed in Sep 2015) |
+| gnome2.libgnomecanvasmm | libgnomecanvasmm2.6 | https://bugs.debian.org/895562 (fixed in Jan 2023) |
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/210822
+base-commit: 24b160324c498dabf0aa41d8dbf80a3231ae8c40
