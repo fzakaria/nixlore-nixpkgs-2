@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tagparser: 11.5.0 -> 11.5.1
-Date: Sun, 15 Jan 2023 18:16:27 +0000
-Message-ID: <210848.merged.1673806587@nixpkgs.nixlore.dev>
-In-Reply-To: <210848@nixpkgs.nixlore.dev>
-References: <210848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: track missed upstream Nix fix
+Date: Sun, 15 Jan 2023 18:17:08 +0000
+Message-ID: <210761.merged.1673806628@nixpkgs.nixlore.dev>
+In-Reply-To: <210761@nixpkgs.nixlore.dev>
+References: <210761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210848
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210761
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6975fd05e752945e8ccc43f7673848f6f02a205.
+Merged into master as d00a5dad2ac689913da6d3aa7c8df3b120e5cf9b.
