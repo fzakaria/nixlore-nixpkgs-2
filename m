@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-docs: Various small improvements
-Date: Sun, 15 Jan 2023 18:37:24 +0000
-Message-ID: <210922.c1383221109@nixpkgs.nixlore.dev>
-In-Reply-To: <210922@nixpkgs.nixlore.dev>
-References: <210922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] treewide: remove myself (ma27) as maintainer from a bunch of pkgs I don't use anymore
+Date: Sun, 15 Jan 2023 18:38:12 +0000
+Message-ID: <210964.c1383221275@nixpkgs.nixlore.dev>
+In-Reply-To: <210964@nixpkgs.nixlore.dev>
+References: <210964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210922#issuecomment-1383221109
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210964#issuecomment-1383221275
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Still feel a bit uncomfortable with haskell.nix, but maybe it's ok. Would be nice if the project was moved to the planned community space already… (As far as I've heard, haskell.nix is no longer a proper IOHK project.)
+why would you backport this change? please keep in mind: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes
+I am in favor of closing this MR.
