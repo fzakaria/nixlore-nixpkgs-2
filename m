@@ -1,52 +1,58 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hylafaxplus: fix build with libtiff 4.5
-Date: Sun, 15 Jan 2023 12:38:46 +0000
-Message-ID: <210901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hylafaxplus: patch source to fix build with libtiff 4.5
+Date: Sun, 15 Jan 2023 12:38:47 +0000
+Message-ID: <210901.patch.28b29084866b@nixpkgs.nixlore.dev>
+In-Reply-To: <210901@nixpkgs.nixlore.dev>
+References: <210901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210901/commits/28b29084866beafce153c07e81b8da998f980877
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+After libtiff's update to 4.5 in
 
-New libtiff 4.5 from https://github.com/NixOS/nixpkgs/commit/4d4af86db63955be68118f1507ce51e576b88016 breaks the current version of `hylafaxplus`.  The pull request at hand adds a patch that fixes the issue and will be included in the next release.
+https://github.com/NixOS/nixpkgs/commit/4d4af86db63955be68118f1507ce51e576b88016
 
-###### Things done
+hylafaxplus fails to build.
+This is caused by libtiff 4.5 removing many exported symbols.
+See this discussion for more details:
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+https://gitlab.com/libtiff/libtiff/-/issues/504
 
-More: tested with asterisk/iaxmodem
+The next hylafaxplus relese will contain updated code such that
+the missing code is simply added to the hylafaxplus codebase:
 
-- [x] send/receive normal fax from text file
-- [x] handling of busy/unresponsive/non-modem/flaky destination
+https://sourceforge.net/p/hylafax/HylaFAX+/2695/
 
-###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- hylafaxplus
-
+To get hylafaxplus up and working again,
+the commit at hand applies the corresponding patch.
+Since Sourceforge doesn't permit to download patches
+directly, we instead fetch the patch from Gentoo.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/210901
-base-commit: d06d765eeac716d8f1ca80f0935fd6fc951816ad
+ pkgs/servers/hylafaxplus/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/servers/hylafaxplus/default.nix b/pkgs/servers/hylafaxplus/default.nix
+index c1a8cdc26d8e..681c7ca7a817 100644
+--- a/pkgs/servers/hylafaxplus/default.nix
++++ b/pkgs/servers/hylafaxplus/default.nix
+@@ -72,6 +72,16 @@ stdenv.mkDerivation {
+   patches = [
+     # adjust configure check to work with libtiff > 4.1
+     ./libtiff-4.patch
++    # fix missing exports in libtiff 4.5+
++    # https://gitlab.com/libtiff/libtiff/-/issues/504
++    # can probably be dropped with next hylafaxplus release
++    (fetchurl {
++      name = "hylafaxplus-7.0.6-tiff-4.5.0.patch";
++      url = "https://dev.gentoo.org/~sam/distfiles/net-misc/hylafaxplus/hylafaxplus-7.0.6-tiff-4.5.0.patch.xz";
++      downloadToTemp = true;
++      postFetch = ''xz -d < $downloadedFile > $out'';
++      hash = "sha256-koZvvzlgZHcANVaYdewnuLARz2TTeyDZRjm0EYWzsmk=";
++    })
+   ];
+   # Note that `configure` (and maybe `faxsetup`) are looking
+   # for a couple of standard binaries in the `PATH` and
