@@ -1,15 +1,22 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: fix source url
-Date: Sun, 15 Jan 2023 16:35:52 +0000
-Message-ID: <210945.c1383195007@nixpkgs.nixlore.dev>
-In-Reply-To: <210945@nixpkgs.nixlore.dev>
-References: <210945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc.withPackages: install documentation to -with-packages output
+Date: Sun, 15 Jan 2023 16:35:53 +0000
+Message-ID: <210762.rc1070636547@nixpkgs.nixlore.dev>
+In-Reply-To: <210762.rc1070505283@nixpkgs.nixlore.dev>
+References: <210762@nixpkgs.nixlore.dev> <210762.rc1070505283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210945#issuecomment-1383195007
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210762#discussion_r1070636547
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should as well backport this to NixOS 22.11. What do you think?
+> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
+> @@ -4,6 +4,7 @@
+>  # platform that has NCG support
+>  , useLLVM ? false
+>  , withHoogle ? false
+> +, installDocumentation ? true
+
+Done.
