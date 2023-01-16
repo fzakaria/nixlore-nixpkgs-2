@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Mon, 16 Jan 2023 01:17:24 +0000
-Message-ID: <206907.rc1070737086@nixpkgs.nixlore.dev>
-In-Reply-To: <206907.patch.5fddee717e35@nixpkgs.nixlore.dev>
-References: <206907@nixpkgs.nixlore.dev> <206907.patch.5fddee717e35@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 02:38:02 +0000
+Message-ID: <206907.rc1070768536@nixpkgs.nixlore.dev>
+In-Reply-To: <206907.rc1070737086@nixpkgs.nixlore.dev>
+References: <206907@nixpkgs.nixlore.dev> <206907.rc1070737086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1070737086
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1070768536
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,7 +18,4 @@ Content-Transfer-Encoding: 8bit
 >          if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
 >          else if (stdenv.targetPlatform.isAarch64 && stdenv.isLinux) then 9
 
-```suggestion
-```
-
-~I think it should be good to go. If not, we can do #211007 instead.~
+Further testing reveals we're not ready for this unfortunately.
