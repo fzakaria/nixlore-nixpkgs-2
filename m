@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.schema-salad: 8.3.20221209165047 -> 8.3.20230109181936
-Date: Mon, 16 Jan 2023 02:36:32 +0000
-Message-ID: <211013.patch.c14ed822f148@nixpkgs.nixlore.dev>
-In-Reply-To: <211013@nixpkgs.nixlore.dev>
-References: <211013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qt: set QT_PLUGIN_PATH and QML2_IMPORT_PATH when enabled
+Date: Mon, 16 Jan 2023 02:37:42 +0000
+Message-ID: <211003.c1383386130@nixpkgs.nixlore.dev>
+In-Reply-To: <211003@nixpkgs.nixlore.dev>
+References: <211003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211013/commits/c14ed822f148d749772b882d898ff3f1e227c64c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211003#issuecomment-1383386130
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/schema-salad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
-index bfc37e7667e2..1b951f9403ca 100644
---- a/pkgs/development/python-modules/schema-salad/default.nix
-+++ b/pkgs/development/python-modules/schema-salad/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "schema-salad";
--  version = "8.3.20221209165047";
-+  version = "8.3.20230109181936";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2XzJpNfEJV64AAvOuqisDR0xgBySH9QROrMFHB4ybHw=";
-+    hash = "sha256-4PuPvnk92kITPzdGQr6fGvFlG7+zyjfjQdiGbWld5Fo=";
-   };
- 
-   nativeBuildInputs = [
+I'm happy to merge this, just update it to use `environment.profileRelativeSessionVariables` as in `nixos/modules/programs/environment.nix`
