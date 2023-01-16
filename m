@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Mon, 16 Jan 2023 03:25:39 +0000
-Message-ID: <206907.r1249496147@nixpkgs.nixlore.dev>
-In-Reply-To: <206907@nixpkgs.nixlore.dev>
-References: <206907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] gitlab: 15.6.1 -> 15.6.2
+Date: Mon, 16 Jan 2023 11:00:03 +0000
+Message-ID: <206822.closed.1673866803@nixpkgs.nixlore.dev>
+In-Reply-To: <206822@nixpkgs.nixlore.dev>
+References: <206822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#pullrequestreview-1249496147
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206822
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Closed without merging.
