@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Rasphino" <Rasphino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litemdview: init at 0.0.32
-Date: Mon, 16 Jan 2023 02:56:28 +0000
-Message-ID: <209770.rc1070779460@nixpkgs.nixlore.dev>
-In-Reply-To: <209770.patch.a6cb255f9194@nixpkgs.nixlore.dev>
-References: <209770@nixpkgs.nixlore.dev> <209770.patch.a6cb255f9194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promtail: add environmentFile option
+Date: Mon, 16 Jan 2023 02:56:32 +0000
+Message-ID: <210046.c1383399752@nixpkgs.nixlore.dev>
+In-Reply-To: <210046@nixpkgs.nixlore.dev>
+References: <210046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209770#discussion_r1070779460
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210046#issuecomment-1383399752
+X-GitHub-Login: Rasphino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/litemdview/default.nix b/pkgs/applications/graphics/litemdview/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    autoconf
-> +    automake
-> +    pkg-config
-> +    libtool
-> +  ];
-> +
-> +  preConfigure = "./bootstrap";
-
-What about trying autoreconfHook?
+@lheckemann @zhaofengli @mweinelt Would you mind having a look? Thanks!
