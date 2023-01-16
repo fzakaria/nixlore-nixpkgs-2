@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] signal-desktop: 6.0.1 -> 6.2.0
-Date: Mon, 16 Jan 2023 13:23:53 +0000
-Message-ID: <211089.c1384057966@nixpkgs.nixlore.dev>
-In-Reply-To: <211089@nixpkgs.nixlore.dev>
-References: <211089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toybox: fix Libsystem inconsistency properly
+Date: Mon, 16 Jan 2023 13:35:34 +0000
+Message-ID: <211074.merged.1673876134@nixpkgs.nixlore.dev>
+In-Reply-To: <211074@nixpkgs.nixlore.dev>
+References: <211074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211089#issuecomment-1384057966
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211074
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signal-desktop
+Merged into master as f1b0fbcaa3a3f6b1db7ff3972d975e0167697f80.
