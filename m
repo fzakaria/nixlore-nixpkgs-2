@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: option to enable speech synthesis
-Date: Mon, 16 Jan 2023 11:47:31 +0000
-Message-ID: <210453.c1383931624@nixpkgs.nixlore.dev>
-In-Reply-To: <210453@nixpkgs.nixlore.dev>
-References: <210453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: point out pitfalls with extraOptions
+Date: Mon, 16 Jan 2023 12:12:13 +0000
+Message-ID: <210208.merged.1673871133@nixpkgs.nixlore.dev>
+In-Reply-To: <210208@nixpkgs.nixlore.dev>
+References: <210208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210453#issuecomment-1383931624
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210208
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1709
+Merged into master as 4dbc2fe873f24222304a620764bcc2e7bb56f3ff.
