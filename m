@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] boot.initrd.secrets fixes
-Date: Mon, 16 Jan 2023 09:03:51 +0000
-Message-ID: <210812.r1249780767@nixpkgs.nixlore.dev>
-In-Reply-To: <210812@nixpkgs.nixlore.dev>
-References: <210812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toybox: unbreak on darwin
+Date: Mon, 16 Jan 2023 09:03:57 +0000
+Message-ID: <210894.c1383697455@nixpkgs.nixlore.dev>
+In-Reply-To: <210894@nixpkgs.nixlore.dev>
+References: <210894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210812#pullrequestreview-1249780767
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210894#issuecomment-1383697455
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+Sorry for the confusion but I forgot to push the fix adressing @wegank's comment yesterday. Not a big problem, I'll just make a follow-up PR.
