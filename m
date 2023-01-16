@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcmtk: enable tests
-Date: Mon, 16 Jan 2023 02:53:00 +0000
-Message-ID: <210261.merged.1673837580@nixpkgs.nixlore.dev>
-In-Reply-To: <210261@nixpkgs.nixlore.dev>
-References: <210261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 108.0.1-1 -> 108.0.2-1
+Date: Mon, 16 Jan 2023 08:15:49 +0000
+Message-ID: <210406.r1249715994@nixpkgs.nixlore.dev>
+In-Reply-To: <210406@nixpkgs.nixlore.dev>
+References: <210406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210406#pullrequestreview-1249715994
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d228de4ed28c680f80ceb5de7a5bb40fb897bcd.
+Approved.
+
+Renders webpage.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
