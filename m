@@ -1,47 +1,39 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-22.11] onedrive: 22.4.21 -> 22.4.23
-Date: Mon, 16 Jan 2023 09:17:33 +0000
-Message-ID: <211054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] onedrive: 2.4.21 -> 2.4.22
+Date: Mon, 16 Jan 2023 09:17:34 +0000
+Message-ID: <211054.patch.bac26fc6ab0a@nixpkgs.nixlore.dev>
+In-Reply-To: <211054@nixpkgs.nixlore.dev>
+References: <211054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211054/commits/bac26fc6ab0a3dfa4b0a9190ad150f204e1e6a39
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The onedrive version in 22.11 complains:
-```
-onedrive[2899]: WARNING: Your onedrive client version is obsolete and unsupported. Please upgrade your client version.
-```
-I've backported #204805 and  #209245.
-
-Will mark ready when I've done more testing.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 1218bada61121324257503524468e1036e7fc85b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211054
-base-commit: 837eda15c49c7b456c3e44b05994cd975b15d546
+ pkgs/applications/networking/sync/onedrive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/onedrive/default.nix b/pkgs/applications/networking/sync/onedrive/default.nix
+index 0945de2011b0..78d5fa91ff95 100644
+--- a/pkgs/applications/networking/sync/onedrive/default.nix
++++ b/pkgs/applications/networking/sync/onedrive/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "onedrive";
+-  version = "2.4.21";
++  version = "2.4.22";
+ 
+   src = fetchFromGitHub {
+     owner = "abraunegg";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-KZVRLXXaJYMqHzjxTfQaD0u7n3ACBEk3fLOmqwybNhM=";
++    hash = "sha256-/NhZHJEu2s+HlEUb1DqRdrpvrIWrDAtle07+oXMJCdI=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ldc installShellFiles pkg-config ];
