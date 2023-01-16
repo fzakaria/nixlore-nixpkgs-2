@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.7.12 -> 0.4.7.13
-Date: Mon, 16 Jan 2023 06:29:26 +0000
-Message-ID: <211036.patch.9ae901cc8064@nixpkgs.nixlore.dev>
-In-Reply-To: <211036@nixpkgs.nixlore.dev>
-References: <211036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorless: init at 109
+Date: Mon, 16 Jan 2023 06:33:55 +0000
+Message-ID: <210866.c1383556036@nixpkgs.nixlore.dev>
+In-Reply-To: <210866@nixpkgs.nixlore.dev>
+References: <210866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211036/commits/9ae901cc806462f8ccc97fe2d0e4a3da13bafeb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210866#issuecomment-1383556036
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index 3a50fdbc2b98..06e43158190b 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -30,11 +30,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.7.12";
-+  version = "0.4.7.13";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-O12WlxLEZ4Ub0CjzFDQ+8VqX6kVxkek/+pcxCwW545U=";
-+    sha256 = "sha256-IHkXLM4DRVbxEASOJgg86b6nUfMVSwrSgJdRgVsR6p0=";
-   };
- 
-   outputs = [ "out" "geoip" ];
+It's considered proper to add yourself to the maintainers list in a separate commit from adding the package. Otherwise, it looks good to me.
