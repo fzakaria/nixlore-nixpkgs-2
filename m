@@ -1,31 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Mon, 16 Jan 2023 22:04:08 +0000
-Message-ID: <209870.rc1071601344@nixpkgs.nixlore.dev>
-In-Reply-To: <209870.patch.7553d0fe2980@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev> <209870.patch.7553d0fe2980@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 22:10:07 +0000
+Message-ID: <209870.rc1071603382@nixpkgs.nixlore.dev>
+In-Reply-To: <209870.rc1071363902@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev> <209870.rc1071363902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1071601344
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1071603382
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-> @@ -64,18 +67,46 @@ in
+> diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+> @@ -96,8 +103,13 @@ stdenv.mkDerivation ({
 > [...]
-> +    # Earlier versions of `glibc` did not require `libgcc_s.so`.  These two
-> +    # functions are used very infrequently -- the most notable user is `libtcl`
-> +    # via `expect`.
-> +    #
-> +    # Why does `glibc` need `libgcc_s.so` in order to do this?
-> +    #
-> +    # Thread cancellation can be either deferred (the default) or asynchronous.
-> +    # Implementing asynchronous thread cancellation cooperation from the
+> -  outputs = [ "out" "man" "info" ] ++ lib.optional (!langJit) "lib";
+> -  setOutputFlags = false;
+> +  outputs = [ "out" "man" "info" ]
+> +            ++ lib.optional (!langJit) "lib"
+> +            ++ lib.optionals enableLibGccOutput [ "libgcc" ]
+> +            ++ lib.optionals enableExternalBootstrap [ "checksum" ]
+> +            # the plugins reference both $out and $lib, so we cannot put them in either
+> +            ++ lib.optionals (enableExternalBootstrap && enablePlugin) [ "plugin" ];
 
-```suggestion
-    # Implementing asynchronous thread cancellation requires cooperation from the
-```
-
-I think
+I think the `plugin` output can be merged into `$out`.  I'm testing that right now.
