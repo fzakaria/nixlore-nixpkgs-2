@@ -1,22 +1,26 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ruby_2_7 will go EOL 2023-03-31, change default to ruby_3_0 or ruby_3_1
-Date: Mon, 16 Jan 2023 19:19:09 +0000
-Message-ID: <211134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: set version to latest / elixir_1_14
+Date: Mon, 16 Jan 2023 19:23:37 +0000
+Message-ID: <211133.c1384466480@nixpkgs.nixlore.dev>
+In-Reply-To: <211133@nixpkgs.nixlore.dev>
+References: <211133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211134
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211133#issuecomment-1384466480
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-So we'll have an EOL `ruby` for a few months on 22.11, which isn't ideal, but we really shouldn't go into 23.05 like that.
+Result of `nixpkgs-review pr 211133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also, `ruby_2_7` does not support `openssl_3`, which is why I noticed this when looking into stuff for #210452
+  8 packages built:
 
-### Notify maintainers
-@vrthra @manveru @marsam
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/211134
+- akkoma
+- elixir
+- elixir_1_13
+- elixir_ls
+- mix2nix
+- plausible
+- pleroma
+- sonic-pi
