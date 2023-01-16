@@ -1,19 +1,21 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferium: 4.3.3 -> 4.3.4
-Date: Mon, 16 Jan 2023 19:57:32 +0000
-Message-ID: <211032.r1250621046@nixpkgs.nixlore.dev>
-In-Reply-To: <211032@nixpkgs.nixlore.dev>
-References: <211032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trilium-desktop: add darwin support
+Date: Mon, 16 Jan 2023 20:05:17 +0000
+Message-ID: <210772.c1384501331@nixpkgs.nixlore.dev>
+In-Reply-To: <210772@nixpkgs.nixlore.dev>
+References: <210772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211032#pullrequestreview-1250621046
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210772#issuecomment-1384501331
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Overall, the changes look good to me. I don't have a Mac to test the new package. I have a few suggestions:
+> 
+>     * you can add yourself as a maintainer (given that you did a few updates and are adding darwing support now)
+> 
+>     * `meta` information is now duplicated, it would be nice to combine these somehow
 
-Tested locally on a set of local files. All works correctly.
-
-Reviewed-by: soupglasses <soupglasses@users.noreply.github.com>
+@FliegendeWurst , sounds good. I've done the requested changes and added myself as maintainer.
