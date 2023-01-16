@@ -1,37 +1,19 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetrio-plus: 0.23.13 -> 0.25.2
-Date: Mon, 16 Jan 2023 01:01:40 +0000
-Message-ID: <211006.patch.562403785508@nixpkgs.nixlore.dev>
-In-Reply-To: <211006@nixpkgs.nixlore.dev>
-References: <211006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updated discord Packages (stable)
+Date: Mon, 16 Jan 2023 01:09:27 +0000
+Message-ID: <210999.c1383320251@nixpkgs.nixlore.dev>
+In-Reply-To: <210999@nixpkgs.nixlore.dev>
+References: <210999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211006/commits/562403785508b89897f6de1738b5be1c8c2c6a1f
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210999#issuecomment-1383320251
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tetrio-desktop/tetrio-plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It looks like the main part of this PR is good. I verified that it builds and runs on x86_64-linux. I ran `nixpkgs-review` and it good. It doesn't look like there are any tests, so we should be good there.
 
-diff --git a/pkgs/games/tetrio-desktop/tetrio-plus.nix b/pkgs/games/tetrio-desktop/tetrio-plus.nix
-index e8daf4d0fbe9..04e2f4673a5c 100644
---- a/pkgs/games/tetrio-desktop/tetrio-plus.nix
-+++ b/pkgs/games/tetrio-desktop/tetrio-plus.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tetrio-plus";
--  version = "0.23.13";
-+  version = "0.25.2";
- 
-   src = fetchzip {
--    url = "https://gitlab.com/UniQMG/tetrio-plus/uploads/a9647feffc484304ee49c4d3fd4ce718/tetrio-plus_0.23.13_app.asar.zip";
--    sha256 = "sha256-NSOVZjm4hDXH3f0gFG8ijLmdUTyMRFYGhxpwysoYIVg=";
-+    url = "https://gitlab.com/UniQMG/tetrio-plus/uploads/5c720489d2bcd35629b4f8a1f36d28b1/tetrio-plus_0.25.2_app.asar.zip";
-+    sha256 = "sha256-8Xc2wftRYIMZ2ee67IJEIGGrAAS02CL0XzDqQ/luYVE=";
-   };
- 
-   installPhase = ''
+Can you please change the commit message to match the guide in contributing? In this case, I think "discord-canary: 0.0.145 ->  0.0.146" would work.
+
+In your current PR title, you mention "(stable)", but it doesn't look like you made any changes to the stable version of discord, is this correct? I just want to check that some part of the commit is not missing.
