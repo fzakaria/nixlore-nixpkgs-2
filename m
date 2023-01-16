@@ -1,18 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "suominen" <suominen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.mapAttrs': fix example
-Date: Mon, 16 Jan 2023 08:53:15 +0000
-Message-ID: <210995.c1383685102@nixpkgs.nixlore.dev>
-In-Reply-To: <210995@nixpkgs.nixlore.dev>
-References: <210995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorless: init at 109
+Date: Mon, 16 Jan 2023 08:57:54 +0000
+Message-ID: <210866.rc1070979214@nixpkgs.nixlore.dev>
+In-Reply-To: <210866.rc1070940750@nixpkgs.nixlore.dev>
+References: <210866@nixpkgs.nixlore.dev> <210866.rc1070940750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210995#issuecomment-1383685102
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210866#discussion_r1070979214
+X-GitHub-Login: suominen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nameValuePair is how this function (and related ones) are used all across nixpkgs. erasing that from the example may actually increase confusion because this very common pattern is no longer reflected in documentation.
+> diff --git a/pkgs/tools/misc/colorless/default.nix b/pkgs/tools/misc/colorless/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    "TOOLPATH=${coreutils}/bin:${gnused}/bin:${less}/bin"
+> +    "PREFIX=${placeholder "out"}"
+> +    "SHELL=${dash}/bin/dash"
+> +  ];
+> +
+> +  preInstall = ''
+> +    mkdir -p $out/bin $out/share/man/man1
+> +  '';
 
-Thank you, that's good point.
-What about leaving function description as is and just use updated example ?
+With modern packaging systems that's probably the best practice. I can make that change in the next version of `colorless` and across other tools I maintain.
+
+On legacy systems `/usr/local/bin` and `/usr/local/man/man1` had many different practices in the past: most notably the question of having writability by the `staff` group or not. I felt that it was better to error out during `make install` than create them with the "wrong" permissions.
