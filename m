@@ -1,39 +1,21 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] aws-c-s3: 0.2.1 -> 0.2.2
-Date: Mon, 16 Jan 2023 01:30:58 +0000
-Message-ID: <211008.patch.4e59c6c991fb@nixpkgs.nixlore.dev>
-In-Reply-To: <211008@nixpkgs.nixlore.dev>
-References: <211008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qt: set QT_PLUGIN_PATH and QML2_IMPORT_PATH when enabled
+Date: Mon, 16 Jan 2023 01:32:58 +0000
+Message-ID: <211003.c1383335447@nixpkgs.nixlore.dev>
+In-Reply-To: <211003@nixpkgs.nixlore.dev>
+References: <211003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211008/commits/4e59c6c991fbe5410a0fdced0a58ab8aeebd071b
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211003#issuecomment-1383335447
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-s3/compare/v0.2.1...v0.2.2
----
- pkgs/development/libraries/aws-c-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The path should actually be added to `environment.profileRelativeSessionVariables`, so that plugins installed in user profiles also works. But I was reluctant to do this as it introduces much impurities to nixos. Hope someone could come up with a better idea.
 
-diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
-index ccb0b9b35cfe..cb77bade69aa 100644
---- a/pkgs/development/libraries/aws-c-s3/default.nix
-+++ b/pkgs/development/libraries/aws-c-s3/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-s3";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-s3";
-     rev = "v${version}";
--    sha256 = "sha256-PT6ivk6WsM27jaULJ5CBAojaO7rGxzs/cxv7aRf2nn8=";
-+    sha256 = "sha256-hPb9KTq/+OrUlE5EtmE6PYvtxsEmBb8K9ab7CAaELNo=";
-   };
- 
-   nativeBuildInputs = [
+Yeah I originally had written this to set the values directly from the packages to `"${drv}/${qt.qtbase.qtPluginPath}"` to `QT_PLUGIN_PATH`, but many other NixOS modules seemed to set stuff like that var to `/run/current-system/sw`. And setting it like this would make it work better for config switches without having to relog/reboot so I changed it to this before opening the PR
+
+Also qt5 was already pulling from `PATH` impurely to search `/run/current-system/sw` (and that seems to have been the only reason qt5 styles were ever applied to begin with)
+
+Those issues aside, I do not feel strongly if you or anyone else has a better idea to implement this or would prefer something else
