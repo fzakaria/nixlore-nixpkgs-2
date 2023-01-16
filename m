@@ -1,27 +1,17 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "phossil" <phossil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pwndbg: 2022.08.30 -> 2022.12.19
-Date: Mon, 16 Jan 2023 00:32:47 +0000
-Message-ID: <207110.rc1070724607@nixpkgs.nixlore.dev>
-In-Reply-To: <207110.rc1070709300@nixpkgs.nixlore.dev>
-References: <207110@nixpkgs.nixlore.dev> <207110.rc1070709300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mir: init at 2.11.0
+Date: Mon, 16 Jan 2023 02:48:15 +0000
+Message-ID: <207534.c1383394248@nixpkgs.nixlore.dev>
+In-Reply-To: <207534@nixpkgs.nixlore.dev>
+References: <207534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207110#discussion_r1070724607
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207534#issuecomment-1383394248
+X-GitHub-Login: phossil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/pwndbg/default.nix b/pkgs/development/tools/misc/pwndbg/default.nix
-> @@ -8,38 +8,45 @@
-> [...]
-> +    unicorn
-> +    rpyc
->    ];
-> +  binPath = lib.makeBinPath ([
-> +    python3.pkgs.pwntools   # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/wrappers/checksec.py#L8
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    python3.pkgs.ropper     # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/commands/ropper.py#L30
-> +    python3.pkgs.ROPGadget  # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/commands/rop.py#L32
+Mir provides a wayland session file that can be added with `passthru.providedSessions = [ "mir-shell" ];`.
 
-👍 didn't know
+![20230115_212127](https://user-images.githubusercontent.com/38191182/212588019-c74f7b8c-5200-49f1-aa10-fcd096265d82.jpg)
