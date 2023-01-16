@@ -1,41 +1,48 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.29.2 -> 1.29.3
-Date: Mon, 16 Jan 2023 09:45:39 +0000
-Message-ID: <211059.patch.53a40eeab1f5@nixpkgs.nixlore.dev>
-In-Reply-To: <211059@nixpkgs.nixlore.dev>
-References: <211059@nixpkgs.nixlore.dev>
+Subject: grafana: assertions leak into provisioned datasources
+Date: Mon, 16 Jan 2023 09:51:49 +0000
+Message-ID: <211060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211059/commits/53a40eeab1f5121f9f725a0119bb1fc960a3d824
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211060
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Assertions leak into provisioned datasources (`datasource.yaml`):
+```
+apiVersion: 1
+datasources:
+- access: proxy
+  assertions:
+  - assertion: true
+    message: 'The option definition `basicAuthPassword'' in  no longer has any effect;
+      please remove it.
+[...]
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+nix-instantiate --eval --strict '<nixpkgs/nixos/tests/grafana/provision/default.nix>' -A nodes.provisionNix.services.grafana.provision.datasources.settings.datasources
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index bc3dd24d830f..659af1aec62e 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.29.2";
-+  version = "1.29.3";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZWM8VZifgVvCpjdOXKLHpN8jgFFqi5S9BklV5R2M9BU=";
-+    sha256 = "sha256-CH0uri8mnpcojuE8Pil/gsvEfDu/txjCevvGjqhiK1k=";
-   };
--  cargoSha256 = "sha256-qlNCbLeDoZ+oweEKIZf66Tq+62mKodliXHp9QtC+b58=";
-+  cargoSha256 = "sha256-I7MIcZeMQzgplza8YAqmuWaX4Gw3ZoDXHyzq/5opO4M=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+[ { access = "proxy"; assertions = [ { assertion = true; message = "The option definition `basicAuthPassword' in  no longer has any effect; please remove it.\n`services.grafana.provision.datasources.settings.datasources.<name>.basicAuthPassword` has been removed\nin Grafana 9. Use `secureJsonData` instead.\n\n"; } { assertion = true; message = "The option definition `password' in  no longer has any effect; please remove it.\n`services.grafana.provision.datasources.settings.datasources.<name>.password` has been removed\nin Grafana 9. Use `secureJsonData` instead.\n\n"; } ]; editable = false; name = "Test Datasource"; secureJsonData = null; type = "testdata"; uid = "test_datasource"; url = "localhost"; } ]
+```
+### Expected behavior
+No assertions in the final config (nor, especially, in the final rendered yaml)
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+This can lead to impure nixos systems since the source of the module location could depend on the user build the system (that is in fact how we noticed it)
+
+### Notify maintainers
+Trying my luck with @KFearsoff :sweat_smile:
+
+### Metadata
+Checked on nixos-unstable befc8390 and also recent 22.11
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211060
