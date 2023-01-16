@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] dot-http: remove at 0.2.0
-Date: Mon, 16 Jan 2023 21:16:12 +0000
-Message-ID: <211146.c1384558996@nixpkgs.nixlore.dev>
-In-Reply-To: <211146@nixpkgs.nixlore.dev>
-References: <211146@nixpkgs.nixlore.dev>
+Subject: Re: docker run --add-host=NAME:host-gateway does not work
+Date: Mon, 16 Jan 2023 21:24:38 +0000
+Message-ID: <211124.c1384567274@nixpkgs.nixlore.dev>
+In-Reply-To: <211124@nixpkgs.nixlore.dev>
+References: <211124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211146#issuecomment-1384558996
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211124#issuecomment-1384567274
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we backport removals, normally
+I have it working on Ubuntu, macOS, etc. That's what I thought it may be something NixOS specific, but I can't put my finger on it just yet.
