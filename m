@@ -1,158 +1,43 @@
-From: "Christopher Schnick" <crschnick@xpipe.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpipe: 24.13 -> 25.0
-Date: Sun, 13 Dec 2026 04:48:58 +0000
-Message-ID: <601676.patch.0f2ac771d0e5@nixpkgs.nixlore.dev>
-In-Reply-To: <601676@nixpkgs.nixlore.dev>
-References: <601676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tlsx: 1.0.3 -> 1.0.4
+Date: Mon, 16 Jan 2023 09:20:11 +0000
+Message-ID: <211056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601676/commits/0f2ac771d0e5e00ec214d3b4c52271ea1e72cdd2
-X-GitHub-Login: crschnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xp/xpipe/package.nix | 63 ++++++++++++++++++-------------
- 1 file changed, 36 insertions(+), 27 deletions(-)
+Diff: https://github.com/projectdiscovery/tlsx/compare/v1.0.3...v1.0.4
 
-diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
-index b54fe24572bc..bfd7df562564 100644
---- a/pkgs/by-name/xp/xpipe/package.nix
-+++ b/pkgs/by-name/xp/xpipe/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenvNoCC,
-   lib,
--  fetchzip,
-+  fetchurl,
-   makeDesktopItem,
-   autoPatchelfHook,
-   zlib,
-@@ -23,7 +23,8 @@
-   libxtst,
-   libxxf86vm,
-   util-linux,
--  socat,
-+  xdg-utils,
-+  hicolor-icon-theme,
- }:
- 
- let
-@@ -39,18 +40,29 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-u/gNQEI+lmpKVsyVW/0ZYyvJPs+pmWF4DjohwTl/FdY=";
-+      x86_64-linux = "sha256-zBBIp9o1jZWVtr/rboNXwqV6+cvt2kSNvukSmJF96yI=";
-     }
-     .${system} or throwSystem;
- 
-   displayname = "XPipe";
- 
-+  extraPath = lib.makeBinPath [
-+    util-linux
-+    xdg-utils
-+  ];
-+
-+  libraryPath = lib.makeLibraryPath [
-+    fontconfig
-+    gtk3
-+    udev
-+  ];
-+
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "xpipe";
--  version = "24.13";
-+  version = "25.0";
- 
--  src = fetchzip {
-+  src = fetchurl {
-     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
-     inherit hash;
-   };
-@@ -60,6 +72,9 @@ stdenvNoCC.mkDerivation rec {
-     makeShellWrapper
-   ];
- 
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-   # Ignore libavformat dependencies as we don't need them
-   autoPatchelfIgnoreMissingDeps = true;
- 
-@@ -71,7 +86,6 @@ stdenvNoCC.mkDerivation rec {
-     gtk3
-     alsa-lib
-     libx11
--    libx11
-     libxext
-     libxdamage
-     libxfixes
-@@ -83,7 +97,8 @@ stdenvNoCC.mkDerivation rec {
-     libxtst
-     libxxf86vm
-     util-linux
--    socat
-+    xdg-utils
-+    hicolor-icon-theme
-   ];
- 
-   desktopItem = makeDesktopItem {
-@@ -94,6 +109,12 @@ stdenvNoCC.mkDerivation rec {
-     genericName = "Shell connection hub";
-     icon = "/opt/${pname}/logo.png";
-     name = displayname;
-+    mimeTypes = [
-+      "x-scheme-handler/xpipe"
-+      "x-scheme-handler/ssh"
-+      "x-scheme-handler/sftp"
-+      "x-scheme-handler/s3"
-+    ];
-   };
- 
-   installPhase = ''
-@@ -109,34 +130,22 @@ stdenvNoCC.mkDerivation rec {
-     mkdir -p "$out/share/applications"
-     cp -r "${desktopItem}/share/applications/" "$out/share/"
- 
--    substituteInPlace "$out/share/applications/${displayname}.desktop" --replace "Exec=" "Exec=$out"
--    substituteInPlace "$out/share/applications/${displayname}.desktop" --replace "Icon=" "Icon=$out"
-+    substituteInPlace "$out/share/applications/${displayname}.desktop" --replace-fail "Exec=" "Exec=$out"
-+    substituteInPlace "$out/share/applications/${displayname}.desktop" --replace-fail "Icon=" "Icon=$out"
- 
-     mv "$out/opt/$pkg/bin/xpiped" "$out/opt/$pkg/bin/xpiped_raw"
-     mv "$out/opt/$pkg/lib/app/xpiped.cfg" "$out/opt/$pkg/lib/app/xpiped_raw.cfg"
-     mv "$out/opt/$pkg/scripts/xpiped_debug.sh" "$out/opt/$pkg/scripts/xpiped_debug_raw.sh"
- 
-     makeShellWrapper "$out/opt/$pkg/bin/xpiped_raw" "$out/opt/$pkg/bin/xpiped" \
--      --prefix LD_LIBRARY_PATH : "${
--        lib.makeLibraryPath [
--          fontconfig
--          gtk3
--          udev
--          util-linux
--          socat
--        ]
--      }"
-+      --prefix LD_LIBRARY_PATH : "${libraryPath}" \
-+      --prefix PATH : "${extraPath}" \
-+      --set XPIPE_EXTRA_PATH "${extraPath}"
- 
-     makeShellWrapper "$out/opt/$pkg/scripts/xpiped_debug_raw.sh" "$out/opt/$pkg/scripts/xpiped_debug.sh" \
--      --prefix LD_LIBRARY_PATH : "${
--        lib.makeLibraryPath [
--          fontconfig
--          gtk3
--          udev
--          util-linux
--          socat
--        ]
--      }"
-+      --prefix LD_LIBRARY_PATH : "${libraryPath}" \
-+      --prefix PATH : "${extraPath}" \
-+      --set XPIPE_EXTRA_PATH "${extraPath}"
- 
-     runHook postInstall
-   '';
+Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v1.0.4
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211056
+base-commit: 2f1948af9c984ebb82dfd618e67dc949755823e2
