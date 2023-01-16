@@ -1,17 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty: unbreak on `x86_64-darwin` and fix build failure on all systems due to Bash update in `nixpkgs`
-Date: Mon, 16 Jan 2023 23:46:23 +0000
-Message-ID: <211135.c1384676521@nixpkgs.nixlore.dev>
-In-Reply-To: <211135@nixpkgs.nixlore.dev>
-References: <211135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: pass EFI variable flags during update too
+Date: Mon, 16 Jan 2023 23:48:47 +0000
+Message-ID: <211151.c1384677400@nixpkgs.nixlore.dev>
+In-Reply-To: <211151@nixpkgs.nixlore.dev>
+References: <211151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211135#issuecomment-1384676521
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211151#issuecomment-1384677400
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devusb, thanks!
+> I don't see how the test failure could be related to my change?
 
-I'll try patching in the commit that should fix the issue.
+Yeah, I don't either, since the update test's configuration just passes the same flags to `bootctl update` as it always would...
