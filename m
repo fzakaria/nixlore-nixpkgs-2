@@ -1,25 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL_gfx: propagate SDL to -dev outputs
-Date: Mon, 16 Jan 2023 23:33:18 +0000
-Message-ID: <211150.rc1071629536@nixpkgs.nixlore.dev>
-In-Reply-To: <211150.patch.5b93a22d90d6@nixpkgs.nixlore.dev>
-References: <211150@nixpkgs.nixlore.dev> <211150.patch.5b93a22d90d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: unbreak on `x86_64-darwin` and fix build failure on all systems due to Bash update in `nixpkgs`
+Date: Mon, 16 Jan 2023 23:35:51 +0000
+Message-ID: <211135.c1384672690@nixpkgs.nixlore.dev>
+In-Reply-To: <211135@nixpkgs.nixlore.dev>
+References: <211135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211150#discussion_r1071629536
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211135#issuecomment-1384672690
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/SDL_gfx/default.nix b/pkgs/development/libraries/SDL_gfx/default.nix
-> @@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
->      sha256 = "0ijljhs0v99dj6y27hc10z6qchyp8gdp4199y6jzngy6dzxlzsvw";
->    };
->  
-> +  propagatedBuildInputs = [ SDL ];
-
-```suggestion
-  # SDL_gfx.pc refers to sdl.pc and some SDL_gfx headers import SDL.h
-  propagatedBuildInputs = [ SDL ];
-```
+@malob think it's this issue -- looks like bash in master just got bumped to 5.2 https://github.com/kovidgoyal/kitty/issues/5629
