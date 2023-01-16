@@ -1,66 +1,27 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottles: 2022.12.14.1 -> 50.2
-Date: Mon, 16 Jan 2023 15:07:54 +0000
-Message-ID: <211101.patch.ece21d5730d5@nixpkgs.nixlore.dev>
-In-Reply-To: <211101@nixpkgs.nixlore.dev>
-References: <211101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-engines: add missing dependency
+Date: Mon, 16 Jan 2023 15:20:09 +0000
+Message-ID: <211099.rc1071358074@nixpkgs.nixlore.dev>
+In-Reply-To: <211099.patch.245fd10cbe63@nixpkgs.nixlore.dev>
+References: <211099@nixpkgs.nixlore.dev> <211099.patch.245fd10cbe63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211101/commits/ece21d5730d56ff1cdaf0f6926945ef30516b8ee
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211099#discussion_r1071358074
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/bottles/default.nix | 5 +++--
- pkgs/applications/misc/bottles/fhsenv.nix  | 6 ++----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+> @@ -27,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "sha256-CQFTO43/b0ymYtnAtvySrp8cOF7rRdzY8mvcYTiiUp0=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config git cargo ];
 
-diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
-index e39612f9ee1c..7fcd3e37481f 100644
---- a/pkgs/applications/misc/bottles/default.nix
-+++ b/pkgs/applications/misc/bottles/default.nix
-@@ -26,15 +26,16 @@
- , vkbasalt-cli
- , vmtouch
- }:
-+
- python3Packages.buildPythonApplication rec {
-   pname = "bottles-unwrapped";
--  version = "2022.12.14.1";
-+  version = "50.2";
- 
-   src = fetchFromGitHub {
-     owner = "bottlesdevs";
-     repo = "bottles";
-     rev = version;
--    sha256 = "sha256-hoWyXCP7/0m8akUGBJyuF2yQcRKR8C7MDBLUdPdtBgE=";
-+    sha256 = "sha256-+r/r3vExnvYQIicKAEmwZ+eRSep6kWte5k7gu9jC67w=";
-   };
- 
-   patches = [ ./vulkan_icd.patch ];
-diff --git a/pkgs/applications/misc/bottles/fhsenv.nix b/pkgs/applications/misc/bottles/fhsenv.nix
-index 43923c99eae3..34036894d6e6 100644
---- a/pkgs/applications/misc/bottles/fhsenv.nix
-+++ b/pkgs/applications/misc/bottles/fhsenv.nix
-@@ -52,6 +52,7 @@ let fhsEnv = {
-       gst_all_1.gst-plugins-good
-       gst_all_1.gst-plugins-ugly
-       gst_all_1.gst-plugins-bad
-+      gst_all_1.gst-libav
-       libgphoto2
-       libjpeg_turbo
-       libkrb5
-@@ -91,10 +92,7 @@ let fhsEnv = {
-     ++ extraLibraries pkgs;
- 
-   profile = ''
--    # Remove if merged https://github.com/bottlesdevs/Bottles/pull/2415
--    export BOTTLES_USE_SYSTEM_GSTREAMER=1
--    # Dirty hack, may be related with https://github.com/NixOS/nixpkgs/issues/148007
--    export GST_PLUGIN_PATH=${ lib.makeSearchPath "lib/gstreamer-1.0" (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-ugly gst-plugins-bad ]) }
-+    export GST_PLUGIN_PATH=/usr/lib32/gstreamer-1.0:/usr/lib64/gstreamer-1.0
-   '';
- };
- in
+Cargo is already in nativeBuildInputs since this is a Rust package :)
+
+```suggestion
+  nativeBuildInputs = [ pkg-config git ];
+```
