@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.prefixed: 0.5.0 -> 0.6.0
-Date: Mon, 16 Jan 2023 19:37:35 +0000
-Message-ID: <211102.merged.1673897855@nixpkgs.nixlore.dev>
-In-Reply-To: <211102@nixpkgs.nixlore.dev>
-References: <211102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: extend buffer overflow check coverage (`-D_FORTIFY_SOURCE=3`)
+Date: Mon, 16 Jan 2023 19:39:48 +0000
+Message-ID: <211122.c1384477623@nixpkgs.nixlore.dev>
+In-Reply-To: <211122@nixpkgs.nixlore.dev>
+References: <211122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211102
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211122#issuecomment-1384477623
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee29a773d16a6bb908c8c833dc6ceaecb403faf0.
+glibc will issue a warning through `<features.h>` if compiling with GCC < 12 or Clang < 9. This might break packages relying on non‐specific `-Werror`.
