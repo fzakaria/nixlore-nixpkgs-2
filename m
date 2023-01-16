@@ -1,22 +1,26 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wordpress: add settings option
-Date: Mon, 16 Jan 2023 12:22:17 +0000
-Message-ID: <210701.c1383976340@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 12:27:11 +0000
+Message-ID: <210701.c1383982021@nixpkgs.nixlore.dev>
 In-Reply-To: <210701@nixpkgs.nixlore.dev>
 References: <210701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210701#issuecomment-1383976340
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210701#issuecomment-1383982021
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay than I'll add these two lines again, that makes sense :)
+> Which translates to 1 or 0 too and works for me as well :)
 
-I changed
+From my quick testing toString will provide an empty string for `toString false`:
+
 ```
--    else if isBool v then toString (if v then 1 else 0)
-+    else if isBool v then toString v
+➜  ~ nix eval --expr "toString false"
+""
+➜  ~ nix eval --expr "toString true" 
+"1"
 ```
-Which translates to 1 or 0 too and works for me as well :)
+
+But I think `lib.boolToString` could also work since `true` and `false` are valid in the PHP context (_cough_ python _cough_)
