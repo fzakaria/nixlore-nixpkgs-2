@@ -1,37 +1,17 @@
-From: "haroldcarr" <haroldcarr@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_`ormolu-0.5.0.1`_broken_=E2=80=A6?=
-Date: Mon, 16 Jan 2023 17:04:28 +0000
-Message-ID: <209397.c1384333616@nixpkgs.nixlore.dev>
-In-Reply-To: <209397@nixpkgs.nixlore.dev>
-References: <209397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest86plus: 6.00 -> 6.01
+Date: Mon, 16 Jan 2023 18:12:40 +0000
+Message-ID: <209523.r1250540545@nixpkgs.nixlore.dev>
+In-Reply-To: <209523@nixpkgs.nixlore.dev>
+References: <209523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209397#issuecomment-1384333616
-X-GitHub-Login: haroldcarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209523#pullrequestreview-1250540545
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last night I helped a friend get setup using GHC via [devenv.sh](https://devenv.sh/).
-We used this `devenv.nix` file (that works for me):
-```
-{ pkgs, ... }:
+Approved.
 
-{
-  packages = [ pkgs.ghc
-               pkgs.git
-               pkgs.haskell-language-server
-               pkgs.hlint
-               pkgs.stylish-haskell
-             ];
-
-  languages.haskell.enable = true;
-  languages.nix.enable     = true;
-}
-```
-We got the "ormolu cycle".  Ugh.
-
-In our case, the workaround was for me to have him delete his `devenv.lock` file and replace it with mine (which points to older stuff).
-
-But this means anyone trying GHC via devenv is going to hit this.
-Not a good first look.
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
