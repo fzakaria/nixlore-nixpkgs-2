@@ -1,27 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Mon, 16 Jan 2023 10:36:14 +0000
-Message-ID: <210685.rc1071082203@nixpkgs.nixlore.dev>
-In-Reply-To: <210685.rc1070256033@nixpkgs.nixlore.dev>
-References: <210685@nixpkgs.nixlore.dev> <210685.rc1070256033@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 10:45:22 +0000
+Message-ID: <210685.c1383848585@nixpkgs.nixlore.dev>
+In-Reply-To: <210685@nixpkgs.nixlore.dev>
+References: <210685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1071082203
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#issuecomment-1383848585
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14743,15 +14743,20 @@ with pkgs;
-> [...]
->  
-> -  julia_16-bin = callPackage ../development/compilers/julia/1.6-bin.nix { };
-> -  julia_18-bin = callPackage ../development/compilers/julia/1.8-bin.nix { };
-> +  julia_16-bin =  let julia_16-bin' = callPackage ../development/compilers/julia/1.6-bin.nix { };
-> +                  in callPackage ../development/compilers/julia/with-packages.nix { julia = julia_16-bin'; };
-> +
-> +  julia_18-bin = let julia_18-bin' = callPackage ../development/compilers/julia/1.8-bin.nix { };
-> +                 in callPackage ../development/compilers/julia/with-packages.nix { julia = julia_18-bin'; };
+Hey, thanks for another try! It seems like `julia2nix -f -o env.nix -- "IJulia"` is broken however piping to the file still works (i.e. I think "-o" is broken).
 
-passthru the original julia via the wrapper is also fine, I don't have strong opinion on this.
+Additionally what is the intended way to loag a custom env
+```julia
+julia-bin.withPackages
+  (ps: [ ps.Plots ] ++ (map fixpkgs
+         (import ./env.nix {juliaPkgs = ps; inherit fetchurl; })))
+```
+does not seem to work as dependencies only in the env seem to be unavailable.
