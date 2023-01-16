@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Mon, 16 Jan 2023 10:16:49 +0000
-Message-ID: <210685.rc1071061941@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 10:19:06 +0000
+Message-ID: <210685.rc1071064531@nixpkgs.nixlore.dev>
 In-Reply-To: <210685.rc1070256033@nixpkgs.nixlore.dev>
 References: <210685@nixpkgs.nixlore.dev> <210685.rc1070256033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1071061941
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1071064531
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  julia_18-bin = let julia_18-bin' = callPackage ../development/compilers/julia/1.8-bin.nix { };
 > +                 in callPackage ../development/compilers/julia/with-packages.nix { julia = julia_18-bin'; };
 
-```
-  wrapJulia = callPackage ../development/compilers/julia/wrapper.nix { };
-  julia_18-bin-unwrapped = callPackage ../development/compilers/julia/1.8-bin.nix { };
-  julia_18-bin = wrapJulia julia_18-bin-unwrapped;
-```
-maybe
+But you expose to users `wrapJulia` which shouldn't.
