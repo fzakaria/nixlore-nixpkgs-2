@@ -1,42 +1,81 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xneur: build with enchant2, enchant1: remove
-Date: Mon, 16 Jan 2023 12:50:01 +0000
-Message-ID: <211086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xneur: format with nixpkgs-fmt
+Date: Mon, 16 Jan 2023 12:50:02 +0000
+Message-ID: <211086.patch.564c0bebded5@nixpkgs.nixlore.dev>
+In-Reply-To: <211086@nixpkgs.nixlore.dev>
+References: <211086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211086/commits/564c0bebded5e073511b7feeb9c8c66612387319
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-No new release in https://github.com/AndrewCrewKuznetsov/xneur-devel/tree/master/dists
-
-- Closes #38506 - enchant1 is removed in debian two years ago: https://tracker.debian.org/pkg/enchant
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211086
-base-commit: 30b788eb979764e0bc9ffdb9440d7df37731f8b4
+ pkgs/applications/misc/xneur/default.nix | 43 +++++++++++++++++++-----
+ 1 file changed, 34 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/misc/xneur/default.nix b/pkgs/applications/misc/xneur/default.nix
+index 2d8af0465a77..2f02231536df 100644
+--- a/pkgs/applications/misc/xneur/default.nix
++++ b/pkgs/applications/misc/xneur/default.nix
+@@ -1,9 +1,23 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, intltool, xorg, pcre, gst_all_1, glib
+-, xosd, libnotify, enchant, wrapGAppsHook, gdk-pixbuf }:
++{ stdenv
++, lib
++, fetchurl
++, fetchpatch
++, intltool
++, pkg-config
++, wrapGAppsHook
++, enchant
++, gdk-pixbuf
++, glib
++, gst_all_1
++, libnotify
++, pcre
++, xorg
++, xosd
++}:
+ 
+ stdenv.mkDerivation {
+-   pname = "xneur";
+-   version = "0.20.0";
++  pname = "xneur";
++  version = "0.20.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/AndrewCrewKuznetsov/xneur-devel/raw/f66723feb272c68f7c22a8bf0dbcafa5e3a8a5ee/dists/0.20.0/xneur_0.20.0.orig.tar.gz";
+@@ -11,14 +25,25 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [
+-    pkg-config intltool wrapGAppsHook
++    intltool
++    pkg-config
++    wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+-    xorg.libX11 xorg.libXtst pcre gst_all_1.gstreamer glib
+-    xosd xorg.libXext xorg.libXi libnotify
+-    enchant gdk-pixbuf
+-    gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
++    enchant
++    gdk-pixbuf
++    glib
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gstreamer
++    libnotify
++    pcre
++    xorg.libX11
++    xorg.libXext
++    xorg.libXi
++    xorg.libXtst
++    xosd
+   ];
+ 
+   patches = [
