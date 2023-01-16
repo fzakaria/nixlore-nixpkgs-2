@@ -1,13 +1,13 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] rocm-related: implement more derivations
-Date: Mon, 16 Jan 2023 13:06:37 +0000
-Message-ID: <206995.rc1071223757@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 18:52:17 +0000
+Message-ID: <206995.rc1071515594@nixpkgs.nixlore.dev>
 In-Reply-To: <206995.rc1071210726@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev> <206995.rc1071210726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995#discussion_r1071223757
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995#discussion_r1071515594
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rocmSupport = false;
 > +  };
 
-If I'm not mistaken, isn't this more for hydra?
+No strong opinion. It would be nice if it would be cached, but we depend on unfree bits here, no?
