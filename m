@@ -1,17 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami-*: 20221031.1308.130cc26 -> 20221220.0956.79e1207
-Date: Mon, 16 Jan 2023 07:57:11 +0000
-Message-ID: <207806.r1249694614@nixpkgs.nixlore.dev>
-In-Reply-To: <207806@nixpkgs.nixlore.dev>
-References: <207806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: 4.4.4 -> 4.4.6
+Date: Mon, 16 Jan 2023 08:08:11 +0000
+Message-ID: <207868.c1383633966@nixpkgs.nixlore.dev>
+In-Reply-To: <207868@nixpkgs.nixlore.dev>
+References: <207868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207806#pullrequestreview-1249694614
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207868#issuecomment-1383633966
+X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+@Ma27 I believe PHP8 fixes come with v5.0.0 which was released a few days ago. I can create a new PR for that if it helps.
