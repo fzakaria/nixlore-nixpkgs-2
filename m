@@ -1,41 +1,103 @@
-From: "ThibaultLemaire" <ThibaultLemaire@users.noreply.github.com>
+From: "Thibault Lemaire" <thibault.lemaire@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stuntrally: 2.6.2 -> 2.7
-Date: Mon, 16 Jan 2023 21:45:59 +0000
-Message-ID: <211152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stuntrally: 2.6.2 -> 2.7
+Date: Mon, 16 Jan 2023 21:46:00 +0000
+Message-ID: <211152.patch.1c13a261cf0d@nixpkgs.nixlore.dev>
+In-Reply-To: <211152@nixpkgs.nixlore.dev>
+References: <211152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211152/commits/1c13a261cf0d29e5fe20e39d83ce7c5509cde4fe
 X-GitHub-Login: ThibaultLemaire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[StuntRally 2.7 Changelog](https://stuntrally.tuxfamily.org/wiki/doku.php?id=changelog)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211152
-base-commit: 0de723cbc97e4aee5c068829b9d322268389852a
+ pkgs/games/stuntrally/default.nix | 32 ++++++++++++++++++++++++-------
+ pkgs/top-level/all-packages.nix   |  2 +-
+ 2 files changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/stuntrally/default.nix b/pkgs/games/stuntrally/default.nix
+index 706fd23c65c6..af5535ec7ab6 100644
+--- a/pkgs/games/stuntrally/default.nix
++++ b/pkgs/games/stuntrally/default.nix
+@@ -14,34 +14,50 @@
+ , libXcursor
+ , bullet
+ , openal
++, tinyxml
++, tinyxml-2
+ }:
+ 
++let
++  stuntrally_ogre = ogre.overrideAttrs (old: {
++    cmakeFlags = old.cmakeFlags ++ [
++      "-DOGRE_NODELESS_POSITIONING=ON"
++      "-DOGRE_RESOURCEMANAGER_STRICT=0"
++    ];
++  });
++  stuntrally_mygui = mygui.override {
++    withOgre = true;
++    inherit ogre;
++  };
++in
++
+ stdenv.mkDerivation rec {
+-  pname = "stunt-rally";
+-  version = "2.6.2";
++  pname = "stuntrally";
++  version = "2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "stuntrally";
+     repo = "stuntrally";
+     rev = version;
+-    hash = "sha256-9I6hXsosqx+yYiEOEnPXQJHZkGtSU+JqThorwjemlc0=";
++    hash = "sha256-0Eh9ilIHSh/Uz8TuPnXxLQfy7KF7qqNXUgBXQUCz9ys=";
+   };
+   tracks = fetchFromGitHub {
+     owner = "stuntrally";
+     repo = "tracks";
+     rev = version;
+-    hash = "sha256-eZJAvkKe3PrXDzxTa5WFBHfltB3jhQh8puzOFDO9lso=";
++    hash = "sha256-fglm1FetFGHM/qGTtpxDb8+k2iAREn5DQR5GPujuLms=";
+   };
+ 
+   preConfigure = ''
+-    ln -s ${tracks} data/tracks
++    rmdir data/tracks
++    ln -s ${tracks}/ data/tracks
+   '';
+ 
+   nativeBuildInputs = [ cmake pkg-config makeWrapper ];
+   buildInputs = [
+     boost
+-    ogre
+-    mygui
++    stuntrally_ogre
++    stuntrally_mygui
+     ois
+     SDL2
+     libvorbis
+@@ -49,6 +65,8 @@ stdenv.mkDerivation rec {
+     libXcursor
+     bullet
+     openal
++    tinyxml
++    tinyxml-2
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26da6522e880..6335b9f721bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35269,7 +35269,7 @@ with pkgs;
+   stt = callPackage ../tools/audio/stt { };
+ 
+   stuntrally = callPackage ../games/stuntrally
+-    { ogre = ogre1_9; mygui = mygui.override { withOgre = true; }; };
++    { };
+ 
+   superTux = callPackage ../games/supertux { };
+ 
