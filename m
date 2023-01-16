@@ -1,39 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.openerz-api: 0.1.0 -> 0.2.0
-Date: Mon, 16 Jan 2023 13:54:48 +0000
-Message-ID: <211091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.openerz-api: add changelog to meta
+Date: Mon, 16 Jan 2023 13:54:49 +0000
+Message-ID: <211091.patch.cc51fd4319a5@nixpkgs.nixlore.dev>
+In-Reply-To: <211091@nixpkgs.nixlore.dev>
+References: <211091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211091/commits/cc51fd4319a5277d9fc0633288f61eb6ddde278f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211091
-base-commit: e04f1c4e0cbcb50aa74bc8734f79bf031bc1b333
+ .../python-modules/openerz-api/default.nix            | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openerz-api/default.nix b/pkgs/development/python-modules/openerz-api/default.nix
+index 9cbe89e26a34..8944c5b7cdec 100644
+--- a/pkgs/development/python-modules/openerz-api/default.nix
++++ b/pkgs/development/python-modules/openerz-api/default.nix
+@@ -10,13 +10,15 @@
+ buildPythonPackage rec {
+   pname = "openerz-api";
+   version = "0.1.0";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "misialq";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "10kxsmaz2rn26jijaxmdmhx8vjdz8hrhlrvd39gc8yvqbjwhi3nw";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-3I4IuVx4e8ReGm1nCjNEv8mNOqytdiWjNMJm8VXVfYI=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -28,11 +30,14 @@ buildPythonPackage rec {
+     testfixtures
+   ];
+ 
+-  pythonImportsCheck = [ "openerz_api" ];
++  pythonImportsCheck = [
++    "openerz_api"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to interact with the OpenERZ API";
+     homepage = "https://github.com/misialq/openerz-api";
++    changelog = "https://github.com/misialq/openerz-api/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
