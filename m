@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] just: 1.11.0 -> 1.12.0
-Date: Mon, 16 Jan 2023 15:12:52 +0000
-Message-ID: <210527.c1384196854@nixpkgs.nixlore.dev>
-In-Reply-To: <210527@nixpkgs.nixlore.dev>
-References: <210527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcpflow: broaden platforms
+Date: Mon, 16 Jan 2023 15:22:53 +0000
+Message-ID: <210513.merged.1673882573@nixpkgs.nixlore.dev>
+In-Reply-To: <210513@nixpkgs.nixlore.dev>
+References: <210513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527#issuecomment-1384196854
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210513
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream appears to be having some CI issues, so not sure what's going on here.
+Merged into master as f55df0d09e04bb75cf0b59a07f7d678ecab48aee.
