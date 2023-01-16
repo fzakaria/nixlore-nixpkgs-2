@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: unbreak on darwin
-Date: Mon, 16 Jan 2023 09:09:17 +0000
-Message-ID: <210894.c1383705662@nixpkgs.nixlore.dev>
-In-Reply-To: <210894@nixpkgs.nixlore.dev>
-References: <210894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/installation-cd-minimal: include HTML doc
+Date: Mon, 16 Jan 2023 09:10:15 +0000
+Message-ID: <211053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210894#issuecomment-1383705662
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211053
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for the confusion but I forgot to push the fix adressing @wegank's comment yesterday. Not a big problem, I'll just make a follow-up PR.
+See https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383267071. Inflates the image by ~3 MB (825 → 828).
 
-I missed this one as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211053
+base-commit: 2f1948af9c984ebb82dfd618e67dc949755823e2
