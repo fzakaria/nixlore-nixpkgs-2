@@ -1,64 +1,58 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] toybox: fix Libsystem inconsistency properly
-Date: Mon, 16 Jan 2023 11:18:01 +0000
-Message-ID: <211074.patch.5e2eff698439@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] toybox: small refactor
+Date: Mon, 16 Jan 2023 11:18:02 +0000
+Message-ID: <211074.patch.e583172fcb0b@nixpkgs.nixlore.dev>
 In-Reply-To: <211074@nixpkgs.nixlore.dev>
 References: <211074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211074/commits/5e2eff698439e5f28961ca29683ba1a8de0af8be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211074/commits/e583172fcb0ba144bad69ff47db18a5282c7cd86
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @wegank pointed out, the problem was that buildPackages.stdenv.cc was in
-depsBuildBuild and that includes the regular stdenv's Libsystem. Only do that
-when cross-compiling.
 ---
- pkgs/tools/misc/toybox/default.nix | 7 +++----
- pkgs/top-level/all-packages.nix    | 4 +---
- 2 files changed, 4 insertions(+), 7 deletions(-)
+ pkgs/tools/misc/toybox/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
-index 212452001b8c..800cdbad0972 100644
+index 800cdbad0972..508f0f4cee51 100644
 --- a/pkgs/tools/misc/toybox/default.nix
 +++ b/pkgs/tools/misc/toybox/default.nix
-@@ -1,6 +1,6 @@
- {
-   stdenv, lib, fetchFromGitHub, which,
--  buildPackages, libxcrypt, libiconv, Libsystem,
-+  buildPackages, libxcrypt, libiconv,
-   enableStatic ? stdenv.hostPlatform.isStatic,
-   enableMinimal ? false,
+@@ -6,6 +6,10 @@
    extraConfig ? ""
-@@ -17,12 +17,11 @@ stdenv.mkDerivation rec {
+ }:
+ 
++let
++  inherit (lib) optionals;
++in
++
+ stdenv.mkDerivation rec {
+   pname = "toybox";
+   version = "0.8.8";
+@@ -17,12 +21,12 @@ stdenv.mkDerivation rec {
      sha256 = "sha256-T3qE9xlcEoZOcY52XfYPpN34zzQl6mfcRnyuldnIvCk=";
    };
  
--  depsBuildBuild = [ buildPackages.stdenv.cc ]; # needed for cross
-+  depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ buildPackages.stdenv.cc ]; # needed for cross
+-  depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ buildPackages.stdenv.cc ]; # needed for cross
++  depsBuildBuild = optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ buildPackages.stdenv.cc ];
    buildInputs = [
      libxcrypt
--  ] ++lib.optionals stdenv.isDarwin [
-+  ] ++ lib.optionals stdenv.isDarwin [
+-  ] ++ lib.optionals stdenv.isDarwin [
++  ] ++ optionals stdenv.isDarwin [
      libiconv
--    Libsystem # This shouldn't be necessary, see https://github.com/NixOS/nixpkgs/issues/210923
-   ] ++lib.optionals (enableStatic && stdenv.cc.libc ? static) [
+-  ] ++lib.optionals (enableStatic && stdenv.cc.libc ? static) [
++  ] ++ optionals (enableStatic && stdenv.cc.libc ? static) [
      stdenv.cc.libc
      stdenv.cc.libc.static
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98a181e7d1e0..8c14b1b1396e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12452,9 +12452,7 @@ with pkgs;
+   ];
+@@ -51,7 +55,7 @@ stdenv.mkDerivation rec {
+     make oldconfig
+   '';
  
-   toxvpn = callPackage ../tools/networking/toxvpn { };
+-  makeFlags = [ "PREFIX=$(out)/bin" ] ++ lib.optional enableStatic "LDFLAGS=--static";
++  makeFlags = [ "PREFIX=$(out)/bin" ] ++ optionals enableStatic [ "LDFLAGS=--static" ];
  
--  toybox = darwin.apple_sdk_11_0.callPackage ../tools/misc/toybox {
--    inherit (darwin.apple_sdk_11_0) Libsystem;
--  };
-+  toybox = darwin.apple_sdk_11_0.callPackage ../tools/misc/toybox { };
- 
-   trackma = callPackage ../tools/misc/trackma { };
+   installTargets = [ "install_flat" ];
  
