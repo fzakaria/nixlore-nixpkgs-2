@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] gnome2: remove some packages
-Date: Mon, 16 Jan 2023 03:07:08 +0000
-Message-ID: <210822.merged.1673838428@nixpkgs.nixlore.dev>
-In-Reply-To: <210822@nixpkgs.nixlore.dev>
-References: <210822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.twisted: fix tests
+Date: Mon, 16 Jan 2023 03:17:13 +0000
+Message-ID: <210910.c1383417723@nixpkgs.nixlore.dev>
+In-Reply-To: <210910@nixpkgs.nixlore.dev>
+References: <210910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210822
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210910#issuecomment-1383417723
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bdc78c06487d4d3e92a2048d835b6b74f21898e.
+@ofborg build python311Packages.twisted
