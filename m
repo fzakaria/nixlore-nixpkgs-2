@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
-Date: Mon, 16 Jan 2023 01:06:51 +0000
-Message-ID: <208964.c1383318599@nixpkgs.nixlore.dev>
-In-Reply-To: <208964@nixpkgs.nixlore.dev>
-References: <208964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] protonmail-bridge: 2.1.3 -> 2.3.0
+Date: Mon, 16 Jan 2023 08:43:03 +0000
+Message-ID: <208905.merged.1673858583@nixpkgs.nixlore.dev>
+In-Reply-To: <208905@nixpkgs.nixlore.dev>
+References: <208905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#issuecomment-1383318599
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208905
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh, apparently there were relevant changes? 't works now.
-
-Oh, are you talking about `nixpkgs-review` not building anything? It doesn't build something if OfBorg already successfully built it for the given system, which it hasn't at present.
+Merged into release-22.11 as 5a22176ee0e1e7534d913cbebba2fb0179310eaa.
