@@ -1,15 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmrender-resurrect: Add gmediarender service
-Date: Mon, 16 Jan 2023 16:28:56 +0000
-Message-ID: <210469.merged.1673886536@nixpkgs.nixlore.dev>
-In-Reply-To: <210469@nixpkgs.nixlore.dev>
-References: <210469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracut: init at 059
+Date: Mon, 16 Jan 2023 17:25:51 +0000
+Message-ID: <210075.rc1071464036@nixpkgs.nixlore.dev>
+In-Reply-To: <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
+References: <210075@nixpkgs.nixlore.dev> <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210469
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1071464036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb560b3672cea2fb9eef9f0d4c063cadcf9b368.
+> diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +    ]}
+> +    wrapProgram $out/bin/dracut-catimages --set PATH ${lib.makeBinPath [
+> +      coreutils
+> +      cpio
+> +      findutils
+> +      gzip
+> +    ]}
+> +    wrapProgram $out/bin/lsinitrd --set PATH ${lib.makeBinPath [
+
+Why is PATH overwritten here?
