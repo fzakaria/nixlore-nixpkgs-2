@@ -1,41 +1,44 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_senpai:_unstable-2022-12-02_=E2=86=92_unstable-2023?= =?utf-8?q?-01-03?=
-Date: Mon, 16 Jan 2023 04:57:26 +0000
-Message-ID: <211028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_senpai:_unstable-2022-12-02_=E2=86=92_unstable-2023?= =?utf-8?q?-01-03?=
+Date: Mon, 16 Jan 2023 04:57:27 +0000
+Message-ID: <211028.patch.ff731153e2b8@nixpkgs.nixlore.dev>
+In-Reply-To: <211028@nixpkgs.nixlore.dev>
+References: <211028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211028/commits/ff731153e2b81d6a0c7de766c1ddd8deed25b49a
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy New Year @malte-v with some new commits. Worked locally.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Happy New Year with some new commits. Worked locally.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211028
-base-commit: 0bdc78c06487d4d3e92a2048d835b6b74f21898e
+ pkgs/applications/networking/irc/senpai/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/senpai/default.nix b/pkgs/applications/networking/irc/senpai/default.nix
+index 28d51650b263..e00a177b673e 100644
+--- a/pkgs/applications/networking/irc/senpai/default.nix
++++ b/pkgs/applications/networking/irc/senpai/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "senpai";
+-  version = "unstable-2022-12-02";
++  version = "unstable-2023-01-03";
+ 
+   src = fetchFromSourcehut {
+     owner = "~taiite";
+     repo = "senpai";
+-    rev = "870e2e51feb2186bcb4c719e17967eb1311678a3";
+-    sha256 = "sha256-YWEgA1KAa1cj2YaqOXVVBw70gSxK7WEMNDyGJOFq4DQ=";
++    rev = "5414edb01f30ad9480e211030db1bcd858e5f741";
++    sha256 = "sha256-GsdU+IBuHhwt8n4SEMCUSUzLQezwVtZ9L/0uF5aculA=";
+   };
+ 
+-  vendorSha256 = "sha256-+78Ln8179MfDKSfT/jnN9Y5CIbpdq28XMDHsIu+4f4c=";
++  vendorSha256 = "sha256-PkoEHQEGKCiNbJsm7ieL65MtEult/wubLreJKA1gGpg=";
+ 
+   subPackages = [
+     "cmd/senpai"
