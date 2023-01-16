@@ -1,15 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_{2_3,2_10,2_11,2_12}: add monitorfdhup patch
-Date: Mon, 16 Jan 2023 22:55:23 +0000
-Message-ID: <211157.c1384643149@nixpkgs.nixlore.dev>
-In-Reply-To: <211157@nixpkgs.nixlore.dev>
-References: <211157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: pass EFI variable flags during update too
+Date: Mon, 16 Jan 2023 22:56:55 +0000
+Message-ID: <211151.rc1071619125@nixpkgs.nixlore.dev>
+In-Reply-To: <211151.rc1071617258@nixpkgs.nixlore.dev>
+References: <211151@nixpkgs.nixlore.dev> <211151.rc1071617258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211157#issuecomment-1384643149
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211151#discussion_r1071619125
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixVersions.nix_2_3 nixVersions.nix_2_10 nixVersions.nix_2_11 nixVersions.nix_2_12
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -228,20 +228,21 @@ def main() -> None:
+>          warnings.warn("NIXOS_INSTALL_GRUB env var deprecated, use NIXOS_INSTALL_BOOTLOADER", DeprecationWarning)
+>          os.environ["NIXOS_INSTALL_BOOTLOADER"] = "1"
+>  
+> +    # flags to pass to bootctl install/update
+
+You know I actually went back and forth for a while on the comment and variable name here. My defense is that the flags aren't passed to the bootctl version and status checks.
