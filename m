@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] last: 1411 -> 1422
-Date: Mon, 16 Jan 2023 09:20:17 +0000
-Message-ID: <211057.patch.d269d79261f6@nixpkgs.nixlore.dev>
-In-Reply-To: <211057@nixpkgs.nixlore.dev>
-References: <211057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsx: 1.0.3 -> 1.0.4
+Date: Mon, 16 Jan 2023 09:26:01 +0000
+Message-ID: <211056.c1383729887@nixpkgs.nixlore.dev>
+In-Reply-To: <211056@nixpkgs.nixlore.dev>
+References: <211056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211057/commits/d269d79261f605d1f1dbec27dc5929cbc2dd6a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211056#issuecomment-1383729887
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/last/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 211056` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/biology/last/default.nix b/pkgs/applications/science/biology/last/default.nix
-index 0b5b8bb5059d..fe2b773fb0e3 100644
---- a/pkgs/applications/science/biology/last/default.nix
-+++ b/pkgs/applications/science/biology/last/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "last";
--  version = "1411";
-+  version = "1422";
- 
-   src = fetchFromGitLab {
-     owner = "mcfrith";
-     repo = "last";
-     rev = version;
--    sha256 = "sha256-CO3tlFx9NxGplErENG6iFikgE246swPITsVR+nHzsYw=";
-+    sha256 = "sha256-3OhttOd6qgO6d+sbVkZj8i/K6bJTvlMyfa3E4mIpt24=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+  1 package built:
+
+- tlsx
