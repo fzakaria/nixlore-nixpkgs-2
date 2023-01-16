@@ -1,84 +1,19 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.hist: init at 2.6.3
-Date: Mon, 16 Jan 2023 03:19:52 +0000
-Message-ID: <211019.patch.e939aafb986d@nixpkgs.nixlore.dev>
-In-Reply-To: <211019@nixpkgs.nixlore.dev>
-References: <211019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gtk*: look for config files in /etc/
+Date: Mon, 16 Jan 2023 03:20:09 +0000
+Message-ID: <210824.c1383420846@nixpkgs.nixlore.dev>
+In-Reply-To: <210824@nixpkgs.nixlore.dev>
+References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211019/commits/e939aafb986d8e8c996e0b049ffdd3f69a9c24f1
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#issuecomment-1383420846
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hist/default.nix           | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/hist/default.nix
+> To manage system-wide gtk configuration declaratively by `environment.etc`. Potentialy it would be nice to write a module for this in the Future
 
-diff --git a/pkgs/development/python-modules/hist/default.nix b/pkgs/development/python-modules/hist/default.nix
-new file mode 100644
-index 000000000000..df7f447a0444
---- /dev/null
-+++ b/pkgs/development/python-modules/hist/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, boost-histogram
-+, histoprint
-+, hatchling
-+, hatch-vcs
-+, numpy
-+, pytestCheckHook
-+, pytest-mpl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hist";
-+  version = "2.6.3";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "dede097733d50b273af9f67386e6dcccaab77e900ae702e1a9408a856e217ce9";
-+  };
-+
-+  buildInputs = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  propagatedBuildInputs = [
-+    boost-histogram
-+    histoprint
-+    numpy
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    pytest-mpl
-+  ];
-+
-+  meta = with lib; {
-+    description = "Histogramming for analysis powered by boost-histogram";
-+    homepage = "https://hist.readthedocs.io/en/latest/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a36c3671e0c1..af62aa1ebd3d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4338,6 +4338,8 @@ self: super: with self; {
- 
-   hiro = callPackage ../development/python-modules/hiro { };
- 
-+  hist = callPackage ../development/python-modules/hist { };
-+
-   histoprint = callPackage ../development/python-modules/histoprint { };
- 
-   hiyapyco = callPackage ../development/python-modules/hiyapyco { };
+If this helps declarative config then great I'd love that, but I don't know GTK internals very well and I'm not entirely clear on what this lets you configure that you couldn't before?
+
+(I already manage a few things like GTK theme settings in `/etc/gtk-3.0/settings.ini`, for example)
