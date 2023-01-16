@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QT_PLUGIN_PATH is broken, Qt6 applications can't find adwaita-qt
-Date: Mon, 16 Jan 2023 10:34:25 +0000
-Message-ID: <210891.closed.1673865265@nixpkgs.nixlore.dev>
-In-Reply-To: <210891@nixpkgs.nixlore.dev>
-References: <210891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colorless: init at 109
+Date: Mon, 16 Jan 2023 10:36:47 +0000
+Message-ID: <210866.r1249932005@nixpkgs.nixlore.dev>
+In-Reply-To: <210866@nixpkgs.nixlore.dev>
+References: <210866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210891
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210866#pullrequestreview-1249932005
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: tejing1 <tejing1@users.noreply.github.com>
