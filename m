@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles: fix gstreamer for 32 bit
-Date: Mon, 16 Jan 2023 15:06:38 +0000
-Message-ID: <207687.closed.1673881598@nixpkgs.nixlore.dev>
-In-Reply-To: <207687@nixpkgs.nixlore.dev>
-References: <207687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix expose forAllSystems
+Date: Mon, 16 Jan 2023 18:21:04 +0000
+Message-ID: <208020.c1384417753@nixpkgs.nixlore.dev>
+In-Reply-To: <208020@nixpkgs.nixlore.dev>
+References: <208020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207687
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208020#issuecomment-1384417753
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@domenkozar A `forAllSystems` function does not solve their problem, which appears to be a misunderstanding of the schema of the `phps` flake, or a misunderstanding of the schema suggested by the Nix CLI, or a guess informed by some example somewhere that's "unintuitive" and therefore not translatable to the use case at hand. It does illustrate that we have a general problem with system handling, where "plain" flakes are bad examples. The normal thing, to operate with a context that has an implied system, should be easy. No introductory tutorial should have to deal with `system` more than once (or not at all).
