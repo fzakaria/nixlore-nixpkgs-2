@@ -1,15 +1,17 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Mon, 16 Jan 2023 10:54:31 +0000
-Message-ID: <210685.c1383859519@nixpkgs.nixlore.dev>
-In-Reply-To: <210685@nixpkgs.nixlore.dev>
-References: <210685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cp2k: 2022.2 -> 2023.1
+Date: Mon, 16 Jan 2023 11:00:56 +0000
+Message-ID: <210756.r1249966861@nixpkgs.nixlore.dev>
+In-Reply-To: <210756@nixpkgs.nixlore.dev>
+References: <210756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#issuecomment-1383859519
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210756#pullrequestreview-1249966861
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You call it like this `julia2nix -f -o env.nix IJulia` (no "--"). But with this variant you don't need it anymore. For packages not in nixpkgs you just use `Pkg` as normal.
+Approved.
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
