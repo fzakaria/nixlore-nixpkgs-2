@@ -1,55 +1,31 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] erlang: set version as latest
-Date: Mon, 16 Jan 2023 11:56:38 +0000
-Message-ID: <211081.patch.99329489b095@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ejabberd: pin erlang to erlangR24
+Date: Mon, 16 Jan 2023 11:56:39 +0000
+Message-ID: <211081.patch.e2205da03ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <211081@nixpkgs.nixlore.dev>
 References: <211081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211081/commits/99329489b095fa7b252546f0e62d53bba7868674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211081/commits/e2205da03ca6b324520f61804aced28ed8321c55
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/beam-packages.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index e5dcff00a5bd..2d0fde6d079c 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -15,17 +15,15 @@ in
- {
-   beamLib = callPackage ../development/beam-modules/lib.nix { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 37e57324b92c..d98694bd6686 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24064,7 +24064,7 @@ with pkgs;
+   etcd_3_4 = callPackage ../servers/etcd/3.4.nix { };
+   etcd_3_5 = callPackage ../servers/etcd/3.5.nix { };
  
--  # R24 is the default version.
--  # The main switch to change default Erlang version.
--  defaultVersion = "erlangR24";
-+  latestVersion = "erlangR25";
+-  ejabberd = callPackage ../servers/xmpp/ejabberd { };
++  ejabberd = callPackage ../servers/xmpp/ejabberd { erlang = erlangR24; };
  
-   # Each
-   interpreters = {
+   exhibitor = callPackage ../servers/exhibitor { };
  
--    erlang = self.interpreters.${self.defaultVersion};
--    erlang_odbc = self.interpreters."${self.defaultVersion}_odbc";
--    erlang_javac = self.interpreters."${self.defaultVersion}_javac";
--    erlang_odbc_javac = self.interpreters."${self.defaultVersion}_odbc_javac";
-+    erlang = self.interpreters.${self.latestVersion};
-+    erlang_odbc = self.interpreters."${self.latestVersion}_odbc";
-+    erlang_javac = self.interpreters."${self.latestVersion}_javac";
-+    erlang_odbc_javac = self.interpreters."${self.latestVersion}_odbc_javac";
- 
-     # Standard Erlang versions, using the generic builder.
- 
-@@ -120,8 +118,7 @@ in
-   # Each field in this tuple represents all Beam packages in nixpkgs built with
-   # appropriate Erlang/OTP version.
-   packages = {
--    # Packages built with default Erlang version.
--    erlang = self.packages.${self.defaultVersion};
-+    erlang = self.packages.${self.latestVersion};
- 
-     erlangR25 = self.packagesWith self.interpreters.erlangR25;
-     erlangR24 = self.packagesWith self.interpreters.erlangR24;
