@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysmb: 1.2.9 -> 1.2.9.1
-Date: Mon, 16 Jan 2023 08:43:48 +0000
-Message-ID: <211023.merged.1673858628@nixpkgs.nixlore.dev>
-In-Reply-To: <211023@nixpkgs.nixlore.dev>
-References: <211023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: include a substitutable copy of the manual
+Date: Mon, 16 Jan 2023 08:44:20 +0000
+Message-ID: <210966.c1383675902@nixpkgs.nixlore.dev>
+In-Reply-To: <210966@nixpkgs.nixlore.dev>
+References: <210966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211023
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210966#issuecomment-1383675902
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e6ce71ba6de9c094a0e0795302952a750e049cd.
+oh, yeah. hadn't thought to check for HTML, only for the manpages. including HTML as well would definitely make sense, yes.
