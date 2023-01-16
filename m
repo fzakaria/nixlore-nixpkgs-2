@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Mon, 16 Jan 2023 02:58:13 +0000
-Message-ID: <206907.rc1070780085@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 03:17:59 +0000
+Message-ID: <206907.rc1070788478@nixpkgs.nixlore.dev>
 In-Reply-To: <206907.rc1070777809@nixpkgs.nixlore.dev>
 References: <206907@nixpkgs.nixlore.dev> <206907.rc1070777809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1070780085
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1070788478
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  vte = callPackage ../development/libraries/vte { };
 
-I think that needs to be squashed. I don't mind being a co-author or not, though.
+Squashed and co-authored-by with a slight format tweak
