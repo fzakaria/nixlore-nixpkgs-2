@@ -1,19 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MKL: 2021.1.1 -> 2023.0.0
-Date: Mon, 16 Jan 2023 23:43:49 +0000
-Message-ID: <211030.r1250737250@nixpkgs.nixlore.dev>
-In-Reply-To: <211030@nixpkgs.nixlore.dev>
-References: <211030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boot.initrd.secrets fixes
+Date: Mon, 16 Jan 2023 23:48:59 +0000
+Message-ID: <210812.merged.1673912939@nixpkgs.nixlore.dev>
+In-Reply-To: <210812@nixpkgs.nixlore.dev>
+References: <210812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211030#pullrequestreview-1250737250
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210812
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, thanks for the work bumping!
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as 594b94b4c3038f5c2cfb2f5d9c10ef30c7070a4c.
