@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake: 2.4.1 -> 2.4.2
-Date: Mon, 16 Jan 2023 00:43:12 +0000
-Message-ID: <210585.merged.1673829792@nixpkgs.nixlore.dev>
-In-Reply-To: <210585@nixpkgs.nixlore.dev>
-References: <210585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.8.5 -> 0.8.7
+Date: Mon, 16 Jan 2023 01:17:23 +0000
+Message-ID: <210638.c1383325785@nixpkgs.nixlore.dev>
+In-Reply-To: <210638@nixpkgs.nixlore.dev>
+References: <210638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210585
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210638#issuecomment-1383325785
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eebf2f56ce5df98b13915f2873d9836a28a8b426.
+Ugh they introduced some breaking change again so we're going to need to bump all the AWS packages together. Really hate it when they do this.
