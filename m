@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kappanhang: restrict platforms to linux-only
-Date: Mon, 16 Jan 2023 18:13:37 +0000
-Message-ID: <210350.merged.1673892817@nixpkgs.nixlore.dev>
-In-Reply-To: <210350@nixpkgs.nixlore.dev>
-References: <210350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracut: init at 059
+Date: Mon, 16 Jan 2023 18:33:25 +0000
+Message-ID: <210075.rc1071506346@nixpkgs.nixlore.dev>
+In-Reply-To: <210075.rc1071464760@nixpkgs.nixlore.dev>
+References: <210075@nixpkgs.nixlore.dev> <210075.rc1071464760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210350
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1071506346
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as add94b83b14a18f6178123d1ba8e6b6396fbea0a.
+> diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +      coreutils
+> +      util-linux
+> +    ]} --prefix DRACUT_PATH : ${lib.makeBinPath [
+> +      bash
+> +      binutils
+> +      coreutils
+> +      findutils
+> +      glibc
+
+Yes, it needs ldd
