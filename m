@@ -1,29 +1,32 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-epub-thumbnailer: init at 1.7
-Date: Mon, 16 Jan 2023 20:17:49 +0000
-Message-ID: <211138.rc1071558068@nixpkgs.nixlore.dev>
-In-Reply-To: <211138.rc1071550884@nixpkgs.nixlore.dev>
-References: <211138@nixpkgs.nixlore.dev> <211138.rc1071550884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix issue 16182 `Error: _assignFirst found no valid variant!`
+Date: Mon, 16 Jan 2023 20:18:12 +0000
+Message-ID: <211082.rc1071558247@nixpkgs.nixlore.dev>
+In-Reply-To: <211082.patch.c696a19bfa67@nixpkgs.nixlore.dev>
+References: <211082@nixpkgs.nixlore.dev> <211082.patch.c696a19bfa67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211138#discussion_r1071558068
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211082#discussion_r1071558247
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-epub-thumbnailer/default.nix b/pkgs/desktops/gnome/misc/gnome-epub-thumbnailer/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+> @@ -4,16 +4,30 @@ preFixupHooks+=(_multioutDocs)
 > [...]
-> +
-> +  src = fetchurl {
-> +    url = "mirror://gnome/sources/gnome-epub-thumbnailer/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-> +    sha256 = "sha256-S7Ah++RCgNuY3xTBH6XkMgsWe4GpG9e6WGvqDE+il1I=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    libxml2
+> -        if [ -n "${!1-}" ]; then eval "${varName}"="$1"; return; fi
+> -        shift
+> +    for var in "$@"; do
+> +        if [ -n "${!var-}" ]; then eval "${varName}"="${var}"; return; fi
+>      done
+> -    echo "Error: _assignFirst found no valid variant!"
+> +    echo
+> +    echo "error: _assignFirst: could not find a non-empty variable to assign to ${varName}. The following variables were all unset or empty: $*."
 
-Followed the lead of gnome-tweaks. Unsure if this was the correct approach.
+```suggestion
+    echo "error: _assignFirst: could not find a non-empty variable to assign to ${varName}."
+    echo "       The following variables were all unset or empty: $*."
+```
 
-https://github.com/NixOS/nixpkgs/blob/4db165bd2f32e1d346dee3bcd1fe583189e45613/pkgs/desktops/gnome/misc/gnome-tweaks/default.nix#L36
+We probably also want to list the variables one per line to make them stand out.
