@@ -1,65 +1,36 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wordpress: add settings option
-Date: Mon, 16 Jan 2023 13:02:38 +0000
-Message-ID: <210701.c1384023895@nixpkgs.nixlore.dev>
-In-Reply-To: <210701@nixpkgs.nixlore.dev>
-References: <210701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
+Date: Mon, 16 Jan 2023 13:07:08 +0000
+Message-ID: <210685.c1384030827@nixpkgs.nixlore.dev>
+In-Reply-To: <210685@nixpkgs.nixlore.dev>
+References: <210685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210701#issuecomment-1384023895
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#issuecomment-1384030827
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point @e1mo, `lib.boolToString` seems to fix it
+I don't know if this is accepted in nix, but maybe something like `julia.withPackagesList` that takes a generated packages list and automates 
+``` julia
+let
+fixpkgs = pkgs: ...
+inherit (julia-bin.juliaPackages) juliaPackagesFromList buildJuliaPackage;
+juliaPkgs = juliaPackagesFromList (map fixpkgs juliaPkgsList);
+juliaPkgsList = import ./env.nix { inherit juliaPkgs fetchurl; };
+in julia-bin.withPackages (ps: (lib.mapAttrsToList (name: val: val) juliaPkgs))
 ```
-  services.wordpress.sites."localhost" = {
-    database = {
-      createLocally = false;
-      passwordFile = "/var/lib/wordpress/secret";
-    };
-    settings = {
-      WP_DEFAULT_THEME = "twentytwentytwo";
-      WP_DEBUG = true;
-      WP_DEBUG_DISPLAY = true;
-      WPLANG = "de_DE";
-      AUTOMATIC_UPDATER_DISABLED = false;
-      WP_POST_REVISIONS = 3;
-      WP_ACCESSIBLE_HOSTS = [ "api.wordpress.org" "*.github.com" ];
-      WP_SITEURL = "http://example.com/wordpress";
-      UPLOADS = "blog/wp-content/uploads";
-    };
+but as this works in someway I am already happy.
+
+Also I don't understand what triggers the precompiler sometimes it works and sometimes it does not for no apparent reason (and for the same packages no less).
+PS: what makes this even more strange is, if I use home-manager to recursively symlink
+``` julia
+  home.file.".julia" = {
+    # HACK seems to enhance the chance of precompilation being picked up
+    source = "${julia}/share/julia";
+    recursive = true;
   };
 ```
-creates this config file
-```
-<?php
-  $table_prefix  = 'wp_';
-
-  require_once('/var/lib/wordpress/localhost/secret-keys.php');
-
-  
-  define('AUTOMATIC_UPDATER_DISABLED', false);
-define('DB_CHARSET', 'utf8');
-define('DB_HOST', 'localhost:3306');
-define('DB_NAME', 'wordpress');
-define('DB_PASSWORD', trim(file_get_contents('/var/lib/wordpress/secret')));
-define('DB_USER', 'wordpress');
-define('DISALLOW_FILE_EDIT', true);
-define('UPLOADS', 'blog/wp-content/uploads');
-define('WPLANG', 'de_DE');
-define('WP_ACCESSIBLE_HOSTS', 'api.wordpress.org,*.github.com');
-define('WP_DEBUG', true);
-define('WP_DEBUG_DISPLAY', true);
-define('WP_DEFAULT_THEME', 'twentytwentytwo');
-define('WP_POST_REVISIONS', 3);
-define('WP_SITEURL', 'http://example.com/wordpress');
-
-  if ( !defined('ABSPATH') )
-    define('ABSPATH', dirname(__FILE__) . '/');
-
-  require_once(ABSPATH . 'wp-settings.php');
-?>
-```
-Looks good for me now :) Thank you for helping out
+precompilation seems to not happen at all. Maybe julia gets confused if some directories exists in `~/.julia` but not all.
+PPS: symlinking is no reliable solution as it breaks some packages (for me SymPy)
