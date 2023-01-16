@@ -1,92 +1,250 @@
-From: "Krisztian Szabo" <krisztian@deep-impact.ch>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dot-http: remove at 0.2.0
-Date: Mon, 16 Jan 2023 21:12:53 +0000
-Message-ID: <211146.patch.29254430c594@nixpkgs.nixlore.dev>
-In-Reply-To: <211146@nixpkgs.nixlore.dev>
-References: <211146@nixpkgs.nixlore.dev>
+Subject: python3Packages.ttp: FileNotFoundError: template.extend: failed load extend tag content at path: ./assets/test_extend_tag_bgp_config.txt
+Date: Mon, 16 Jan 2023 21:16:10 +0000
+Message-ID: <211147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211146/commits/29254430c5946bc389e9fbb3edf9956ba473dea9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211147
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broken package is abandoned and better alternatives exist:
-https://github.com/Orange-OpenSource/hurl
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `python3Packages.ttp`
 
-(cherry picked from commit fe91cc497de796c8f21711d4ae3239e20ab76823)
+### Build log
+```console
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pip-build-hook
+Using pipBuildPhase
+Using pipShellHook
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/bzd527vinla7nd73ralrsz28njnd7p62-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/ttp/variable/time_funcs.py
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Executing pipBuildPhase
+Creating a wheel...
+[33mWARNING: The directory '/homeless-shelter/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.[0m[33m
+[0mProcessing /build/source
+  Running command Preparing metadata (pyproject.toml)
+  Preparing metadata (pyproject.toml) ... [?25l[?25hdone
+Building wheels for collected packages: ttp
+  Running command Building wheel for ttp (pyproject.toml)
+  Building wheel for ttp (pyproject.toml) ... [?25l[?25hdone
+  Created wheel for ttp: filename=ttp-0.9.1-py2.py3-none-any.whl size=84602 sha256=d12cc6427a2d91c0718a6a5e4d8c684b442645b43d58f2790c605154824507f3
+  Stored in directory: /build/pip-ephem-wheel-cache-g33je566/wheels/79/4b/9b/fc24941d75fdb959a71ee80195b2c89d6ae9389f9f0f80fb22
+Successfully built ttp
+Finished creating a wheel...
+Finished executing pipBuildPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+Executing pipInstallPhase
+/build/source/dist /build/source
+Processing ./ttp-0.9.1-py2.py3-none-any.whl
+Installing collected packages: ttp
+Successfully installed ttp-0.9.1
+/build/source
+Finished executing pipInstallPhase
+@nix { "action": "setPhase", "phase": "pythonOutputDistPhase" }
+pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ig4zwszs35zhl6g7lim5sfpmk8iklpr2-python3.10-ttp-0.9.2
+checking for references to /build/ in /nix/store/ig4zwszs35zhl6g7lim5sfpmk8iklpr2-python3.10-ttp-0.9.2...
+patching script interpreter paths in /nix/store/ig4zwszs35zhl6g7lim5sfpmk8iklpr2-python3.10-ttp-0.9.2
+strip is /nix/store/iiq295j1z4q1sxmdbrl2j8ma3l5ns4wr-gcc-wrapper-11.3.0/bin/strip
+stripping (with command strip and flags -S) in  /nix/store/ig4zwszs35zhl6g7lim5sfpmk8iklpr2-python3.10-ttp-0.9.2/lib /nix/store/ig4zwszs35zhl6g7lim5sfpmk8iklpr2-python3.10-ttp-0.9.2/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/b1vwvzfca0g6cis1g101zs9kbhwji1c1-python3.10-ttp-0.9.2-dist
+checking for references to /build/ in /nix/store/b1vwvzfca0g6cis1g101zs9kbhwji1c1-python3.10-ttp-0.9.2-dist...
+patching script interpreter paths in /nix/store/b1vwvzfca0g6cis1g101zs9kbhwji1c1-python3.10-ttp-0.9.2-dist
+strip is /nix/store/iiq295j1z4q1sxmdbrl2j8ma3l5ns4wr-gcc-wrapper-11.3.0/bin/strip
+Rewriting #!/nix/store/abax98471z8fshv4b9p46bkh3lxmpy0z-python3-3.10.9/bin/python3.10 to #!/nix/store/abax98471z8fshv4b9p46bkh3lxmpy0z-python3-3.10.9
+wrapping `/nix/store/ig4zwszs35zhl6g7lim5sfpmk8iklpr2-python3.10-ttp-0.9.2/bin/ttp'...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+@nix { "action": "setPhase", "phase": "installCheckPhase" }
+running install tests
+no Makefile or custom installCheckPhase, doing nothing
+@nix { "action": "setPhase", "phase": "pythonCatchConflictsPhase" }
+pythonCatchConflictsPhase
+@nix { "action": "setPhase", "phase": "pythonRemoveBinBytecodePhase" }
+pythonRemoveBinBytecodePhase
+@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
+pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: ttp
+@nix { "action": "setPhase", "phase": "pytestCheckPhase" }
+pytestCheckPhase
+Executing pytestCheckPhase
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.10.9, pytest-7.2.0, pluggy-1.0.0
+rootdir: /build/source
+[1mcollecting ... [0m[1m
+collecting 187 items                                                           [0m[1m
+collected 252 items / 23 deselected / 229 selected                             [0m
+
+test/pytest/test_anonymous_group.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                 [  1%][0m
+test/pytest/test_answers_and_docs.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 17%]
+[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                        [ 31%][0m
+test/pytest/test_empty_group_results.py [32m.[0m[33m                                [ 31%][0m
+test/pytest/test_group_chain_attribute.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                           [ 33%][0m
+test/pytest/test_group_functions.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                   [ 41%][0m
+test/pytest/test_group_lookup.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                 [ 44%][0m
+test/pytest/test_group_name_attribute.py [32m.[0m[33m                               [ 44%][0m
+test/pytest/test_headers_indicator.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                        [ 49%][0m
+test/pytest/test_inputs.py [32m.[0m[33m                                             [ 50%][0m
+test/pytest/test_line_indicator.py [32m.[0m[33m                                     [ 50%][0m
+test/pytest/test_match_condition_fun.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m            [ 59%][0m
+test/pytest/test_match_functions.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                       [ 65%][0m
+test/pytest/test_misc.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                   [ 71%][0m
+test/pytest/test_output_formatters.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                       [ 76%][0m
+test/pytest/test_output_functions.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                              [ 79%][0m
+test/pytest/test_output_returners.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                               [ 81%][0m
+test/pytest/test_regexes.py [32m.[0m[32m.[0m[32m.[0m[33m                                          [ 82%][0m
+test/pytest/test_structure.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                     [ 85%][0m
+test/pytest/test_syslog_returner.py [32m.[0m[33m                                    [ 86%][0m
+test/pytest/test_template_variables.py [32m.[0m[33m                                 [ 86%][0m
+test/pytest/test_ttp_parser_methods.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[31m   [100%][0m
+
+=================================== FAILURES ===================================
+[31m[1m__________________ test_get_template_method_nested_templates ___________________[0m
+
+    def test_get_template_method_nested_templates():
+        template = """
+    <macro>
+    def indent1(template_text):
+        return "\\n".join(f" {line}" for line in template_text.splitlines())
+    
+    def indent2(template_text):
+        return "\\n".join(f"  {line}" for line in template_text.splitlines())
+    </macro>
+    
+    <group name="bgp">
+    router bgp {{ asn }}
+     <extend template="./assets/test_extend_tag_bgp_config.txt" macro="indent1"/>
+    
+    
+     <group name="vrfs*">
+     vrf {{ vrf }}
+      rd {{ rd }}
+      <extend template="./assets/test_extend_tag_bgp_config.txt" macro="indent2"/>
+     </group>
+    
+    </group>
+    
+    <extend template="./assets/extend_vlan.txt"/>
+    
+    <group>
+    interface {{ interface }}
+     description {{ description | ORPHRASE }}
+     ip address {{ ip }} {{ mask }}
+    </group>
+        """
+>       parser = ttp(template=template)
+
+[1m[31mtest/pytest/test_ttp_parser_methods.py[0m:1854: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+[1m[31mttp/ttp.py[0m:246: in __init__
+    self.add_template(template=template)
+[1m[31mttp/ttp.py[0m:368: in add_template
+    template_obj = _template_class(
+[1m[31mttp/ttp.py[0m:948: in __init__
+    self.template = self.handle_extend(template_text)
+[1m[31mttp/ttp.py[0m:1368: in handle_extend
+    self.handle_extend(template_ET=child, top=False)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <ttp.ttp._template_class object at 0x7fffef8fd4e0>, template_text = None
+template_ET = <Element 'group' at 0x7fffef8e6a70>, top = False
+
+    def handle_extend(self, template_text=None, template_ET=None, top=True):
+        """
+        Function to handle all extend tags including nested within groups.
+    
+        :param template_text: (str) template string
+        :return: (str) final template string after extending it
+        """
+        # load template string to XML etree object
+        if template_text:
+            template_ET = self.construct_etree(template_text)
+        # load macro functions from top template into self.macro dict
+        if top == True:
+            for child in template_ET:
+                if child.tag == "macro":
+                    self.parse_macro(child)
+        # recursively iterate over etree handling extend tags
+        for index, child in enumerate(template_ET):
+            if child.tag == "extend":
+                path_to_template = child.attrib.get("template", "")
+                content = self._ttp_["utils"]["load_files"](path_to_template, read=True)
+                if content[0][1] == path_to_template:
+>                   raise FileNotFoundError(
+                        "template.extend: failed load extend tag content at path: {}".format(
+                            path_to_template
+                        )
+                    )
+[1m[31mE                   FileNotFoundError: template.extend: failed load extend tag content at path: ./assets/test_extend_tag_bgp_config.txt[0m
+
+[1m[31mttp/ttp.py[0m:1338: FileNotFoundError
+[33m=============================== warnings summary ===============================[0m
+test/pytest/test_answers_and_docs.py:6747
+  /build/source/test/pytest/test_answers_and_docs.py:6747: DeprecationWarning: invalid escape sequence '\s'
+    template = """
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[36m[1m=========================== short test summary info ============================[0m
+[31mFAILED[0m test/pytest/test_ttp_parser_methods.py::[1mtest_get_template_method_nested_templates[0m - FileNotFoundError: template.extend: failed load extend tag content at path:...
+[31m====== [31m[1m1 failed[0m, [32m226 passed[0m, [33m2 skipped[0m, [33m23 deselected[0m, [33m1 warning[0m[31m in 2.79s[0m[31m ======[0m
+/nix/store/chilfhdcsnmwjl7igrw26j1lrc0zar35-stdenv-linux/setup: line 1570: pop_var_context: head of shell_variables not a function context
+
+```
+### Additional context
+
+I started encountering this error when I tried to upgrade to the latest nixos-unstable-small c85d08692966cf022b0a741a794cb1650602d8af, because `ansible` depends on `ttp`.
+
+I see `"python3Packages.ttp:` was upgraded recently in 8867ba18082bf29d2a7854df79937a54a7b507dc, and reverting that commit does fix the build for me, but it may make more sense to fix the package directly.
+
+That got merged to master via staging-next  in https://github.com/NixOS/nixpkgs/pull/209180
+
+### Notify maintainers
+
+@mweinelt
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.17, NixOS, 23.05 (Stoat), 23.05.git.befc83905c96`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos-21.11pre329341.9e70e9f732f"`
+ - nixpkgs: `/etc/nixos/aij/unstable`
+
+```
+
 ---
- pkgs/development/tools/dot-http/default.nix | 28 ---------------------
- pkgs/top-level/aliases.nix                  |  3 ++-
- pkgs/top-level/all-packages.nix             |  5 ----
- 3 files changed, 2 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/development/tools/dot-http/default.nix
-
-diff --git a/pkgs/development/tools/dot-http/default.nix b/pkgs/development/tools/dot-http/default.nix
-deleted file mode 100644
-index d5a507d4ebba..000000000000
---- a/pkgs/development/tools/dot-http/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, libiconv, Security }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "dot-http";
--  version = "0.2.0";
--
--  src = fetchFromGitHub {
--    owner = "bayne";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1s2q4kdldhb5gd14g2h6vzrbjgbbbs9zp2dgmna0rhk1h4qv0mml";
--  };
--
--  cargoSha256 = "013jyp2bgmssj1c18lm8jkb6q6jlhdrqzmyri6k5lgmfmb9dvkii";
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
--    libiconv Security
--  ];
--
--  meta = with lib; {
--    description = "Text-based scriptable HTTP client";
--    homepage = "https://github.com/bayne/dot-http";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ mredaelli ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 14b6813451a7..34074960ba9f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -367,10 +367,11 @@ mapAliases ({
-   docker-edge = throw "'docker-edge' has been removed, it was an alias for 'docker'"; # Added 2022-06-05
-   dolphinEmu = dolphin-emu; # Added 2021-11-10
-   dolphinEmuMaster = dolphin-emu-beta; # Added 2021-11-10
-+  dot-http = throw "'dot-http' has been removed: abandoned by upstream. Use hurl instead."; # Added 2023-01-16
-   dotnet-netcore = dotnet-runtime; # Added 2021-10-07
-   double_conversion = throw "'double_conversion' has been renamed to/replaced by 'double-conversion'"; # Converted to throw 2022-02-22
--  dragon-drop = throw "'dragon-drop' has been removed in favor of 'xdragon'"; # Added 2022-04-10;
-   draftsight = throw "draftsight has been removed, no longer available as freeware"; # Added 2020-08-14
-+  dragon-drop = throw "'dragon-drop' has been removed in favor of 'xdragon'"; # Added 2022-04-10;
-   dust = throw "dust has been removed: abandoned by upstream"; # Added 2022-04-21
-   dvb_apps = throw "dvb_apps has been removed"; # Added 2020-11-03
-   dwarf_fortress = throw "'dwarf_fortress' has been renamed to/replaced by 'dwarf-fortress'"; # Converted to throw 2022-02-22
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7fe76b74ca96..f9748b9ea1c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2577,11 +2577,6 @@ with pkgs;
- 
-   dpt-rp1-py = callPackage ../tools/misc/dpt-rp1-py { };
- 
--  dot-http = callPackage ../development/tools/dot-http {
--    openssl = openssl_1_1;
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
--
-   doona = callPackage ../tools/security/doona { };
- 
-   dotter = callPackage ../tools/misc/dotter {
+GitHub: https://github.com/NixOS/nixpkgs/issues/211147
