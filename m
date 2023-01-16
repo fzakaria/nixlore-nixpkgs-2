@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracut: init at 059
-Date: Mon, 16 Jan 2023 17:28:50 +0000
-Message-ID: <210075.rc1071466004@nixpkgs.nixlore.dev>
-In-Reply-To: <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
-References: <210075@nixpkgs.nixlore.dev> <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_19: 1.19.4 -> 1.19.5
+Date: Mon, 16 Jan 2023 17:48:56 +0000
+Message-ID: <210123.c1384381212@nixpkgs.nixlore.dev>
+In-Reply-To: <210123@nixpkgs.nixlore.dev>
+References: <210123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1071466004
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210123#issuecomment-1384381212
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +      lz4
-> +      lzop
-> +      squashfsTools
-> +      util-linux
-> +      xz
-> +      zstd
-> +    ]}
-> +  '';
-
-Also did you consider using one list of packages for PATH? Micro managing all executables is not really worth it here IMO
+Successfully created backport PR #211119 for `staging-22.11`.
