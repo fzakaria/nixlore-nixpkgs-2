@@ -1,44 +1,108 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xaos: 3.6 -> 4.2.1
-Date: Mon, 16 Jan 2023 18:48:16 +0000
-Message-ID: <211129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xaos: 3.6 -> 4.2.1
+Date: Mon, 16 Jan 2023 18:48:17 +0000
+Message-ID: <211129.patch.5c4ec61e96c4@nixpkgs.nixlore.dev>
+In-Reply-To: <211129@nixpkgs.nixlore.dev>
+References: <211129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211129/commits/5c4ec61e96c4fa58e8ec0d1728ba5c7d082e90aa
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-> XaoS (pronounced chaos) lets you dive into fractals in one fluid, continuous motion. It has many other features like a wide array of different fractal types and coloring modes, autopilot, random palette generation, color cycling, and animated tutorials. 
-
-Our XaoS is way out-of-date.
-
-https://xaos-project.github.io/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211129
-base-commit: 86f29625e748f34db7f3779d1894d15e3fbe9288
+ pkgs/applications/graphics/xaos/default.nix | 56 ++++++++++++++-------
+ pkgs/top-level/all-packages.nix             |  4 +-
+ 2 files changed, 38 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xaos/default.nix b/pkgs/applications/graphics/xaos/default.nix
+index 2ba96fda3f0b..e79f322be5e4 100644
+--- a/pkgs/applications/graphics/xaos/default.nix
++++ b/pkgs/applications/graphics/xaos/default.nix
+@@ -1,32 +1,50 @@
+-{ lib, stdenv, fetchurl, aalib, gsl, libpng, libX11, xorgproto, libXext
+-, libXt, zlib, gettext, intltool, perl }:
++{ lib, stdenv, fetchFromGitHub, qmake, qtbase, qttools, wrapQtAppsHook, copyDesktopItems }:
+ 
+-stdenv.mkDerivation rec {
++let datapath = "$out/share/XaoS";
++in stdenv.mkDerivation rec {
+   pname = "xaos";
+-  version = "3.6";
++  version = "4.2.1";
++  outputs = [ "out" "man" ];
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/xaos/${pname}-${version}.tar.gz";
+-    sha256 = "15cd1cx1dyygw6g2nhjqq3bsfdj8sj8m4va9n75i0f3ryww3x7wq";
++  src = fetchFromGitHub {
++    owner = "xaos-project";
++    repo = pname;
++    rev = "release-${version}";
++    hash = "sha256-JLF8Mz/OHZEEJG/aryKQuJ6B5R8hPJdvln7mbKoqXFU=";
+   };
+ 
+-  hardeningDisable = [ "format" ];
++  nativeBuildInputs = [ qmake qttools wrapQtAppsHook copyDesktopItems ];
++  buildInputs = [ qtbase ];
+ 
+-  nativeBuildInputs = [ intltool ];
+-  buildInputs = [
+-    aalib gsl libpng libX11 xorgproto libXext
+-    libXt zlib gettext perl
+-  ];
++  QMAKE_LRELEASE = "lrelease";
++  DEFINES = [ "USE_OPENGL" "USE_FLOAT128" ];
+ 
+-  preConfigure = ''
+-    sed -e s@/usr/@"$out/"@g -i configure $(find . -name 'Makefile*')
+-    mkdir -p $out/share/locale
++  postPatch = ''
++    substituteInPlace src/include/config.h \
++      --replace "/usr/share/XaoS" "${datapath}"
+   '';
+ 
+-  meta = {
+-    homepage = "http://xaos.sourceforge.net/";
+-    description = "Fractal viewer";
++  desktopItems = [ "xdg/xaos.desktop" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D bin/xaos "$out/bin/xaos"
++
++    mkdir -p "${datapath}"
++    cp -r tutorial examples catalogs "${datapath}"
++
++    install -D "xdg/${pname}.png" "$out/share/icons/${pname}.png"
++
++    install -D doc/xaos.6 "$man/man6/xaos.6"
++    runHook postInstall
++  '';
++
++  meta = src.meta // {
++    description = "Real-time interactive fractal zoomer";
++    homepage = "https://xaos-project.github.io/";
+     license = lib.licenses.gpl2Plus;
+     platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ ehmry ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b78cb7e02726..71c76851dad3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33529,9 +33529,7 @@ with pkgs;
+ 
+   xannotate = callPackage ../tools/X11/xannotate {};
+ 
+-  xaos = callPackage ../applications/graphics/xaos {
+-    libpng = libpng12;
+-  };
++  xaos = libsForQt5.callPackage ../applications/graphics/xaos { };
+ 
+   xastir = callPackage ../applications/misc/xastir {
+     rastermagick = imagemagick6;
