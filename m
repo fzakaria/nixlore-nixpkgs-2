@@ -1,16 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: add vscode-with-extensions compatibility
-Date: Fri, 13 Jan 2023 04:50:59 +0000
-Message-ID: <192889.c1381312520@nixpkgs.nixlore.dev>
-In-Reply-To: <192889@nixpkgs.nixlore.dev>
-References: <192889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.edlib: init at 1.3.9
+Date: Mon, 16 Jan 2023 05:44:14 +0000
+Message-ID: <192695.r1249592095@nixpkgs.nixlore.dev>
+In-Reply-To: <192695@nixpkgs.nixlore.dev>
+References: <192695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192889#issuecomment-1381312520
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695#pullrequestreview-1249592095
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg seems happy
-why no merge?
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
