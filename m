@@ -1,13 +1,13 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] rocm-related: implement more derivations
-Date: Mon, 16 Jan 2023 21:15:32 +0000
-Message-ID: <206995.rc1071582566@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 21:42:56 +0000
+Message-ID: <206995.rc1071593379@nixpkgs.nixlore.dev>
 In-Reply-To: <206995.rc1071210726@nixpkgs.nixlore.dev>
 References: <206995@nixpkgs.nixlore.dev> <206995.rc1071210726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995#discussion_r1071582566
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995#discussion_r1071593379
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rocmSupport = false;
 > +  };
 
-Wait, is the individual output limit 2GB, or the total sum of outputs?
-Last I checked because of GNOME at least the total sum should be 3GB.
+Unfortunately I don't think hydra has any support  for a `meta.hydraMaxOutputSize` or anything
