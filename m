@@ -1,17 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: pass EFI variable flags during update too
-Date: Mon, 16 Jan 2023 23:48:47 +0000
-Message-ID: <211151.c1384677400@nixpkgs.nixlore.dev>
-In-Reply-To: <211151@nixpkgs.nixlore.dev>
-References: <211151@nixpkgs.nixlore.dev>
+Subject: Cairo-Dock
+Date: Mon, 16 Jan 2023 23:51:24 +0000
+Message-ID: <211159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211151#issuecomment-1384677400
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211159
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see how the test failure could be related to my change?
+**Project description**
+airo-Dock is a pretty, light and convenient interface to your GNU/Linux and BSD desktop, able to replace advantageously your system panel!
 
-Yeah, I don't either, since the update test's configuration just passes the same flags to `bootctl update` as it always would...
+**Metadata**
+
+* homepage URL:http://glx-dock.org/
+* source URL:https://github.com/Cairo-Dock
+* license: GPL-3.0 license 
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211159
