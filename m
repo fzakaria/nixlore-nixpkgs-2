@@ -1,15 +1,17 @@
-From: "suominen" <suominen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colorless: init at 109
-Date: Mon, 16 Jan 2023 07:45:20 +0000
-Message-ID: <210866.c1383612251@nixpkgs.nixlore.dev>
-In-Reply-To: <210866@nixpkgs.nixlore.dev>
-References: <210866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapper: fix "type=oneshot" error in snapper-boot.service
+Date: Mon, 16 Jan 2023 07:49:00 +0000
+Message-ID: <211044.r1249686570@nixpkgs.nixlore.dev>
+In-Reply-To: <211044@nixpkgs.nixlore.dev>
+References: <211044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210866#issuecomment-1383612251
-X-GitHub-Login: suominen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211044#pullrequestreview-1249686570
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @tejing1. I've split the commit into separate maintainer and package additions.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
