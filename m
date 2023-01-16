@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05: gitlab-runner is out of date with gitlab version
-Date: Sat, 07 Jan 2023 19:47:34 +0000
-Message-ID: <143170.closed.1673120854@nixpkgs.nixlore.dev>
-In-Reply-To: <143170@nixpkgs.nixlore.dev>
-References: <143170@nixpkgs.nixlore.dev>
+Subject: Re: Markdown preview not working in JetBrains products
+Date: Mon, 16 Jan 2023 12:06:19 +0000
+Message-ID: <143122.c1383954799@nixpkgs.nixlore.dev>
+In-Reply-To: <143122@nixpkgs.nixlore.dev>
+References: <143122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143170
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143122#issuecomment-1383954799
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is probably fixed by https://github.com/NixOS/nixpkgs/pull/196738.
