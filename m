@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] just: 1.11.0 -> 1.12.0
-Date: Mon, 16 Jan 2023 00:42:52 +0000
-Message-ID: <210527.c1383307129@nixpkgs.nixlore.dev>
-In-Reply-To: <210527@nixpkgs.nixlore.dev>
-References: <210527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoflare: 1.6.11 -> 1.6.12
+Date: Mon, 16 Jan 2023 02:49:18 +0000
+Message-ID: <210550.merged.1673837358@nixpkgs.nixlore.dev>
+In-Reply-To: <210550@nixpkgs.nixlore.dev>
+References: <210550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210527#issuecomment-1383307129
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210550
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 210527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- dogdns
-- just
-- kabeljau
+Merged into master as 44a58edc8bad1534602517be0f555790ce54acc7.
