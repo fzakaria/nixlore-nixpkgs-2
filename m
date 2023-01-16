@@ -1,27 +1,29 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-epub-thumbnailer: init at 1.7
-Date: Mon, 16 Jan 2023 21:40:17 +0000
-Message-ID: <211138.rc1071592341@nixpkgs.nixlore.dev>
-In-Reply-To: <211138.patch.eb37ec00ff77@nixpkgs.nixlore.dev>
-References: <211138@nixpkgs.nixlore.dev> <211138.patch.eb37ec00ff77@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 21:42:32 +0000
+Message-ID: <211138.rc1071593226@nixpkgs.nixlore.dev>
+In-Reply-To: <211138.rc1071553173@nixpkgs.nixlore.dev>
+References: <211138@nixpkgs.nixlore.dev> <211138.rc1071553173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211138#discussion_r1071592341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211138#discussion_r1071593226
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gnome-epub-thumbnailer/default.nix b/pkgs/applications/misc/gnome-epub-thumbnailer/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/desktops/gnome/misc/gnome-epub-thumbnailer/default.nix b/pkgs/desktops/gnome/misc/gnome-epub-thumbnailer/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +    wrapGAppsNoGuiHook
+> +  nativeBuildInputs = [
+> +    libxml2
 > +    meson
 > +    ninja
 > +    pkg-config
 > +  ];
 > +
 > +  buildInputs = [
-> +    gdk-pixbuf
 
-Still want `glib` here for completeness, even though it is propagated.
+I meant for epubs with SVG file as a cover.
+
+Not sure what you mean by SVG generation – thumbnailers car really only generate PNGs.
