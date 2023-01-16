@@ -1,20 +1,39 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wordpress: add settings option
-Date: Mon, 16 Jan 2023 16:26:11 +0000
-Message-ID: <210701.r1250431572@nixpkgs.nixlore.dev>
-In-Reply-To: <210701@nixpkgs.nixlore.dev>
-References: <210701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.0.1 -> 4.0.2
+Date: Mon, 16 Jan 2023 16:35:52 +0000
+Message-ID: <210742.r1250443377@nixpkgs.nixlore.dev>
+In-Reply-To: <210742@nixpkgs.nixlore.dev>
+References: <210742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210701#pullrequestreview-1250431572
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210742#pullrequestreview-1250443377
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good overall, thank you :)
-As one additional thought: could we possibly go without the `extraConfig` option? The WordPress docs list the `@ini_set` only as a fallback for when one can't edit the `php.ini`. Something like #209253 could be of help here, but that could very well be another PR.
+nixpkgs-review happy on x86_64 (failure of credslayer is not caused by this change). The failure on Darwin x86_64 is due to #210961.
 
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+Result of `nixpkgs-review pr 210742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- credslayer
+
+  11 packages built:
+
+- compactor
+- dbmonster
+- haka
+- hfinger
+- ostinato
+- python310Packages.pyshark
+- python311Packages.pyshark
+- termshark
+- tshark (wireshark-cli)
+- wifite2
+- wireshark (wireshark-qt)
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
