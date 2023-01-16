@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nagelfar: init at 1.3.3
-Date: Mon, 16 Jan 2023 14:53:49 +0000
-Message-ID: <199106.rc1071332321@nixpkgs.nixlore.dev>
-In-Reply-To: <199106.patch.a181c29f9189@nixpkgs.nixlore.dev>
-References: <199106@nixpkgs.nixlore.dev> <199106.patch.a181c29f9189@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 14:54:09 +0000
+Message-ID: <199106.rc1071332649@nixpkgs.nixlore.dev>
+In-Reply-To: <199106.rc1071332321@nixpkgs.nixlore.dev>
+References: <199106@nixpkgs.nixlore.dev> <199106.rc1071332321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#discussion_r1071332321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#discussion_r1071332649
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,36 @@
 > +{ lib, stdenv, fetchzip, tcl, tcllib, tk, runtimeShell }:
 
-`runtimeShell` seems unused
+And same for `stdenv` actually
