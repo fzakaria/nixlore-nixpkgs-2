@@ -1,19 +1,19 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resgate: init at 1.7.5
-Date: Mon, 16 Jan 2023 14:38:54 +0000
-Message-ID: <211061.c1384160507@nixpkgs.nixlore.dev>
-In-Reply-To: <211061@nixpkgs.nixlore.dev>
-References: <211061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.25.0 -> 0.26.0
+Date: Mon, 16 Jan 2023 14:43:04 +0000
+Message-ID: <211077.r1250288769@nixpkgs.nixlore.dev>
+In-Reply-To: <211077@nixpkgs.nixlore.dev>
+References: <211077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211061#issuecomment-1384160507
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211077#pullrequestreview-1250288769
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211061` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thank you, lgtm.
 
-- resgate
+Reviewed-by: muscaln <muscaln@users.noreply.github.com>
