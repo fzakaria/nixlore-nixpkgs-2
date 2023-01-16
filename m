@@ -1,15 +1,17 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "jdbaldry" <jdbaldry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: add missing libxcrypt dep
-Date: Sun, 15 Jan 2023 20:15:30 +0000
-Message-ID: <201848.closed.1673813730@nixpkgs.nixlore.dev>
-In-Reply-To: <201848@nixpkgs.nixlore.dev>
-References: <201848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Mon, 16 Jan 2023 09:02:48 +0000
+Message-ID: <201562.c1383695759@nixpkgs.nixlore.dev>
+In-Reply-To: <201562@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201848
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1383695759
+X-GitHub-Login: jdbaldry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the feedback, I really appreciate the explanation!
+
+I apologize for not getting time to work through the requested changes yet. It's still in my mind and I anticipate getting some time to work on this in the next week.
