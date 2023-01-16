@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miopengemm: 5.4.1 -> 5.4.2
-Date: Mon, 16 Jan 2023 13:00:54 +0000
-Message-ID: <211087.patch.b8817fdeb095@nixpkgs.nixlore.dev>
-In-Reply-To: <211087@nixpkgs.nixlore.dev>
-References: <211087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gitlab: 15.7.2 -> 15.7.3
+Date: Mon, 16 Jan 2023 13:01:21 +0000
+Message-ID: <211072.merged.1673874081@nixpkgs.nixlore.dev>
+In-Reply-To: <211072@nixpkgs.nixlore.dev>
+References: <211072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211087/commits/b8817fdeb0955290b909aec92a2a7b4d80a1fa98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211072
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/miopengemm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
-index 45c83021162c..ebef3685c6a9 100644
---- a/pkgs/development/libraries/miopengemm/default.nix
-+++ b/pkgs/development/libraries/miopengemm/default.nix
-@@ -31,7 +31,7 @@ let
-   };
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "miopengemm";
--  version = "5.4.1";
-+  version = "5.4.2";
- 
-   outputs = [
-     "out"
+Merged into release-22.11 as 6b9e7f5895ceae12b5648fb9c26e560d27ae7f59.
