@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cp2k: 2022.2 -> 2023.1
-Date: Mon, 16 Jan 2023 13:41:03 +0000
-Message-ID: <210756.merged.1673876463@nixpkgs.nixlore.dev>
-In-Reply-To: <210756@nixpkgs.nixlore.dev>
-References: <210756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: add settings option
+Date: Mon, 16 Jan 2023 14:43:26 +0000
+Message-ID: <210701.r1250289270@nixpkgs.nixlore.dev>
+In-Reply-To: <210701@nixpkgs.nixlore.dev>
+References: <210701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210756
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210701#pullrequestreview-1250289270
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e04f1c4e0cbcb50aa74bc8734f79bf031bc1b333.
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
