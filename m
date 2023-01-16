@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pwndbg: 2022.08.30 -> 2022.12.19
-Date: Sun, 15 Jan 2023 23:13:30 +0000
-Message-ID: <207110.merged.1673824410@nixpkgs.nixlore.dev>
-In-Reply-To: <207110@nixpkgs.nixlore.dev>
-References: <207110@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 00:32:47 +0000
+Message-ID: <207110.rc1070724607@nixpkgs.nixlore.dev>
+In-Reply-To: <207110.rc1070709300@nixpkgs.nixlore.dev>
+References: <207110@nixpkgs.nixlore.dev> <207110.rc1070709300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207110
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207110#discussion_r1070724607
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b16bfa3941b66d806df4dffbbf724c21346336f7.
+> diff --git a/pkgs/development/tools/misc/pwndbg/default.nix b/pkgs/development/tools/misc/pwndbg/default.nix
+> @@ -8,38 +8,45 @@
+> [...]
+> +    unicorn
+> +    rpyc
+>    ];
+> +  binPath = lib.makeBinPath ([
+> +    python3.pkgs.pwntools   # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/wrappers/checksec.py#L8
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    python3.pkgs.ropper     # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/commands/ropper.py#L30
+> +    python3.pkgs.ROPGadget  # ref: https://github.com/pwndbg/pwndbg/blob/2022.12.19/pwndbg/commands/rop.py#L32
+
+👍 didn't know
