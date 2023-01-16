@@ -1,17 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracee: 0.9.2 -> 0.10.0
-Date: Mon, 16 Jan 2023 10:11:19 +0000
-Message-ID: <199512.c1383802023@nixpkgs.nixlore.dev>
-In-Reply-To: <199512@nixpkgs.nixlore.dev>
-References: <199512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nagelfar: init at 1.3.3
+Date: Mon, 16 Jan 2023 12:50:14 +0000
+Message-ID: <199106.rc1071205796@nixpkgs.nixlore.dev>
+In-Reply-To: <199106.patch.a181c29f9189@nixpkgs.nixlore.dev>
+References: <199106@nixpkgs.nixlore.dev> <199106.patch.a181c29f9189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199512#issuecomment-1383802023
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#discussion_r1071205796
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might need to also add GPLv2+ to the license
+> diff --git a/pkgs/development/tools/nagelfar/default.nix b/pkgs/development/tools/nagelfar/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  ];
+> +
+> +  dontUnpack = true;
+> +  dontBuild = true;
+> +  dontConfigure = true;
+> +
+> +  installPhase = ''
+> +    mkdir -pv $out/bin
 
-https://github.com/aquasecurity/tracee/issues/2588
+Can get away with `install -Dm`
