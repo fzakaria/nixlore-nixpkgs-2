@@ -1,53 +1,54 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenv: extend buffer overflow check coverage
-Date: Mon, 16 Jan 2023 18:08:35 +0000
-Message-ID: <211122.patch.a655823fd36a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] glibc: disable warning about _FORTIFY_SOURCE >2
+Date: Mon, 16 Jan 2023 18:08:36 +0000
+Message-ID: <211122.patch.01412745f527@nixpkgs.nixlore.dev>
 In-Reply-To: <211122@nixpkgs.nixlore.dev>
 References: <211122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211122/commits/a655823fd36abb133a1a53cd263ebf7a3d393d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211122/commits/01412745f527f70f6263e6493754e0e48d6eb3af
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the -D_FORTIFY_SOURCE=2 compiler option with -D_FORTIFY_SOURCE=3
-to extend coverage of buffer overflow checks.
-
-With -D_FORTIFY_SOURCE=2, overflow protection is limited to buffers
-whose size can be determined at compile time. glibc 2.34 introduces a
-new fortification level (-D_FORTIFY_SOURCE=3) that permits checks for
-buffers whose size needs to be computed at run time, when used with
-GCC ≥ 12 or Clang ≥ 9.
 ---
- doc/stdenv/stdenv.chapter.md                   | 2 +-
- pkgs/build-support/cc-wrapper/add-hardening.sh | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/glibc/common.nix        |  3 +++
+ .../libraries/glibc/fortify-source-warning.patch   | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/glibc/fortify-source-warning.patch
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 7d861860a723..b4661c9c1363 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -1221,7 +1221,7 @@ bin/blib.a(bios_console.o): In function `bios_handle_cup':
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 780a3e091daf..5df5bad41e8b 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -88,6 +88,9 @@ stdenv.mkDerivation ({
+       ./nix-nss-open-files.patch
  
- #### `fortify` {#fortify}
- 
--Adds the `-O2 -D_FORTIFY_SOURCE=2` compiler options. During code generation the compiler knows a great deal of information about buffer sizes (where possible), and attempts to replace insecure unlimited length buffer function calls with length-limited ones. This is especially useful for old, crufty code. Additionally, format strings in writable memory that contain `%n` are blocked. If an application depends on such a format string, it will need to be worked around.
-+Adds the `-O2 -D_FORTIFY_SOURCE=3` compiler options. During code generation the compiler knows a great deal of information about buffer sizes (where possible), and attempts to replace insecure unlimited length buffer function calls with length-limited ones. This is especially useful for old, crufty code. Additionally, format strings in writable memory that contain `%n` are blocked. If an application depends on such a format string, it will need to be worked around.
- 
- Additionally, some warnings are enabled which might trigger build failures if compiler warnings are treated as errors in the package build. In this case, set `NIX_CFLAGS_COMPILE` to `-Wno-error=warning-type`.
- 
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index b23fda1fed75..6bdfc2539d2d 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -40,7 +40,7 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling fortify >&2; fi
-       # Use -U_FORTIFY_SOURCE to avoid warnings on toolchains that explicitly
-       # set -D_FORTIFY_SOURCE=0 (like 'clang -fsanitize=address').
--      hardeningCFlags+=('-O2' '-U_FORTIFY_SOURCE' '-D_FORTIFY_SOURCE=2')
-+      hardeningCFlags+=('-O2' '-U_FORTIFY_SOURCE' '-D_FORTIFY_SOURCE=3')
-       ;;
-     stackprotector)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling stackprotector >&2; fi
+       ./0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
++
++      /* Disable warning about _FORTIFY_SOURCE >2 */
++      ./fortify-source-warning.patch
+     ]
+     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
+     ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
+diff --git a/pkgs/development/libraries/glibc/fortify-source-warning.patch b/pkgs/development/libraries/glibc/fortify-source-warning.patch
+new file mode 100644
+index 000000000000..8f202ab14f47
+--- /dev/null
++++ b/pkgs/development/libraries/glibc/fortify-source-warning.patch
+@@ -0,0 +1,14 @@
++diff --git a/include/features.h b/include/features.h
++index 7d2c7a4f..15909cc5 100644
++--- a/include/features.h
+++++ b/include/features.h
++@@ -420,9 +420,6 @@
++ #  endif
++ #  define __USE_FORTIFY_LEVEL 3
++ # elif _FORTIFY_SOURCE > 1
++-#  if _FORTIFY_SOURCE > 2
++-#   warning _FORTIFY_SOURCE > 2 is treated like 2 on this platform
++-#  endif
++ #  define __USE_FORTIFY_LEVEL 2
++ # else
++ #  define __USE_FORTIFY_LEVEL 1
