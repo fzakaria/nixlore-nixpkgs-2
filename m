@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dracut: init at 059
-Date: Mon, 16 Jan 2023 17:25:51 +0000
-Message-ID: <210075.rc1071464036@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 17:26:53 +0000
+Message-ID: <210075.rc1071464760@nixpkgs.nixlore.dev>
 In-Reply-To: <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
 References: <210075@nixpkgs.nixlore.dev> <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1071464036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1071464760
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
 > @@ -0,0 +1,128 @@
 > [...]
-> +    ]}
-> +    wrapProgram $out/bin/dracut-catimages --set PATH ${lib.makeBinPath [
 > +      coreutils
-> +      cpio
+> +      util-linux
+> +    ]} --prefix DRACUT_PATH : ${lib.makeBinPath [
+> +      bash
+> +      binutils
+> +      coreutils
 > +      findutils
-> +      gzip
-> +    ]}
-> +    wrapProgram $out/bin/lsinitrd --set PATH ${lib.makeBinPath [
+> +      glibc
 
-Why is PATH overwritten here?
+glibc in PATH, you are sure?
