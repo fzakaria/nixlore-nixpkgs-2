@@ -1,82 +1,156 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mtxclient: 0.8.2 -> 0.9.0
-Date: Mon, 16 Jan 2023 10:11:28 +0000
-Message-ID: <211064.patch.b96e89c6e497@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nheko: 0.10.2 -> 0.11.0
+Date: Mon, 16 Jan 2023 10:11:29 +0000
+Message-ID: <211064.patch.95353342b8fa@nixpkgs.nixlore.dev>
 In-Reply-To: <211064@nixpkgs.nixlore.dev>
 References: <211064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211064/commits/b96e89c6e497c8ac58cdcbe0c3362fc756b475ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211064/commits/95353342b8faa558f5b40de3ca951cf30531e94c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 479a3d283f712152660258edc40d26a937ebda7b)
+(cherry picked from commit a6276cce2180a7e0a9456734ca12f9abfbb0e628)
 ---
- .../libraries/mtxclient/default.nix           | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ .../instant-messengers/nheko/default.nix      | 78 ++++++++++---------
+ 1 file changed, 40 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
-index 7f4585c640e1..7513614a51e8 100644
---- a/pkgs/development/libraries/mtxclient/default.nix
-+++ b/pkgs/development/libraries/mtxclient/default.nix
-@@ -1,26 +1,28 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index 50d68eeeba1c..901d476dc62c 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -1,30 +1,31 @@
+ { lib
+ , stdenv
++, mkDerivation
  , fetchFromGitHub
- , fetchpatch
  , cmake
- , pkg-config
--, openssl
--, olm
--, spdlog
--, nlohmann_json
- , coeurl
--, libevent
- , curl
+ , asciidoc
++, pkg-config
++, boost17x
+ , cmark
++, coeurl
++, curl
 +, libevent
++, libsecret
+ , lmdb
+ , lmdbxx
+-, libsecret
+-, mkDerivation
++, mtxclient
 +, nlohmann_json
 +, olm
-+, openssl
+ , qtbase
++, qtgraphicaleffects
++, qtimageformats
+ , qtkeychain
+ , qtmacextras
+ , qtmultimedia
+-, qtimageformats
+-, qttools
+ , qtquickcontrols2
+-, qtgraphicaleffects
+-, mtxclient
+-, boost17x
++, qttools
 +, re2
-+, spdlog
- }:
+ , spdlog
+-, olm
+-, pkg-config
+-, nlohmann_json
+-, coeurl
+-, libevent
+-, curl
+ , voipSupport ? true
+ , gst_all_1
+ , libnice
+@@ -32,49 +33,50 @@
  
- stdenv.mkDerivation rec {
-   pname = "mtxclient";
--  version = "0.8.2";
-+  version = "0.9.0";
+ mkDerivation rec {
+   pname = "nheko";
+-  version = "0.10.2";
++  version = "0.11.0";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
-     repo = "mtxclient";
+     repo = "nheko";
      rev = "v${version}";
--    sha256 = "sha256-x2c+wZWAWYoKxSqEezoInw3SwcGo9dQNDvuq7racLBA=";
-+    hash = "sha256-39tdTY2emN3/FxZxwl6dcQn1bOgybws166wqFPJl68M=";
+-    sha256 = "sha256-gid8XOZ1/hMDGNbse4GYfcAdqHiySWyy4isBgcpekIQ=";
++    hash = "sha256-4Xe3eRnDkgyYB+hUP8TBWTt+m29HVtgcqVEQUUsIpCY=";
    };
  
-   postPatch = ''
-@@ -39,14 +41,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+-    lmdbxx
++    asciidoc
      cmake
++    lmdbxx
      pkg-config
-   ];
-+
-   buildInputs = [
--    spdlog
--    nlohmann_json
--    openssl
--    olm
-     coeurl
--    libevent
-     curl
-+    libevent
-+    nlohmann_json
-+    olm
-+    openssl
-+    re2
-+    spdlog
+-    asciidoc
    ];
  
+   buildInputs = [
+-    nlohmann_json
+-    mtxclient
+-    olm
+     boost17x
++    cmark
++    coeurl
++    curl
++    libevent
+     libsecret
+     lmdb
+-    spdlog
+-    cmark
++    mtxclient
++    nlohmann_json
++    olm
+     qtbase
+-    qtmultimedia
+-    qtimageformats
+-    qttools
+-    qtquickcontrols2
+     qtgraphicaleffects
++    qtimageformats
+     qtkeychain
+-    coeurl
+-    libevent
+-    curl
++    qtmultimedia
++    qtquickcontrols2
++    qttools
++    re2
++    spdlog
+   ] ++ lib.optional stdenv.isDarwin qtmacextras
+-    ++ lib.optionals voipSupport (with gst_all_1; [
+-      gstreamer
+-      gst-plugins-base
+-      (gst-plugins-good.override { qt5Support = true; })
+-      gst-plugins-bad
+-      libnice
+-    ]);
++  ++ lib.optionals voipSupport (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    (gst-plugins-good.override { qt5Support = true; })
++    gst-plugins-bad
++    libnice
++  ]);
+ 
+   cmakeFlags = [
+     "-DCOMPILE_QML=ON" # see https://github.com/Nheko-Reborn/nheko/issues/389
+@@ -88,11 +90,11 @@ mkDerivation rec {
    meta = with lib; {
+     description = "Desktop client for the Matrix protocol";
+     homepage = "https://github.com/Nheko-Reborn/nheko";
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ ekleog fpletz ];
+     platforms = platforms.all;
+     # Should be fixable if a higher clang version is used, see:
+     # https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619287177
+-    broken = stdenv.targetPlatform.isDarwin;
+-    license = licenses.gpl3Plus;
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
