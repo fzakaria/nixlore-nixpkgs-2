@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iputils: 20211215 -> 20221126
-Date: Mon, 16 Jan 2023 08:38:07 +0000
-Message-ID: <209264.merged.1673858287@nixpkgs.nixlore.dev>
-In-Reply-To: <209264@nixpkgs.nixlore.dev>
-References: <209264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] steamtinkerlaunch: init at 11.11
+Date: Mon, 16 Jan 2023 08:40:17 +0000
+Message-ID: <209235.merged.1673858417@nixpkgs.nixlore.dev>
+In-Reply-To: <209235@nixpkgs.nixlore.dev>
+References: <209235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209235
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a6f2beeedd3b4087636cf2817ecc4e8de7c80272.
+Merged into release-22.11 as 7939732287edec9ce56a422dcecd0cd9c6909a12.
