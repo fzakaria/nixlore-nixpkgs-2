@@ -1,13 +1,13 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Mon, 16 Jan 2023 02:43:04 +0000
-Message-ID: <206907.rc1070770617@nixpkgs.nixlore.dev>
+Date: Mon, 16 Jan 2023 02:47:04 +0000
+Message-ID: <206907.rc1070771960@nixpkgs.nixlore.dev>
 In-Reply-To: <206907.rc1070737086@nixpkgs.nixlore.dev>
 References: <206907@nixpkgs.nixlore.dev> <206907.rc1070737086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1070770617
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#discussion_r1070771960
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,6 @@ Content-Transfer-Encoding: 8bit
 >          if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
 >          else if (stdenv.targetPlatform.isAarch64 && stdenv.isLinux) then 9
 
-I am testing this branch on aarch64-linux right now, it's quite unlikely to work though.
+> I am testing this branch on aarch64-linux right now, it's quite unlikely to work though.
+
+Indeed, I don't think it will work before #209063...
