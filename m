@@ -1,20 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "elvetemedve" <elvetemedve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-cli: 0.28.0 -> 0.29.0
-Date: Tue, 17 Jan 2023 13:58:33 +0000
-Message-ID: <211240.c1385466223@nixpkgs.nixlore.dev>
-In-Reply-To: <211240@nixpkgs.nixlore.dev>
-References: <211240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jackett: add Systemd sandboxing configuration
+Date: Tue, 17 Jan 2023 13:59:38 +0000
+Message-ID: <211096.rc1072243405@nixpkgs.nixlore.dev>
+In-Reply-To: <211096.rc1071332498@nixpkgs.nixlore.dev>
+References: <211096@nixpkgs.nixlore.dev> <211096.rc1071332498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211240#issuecomment-1385466223
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211096#discussion_r1072243405
+X-GitHub-Login: elvetemedve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211240` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/misc/jackett.nix b/nixos/modules/services/misc/jackett.nix
+> @@ -60,6 +60,56 @@ in
+> [...]
+> +        ProtectKernelLogs = true;
+> +        ProtectKernelModules = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectProc = "invisible";
+> +        ProtectSystem = "strict";
+> +        ReadWritePaths = [
+> +          "${config.users.users.${cfg.user}.home}"
+> +          "/tmp"
 
-  2 packages built:
-
-- arduino-ci
-- arduino-cli
+Looks like `/tmp` is redundant, when `PrivateTmp` is set. I'll update the PR.
