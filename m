@@ -1,32 +1,41 @@
-From: "Corbin Simpson" <cds@corbinsimpson.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Explain why unit tests are disabled.
-Date: Tue, 17 Jan 2023 19:37:27 +0000
-Message-ID: <211269.patch.1f1d1cf5a585@nixpkgs.nixlore.dev>
-In-Reply-To: <211269@nixpkgs.nixlore.dev>
-References: <211269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dit: broaden platforms
+Date: Tue, 17 Jan 2023 19:39:04 +0000
+Message-ID: <211270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269/commits/1f1d1cf5a5854bf709b8382f138e6f4af329b2c1
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211270
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was requested during code review.
----
- pkgs/development/python-modules/yark/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-index 3b03b89ce9bf..c9be7901c14a 100644
---- a/pkgs/development/python-modules/yark/default.nix
-+++ b/pkgs/development/python-modules/yark/default.nix
-@@ -14,6 +14,8 @@ buildPythonPackage rec {
-     click colorama flask requests yt-dlp
-   ];
- 
-+  # There aren't any unit tests. If test discovery runs, it will crash, halting the build.
-+  # When upstream adds unit tests, please configure them here. Thanks! ~ C.
-   doCheck = false;
- 
-   meta = with lib; {
+The description says "Unix", and there's an explicit check for Darwin in the package.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211270
+base-commit: 3b215117a2ea4350ad8f2ae4cb99bf38c9ed86da
