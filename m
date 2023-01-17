@@ -1,20 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging]_git:_2.39.0_=E2=86=92_2.39.1?=
-Date: Tue, 17 Jan 2023 21:38:43 +0000
-Message-ID: <211281.c1386089637@nixpkgs.nixlore.dev>
-In-Reply-To: <211281@nixpkgs.nixlore.dev>
-References: <211281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signaldctl: init at 0.6.1
+Date: Tue, 17 Jan 2023 21:40:22 +0000
+Message-ID: <211219.c1386092995@nixpkgs.nixlore.dev>
+In-Reply-To: <211219@nixpkgs.nixlore.dev>
+References: <211219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211281#issuecomment-1386089637
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211219#issuecomment-1386092995
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Estimating rebuild amount by counting changed Hydra jobs (parallel=unset).
-      1 pkgs-lib-tests
-  20564 x86_64-darwin
-  28692 x86_64-linux
-```
+Result of `nixpkgs-review pr 211219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signaldctl
