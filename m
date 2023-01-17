@@ -1,41 +1,159 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] llvmPackages: use libcxxrt on FreeBSD
-Date: Tue, 17 Jan 2023 12:22:38 +0000
-Message-ID: <211230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] llvmPackages: don't exclude FreeBSD from -lunwind
+Date: Tue, 17 Jan 2023 12:22:39 +0000
+Message-ID: <211230.patch.0bab802ba372@nixpkgs.nixlore.dev>
+In-Reply-To: <211230@nixpkgs.nixlore.dev>
+References: <211230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211230/commits/0bab802ba372ba39b3e37c1f024ab22a8ba12152
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The exception for FreeBSD was added in 0afe9d1f704 ("freebsd packages:
+Init at 13.1"), but it seems to have been erroneous, as e.g. ncurses
+fails to build:
 
-FreeBSD doesn't use LLVM's cxxabi implementation, for backwards compatibility reasons.  Software expects the libcxxrt API when building on FreeBSD.  This fixes the build of `pkgsCross.x86_64-freebsd.boost`.
+	x86_64-unknown-freebsd13-clang++  -o demo ../obj_s/demo.o -L../lib -lncurses++w -L../lib -lformw -lmenuw -lpanelw -lncursesw   -lutil     -DHAVE_CONFIG_H -DBUILDING_NCURSES_CXX -I../c++ -I. -I../include  -DNDEBUG -O2  -fPIC -DPIC
+	x86_64-unknown-freebsd13-ld: error: undefined symbol: _Unwind_Resume
+	>>> referenced by demo.cc
+	>>>               ../obj_s/demo.o:(TestApplication::run())
+	>>> referenced by demo.cc
+	>>>               ../obj_s/demo.o:(_GLOBAL__sub_I_demo.cc)
+	>>> referenced by demo.cc
+	>>>               ../obj_s/demo.o:(NCursesUserItem<UserData>::NCursesUserItem(char const*, char const*, UserData const*))
+	>>> referenced 46 more times
+	clang-12: error: linker command failed with exit code 1 (use -v to see invocation)
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is fixed by undoing the change, adding -lunwind on FreeBSD.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211230
-base-commit: 973592152ed61bb2f5a1abe1fbca183ff61684bd
+ pkgs/development/compilers/llvm/10/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/11/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/12/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/13/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/14/default.nix  | 2 +-
+ pkgs/development/compilers/llvm/7/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/8/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/9/default.nix   | 2 +-
+ pkgs/development/compilers/llvm/git/default.nix | 2 +-
+ 9 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+index 10db99e899a9..4e9953a1fca9 100644
+--- a/pkgs/development/compilers/llvm/10/default.nix
++++ b/pkgs/development/compilers/llvm/10/default.nix
+@@ -157,7 +157,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+index ae9b81ac1a1b..67c3621705c6 100644
+--- a/pkgs/development/compilers/llvm/11/default.nix
++++ b/pkgs/development/compilers/llvm/11/default.nix
+@@ -172,7 +172,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index 132a98b9d769..ad2b9a3fdfd1 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -164,7 +164,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index e62db1bc2c1c..85d734ac5904 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -164,7 +164,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
+index 26c0e2394206..fa1cdb88ee0a 100644
+--- a/pkgs/development/compilers/llvm/14/default.nix
++++ b/pkgs/development/compilers/llvm/14/default.nix
+@@ -167,7 +167,7 @@ let
+         ]
+         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
+         ++ lib.optional
+-          (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false)
++          (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
+           "-lunwind"
+         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+     };
+diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+index f33efb439026..f0412240d7dc 100644
+--- a/pkgs/development/compilers/llvm/7/default.nix
++++ b/pkgs/development/compilers/llvm/7/default.nix
+@@ -164,7 +164,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
+index 0d604189a19f..fe672357cbd4 100644
+--- a/pkgs/development/compilers/llvm/8/default.nix
++++ b/pkgs/development/compilers/llvm/8/default.nix
+@@ -165,7 +165,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
+index 95e05c969cdf..29c44b9991db 100644
+--- a/pkgs/development/compilers/llvm/9/default.nix
++++ b/pkgs/development/compilers/llvm/9/default.nix
+@@ -165,7 +165,7 @@ let
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+       '' + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+         echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+-      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false) ''
++      '' + lib.optionalString (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false) ''
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index c5567d2f2e2a..1bb567df229b 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -166,7 +166,7 @@ let
+         ]
+         ++ lib.optional (!stdenv.targetPlatform.isWasm) "--unwindlib=libunwind"
+         ++ lib.optional
+-          (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && stdenv.targetPlatform.useLLVM or false)
++          (!stdenv.targetPlatform.isWasm && stdenv.targetPlatform.useLLVM or false)
+           "-lunwind"
+         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+     };
