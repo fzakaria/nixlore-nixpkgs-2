@@ -1,42 +1,97 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ladybird: unstable-2022-09-29 -> unstable-2023-01-17
-Date: Tue, 17 Jan 2023 19:15:53 +0000
-Message-ID: <211266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ladybird: unstable-2022-09-29 -> unstable-2023-01-17
+Date: Tue, 17 Jan 2023 19:15:54 +0000
+Message-ID: <211266.patch.d7e31cc214af@nixpkgs.nixlore.dev>
+In-Reply-To: <211266@nixpkgs.nixlore.dev>
+References: <211266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211266/commits/d7e31cc214af05d4859987c73866f5ec0ed221f6
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* update
-* work around https://github.com/SerenityOS/serenity/issues/17062
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211266
-base-commit: 8836d9cf49168e2cba32e4defd9d19f16e894452
+ .../networking/browsers/ladybird/default.nix  | 30 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 15 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index 1bba399997f4..0683b5210cbc 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -10,28 +10,25 @@
+ , nixosTests
+ }:
+ 
+-let serenity = fetchFromGitHub {
+-  owner = "SerenityOS";
+-  repo = "serenity";
+-  rev = "a0f3e2c9a2b82117aa7c1a3444ad0d31baa070d5";
+-  hash = "sha256-8Xde59ZfdkTD39mYSv0lfFjBHFDWTUwfozE+Q9Yq6C8=";
+-};
+-in
+ stdenv.mkDerivation {
+   pname = "ladybird";
+-  version = "unstable-2022-09-29";
++  version = "unstable-2023-01-17";
+ 
+-  # Remember to update `serenity` too!
+   src = fetchFromGitHub {
+     owner = "SerenityOS";
+-    repo = "ladybird";
+-    rev = "d69ad7332477de33bfd1963026e057d55c6f222d";
+-    hash = "sha256-XQj2Bohk8F6dGCAManOmmDP5b/SqEeZXZbLDYPfvi2E=";
++    repo = "serenity";
++    rev = "45e85d20b64862df119f643f24e2d500c76c58f3";
++    hash = "sha256-n2mLg9wNfdMGsJuGj+ukjto9qYjGOIz4cZjgvMGQUrY=";
+   };
+ 
++  sourceRoot = "source/Ladybird";
++
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace "MACOSX_BUNDLE TRUE" "MACOSX_BUNDLE FALSE"
++    # https://github.com/SerenityOS/serenity/issues/17062
++    substituteInPlace main.cpp \
++      --replace "./SQLServer/SQLServer" "$out/bin/SQLServer"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -47,17 +44,18 @@ stdenv.mkDerivation {
+   ];
+ 
+   cmakeFlags = [
+-    "-DSERENITY_SOURCE_DIR=${serenity}"
+     # Disable network operations
+     "-DENABLE_TIME_ZONE_DATABASE_DOWNLOAD=false"
+     "-DENABLE_UNICODE_DATABASE_DOWNLOAD=false"
+   ];
+ 
+-  # error: use of undeclared identifier 'aligned_alloc'
+-  NIX_CFLAGS_COMPILE = toString (lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0") [
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error"
++  ] ++ lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0") [
++    # error: use of undeclared identifier 'aligned_alloc'
+     "-include mm_malloc.h"
+     "-Daligned_alloc=_mm_malloc"
+-  ]);
++  ];
+ 
+   # https://github.com/NixOS/nixpkgs/issues/201254
+   NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ca57f83d833..cd0b6df4e73f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30867,7 +30867,7 @@ with pkgs;
+ 
+   ladybird = qt6Packages.callPackage ../applications/networking/browsers/ladybird {
+     # https://github.com/NixOS/nixpkgs/issues/201254
+-    stdenv = if stdenv.isDarwin then llvmPackages_14.stdenv else gcc11Stdenv;
++    stdenv = if stdenv.isDarwin then llvmPackages_14.stdenv else gcc12Stdenv;
+   };
+ 
+   lazpaint = callPackage ../applications/graphics/lazpaint { };
