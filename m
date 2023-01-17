@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] julia_18-bin: add darwin support
-Date: Mon, 16 Jan 2023 23:55:56 +0000
-Message-ID: <205584.rc1071636542@nixpkgs.nixlore.dev>
-In-Reply-To: <205584.patch.a862d89303f2@nixpkgs.nixlore.dev>
-References: <205584@nixpkgs.nixlore.dev> <205584.patch.a862d89303f2@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jan 2023 00:03:26 +0000
+Message-ID: <205584.rc1071638507@nixpkgs.nixlore.dev>
+In-Reply-To: <205584.rc1071636542@nixpkgs.nixlore.dev>
+References: <205584@nixpkgs.nixlore.dev> <205584.rc1071636542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205584#discussion_r1071636542
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205584#discussion_r1071638507
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./patches/1.8-bin/0001-allow-skipping-internet-required-tests.patch
 > +  ];
 
-Or just use fetchpatch here, the vendored patches are mostly nixpkgs specific.
+That commit is for Julia 1.10, and does not apply to 1.8.x...
