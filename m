@@ -1,53 +1,114 @@
 From: "Hans Christian Schmitz" <git@hcsch.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd-resolved: add mdns support option
-Date: Tue, 17 Jan 2023 01:29:08 +0000
-Message-ID: <211169.patch.c99bf5e68c35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/systemd-resolved: support opening firewall for mdns, llmnr
+Date: Tue, 17 Jan 2023 01:29:09 +0000
+Message-ID: <211169.patch.eb8bfbe4f9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <211169@nixpkgs.nixlore.dev>
 References: <211169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211169/commits/c99bf5e68c355d6e21c46d77f063ca9d459152e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211169/commits/eb8bfbe4f9b01ca00dd5203c3b3c4ebab645942b
 X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Systemd gained configuration support for mdns with version 234
-https://github.com/systemd/systemd/blob/841dfd3dc0dd370a21f190a5b7b870db1c95f7e6/NEWS#L7834-L7836
 ---
- nixos/modules/system/boot/resolved.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ nixos/modules/system/boot/resolved.nix | 57 ++++++++++++++++++++++++--
+ 1 file changed, 53 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-index 0ab2a875975d..0c88ec4e3226 100644
+index 0c88ec4e3226..778ad8a27629 100644
 --- a/nixos/modules/system/boot/resolved.nix
 +++ b/nixos/modules/system/boot/resolved.nix
-@@ -48,6 +48,20 @@ in
-       '';
-     };
+@@ -7,6 +7,45 @@ let
+   dnsmasqResolve = config.services.dnsmasq.enable &&
+                    config.services.dnsmasq.resolveLocalQueries;
  
-+    services.resolved.mdns = mkOption {
-+      default = "true";
-+      example = "false";
-+      type = types.enum [ "true" "resolve" "false" ];
-+      description = lib.mdDoc ''
-+        Controls Multicast DNS support (RFC 6762[2]) on the local host.
++  zeroConfOpts = [ "true" "resolve" "false" ];
 +
-+        If set to
-+        - `"true"`: Enables full Multicast DNS responder and resolver support.
-+        - `"false"`: Disables both.
-+        - `"resolve"`: Only resolution support is enabled, but responding is disabled.
-+      '';
++  zeroConfOptsType = types.enum zeroConfOpts;
++
++  zeroConfDetailedOptsType = types.submodule {
++    options = {
++      enable = {
++        type = zeroConfOptsType;
++      };
++      openFirewall = {
++        type = types.bool;
++        description = lib.mdDoc ''
++          Whether to open the firewall for the required UDP port.
++          Disabling this setting also disables discovering of network devices via the protocol.
++        '';
++      };
 +    };
++  };
 +
++  zeroConfEnable = { option }:
++    if builtins.elem option zeroConfOpts then
++      option
++    else
++      option.enable;
++
++  zeroConfOpenFirewall = { option }:
++    if builtins.elem option zeroConfOpts then
++      false
++    else
++      option.openFirewall;
++
++  mdnsEnable = zeroConfEnable cfg.mdns;
++
++  mdnsOpenFirewall = zeroConfOpenFirewall cfg.mdns;
++
++  llmnrEnable = zeroConfEnable cfg.llmnr;
++
++  llmnrOpenFirewall = zeroConfOpenFirewall cfg.llmnr;
++
+ in
+ {
+ 
+@@ -51,7 +90,7 @@ in
+     services.resolved.mdns = mkOption {
+       default = "true";
+       example = "false";
+-      type = types.enum [ "true" "resolve" "false" ];
++      type = types.either zeroConfOptsType zeroConfDetailedOptsType;
+       description = lib.mdDoc ''
+         Controls Multicast DNS support (RFC 6762[2]) on the local host.
+ 
+@@ -65,7 +104,7 @@ in
      services.resolved.llmnr = mkOption {
        default = "true";
        example = "false";
-@@ -130,6 +144,7 @@ in
+-      type = types.enum [ "true" "resolve" "false" ];
++      type = types.either zeroConfOptsType zeroConfDetailedOptsType;
+       description = lib.mdDoc ''
+         Controls Link-Local Multicast Name Resolution support
+         (RFC 4795) on the local host.
+@@ -144,8 +183,8 @@ in
            "FallbackDNS=${concatStringsSep " " cfg.fallbackDns}"}
          ${optionalString (cfg.domains != [])
            "Domains=${concatStringsSep " " cfg.domains}"}
-+        MulticastDNS=${cfg.mdns}
-         LLMNR=${cfg.llmnr}
+-        MulticastDNS=${cfg.mdns}
+-        LLMNR=${cfg.llmnr}
++        MulticastDNS=${mdnsEnable}
++        LLMNR=${llmnrEnable}
          DNSSEC=${cfg.dnssec}
          ${config.services.resolved.extraConfig}
+       '';
+@@ -162,6 +201,16 @@ in
+ 
+     networking.resolvconf.package = pkgs.systemd;
+ 
++    networking.firewall = lib.mkMerge [
++      (mkIf mdnsOpenFirewall {
++        allowedUDPPorts = [ 5353 ];
++      })
++
++      (mkIf llmnrOpenFirewall {
++        allowedUDPPorts = [ 5355 ];
++      })
++    ];
++
+   };
+ 
+ }
