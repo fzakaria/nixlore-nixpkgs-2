@@ -1,55 +1,262 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mir: init at 2.11.0
-Date: Tue, 17 Jan 2023 06:57:50 +0000
-Message-ID: <211193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mir: init at 2.11.0
+Date: Tue, 17 Jan 2023 06:57:51 +0000
+Message-ID: <211193.patch.c53db95d2531@nixpkgs.nixlore.dev>
+In-Reply-To: <211193@nixpkgs.nixlore.dev>
+References: <211193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211193/commits/c53db95d253182b6d3c160ad18ce8aeb73fdb786
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Based on / obsoletes / closes https://github.com/NixOS/nixpkgs/pull/207534
-
-- Mir 2.11.0 (whether that'll work with Lomiri remains to be seen, as discussed in https://github.com/NixOS/nixpkgs/pull/207534#discussion_r1058383185)
-  - Pulls in an upstream PR I made which fixes some path concatenation problems
-  - Docs build, and have impure build date details patched out
-  - Tests enabled and passing on my x86_64-linux & aarch64-linux systems
-    - I had to disable 3 tests. I don't understand why they fail inside the build environment but work when run interactively. Possibly something worth looking into.
-  - Marked the example `mir-shell` Wayland session so login managers can pick it up
-    - It's just a basic example, needs `vanilla-dmz` with https://github.com/NixOS/nixpkgs/pull/208487 on `XCURSOR_PATH` or changing the default icon theme to an installed one, might be useful enough for some testing/debugging though
-- Moving `eglexternalplatform` out of `egl-wayland` doesn't seem necessary for building Mir (at least 2.x) while bloating the rebuild count, so it's not being done in this PR
-
-The example shell can be tested under a running X11/Wayland session via `miral-app -kiosk -terminal <term>`, with `<term>` being a terminal that works on Wayland. (kiosk mode is the only option that's semi-functional without requiring some configuration & additional packages)
-![Bildschirmfoto_2023-01-16_22-22-49](https://user-images.githubusercontent.com/23431373/212767868-028fe512-818e-4143-b496-74e64320c942.png)
-
-@onny, letting you know that I've left you as co-author of the commit & co-maintainer of the package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: OPNA2608 <christoph.neidahl@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211193
-base-commit: 768a982bfc9d29a6bd3beb963ed4b054451ce3d0
+ pkgs/servers/mir/default.nix    | 222 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |   2 +
+ 2 files changed, 224 insertions(+)
+ create mode 100644 pkgs/servers/mir/default.nix
+
+diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
+new file mode 100644
+index 000000000000..03d9f85f439e
+--- /dev/null
++++ b/pkgs/servers/mir/default.nix
+@@ -0,0 +1,222 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchpatch
++, gitUpdater
++, cmake
++, pkg-config
++, python3
++, doxygen
++, libxslt
++, boost
++, egl-wayland
++, freetype
++, glib
++, glm
++, glog
++, libdrm
++, libepoxy
++, libevdev
++, libglvnd
++, libinput
++, libuuid
++, libxcb
++, libxkbcommon
++, libxmlxx
++, libyamlcpp
++, lttng-ust
++, mesa
++, nettle
++, udev
++, wayland
++, xorg
++, xwayland
++, dbus
++, gtest
++, umockdev
++, wlcs
++}:
++
++let
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  pythonEnv = python3.withPackages(ps: with ps; [
++    pillow
++  ] ++ lib.optionals doCheck [
++    pygobject3
++    python-dbusmock
++  ]);
++in
++
++stdenv.mkDerivation rec {
++  pname = "mir";
++  version = "2.11.0";
++
++  src = fetchFromGitHub {
++    owner = "MirServer";
++    repo = "mir";
++    rev = "v${version}";
++    hash = "sha256-103PJZEoSgtSbDGCanD2/XdpX6DXXx678GmghdZI7H4=";
++  };
++
++  patches = [
++    # These four patches fix various path concatenation problems and missing GNUInstallDirs variable uses that affect
++    # install locations and generated pkg-config files
++    # Remove when MirServer/mir/pull/2786 merged & a version > 2.11.0 has the fixes
++    (fetchpatch {
++      name = "0001-mir-Better-pkg-config-path-concatenations.patch";
++      url = "https://github.com/MirServer/mir/pull/2786/commits/a322be08002ae7b2682d3ca7037c314ce900d3c7.patch";
++      hash = "sha256-6nScVan3eefXZb+0T9TvCjRQt+rCMj27sukpdGMVJzY=";
++    })
++    (fetchpatch {
++      name = "0002-mir-Improve-mirtest-pkg-config.patch";
++      url = "https://github.com/MirServer/mir/pull/2786/commits/7a739fde27f5f5eff0ec33f766a807c3ff462663.patch";
++      hash = "sha256-C2cDN4R0C4654Km27PJwKrNiFi/d0iz9/rcABS6eRVI=";
++    })
++    (fetchpatch {
++      name = "0003-mir-Fix-GNUInstallDirs-variable-concatenations-in-CMake.patch";
++      url = "https://github.com/MirServer/mir/pull/2786/commits/543e1ec0162f95611b282d33a2e81a642dc75374.patch";
++      hash = "sha256-nxgj8tTfSqjRxqi67hAuWM9d604TAwhNjUXwGDAEW6A=";
++    })
++    (fetchpatch {
++      name = "0004-mir-More-GNUInstallDirs-variables-less-FULL.patch";
++      url = "https://github.com/MirServer/mir/pull/2786/commits/0cb0a1d5e3ac4aca25ca2ebacdcb984d7ff3a66a.patch";
++      hash = "sha256-rnDvr8ul/GgajHYbpale+szNE6VDgENRY6PnBhfGMN8=";
++    })
++  ];
++
++  postPatch = ''
++    # Fix scripts that get run in tests
++    patchShebangs tools/detect_fd_leaks.bash tests/acceptance-tests/wayland-generator/test_wayland_generator.sh.in
++
++    # Fix LD_PRELOADing in tests
++    for needsPreloadFixing in \
++      cmake/MirCommon.cmake \
++      tests/umock-acceptance-tests/CMakeLists.txt \
++      tests/unit-tests/platforms/gbm-kms/kms/CMakeLists.txt \
++      tests/unit-tests/CMakeLists.txt
++    do
++      substituteInPlace $needsPreloadFixing \
++        --replace 'LD_PRELOAD=liblttng-ust-fork.so' 'LD_PRELOAD=${lib.getLib lttng-ust}/lib/liblttng-ust-fork.so' \
++        --replace 'LD_PRELOAD=libumockdev-preload.so.0' 'LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0'
++    done
++
++    # Patch in which tests we want to skip
++    substituteInPlace cmake/MirCommon.cmake \
++      --replace 'set(test_exclusion_filter)' 'set(test_exclusion_filter "${lib.strings.concatStringsSep ":" [
++        # These all fail in the same way: GDK_BACKEND expected to have "wayland", actually has "wayland,x11".
++        # They succeed when run interactively, don't know how to fix them.
++        "ExternalClient.empty_override_does_nothing"
++        "ExternalClient.strange_override_does_nothing"
++        "ExternalClient.another_strange_override_does_nothing"
++      ]}")'
++
++    # Fix Xwayland default
++    substituteInPlace src/miral/x11_support.cpp \
++      --replace '/usr/bin/Xwayland' '${xwayland}/bin/Xwayland'
++
++    # Fix paths for generating drm-formats
++    substituteInPlace src/platform/graphics/CMakeLists.txt \
++      --replace "/usr/include/drm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h" \
++      --replace "/usr/include/libdrm/drm_fourcc.h" "${lib.getDev libdrm}/include/libdrm/drm_fourcc.h"
++
++    # Fix date in generated docs not honouring SOURCE_DATE_EPOCH
++    # Install docs to correct dir
++    substituteInPlace cmake/Doxygen.cmake \
++      --replace '"date"' '"date" "--date=@'"$SOURCE_DATE_EPOCH"'"' \
++      --replace "\''${CMAKE_INSTALL_PREFIX}/share/doc/mir-doc" "\''${CMAKE_INSTALL_DOCDIR}"
++
++    # Not installed on Mir HEAD anymore, hence not part of the MirServer/mir/pull/2786 patches
++    substituteInPlace examples/miral-kiosk/CMakeLists.txt \
++      --replace "\''${CMAKE_INSTALL_PREFIX}/bin" "\''${CMAKE_INSTALL_BINDIR}"
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    glib # gdbus-codegen
++    libxslt
++    lttng-ust # lttng-gen-tp
++    pkg-config
++    pythonEnv
++  ];
++
++  buildInputs = [
++    boost
++    egl-wayland
++    freetype
++    glib
++    glm
++    glog
++    libdrm
++    libepoxy
++    libevdev
++    libglvnd
++    libinput
++    libuuid
++    libxcb
++    libxkbcommon
++    libxmlxx
++    libyamlcpp
++    lttng-ust
++    mesa
++    nettle
++    udev
++    wayland
++    xorg.libX11
++    xorg.libXcursor
++    xorg.xorgproto
++    xwayland
++  ] ++ lib.optionals doCheck [
++    gtest
++    umockdev
++    wlcs
++  ];
++
++  checkInputs = [
++    dbus
++  ];
++
++  buildFlags = [ "all" "doc" ];
++
++  cmakeFlags = [
++    "-DMIR_PLATFORM='gbm-kms;x11;eglstream-kms;wayland'"
++    "-DMIR_ENABLE_TESTS=${if doCheck then "ON" else "OFF"}"
++    # Eventually renamed to MIR_SIGBUS_HANDLER_ENVIRONMENT_BROKEN
++    "-DMIR_BAD_BUFFER_TEST_ENVIRONMENT_BROKEN=ON"
++    # These get built but don't get executed by default, yet they get installed when tests are enabled
++    "-DMIR_BUILD_PERFORMANCE_TESTS=OFF"
++    "-DMIR_BUILD_PLATFORM_TEST_HARNESS=OFF"
++  ];
++
++  inherit doCheck;
++
++  preCheck = ''
++    export XDG_RUNTIME_DIR=$TMPDIR
++  '';
++
++  outputs = [ "out" "dev" "doc" ];
++
++  passthru = {
++    updateScript = gitUpdater {
++      rev-prefix = "v";
++    };
++    # More of an example than a fully functioning shell, some notes for the adventurous:
++    # - ~/.config/miral-shell.config is one possible user config location,
++    #   accepted options=value are according to `mir-shell --help`
++    # - default icon theme setting is DMZ-White, needs vanilla-dmz installed & on XCURSOR_PATH
++    #   or setting to be changed to an available theme
++    # - terminal emulator setting may need to be changed if miral-terminal script
++    #   does not know about preferred terminal
++    providedSessions = [ "mir-shell" ];
++  };
++
++  meta = with lib; {
++    description = "A display server and Wayland compositor developed by Canonical";
++    homepage = "https://mir-server.io";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ onny OPNA2608 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26da6522e880..c879f7c61a4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24664,6 +24664,8 @@ with pkgs;
+ 
+   miniflux = callPackage ../servers/miniflux { };
+ 
++  mir = callPackage ../servers/mir { };
++
+   icinga2 = callPackage ../servers/monitoring/icinga2 { };
+ 
+   icinga2-agent = callPackage ../servers/monitoring/icinga2 {
