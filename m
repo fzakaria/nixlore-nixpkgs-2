@@ -1,58 +1,53 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resholve: 0.8.4 -> 0.8.5; update README
-Date: Tue, 17 Jan 2023 06:34:27 +0000
-Message-ID: <211191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] resholve: 0.8.4 -> 0.8.5; update README
+Date: Tue, 17 Jan 2023 06:34:28 +0000
+Message-ID: <211191.patch.34f5e5ea791a@nixpkgs.nixlore.dev>
+In-Reply-To: <211191@nixpkgs.nixlore.dev>
+References: <211191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211191/commits/34f5e5ea791a55e68f95494df943f4484f8d3ff0
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/abathur/resholve/blob/master/CHANGELOG.md#v085-jan-17-2023 + update README
-
-###### Things done
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- bash-preexec
-- bashup-events32
-- bashup-events44
-- bats
-- git-ftp
-- ix
-- mons
-- msmtp
-- packcc
-- pdf2odt
-- shunit2
-- yadm
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211191
-base-commit: 768a982bfc9d29a6bd3beb963ed4b054451ce3d0
+ pkgs/development/misc/resholve/README.md  | 2 +-
+ pkgs/development/misc/resholve/source.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/misc/resholve/README.md b/pkgs/development/misc/resholve/README.md
+index c1e3b64afc8e..b2480d4b098f 100644
+--- a/pkgs/development/misc/resholve/README.md
++++ b/pkgs/development/misc/resholve/README.md
+@@ -192,7 +192,7 @@ handle any potential problems it encounters with directives. There are currently
+    - dynamic (variable) arguments to commands known to accept/run other commands
+ 
+ > NOTE: resholve has a (growing) number of directives detailed in `man resholve`
+-> via `nixpkgs.resholve`.
++> via `nixpkgs.resholve` (though protections against run-time use of python2 in nixpkgs mean you'll have to set `NIXPKGS_ALLOW_INSECURE=1` to pull resholve into nix-shell).
+ 
+ Each of these 3 types is represented by its own attrset, where you can think
+ of the key as a scope. The value should be:
+diff --git a/pkgs/development/misc/resholve/source.nix b/pkgs/development/misc/resholve/source.nix
+index c09d19aa0dae..d8f7578f68b4 100644
+--- a/pkgs/development/misc/resholve/source.nix
++++ b/pkgs/development/misc/resholve/source.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ rec {
+-  version = "0.8.4";
++  version = "0.8.5";
+   rSrc =
+     # local build -> `make ci`; `make clean` to restore
+     # return to remote source
+@@ -14,6 +14,6 @@ rec {
+         owner = "abathur";
+         repo = "resholve";
+         rev = "v${version}";
+-        hash = "sha256-K63d4Hs+q3N7A7TBQGgBYCNvZTMKTh89Q7PeFJMsU8o=";
++        hash = "sha256-DX1xe3YC0PlhwbjsvbmUzNjrwhxFpbZW87WWbKcD0us=";
+       };
+ }
