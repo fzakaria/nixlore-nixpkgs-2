@@ -1,17 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add rustc and cargo to the cross trunk
-Date: Tue, 17 Jan 2023 16:43:31 +0000
-Message-ID: <211254.r1251983668@nixpkgs.nixlore.dev>
-In-Reply-To: <211254@nixpkgs.nixlore.dev>
-References: <211254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] gcc: Backport fix of GCC Issue 80431 from version 12
+Date: Tue, 17 Jan 2023 16:46:09 +0000
+Message-ID: <211255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211254#pullrequestreview-1251983668
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211255
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-22.11`, triggered by a label in #210816.
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211255
+base-commit: 07c5bab773bad43d559633204a0d5d532bc0a636
