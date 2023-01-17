@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.35.1 -> 0.36.0
-Date: Tue, 17 Jan 2023 21:08:53 +0000
-Message-ID: <211144.merged.1673989733@nixpkgs.nixlore.dev>
-In-Reply-To: <211144@nixpkgs.nixlore.dev>
-References: <211144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 1.29.3 -> 1.29.4
+Date: Tue, 17 Jan 2023 21:15:06 +0000
+Message-ID: <211227.c1386060025@nixpkgs.nixlore.dev>
+In-Reply-To: <211227@nixpkgs.nixlore.dev>
+References: <211227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211144
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211227#issuecomment-1386060025
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdd8bd07994bb00d6e08ff26ab71eba03249eec1.
+Why not adding a simple test to `nixosTests` and calling them with
+```
+passthru.tests = nixosTests.deno;
+```
+:)
