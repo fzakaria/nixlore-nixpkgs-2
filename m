@@ -1,17 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcddb: BSD support
-Date: Tue, 17 Jan 2023 20:00:17 +0000
-Message-ID: <211274.r1252370512@nixpkgs.nixlore.dev>
-In-Reply-To: <211274@nixpkgs.nixlore.dev>
-References: <211274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpc: drop obsolete FreeBSD patch
+Date: Tue, 17 Jan 2023 20:14:37 +0000
+Message-ID: <211279.rc1072754670@nixpkgs.nixlore.dev>
+In-Reply-To: <211279.patch.b6e3185a5db5@nixpkgs.nixlore.dev>
+References: <211279@nixpkgs.nixlore.dev> <211279.patch.b6e3185a5db5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211274#pullrequestreview-1252370512
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211279#discussion_r1072754670
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
+> @@ -15,8 +15,6 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ cmake ];
+>  
+> -  patches = lib.optional stdenv.isFreeBSD ./freebsd.patch;
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+shouldn't we also remove the file from the tree?
