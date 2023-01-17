@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.11] firefox-{,bin-}unwrapped: 108.0.2 -> 109.0; firefox-esr-unwrapped: 102.6.0esr -> 102.7.0esr
-Date: Tue, 17 Jan 2023 08:30:19 +0000
-Message-ID: <211174.c1385018081@nixpkgs.nixlore.dev>
-In-Reply-To: <211174@nixpkgs.nixlore.dev>
-References: <211174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: unbreak on `x86_64-darwin` and fix build failure on all systems due to Bash update in `nixpkgs`
+Date: Tue, 17 Jan 2023 08:32:19 +0000
+Message-ID: <211135.c1385020118@nixpkgs.nixlore.dev>
+In-Reply-To: <211135@nixpkgs.nixlore.dev>
+References: <211135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211174#issuecomment-1385018081
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211135#issuecomment-1385020118
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and tests fine on x86_64-linux. Waiting for aarch64-linux.
+Isn't it also broken on x86 Linux ?
