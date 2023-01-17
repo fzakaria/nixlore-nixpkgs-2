@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: prepare for swift on darwin
-Date: Tue, 17 Jan 2023 18:33:03 +0000
-Message-ID: <204979.c1385857934@nixpkgs.nixlore.dev>
-In-Reply-To: <204979@nixpkgs.nixlore.dev>
-References: <204979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt6, python3Packages.pyqt6: unbreak on darwin
+Date: Tue, 17 Jan 2023 18:57:59 +0000
+Message-ID: <204724.c1385903713@nixpkgs.nixlore.dev>
+In-Reply-To: <204724@nixpkgs.nixlore.dev>
+References: <204724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204979#issuecomment-1385857934
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204724#issuecomment-1385903713
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stephank the base can simply be changed to staging.
-
-Since you also have an implementation already (which I've used for a bit actually), you can of course always open your own PR.
+@NickCao I would like to know if you could merge the PR...
