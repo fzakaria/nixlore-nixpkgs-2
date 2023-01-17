@@ -1,15 +1,15 @@
-From: "Kaisia-Estrel" <Kaisia-Estrel@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fennel-language-server: init at 2022-10-26
-Date: Tue, 17 Jan 2023 13:04:25 +0000
-Message-ID: <209173.closed.1673960665@nixpkgs.nixlore.dev>
-In-Reply-To: <209173@nixpkgs.nixlore.dev>
-References: <209173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: 0.9.9 -> 0.9.21, xorgxrdp: 0.2.9 -> 0.9.19
+Date: Tue, 17 Jan 2023 13:11:56 +0000
+Message-ID: <209509.c1385403987@nixpkgs.nixlore.dev>
+In-Reply-To: <209509@nixpkgs.nixlore.dev>
+References: <209509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209173
-X-GitHub-Login: Kaisia-Estrel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209509#issuecomment-1385403987
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There was a small part missing from the patch related to the startwm.sh functionality. This should be fixed now.
