@@ -1,36 +1,59 @@
-From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
+From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestro: 1.19.0 -> 1.19.5
-Date: Tue, 17 Jan 2023 19:32:09 +0000
-Message-ID: <211267.patch.69f59098f909@nixpkgs.nixlore.dev>
-In-Reply-To: <211267@nixpkgs.nixlore.dev>
-References: <211267@nixpkgs.nixlore.dev>
+Subject: pkgs/development/node-packages/generate.sh fails because of quicktype
+Date: Tue, 17 Jan 2023 19:33:33 +0000
+Message-ID: <211268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211267/commits/69f59098f9091e0b3fbc97681d1ef2956bbbcf36
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211268
+X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/maestro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `pkgs/development/node-packages/generate.sh`
 
-diff --git a/pkgs/development/mobile/maestro/default.nix b/pkgs/development/mobile/maestro/default.nix
-index 847789db5e47..3a39735aea60 100644
---- a/pkgs/development/mobile/maestro/default.nix
-+++ b/pkgs/development/mobile/maestro/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "maestro";
--  version = "1.19.0";
-+  version = "1.19.5";
- 
-   src = fetchurl {
-     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${version}/maestro.zip";
--    sha256 = "1q5yz2lw3g3y11k9wgq8k5ghxmdp7c2qrz0as7r175rbmvxlf4xn";
-+    sha256 = "1chrfwpxbnbn6k6ciwbflz1b8d7sd3r945m5g2d9gz1r1nn6d4v1";
-   };
- 
-   dontUnpack = true;
+Alternatively just run:
+`"$(nix-build . -A nodePackages.node2nix)"/bin/node2nix -i <(echo '["quicktype"]')`
+in a bash shell within nixpkgs.
+
+### Build log
+relevant part:
+```
+...
+http 200 https://registry.npmjs.org/base64-js
+info attempt registry request try #1 at 7:56:26 PM
+http request GET https://registry.npmjs.org/unicode-trie
+http 200 https://registry.npmjs.org/unicode-trie
+info attempt registry request try #1 at 7:56:26 PM
+http request GET https://registry.npmjs.org/pako
+http 200 https://registry.npmjs.org/pako
+info attempt registry request try #1 at 7:56:26 PM
+http request GET https://registry.npmjs.org/tiny-inflate
+http 200 https://registry.npmjs.org/tiny-inflate
+fetching local directory: ../quicktype-core from quicktype/quicktype-graphql-input
+Error: ENOENT: no such file or directory, open '/home/username/path/to/nixpkgs/pkgs/development/node-packages/quicktype/quicktype-core/package.json'
+```
+### Additional context
+Seems to be related to the upstream package, haven't dug into it yet though.
+
+### Notify maintainers
+@SuperSandro2000
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.3, NixOS, 22.11 (Raccoon), 22.11.1629.2f9fd351ec3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.11"`
+ - channels(bisbarn): `"nixpkgs-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211268
