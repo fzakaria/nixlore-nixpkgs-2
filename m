@@ -1,57 +1,42 @@
-From: "Lorenz Brun" <lorenz@brun.one>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librest_1_0: pick up crash fix with libsoup 3
-Date: Tue, 17 Jan 2023 02:31:50 +0000
-Message-ID: <211175.patch.4af8428bfe28@nixpkgs.nixlore.dev>
-In-Reply-To: <211175@nixpkgs.nixlore.dev>
-References: <211175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon.cinnamon-common: 5.6.6 -> 5.6.7
+Date: Tue, 17 Jan 2023 02:33:00 +0000
+Message-ID: <211176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211175/commits/4af8428bfe2849a9225cb896eb85df280af04995
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211176
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During librest's migration to libsoup 3 a bug was introduced which
-causes the following assertion failure and subsequent abort when a
-librest request could not be completed due to a network failure:
 
-  Rest:ERROR:../rest/rest-proxy-call.c:628:finish_call: assertion failed: (payload)
+###### Description of changes
 
-This picks up a merge request which contains the fix.
+https://github.com/linuxmint/cinnamon/compare/5.6.6...5.6.7
 
-(cherry picked from commit f35b1d038daafb2a71a6dd1c84437a41a03b7f38)
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/librest/1.0.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/development/libraries/librest/1.0.nix b/pkgs/development/libraries/librest/1.0.nix
-index cbd525d40b0e..f8af4a580245 100644
---- a/pkgs/development/libraries/librest/1.0.nix
-+++ b/pkgs/development/libraries/librest/1.0.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, fetchpatch
- , fetchurl
- , meson
- , ninja
-@@ -24,6 +25,18 @@ stdenv.mkDerivation rec {
-     sha256 = "kmalwQ7OOD4ZPft/+we1CcwfUVIauNrXavlu0UISwuM=";
-   };
- 
-+  patches = [
-+    # Pick up MR 30 (https://gitlab.gnome.org/GNOME/librest/-/merge_requests/30) to fix GOA crashes with libsoup 3
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/librest/-/commit/fbad64abe28a96f591a30e3a5d3189c10172a414.patch";
-+      hash = "sha256-r8+h84Y/AdM1IOMRcBVwDvfqapqOY8ZtRXdOIQvFR9w=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/librest/-/commit/8049048a0f7d52b3f4101c7123797fed099d4cc8.patch";
-+      hash = "sha256-AMhHKzzOoTIlkRwN4KfUwdhxlqvtRgiVjKRfnG7KZwc=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+GitHub: https://github.com/NixOS/nixpkgs/pull/211176
+base-commit: 2ff38583236430cd9ee860d11e4cd5034d5c5eb7
