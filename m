@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.charset-normalizer: add downstream tests
-Date: Sat, 07 Jan 2023 03:07:06 +0000
-Message-ID: <153870.merged.1673060826@nixpkgs.nixlore.dev>
-In-Reply-To: <153870@nixpkgs.nixlore.dev>
-References: <153870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Cross bootstrapping logic fixes benefitting llvmPackages
+Date: Tue, 17 Jan 2023 11:45:17 +0000
+Message-ID: <153790.c1385302458@nixpkgs.nixlore.dev>
+In-Reply-To: <153790@nixpkgs.nixlore.dev>
+References: <153790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153870
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153790#issuecomment-1385302458
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d378c4439f1cd9b7d7d092d48a56dc374baaec1.
+Since this PR, `pkgsLLVM.llvmPackages_5` and `pkgsLLVM.llvmPackages_6` don't eval, because they don't have `clangUseLLVM`.
