@@ -1,23 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 0.7.3 -> 2.1.8
-Date: Tue, 17 Jan 2023 03:03:37 +0000
-Message-ID: <208949.rc1071696765@nixpkgs.nixlore.dev>
-In-Reply-To: <208949.rc1071696496@nixpkgs.nixlore.dev>
-References: <208949@nixpkgs.nixlore.dev> <208949.rc1071696496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Tue, 17 Jan 2023 10:12:44 +0000
+Message-ID: <208594.c1385149969@nixpkgs.nixlore.dev>
+In-Reply-To: <208594@nixpkgs.nixlore.dev>
+References: <208594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208949#discussion_r1071696765
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#issuecomment-1385149969
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4442,7 +4442,7 @@ with pkgs;
->  
->    espanso = callPackage ../applications/office/espanso {
->      inherit (darwin.apple_sdk.frameworks) AppKit Cocoa Foundation;
-> -    openssl = openssl_1_1;
-> +    # openssl = openssl_1_1;
+Is this good enough to merge?
 
-Was commenting out for testing, will amend the commit.
+@ofborg eval
