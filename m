@@ -1,23 +1,27 @@
-From: "bcardiff" <bcardiff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] souffle: add darwin support
-Date: Mon, 16 Jan 2023 19:09:38 +0000
-Message-ID: <208373.rc1071524360@nixpkgs.nixlore.dev>
-In-Reply-To: <208373.rc1064224137@nixpkgs.nixlore.dev>
-References: <208373@nixpkgs.nixlore.dev> <208373.rc1064224137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: add meta section to modules
+Date: Tue, 17 Jan 2023 00:57:17 +0000
+Message-ID: <208161.rc1071653816@nixpkgs.nixlore.dev>
+In-Reply-To: <208161.patch.50b8c237b763@nixpkgs.nixlore.dev>
+References: <208161@nixpkgs.nixlore.dev> <208161.patch.50b8c237b763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208373#discussion_r1071524360
-X-GitHub-Login: bcardiff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208161#discussion_r1071653816
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-> @@ -19,6 +19,16 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-wdTBSmyA2I+gaSV577NNKA2oY2fdVTGmvV7h15NY1tU=";
->    };
->  
-> +  patches = lib.optionals stdenv.isDarwin [ ./threads.patch ] ++ [
-> +    (fetchpatch {
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -62,7 +67,15 @@ let self = {
+> [...]
+> +
+>      inputs = [ openssl ];
+> +
+> +    meta = with lib; {
+> +      description = "Validates Akamai v2 query string tokens";
+> +      homepage = "https://github.com/kaltura/nginx-akamai-token-validate-module";
+> +      license = with licenses; [ bsd2 ];
+> +      maintainers = with maintainers; [ agpl3 ];
 
-Done. Also rebased and squashed.
+what?
