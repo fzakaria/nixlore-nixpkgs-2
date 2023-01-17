@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] teeworlds: build on macOS
-Date: Tue, 17 Jan 2023 13:36:33 +0000
-Message-ID: <208826.c1385434870@nixpkgs.nixlore.dev>
-In-Reply-To: <208826@nixpkgs.nixlore.dev>
-References: <208826@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jan 2023 14:15:52 +0000
+Message-ID: <208826.rc1072263469@nixpkgs.nixlore.dev>
+In-Reply-To: <208826.patch.38cb19ace8a9@nixpkgs.nixlore.dev>
+References: <208826@nixpkgs.nixlore.dev> <208826.patch.38cb19ace8a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208826#issuecomment-1385434870
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208826#discussion_r1072263469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+> @@ -15,26 +17,52 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> -  postInstall = ''
+> +  postInstall = lib.optionalString stdenv.isLinux ''
+>      # Convert and install desktop icon
+>      mkdir -p $out/share/pixmaps
+> -    icotool --extract --index 1 --output $out/share/pixmaps/teeworlds.png $src/other/icons/teeworlds.ico
+> +    ${icoutils}/bin/icotool --extract --index 1 --output $out/share/pixmaps/teeworlds.png $src/other/icons/teeworlds.ico
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/805
+Why was this moved from nativeBuildInputs to here?
