@@ -1,27 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-install: remove root requirement for bind mount
-Date: Tue, 17 Jan 2023 23:53:34 +0000
-Message-ID: <211295.rc1072952335@nixpkgs.nixlore.dev>
-In-Reply-To: <211295.patch.2bc5625877e3@nixpkgs.nixlore.dev>
-References: <211295@nixpkgs.nixlore.dev> <211295.patch.2bc5625877e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4c: add myself as maintainer and add changelog
+Date: Tue, 17 Jan 2023 23:54:45 +0000
+Message-ID: <211237.r1252634142@nixpkgs.nixlore.dev>
+In-Reply-To: <211237@nixpkgs.nixlore.dev>
+References: <211237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211295#discussion_r1072952335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211237#pullrequestreview-1252634142
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -188,25 +188,26 @@ nix-env --store "$mountPoint" "${extraBuildFlags[@]}" \
-> [...]
-> +      # the root with `nixos-enter`.
-> +      # Without this the bootloader installation may fail due to options that
-> +      # contain paths referenced during evaluation, like initrd.secrets.
-> +      # when not root, re-execute the script in an unshared namespace
-> +      mount --rbind --mkdir / "$mountPoint";
-> +      mount --make-rslave "$mountPoint";
-> +      /run/current-system/bin/switch-to-configuration boot;
-> +      umount -R "$mountPoint" && rmdir "$mountPoint"
+Approved.
 
-We lost the trap here, will that be cleaned up properly? (I guess once the bind mount is unshared, everything disappear?)
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
