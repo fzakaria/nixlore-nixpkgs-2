@@ -1,50 +1,72 @@
-From: "nialov" <nialov@users.noreply.github.com>
+From: "nialov" <nikolasovaskainen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pygeos: fix version 0.14 build
-Date: Tue, 17 Jan 2023 10:31:23 +0000
-Message-ID: <211217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pygeos: fix version 0.14 build
+Date: Tue, 17 Jan 2023 10:31:24 +0000
+Message-ID: <211217.patch.49daadf0235e@nixpkgs.nixlore.dev>
+In-Reply-To: <211217@nixpkgs.nixlore.dev>
+References: <211217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211217/commits/49daadf0235eca9a0f0c057c0e582b5e22a5206e
 X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The earlier needed patch (`./fix-for-geos-3-11.patch`) is no longer needed as the test was fixed upstream in `pygeos` itself. The patch made the build process fail as it tried to apply obsolete changes:
-
-~~~
- > applying patch /nix/store/mvw5phq9qpmj0dzaswm53hbanhqqp25r-fix-for-geos-3-11.patch
- > patching file pygeos/tests/test_constructive.py
- > Reversed (or previously applied) patch detected!  Assume -R? [n]
- > Apply anyway? [n]
- > Skipping patch.
- > 1 out of 1 hunk ignored -- saving rejects to file pygeos/tests/test_constructive.py.rej
-~~~
-
-###### Things done
-
-- Built on platform(s)
-  - [ x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ x ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ x ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211217
-base-commit: 682381bf3f24c4d2ddeace757ce506c69b8f7c07
+ .../python-modules/pygeos/default.nix         |  6 ----
+ .../pygeos/fix-for-geos-3-11.patch            | 29 -------------------
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pygeos/fix-for-geos-3-11.patch
+
+diff --git a/pkgs/development/python-modules/pygeos/default.nix b/pkgs/development/python-modules/pygeos/default.nix
+index c6ce198ee26d..f905cc62eb79 100644
+--- a/pkgs/development/python-modules/pygeos/default.nix
++++ b/pkgs/development/python-modules/pygeos/default.nix
+@@ -17,12 +17,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-MPvBf2SEQgC4UTO4hfz7ZVQbh3lTH270+P5GfT+6diM=";
+   };
+ 
+-  patches = [
+-    # Adapt https://github.com/shapely/shapely/commit/4889bd2d72ff500e51ba70d5b954241878349562,
+-    # backporting to pygeos
+-    ./fix-for-geos-3-11.patch
+-  ];
+-
+   nativeBuildInputs = [
+     geos # for geos-config
+     cython
+diff --git a/pkgs/development/python-modules/pygeos/fix-for-geos-3-11.patch b/pkgs/development/python-modules/pygeos/fix-for-geos-3-11.patch
+deleted file mode 100644
+index fe81c0769c18..000000000000
+--- a/pkgs/development/python-modules/pygeos/fix-for-geos-3-11.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-From ea82dbefeb573150935eb78a6916813775512e76 Mon Sep 17 00:00:00 2001
+-From: Joris Van den Bossche <jorisvandenbossche@gmail.com>
+-Date: Tue, 26 Apr 2022 22:17:00 +0200
+-Subject: [PATCH] TST: fix tests for GEOS main (#1357) (backported for nixpkgs)
+-
+----
+- pygeos/tests/test_constructive.py | 6 +++++-
+- 1 file changed, 5 insertions(+), 1 deletion(-)
+-
+-diff --git a/pygeos/tests/test_constructive.py b/pygeos/tests/test_constructive.py
+-index 87c0a9f..b3459d1 100644
+---- a/pygeos/tests/test_constructive.py
+-+++ b/pygeos/tests/test_constructive.py
+-@@ -48,7 +48,11 @@ def test_no_args_array(geometry, func):
+- @pytest.mark.parametrize("geometry", all_types)
+- @pytest.mark.parametrize("func", CONSTRUCTIVE_FLOAT_ARG)
+- def test_float_arg_array(geometry, func):
+--    if func is pygeos.offset_curve and pygeos.get_type_id(geometry) not in [1, 2]:
+-+    if (
+-+        func is pygeos.offset_curve
+-+        and pygeos.get_type_id(geometry) not in [1, 2]
+-+        and pygeos.geos_version < (3, 11, 0)
+-+    ):
+-         with pytest.raises(GEOSException, match="only accept linestrings"):
+-             func([geometry, geometry], 0.0)
+-         return
+--- 
+-2.36.1
+-
