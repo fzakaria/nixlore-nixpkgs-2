@@ -1,22 +1,28 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 16.29.0 -> 16.30.0, 18.15.0 -> 18.16.0, 19.7.0 -> 19.8.0, 20.0.0 -> 20.1.0
-Date: Tue, 17 Jan 2023 19:55:49 +0000
-Message-ID: <210690.c1385970610@nixpkgs.nixlore.dev>
-In-Reply-To: <210690@nixpkgs.nixlore.dev>
-References: <210690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
+Date: Tue, 17 Jan 2023 20:29:15 +0000
+Message-ID: <210686.rc1072772794@nixpkgs.nixlore.dev>
+In-Reply-To: <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
+References: <210686@nixpkgs.nixlore.dev> <210686.patch.748c2b416c96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210690#issuecomment-1385970610
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#discussion_r1072772794
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clearly it works, I still don't understand why it's fetching pjproject 2.12.1 though:
+> diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+> @@ -106,62 +106,36 @@ let
+> [...]
+>              ::: {.note}
+>              These plugins need to be packaged before use, see example.
+>              :::
+>            '';
+>            example = literalExpression ''
+> -            let
+> -              # Wordpress plugin 'embed-pdf-viewer' installation example
+> -              embedPdfViewerPlugin = pkgs.stdenv.mkDerivation {
 
-```
-  pjproject_2_12_1 = fetchurl {
-    url = "https://raw.githubusercontent.com/asterisk/third-party/master/pjproject/2.12.1/pjproject-2.12.1.tar.bz2";
-    hash = "sha256-DiNH1hB5ZheYzyUjFyk1EtlsMJlgjf+QRVKjEk+hNjc=";
-  };
-```
+Is it good to remove the example on manually packaging and using plugins/themes? Right now it is only unofficially covered in the NixOS Wiki. Maybe we should add a note to the NixOS manual on how to package plugins and themes in the repository or how to manually package and use them in the Wordpress module?
+This could be done in a separate PR tough
