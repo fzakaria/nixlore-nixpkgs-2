@@ -1,19 +1,23 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] isync: Fix SSL error "unexpected eof while reading"
-Date: Tue, 17 Jan 2023 18:41:34 +0000
-Message-ID: <211263.c1385867757@nixpkgs.nixlore.dev>
-In-Reply-To: <211263@nixpkgs.nixlore.dev>
-References: <211263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bwidget: 1.9.14 -> 1.9.16
+Date: Tue, 17 Jan 2023 18:42:18 +0000
+Message-ID: <211264.c1385868542@nixpkgs.nixlore.dev>
+In-Reply-To: <211264@nixpkgs.nixlore.dev>
+References: <211264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211263#issuecomment-1385867757
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211264#issuecomment-1385868542
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 211264` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  5 packages built:
 
-- isync
+- bwidget
+- perl534Packages.Tcl
+- perl534Packages.TclpTk
+- perl536Packages.Tcl
+- perl536Packages.TclpTk
