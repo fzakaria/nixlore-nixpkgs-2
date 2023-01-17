@@ -1,15 +1,17 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapid-photo-downloader: 0.9.18 -> 0.9.34
-Date: Mon, 16 Jan 2023 21:21:56 +0000
-Message-ID: <207166.c1384564495@nixpkgs.nixlore.dev>
-In-Reply-To: <207166@nixpkgs.nixlore.dev>
-References: <207166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gradle: use gradle properties instead of wrapper
+Date: Tue, 17 Jan 2023 10:18:39 +0000
+Message-ID: <207308.r1251279597@nixpkgs.nixlore.dev>
+In-Reply-To: <207308@nixpkgs.nixlore.dev>
+References: <207308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207166#issuecomment-1384564495
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207308#pullrequestreview-1251279597
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any test is better than none.
+Approved.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
