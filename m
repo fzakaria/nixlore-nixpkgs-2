@@ -1,15 +1,17 @@
-From: "Dines97" <Dines97@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=E2=80=9Cdo_not_know_how_to_unpack_source_archive=E2=80=9D_?= =?utf-8?q?when_trying_to_overlay_python_package_(numpy).?=
-Date: Tue, 17 Jan 2023 08:35:34 +0000
-Message-ID: <211083.closed.1673944534@nixpkgs.nixlore.dev>
-In-Reply-To: <211083@nixpkgs.nixlore.dev>
-References: <211083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: remove GTK_IM_MODULE_FILE prefix and add glib to buildInputs to fix input-method not works
+Date: Tue, 17 Jan 2023 08:35:46 +0000
+Message-ID: <211190.r1251108586@nixpkgs.nixlore.dev>
+In-Reply-To: <211190@nixpkgs.nixlore.dev>
+References: <211190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211083
-X-GitHub-Login: Dines97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211190#pullrequestreview-1251108586
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+the makeWrapper import can be removed as well.
