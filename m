@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] python3Packages.distributed: 2022.12.1 -> 2023.1.0
-Date: Tue, 17 Jan 2023 09:31:14 +0000
-Message-ID: <211210.patch.67d658c420d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] python3Packages.dask-gateway: 2022.6.1 -> 2023.1.1
+Date: Tue, 17 Jan 2023 09:31:15 +0000
+Message-ID: <211210.patch.0ab7681f0417@nixpkgs.nixlore.dev>
 In-Reply-To: <211210@nixpkgs.nixlore.dev>
 References: <211210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211210/commits/67d658c420d449eaee0e191ee4f30e4360e18319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211210/commits/0ab7681f04178550af840aa2e027d018f8dd7904
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/dask/dask-gateway/compare/refs/tags/2022.6.1...2023.1.1
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
+ pkgs/development/python-modules/dask-gateway/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index ad069f589271..9fa568bc1d45 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -21,14 +21,14 @@
- 
+diff --git a/pkgs/development/python-modules/dask-gateway/default.nix b/pkgs/development/python-modules/dask-gateway/default.nix
+index a9dae9638b93..af38853ef2c8 100644
+--- a/pkgs/development/python-modules/dask-gateway/default.nix
++++ b/pkgs/development/python-modules/dask-gateway/default.nix
+@@ -10,14 +10,14 @@
  buildPythonPackage rec {
-   pname = "distributed";
--  version = "2022.12.1";
-+  version = "2023.1.0";
-   format = "setuptools";
+   pname = "dask-gateway";
+   # update dask-gateway lock step with dask-gateway-server
+-  version = "2022.6.1";
++  version = "2023.1.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-h/7c+/ISbRTDhlyORFxB7Mq9Kwfq/4dSivKv2eIM7Ww=";
-+    hash = "sha256-xV3HQmmDtSIn+DM3Rcoyp3dqY9qSjB+8Con6+o6a/y0=";
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "dask-gateway";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-PsagZdEPpeuZH9hFL98xB5z6zOdd4Cx/skGQ0eOYkCA=";
++    hash = "sha256-+YCHIfNq8E2rXO8b91Q1D21dVzNWnJZIKZeY4AETa7s=";
    };
  
-   postPatch = ''
+   sourceRoot = "source/dask-gateway";
