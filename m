@@ -1,33 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tidalapi: init at 0.7.0
-Date: Tue, 17 Jan 2023 14:33:39 +0000
-Message-ID: <210219.rc1072285312@nixpkgs.nixlore.dev>
-In-Reply-To: <210219.patch.9f5fc1ba37ae@nixpkgs.nixlore.dev>
-References: <210219@nixpkgs.nixlore.dev> <210219.patch.9f5fc1ba37ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtool: drop unused auto* dependencies
+Date: Tue, 17 Jan 2023 14:42:40 +0000
+Message-ID: <210118.c1385533461@nixpkgs.nixlore.dev>
+In-Reply-To: <210118@nixpkgs.nixlore.dev>
+References: <210118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#discussion_r1072285312
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210118#issuecomment-1385533461
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    requests
-> +    python-dateutil
-> +  ];
-> +
-> +  doCheck = false;
+> Do you apply local patches to libtool by chance?
 
-```suggestion
-  doCheck = false; # tests require internet access
-  
-  pythonImportsCheck = [
-    "tidalapi"
-  ];
-```
+That would be my idea as well, but no. I am not applying any patches.
+
+I tried to bisect the commit that might have broke it, but I ended up with a working build after bisect even on nixos-unstable-small. There is something smelly in libtool build.
