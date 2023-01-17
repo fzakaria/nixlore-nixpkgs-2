@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wiki-js: Add git and openssh to the wiki-js service path to enable git backups.
-Date: Mon, 16 Jan 2023 23:23:52 +0000
-Message-ID: <207748.rc1071627002@nixpkgs.nixlore.dev>
-In-Reply-To: <207748.patch.eef1f7091900@nixpkgs.nixlore.dev>
-References: <207748@nixpkgs.nixlore.dev> <207748.patch.eef1f7091900@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jan 2023 00:09:39 +0000
+Message-ID: <207748.rc1071640193@nixpkgs.nixlore.dev>
+In-Reply-To: <207748.rc1071627002@nixpkgs.nixlore.dev>
+References: <207748@nixpkgs.nixlore.dev> <207748.rc1071627002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207748#discussion_r1071627002
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207748#discussion_r1071640193
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      path = with pkgs; [
 > +        coreutils
 
-Isn't `coreutils` already in the default path for systemd services?
-
-Regardless, this change looks reasonable enough to me
+Yep, that looks correct. I took out coreutils and all the tests still pass, and manual testing seems fine on my systems. Updated.
