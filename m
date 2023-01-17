@@ -1,22 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty: unbreak on `x86_64-darwin` and fix build failure on all systems due to Bash update in `nixpkgs`
-Date: Tue, 17 Jan 2023 01:40:51 +0000
-Message-ID: <211135.rc1071667986@nixpkgs.nixlore.dev>
-In-Reply-To: <211135.rc1071655847@nixpkgs.nixlore.dev>
-References: <211135@nixpkgs.nixlore.dev> <211135.rc1071655847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] kodi: properly wrap kodi-send binary
+Date: Tue, 17 Jan 2023 01:43:16 +0000
+Message-ID: <211170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211135#discussion_r1071667986
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211170
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2366,7 +2366,13 @@ with pkgs;
->  
->    kitty = darwin.apple_sdk_11_0.callPackage ../applications/terminal-emulators/kitty {
->      harfbuzz = harfbuzz.override { withCoreText = stdenv.isDarwin; };
-> -    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa CoreGraphics Foundation IOKit Kernel UniformTypeIdentifiers OpenGL UserNotifications;
+Bot-based backport to `release-22.11`, triggered by a label in #210802.
 
-darwin.apple_sdk_11_0.callPackage brings them into scope, no need for the inherit.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211170
+base-commit: 184cf4932b6a27e7d77debed01440fcc7db3b958
