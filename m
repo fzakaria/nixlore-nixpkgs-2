@@ -1,46 +1,43 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno@neodyme.io>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo/hooks: make vendored deps writeable if dir
-Date: Tue, 17 Jan 2023 15:22:57 +0000
-Message-ID: <211249.patch.85e64e12deb8@nixpkgs.nixlore.dev>
-In-Reply-To: <211249@nixpkgs.nixlore.dev>
-References: <211249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.74.0 -> 1.75.0
+Date: Tue, 17 Jan 2023 15:26:03 +0000
+Message-ID: <211250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211249/commits/85e64e12deb82fa40214824b9e81a3f21004b9ca
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211250
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One case where this commonly appears is when using the `cargoLock.lockfile`
-argument to `buildRustPackage`.  Without this fix, build scripts failed
-when they tried to write to the vendor dir.
----
- pkgs/build-support/rust/hooks/cargo-setup-hook.sh | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-index 8146573e79db..1f8718aa2bfb 100644
---- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-+++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-@@ -8,7 +8,19 @@ cargoSetupPostUnpackHook() {
-     # it writable. If we're using a tarball, the unpackFile hook already handles
-     # this for us automatically.
-     if [ -z $cargoVendorDir ]; then
--        unpackFile "$cargoDeps"
-+        # if the source is a directory (for example, if the vendor dir is built by import-cargo-lock.nix)
-+        # then unpackFile just copies the directory, preserving permissions
-+        #
-+        # if the directory comes from the nix store or contains symlinks into it,
-+        # this results in readonly files
-+        #
-+        # to make it writable, we copy it manually here, resolving symlinks
-+        if [ -d "$cargoDeps" ]; then
-+          cp -pr -L --reflink=auto -- "$cargoDeps" "$(stripHash "$cargoDeps")"
-+          chmod -R a+w "$(stripHash "$cargoDeps")"
-+        else
-+          unpackFile "$cargoDeps"
-+        fi
-         export cargoDepsCopy="$(realpath "$(stripHash $cargoDeps)")"
-     else
-         cargoDepsCopy="$(realpath "$(pwd)/$sourceRoot/${cargoRoot:+$cargoRoot/}${cargoVendorDir}")"
+https://github.com/matrix-org/synapse/releases/tag/v1.75.0
+
+###### Things done
+
+Tested on my server and it's working fine
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211250
+base-commit: fcc8ff7cc271c9652623dae2a9fcd1ba49232b57
