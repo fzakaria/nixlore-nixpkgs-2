@@ -1,289 +1,146 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages.bintools-unwrapped: add missing symlinks
-Date: Tue, 17 Jan 2023 00:21:47 +0000
-Message-ID: <211161.patch.363cca9777b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages.bintools: remove as -> llvm-as symlink
+Date: Tue, 17 Jan 2023 00:21:48 +0000
+Message-ID: <211161.patch.41494b4d3f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <211161@nixpkgs.nixlore.dev>
 References: <211161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211161/commits/363cca9777b977e1bcac164df3807f6b69ad5255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211161/commits/41494b4d3f0b70e7d030222848016e6d79c516c7
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were missing symlinks for some programs e.g. strings, which caused
-e.g. pkgsLLVM.x264 to fail to build.
+"llvm-as is an LLVM IR -> LLVM bitcode assembler not a system
+assembler"[1], and therefore should not be linked as "as".
 
-Here, I have filled in all the symlinks that LLVM would create if
-built with the LLVM_INSTALL_BINUTILS_SYMLINKS option.  Where an
-existing symlink's target has changed, it's to avoid a double
-indirection e.g. strip -> llvm-strip -> llvm-objcopy has because just
-strip -> llvm-objcopy.
+The "as" symlink was removed in 46e5ea5af64 ("llvm*: remove symlinks
+to llvm-diff, llvm-as and associated LLVM IR utilities."), but that
+was partially reverted by b331c72f032 ("llvm: setup some symlinks for
+compatibility with binutils"), which restored a bunch of symlinks that
+were incorrectly removed, but also incorrectly restored "as".  This
+was pointed out[2] at the time but apparently never fixed.
 
-There's also the related problem that we are creating a as -> llvm-as
-symlink, which doesn't make sense, but I'll remove that in a
-subsequent commit so that if it somehow breaks something it's easy to
-revert just that change.
-
-Fixes: https://github.com/NixOS/nixpkgs/pull/210983
+[1]: https://github.com/NixOS/nixpkgs/issues/93523#issue-661663683
+[2]: https://github.com/NixOS/nixpkgs/commit/b331c72f032389c7156ff1d30117f91c95bbeedb#commitcomment-40981705
 ---
- .../compilers/llvm/10/bintools/default.nix          | 10 +++++++---
- .../compilers/llvm/11/bintools/default.nix          | 10 +++++++---
- .../compilers/llvm/12/bintools/default.nix          | 10 +++++++---
- .../compilers/llvm/13/bintools/default.nix          | 11 ++++++++---
- .../compilers/llvm/14/bintools/default.nix          | 11 ++++++++---
- .../compilers/llvm/7/bintools/default.nix           | 10 +++++++---
- .../compilers/llvm/8/bintools/default.nix           | 10 +++++++---
- .../compilers/llvm/9/bintools/default.nix           | 10 +++++++---
- .../compilers/llvm/git/bintools/default.nix         | 13 ++++++++++---
- 9 files changed, 68 insertions(+), 27 deletions(-)
+ pkgs/development/compilers/llvm/10/bintools/default.nix  | 1 -
+ pkgs/development/compilers/llvm/11/bintools/default.nix  | 1 -
+ pkgs/development/compilers/llvm/12/bintools/default.nix  | 1 -
+ pkgs/development/compilers/llvm/13/bintools/default.nix  | 1 -
+ pkgs/development/compilers/llvm/14/bintools/default.nix  | 1 -
+ pkgs/development/compilers/llvm/7/bintools/default.nix   | 1 -
+ pkgs/development/compilers/llvm/8/bintools/default.nix   | 1 -
+ pkgs/development/compilers/llvm/9/bintools/default.nix   | 1 -
+ pkgs/development/compilers/llvm/git/bintools/default.nix | 1 -
+ 9 files changed, 9 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/10/bintools/default.nix b/pkgs/development/compilers/llvm/10/bintools/default.nix
-index 53f7941e3369..d46c1045eb04 100644
+index d46c1045eb04..a9d4f5fffc09 100644
 --- a/pkgs/development/compilers/llvm/10/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/10/bintools/default.nix
-@@ -15,15 +15,19 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/11/bintools/default.nix b/pkgs/development/compilers/llvm/11/bintools/default.nix
-index 53f7941e3369..d46c1045eb04 100644
+index d46c1045eb04..a9d4f5fffc09 100644
 --- a/pkgs/development/compilers/llvm/11/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/11/bintools/default.nix
-@@ -15,15 +15,19 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/12/bintools/default.nix b/pkgs/development/compilers/llvm/12/bintools/default.nix
-index 53f7941e3369..d46c1045eb04 100644
+index d46c1045eb04..a9d4f5fffc09 100644
 --- a/pkgs/development/compilers/llvm/12/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/12/bintools/default.nix
-@@ -15,15 +15,19 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/13/bintools/default.nix b/pkgs/development/compilers/llvm/13/bintools/default.nix
-index 53f7941e3369..f13fe94f649c 100644
+index f13fe94f649c..13223f051be7 100644
 --- a/pkgs/development/compilers/llvm/13/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/13/bintools/default.nix
-@@ -15,15 +15,20 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/14/bintools/default.nix b/pkgs/development/compilers/llvm/14/bintools/default.nix
-index 53f7941e3369..f13fe94f649c 100644
+index f13fe94f649c..13223f051be7 100644
 --- a/pkgs/development/compilers/llvm/14/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/14/bintools/default.nix
-@@ -15,15 +15,20 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/7/bintools/default.nix b/pkgs/development/compilers/llvm/7/bintools/default.nix
-index 53f7941e3369..d46c1045eb04 100644
+index d46c1045eb04..a9d4f5fffc09 100644
 --- a/pkgs/development/compilers/llvm/7/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/7/bintools/default.nix
-@@ -15,15 +15,19 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/8/bintools/default.nix b/pkgs/development/compilers/llvm/8/bintools/default.nix
-index 53f7941e3369..d46c1045eb04 100644
+index d46c1045eb04..a9d4f5fffc09 100644
 --- a/pkgs/development/compilers/llvm/8/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/8/bintools/default.nix
-@@ -15,15 +15,19 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/9/bintools/default.nix b/pkgs/development/compilers/llvm/9/bintools/default.nix
-index 53f7941e3369..d46c1045eb04 100644
+index d46c1045eb04..a9d4f5fffc09 100644
 --- a/pkgs/development/compilers/llvm/9/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/9/bintools/default.nix
-@@ -15,15 +15,19 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
     ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
     ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
 diff --git a/pkgs/development/compilers/llvm/git/bintools/default.nix b/pkgs/development/compilers/llvm/git/bintools/default.nix
-index 53f7941e3369..3f510f231a34 100644
+index 3f510f231a34..6a12d776aca1 100644
 --- a/pkgs/development/compilers/llvm/git/bintools/default.nix
 +++ b/pkgs/development/compilers/llvm/git/bintools/default.nix
-@@ -15,15 +15,22 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-    done
- 
+@@ -17,7 +17,6 @@ in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
     ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ar
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
-+   ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
-    ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
-+   ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
-+   ln -s ${llvm}/bin/llvm-debuginfod $out/bin/${prefix}debuginfod
-+   ln -s ${llvm}/bin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
-    ln -s ${llvm}/bin/llvm-dwp $out/bin/${prefix}dwp
-    ln -s ${llvm}/bin/llvm-nm $out/bin/${prefix}nm
-    ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}objcopy
-+   ln -s ${llvm}/bin/llvm-objcopy $out/bin/${prefix}strip
-    ln -s ${llvm}/bin/llvm-objdump $out/bin/${prefix}objdump
--   ln -s ${llvm}/bin/llvm-ranlib $out/bin/${prefix}ranlib
--   ln -s ${llvm}/bin/llvm-readelf $out/bin/${prefix}readelf
-+   ln -s ${llvm}/bin/llvm-rc $out/bin/${prefix}windres
-+   ln -s ${llvm}/bin/llvm-readobj $out/bin/${prefix}readelf
-    ln -s ${llvm}/bin/llvm-size $out/bin/${prefix}size
--   ln -s ${llvm}/bin/llvm-strip $out/bin/${prefix}strip
-+   ln -s ${llvm}/bin/llvm-strings $out/bin/${prefix}strings
-+   ln -s ${llvm}/bin/llvm-symbolizer $out/bin/${prefix}addr2line
- 
-    ln -s ${lld}/bin/lld $out/bin/${prefix}ld
- ''
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}dlltool
+    ln -s ${llvm}/bin/llvm-ar $out/bin/${prefix}ranlib
+-   ln -s ${llvm}/bin/llvm-as $out/bin/${prefix}as
+    ln -s ${llvm}/bin/llvm-cxxfilt $out/bin/${prefix}c++filt
+    ln -s ${llvm}/bin/llvm-debuginfod $out/bin/${prefix}debuginfod
+    ln -s ${llvm}/bin/llvm-debuginfod-find $out/bin/${prefix}debuginfod-find
