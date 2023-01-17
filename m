@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
-Date: Tue, 17 Jan 2023 17:53:08 +0000
-Message-ID: <209099.rc1072576833@nixpkgs.nixlore.dev>
-In-Reply-To: <209099.rc1068706904@nixpkgs.nixlore.dev>
-References: <209099@nixpkgs.nixlore.dev> <209099.rc1068706904@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jan 2023 17:55:56 +0000
+Message-ID: <209099.rc1072581400@nixpkgs.nixlore.dev>
+In-Reply-To: <209099.rc1068710366@nixpkgs.nixlore.dev>
+References: <209099@nixpkgs.nixlore.dev> <209099.rc1068710366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1072576833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1072581400
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/path/default.nix b/lib/path/default.nix
 > @@ -137,6 +141,84 @@ in /* No rec! Add dependencies on this file at the top. */ {
 > [...]
->  
-> +  /* Join subpath strings together using `/`, returning a normalised subpath string.
 > +
-> +    Like `concatStringsSep "/"` but safer, specifically:
+> +    - (Identity) The neutral "./." value is the neutral identity for normalised paths:
 > +
-> +    - All elements must be valid subpath strings, see `lib.path.subpath.isValid`
+> +          subpath.join [ ] == "./."
+> +          subpath.join [ (subpath.normalise p) "./." ] == subpath.normalise p
+> +          subpath.join [ "./." (subpath.normalise p) ] == subpath.normalise p
 > +
-> +    - The result gets normalised, see `lib.path.subpath.normalise`
+> +    - (Normalised) The result is normalised according to `subpath.normalise`:
 
-Not really possible since it's not rendered as markdown and we don't know the link of this manual in the end. I'd like to defer this to when we have proper markdown rendering
+https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1072576833
