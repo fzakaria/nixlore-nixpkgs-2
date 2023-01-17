@@ -1,49 +1,68 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.yark: init at 1.2.3
-Date: Tue, 17 Jan 2023 19:37:25 +0000
-Message-ID: <211269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yark: init at 1.2.3
+Date: Tue, 17 Jan 2023 19:37:26 +0000
+Message-ID: <211269.patch.1d84dbf0824c@nixpkgs.nixlore.dev>
+In-Reply-To: <211269@nixpkgs.nixlore.dev>
+References: <211269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269/commits/1d84dbf0824c3b8882456106550513dc5ee2087d
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By request, in #209237, but also it's been on my plate for about a week to investigate. Since many folks want this, I'm allowing edits to the PR so that we can get this merged as soon as everybody is happy.
+By request, in #209237, but also it's been on my plate for about a week
+to investigate.
 
-I have tested that the main executable runs. I tested the following workflow, based on the upstream README:
-
-    $ yark new dr.fatima https://www.youtube.com/channel/UCUNtD-UN-fQHHteLHK9HgvQ
-    $ yark refresh dr.fatima --skip-download
-    $ yark view dr.fatima
-
-###### Description of changes
-
-[yark](https://github.com/Owez/yark) is a YouTube archival tool. It saves metadata and videos from YouTube into archive-ready folders.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I have tested that the main executable runs, but I haven't tried out any
+subcommands yet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211269
-base-commit: 3b215117a2ea4350ad8f2ae4cb99bf38c9ed86da
+ .../python-modules/yark/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yark/default.nix
+
+diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
+new file mode 100644
+index 000000000000..3b03b89ce9bf
+--- /dev/null
++++ b/pkgs/development/python-modules/yark/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchPypi,
++  click, colorama, flask, requests, yt-dlp }:
++
++buildPythonPackage rec {
++  pname = "yark";
++  version = "1.2.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-KMnQpEH2Z19Y0jBjqx2rZjmlle2M9bcuDCjDIljQEYY=";
++  };
++
++  propagatedBuildInputs = [
++    click colorama flask requests yt-dlp
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "YouTube archiving made simple";
++    homepage = "https://github.com/Owez/yark";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4dd5e12b222c..0536a6878a39 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12392,6 +12392,8 @@ self: super: with self; {
+ 
+   yarg = callPackage ../development/python-modules/yarg { };
+ 
++  yark = callPackage ../development/python-modules/yark { };
++
+   yarl = callPackage ../development/python-modules/yarl { };
+ 
+   yaspin = callPackage ../development/python-modules/yaspin { };
