@@ -1,13 +1,13 @@
-From: "rodrgz" <rodrgz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tidalapi: init at 0.7.0
-Date: Tue, 17 Jan 2023 13:56:12 +0000
-Message-ID: <210219.rc1072239423@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jan 2023 14:32:52 +0000
+Message-ID: <210219.rc1072284396@nixpkgs.nixlore.dev>
 In-Reply-To: <210219.rc1069888468@nixpkgs.nixlore.dev>
 References: <210219@nixpkgs.nixlore.dev> <210219.rc1069888468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#discussion_r1072239423
-X-GitHub-Login: rodrgz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#discussion_r1072284396
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, pillow
 > +, pytest
 
-> Disable the individual tests using `disabledTests`.
-
-I analyzed test by test and all require internet access
+Then add a comment to `doCheck` that says so.
