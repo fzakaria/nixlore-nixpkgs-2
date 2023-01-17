@@ -1,41 +1,129 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchPypi: move to top level
-Date: Tue, 17 Jan 2023 16:53:36 +0000
-Message-ID: <211256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchPypi: move to top level
+Date: Tue, 17 Jan 2023 16:53:37 +0000
+Message-ID: <211256.patch.f1770755bec3@nixpkgs.nixlore.dev>
+In-Reply-To: <211256@nixpkgs.nixlore.dev>
+References: <211256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211256/commits/f1770755bec383f8c070c645845f76287a2ea081
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`fetchPypi` does not use python under the hood, and it doesn't make sense to me to have to associate it with a specific version of python whenever it is used, so I moved it to top level similar to `fetchCrate` and `fetchHex`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fetchPypi doesn't use python under the hood and doesn't need to be tied
+to a specific version of python. Moving it to top level makes it more
+consistent with other fetchers and makes code generation easier.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211256
-base-commit: f043916573c888930442d101ff4adc2e4cae3665
+ pkgs/build-support/fetchpypi/default.nix      | 28 +++++++++++++++++++
+ .../interpreters/python/fetchpypi.nix         | 28 -------------------
+ .../python/python-packages-base.nix           |  4 +--
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 31 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/build-support/fetchpypi/default.nix
+ delete mode 100644 pkgs/development/interpreters/python/fetchpypi.nix
+
+diff --git a/pkgs/build-support/fetchpypi/default.nix b/pkgs/build-support/fetchpypi/default.nix
+new file mode 100644
+index 000000000000..ebd277cd2bdf
+--- /dev/null
++++ b/pkgs/build-support/fetchpypi/default.nix
+@@ -0,0 +1,28 @@
++# `fetchPypi` function for fetching artifacts from PyPI.
++{ fetchurl
++, makeOverridable
++}:
++
++let
++  computeUrl = {format ? "setuptools", ... } @attrs: let
++    computeWheelUrl = {pname, version, dist ? "py2.py3", python ? "py2.py3", abi ? "none", platform ? "any"}:
++    # Fetch a wheel. By default we fetch an universal wheel.
++    # See https://www.python.org/dev/peps/pep-0427/#file-name-convention for details regarding the optional arguments.
++      "https://files.pythonhosted.org/packages/${dist}/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}-${python}-${abi}-${platform}.whl";
++
++    computeSourceUrl = {pname, version, extension ? "tar.gz"}:
++    # Fetch a source tarball.
++      "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.${extension}";
++
++    compute = (if format == "wheel" then computeWheelUrl
++      else if format == "setuptools" then computeSourceUrl
++      else throw "Unsupported format ${format}");
++
++  in compute (builtins.removeAttrs attrs ["format"]);
++
++in makeOverridable( {format ? "setuptools", sha256 ? "", hash ? "", ... } @attrs:
++  let
++    url = computeUrl (builtins.removeAttrs attrs ["sha256" "hash"]) ;
++  in fetchurl {
++    inherit url sha256 hash;
++  })
+diff --git a/pkgs/development/interpreters/python/fetchpypi.nix b/pkgs/development/interpreters/python/fetchpypi.nix
+deleted file mode 100644
+index ebd277cd2bdf..000000000000
+--- a/pkgs/development/interpreters/python/fetchpypi.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-# `fetchPypi` function for fetching artifacts from PyPI.
+-{ fetchurl
+-, makeOverridable
+-}:
+-
+-let
+-  computeUrl = {format ? "setuptools", ... } @attrs: let
+-    computeWheelUrl = {pname, version, dist ? "py2.py3", python ? "py2.py3", abi ? "none", platform ? "any"}:
+-    # Fetch a wheel. By default we fetch an universal wheel.
+-    # See https://www.python.org/dev/peps/pep-0427/#file-name-convention for details regarding the optional arguments.
+-      "https://files.pythonhosted.org/packages/${dist}/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}-${python}-${abi}-${platform}.whl";
+-
+-    computeSourceUrl = {pname, version, extension ? "tar.gz"}:
+-    # Fetch a source tarball.
+-      "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.${extension}";
+-
+-    compute = (if format == "wheel" then computeWheelUrl
+-      else if format == "setuptools" then computeSourceUrl
+-      else throw "Unsupported format ${format}");
+-
+-  in compute (builtins.removeAttrs attrs ["format"]);
+-
+-in makeOverridable( {format ? "setuptools", sha256 ? "", hash ? "", ... } @attrs:
+-  let
+-    url = computeUrl (builtins.removeAttrs attrs ["sha256" "hash"]) ;
+-  in fetchurl {
+-    inherit url sha256 hash;
+-  })
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index 92b0a456b077..d5b02223fd6c 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -41,8 +41,6 @@ let
+   # See build-setupcfg/default.nix for documentation.
+   buildSetupcfg = import ../../../build-support/build-setupcfg self;
+ 
+-  fetchPypi = callPackage ./fetchpypi.nix { };
+-
+   # Check whether a derivation provides a Python module.
+   hasPythonModule = drv: drv?pythonModule && drv.pythonModule == python;
+ 
+@@ -89,7 +87,7 @@ in {
+   inherit lib pkgs stdenv;
+   inherit (python.passthru) isPy27 isPy37 isPy38 isPy39 isPy310 isPy311 isPy3k isPyPy pythonAtLeast pythonOlder;
+   inherit buildPythonPackage buildPythonApplication;
+-  inherit fetchPypi;
++  inherit (pkgs) fetchPypi;
+   inherit hasPythonModule requiredPythonModules makePythonPath disabled disabledIf;
+   inherit toPythonModule toPythonApplication;
+   inherit buildSetupcfg;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 718e941b508c..de399f7c84e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -935,6 +935,8 @@ with pkgs;
+ 
+   fetchgx = callPackage ../build-support/fetchgx { };
+ 
++  fetchPypi = callPackage ../build-support/fetchpypi { };
++
+   resolveMirrorURLs = {url}: fetchurl {
+     showURLs = true;
+     inherit url;
