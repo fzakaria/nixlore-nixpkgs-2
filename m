@@ -1,15 +1,26 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] AWS C library bumps
-Date: Tue, 17 Jan 2023 18:48:22 +0000
-Message-ID: <211008.merged.1673981302@nixpkgs.nixlore.dev>
-In-Reply-To: <211008@nixpkgs.nixlore.dev>
-References: <211008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: Adding MKL support
+Date: Tue, 17 Jan 2023 19:06:33 +0000
+Message-ID: <210977.c1385915439@nixpkgs.nixlore.dev>
+In-Reply-To: <210977@nixpkgs.nixlore.dev>
+References: <210977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211008
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210977#issuecomment-1385915439
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d9415ec7105197cf92384755ac695fcec5b9899.
+Thanks for tip. The override worked for me:
+```
+with import <nixpkgs> {
+  overlays = [
+    (_: super:
+      with super; {
+        blas = blas.override {blasProvider = mkl;};
+        lapack = lapack.override {lapackProvider = mkl;};
+      })
+  ];
+}; R.overrideAttrs (_: {MKL_THREADING_LAYER="GNU";})
+```
