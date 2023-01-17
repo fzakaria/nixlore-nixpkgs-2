@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocminfo: 5.4.1 -> 5.4.2
-Date: Tue, 17 Jan 2023 12:00:52 +0000
-Message-ID: <211228.patch.ed54aaf0a3c3@nixpkgs.nixlore.dev>
-In-Reply-To: <211228@nixpkgs.nixlore.dev>
-References: <211228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytibber: 0.26.8 -> 0.26.9
+Date: Tue, 17 Jan 2023 12:00:56 +0000
+Message-ID: <211220.merged.1673956856@nixpkgs.nixlore.dev>
+In-Reply-To: <211220@nixpkgs.nixlore.dev>
+References: <211220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211228/commits/ed54aaf0a3c368ee7be813df7f39b2ace528e2fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211220
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rocminfo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/rocminfo/default.nix b/pkgs/development/tools/rocminfo/default.nix
-index 64368fa0c95a..1fc30c471d26 100644
---- a/pkgs/development/tools/rocminfo/default.nix
-+++ b/pkgs/development/tools/rocminfo/default.nix
-@@ -18,7 +18,7 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "5.4.1";
-+  version = "5.4.2";
-   pname = "rocminfo";
- 
-   src = fetchFromGitHub {
+Merged into master as 9508c5d06ec68211788743c6b131032c31824ea9.
