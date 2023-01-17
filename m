@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: make bazel explicit
-Date: Tue, 17 Jan 2023 21:39:26 +0000
-Message-ID: <210269.c1386091126@nixpkgs.nixlore.dev>
-In-Reply-To: <210269@nixpkgs.nixlore.dev>
-References: <210269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/80] staging-next-22.11 - iteration 3 - 2023-01-10
+Date: Tue, 17 Jan 2023 23:54:28 +0000
+Message-ID: <210066.c1386254327@nixpkgs.nixlore.dev>
+In-Reply-To: <210066@nixpkgs.nixlore.dev>
+References: <210066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1386091126
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210066#issuecomment-1386254327
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the people involved in the most recent change to `buildBazelPackage` in https://github.com/NixOS/nixpkgs/pull/192639.
+Reverted the libcamera upgrade to unblock this staging cycle.
