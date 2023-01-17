@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] isync: Fix SSL error "unexpected eof while reading"
-Date: Tue, 17 Jan 2023 18:45:48 +0000
-Message-ID: <211263.c1385872912@nixpkgs.nixlore.dev>
-In-Reply-To: <211263@nixpkgs.nixlore.dev>
-References: <211263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: 5.4.0.3 -> 5.4.1.11
+Date: Tue, 17 Jan 2023 18:48:28 +0000
+Message-ID: <211166.c1385881541@nixpkgs.nixlore.dev>
+In-Reply-To: <211166@nixpkgs.nixlore.dev>
+References: <211166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211263#issuecomment-1385872912
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211166#issuecomment-1385881541
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested working on NixOS 22.11
+Deployed it to my server and runs so far without problems.
