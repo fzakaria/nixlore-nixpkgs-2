@@ -1,35 +1,35 @@
 From: "Yaya" <mak@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud24: 24.0.8 -> 24.0.9
-Date: Tue, 17 Jan 2023 21:34:27 +0000
-Message-ID: <211289.patch.1b42b3fba0eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud25: 25.0.2 -> 25.0.3
+Date: Tue, 17 Jan 2023 21:34:28 +0000
+Message-ID: <211289.patch.7f7ba60bf570@nixpkgs.nixlore.dev>
 In-Reply-To: <211289@nixpkgs.nixlore.dev>
 References: <211289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211289/commits/1b42b3fba0eb7a1d9b5589c9618cd6c981fad2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211289/commits/7f7ba60bf5709270e0063fa28f0f86a38a1c46b1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nextcloud.com/changelog/#latest24
-(cherry picked from commit ef5f4cfd2e9ffddcd684a85e40dcfa79ff6fe758)
+https://nextcloud.com/changelog/#latest25
+(cherry picked from commit ff2fd5b4d8c5eb8084126b8b10121f8577c3cd8b)
 ---
  pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 3c0c6d86ef9a..a012e56209c0 100644
+index a012e56209c0..5706a40a5925 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -50,8 +50,8 @@ in {
-   '';
- 
-   nextcloud24 = generic {
--    version = "24.0.8";
--    sha256 = "a5c3a070516debba991355e6b737b261396b15b9f2cd939617611ab0bed99299";
-+    version = "24.0.9";
-+    sha256 = "580a3384c9c09aefb8e9b41553d21a6e20001799549dbd25b31dea211d97dd1e";
+@@ -55,8 +55,8 @@ in {
    };
  
    nextcloud25 = generic {
+-    version = "25.0.2";
+-    sha256 = "d6ab40faa108937bda42395f570ff111f4c97343b55be1420024da3177e37d59";
++    version = "25.0.3";
++    sha256 = "4b2b1423736ef92469096fe24f61c24cad87a34e07c1c7a81b385d3ea25c00ec";
+   };
+ 
+   # tip: get the sha with:
