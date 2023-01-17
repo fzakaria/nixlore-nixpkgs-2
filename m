@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud: 24.0.8 -> 24.0.9, 25.0.2 -> 25.0.3
-Date: Tue, 17 Jan 2023 21:33:39 +0000
-Message-ID: <211223.c1386080272@nixpkgs.nixlore.dev>
-In-Reply-To: <211223@nixpkgs.nixlore.dev>
-References: <211223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging]_git:_2.39.0_=E2=86=92_2.39.1?=
+Date: Tue, 17 Jan 2023 21:33:43 +0000
+Message-ID: <211281.c1386080332@nixpkgs.nixlore.dev>
+In-Reply-To: <211281@nixpkgs.nixlore.dev>
+References: <211281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211223#issuecomment-1386080272
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211281#issuecomment-1386080332
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests run fine too :)
+Currently running `./maintainers/scripts/rebuild-amount.sh HEAD^` to get an estimate rebuild count.
