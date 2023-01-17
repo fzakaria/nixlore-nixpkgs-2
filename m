@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry-plugin-up: init at 0.2.1
-Date: Tue, 17 Jan 2023 16:07:47 +0000
-Message-ID: <211231.rc1072404131@nixpkgs.nixlore.dev>
-In-Reply-To: <211231.patch.2c9610255b28@nixpkgs.nixlore.dev>
-References: <211231@nixpkgs.nixlore.dev> <211231.patch.2c9610255b28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-docs: nits
+Date: Tue, 17 Jan 2023 16:08:11 +0000
+Message-ID: <211239.c1385659784@nixpkgs.nixlore.dev>
+In-Reply-To: <211239@nixpkgs.nixlore.dev>
+References: <211239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211231#discussion_r1072404131
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211239#issuecomment-1385659784
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-> @@ -3,122 +3,158 @@
-> [...]
-> +
-> +      inherit plugins;
-> +      inherit (unwrapped) version meta;
-> +
-> +      passthru = {
-> +        inherit unwrapped python;
-> +        withPlugins = selector: let
-> +          pluginsSet = python.pkgs.callPackage ./plugins {
-
-You can use `import`
+I didn't know about nixpkgs vs Nixpkgs. I think the manual mostly uses Nixpkgs (but when referring to the branches etc.). I have no idea about official recommendations...
