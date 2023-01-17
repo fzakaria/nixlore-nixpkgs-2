@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tidalapi: init at 0.7.0
-Date: Tue, 17 Jan 2023 01:32:30 +0000
-Message-ID: <210219.rc1071665141@nixpkgs.nixlore.dev>
-In-Reply-To: <210219.rc1069888468@nixpkgs.nixlore.dev>
-References: <210219@nixpkgs.nixlore.dev> <210219.rc1069888468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: 0.4.0 -> 0.4.1
+Date: Tue, 17 Jan 2023 02:25:54 +0000
+Message-ID: <210446.r1250803877@nixpkgs.nixlore.dev>
+In-Reply-To: <210446@nixpkgs.nixlore.dev>
+References: <210446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#discussion_r1071665141
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210446#pullrequestreview-1250803877
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchPypi
-> +, python-dateutil
-> +, requests
-> +, ffmpeg-python
-> +, keyring
-> +, pillow
-> +, pytest
+Approved.
 
-Disable the individual tests using `disabledTests`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
