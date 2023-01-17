@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform-providers: update 2023-01-17
-Date: Tue, 17 Jan 2023 07:08:33 +0000
-Message-ID: <211178.merged.1673939313@nixpkgs.nixlore.dev>
-In-Reply-To: <211178@nixpkgs.nixlore.dev>
-References: <211178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.robotframework: 6.0.1 -> 6.0.2
+Date: Tue, 17 Jan 2023 07:13:54 +0000
+Message-ID: <211179.r1251007619@nixpkgs.nixlore.dev>
+In-Reply-To: <211179@nixpkgs.nixlore.dev>
+References: <211179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211178
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211179#pullrequestreview-1251007619
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8976c70ff5ae8734c9df456718cfe00c69a0381.
+Approved.
+
+Release notes: https://github.com/robotframework/robotframework/blob/master/doc/releasenotes/rf-6.0.2.rst
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
