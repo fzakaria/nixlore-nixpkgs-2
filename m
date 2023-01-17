@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.41.0 -> 0.42.0
-Date: Tue, 17 Jan 2023 02:14:29 +0000
-Message-ID: <211026.merged.1673921669@nixpkgs.nixlore.dev>
-In-Reply-To: <211026@nixpkgs.nixlore.dev>
-References: <211026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lesspipe: 2.06 -> 2.07
+Date: Tue, 17 Jan 2023 02:18:22 +0000
+Message-ID: <210839.r1250800309@nixpkgs.nixlore.dev>
+In-Reply-To: <210839@nixpkgs.nixlore.dev>
+References: <210839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210839#pullrequestreview-1250800309
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0c59976def264a343cc6e766003a6d300fddd6b.
+Approved.
+
+Tested by reading /proc/config.gz with lesspipe
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
