@@ -1,12 +1,12 @@
 From: "Will Cohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perlPackages.TclpTk: 1.09 -> 1.10
-Date: Tue, 17 Jan 2023 15:12:31 +0000
-Message-ID: <211248.patch.4e567d779f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perlPackages.Tk: 804.035 -> 804.036
+Date: Tue, 17 Jan 2023 15:12:32 +0000
+Message-ID: <211248.patch.daec4d1def6e@nixpkgs.nixlore.dev>
 In-Reply-To: <211248@nixpkgs.nixlore.dev>
 References: <211248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211248/commits/4e567d779f4b7e374f165438db7837642cc2dbcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211248/commits/daec4d1def6eb8a1a508902cdf7de891e17314c8
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 58940bb1e5ae..e4e7e3bf6a05 100644
+index e4e7e3bf6a05..b2ef4f4e5771 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -22778,10 +22778,10 @@ let
+@@ -26186,10 +26186,10 @@ let
  
-   TclpTk = buildPerlPackage {
-     pname = "Tcl-pTk";
--    version = "1.09";
-+    version = "1.10";
+   Tk = buildPerlPackage {
+     pname = "Tk";
+-    version = "804.035";
++    version = "804.036";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/C/CA/CAC/Tcl-pTk-1.09.tar.gz";
--      hash = "sha256-LR+YBlKS9+W7mBBy9/EkAOjxGVVe4MC5zToPr/pXl24=";
-+      url = "mirror://cpan/authors/id/C/CA/CAC/Tcl-pTk-1.10.tar.gz";
-+      hash = "sha256-sMb4KXzTL7KhkF17OSbWMb8p+iM/jYTNHtb+2J85/QQ=";
+-      url = "mirror://cpan/authors/id/S/SR/SREZIC/Tk-804.035.tar.gz";
+-      hash = "sha256-TSuAKRum3jTY7IhqCFptvSt5C5JgNaCH6ZAlYUxf/dQ=";
++      url = "mirror://cpan/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz";
++      hash = "sha256-Mqpycaa9/twzMBGbOCXa3dCqS1yTb4StdOq7kyogCl4=";
      };
-     propagatedBuildInputs = [
-       ClassISA
+     makeMakerFlags = [ "X11INC=${pkgs.xorg.libX11.dev}/include" "X11LIB=${pkgs.xorg.libX11.out}/lib" ];
+     buildInputs = [ pkgs.xorg.libX11 pkgs.libpng ];
