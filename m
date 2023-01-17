@@ -1,35 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Owez" <Owez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "Revert "nixos/tests/installer: test relative paths in initrd secrets""
-Date: Tue, 17 Jan 2023 22:53:35 +0000
-Message-ID: <211295.patch.b139c467e968@nixpkgs.nixlore.dev>
-In-Reply-To: <211295@nixpkgs.nixlore.dev>
-References: <211295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yark: init at 1.2.3
+Date: Tue, 17 Jan 2023 23:06:07 +0000
+Message-ID: <211269.c1386203621@nixpkgs.nixlore.dev>
+In-Reply-To: <211269@nixpkgs.nixlore.dev>
+References: <211269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211295/commits/b139c467e968c3d84422e0f3198214beac120e77
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269#issuecomment-1386203621
+X-GitHub-Login: Owez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8d45d82c71b91872e853f0bce3ed69993508ec5e.
+Author of yark here, looks like a good contrib and the hash checks out
 
-The tests shold pass now that systemd-boot handles failures in initrd
-for older boot entries.
----
- nixos/tests/installer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 50b85560e12c..3adfa979edcc 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -51,7 +51,7 @@ let
-           boot.loader.systemd-boot.enable = true;
-         ''}
- 
--        boot.initrd.secrets."/etc/secret" = /etc/nixos/secret;
-+        boot.initrd.secrets."/etc/secret" = ./secret;
- 
-         users.users.alice = {
-           isNormalUser = true;
+https://user-images.githubusercontent.com/30081702/213031654-f586838c-609a-4e43-8f16-9b3b3e3cefe1.png
