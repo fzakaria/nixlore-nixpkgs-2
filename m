@@ -1,36 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liferea: 1.14-RC3 -> 1.14.0
-Date: Tue, 17 Jan 2023 21:32:10 +0000
-Message-ID: <211288.patch.bc7386def270@nixpkgs.nixlore.dev>
-In-Reply-To: <211288@nixpkgs.nixlore.dev>
-References: <211288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging]_git:_2.39.0_=E2=86=92_2.39.1?=
+Date: Tue, 17 Jan 2023 21:32:13 +0000
+Message-ID: <211281.c1386078468@nixpkgs.nixlore.dev>
+In-Reply-To: <211281@nixpkgs.nixlore.dev>
+References: <211281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211288/commits/bc7386def270088ea11b6f6170bd60d948cd7ce1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211281#issuecomment-1386078468
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/newsreaders/liferea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I would be fine to send this straight to staging-next but
 
-diff --git a/pkgs/applications/networking/newsreaders/liferea/default.nix b/pkgs/applications/networking/newsreaders/liferea/default.nix
-index 362cdbbb0c30..24500423829f 100644
---- a/pkgs/applications/networking/newsreaders/liferea/default.nix
-+++ b/pkgs/applications/networking/newsreaders/liferea/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liferea";
--  version = "1.14-RC3";
-+  version = "1.14.0";
- 
-   src = fetchurl {
-     url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "28xEGjzOKdrTlGF4OBEoDue9VVLrbiVgnoTKICfDp4M=";
-+    sha256 = "uC3ksJ4nNXBjQYqNOS4qK6aCK6/Wzf27YXHbM73TpdU=";
-   };
- 
-   nativeBuildInputs = [
+there is none open right now.
