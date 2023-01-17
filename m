@@ -1,41 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2023-01-09 -> 2023-01-17
-Date: Tue, 17 Jan 2023 13:30:29 +0000
-Message-ID: <211236.patch.ec2ccd96fb5a@nixpkgs.nixlore.dev>
-In-Reply-To: <211236@nixpkgs.nixlore.dev>
-References: <211236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resgate: init at 1.7.5
+Date: Tue, 17 Jan 2023 13:34:04 +0000
+Message-ID: <211061.rc1072214161@nixpkgs.nixlore.dev>
+In-Reply-To: <211061.patch.496db77f2be6@nixpkgs.nixlore.dev>
+References: <211061@nixpkgs.nixlore.dev> <211061.patch.496db77f2be6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211236/commits/ec2ccd96fb5ad3c58939704abe4b452978cf8ba5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211061#discussion_r1072214161
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/resgate/default.nix b/pkgs/servers/resgate/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +, nixosTests
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 32c08d3dddc3..ece3722cfcd1 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2023-01-09";
-+  version = "2023-01-17";
-   pname = "oh-my-zsh";
--  rev = "4181e8a2cc936bc7b7a89d674bf261023159ed35";
-+  rev = "61dd3682e69aa990a8a3589c5c61ea2e1edf8312";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "kne/2ErEqUqBx1xzQrvk6scrhOZYJDlUnNOlx0MbqNQ=";
-+    sha256 = "5ixM/cQdhr/ycXoL2G1Mvc77zxN3Di75W2Hhst8HvZ0=";
-   };
- 
-   strictDeps = true;
+It does not seem to be used, did you want to add some sort of `testVersion` as this is a Go binary?
