@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: win-virtio erased
-Date: Tue, 17 Jan 2023 08:59:15 +0000
-Message-ID: <211106.c1385049514@nixpkgs.nixlore.dev>
-In-Reply-To: <211106@nixpkgs.nixlore.dev>
-References: <211106@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 13.2 fails to start
+Date: Tue, 17 Jan 2023 09:01:02 +0000
+Message-ID: <211117.c1385051606@nixpkgs.nixlore.dev>
+In-Reply-To: <211117@nixpkgs.nixlore.dev>
+References: <211117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211106#issuecomment-1385049514
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211117#issuecomment-1385051606
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What was the path and how did you set it?
-
-Only things that are (transitively) depended on by a path with a gc-root on it (such as things in your system closure) will be preserved by garbage collecion.
+First of all, I cannot reproduce this error here. Secondly, the missing of `/bin/uname` should not be the cause of the problem as it has existed for a very long time and doesn't prevent Mathematica from starting. So according to your clues, it appears that `init_13.2.0.0.m` has something to do with the crash. Instead of deleting the whole file, what will happen if you put an empty file under the same name?
