@@ -1,15 +1,22 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "dylhack" <dylhack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update watchman (and create all the packages it now depends on)
-Date: Fri, 13 Jan 2023 18:35:02 +0000
-Message-ID: <181787.c1382233629@nixpkgs.nixlore.dev>
-In-Reply-To: <181787@nixpkgs.nixlore.dev>
-References: <181787@nixpkgs.nixlore.dev>
+Subject: Re: Mozillavpn doesn't connect
+Date: Tue, 17 Jan 2023 18:22:40 +0000
+Message-ID: <181648.c1385844302@nixpkgs.nixlore.dev>
+In-Reply-To: <181648@nixpkgs.nixlore.dev>
+References: <181648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787#issuecomment-1382233629
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181648#issuecomment-1385844302
+X-GitHub-Login: dylhack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrewhamon happy new year to you as well!! I would appreciate if you had the time to implement the feedback, thanks. I can give you write access to my fork.
+A temporary solution is to use [MozWire](https://github.com/NilsIrl/MozWire/) to generate wireguard configs, then using [wireguard-tools](https://search.nixos.org/packages?channel=22.11&show=wireguard-tools) to connect.  
+
+```sh
+MOZ_TOKEN=$(mozwire --print-token)
+# Or what ever output you want (change -o)
+mozwire --token $MOZ_TOK relay save -o ~/wireguard -n 0
+wg-quick up ~/wireguard/(choose a conf file)
+```
