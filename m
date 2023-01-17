@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
-Date: Tue, 17 Jan 2023 19:18:58 +0000
-Message-ID: <176828.rc1072694625@nixpkgs.nixlore.dev>
+Date: Tue, 17 Jan 2023 22:00:07 +0000
+Message-ID: <176828.rc1072873082@nixpkgs.nixlore.dev>
 In-Reply-To: <176828.rc1070671032@nixpkgs.nixlore.dev>
 References: <176828@nixpkgs.nixlore.dev> <176828.rc1070671032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#discussion_r1072694625
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#discussion_r1072873082
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ''}
 > +        fi
 
-I do not agree with changing the default behavior. Neither possible default is inherently better than the other, so it should stay the same.
+I'm pretty sure what I described is what already happens on current master: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/luksroot.nix#L221
