@@ -1,20 +1,18 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pontos: 23.1.0 -> 23.1.1
-Date: Tue, 17 Jan 2023 22:09:30 +0000
-Message-ID: <211139.c1386148342@nixpkgs.nixlore.dev>
-In-Reply-To: <211139@nixpkgs.nixlore.dev>
-References: <211139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixVersions.nix_2_13: init at 2.13.1
+Date: Tue, 17 Jan 2023 22:10:36 +0000
+Message-ID: <211290.c1386149563@nixpkgs.nixlore.dev>
+In-Reply-To: <211290@nixpkgs.nixlore.dev>
+References: <211290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211139#issuecomment-1386148342
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211290#issuecomment-1386149563
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+cc 
 
-  2 packages built:
-
-- python310Packages.pontos
-- python311Packages.pontos
+@adisbladis @Mic92 `nix-eval-jobs`
+@lf- `nix-doc`
