@@ -1,41 +1,109 @@
-From: "Yaya" <mak@nyantec.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snowflake: 2.4.2 -> 2.4.3
-Date: Tue, 17 Jan 2023 11:20:42 +0000
-Message-ID: <211224.patch.b77c7389f242@nixpkgs.nixlore.dev>
-In-Reply-To: <211224@nixpkgs.nixlore.dev>
-References: <211224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.20.50 -> 0.21.0
+Date: Tue, 17 Jan 2023 11:23:02 +0000
+Message-ID: <211221.c1385278050@nixpkgs.nixlore.dev>
+In-Reply-To: <211221@nixpkgs.nixlore.dev>
+References: <211221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211224/commits/b77c7389f24270015737ab0b707efc24681e04f7
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211221#issuecomment-1385278050
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake/-/blob/4895a32fd3c2f1d6918c934be6ffe623b1bec702/ChangeLog
----
- pkgs/tools/networking/snowflake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 211221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/snowflake/default.nix b/pkgs/tools/networking/snowflake/default.nix
-index 347b625b1d0a..e84c238ec27e 100644
---- a/pkgs/tools/networking/snowflake/default.nix
-+++ b/pkgs/tools/networking/snowflake/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "snowflake";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "anti-censorship/pluggable-transports";
-     repo = "snowflake";
-     rev = "v${version}";
--    sha256 = "sha256-FYHQNzKwp5z51F7XXSdktcJDegCSleDBvHjRzWNS3jc=";
-+    sha256 = "sha256-hfB4mVakUmXH6Ac9ALZhriUtjz/RJ3RXwn50q9EWT+A=";
-   };
- 
-   vendorHash = "sha256-66GqvwHPkMii5oXZV36ayYYkW1oaq5qTjkEA5BeS/5U=";
+  1 package marked as broken and skipped:
+
+- python310Packages.optuna
+
+  39 packages failed to build:
+
+- devpi-client
+- dvc
+- dvc-with-remotes
+- poetry
+- python310Packages.tempest
+- python311Packages.breezy
+- python311Packages.check-manifest
+- python311Packages.cliff
+- python311Packages.dulwich
+- python311Packages.hacking
+- python311Packages.hg-git
+- python311Packages.jenkins-job-builder
+- python311Packages.keystoneauth1
+- python311Packages.klaus
+- python311Packages.openstackdocstheme
+- python311Packages.openstacksdk
+- python311Packages.osc-lib
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-config
+- python311Packages.oslo-context
+- python311Packages.oslo-db
+- python311Packages.oslo-i18n
+- python311Packages.oslo-log
+- python311Packages.oslo-serialization
+- python311Packages.oslo-utils
+- python311Packages.python-cinderclient
+- python311Packages.python-glanceclient
+- python311Packages.python-heatclient
+- python311Packages.python-ironicclient
+- python311Packages.python-jenkins
+- python311Packages.python-keystoneclient
+- python311Packages.python-manilaclient
+- python311Packages.python-novaclient
+- python311Packages.python-openstackclient
+- python311Packages.python-swiftclient
+- python311Packages.scmrepo
+- python311Packages.stestr
+- python311Packages.subunit2sql
+- python311Packages.tempest
+
+  45 packages built:
+
+- breezy (python310Packages.breezy)
+- cabal2nix
+- dep2nix
+- errbot
+- flatpak-builder
+- glanceclient (python310Packages.python-glanceclient)
+- heatclient (python310Packages.python-heatclient)
+- hydra_unstable
+- ironicclient (python310Packages.python-ironicclient)
+- jenkins-job-builder (python310Packages.jenkins-job-builder)
+- klaus (python310Packages.klaus)
+- manilaclient (python310Packages.python-manilaclient)
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- openstackclient (python310Packages.python-openstackclient)
+- python310Packages.check-manifest
+- python310Packages.cliff
+- python310Packages.dulwich
+- python310Packages.hacking
+- python310Packages.hg-git
+- python310Packages.keystoneauth1
+- python310Packages.openstackdocstheme
+- python310Packages.openstacksdk
+- python310Packages.osc-lib
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-config
+- python310Packages.oslo-context
+- python310Packages.oslo-db
+- python310Packages.oslo-i18n
+- python310Packages.oslo-log
+- python310Packages.oslo-serialization
+- python310Packages.oslo-utils
+- python310Packages.python-cinderclient
+- python310Packages.python-jenkins
+- python310Packages.python-keystoneclient
+- python310Packages.python-novaclient
+- swiftclient (python310Packages.python-swiftclient)
+- python310Packages.scmrepo
+- python310Packages.stestr
+- python310Packages.subunit2sql
+- rabbitvcs
+- reno
+- vcstool
+- xandikos
