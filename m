@@ -1,27 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfel: init at 1.3.2
-Date: Wed, 28 Dec 2022 18:50:14 +0000
-Message-ID: <170976.rc1058533364@nixpkgs.nixlore.dev>
-In-Reply-To: <170976.rc1058509767@nixpkgs.nixlore.dev>
-References: <170976@nixpkgs.nixlore.dev> <170976.rc1058509767@nixpkgs.nixlore.dev>
+Subject: Re: LLVM needs additional maintainers (mainly for updates)
+Date: Tue, 17 Jan 2023 02:15:54 +0000
+Message-ID: <171047.c1384753190@nixpkgs.nixlore.dev>
+In-Reply-To: <171047@nixpkgs.nixlore.dev>
+References: <171047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170976#discussion_r1058533364
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171047#issuecomment-1384753190
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/xfel/default.nix b/pkgs/tools/misc/xfel/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +    substituteInPlace 99-xfel.rules \
-> +      --replace 'GROUP="users"' 'GROUP="felusers"' \
-> +      --replace 'MODE="666"' 'MODE="660"'
-> +
-> +    install -Dm755 xfel $out/bin/xfel
-> +    install -Dm644 99-xfel.rules $out/lib/udev/rules.d/xfel.rules
-> +    install -Dm644 LICENSE $out/share/licenses/LICENSES
-
-Fixed the filename but I guess the directory name is kind of a standard path.
+Hi Nixpkgs folks, I'd like to nominate myself and join the maintenance of LLVM related packages! I'm using NixOS now, and I can help with reviewing PRs & testing packages & upstream contacts. I'm working on the LLVM project (committer) and very happy to have such an elegant package management tool Nix! It would be nice if I could help a little bit :)
