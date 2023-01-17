@@ -1,20 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud: 24.0.8 -> 24.0.9, 25.0.2 -> 25.0.3
-Date: Tue, 17 Jan 2023 21:22:26 +0000
-Message-ID: <211223.c1386067737@nixpkgs.nixlore.dev>
-In-Reply-To: <211223@nixpkgs.nixlore.dev>
-References: <211223@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[staging]_git:_2.39.0_=E2=86=92_2.39.1?=
+Date: Tue, 17 Jan 2023 21:23:21 +0000
+Message-ID: <211281.c1386068808@nixpkgs.nixlore.dev>
+In-Reply-To: <211281@nixpkgs.nixlore.dev>
+References: <211281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211223#issuecomment-1386067737
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211281#issuecomment-1386068808
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- nextcloud24
-- nextcloud25
+1. An adversary creates an attack commit with .gitattributes exploiting mentioned CVEs, and a message which passes the ofBorg message checks.
+2. ofBorg checks out the PR with the exploit since trusted users is currently disabled.
+3. (assumption) ofBorg runs on shared resources with Hydra (so no merge is needed to attack)
