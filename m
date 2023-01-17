@@ -1,41 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dit: broaden platforms
-Date: Tue, 17 Jan 2023 19:39:04 +0000
-Message-ID: <211270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dit: broaden platforms
+Date: Tue, 17 Jan 2023 19:39:05 +0000
+Message-ID: <211270.patch.ee8ae7b61018@nixpkgs.nixlore.dev>
+In-Reply-To: <211270@nixpkgs.nixlore.dev>
+References: <211270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211270/commits/ee8ae7b610187228dbaf4fbdfd255e700d7e3e5a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The description says "Unix", and there's an explicit check for Darwin in the package.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The description says "Unix", and there's an explicit check for Darwin
+in the package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211270
-base-commit: 3b215117a2ea4350ad8f2ae4cb99bf38c9ed86da
+ pkgs/applications/editors/dit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/dit/default.nix b/pkgs/applications/editors/dit/default.nix
+index 170019d27381..bb4a76b3dd85 100644
+--- a/pkgs/applications/editors/dit/default.nix
++++ b/pkgs/applications/editors/dit/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     description = "A console text editor for Unix that you already know how to use";
+     homepage = "https://hisham.hm/dit/";
+     license = licenses.gpl2;
+-    platforms = with platforms; linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ davidak ];
+   };
+ }
