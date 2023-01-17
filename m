@@ -1,16 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 5.7.18, nixos/firefly-iii: init
-Date: Sat, 14 Jan 2023 21:34:19 +0000
-Message-ID: <184362.c1382924467@nixpkgs.nixlore.dev>
-In-Reply-To: <184362@nixpkgs.nixlore.dev>
-References: <184362@nixpkgs.nixlore.dev>
+Subject: Re: juliaup
+Date: Tue, 17 Jan 2023 00:34:14 +0000
+Message-ID: <184186.c1384698928@nixpkgs.nixlore.dev>
+In-Reply-To: <184186@nixpkgs.nixlore.dev>
+References: <184186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#issuecomment-1382924467
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/184186#issuecomment-1384698928
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eliandoran feel free to cherry-pick any of my changes you like, I'd be happy to see as many of them integrated as possible
-Will keep you updated in this PR should I add further changes/improvements before this PR is merged. I have quite a bit WIP locally, but need to fix some things and polish it a bit more, don't know yet whether I can get much done within the next few days.
+Ah this is interesting. I started working on a PR that uses BinaryBuilder (#211162) for packaging julia in nix because building it against system dependencies is so error-prone. I assume this means new versions don't use BinaryBuilder anymore?
