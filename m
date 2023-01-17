@@ -1,29 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zram-generator: init at 1.1.2
-Date: Tue, 17 Jan 2023 01:01:43 +0000
-Message-ID: <210190.rc1071655207@nixpkgs.nixlore.dev>
-In-Reply-To: <210190.rc1071648719@nixpkgs.nixlore.dev>
-References: <210190@nixpkgs.nixlore.dev> <210190.rc1071648719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tidalapi: init at 0.7.0
+Date: Tue, 17 Jan 2023 01:32:30 +0000
+Message-ID: <210219.rc1071665141@nixpkgs.nixlore.dev>
+In-Reply-To: <210219.rc1069888468@nixpkgs.nixlore.dev>
+References: <210219@nixpkgs.nixlore.dev> <210219.rc1069888468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210190#discussion_r1071655207
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210219#discussion_r1071665141
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/zram-generator/default.nix b/pkgs/tools/system/zram-generator/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    systemd
-> +  ];
-> +
-> +  makeFlags = [
-> +    "PREFIX=$(out)"
+> +, buildPythonPackage
+> +, fetchPypi
+> +, python-dateutil
+> +, requests
+> +, ffmpeg-python
+> +, keyring
+> +, pillow
+> +, pytest
 
-from what I remember, `$(out)` works because make reads this an an environment variable and `out` is set in the environment. `placeholder` is a nix language feature, so we're not relying on make behavior. or something like that.
-
-idk if there's a consensus on this.
+Disable the individual tests using `disabledTests`.
