@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] isync: Fix SSL error "unexpected eof while reading"
-Date: Wed, 18 Jan 2023 01:03:37 +0000
-Message-ID: <211263.merged.1674003817@nixpkgs.nixlore.dev>
-In-Reply-To: <211263@nixpkgs.nixlore.dev>
-References: <211263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.25.3+k3s1 -> 1.26.0+k3s2
+Date: Wed, 18 Jan 2023 01:06:04 +0000
+Message-ID: <211206.merged.1674003964@nixpkgs.nixlore.dev>
+In-Reply-To: <211206@nixpkgs.nixlore.dev>
+References: <211206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211206
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 3bc28b0c75754872c3342aaf7eed8d2189bb05e5.
+Merged into master as 5415e2110513940885e4ee436d3f0dd886d81835.
