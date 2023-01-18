@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lib.path.difference: init
-Date: Wed, 18 Jan 2023 15:33:32 +0000
-Message-ID: <209375.rc1073696943@nixpkgs.nixlore.dev>
-In-Reply-To: <209375.rc1069220818@nixpkgs.nixlore.dev>
-References: <209375@nixpkgs.nixlore.dev> <209375.rc1069220818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
+Date: Wed, 18 Jan 2023 16:53:24 +0000
+Message-ID: <209099.rc1073796775@nixpkgs.nixlore.dev>
+In-Reply-To: <209099.rc1068714681@nixpkgs.nixlore.dev>
+References: <209099@nixpkgs.nixlore.dev> <209099.rc1068714681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209375#discussion_r1073696943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1073796775
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -92,8 +106,82 @@ let
+> @@ -137,6 +141,84 @@ in /* No rec! Add dependencies on this file at the top. */ {
 > [...]
-> +  # (generally `/`) and a subpath
-> +  deconstructPath =
-> +    let
-> +      go = components: path:
-> +        # If the parent of a path is the path itself, then it's a filesystem root
-> +        if path == dirOf path then { root = path; inherit components; }
-> +        else go ([ (baseNameOf path) ] ++ components) (dirOf path);
-> +    in go [];
+> +      => <error>
+> +      subpath.join [ "../foo" ]
+> +      => <error>
+> +  */
+> +  subpath.join = paths:
+> +    assert assertMsg
+> +      # Fast in case all paths are valid
+> +      (all (path: subpathInvalidReason path == null) paths)
 
-`recurse` is a bit less conventional, but yeah I'll change it
+Yeah agree that this sounds better, I'm changing it to `isValid` throughout the code
