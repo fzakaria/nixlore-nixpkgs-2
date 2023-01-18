@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "rei284" <rei284@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] catppuccin-papirus-folders: init at unstable-2022-12-04
-Date: Wed, 18 Jan 2023 15:33:43 +0000
-Message-ID: <207211.rc1073697179@nixpkgs.nixlore.dev>
-In-Reply-To: <207211@nixpkgs.nixlore.dev>
-References: <207211@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 15:34:21 +0000
+Message-ID: <207211.rc1073698154@nixpkgs.nixlore.dev>
+In-Reply-To: <207211.rc1073697179@nixpkgs.nixlore.dev>
+References: <207211@nixpkgs.nixlore.dev> <207211.rc1073697179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207211#discussion_r1073697179
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207211#discussion_r1073698154
+X-GitHub-Login: rei284
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cp -r src/* $out/share/icons/Papirus
 > +      cp -r src/* $out/share/icons/Papirus-Dark
 
-It looks like `Papirus-Dark` uses symbolic links in all of the places this would copy stuff to. So just copying this theme at all should be sufficient and you shouldn't need to duplicate it again (since it links to `../Papirus/[size]/places` anyway)
-
-```suggestion
-```
+ah okay
