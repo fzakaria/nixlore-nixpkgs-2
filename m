@@ -1,27 +1,17 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.youtube-quality: replace with mpvScripts.quality-menu v3.0.1
-Date: Tue, 10 Jan 2023 14:09:32 +0000
-Message-ID: <179743.rc1065829334@nixpkgs.nixlore.dev>
-In-Reply-To: <179743.rc1065287816@nixpkgs.nixlore.dev>
-References: <179743@nixpkgs.nixlore.dev> <179743.rc1065287816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/system/boot/luksroot.nix: fallback on invalid keyfile
+Date: Wed, 18 Jan 2023 13:20:05 +0000
+Message-ID: <179836.c1387063574@nixpkgs.nixlore.dev>
+In-Reply-To: <179836@nixpkgs.nixlore.dev>
+References: <179836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179743#discussion_r1065829334
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179836#issuecomment-1387063574
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -28691,12 +28691,13 @@ with pkgs;
-> [...]
-> +    quality-menu = callPackage ../applications/video/mpv/scripts/quality-menu.nix { };
->      simple-mpv-webui = callPackage ../applications/video/mpv/scripts/simple-mpv-webui.nix {};
->      sponsorblock = callPackage ../applications/video/mpv/scripts/sponsorblock.nix {};
->      thumbnail = callPackage ../applications/video/mpv/scripts/thumbnail.nix { };
->      vr-reversal = callPackage ../applications/video/mpv/scripts/vr-reversal.nix {};
-> -    youtube-quality = callPackage ../applications/video/mpv/scripts/youtube-quality.nix { };
->      cutter = callPackage ../applications/video/mpv/scripts/cutter.nix { };
-> +    youtube-quality = throw "youtube-quality is no longer maintained, use quality-menu instead"; # added 2022-12-26
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-How can I add this to `aliases.nix` without causing `error: Alias mpvScripts is still in all-packages.nix`?
+https://discourse.nixos.org/t/prs-ready-for-review/1016/34
