@@ -1,15 +1,47 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python*Packages.jedi-language-server` is missing `lsprotocol`
-Date: Wed, 18 Jan 2023 05:14:51 +0000
-Message-ID: <211215.c1386501792@nixpkgs.nixlore.dev>
-In-Reply-To: <211215@nixpkgs.nixlore.dev>
-References: <211215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdfstudio: remove libgccjit dependency
+Date: Wed, 18 Jan 2023 05:33:44 +0000
+Message-ID: <211334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211215#issuecomment-1386501792
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211334
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a draft PR that introduces `lsprotocol`: https://github.com/NixOS/nixpkgs/pull/204457.
+###### Description of changes
+
+I don't think pdfstudio depends on libgccjit.  If it did, that would be a license violation.  Unlike the other libraries in gcc, libgccjit is licensed GPLv3 with no exceptions, since libgccjit contains the entire compiler.  PDF Studio is closed source.
+
+I wasn't able to build pdfstudio2022 prior to this PR due to openjdk breakage (Edit: appears to be [this](https://github.com/NixOS/nixpkgs/pull/212363)).  However I did download and extract the `.deb` used, and ran this command, which produced no outputs:
+```
+find . -name \*.so -exec ldd {} \; | grep libgccjit
+```
+Maybe somebody confused `libgccjit` with (may it rest in peace) `libgcj`?
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211334
+base-commit: 4389f864255c7fcde84c58ac25b2cfdb34a2a6cd
