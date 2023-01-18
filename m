@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ladybird: 2022-11-09
-Date: Tue, 17 Jan 2023 19:19:15 +0000
-Message-ID: <200495.c1385928984@nixpkgs.nixlore.dev>
-In-Reply-To: <200495@nixpkgs.nixlore.dev>
-References: <200495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fead: init at 0.1.3
+Date: Wed, 18 Jan 2023 00:35:46 +0000
+Message-ID: <200297.c1386289496@nixpkgs.nixlore.dev>
+In-Reply-To: <200297@nixpkgs.nixlore.dev>
+References: <200297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200495#issuecomment-1385928984
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200297#issuecomment-1386289496
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated ladybird in #211266, but I didn't fix the issue pointed out by @ADKaster yet.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/33
