@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] binutils: 2.39 -> 2.40
-Date: Wed, 18 Jan 2023 19:30:14 +0000
-Message-ID: <211126.c1387649352@nixpkgs.nixlore.dev>
-In-Reply-To: <211126@nixpkgs.nixlore.dev>
-References: <211126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add ProxySettings for Nginx Reverse Proxy
+Date: Wed, 18 Jan 2023 19:33:15 +0000
+Message-ID: <211247.r1254184898@nixpkgs.nixlore.dev>
+In-Reply-To: <211247@nixpkgs.nixlore.dev>
+References: <211247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211126#issuecomment-1387649352
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211247#pullrequestreview-1254184898
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed `llvm12` by avoiding plugin use for `wasi` default targets.
+Hello, could you explain clearly the proposed change and why it is needed ? I don't see the link between pleroma and hydra.
