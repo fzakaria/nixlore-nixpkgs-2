@@ -1,27 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-install: remove root requirement for bind mount
-Date: Wed, 18 Jan 2023 12:14:58 +0000
-Message-ID: <211295.rc1073458736@nixpkgs.nixlore.dev>
-In-Reply-To: <211295.rc1073425521@nixpkgs.nixlore.dev>
-References: <211295@nixpkgs.nixlore.dev> <211295.rc1073425521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] postgresql: fix enableSystemd on other Unixes
+Date: Wed, 18 Jan 2023 12:15:32 +0000
+Message-ID: <211381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211295#discussion_r1073458736
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211381
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -188,25 +188,26 @@ nix-env --store "$mountPoint" "${extraBuildFlags[@]}" \
-> [...]
->  # configuration.
->  if [[ -z $noBootLoader ]]; then
->      echo "installing the boot loader..."
->      # Grub needs an mtab.
->      ln -sfn /proc/mounts "$mountPoint"/etc/mtab
-> -    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -- /run/current-system/bin/switch-to-configuration boot
-> +    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -c "$(cat <<EOF
-> +      # Create a bind mount for each of the mount points inside the target file
+Bot-based backport to `release-22.11`, triggered by a label in #211277.
 
-`mount --rbind` is recursive. If you have mounted filesystems on /mnt/home and /mnt/boot, this will create /mnt/mnt/home and /mnt/mnt/boot as well.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211381
+base-commit: 0f6682a356a9c2414a9e39da37d1fb998a346ee3
