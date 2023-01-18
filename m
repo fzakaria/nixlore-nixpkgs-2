@@ -1,50 +1,37 @@
-From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] maintainers: add jboy
-Date: Wed, 18 Jan 2023 14:35:24 +0000
-Message-ID: <211400.patch.633122395e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] pythonPackages.pynmea2: 1.18.0 -> 1.19.0
+Date: Wed, 18 Jan 2023 14:35:25 +0000
+Message-ID: <211400.patch.4f48d6a12a81@nixpkgs.nixlore.dev>
 In-Reply-To: <211400@nixpkgs.nixlore.dev>
 References: <211400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211400/commits/633122395e511f42a21dc6f26e0d622e50999f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211400/commits/4f48d6a12a81daf50bbe5d36c55a49b62f8468c5
 X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Knio/pynmea2/compare/1.18.0...5d3d2013bff9c5bce2e14132d21fff865b1e58fd
 ---
- maintainers/maintainer-list.nix                 | 7 +++++++
- pkgs/development/compilers/minimacy/default.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pynmea2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 030de4b76eee..2953b59b08b7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6489,6 +6489,13 @@
-     githubId = 221929;
-     name = "Jean-Baptiste Giraudeau";
+diff --git a/pkgs/development/python-modules/pynmea2/default.nix b/pkgs/development/python-modules/pynmea2/default.nix
+index 10ced5532452..859b12647460 100644
+--- a/pkgs/development/python-modules/pynmea2/default.nix
++++ b/pkgs/development/python-modules/pynmea2/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynmea2";
+-  version = "1.18.0";
++  version = "1.19.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1b94lhpbgvnknb563dlwvs5vkk7w3ma54sj614ynh2dzgqrd6h73";
++    hash = "sha256-Hap5uTJ5+IfRwjXlzFx54yZEVkE4zkaYmrD0ovyXDXw=";
    };
-+  jboy = {
-+    email = "jboy+nixos@bius.moe";
-+    githubId = 2187261;
-+    github = "jboynyc";
-+    matrix = "@jboy:utwente.io";
-+    name = "John Boy";
-+  };
-   jc = {
-     name = "Josh Cooper";
-     email = "josh@cooper.is";
-diff --git a/pkgs/development/compilers/minimacy/default.nix b/pkgs/development/compilers/minimacy/default.nix
-index d70519b67746..7d4766570c10 100644
---- a/pkgs/development/compilers/minimacy/default.nix
-+++ b/pkgs/development/compilers/minimacy/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-       Minimacy is an open-source minimalist computation system based on the principle "Less is more".
-       It is designed and programmed by Sylvain Huet.
-     '';
--    maintainer  = with lib.maintainers; [ jboy ];
-+    maintainers = with lib.maintainers; [ jboy ];
-     homepage    = "https://minimacy.net";
-     license     = lib.licenses.gpl2;
-     platforms   = lib.platforms.linux ++ lib.platforms.darwin;
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
