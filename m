@@ -1,16 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdvlk: Failed to CreateInstance in ICD 0. Skipping ICD.
-Date: Wed, 18 Jan 2023 16:01:29 +0000
-Message-ID: <211408.c1387309669@nixpkgs.nixlore.dev>
-In-Reply-To: <211408@nixpkgs.nixlore.dev>
-References: <211408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sage: staging-next 2023-01-05 upgrade fixes
+Date: Wed, 18 Jan 2023 16:02:43 +0000
+Message-ID: <211390.c1387311824@nixpkgs.nixlore.dev>
+In-Reply-To: <211390@nixpkgs.nixlore.dev>
+References: <211390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211408#issuecomment-1387309669
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211390#issuecomment-1387311824
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-Seems like the bug that amdvlk doesn’t recognize the gfx10.3 iGPU. There’s an upstream report here that says it will be fixed in the next release (which shouldn’t be far away): https://github.com/GPUOpen-Drivers/AMDVLK/issues/310
+Thank you for the review :)
