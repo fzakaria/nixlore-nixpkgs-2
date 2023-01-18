@@ -1,43 +1,41 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-auditable-cargo-wrapper: Use writeShellScriptBin instead of writeShellApplication
-Date: Wed, 18 Jan 2023 22:38:33 +0000
-Message-ID: <211468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-auditable-cargo-wrapper: Use writeShellScriptBin instead of writeShellApplication
+Date: Wed, 18 Jan 2023 22:38:34 +0000
+Message-ID: <211468.patch.126eb8357797@nixpkgs.nixlore.dev>
+In-Reply-To: <211468@nixpkgs.nixlore.dev>
+References: <211468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211468/commits/126eb835779769ed7844134474adff349f74f1ed
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With #204686, `nix` now depends on `ghc` to build because `mdbook` -> `cargo-auditable-cargo-wrapper` -> `shellcheck` -> `ghc`.
-
-We should keep the input closures of basic packages small, so let's not depend on `shellcheck` for such a simple wrapper script. Fixes building `nix` on `riscv64-linux`.
-
-Ref: #101651
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (on master)
-  - [x] riscv64-linux (on master)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is to prevent pulling in GHC for such a simple wrapper script.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211468
-base-commit: 2414c6b0ed69e18174623bdcb96629f1a689c1d8
+ .../rust/cargo-auditable-cargo-wrapper.nix          | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
+index 3afa59739a37..b50097d5e66b 100644
+--- a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
++++ b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
+@@ -1,12 +1,9 @@
+-{ lib, writeShellApplication, cargo, cargo-auditable }:
++{ lib, writeShellScriptBin, cargo, cargo-auditable }:
+ 
+-(writeShellApplication {
+-  name = "cargo";
+-  runtimeInputs = [ cargo cargo-auditable ];
+-  text = ''
+-    CARGO_AUDITABLE_IGNORE_UNSUPPORTED=1 cargo auditable "$@"
+-  '';
+-}) // {
++(writeShellScriptBin "cargo" ''
++  export PATH="${lib.makeBinPath [ cargo cargo-auditable ]}:$PATH"
++  CARGO_AUDITABLE_IGNORE_UNSUPPORTED=1 exec cargo auditable "$@"
++'') // {
+   meta = cargo-auditable.meta // {
+     mainProgram = "cargo";
+   };
