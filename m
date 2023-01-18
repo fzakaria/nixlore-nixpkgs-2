@@ -1,15 +1,15 @@
-From: "subterfugue" <subterfugue@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roc-toolkit: 0.1.5 -> 0.2.1
-Date: Wed, 18 Jan 2023 06:18:56 +0000
-Message-ID: <208828.c1386547762@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 06:50:24 +0000
+Message-ID: <208828.closed.1674024624@nixpkgs.nixlore.dev>
 In-Reply-To: <208828@nixpkgs.nixlore.dev>
 References: <208828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208828#issuecomment-1386547762
-X-GitHub-Login: subterfugue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208828
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, so that was merged (but into stage-next? I don't really know what that does), maybe now it should work?
+Closed without merging.
