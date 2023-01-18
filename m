@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vagrant fails to build on NixOS x86_64
-Date: Wed, 18 Jan 2023 16:45:53 +0000
-Message-ID: <211153.c1387374282@nixpkgs.nixlore.dev>
-In-Reply-To: <211153@nixpkgs.nixlore.dev>
-References: <211153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.graph-theory-plannar: init at 0.9.1
+Date: Wed, 18 Jan 2023 16:48:03 +0000
+Message-ID: <211137.c1387377325@nixpkgs.nixlore.dev>
+In-Reply-To: <211137@nixpkgs.nixlore.dev>
+References: <211137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211153#issuecomment-1387374282
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211137#issuecomment-1387377325
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried to build it on current master, it doesn't build on current master (1d72880e164a6c2ddbabe354e8dc2c9105df08db).
+Woops I think I got it wrong and that's the master version that has two packages... I will backtrack with my changes asap
