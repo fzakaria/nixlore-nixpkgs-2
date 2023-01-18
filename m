@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd loads graphics driver too late
-Date: Wed, 18 Jan 2023 09:38:32 +0000
-Message-ID: <202846.c1386756177@nixpkgs.nixlore.dev>
-In-Reply-To: <202846@nixpkgs.nixlore.dev>
-References: <202846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: 1.15.1 -> 1.17.0 and opx activation
+Date: Wed, 18 Jan 2023 10:04:14 +0000
+Message-ID: <202873.merged.1674036254@nixpkgs.nixlore.dev>
+In-Reply-To: <202873@nixpkgs.nixlore.dev>
+References: <202873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202846#issuecomment-1386756177
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202873
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> sending a message to the kernel mailing list
-
-Do you want to take care of it? You seem more competent than I am.
+Merged into master as 312e9042ebc6966fc482e796faaa3e6462c14e4f.
