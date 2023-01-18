@@ -1,15 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add ProxySettings for Nginx Reverse Proxy
-Date: Wed, 18 Jan 2023 19:34:01 +0000
-Message-ID: <211247.c1387654885@nixpkgs.nixlore.dev>
-In-Reply-To: <211247@nixpkgs.nixlore.dev>
-References: <211247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.curl: fix build with curl >= 7.87
+Date: Wed, 18 Jan 2023 19:37:16 +0000
+Message-ID: <211438.c1387660924@nixpkgs.nixlore.dev>
+In-Reply-To: <211438@nixpkgs.nixlore.dev>
+References: <211438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211247#issuecomment-1387654885
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211438#issuecomment-1387660924
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's because I needed it for CSS and JavaScript to load from Hydra which is also setup as a reverse proxy.
+Thank you! Works to me and seems to make sense.
