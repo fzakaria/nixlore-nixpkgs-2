@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "suryasr007" <suryasr007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2022.14 -> 1.2023.0
-Date: Wed, 18 Jan 2023 13:57:03 +0000
-Message-ID: <211033.merged.1674050223@nixpkgs.nixlore.dev>
-In-Reply-To: <211033@nixpkgs.nixlore.dev>
-References: <211033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.20.1 -> 0.20.2
+Date: Wed, 18 Jan 2023 14:29:23 +0000
+Message-ID: <211035.r1253594978@nixpkgs.nixlore.dev>
+In-Reply-To: <211035@nixpkgs.nixlore.dev>
+References: <211035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211033
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211035#pullrequestreview-1253594978
+X-GitHub-Login: suryasr007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fbe9c5daa8d4a3f8b910075629ab9fadb3fab4f.
+Approved.
+
+Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>
