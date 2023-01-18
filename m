@@ -1,15 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add cabal-paths patch for ghc 9.2.x
-Date: Wed, 18 Jan 2023 12:55:24 +0000
-Message-ID: <184041.c1387023837@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 13:07:34 +0000
+Message-ID: <184041.c1387045854@nixpkgs.nixlore.dev>
 In-Reply-To: <184041@nixpkgs.nixlore.dev>
 References: <184041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1387023837
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1387045854
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann leaving aside the way it's implemented, this patch solves the issue, so why wouldn't we merge it to improve the current situation?
+> @sternenseemann leaving aside the way it's implemented
+
+Implementing it in the way I pointed out will ensure that the change is easier to review and easier to maintain going forward. Changes to the template are much easier to read, write and rebase on a future version of Cabal.
+
+Scrutiny should be applied *before* merging, as merged stuff has a way of never being fixed.
+
+> this patch solves the issue, so why wouldn't we merge it to improve the current situation?
+
+An alternative, which also solves the issue, is, as I pointed out, forcing `enableSeperateBinOutput` off which we could merge until this solution is ready. That is a comparatively very small easy to review change.
