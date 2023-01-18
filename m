@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.hahomematic: 2023.1.3 -> 2023.1.4
-Date: Wed, 18 Jan 2023 22:18:03 +0000
-Message-ID: <211461.patch.82b68fc6cb89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.bthome-ble: 2.4.1 -> 2.5.0
+Date: Wed, 18 Jan 2023 22:18:04 +0000
+Message-ID: <211461.patch.af3ecb534234@nixpkgs.nixlore.dev>
 In-Reply-To: <211461@nixpkgs.nixlore.dev>
 References: <211461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211461/commits/82b68fc6cb8907502628083024513e20eb1b9e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211461/commits/af3ecb534234ece5d4630ca0ee0270e08b7cae43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.1.3...2023.1.4
+Diff: https://github.com/Bluetooth-Devices/bthome-ble/compare/refs/tags/v2.4.1...v2.5.0
 
-Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.1.4
+Changelog: https://github.com/bluetooth-devices/bthome-ble/blob/v2.5.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
+ pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 942d5a26edf9..4dffddf57357 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
+index 363912854569..10acc1eae8f6 100644
+--- a/pkgs/development/python-modules/bthome-ble/default.nix
++++ b/pkgs/development/python-modules/bthome-ble/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2023.1.3";
-+  version = "2023.1.4";
+   pname = "bthome-ble";
+-  version = "2.4.1";
++  version = "2.5.0";
    format = "pyproject";
  
    disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
      repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-ilttytpvvx7OzEvJ9w4iZLcXYUxg0hstph9OvPvPaNs=";
-+    sha256 = "sha256-2xXdM4iAkr/0lAZqTSjz30/WQ+dvot7gbWfOc/wjO/4=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BGUqvlikvlZbGB5pNo03QIfG1BBRZFl3/MKymQ/yBxM=";
++    hash = "sha256-nNvPSp1Ij7JPXVFt8ediNtJaiuIDxRQFl3gySivJdqs=";
    };
  
    nativeBuildInputs = [
