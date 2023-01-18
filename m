@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snac2: 2.12 -> 2.15
-Date: Wed, 18 Jan 2023 10:57:18 +0000
-Message-ID: <211373.patch.4c72f7fa94ef@nixpkgs.nixlore.dev>
-In-Reply-To: <211373@nixpkgs.nixlore.dev>
-References: <211373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixosTests.installer: bump memorySize"
+Date: Wed, 18 Jan 2023 11:01:14 +0000
+Message-ID: <211372.c1386867524@nixpkgs.nixlore.dev>
+In-Reply-To: <211372@nixpkgs.nixlore.dev>
+References: <211372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211373/commits/4c72f7fa94ef09fb2e336c19fb418038d8a04dac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211372#issuecomment-1386867524
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snac2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/snac2/default.nix b/pkgs/servers/snac2/default.nix
-index 2e4a54ff481e..0957df8681a6 100644
---- a/pkgs/servers/snac2/default.nix
-+++ b/pkgs/servers/snac2/default.nix
-@@ -7,14 +7,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snac2";
--  version = "2.12";
-+  version = "2.15";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = pname;
-     rev = version;
--    hash = "sha256-mSk4qWte3Lksb0fxUfVZGT34eWsS4VfUlGN5yt4/pgs=";
-+    hash = "sha256-aK98nolgf/pju6jPZell1qLZMxArDna4FMqf3THGV1I=";
-   };
- 
-   buildInputs = [ curl openssl ];
+I retested both: `nixosTests.installer.luksroot` `nixosTests.installer.swraid`
