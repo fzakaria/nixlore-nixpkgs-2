@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-docutils: 0.19.1.1 -> 0.19.1.2
-Date: Wed, 18 Jan 2023 11:46:25 +0000
-Message-ID: <211377.patch.d49b8f5dd018@nixpkgs.nixlore.dev>
-In-Reply-To: <211377@nixpkgs.nixlore.dev>
-References: <211377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-engines: add missing dependency
+Date: Wed, 18 Jan 2023 11:47:56 +0000
+Message-ID: <211099.c1386925990@nixpkgs.nixlore.dev>
+In-Reply-To: <211099@nixpkgs.nixlore.dev>
+References: <211099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211377/commits/d49b8f5dd01835f8b4dcc2bcec5576599a2e255c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211099#issuecomment-1386925990
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> (Was there a conflict or something that made you rebase? Or was that not the only change between those force pushes? GitHub doesn't let me see it easily.)
 
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-index af33403ee7fc..31906b220af2 100644
---- a/pkgs/development/python-modules/types-docutils/default.nix
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-docutils";
--  version = "0.19.1.1";
-+  version = "0.19.1.2";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vgpRuhx90hXZ0t9m1oReY8EAm0u/TFvrh6DZdFzbqWI=";
-+    hash = "sha256-yj0hNUhK21LdBCu929bt3LvajGCLo/Xl+Qi9VI/8s5k=";
-   };
- 
-   # Module doesn't have tests
+Sorry for hiding the history - it wasn't intentional. No conflict. I could have committed on top or just squashed the changes on this branch. I have a habit of updating my local base branch and rebasing my PR branch and then force-pushing. So, just muscle memory.
