@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bthome-ble: 2.4.1 -> 2.5.0
-Date: Wed, 18 Jan 2023 22:37:47 +0000
-Message-ID: <211467.patch.244bdb85ea4c@nixpkgs.nixlore.dev>
-In-Reply-To: <211467@nixpkgs.nixlore.dev>
-References: <211467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-auditable-cargo-wrapper: Use writeShellScriptBin instead of writeShellApplication
+Date: Wed, 18 Jan 2023 22:38:33 +0000
+Message-ID: <211468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211467/commits/244bdb85ea4c9c94d127f03da3d59f44be101d13
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211468
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bthome-ble/compare/refs/tags/v2.4.1...v2.5.0
+###### Description of changes
 
-Changelog: https://github.com/bluetooth-devices/bthome-ble/blob/v2.5.0/CHANGELOG.md
+With #204686, `nix` now depends on `ghc` to build because `mdbook` -> `cargo-auditable-cargo-wrapper` -> `shellcheck` -> `ghc`.
+
+We should keep the input closures of basic packages small, so let's not depend on `shellcheck` for such a simple wrapper script. Fixes building `nix` on `riscv64-linux`.
+
+Ref: #101651
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (on master)
+  - [x] riscv64-linux (on master)
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index 363912854569..10acc1eae8f6 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "bthome-ble";
--  version = "2.4.1";
-+  version = "2.5.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BGUqvlikvlZbGB5pNo03QIfG1BBRZFl3/MKymQ/yBxM=";
-+    hash = "sha256-nNvPSp1Ij7JPXVFt8ediNtJaiuIDxRQFl3gySivJdqs=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/211468
+base-commit: 2414c6b0ed69e18174623bdcb96629f1a689c1d8
