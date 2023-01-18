@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ydotool: init module
-Date: Wed, 18 Jan 2023 10:15:37 +0000
-Message-ID: <107210.c1386807872@nixpkgs.nixlore.dev>
-In-Reply-To: <107210@nixpkgs.nixlore.dev>
-References: <107210@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 22:06:36 +0000
+Message-ID: <107210.rc1080608884@nixpkgs.nixlore.dev>
+In-Reply-To: <107210.patch.45e0256b06e6@nixpkgs.nixlore.dev>
+References: <107210@nixpkgs.nixlore.dev> <107210.patch.45e0256b06e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#issuecomment-1386807872
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#discussion_r1080608884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/desktops/ydotool.nix b/nixos/modules/services/desktops/ydotool.nix
+> @@ -0,0 +1,27 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +with lib;
+> +let cfg = config.services.ydotool;
+> +in {
+> +  meta = {
+> +    maintainers = with lib.maintainers; [ kimat ];
+> +  };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1724
+meta is always written last in the expression.
