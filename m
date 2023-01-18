@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.pwsafe fails to build (but possibly merely a dependency problem)
-Date: Wed, 18 Jan 2023 13:32:41 +0000
-Message-ID: <109957.closed.1674048761@nixpkgs.nixlore.dev>
-In-Reply-To: <109957@nixpkgs.nixlore.dev>
-References: <109957@nixpkgs.nixlore.dev>
+Subject: Re: emacs 28: flicker present (extra redraws?) on darwin, not on homebrew
+Date: Wed, 18 Jan 2023 22:10:19 +0000
+Message-ID: <109997.c1396159488@nixpkgs.nixlore.dev>
+In-Reply-To: <109997@nixpkgs.nixlore.dev>
+References: <109997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109957
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109997#issuecomment-1396159488
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> PS: I'm absolutely no Mac build specialist, but afaik MAC_OS_X_VERSION_MAX_ALLOWED is about the latest version of Mac that your source code can target. So you wouldn't break anything before anything, but any mac OS APIs that you rely on that were available after that version won't be available to your program. As I understand it, if you don't care about older macs but instead want to allow your app to use the latest and greatest APIs, you want to play with MAC_OS_X_VERSION_MIN_REQUIRED. [Mac system headers](https://opensource.apple.com/source/CarbonHeaders/CarbonHeaders-8A428/AvailabilityMacros.h.auto.html) have a table explaining this, which gets more confusing the longer I look at it.
+
+So I've been building my own emacsUnstable (from a current emacs-overlay) with `CFLAGS = "-g -O3 -DMAC_OS_X_VERSION_MAX_ALLOWED=110203"` for the past year or more, and haven't noticed a redraw issue anymore (definitely did before I started using the max_allowed definition). What you mention about max/min versions of the source code used to compile kinda makes sense to me? This is behavior that for most people started with newer versions of macOS (if I recall correctly! - please correct me if that's not the case). So if the drawing routines that emacs uses changed from, say Mavericks to Big Sur, it would make sense that opting into the older behavior via MAX_ALLOWED would restore the (nice) old behavior. 
+
+I think if that is true, the real fix will be to figure out what exactly changed between those releases (and which releases they were!) that emacs's redraws are now causing flickers - and fix that. But in the meantime, I think opting into the older code seems right?
