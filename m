@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flac2all: init at version 5.1
-Date: Wed, 18 Jan 2023 22:04:50 +0000
-Message-ID: <206026.rc1080606540@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 22:05:28 +0000
+Message-ID: <206026.rc1080607663@nixpkgs.nixlore.dev>
 In-Reply-To: <206026.patch.a6b406e5afed@nixpkgs.nixlore.dev>
 References: <206026@nixpkgs.nixlore.dev> <206026.patch.a6b406e5afed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206026#discussion_r1080606540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206026#discussion_r1080607663
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/flac2all/default.nix b/pkgs/applications/audio/flac2all/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +
-> +  src = python3Packages.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "OBjlr7cbSx2WOIfZUNwHy5Hpb2Fmh3vmZdc70JiWsiI=";
-> +  };
-> +
-> +  # Not sure why this is needed, but setup.py expects this to be set
-> +  prePatch = ''
+> +    # Hard requirements
+> +    python3Packages.pyzmq
+> +    flac
+> +    lame
+> +    # Optional deps
+> +    opusTools
+> +    vorbis-tools
+> +    ffmpeg
 
-```suggestion
-  postPatch = ''
-```
+From those packages the binaries are used or the shared objects? For the first wrappers are preferred.
