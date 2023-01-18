@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Wed, 18 Jan 2023 17:51:13 +0000
-Message-ID: <210423.rc1073875449@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 18:48:49 +0000
+Message-ID: <210423.rc1073944345@nixpkgs.nixlore.dev>
 In-Reply-To: <210423.rc1069319503@nixpkgs.nixlore.dev>
 References: <210423@nixpkgs.nixlore.dev> <210423.rc1069319503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1073875449
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1073944345
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,25 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +  /*
 > +  Whether the second path is a descendant of the first path, or equal to it.
 
-@roberth I don't think anyone here is trying to weasel their way into being right, and instead we try to find the most convincing answer. 🙂
+> Yes, one can discard the namespace prefix on import, but you'd have to do it deliberately in each file if you follow best practices.
 
-> I really don't like the potential confusion with `lib.strings.hasPrefix`
+The thing is, people aren't following best practices! In the grand scheme of things, what we do here is highly irregular, no third party takes that much care writing their code.
 
-@infinisil We brought this up multiple times and while I see your concern, I consider it lower priority. The attribute-set-namespace explicitly says one thing is for strings, the other for paths. Relative paths are not regular strings. We should plaster that all over documentation. Yes, one can discard the namespace prefix on import, but you'd have to do it deliberately in each file if you follow best practices.
+In particular, the (arguably anti-)pattern of using `with lib;` is all over the place. If both `lib.path.hasPrefix` and `lib.hasPrefix` exist, better make sure to never forget the `path.` prefix, otherwise you'll get wrong results like the one I showed. And this is even more likely to happen because traditionally everything has been re-exported from `lib.*`, meaning people may assume that `lib.path.hasPrefix` also follows that, and sure enough `lib.hasPrefix` exists but is completely different.
 
-> We could perhaps change `[string.]hasPrefix` to give an error for path values, but that's a breaking change.
+Because of that I don't think we can "just" have `lib.path.hasPrefix` be a thing. The only reasonably thing that I can see working is to deprecate support for passing paths to `lib.strings.hasPrefix`.
 
-> most `lib.strings` functions don't make a lot of sense to call on paths directly, they all implicitly convert them to store paths.
-
-Fully agree.
-
-> Paths are always fictional things for which existence is irrelevant.
-
-Exactly, although with existence we may mean two different things:
-- existence of a path in the directory tree, in the graph-theoretic sense
-- existence of a path in the sense of being written down in some representation
-
-The former indeed only starts to matter once we want to traverse the path in the directory tree.
-What we care about in this library is only the latter, and suddenly the conceptual model (as opposed to some representation) matters, and that is – sorry for being repetitive – a sequence of path components.
-
-Arguably we'll never say "this path does not exist" to mean "this path is not written down", but what we really mean by that that it does not exist in a particular tree which is usally implied.
+Additionally we could also deprecate `lib.hasPrefix` and require people to use `lib.strings.hasPrefix` instead, but this would break _a lot_ of code so I'd rather not unless/until we're sure that these `lib.*` are truly a bad idea.
