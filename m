@@ -1,17 +1,36 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sonobus: init at 1.6.2
-Date: Wed, 18 Jan 2023 09:32:40 +0000
-Message-ID: <211341.c1386748421@nixpkgs.nixlore.dev>
-In-Reply-To: <211341@nixpkgs.nixlore.dev>
-References: <211341@nixpkgs.nixlore.dev>
+Subject: When is r-ryantm updating packages & documentation on the Nix infrastructure
+Date: Wed, 18 Jan 2023 09:32:58 +0000
+Message-ID: <211359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211341#issuecomment-1386748421
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211359
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds good to me. That said, I'd be curious to see if it works on Darwin… @NixOS/darwin-maintainers could someone check that? (PS: is it ok to ping you this way?)
+## Problem
 
-`error: Package ‘alsa-lib-1.2.7.2’ in /nix/store/cad8sc7a3kiaq96mz5v35rmj5a405wqr-source/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix:36 is not supported on ‘x86_64-darwin’, refusing to evaluate.`
+I couldn't find any documentation on this: when is @r-ryantm (bot) automatically updating packages? Is it for all packages? Only packages having `passthru.tests`? The only documentation I could find on this is quite imprecise https://ryantm.github.io/nixpkgs-update/r-ryantm/#r-ryantm
+
+This also rises another question: is there a documentation for the NixOs infrastructure more generally? I couldn't find any.
+
+@NixOS/documentation-team
+@ryantm
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211359
