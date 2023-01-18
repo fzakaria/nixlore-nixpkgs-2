@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] classads: unbreak on aarch64-darwin
-Date: Wed, 18 Jan 2023 04:52:54 +0000
-Message-ID: <209789.c1386485616@nixpkgs.nixlore.dev>
-In-Reply-To: <209789@nixpkgs.nixlore.dev>
-References: <209789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Wed, 18 Jan 2023 05:28:11 +0000
+Message-ID: <209870.c1386510605@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209789#issuecomment-1386485616
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1386510605
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Latest push fixes `emacs.nativeComp` and builds my whole system except for `firefox` and `crosvm`, both due to `clang` not knowing where to find `libgcc_s`.  Working on it.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1721
+Right now `emacs` is [the only user](https://github.com/NixOS/nixpkgs/pull/211334) of `libgccjit`, but that will likely change.  That expression for `LIBRARY_PATH` should be moved into `libgccjit`, but I'm not sure where it ought to go.  Technically it isn't a `passthru` because it includes `libgccjit`'s outpath; you have to build `libgccjit` to know the value of `LIBRARY_PATH`.  How is this usually handled?
