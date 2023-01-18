@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.11] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
-Date: Wed, 18 Jan 2023 21:03:12 +0000
-Message-ID: <210061.c1396084385@nixpkgs.nixlore.dev>
-In-Reply-To: <210061@nixpkgs.nixlore.dev>
-References: <210061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eris-go: init at 20230114
+Date: Wed, 18 Jan 2023 21:45:11 +0000
+Message-ID: <210271.c1396128425@nixpkgs.nixlore.dev>
+In-Reply-To: <210271@nixpkgs.nixlore.dev>
+References: <210271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210061#issuecomment-1396084385
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210271#issuecomment-1396128425
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dasj @mweinelt (22.11 release managers) for input on whether this is suitable for backport
+For what it's worth, I would have merged this myself, was just waiting on an answer to that (in hindsight) inconsequential question.
