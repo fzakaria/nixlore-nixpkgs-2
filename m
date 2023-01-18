@@ -1,49 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.trove-classifiers: add changelog to meta
-Date: Wed, 18 Jan 2023 23:14:53 +0000
-Message-ID: <211473.patch.5f1c4f33a8c4@nixpkgs.nixlore.dev>
-In-Reply-To: <211473@nixpkgs.nixlore.dev>
-References: <211473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.losant-rest: 1.17.0 -> 1.17.1
+Date: Wed, 18 Jan 2023 23:14:55 +0000
+Message-ID: <211474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211473/commits/5f1c4f33a8c42a1b5b5fb72e5a21c14fae2feb8d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- .../development/python-modules/trove-classifiers/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Diff: https://github.com/Losant/losant-rest-python/compare/v1.17.0...v1.17.1
 
-diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
-index 7a266ca7259b..c8dbe1ffe51e 100644
---- a/pkgs/development/python-modules/trove-classifiers/default.nix
-+++ b/pkgs/development/python-modules/trove-classifiers/default.nix
-@@ -3,14 +3,16 @@
- , fetchPypi
- , calver
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "trove-classifiers";
-   version = "2023.1.12";
--
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-66Rg2DJg/PNkjXyKy/IgQ0T9eF+JD7rstoZKf7nwaS4=";
-@@ -29,6 +31,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Canonical source for classifiers on PyPI";
-     homepage = "https://github.com/pypa/trove-classifiers";
-+    changelog = "https://github.com/pypa/trove-classifiers/releases/tag/${version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211474
+base-commit: fe0fbe3d7ba0dcc9a884a97e80a98c0f19dfec7f
