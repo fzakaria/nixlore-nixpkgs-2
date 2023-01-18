@@ -1,15 +1,19 @@
-From: "dantefromhell" <dantefromhell@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio-experimental: 1.1.74 -> 1.1.76
-Date: Wed, 18 Jan 2023 21:24:46 +0000
-Message-ID: <211452.c1396106926@nixpkgs.nixlore.dev>
-In-Reply-To: <211452@nixpkgs.nixlore.dev>
-References: <211452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] home-assistant: 2023.1.4 -> 2023.1.5
+Date: Wed, 18 Jan 2023 21:26:04 +0000
+Message-ID: <211210.r1260795674@nixpkgs.nixlore.dev>
+In-Reply-To: <211210@nixpkgs.nixlore.dev>
+References: <211210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211452#issuecomment-1396106926
-X-GitHub-Login: dantefromhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211210#pullrequestreview-1260795674
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Played a savegame created with version 1.1.74 for some minutes successfully.
+Approved.
+
+The `fastparquet` changes are fine by me
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
