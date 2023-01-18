@@ -1,25 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add cabal-paths patch for ghc 9.2.x
-Date: Wed, 18 Jan 2023 17:57:31 +0000
-Message-ID: <184041.c1387484167@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 18:03:34 +0000
+Message-ID: <184041.c1387491483@nixpkgs.nixlore.dev>
 In-Reply-To: <184041@nixpkgs.nixlore.dev>
 References: <184041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1387484167
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184041#issuecomment-1387491483
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @sternenseemann leaving aside the way it's implemented
-> 
-> Implementing it in the way I pointed out will ensure that the change is easier to review and easier to maintain going forward. Changes to the template are much easier to read, write and rebase on a future version of Cabal.
-> 
-> Scrutiny should be applied _before_ merging, as merged stuff has a way of never being fixed.
-> 
-> > this patch solves the issue, so why wouldn't we merge it to improve the current situation?
-> 
-> An alternative, which also solves the issue, is, as I pointed out, forcing `enableSeperateBinOutput` off which we could merge until this solution is ready. That is a comparatively very small easy to review change.
+> The proper way to fix this would be to upstream the patch into Cabal itself,
 
-`enableSeperateBinOutput` does not solve the issue, for example for https://github.com/cachix/pre-commit-hooks.nix that would mean users have to downloads a few GB instead of a small closure for formatters that come from Haskell (which is quite a few).
+This is not true. The patch is neither a fix nor upstreamable. It makes the *big* assumption that `Cabal` will only be used for nixpkgs based builds which allows us to make the necessary assumptions about `bindir`, `libdir` and friends. This is fine, since we build `cabal-install` with a non-boot `Cabal` (usually) and the circumstances where the code would be hit is kind of rare in “normal” usage. Still, this is a hacky workaround for a Nix-specific problem with Nix-specific assumptions.
+
+> but given that this PR is a) open for half a year and b) fixes the issue, we could let the perfectionism stay aside and merge to fix the bug.
+
+This is not about perfectionism, but about maintainability. *If* we are going to carry a hacky downstream patch for basically forever (it does not seem that upstream is interested in improving dead code elimination for aarch64-darwin), I want to make sure it is as easy as possible to port and review this patch.
+
+Also, half a year of time in which the Haskell maintainer team was fairly occupied and no one with an actual stake in aarch64-darwin did a thorough review of the code. I'm not going to merge GHC patches on the word of `nixpkgs-review` only.
