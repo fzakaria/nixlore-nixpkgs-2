@@ -1,27 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: Name initrd-secrets by system, not by initrd
-Date: Wed, 18 Jan 2023 18:08:33 +0000
-Message-ID: <209156.rc1073897584@nixpkgs.nixlore.dev>
-In-Reply-To: <209156.patch.678eed323ffd@nixpkgs.nixlore.dev>
-References: <209156@nixpkgs.nixlore.dev> <209156.patch.678eed323ffd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lib.path.difference: init
+Date: Wed, 18 Jan 2023 19:08:10 +0000
+Message-ID: <209375.rc1073962645@nixpkgs.nixlore.dev>
+In-Reply-To: <209375.rc1069219632@nixpkgs.nixlore.dev>
+References: <209375@nixpkgs.nixlore.dev> <209375.rc1069219632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209156#discussion_r1073897584
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209375#discussion_r1073962645
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -450,8 +450,9 @@ sub addEntry {
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -92,8 +106,82 @@ let
+>      # An empty string is not a valid relative path, so we need to return a `.` when we have no components
+>      (if components == [] then "." else concatStringsSep "/" components);
 >  
->      # Include second initrd with secrets
->      if (-e -x "$path/append-initrd-secrets") {
-> -        my $initrdName = basename($initrd);
-> -        my $initrdSecretsPath = "$bootPath/kernels/$initrdName-secrets";
-> +        # Name the initrd secrets after the system from which they're derived.
-> +        my $systemName = basename(Cwd::abs_path("$path"));
-> +        my $initrdSecretsPath = "$bootPath/kernels/$systemName-secrets";
+> +
+> +  # Takes a Nix path value and deconstructs it into the filesystem root
+> +  # (generally `/`) and a subpath
+> +  deconstructPath =
 
-This makes sense a lot of sense: it should have always been like this. 
-I don't know why there's a `$initrdName` if the name is going to be `initrd` anyway... maybe it's not intentional.
+I'd rather not be held to this standard all the time, yes I'm a perfectionist, but at some level it's just not worth it. There will always be things that aren't immediately obvious from just the name, in which case programmers can read comments, the source code, run the code themselves, etc.
+
+But it's also entirely subjective which name is best. In this case, _I_ think `deconstructPath` _is_ still the best name, and me being the original author of the code should give that opinion some weight.
+
+In particular, I also think `deconstructPath` being non-obvious is even a good thing, because what the function does _is_ in fact non-obvious and non-trivial, I'd rather people look at the definition and comment instead of assuming they know what it means.
