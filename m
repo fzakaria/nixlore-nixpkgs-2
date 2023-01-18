@@ -1,15 +1,17 @@
-From: "fee1-dead" <fee1-dead@users.noreply.github.com>
+From: "TheSirC" <TheSirC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: remove GTK_IM_MODULE_FILE prefix and add glib to buildInputs to fix input-method not works
-Date: Wed, 18 Jan 2023 05:37:59 +0000
-Message-ID: <211190.c1386516899@nixpkgs.nixlore.dev>
-In-Reply-To: <211190@nixpkgs.nixlore.dev>
-References: <211190@nixpkgs.nixlore.dev>
+Subject: Re: Gnum4 blocks package build on armv7 architectures
+Date: Wed, 18 Jan 2023 05:40:36 +0000
+Message-ID: <211120.c1386518478@nixpkgs.nixlore.dev>
+In-Reply-To: <211120@nixpkgs.nixlore.dev>
+References: <211120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211190#issuecomment-1386516899
-X-GitHub-Login: fee1-dead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211120#issuecomment-1386518478
+X-GitHub-Login: TheSirC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't been testing this because I am not on GNOME wayland and I do not use ibus. If it works for @LostAttractor then it should work
+I tried the PR on the native host platform and it _failed_. But I do not have sandbox on.
+
+Given [the comment of @KAction](https://github.com/NixOS/nixpkgs/issues/211120#issuecomment-1384799791), it's not surprising that it would cross build with or without your PR. Are you cross-building or natively building ?
