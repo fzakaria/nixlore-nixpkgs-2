@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.thumbnail: 0.5.1 -> 0.5.2
-Date: Wed, 18 Jan 2023 04:59:15 +0000
-Message-ID: <211332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.thumbnail: 0.5.1 -> 0.5.2
+Date: Wed, 18 Jan 2023 04:59:16 +0000
+Message-ID: <211332.patch.541af71fbc78@nixpkgs.nixlore.dev>
+In-Reply-To: <211332@nixpkgs.nixlore.dev>
+References: <211332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211332/commits/541af71fbc78557fa4ee7651c27edf1bc5589ee7
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,35 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/marzzzello/mpv_thumbnail_script/compare/0.5.1...0.5.2
 
 Changelog: https://github.com/marzzzello/mpv_thumbnail_script/releases/tag/0.5.2
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211332
-base-commit: 93a216eba54c522ded385069892a25e0d0a1fb5f
+ pkgs/applications/video/mpv/scripts/thumbnail.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
+index a08bce6699fa..60b392a6aa27 100644
+--- a/pkgs/applications/video/mpv/scripts/thumbnail.nix
++++ b/pkgs/applications/video/mpv/scripts/thumbnail.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mpv-thumbnail-script";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "marzzzello";
+     repo = "mpv_thumbnail_script";
+     rev = version;
+-    sha256 = "sha256-0nqV8vY3cBOJkLRoQ33Cc+4+vSK45i9yWbhKiQIuVSw=";
++    sha256 = "sha256-6J1eeuSYyUJmWLIl9WsQ4NzQOBJNO3Cnl5jcPEal4vM=";
+   };
+ 
+   nativeBuildInputs = [ python3 ];
+@@ -29,6 +29,7 @@ stdenvNoCC.mkDerivation rec {
+   meta = with lib; {
+     description = "A lua script to show preview thumbnails in mpv's OSC seekbar";
+     homepage = "https://github.com/marzzzello/mpv_thumbnail_script";
++    changelog = "https://github.com/marzzzello/mpv_thumbnail_script/releases/tag/${version}";
+     license = licenses.gpl3Plus;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ figsoda ];
