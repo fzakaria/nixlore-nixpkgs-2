@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-videointelligence: 2.9.0 -> 2.10.0
-Date: Wed, 18 Jan 2023 12:52:30 +0000
-Message-ID: <211386.patch.ffba2c47b576@nixpkgs.nixlore.dev>
-In-Reply-To: <211386@nixpkgs.nixlore.dev>
-References: <211386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-install: remove root requirement for bind mount
+Date: Wed, 18 Jan 2023 12:53:28 +0000
+Message-ID: <211295.rc1073496076@nixpkgs.nixlore.dev>
+In-Reply-To: <211295.rc1073424112@nixpkgs.nixlore.dev>
+References: <211295@nixpkgs.nixlore.dev> <211295.rc1073424112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211386/commits/ffba2c47b576632470fe68fe235bc69334fc44cc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211295#discussion_r1073496076
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-videointelligence/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -188,25 +188,26 @@ nix-env --store "$mountPoint" "${extraBuildFlags[@]}" \
+> [...]
+> +    NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -c "$(cat <<EOF
+> +      # Create a bind mount for each of the mount points inside the target file
+> +      # system. This preserves the validity of their absolute paths after changing
+> +      # the root with `nixos-enter`.
+> +      # Without this the bootloader installation may fail due to options that
+> +      # contain paths referenced during evaluation, like initrd.secrets.
+> +      # when not root, re-execute the script in an unshared namespace
+> +      mount --rbind --mkdir / "$mountPoint";
 
-diff --git a/pkgs/development/python-modules/google-cloud-videointelligence/default.nix b/pkgs/development/python-modules/google-cloud-videointelligence/default.nix
-index 51115b4f006d..3236ba167567 100644
---- a/pkgs/development/python-modules/google-cloud-videointelligence/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-videointelligence/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-videointelligence";
--  version = "2.9.0";
-+  version = "2.10.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gd0cJX6XHwQguNJ7jFDUVwQg9eNk0ZUL4VH5L+3K+Lw=";
-+    hash = "sha256-SzCzTYyvf85E7BDBV0lX4g0hiNyZ5Ebo1m+WR4AjoBk=";
-   };
- 
-   propagatedBuildInputs = [
+I don't understand what his is supposed to prevent. Can you explain?
