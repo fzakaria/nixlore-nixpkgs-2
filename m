@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.protobuf: fix tests
-Date: Wed, 18 Jan 2023 04:54:53 +0000
-Message-ID: <210914.c1386486924@nixpkgs.nixlore.dev>
-In-Reply-To: <210914@nixpkgs.nixlore.dev>
-References: <210914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] onedrive: 22.4.21 -> 22.4.23
+Date: Wed, 18 Jan 2023 05:36:22 +0000
+Message-ID: <211054.merged.1674020182@nixpkgs.nixlore.dev>
+In-Reply-To: <211054@nixpkgs.nixlore.dev>
+References: <211054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210914#issuecomment-1386486924
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211054
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/806
+Merged into release-22.11 as 08130a37cec7b2002292410d8395f2eb29b2975d.
