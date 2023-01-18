@@ -1,47 +1,201 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.teams.llvm: create
-Date: Wed, 18 Jan 2023 14:36:45 +0000
-Message-ID: <211401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.teams.llvm: create
+Date: Wed, 18 Jan 2023 14:36:46 +0000
+Message-ID: <211401.patch.629cac1ee882@nixpkgs.nixlore.dev>
+In-Reply-To: <211401@nixpkgs.nixlore.dev>
+References: <211401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211401/commits/629cac1ee882d3b16eab6c700bfcfe8cc98bedb6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a first stop towards getting a bit more organized for #171047, add a maintainer team and add myself and John Ericson as new members.
+As a first stop towards getting a bit more organized for #171047, add a
+maintainer team and add myself and John Ericson as new members. Michael
+Raskin asked to be removed.
 
 A second step could be creating a github team additionally.
-
-cc @Ericson2314 @primeos @dtzWill @lovek323 @7c6f434c. LMK if anyone wants out.
-
-@inclyc if you want to join, you'd need to do so in a follow up PR, as you have no entry in `lib.maintainers` yet, so it is difficult for me to include you.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211401
-base-commit: 906cded73212ca3b2ceabf977b4696f307eccc24
+ maintainers/team-list.nix                       | 13 +++++++++++++
+ pkgs/development/compilers/llvm/10/default.nix  |  2 +-
+ pkgs/development/compilers/llvm/11/default.nix  |  2 +-
+ pkgs/development/compilers/llvm/12/default.nix  |  2 +-
+ pkgs/development/compilers/llvm/13/default.nix  |  2 +-
+ pkgs/development/compilers/llvm/14/default.nix  |  2 +-
+ pkgs/development/compilers/llvm/5/default.nix   |  2 +-
+ pkgs/development/compilers/llvm/6/default.nix   |  2 +-
+ pkgs/development/compilers/llvm/7/default.nix   |  2 +-
+ pkgs/development/compilers/llvm/8/default.nix   |  2 +-
+ pkgs/development/compilers/llvm/9/default.nix   |  2 +-
+ pkgs/development/compilers/llvm/git/default.nix |  2 +-
+ 12 files changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 8bf5f07bc4e7..2a29892e5dbf 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -398,6 +398,19 @@ with lib.maintainers; {
+     shortName = "Linux Kernel";
+   };
+ 
++  llvm = {
++    members = [
++      ericson2314
++      sternenseemann
++      lovek323
++      dtzWill
++      primeos
++    ];
++    scope = "Maintain LLVM package sets and related packages";
++    shortName = "LLVM";
++    enableFeatureFreezePing = true;
++  };
++
+   lumiguide = {
+     # Verify additions by approval of an already existing member of the team.
+     members = [
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+index 10db99e899a9..259733ec74ff 100644
+--- a/pkgs/development/compilers/llvm/10/default.nix
++++ b/pkgs/development/compilers/llvm/10/default.nix
+@@ -31,7 +31,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+index ae9b81ac1a1b..4138a36c3912 100644
+--- a/pkgs/development/compilers/llvm/11/default.nix
++++ b/pkgs/development/compilers/llvm/11/default.nix
+@@ -33,7 +33,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index 132a98b9d769..013d320c80cc 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -34,7 +34,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+index e62db1bc2c1c..40fc5eaa6711 100644
+--- a/pkgs/development/compilers/llvm/13/default.nix
++++ b/pkgs/development/compilers/llvm/13/default.nix
+@@ -36,7 +36,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
+index 26c0e2394206..8965388ae691 100644
+--- a/pkgs/development/compilers/llvm/14/default.nix
++++ b/pkgs/development/compilers/llvm/14/default.nix
+@@ -36,7 +36,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
+index 5e08f8545dfe..0dc4151f236a 100644
+--- a/pkgs/development/compilers/llvm/5/default.nix
++++ b/pkgs/development/compilers/llvm/5/default.nix
+@@ -19,7 +19,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
+index a82880f7fe5d..55a9adf8a638 100644
+--- a/pkgs/development/compilers/llvm/6/default.nix
++++ b/pkgs/development/compilers/llvm/6/default.nix
+@@ -19,7 +19,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+index f33efb439026..d6dfd4dcdde2 100644
+--- a/pkgs/development/compilers/llvm/7/default.nix
++++ b/pkgs/development/compilers/llvm/7/default.nix
+@@ -31,7 +31,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
+index 0d604189a19f..b4f1cbf76c8f 100644
+--- a/pkgs/development/compilers/llvm/8/default.nix
++++ b/pkgs/development/compilers/llvm/8/default.nix
+@@ -31,7 +31,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
+index 95e05c969cdf..329d4bee4bb1 100644
+--- a/pkgs/development/compilers/llvm/9/default.nix
++++ b/pkgs/development/compilers/llvm/9/default.nix
+@@ -31,7 +31,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index c5567d2f2e2a..7c48d2042f0d 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -35,7 +35,7 @@ let
+ 
+   llvm_meta = {
+     license     = lib.licenses.ncsa;
+-    maintainers = with lib.maintainers; [ lovek323 raskin dtzWill primeos ];
++    maintainers = lib.teams.llvm.members;
+     platforms   = lib.platforms.all;
+   };
+ 
