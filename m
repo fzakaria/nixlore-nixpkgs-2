@@ -1,15 +1,15 @@
-From: "tomhoule" <tomhoule@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.prisma: 4.8.0 -> 4.9.0
-Date: Wed, 18 Jan 2023 17:42:18 +0000
-Message-ID: <211411.c1387467180@nixpkgs.nixlore.dev>
-In-Reply-To: <211411@nixpkgs.nixlore.dev>
-References: <211411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prisma-engines: add git to nativeBuildInputs
+Date: Wed, 18 Jan 2023 17:42:31 +0000
+Message-ID: <211421.c1387467447@nixpkgs.nixlore.dev>
+In-Reply-To: <211421@nixpkgs.nixlore.dev>
+References: <211421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211411#issuecomment-1387467180
-X-GitHub-Login: tomhoule
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211421#issuecomment-1387467447
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR replicates the changes in https://github.com/NixOS/nixpkgs/pull/211099 regarding the git dependency, see the discussion there.
+It is! I will use the search next time :+1:
