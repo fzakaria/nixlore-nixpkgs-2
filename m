@@ -1,61 +1,41 @@
-From: "Mislav Zanic" <mislavzanic3@gmail.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openshot-qt: 2.6.1 -> 3.0.0
-Date: Wed, 18 Jan 2023 14:35:10 +0000
-Message-ID: <211399.patch.7f145286ed2e@nixpkgs.nixlore.dev>
-In-Reply-To: <211399@nixpkgs.nixlore.dev>
-References: <211399@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] minimacy: init at 0.6.2
+Date: Wed, 18 Jan 2023 14:35:22 +0000
+Message-ID: <211400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211399/commits/7f145286ed2e439efe0d5265ac39cc28b084dfb2
-X-GitHub-Login: mislavzanic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211400
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/openshot-qt/default.nix             | 20 ++-----------------
- 1 file changed, 2 insertions(+), 18 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
-index 5d8b68200ded..02270cd75e06 100644
---- a/pkgs/applications/video/openshot-qt/default.nix
-+++ b/pkgs/applications/video/openshot-qt/default.nix
-@@ -13,13 +13,13 @@
- 
- mkDerivationWith python3.pkgs.buildPythonApplication rec {
-   pname = "openshot-qt";
--  version = "2.6.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenShot";
-     repo = "openshot-qt";
-     rev = "v${version}";
--    hash = "sha256-29fAg4SDoAFzv6q43Dcs2HdaeKZfPEzlGqCcICiPSF0=";
-+    hash = "sha256-h4R2txi038m6tzdKYiXIB8CiqWt2MFFRNerp1CFP5as=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,22 +45,6 @@ mkDerivationWith python3.pkgs.buildPythonApplication rec {
-     export HOME=$(mktemp -d)
-   '';
- 
--  # Following Arch PKGBUILD for Python 3.10 compatibility
--  # https://github.com/OpenShot/openshot-qt/issues/4608
--  # https://github.com/archlinux/svntogit-community/commits/packages/openshot/trunk
--  patches = [
--    (fetchpatch {
--      name = "video-widget.patch";
--      url = "https://github.com/OpenShot/openshot-qt/commit/9748a13268d66a5949aebc970637b5903756d018.patch";
--      hash = "sha256-QwLtcooDJeYWDp80a1dUFo2so/zEWqqsq5IgkXWX324=";
--    })
--    (fetchpatch {
--      name = "python-3.10-int.patch";
--      url = "https://github.com/OpenShot/openshot-qt/commit/fff785eb1e3e0c30ed6ca57e2d1933aaa807ae22.patch";
--      hash = "sha256-ee/s7rhF71ot5oPkGK+j59mL1B3e72xoH27KFoDL8s8=";
--    })
--  ];
--
-   doCheck = false;
- 
-   dontWrapGApps = true;
+Adds a new package [minimacy](https://minimacy.net/), a compiler for an open-source minimalist computation system.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211400
+base-commit: 6ed8578aef56dfe1b3417b19852f67c1c7268b32
