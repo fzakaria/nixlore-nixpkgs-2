@@ -1,22 +1,17 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't clobber useArray and type in {prepend,append}ToVar
-Date: Wed, 18 Jan 2023 03:37:19 +0000
-Message-ID: <211323.rc1073065757@nixpkgs.nixlore.dev>
-In-Reply-To: <211323.rc1073065103@nixpkgs.nixlore.dev>
-References: <211323@nixpkgs.nixlore.dev> <211323.rc1073065103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: unbreak on `x86_64-darwin` and fix build failure on all systems due to Bash update in `nixpkgs`
+Date: Wed, 18 Jan 2023 03:39:37 +0000
+Message-ID: <211135.c1386439273@nixpkgs.nixlore.dev>
+In-Reply-To: <211135@nixpkgs.nixlore.dev>
+References: <211135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211323#discussion_r1073065757
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211135#issuecomment-1386439273
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -206,8 +206,8 @@ addToSearchPath() {
->  # syntax when they switch to setting __structuredAttrs = true.
->  prependToVar() {
->      local -n nameref="$1"
-> +    local useArray type
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-My intent is to make two local variables called `useArray` and `type`. I think I have the syntax correct.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1720
