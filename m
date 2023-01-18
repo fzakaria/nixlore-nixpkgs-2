@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dit: broaden platforms
-Date: Wed, 18 Jan 2023 14:01:46 +0000
-Message-ID: <211270.c1387121633@nixpkgs.nixlore.dev>
-In-Reply-To: <211270@nixpkgs.nixlore.dev>
-References: <211270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd_edge: 22.12.1 -> 23.1.1
+Date: Wed, 18 Jan 2023 14:02:16 +0000
+Message-ID: <211214.merged.1674050536@nixpkgs.nixlore.dev>
+In-Reply-To: <211214@nixpkgs.nixlore.dev>
+References: <211214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211270#issuecomment-1387121633
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211214
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken on Darwin :/
+Merged into master as 9249c4bfbfe6bc174d6868c512704bdb8349d304.
