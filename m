@@ -1,41 +1,42 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustic-rs: 0.4.2 -> 0.4.3
-Date: Wed, 18 Jan 2023 09:33:05 +0000
-Message-ID: <211360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustic-rs: 0.4.2 -> 0.4.3
+Date: Wed, 18 Jan 2023 09:33:06 +0000
+Message-ID: <211360.patch.b1bc13a1622c@nixpkgs.nixlore.dev>
+In-Reply-To: <211360@nixpkgs.nixlore.dev>
+References: <211360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211360/commits/b1bc13a1622c8d2fee0a475708ad1ea23f8f94ac
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/rustic-rs/rustic/releases/tag/v0.4.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211360
-base-commit: 84341d7769f6a3b6b43051774c0c6df4f5df6d15
+ pkgs/tools/backup/rustic-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
+index ffa4f4c555e1..29793f1a63df 100644
+--- a/pkgs/tools/backup/rustic-rs/default.nix
++++ b/pkgs/tools/backup/rustic-rs/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustic-rs";
+-  version = "0.4.2";
++  version = "0.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rustic-rs";
+     repo = "rustic";
+     rev = "v${version}";
+-    hash = "sha256-2WU7tgt7F1sjUmT8gKE2di0hMD8nOvDwoQN87FCVZEc=";
++    hash = "sha256-xNevH/a1i5nrwv3bQVbr5JCuOKPu/hmQ8UZMZXBAiFw=";
+   };
+ 
+-  cargoHash = "sha256-z1Zdzh6NsSIxOvDTzMbMPRCBl/MCxN2aaEejdxPtbSI=";
++  cargoHash = "sha256-DaMtLtsGm3Vy3l7GtfcWclTiuSezQp6Lw8GbZt7Vdto=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
