@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cimg: 3.1.6 -> 3.2.0
-Date: Wed, 18 Jan 2023 20:25:07 +0000
-Message-ID: <211445.patch.1a3f11c9f482@nixpkgs.nixlore.dev>
-In-Reply-To: <211445@nixpkgs.nixlore.dev>
-References: <211445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Revert "python3.pkgs.cryptography: use openssl_1_1"
+Date: Wed, 18 Jan 2023 20:26:41 +0000
+Message-ID: <211317.c1387736987@nixpkgs.nixlore.dev>
+In-Reply-To: <211317@nixpkgs.nixlore.dev>
+References: <211317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211445/commits/1a3f11c9f482d3b1670bc468ae36c0840c56e5b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211317#issuecomment-1387736987
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cimg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/cimg/default.nix b/pkgs/development/libraries/cimg/default.nix
-index 3fd1016994e4..98acd0530e85 100644
---- a/pkgs/development/libraries/cimg/default.nix
-+++ b/pkgs/development/libraries/cimg/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cimg";
--  version = "3.1.6";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "dtschump";
-     repo = "CImg";
-     rev = "v.${version}";
--    hash = "sha256-NZwivsTYgirZXuS25buGHL3uk75shRGMH4c3YdS7Mgg=";
-+    hash = "sha256-laLi3ks5r0C61LDoCEgVqmqZ7/C18qQKxPm4zmQrw78=";
-   };
- 
-   outputs = [ "out" "doc" ];
+Please don't make any reverts without writing the explanation or reason in the commit message.
