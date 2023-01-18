@@ -1,21 +1,17 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.teams.llvm: create
-Date: Wed, 18 Jan 2023 15:07:56 +0000
-Message-ID: <211401.c1387223921@nixpkgs.nixlore.dev>
-In-Reply-To: <211401@nixpkgs.nixlore.dev>
-References: <211401@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 13.2 fails to start
+Date: Wed, 18 Jan 2023 15:11:06 +0000
+Message-ID: <211117.c1387229240@nixpkgs.nixlore.dev>
+In-Reply-To: <211117@nixpkgs.nixlore.dev>
+References: <211117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211401#issuecomment-1387223921
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211117#issuecomment-1387229240
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> if you want to join, you'd need to do so in a follow up PR, as you have no entry in lib.maintainers yet, so it is difficult for me to include you.
+@jys1670 I see the missing `libnvrtc.so` error, which I'll fix in another PR, thanks. Also, do you mind if I adopt your FHS approach later?
 
-That's fine, I'm not weigh enough at this area.
-
-> A second step could be creating a github team additionally.
-
-If there are LLVM-related issues, I hope to subscribe to them. After I am familiar enough in this area, I will submit a PR application to become a maintainer.
+Anyway, you running into the same problem here sounds like the problem is introduced by the new version instead of the installation script, which needs more investigation.
