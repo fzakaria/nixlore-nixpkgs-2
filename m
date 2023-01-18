@@ -1,92 +1,43 @@
-From: "Mrityunjay Saxena" <mrityunjaysaxena1996@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-jet: init at 2.9.0
-Date: Wed, 18 Jan 2023 16:39:11 +0000
-Message-ID: <211425.patch.9d27ddc95c12@nixpkgs.nixlore.dev>
-In-Reply-To: <211425@nixpkgs.nixlore.dev>
-References: <211425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ruff: 0.0.224 -> 0.0.226
+Date: Wed, 18 Jan 2023 16:40:35 +0000
+Message-ID: <211426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211425/commits/9d27ddc95c122f02b672d21e087c1e0f895e013e
-X-GitHub-Login: mrityunjaygr8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211426
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-jet/default.nix | 53 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/tools/go-jet/default.nix
+Diff: https://github.com/charliermarsh/ruff/compare/v0.0.224...v0.0.225
 
-diff --git a/pkgs/development/tools/go-jet/default.nix b/pkgs/development/tools/go-jet/default.nix
-new file mode 100644
-index 000000000000..4ce214ee415f
---- /dev/null
-+++ b/pkgs/development/tools/go-jet/default.nix
-@@ -0,0 +1,53 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "go-jet";
-+  version = "2.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = "jet";
-+    rev = "v${version}";
-+    sha256 = "sha256-1kJaBLZIunexjxjOy55Nw0WMEhrSu+ptMbWVOJ1e5iA=";
-+  };
-+
-+  vendorSha256 = "sha256-mhH9P3waINZhP+jNg3zKlssIL1ZO5xOBHp19Bzq/pSQ=";
-+
-+  subPackages = [ "cmd/jet" ];
-+
-+  tags = [
-+    "mysql"
-+    "golang"
-+    "postgres"
-+    "sql"
-+    "database"
-+    "code-generator"
-+    "sqlite"
-+    "postgresql"
-+    "mariadb"
-+    "sql-query"
-+    "codegenerator"
-+    "typesafe"
-+    "sql-builder"
-+    "datamapper"
-+    "code-completion"
-+    "sql-queries"
-+    "cockroachdb"
-+    "sql-query-builder"
-+    "sqlbuilder"
-+    "typesafety"
-+  ];
-+
-+  postPatch = ''
-+    # removing the tests which depend on external data
-+    rm -rf tests/{sqlite,postgres,mysql}
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/go-jet/jet";
-+    description = "Type safe SQL builder with code generation and automatic query result data mapping";
-+    maintainers = with maintainers; [ mrityunjaygr8 ];
-+    license = licenses.asl20;
-+    mainProgram = "jet";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98cd30736faa..6f71497b8748 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26030,6 +26030,8 @@ with pkgs;
- 
-   go-migrate = callPackage ../development/tools/go-migrate { };
- 
-+  go-jet = callPackage ../development/tools/go-jet { };
-+
-   go-mockery = callPackage ../development/tools/go-mockery { };
- 
-   gomacro = callPackage ../development/tools/gomacro { };
+Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.225
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211426
+base-commit: 1d72880e164a6c2ddbabe354e8dc2c9105df08db
