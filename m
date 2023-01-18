@@ -1,15 +1,15 @@
-From: "naggie" <naggie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libedgetpu: package and provide nixos module
-Date: Tue, 17 Jan 2023 20:51:11 +0000
-Message-ID: <188719.c1386034809@nixpkgs.nixlore.dev>
-In-Reply-To: <188719@nixpkgs.nixlore.dev>
-References: <188719@nixpkgs.nixlore.dev>
+Subject: Re: qt6: darwin / macOS support
+Date: Wed, 18 Jan 2023 03:35:53 +0000
+Message-ID: <188938.closed.1674012953@nixpkgs.nixlore.dev>
+In-Reply-To: <188938@nixpkgs.nixlore.dev>
+References: <188938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188719#issuecomment-1386034809
-X-GitHub-Login: naggie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188938
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yorickvP were you able to get anywhere with that derivation? Thanks for making a start!
+Closed.
