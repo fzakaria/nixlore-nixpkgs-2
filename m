@@ -1,17 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] minimacy: init at 0.6.2
-Date: Wed, 18 Jan 2023 19:13:53 +0000
-Message-ID: <211400.r1254146914@nixpkgs.nixlore.dev>
-In-Reply-To: <211400@nixpkgs.nixlore.dev>
-References: <211400@nixpkgs.nixlore.dev>
+Subject: Re: When is r-ryantm updating packages & documentation on the Nix infrastructure
+Date: Wed, 18 Jan 2023 19:16:30 +0000
+Message-ID: <211359.c1387629147@nixpkgs.nixlore.dev>
+In-Reply-To: <211359@nixpkgs.nixlore.dev>
+References: <211359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211400#pullrequestreview-1254146914
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211359#issuecomment-1387629147
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hello, thanks for your contribution :) Could you add yourself as a maintainer for this package ? -> add yourself in the ``maintainers/maintainer-list.nix`` file and fill the ``meta.maintainer`` attribute.
+It might be a good idea to _make_ the bot official then :thinking:
