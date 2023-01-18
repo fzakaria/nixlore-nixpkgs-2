@@ -1,17 +1,28 @@
-From: "suryasr007" <suryasr007@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.20.1 -> 0.20.2
-Date: Wed, 18 Jan 2023 14:29:23 +0000
-Message-ID: <211035.r1253594978@nixpkgs.nixlore.dev>
-In-Reply-To: <211035@nixpkgs.nixlore.dev>
-References: <211035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boot.initrd.secrets fixes
+Date: Wed, 18 Jan 2023 16:17:19 +0000
+Message-ID: <210812.rc1073754652@nixpkgs.nixlore.dev>
+In-Reply-To: <210812.patch.eccc1e5bf482@nixpkgs.nixlore.dev>
+References: <210812@nixpkgs.nixlore.dev> <210812.patch.eccc1e5bf482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211035#pullrequestreview-1253594978
-X-GitHub-Login: suryasr007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210812#discussion_r1073754652
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+> @@ -458,7 +458,14 @@ sub addEntry {
+> [...]
+> +        if (system("$path/append-initrd-secrets", $initrdSecretsPathTemp) != 0) {
+> +          if ($current) {
+> +              die "failed to create initrd secrets $!\n";
+> +          } else {
+> +              say STDERR "warning: failed to create initrd secrets for \"$name\", an older generation";
+> +              say STDERR "note: this is normal after having removed or renamed a file in `boot.initrd.secrets`";
+> +          }
+> +        }
 
-Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>
+You may also be interested in this fix, please take a look:
+https://github.com/NixOS/nixpkgs/pull/209156
