@@ -1,68 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTests.pantheon "Login with elementary-greeter" subtest is flaky
-Date: Wed, 18 Jan 2023 09:54:42 +0000
-Message-ID: <211366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checksec: remove sanitize check
+Date: Wed, 18 Jan 2023 09:58:12 +0000
+Message-ID: <211367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211366
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211367
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/pantheon.nix
+checksec doesn't work currently because its [sanitize check](https://github.com/slimm609/checksec.sh/blob/66fc226afbc478654b3037fc085d20019ee6055b/checksec#L31) breaks the PATH set up by our wrapper.
+This supersedes https://github.com/NixOS/nixpkgs/pull/145773
 
-I have seen the following failure multiple times on hydra:
-```
-machine: sending monitor command: sendkey ret
-machine: waiting for monitor prompt
-(finished: waiting for monitor prompt, in 0.00 seconds)
-(finished: sending monitor command: sendkey ret, in 0.00 seconds)
-(finished: sending keys 'foobar
-', in 0.07 seconds)
-machine: waiting for the X11 server
-machine # [   33.642457] dbus-daemon[738]: [system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
-machine # [   33.644227] pulseaudio[1095]: GetManagedObjects() failed: org.freedesktop.DBus.Error.TimedOut: Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
-machine # [   39.289377] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
-machine # [  400.236988] systemd[1]: Started Logrotate Service.
-machine # [  400.245211] systemd[1]: logrotate.service: Deactivated successfully.
-machine # [  905.987229] systemd[1]: Starting Cleanup of Temporary Directories...
-machine # [  906.035720] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
-machine # [  906.038284] systemd[1]: Finished Cleanup of Temporary Directories.
-machine # [  906.039344] systemd[1]: run-credentials-systemd\x2dtmpfiles\x2dclean.service.mount: Deactivated successfully.
-Test "Login with elementary-greeter" failed with error: "action timed out after 900 seconds"
-cleanup
-kill machine (pid 6)
-machine # qemu-kvm: terminating on signal 15 from pid 4 (/nix/store/abax98471z8fshv4b9p46bkh3lxmpy0z-python3-3.10.9/bin/python3.10)
-(finished: cleanup, in 0.05 seconds)
-kill vlan (pid 5)
-```
-https://hydra.nixos.org/build/205937795/nixlog/31
-https://hydra.nixos.org/build/204525007/nixlog/1
-https://hydra.nixos.org/build/205951447/nixlog/17
+###### Things done
 
-Also on random PRs (e.g. in https://github.com/NixOS/nixpkgs/pull/211346):
-
-https://logs.nix.ci/?attempt_id=d90638d2-837c-4c35-83c0-cd7fdde419ac&key=nixos%2Fnixpkgs.211346
-https://logs.nix.ci/?attempt_id=6983cb3b-cf3f-45a8-a60d-dbf551d9542b&key=nixos%2Fnixpkgs.211346
-
-**In 99% cases, restarting the test will work.** (for example [it succeed once in #211346](https://logs.nix.ci/?key=nixos/nixpkgs.211346&attempt_id=dc974b30-d308-438f-a531-d99bbf5a08d9)) But it is unclear for me why the test is flaky. Since the test is a [channel blocker](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents) ~~(why worldofpeace why)~~ this is not good.
-
-I believe this is not something regressed recently.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Build nixosTests.pantheon
-
-### Expected behavior
-
-Not flaky.
-
-### Notify maintainers
-
-@NixOS/pantheon
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/211366
+GitHub: https://github.com/NixOS/nixpkgs/pull/211367
+base-commit: 9d0588e8a55999942d753df2d6ba183710e7b514
