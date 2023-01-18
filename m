@@ -1,36 +1,15 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
-Date: Wed, 18 Jan 2023 22:19:35 +0000
-Message-ID: <195606.c1396168798@nixpkgs.nixlore.dev>
-In-Reply-To: <195606@nixpkgs.nixlore.dev>
-References: <195606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-data-tables: 12.4.0 -> 12.4.1
+Date: Wed, 18 Jan 2023 23:21:37 +0000
+Message-ID: <195712.c1396223494@nixpkgs.nixlore.dev>
+In-Reply-To: <195712@nixpkgs.nixlore.dev>
+References: <195712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#issuecomment-1396168798
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195712#issuecomment-1396223494
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86 darwin: Crystal itself looks like it's out of the woods! Nice!
-
-Result of `nixpkgs-review pr 195606` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages failed to build:
-
-- ameba
-- crystal2nix
-- mint
-- oq
-- thicket
-
-  8 packages built:
-
-- crystal (crystal_1_7)
-- crystal_1_2
-- icr
-- invidious
-- kakoune-cr
-- lucky-cli
-- scry
-- shards (shards_0_17)
+Duplicate of #208232 (46dd1df9f6307c8306904e8326a701f86a46bcc7)
