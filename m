@@ -1,48 +1,18 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vlc: DLNA/uPnP client doesn't work or detect anything
-Date: Wed, 18 Jan 2023 16:08:07 +0000
-Message-ID: <211419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] gitlab: 15.7.3 -> 15.7.5
+Date: Wed, 18 Jan 2023 16:12:05 +0000
+Message-ID: <211403.c1387326454@nixpkgs.nixlore.dev>
+In-Reply-To: <211403@nixpkgs.nixlore.dev>
+References: <211403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211419
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211403#issuecomment-1387326454
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+> GitLab warns to get this update ASAP https://about.gitlab.com/releases/2023/01/17/critical-security-release-gitlab-15-7-5-released/
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `rclone serve dlna somewhere`
-2. Open VLC
-3. Click "Universal Plug'n'play"
-
-### Expected behavior
-Server detection and when I click twice it shows the directory structure
-
-### Screenshots
-![Captura de tela_2023-01-18_13-05-34](https://user-images.githubusercontent.com/15693688/213226972-dc29372a-979a-449c-8600-66b4f6ef5b52.png)
-
-### Additional context
-Works flawlessly in VLC for Android
-
-### Notify maintainers
-
-@AndersonTorres
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-lucasew@riverwood ~ 0$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.15, NixOS, 22.11 (Raccoon), 22.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - nixpkgs: `/etc/flake/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/211419
+Quoting from someone in the NixOS Gitlab maintainers channel:
+There's actually not such a rush as you would expect. Our gitaly does not use its vendored git which is why the patch of the regular git package should fix the CVEs
