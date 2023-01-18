@@ -1,36 +1,52 @@
 From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sageWithDoc: import sphinx 5.1->5.3 upgrade patches
-Date: Wed, 18 Jan 2023 13:10:22 +0000
-Message-ID: <211390.patch.59fc1d36478e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sage: paper over ipywidgets deprecation warning
+Date: Wed, 18 Jan 2023 13:10:23 +0000
+Message-ID: <211390.patch.a89dae74dd9b@nixpkgs.nixlore.dev>
 In-Reply-To: <211390@nixpkgs.nixlore.dev>
 References: <211390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211390/commits/59fc1d36478ed22292197bd7413402450db215f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211390/commits/a89dae74dd9b6e19e055ceb51d5b137c69e48f8f
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/sage/sage-src.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../ipywidgets-on_submit-deprecationwarning.patch   | 13 +++++++++++++
+ pkgs/applications/science/math/sage/sage-src.nix    |  3 +++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/applications/science/math/sage/patches/ipywidgets-on_submit-deprecationwarning.patch
 
+diff --git a/pkgs/applications/science/math/sage/patches/ipywidgets-on_submit-deprecationwarning.patch b/pkgs/applications/science/math/sage/patches/ipywidgets-on_submit-deprecationwarning.patch
+new file mode 100644
+index 000000000000..b0f3634340f5
+--- /dev/null
++++ b/pkgs/applications/science/math/sage/patches/ipywidgets-on_submit-deprecationwarning.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/sage/interacts/library.py b/src/sage/interacts/library.py
++index 06d680109a..139b00bfd1 100644
++--- a/src/sage/interacts/library.py
+++++ b/src/sage/interacts/library.py
++@@ -1434,6 +1434,8 @@ def riemann_sum(
++     creates the mathlet::
++ 
++         sage: interacts.calculus.riemann_sum()
+++        ...
+++        DeprecationWarning: on_submit is deprecated. Instead, set the .continuous_update attribute to False and observe the value changing with: mywidget.observe(callback, 'value').
++         Manual interactive function <function riemann_sum at ...> with 9 widgets
++           title: HTMLText(value='<h2>Riemann integral with random sampling</h2>')
++           f: EvalText(value='x^2+1', description='$f(x)=$', layout=Layout(max_width='41em'))
 diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 10b99dcc50f7..8c2e5d1d6f91 100644
+index 8c2e5d1d6f91..a8cd49819fb1 100644
 --- a/pkgs/applications/science/math/sage/sage-src.nix
 +++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -175,6 +175,14 @@ stdenv.mkDerivation rec {
-       sha256 = "sha256-j5AMY1TmhP+HBBBYaFZSkABJ5vtwe6iP2LRfGEgSm8Q=";
+@@ -183,6 +183,9 @@ stdenv.mkDerivation rec {
+       sha256 = "sha256-yhDdyxnXSSkqLcuOPBWSEBc26rk1Od3gLcWW8S2p8bY=";
      })
  
-+    # https://trac.sagemath.org/ticket/34615
-+    (fetchSageDiff {
-+      name = "sphinx-5.2-upgrade.patch";
-+      base = "9.8.beta1";
-+      rev = "8f8af65e54d3a9962cfab40f15dc23f4e955b43f";
-+      sha256 = "sha256-yhDdyxnXSSkqLcuOPBWSEBc26rk1Od3gLcWW8S2p8bY=";
-+    })
++    # temporarily paper over https://github.com/jupyter-widgets/ipywidgets/issues/3669
++    ./patches/ipywidgets-on_submit-deprecationwarning.patch
 +
      # Sage uses mixed integer programs (MIPs) to find edge disjoint
      # spanning trees. For some reason, aarch64 glpk takes much longer
