@@ -1,31 +1,54 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rpiboot: add flokli to maintainers
-Date: Wed, 18 Jan 2023 14:55:41 +0000
-Message-ID: <211407.patch.dbfad6fca82a@nixpkgs.nixlore.dev>
-In-Reply-To: <211407@nixpkgs.nixlore.dev>
-References: <211407@nixpkgs.nixlore.dev>
+Subject: amdvlk: Failed to CreateInstance in ICD 0. Skipping ICD.
+Date: Wed, 18 Jan 2023 14:55:47 +0000
+Message-ID: <211408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211407/commits/dbfad6fca82ab191a8f1b59591b353bf57989325
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211408
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/rpiboot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/development/misc/rpiboot/default.nix b/pkgs/development/misc/rpiboot/default.nix
-index acdc29352f94..8930648cdaaa 100644
---- a/pkgs/development/misc/rpiboot/default.nix
-+++ b/pkgs/development/misc/rpiboot/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/raspberrypi/usbboot";
-     description = "Utility to boot a Raspberry Pi CM/CM3/CM4/Zero over USB";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ cartr ];
-+    maintainers = with maintainers; [ cartr flokli ];
-     platforms = [ "aarch64-linux" "aarch64-darwin" "armv7l-linux" "armv6l-linux" "x86_64-linux" "x86_64-darwin" ];
-   };
- }
+The AMDVLK driver cannot be loaded on NixOS 22.11, while RADV works fine.
+
+If I try to run `env VK_ICD_FILENAMES=/run/opengl-driver/share/vulkan/icd.d/amd_icd64.json vulkaninfo` I get this message:
+```
+WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Failed to CreateInstance in ICD 0.  Skipping ICD.
+ERROR: [Loader Message] Code 0 : terminator_CreateInstance: Found no drivers!
+Cannot create Vulkan instance.
+This problem is often caused by a faulty installation of the Vulkan driver or attempting to use a GPU that does not support Vulkan.
+ERROR at /build/source/vulkaninfo/vulkaninfo.h:672:vkCreateInstance failed with ERROR_INCOMPATIBLE_DRIVER
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install AMDVLK vulkan driver with the configuration from https://nixos.wiki/wiki/AMD_GPU#Vulkan
+2. run `env VK_ICD_FILENAMES=/run/opengl-driver/share/vulkan/icd.d/amd_icd64.json vulkaninfo`
+3. get error message and AMDVLK can't be used
+
+### Expected behavior
+AMDVLK should work fine.
+
+### Notify maintainers
+
+@Flakebi
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.3, NixOS, 22.11 (Raccoon), 22.11.1629.2f9fd351ec3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - channels(elia): `"home-manager-22.05.tar.gz, release-22.11.tar.gz-22.11.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211408
