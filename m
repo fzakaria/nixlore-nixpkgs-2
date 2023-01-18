@@ -1,42 +1,32 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] checksec: remove sanitize check
-Date: Wed, 18 Jan 2023 09:58:12 +0000
-Message-ID: <211367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] checksec: remove sanitize check
+Date: Wed, 18 Jan 2023 09:58:13 +0000
+Message-ID: <211367.patch.b63f698924fa@nixpkgs.nixlore.dev>
+In-Reply-To: <211367@nixpkgs.nixlore.dev>
+References: <211367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211367/commits/b63f698924fa484941f8928b98c61127afdc386f
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-checksec doesn't work currently because its [sanitize check](https://github.com/slimm609/checksec.sh/blob/66fc226afbc478654b3037fc085d20019ee6055b/checksec#L31) breaks the PATH set up by our wrapper.
-This supersedes https://github.com/NixOS/nixpkgs/pull/145773
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The sanitize check breaks the PATH set up by our wrapper, thus breaking
+checksec.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211367
-base-commit: 9d0588e8a55999942d753df2d6ba183710e7b514
+ pkgs/os-specific/linux/checksec/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/checksec/default.nix b/pkgs/os-specific/linux/checksec/default.nix
+index 1bdd4cf5f677..b83449008245 100644
+--- a/pkgs/os-specific/linux/checksec/default.nix
++++ b/pkgs/os-specific/linux/checksec/default.nix
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+       install checksec $out/bin
+       substituteInPlace $out/bin/checksec --replace /lib/libc.so.6 ${glibc.out}/lib/libc.so.6
+       substituteInPlace $out/bin/checksec --replace "/usr/bin/id -" "${coreutils}/bin/id -"
++      sed -i -e '/# sanitize/I,+1 d' $out/bin/checksec
+       wrapProgram $out/bin/checksec \
+         --prefix PATH : ${path}
+     '';
