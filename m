@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binaryen: 109 -> 111
-Date: Wed, 18 Jan 2023 15:28:56 +0000
-Message-ID: <209122.c1387256127@nixpkgs.nixlore.dev>
-In-Reply-To: <209122@nixpkgs.nixlore.dev>
-References: <209122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lib.path.difference: init
+Date: Wed, 18 Jan 2023 15:33:32 +0000
+Message-ID: <209375.rc1073696943@nixpkgs.nixlore.dev>
+In-Reply-To: <209375.rc1069220818@nixpkgs.nixlore.dev>
+References: <209375@nixpkgs.nixlore.dev> <209375.rc1069220818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209122#issuecomment-1387256127
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209375#discussion_r1073696943
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/path/default.nix b/lib/path/default.nix
+> @@ -92,8 +106,82 @@ let
+> [...]
+> +  # (generally `/`) and a subpath
+> +  deconstructPath =
+> +    let
+> +      go = components: path:
+> +        # If the parent of a path is the path itself, then it's a filesystem root
+> +        if path == dirOf path then { root = path; inherit components; }
+> +        else go ([ (baseNameOf path) ] ++ components) (dirOf path);
+> +    in go [];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1728
+`recurse` is a bit less conventional, but yeah I'll change it
