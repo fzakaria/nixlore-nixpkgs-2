@@ -1,35 +1,403 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.path.hasPrefix, lib.path.removePrefix: init
-Date: Wed, 18 Jan 2023 18:48:49 +0000
-Message-ID: <210423.rc1073944345@nixpkgs.nixlore.dev>
-In-Reply-To: <210423.rc1069319503@nixpkgs.nixlore.dev>
-References: <210423@nixpkgs.nixlore.dev> <210423.rc1069319503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
+Date: Wed, 18 Jan 2023 19:31:15 +0000
+Message-ID: <210061.c1387650752@nixpkgs.nixlore.dev>
+In-Reply-To: <210061@nixpkgs.nixlore.dev>
+References: <210061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210423#discussion_r1073944345
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210061#issuecomment-1387650752
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -92,8 +95,114 @@ let
-> [...]
-> +        if path == dirOf path then { root = path; inherit components; }
-> +        else go ([ (baseNameOf path) ] ++ components) (dirOf path);
-> +    in go [];
-> +
->  in /* No rec! Add dependencies on this file at the top. */ {
->  
-> +  /*
-> +  Whether the second path is a descendant of the first path, or equal to it.
+Result of `nixpkgs-review pr 210061` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Yes, one can discard the namespace prefix on import, but you'd have to do it deliberately in each file if you follow best practices.
+  29 packages marked as broken and skipped:
 
-The thing is, people aren't following best practices! In the grand scheme of things, what we do here is highly irregular, no third party takes that much care writing their code.
+- cwltool
+- itch
+- jabref
+- python310Packages.mapbox
+- python310Packages.optuna
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.schema-salad
+- python310Packages.xgboost
+- python39Packages.mapbox
+- python39Packages.optuna
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.schema-salad
+- yandex-browser
 
-In particular, the (arguably anti-)pattern of using `with lib;` is all over the place. If both `lib.path.hasPrefix` and `lib.hasPrefix` exist, better make sure to never forget the `path.` prefix, otherwise you'll get wrong results like the one I showed. And this is even more likely to happen because traditionally everything has been re-exported from `lib.*`, meaning people may assume that `lib.path.hasPrefix` also follows that, and sure enough `lib.hasPrefix` exists but is completely different.
+  3 packages blacklisted:
 
-Because of that I don't think we can "just" have `lib.path.hasPrefix` be a thing. The only reasonably thing that I can see working is to deprecate support for passing paths to `lib.strings.hasPrefix`.
+- appimage-run-tests
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-Additionally we could also deprecate `lib.hasPrefix` and require people to use `lib.strings.hasPrefix` instead, but this would break _a lot_ of code so I'd rather not unless/until we're sure that these `lib.*` are truly a bad idea.
+  290 packages failed to build:
+
+- adapta-gtk-theme
+- alacritty
+- anup
+- apache-airflow (python310Packages.apache-airflow)
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- ayu-theme-gtk
+- beets (beetsPackages.beets ,beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- bottles
+- calibre
+- capitaine-cursors
+- catppuccin-cursors
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- chromium
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- cmake-language-server
+- commitizen
+- coreboot-configurator
+- dblatexFull
+- disorderfs
+- dropbox-cli
+- emojione
+- enigma
+- far2l
+- fast-cli
+- filezilla
+- fim
+- flexget
+- flexoptix-app
+- gnomeExtensions.taskwhisperer
+- gtk-pipe-viewer
+- hackneyed
+- heroic
+- hikounomizu
+- hipchat
+- home-assistant-component-tests.airnow
+- home-assistant-component-tests.eafm
+- home-assistant-component-tests.google
+- home-assistant-component-tests.profiler
+- home-assistant-component-tests.roomba
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.sonos
+- home-assistant-component-tests.volvooncall
+- inkscape
+- inkscape-extensions.applytransforms
+- inkscape-with-extensions
+- irccloud
+- iso-flags
+- joplin-desktop
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- keeweb
+- kodiPackages.steam-launcher
+- lab
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- libceph
+- losslesscut-bin
+- luksmeta
+- lunar-client
+- lutris
+- lutris-free
+- mangohud
+- marktext
+- mate.mate-utils
+- mathpix-snipping-tool
+- mendeley
+- minigalaxy
+- mkvtoolnix
+- mkvtoolnix-cli
+- mnemosyne
+- mobilecoin-wallet
+- mojave-gtk-theme
+- molotov
+- mpris-scrobbler
+- mpvScripts.convert
+- mytetra
+- napalm
+- neo4j-desktop
+- nestopia
+- netflix
+- nextcloud-client
+- notable
+- notion-app-enhanced
+- nuclear
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- nwg-drawer
+- octant-desktop
+- offpunk
+- p3x-onenote
+- passky-desktop
+- pdm
+- peering-manager
+- pip-audit
+- plata-theme
+- playonlinux
+- plexamp
+- poetry2conda
+- polypane
+- pop-gtk-theme
+- protontricks
+- protonvpn-cli
+- protonvpn-gui
+- ptask
+- puppeteer-cli
+- python310Packages.aioeafm
+- python310Packages.amqtt
+- python310Packages.aria2p
+- python310Packages.bugwarrior
+- python310Packages.cachecontrol
+- python310Packages.cairo-lang
+- python310Packages.catboost
+- python310Packages.cherrypy
+- python310Packages.consonance
+- python310Packages.diagrams
+- python310Packages.dissononce
+- python310Packages.elegy
+- python310Packages.expecttest
+- python310Packages.functorch
+- python310Packages.gcal-sync
+- python310Packages.graphviz
+- python310Packages.hypothesis-auto
+- python310Packages.ical
+- python310Packages.inkex
+- python310Packages.jedi-language-server
+- python310Packages.junos-eznc
+- python310Packages.mxnet
+- python310Packages.napalm
+- python310Packages.napalm-hp-procurve
+- python310Packages.objgraph
+- python310Packages.pipdeptree
+- python310Packages.pipenv-poetry-migrate
+- python310Packages.poetry
+- python310Packages.protonvpn-nm-lib
+- python310Packages.pyairnow
+- python310Packages.pyalgotrade
+- python310Packages.pylxd
+- python310Packages.pysnooz
+- python310Packages.pytest-golden
+- python310Packages.pytm
+- python310Packages.retworkx
+- python310Packages.roombapy
+- python310Packages.scikit-bio
+- python310Packages.shap
+- python310Packages.skidl
+- python310Packages.soco
+- python310Packages.sphinx-automodapi
+- python310Packages.strawberry-graphql
+- python310Packages.streamz
+- python310Packages.tasklib
+- python310Packages.taskw
+- python310Packages.transitions
+- python310Packages.volvooncall
+- python310Packages.ws4py
+- python310Packages.yowsup
+- python39Packages.aioeafm
+- python39Packages.amqtt
+- python39Packages.apache-airflow
+- python39Packages.aria2p
+- python39Packages.bugwarrior
+- python39Packages.cachecontrol
+- python39Packages.cairo-lang
+- python39Packages.catboost
+- python39Packages.cherrypy
+- python39Packages.consonance
+- python39Packages.diagrams
+- python39Packages.dissononce
+- python39Packages.elegy
+- python39Packages.expecttest
+- python39Packages.functorch
+- python39Packages.gcal-sync
+- python39Packages.graphviz
+- python39Packages.hypothesis-auto
+- python39Packages.ical
+- python39Packages.inkex
+- python39Packages.jedi-language-server
+- python39Packages.junos-eznc
+- python39Packages.mxnet
+- python39Packages.napalm
+- python39Packages.napalm-hp-procurve
+- python39Packages.objgraph
+- python39Packages.papis
+- python39Packages.pipdeptree
+- python39Packages.pipenv-poetry-migrate
+- python39Packages.poetry
+- python39Packages.protonvpn-nm-lib
+- python39Packages.pyairnow
+- python39Packages.pyalgotrade
+- python39Packages.pylxd
+- python39Packages.pysnooz
+- python39Packages.pytest-golden
+- python39Packages.pytm
+- python39Packages.retworkx
+- python39Packages.roombapy
+- python39Packages.scikit-bio
+- python39Packages.shap
+- python39Packages.skidl
+- python39Packages.soco
+- python39Packages.sphinx-automodapi
+- python39Packages.strawberry-graphql
+- python39Packages.streamz
+- python39Packages.tasklib
+- python39Packages.taskw
+- python39Packages.transitions
+- python39Packages.volvooncall
+- python39Packages.ws4py
+- python39Packages.xgboost
+- python39Packages.yowsup
+- qdirstat
+- qemu_full
+- quark-engine
+- quodlibet-full
+- quodlibet-xine-full
+- rabbitvcs
+- radicle-upstream
+- rambox-pro
+- raven-reader
+- reaper
+- remnote
+- reveal-md
+- sabnzbd
+- saleae-logic-2
+- sambaFull (samba4Full)
+- session-desktop
+- sharedown
+- shutter
+- signal-desktop
+- slack
+- slimerjs
+- soco-cli
+- sonixd
+- sparkleshare
+- spring
+- springLobby
+- ssb-patchwork
+- standardnotes
+- station
+- steam
+- steam-rom-manager
+- steam-run
+- steam-tui
+- steamcmd
+- streamdeck-ui
+- subtitleeditor
+- tang
+- tasknc
+- taskwarrior
+- tdesktop
+- teams
+- teamviewer
+- tebreak
+- teleport
+- tidal-hifi
+- timeular
+- trezor-suite
+- tribler
+- tusk
+- uhk-agent
+- uhk-udev-rules
+- ungoogled-chromium
+- unityhub
+- via
+- vial
+- vimPlugins.YouCompleteMe
+- vit
+- vscode-extensions.ms-python.python
+- wayst
+- wio
+- wootility
+- wpa_supplicant_gui
+- xivlauncher
+- ycmd
+- youtube-music
+- ytmdesktop
+- zecwallet-lite
+- zettlr
+- zrythm
+- zulip
+
+  54 packages built:
+
+- CuboCore.coretoppings
+- Sylk
+- _1password-gui
+- _1password-gui-beta
+- altair
+- anarchism
+- anytype
+- appgate-sdp
+- appimage-run
+- armcord
+- avrdudess
+- aws-sso-cli
+- aws-vault
+- beekeeper-studio
+- betterdiscord-installer
+- bitwig-studio (bitwig-studio4)
+- bitwig-studio1
+- bitwig-studio2
+- bitwig-studio3
+- bloomrpc
+- bluejeans-gui
+- blueman
+- bootstrap-studio
+- brave
+- buttercup-desktop
+- caprine-bin
+- chrysalis
+- cider
+- cozy-drive
+- cqrlog
+- crypto-org-wallet
+- davinci-resolve
+- devdocs-desktop
+- dropbox
+- electron-mail
+- electronplayer
+- eureka-editor
+- faust2firefox
+- feishu
+- fff
+- firefly-desktop
+- framesh
+- fspy
+- genymotion
+- git-open
+- google-chrome
+- google-chrome-beta
+- google-chrome-dev
+- grapejuice
+- irpf
+- mate.caja-dropbox
+- mycrypto
+- xdg-utils
+- xfce.catfish
