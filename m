@@ -1,36 +1,15 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "perlinm" <perlinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/init-script: fix missing nixos config
-Date: Wed, 18 Jan 2023 07:56:35 +0000
-Message-ID: <211347.patch.b00eb0121fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <211347@nixpkgs.nixlore.dev>
-References: <211347@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 13.2 fails to start
+Date: Wed, 18 Jan 2023 08:07:13 +0000
+Message-ID: <211117.c1386642095@nixpkgs.nixlore.dev>
+In-Reply-To: <211117@nixpkgs.nixlore.dev>
+References: <211117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211347/commits/b00eb0121fcbdaf272b7418f05782661c2381141
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211117#issuecomment-1386642095
+X-GitHub-Login: perlinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The d3528cdc3dbe82a0551707fe869aec02bba72956 introduced error:
-  error: attribute 'nixos' missing
-
-The correct config is clearly system.nixos thus just a simple swap and
-just missed in testing.
----
- nixos/modules/system/boot/loader/init-script/init-script.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/loader/init-script/init-script.nix b/nixos/modules/system/boot/loader/init-script/init-script.nix
-index 908f8b8e8c49..4d33ed6b665b 100644
---- a/nixos/modules/system/boot/loader/init-script/init-script.nix
-+++ b/nixos/modules/system/boot/loader/init-script/init-script.nix
-@@ -8,7 +8,7 @@ let
-     src = ./init-script-builder.sh;
-     isExecutable = true;
-     inherit (pkgs) bash;
--    inherit (config.nixos.system) distroName;
-+    inherit (config.system.nixos) distroName;
-     path = [pkgs.coreutils pkgs.gnused pkgs.gnugrep];
-   };
- 
+Deleting the `~/.Mathematica` and starting fresh causes Mathematica to behave as if I freshly installed it.  I get a prompt to activate Mathematica, after which it behaves exactly as described above.  In fact, that is how I discovered my hack with `init-13.2.0.0.m`: I first deleted `~/.Mathematica`, and then tried deleting directories **within** `~/.Mathematica` one by one to test differences in behavior.
