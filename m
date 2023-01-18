@@ -1,41 +1,101 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] minimacy: init at 0.6.2
-Date: Wed, 18 Jan 2023 14:35:22 +0000
-Message-ID: <211400@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] minimacy: init at 0.6.2
+Date: Wed, 18 Jan 2023 14:35:23 +0000
+Message-ID: <211400.patch.75379497ce01@nixpkgs.nixlore.dev>
+In-Reply-To: <211400@nixpkgs.nixlore.dev>
+References: <211400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211400/commits/75379497ce010b5632a4a7cdeca2088bd67a417b
 X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds a new package [minimacy](https://minimacy.net/), a compiler for an open-source minimalist computation system.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211400
-base-commit: 6ed8578aef56dfe1b3417b19852f67c1c7268b32
+ .../compilers/minimacy/default.nix            | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/compilers/minimacy/default.nix
+
+diff --git a/pkgs/development/compilers/minimacy/default.nix b/pkgs/development/compilers/minimacy/default.nix
+new file mode 100644
+index 000000000000..d70519b67746
+--- /dev/null
++++ b/pkgs/development/compilers/minimacy/default.nix
+@@ -0,0 +1,62 @@
++{ lib, stdenv, fetchFromGitHub, makeBinaryWrapper
++, alsaLib, libX11, libXext, libGL, libGLU
++}:
++
++stdenv.mkDerivation rec {
++  pname = "minimacy";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "ambermind";
++    repo = pname;
++    rev =  version;
++    sha256 = "i0Z1UKApX+elHmFgujwjiF7k6OmtFF37HJim464OMfU=";
++  };
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  buildInputs = [ libGL libGLU ] ++ lib.optionals stdenv.isLinux [ alsaLib libX11 libXext ];
++
++  enableParallelBuilding = true;
++
++  NIX_CFLAGS_COMPILE = "-Wno-unused-result";
++
++  buildPhase = ''
++    pushd ${if stdenv.isDarwin then "macos/cmdline" else "unix"}
++    make all
++    popd
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++    bin/minimacy system/demo/demo.fun.mandelbrot.mcy
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/lib/minimacy
++    cp -r {README.md,LICENSE,system,rom,topLevel.mcy} $out/lib/minimacy
++    install bin/minimacy* -Dt $out/bin
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    for prog in $out/bin/minimacy*;
++      do wrapProgram $prog \
++        --set MINIMACY $out/lib/minimacy
++      done
++  '';
++
++  meta = {
++    description = "An open-source minimalist computing technology";
++    longDescription = ''
++      Minimacy is an open-source minimalist computation system based on the principle "Less is more".
++      It is designed and programmed by Sylvain Huet.
++    '';
++    maintainer  = with lib.maintainers; [ jboy ];
++    homepage    = "https://minimacy.net";
++    license     = lib.licenses.gpl2;
++    platforms   = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e072453f0c9d..2f52b9c53550 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15093,6 +15093,8 @@ with pkgs;
+ 
+   microscheme = callPackage ../development/compilers/microscheme { };
+ 
++  minimacy = callPackage ../development/compilers/minimacy { };
++
+   mint = callPackage ../development/compilers/mint { crystal = crystal_1_2; };
+ 
+   mitama-cpp-result = callPackage ../development/libraries/mitama-cpp-result { };
