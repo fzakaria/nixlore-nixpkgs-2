@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub2: apply security patches
-Date: Wed, 18 Jan 2023 10:56:49 +0000
-Message-ID: <208614.c1386862113@nixpkgs.nixlore.dev>
-In-Reply-To: <208614@nixpkgs.nixlore.dev>
-References: <208614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbde: 20220121 -> 20221031
+Date: Wed, 18 Jan 2023 13:31:21 +0000
+Message-ID: <209003.merged.1674048681@nixpkgs.nixlore.dev>
+In-Reply-To: <209003@nixpkgs.nixlore.dev>
+References: <209003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208614#issuecomment-1386862113
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, this caused a problem:
-https://github.com/NixOS/nixpkgs/pull/211372
+Merged into master as 028d747628035bd11d30db6648ff9417effc674b.
