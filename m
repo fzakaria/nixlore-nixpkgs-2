@@ -1,32 +1,15 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checksec: remove sanitize check
-Date: Wed, 18 Jan 2023 09:58:13 +0000
-Message-ID: <211367.patch.b63f698924fa@nixpkgs.nixlore.dev>
-In-Reply-To: <211367@nixpkgs.nixlore.dev>
-References: <211367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't clobber useArray and type in {prepend,append}ToVar
+Date: Wed, 18 Jan 2023 10:00:18 +0000
+Message-ID: <211323.c1386784693@nixpkgs.nixlore.dev>
+In-Reply-To: <211323@nixpkgs.nixlore.dev>
+References: <211323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211367/commits/b63f698924fa484941f8928b98c61127afdc386f
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211323#issuecomment-1386784693
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sanitize check breaks the PATH set up by our wrapper, thus breaking
-checksec.
----
- pkgs/os-specific/linux/checksec/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/checksec/default.nix b/pkgs/os-specific/linux/checksec/default.nix
-index 1bdd4cf5f677..b83449008245 100644
---- a/pkgs/os-specific/linux/checksec/default.nix
-+++ b/pkgs/os-specific/linux/checksec/default.nix
-@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
-       install checksec $out/bin
-       substituteInPlace $out/bin/checksec --replace /lib/libc.so.6 ${glibc.out}/lib/libc.so.6
-       substituteInPlace $out/bin/checksec --replace "/usr/bin/id -" "${coreutils}/bin/id -"
-+      sed -i -e '/# sanitize/I,+1 d' $out/bin/checksec
-       wrapProgram $out/bin/checksec \
-         --prefix PATH : ${path}
-     '';
+Tested by building with `nix-build -A tests.stdenv -A hello -A bundix -A vagrant`, which all built ok.
