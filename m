@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-notify: init at 0.2.0
-Date: Wed, 18 Jan 2023 15:21:20 +0000
-Message-ID: <207775.c1387245122@nixpkgs.nixlore.dev>
-In-Reply-To: <207775@nixpkgs.nixlore.dev>
-References: <207775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php80Extensions.blackfire: 1.78.1 -> 1.86.3
+Date: Wed, 18 Jan 2023 21:12:11 +0000
+Message-ID: <207765.merged.1674076331@nixpkgs.nixlore.dev>
+In-Reply-To: <207765@nixpkgs.nixlore.dev>
+References: <207765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207775#issuecomment-1387245122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207765
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1727
+Merged into master as aca9f8ded6a1effdf0e108bc8b63ffa9fd799ae1.
