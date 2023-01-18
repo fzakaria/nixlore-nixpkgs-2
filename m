@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbde: 20220121 -> 20221031
-Date: Wed, 18 Jan 2023 04:52:51 +0000
-Message-ID: <209003.c1386485585@nixpkgs.nixlore.dev>
-In-Reply-To: <209003@nixpkgs.nixlore.dev>
-References: <209003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmake2cmake: init at 1.0.2
+Date: Wed, 18 Jan 2023 05:13:16 +0000
+Message-ID: <208901.r1252840945@nixpkgs.nixlore.dev>
+In-Reply-To: <208901@nixpkgs.nixlore.dev>
+References: <208901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209003#issuecomment-1386485585
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208901#pullrequestreview-1252840945
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1721
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
