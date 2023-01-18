@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.447 -> 0.0.450
-Date: Wed, 18 Jan 2023 20:55:48 +0000
-Message-ID: <211449.patch.2a2c4bebe0e9@nixpkgs.nixlore.dev>
-In-Reply-To: <211449@nixpkgs.nixlore.dev>
-References: <211449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] home-assistant: 2023.1.4 -> 2023.1.5
+Date: Wed, 18 Jan 2023 21:01:20 +0000
+Message-ID: <211210.rc1080551629@nixpkgs.nixlore.dev>
+In-Reply-To: <211210.rc1073993451@nixpkgs.nixlore.dev>
+References: <211210@nixpkgs.nixlore.dev> <211210.rc1073993451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211449/commits/2a2c4bebe0e9b383334027c9dad1397cb00fc4c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211210#discussion_r1080551629
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
+> @@ -15,18 +19,38 @@
+> [...]
+> -    hash = "sha256-rWrbHHcJMahaUV8+YuKkZUhdboNFUK9btjvdg74lCxc=";
+> +    leaveDotGit = true;
+> +    hash = "sha256-Ya9gLQXTOtGTY3+AyF7Ls01a3r7R9SESq2qDRFjrd5M=";
+>    };
+>  
+> +  nativeBuildInputs = [
+> +    cython
+> +    gitMinimal
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 65098f631a54..c97bfd090987 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.447";
-+  version = "0.0.450";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "sha256-JJk3lNNRzIrU/z45ePUin10gEW5KLvcPRy+NzcMHYRs=";
-+    sha256 = "sha256-UfqjrWzpi1axud4MkrJxIwq1vzqHZ0qAvI1kNh/tywY=";
-   };
- 
--  vendorHash = "sha256-xmad9HdcWr4BiMMfdO6Ua1nqpFCsFoLvtDfcKiRZYVM=";
-+  vendorHash = "sha256-ljyaF6Yz3bz5vjwZfDgYBb3o2l90YnV5DgolaDH3B9o=";
- 
-   subPackages = [ "." ];
- 
+Due to https://github.com/dask/fastparquet/blob/main/setup.py#L47
