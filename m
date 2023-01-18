@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: add darwin support
-Date: Wed, 18 Jan 2023 04:52:51 +0000
-Message-ID: <209224.c1386485593@nixpkgs.nixlore.dev>
-In-Reply-To: <209224@nixpkgs.nixlore.dev>
-References: <209224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.49.0 -> 3.51.0
+Date: Wed, 18 Jan 2023 08:33:18 +0000
+Message-ID: <209477.c1386671949@nixpkgs.nixlore.dev>
+In-Reply-To: <209477@nixpkgs.nixlore.dev>
+References: <209477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209224#issuecomment-1386485593
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209477#issuecomment-1386671949
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1721
+Superseded by #211351
