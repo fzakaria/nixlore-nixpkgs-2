@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ydotool: init module
-Date: Wed, 18 Jan 2023 22:07:34 +0000
-Message-ID: <107210.rc1080609924@nixpkgs.nixlore.dev>
-In-Reply-To: <107210.patch.45e0256b06e6@nixpkgs.nixlore.dev>
-References: <107210@nixpkgs.nixlore.dev> <107210.patch.45e0256b06e6@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 22:25:33 +0000
+Message-ID: <107210.rc1080624650@nixpkgs.nixlore.dev>
+In-Reply-To: <107210.rc1080609924@nixpkgs.nixlore.dev>
+References: <107210@nixpkgs.nixlore.dev> <107210.rc1080609924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#discussion_r1080609924
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107210#discussion_r1080624650
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.systemPackages = [ pkgs.ydotool ];
 
-Isn't systemPackages available in the systemd unit?
+No. Our `systemd` units specify `PATH`.
