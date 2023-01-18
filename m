@@ -1,39 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.trove-classifiers: 2022.12.22 -> 2023.1.12
-Date: Wed, 18 Jan 2023 23:14:52 +0000
-Message-ID: <211473.patch.1ac1ac2a80c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.trove-classifiers: add changelog to meta
+Date: Wed, 18 Jan 2023 23:14:53 +0000
+Message-ID: <211473.patch.5f1c4f33a8c4@nixpkgs.nixlore.dev>
 In-Reply-To: <211473@nixpkgs.nixlore.dev>
 References: <211473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211473/commits/1ac1ac2a80c026f123b3b08dd12b4d15f0c5302c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211473/commits/5f1c4f33a8c42a1b5b5fb72e5a21c14fae2feb8d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/trove-classifiers/releases/tag/2023.1.12
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/trove-classifiers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/trove-classifiers/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/trove-classifiers/default.nix b/pkgs/development/python-modules/trove-classifiers/default.nix
-index c8e99f7971ec..7a266ca7259b 100644
+index 7a266ca7259b..c8dbe1ffe51e 100644
 --- a/pkgs/development/python-modules/trove-classifiers/default.nix
 +++ b/pkgs/development/python-modules/trove-classifiers/default.nix
-@@ -7,13 +7,13 @@
+@@ -3,14 +3,16 @@
+ , fetchPypi
+ , calver
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "trove-classifiers";
--  version = "2022.12.22";
-+  version = "2023.1.12";
- 
+   version = "2023.1.12";
+-
    format = "setuptools";
  
++  disabled = pythonOlder "3.7";
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-/g/j8IWYcWGu4qWoU8fMfN9kUVxZZdV62Wj92Mw7A2I=";
-+    hash = "sha256-66Rg2DJg/PNkjXyKy/IgQ0T9eF+JD7rstoZKf7nwaS4=";
+     hash = "sha256-66Rg2DJg/PNkjXyKy/IgQ0T9eF+JD7rstoZKf7nwaS4=";
+@@ -29,6 +31,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Canonical source for classifiers on PyPI";
+     homepage = "https://github.com/pypa/trove-classifiers";
++    changelog = "https://github.com/pypa/trove-classifiers/releases/tag/${version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ dotlambda ];
    };
- 
-   nativeBuildInputs = [
