@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "dantefromhell" <dantefromhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add ProxySettings for Nginx Reverse Proxy
-Date: Wed, 18 Jan 2023 21:20:11 +0000
-Message-ID: <211247.closed.1674076811@nixpkgs.nixlore.dev>
-In-Reply-To: <211247@nixpkgs.nixlore.dev>
-References: <211247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio-experimental: 1.1.74 -> 1.1.76
+Date: Wed, 18 Jan 2023 21:24:46 +0000
+Message-ID: <211452.c1396106926@nixpkgs.nixlore.dev>
+In-Reply-To: <211452@nixpkgs.nixlore.dev>
+References: <211452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211247
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211452#issuecomment-1396106926
+X-GitHub-Login: dantefromhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Played a savegame created with version 1.1.74 for some minutes successfully.
