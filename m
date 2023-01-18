@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] Revert "nixosTests.installer: bump memorySize"
-Date: Wed, 18 Jan 2023 14:08:53 +0000
-Message-ID: <211395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixosTests.installer: bump memorySize"
+Date: Wed, 18 Jan 2023 14:08:54 +0000
+Message-ID: <211395.patch.4d9e91346f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <211395@nixpkgs.nixlore.dev>
+References: <211395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211395/commits/4d9e91346f6e4487dd5533e2d3bf589ee8d061d6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #211372.
+This reverts commit 309ed272be60962e4465ae7b8cd2bb5cb1bc4bee.
+The bump caused nixosTests.installer.luksroot hang, e.g. see
+https://hydra.nixos.org/build/205951019
+(I don't know why.)
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+The OOM issues were avoided by 6dccdc45851 (newer but merged earlier)
 
+(cherry picked from commit 2b988c76fd3b6f1f1117b419a83589fb7cea14bf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211395
-base-commit: 0f6682a356a9c2414a9e39da37d1fb998a346ee3
+ nixos/tests/installer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index b80b7e3081fe..9b3c8a762991 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -291,7 +291,7 @@ let
+           # builds stuff in the VM, needs more juice
+           virtualisation.diskSize = 8 * 1024;
+           virtualisation.cores = 8;
+-          virtualisation.memorySize = 2047;
++          virtualisation.memorySize = 1536;
+ 
+           boot.initrd.systemd.enable = systemdStage1;
+ 
