@@ -1,21 +1,36 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
-Date: Wed, 18 Jan 2023 00:41:24 +0000
-Message-ID: <195606.c1386294308@nixpkgs.nixlore.dev>
+Date: Wed, 18 Jan 2023 22:19:35 +0000
+Message-ID: <195606.c1396168798@nixpkgs.nixlore.dev>
 In-Reply-To: <195606@nixpkgs.nixlore.dev>
 References: <195606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#issuecomment-1386294308
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#issuecomment-1396168798
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How did you manage?
+x86 darwin: Crystal itself looks like it's out of the woods! Nice!
 
-Quite the rabbit hole - I was trying to find more info on `was built for newer macOS version (10.12) than being linked (10.11)` on this repo, searching `10.12` brought me to this issue: https://github.com/NixOS/nixpkgs/issues/101229 and after reading the comments and linked PRs I saw that zig and go used it so I gave it try (didn't expect it to fix the x86_64 darwin issue)!
+Result of `nixpkgs-review pr 195606` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> I think is not critical and it would be great if we have a non-broken crystal in nixpkgs
+  5 packages failed to build:
 
-Awesome! I'll run a review to see if anything is broken on 1.7.1 and then try to move this forward!
+- ameba
+- crystal2nix
+- mint
+- oq
+- thicket
+
+  8 packages built:
+
+- crystal (crystal_1_7)
+- crystal_1_2
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- scry
+- shards (shards_0_17)
