@@ -1,24 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openai: 0.25.0 -> 0.26.1
-Date: Wed, 18 Jan 2023 20:56:45 +0000
-Message-ID: <209934.c1396076591@nixpkgs.nixlore.dev>
-In-Reply-To: <209934@nixpkgs.nixlore.dev>
-References: <209934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Wed, 18 Jan 2023 22:47:23 +0000
+Message-ID: <209870.c1396196425@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209934#issuecomment-1396076591
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1396196425
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 209934` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Latest push fixes `crosvm`.  ~Firefox is still building; if it finishes then~ I ~will~ have rebuilt my entire system atop this PR and ~can start~ am running it.
 
-  1 package failed to build:
-
-- openai-full
-
-  2 packages built:
-
-- openai (python310Packages.openai)
-- python311Packages.openai
+Edit 2023-Jan-19: rebuilt and rebooted :rocket: on `x86_64` and `powerpc64le` at 409783de53c6f27a572510b7ab37a708c533d44d.  Arm will take a few more days as usual.
