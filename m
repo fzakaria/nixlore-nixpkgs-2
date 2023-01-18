@@ -1,21 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vitables: init at 3.0.2
-Date: Wed, 18 Jan 2023 09:20:35 +0000
-Message-ID: <207972.r1253101527@nixpkgs.nixlore.dev>
-In-Reply-To: <207972@nixpkgs.nixlore.dev>
-References: <207972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.12 -> 2.17
+Date: Wed, 18 Jan 2023 11:10:01 +0000
+Message-ID: <207600.closed.1674040201@nixpkgs.nixlore.dev>
+In-Reply-To: <207600@nixpkgs.nixlore.dev>
+References: <207600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207972#pullrequestreview-1253101527
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207600
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hello, thanks for contributing ! Could you split your PR into 2 commits:
-- maintainers: add williamvds
-- vitables: init at 3.0.2
-
-Conflicts also have to be fixed (rebase on master) before merging.
+Closed without merging.
