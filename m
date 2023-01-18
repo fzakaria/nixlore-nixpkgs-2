@@ -1,19 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 4.6.1 -> 4.6.2
-Date: Wed, 18 Jan 2023 09:42:12 +0000
-Message-ID: <211318.c1386760950@nixpkgs.nixlore.dev>
-In-Reply-To: <211318@nixpkgs.nixlore.dev>
-References: <211318@nixpkgs.nixlore.dev>
+Subject: Re: Lower than expected battery life on NixOS
+Date: Wed, 18 Jan 2023 09:43:26 +0000
+Message-ID: <211345.c1386762555@nixpkgs.nixlore.dev>
+In-Reply-To: <211345@nixpkgs.nixlore.dev>
+References: <211345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211318#issuecomment-1386760950
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211345#issuecomment-1386762555
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fastly
+I believe I can more or less confirm this on my device. A device - albeit old - that could get around 4-5 hours of battery life on my previous choice of distro, now lives a bit longer than 2 hours on battery despite every optimization I've implemented.
