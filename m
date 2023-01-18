@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] gitlab: 15.7.3 -> 15.7.5
-Date: Wed, 18 Jan 2023 16:12:13 +0000
-Message-ID: <211403.merged.1674058333@nixpkgs.nixlore.dev>
-In-Reply-To: <211403@nixpkgs.nixlore.dev>
-References: <211403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: fix mail notifications
+Date: Wed, 18 Jan 2023 16:14:18 +0000
+Message-ID: <211417.c1387329959@nixpkgs.nixlore.dev>
+In-Reply-To: <211417@nixpkgs.nixlore.dev>
+References: <211417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211403
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211417#issuecomment-1387329959
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as fdb662147d5a142156a870705ece800bf1e376f4.
+Result of `nixpkgs-review pr 211417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- outline
