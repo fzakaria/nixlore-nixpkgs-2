@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskflow: 3.4.0 -> 3.5.0
-Date: Thu, 19 Jan 2023 19:43:57 +0000
-Message-ID: <211529.closed.1674157437@nixpkgs.nixlore.dev>
-In-Reply-To: <211529@nixpkgs.nixlore.dev>
-References: <211529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsbkb: init at 1.1
+Date: Thu, 19 Jan 2023 20:44:27 +0000
+Message-ID: <211487.r1262594649@nixpkgs.nixlore.dev>
+In-Reply-To: <211487@nixpkgs.nixlore.dev>
+References: <211487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211529
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211487#pullrequestreview-1262594649
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
