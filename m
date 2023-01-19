@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ligo: 0.58.0 -> 0.59.0
-Date: Thu, 19 Jan 2023 15:47:41 +0000
-Message-ID: <209143.merged.1674143261@nixpkgs.nixlore.dev>
-In-Reply-To: <209143@nixpkgs.nixlore.dev>
-References: <209143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemacs: fix cross-compilation
+Date: Thu, 19 Jan 2023 15:56:57 +0000
+Message-ID: <209417.c1397205247@nixpkgs.nixlore.dev>
+In-Reply-To: <209417@nixpkgs.nixlore.dev>
+References: <209417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209143
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209417#issuecomment-1397205247
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d74eee696f822c34b29fb3e34baf52d875726a68.
+> > Build on darwin seems broken, is it related?
+> 
+> I'm afraid I do not have access to any darwin machines.
+
+you can request access to https://github.com/winterqt/darwin-build-box if you want
