@@ -1,121 +1,45 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "ManoftheSea" <ManoftheSea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noto-fonts: switch to variable fonts and remove noto-font-extra
-Date: Thu, 19 Jan 2023 23:11:09 +0000
-Message-ID: <211672.patch.c347bd62a16b@nixpkgs.nixlore.dev>
-In-Reply-To: <211672@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Espressobin firmware
+Date: Thu, 19 Jan 2023 23:13:57 +0000
+Message-ID: <211673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672/commits/c347bd62a16ba88322be96cf733f7c49d7988afc
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211673
+X-GitHub-Login: ManoftheSea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/noto-fonts/default.nix | 34 +++++++++++++++-----------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  3 +--
- 3 files changed, 22 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
-index abd6ad0b2c31..822bde41abe3 100644
---- a/pkgs/data/fonts/noto-fonts/default.nix
-+++ b/pkgs/data/fonts/noto-fonts/default.nix
-@@ -29,7 +29,6 @@ in
- rec {
-   mkNoto =
-     { pname
--    , weights
-     , variants ? [ ]
-     , longDescription ? notoLongDescription
-     }:
-@@ -47,17 +46,31 @@ rec {
-       _variants = map (variant: builtins.replaceStrings [ " " ] [ "" ] variant) variants;
- 
-       installPhase = ''
--        # We copy in reverse preference order -- unhinted first, then
--        # hinted -- to get the "best" version of each font while
-+        # We check availability in order of variable -> otf -> ttf
-+        # unhinted -- the hinted versions use autohint
-         # maintaining maximum coverage.
-         #
--        # TODO: install OpenType, variable versions?
--        local out_ttf=$out/share/fonts/truetype/noto
-+        # We have a mix of otf and ttf fonts
-+        local out_font=$out/share/fonts/noto
-       '' + (if _variants == [ ] then ''
--        install -m444 -Dt $out_ttf fonts/*/hinted/ttf/*-${weights}.ttf
-+        for folder in $(ls -d fonts/*/); do
-+          if [[ -d "$folder"unhinted/variable-ttf ]]; then
-+            install -m444 -Dt $out_font "$folder"unhinted/variable-ttf/*.ttf
-+          elif [[ -d "$folder"unhinted/otf ]]; then
-+            install -m444 -Dt $out_font "$folder"unhinted/otf/*.otf
-+          else
-+            install -m444 -Dt $out_font "$folder"unhinted/ttf/*.ttf
-+          fi
-+        done
-       '' else ''
-         for variant in $_variants; do
--          install -m444 -Dt $out_ttf fonts/$variant/hinted/ttf/*-${weights}.ttf
-+          if [[ -d fonts/"$variant"/unhinted/variable-ttf ]]; then
-+            install -m444 -Dt $out_font fonts/"$variant"/unhinted/variable-ttf/*.ttf
-+          elif [[ -d fonts/"$variant"/unhinted/otf ]]; then
-+            install -m444 -Dt $out_font fonts/"$variant"/unhinted/otf/*.otf
-+          else
-+            install -m444 -Dt $out_font fonts/"$variant"/unhinted/ttf/*.ttf
-+          fi
-         done
-       '');
- 
-@@ -112,12 +125,10 @@ rec {
- 
-   noto-fonts = mkNoto {
-     pname = "noto-fonts";
--    weights = "{Regular,Bold,Light,Italic,BoldItalic,LightItalic}";
-   };
- 
-   noto-fonts-lgc-plus = mkNoto {
-     pname = "noto-fonts-lgc-plus";
--    weights = "{Regular,Bold,Light,Italic,BoldItalic,LightItalic}";
-     variants = [
-       "Noto Sans"
-       "Noto Serif"
-@@ -135,11 +146,6 @@ rec {
-     '';
-   };
- 
--  noto-fonts-extra = mkNoto {
--    pname = "noto-fonts-extra";
--    weights = "{Black,Condensed,Extra,Medium,Semi,Thin}*";
--  };
--
-   noto-fonts-cjk-sans = mkNotoCJK {
-     typeface = "Sans";
-     version = "2.004";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5004a976bd39..a001ff6c0f1b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1114,6 +1114,7 @@ mapAliases ({
-   nomad_1_1 = throw "nomad_1_1 has been removed because it's outdated. Use a a newer version instead"; # Added 2022-05-22
-   nordic-polar = throw "nordic-polar was removed on 2021-05-27, now integrated in nordic"; # Added 2021-05-27
-   noto-fonts-cjk = noto-fonts-cjk-sans; # Added 2021-12-16
-+  noto-fonts-extra = noto-fonts; # Added 2023-04-08
-   nottetris2 = throw "nottetris2 was removed because it is unmaintained by upstream and broken"; # Added 2022-01-15
-   now-cli = throw "now-cli has been replaced with nodePackages.vercel"; # Added 2021-08-05
-   ntdb = throw "ntdb has been removed: abandoned by upstream"; # Added 2022-04-21
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9b205ef0918..ac4e1e2074a0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28168,8 +28168,7 @@ with pkgs;
-     noto-fonts-cjk-sans
-     noto-fonts-cjk-serif
-     noto-fonts-emoji
--    noto-fonts-emoji-blob-bin
--    noto-fonts-extra;
-+    noto-fonts-emoji-blob-bin;
- 
-   nuclear = callPackage ../applications/audio/nuclear { };
- 
+Update uboot package to build for the Espressobin SBC
+
+Add mox-boot-builder package to build a trusted environment program for Marvell a3k SOCs
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Platform firmware for this Marvell SOC seems to build backward from the Rockchip method.  Here, u-boot is built without referencing arm-trusted-firmware, and then armTrustedFirmwareA3700 would bring u-boot.bin, wtmi_app.bin, and a few other files that I haven't understood how to bring into Nix.  U-boot is bumped to 2023.01 because there are specific fixes for espressobin that aren't in earlier versions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211673
+base-commit: e148951a07ec6be75114d8c52d76e223c51f68ca
