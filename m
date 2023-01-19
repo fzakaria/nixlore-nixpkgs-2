@@ -1,15 +1,17 @@
-From: "nat-418" <nat-418@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nagelfar: init at 1.3.3
-Date: Wed, 18 Jan 2023 10:08:37 +0000
-Message-ID: <199106.c1386797303@nixpkgs.nixlore.dev>
-In-Reply-To: <199106@nixpkgs.nixlore.dev>
-References: <199106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brook: 20221010 -> 20230101
+Date: Thu, 19 Jan 2023 15:30:13 +0000
+Message-ID: <199433.r1262038541@nixpkgs.nixlore.dev>
+In-Reply-To: <199433@nixpkgs.nixlore.dev>
+References: <199433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199106#issuecomment-1386797303
-X-GitHub-Login: nat-418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199433#pullrequestreview-1262038541
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both for your help with my first Nix package contribution.
+Approved.
+
+Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
