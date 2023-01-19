@@ -1,28 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: fix cross-compilation on darwin
-Date: Thu, 19 Jan 2023 15:30:03 +0000
-Message-ID: <211515.rc1081438857@nixpkgs.nixlore.dev>
-In-Reply-To: <211515.patch.7584d9fbf87e@nixpkgs.nixlore.dev>
-References: <211515@nixpkgs.nixlore.dev> <211515.patch.7584d9fbf87e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages: use libcxxrt on FreeBSD
+Date: Thu, 19 Jan 2023 15:34:30 +0000
+Message-ID: <211230.rc1081446328@nixpkgs.nixlore.dev>
+In-Reply-To: <211230.patch.1d20fb63f225@nixpkgs.nixlore.dev>
+References: <211230@nixpkgs.nixlore.dev> <211230.patch.1d20fb63f225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211515#discussion_r1081438857
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211230#discussion_r1081446328
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-> @@ -77,11 +77,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -  '' + lib.optionalString stdenv.isDarwin ''
-> -    install_name_tool -change @rpath/libzstd.1.dylib $out/lib/libzstd.1.dylib $bin/bin/pzstd
-> -  '';
-> +  '' + lib.optionalString buildContrib (
-> +    ''
-> +      cp contrib/pzstd/pzstd $bin/bin/pzstd
-> +    '' + lib.optionalString stdenv.isDarwin ''
-> +      install_name_tool -change @rpath/libzstd.1.dylib $out/lib/libzstd.1.dylib $bin/bin/pzstd
+> diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+> @@ -125,7 +125,7 @@ let
+>        cc = tools.clang-unwrapped;
+>        libcxx = targetLlvmLibraries.libcxx;
+>        extraPackages = [
+> -        targetLlvmLibraries.libcxxabi
+> +        libcxx.cxxabiLib
 
-the cross compatible way to call this is `${stdenv.cc.bintools.targetPrefix}install_name_tool` according to grep (on aarch64-darwin cross at least)
-`nix build ".#pkgsCross.aarch64-darwin.buildPackages.binutils"` contains the tool, maybe you can check if the x86_64-darwin binutils packages contain it
+I think you want
+```suggestion
+        targetLlvmLibraries.libcxx.cxxabiLib
+```
+?
