@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-22.11]_gnome.nautilus:_43.1_?= =?utf-8?q?=E2=86=92_43.2?=
-Date: Thu, 19 Jan 2023 23:44:02 +0000
-Message-ID: <211581.merged.1674171842@nixpkgs.nixlore.dev>
-In-Reply-To: <211581@nixpkgs.nixlore.dev>
-References: <211581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] rsbkb: init at 1.1
+Date: Thu, 19 Jan 2023 23:45:23 +0000
+Message-ID: <211647.merged.1674171923@nixpkgs.nixlore.dev>
+In-Reply-To: <211647@nixpkgs.nixlore.dev>
+References: <211647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211647
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as dddc26c559a3eb9160ddc79958ad46f7281b8be9.
+Merged into release-22.11 as 66a200bb60af31c63b0b1f087d9df4eda31f5f09.
