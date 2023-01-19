@@ -1,45 +1,71 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fastparquet: 0.8.1 -> 2022.12.0 and python3Packages.dask: 2022.10.2 -> 2023.1.0
-Date: Thu, 19 Jan 2023 15:45:54 +0000
-Message-ID: <211599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fastparquet: 0.8.1 -> 2022.12.0
+Date: Thu, 19 Jan 2023 15:45:55 +0000
+Message-ID: <211599.patch.a821abf92424@nixpkgs.nixlore.dev>
+In-Reply-To: <211599@nixpkgs.nixlore.dev>
+References: <211599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211599/commits/a821abf92424822eee900c80c535f3e0ea5693ea
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates:
-python3Packages.fastparquet: 0.8.1 -> 2022.12.0
-python3Packages.dask: 2022.10.2 -> 2023.1.0
-
-Because fastparquet was not building and old dask was not building with the new fastparquet.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211599
-base-commit: 4d57664dbd9d51e3afab2c7a9c8effab3f182752
+ .../python-modules/fastparquet/default.nix        | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
+index e11aac39f7e6..01523a1c98ec 100644
+--- a/pkgs/development/python-modules/fastparquet/default.nix
++++ b/pkgs/development/python-modules/fastparquet/default.nix
+@@ -2,12 +2,15 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , python
++, cython
+ , numba
+ , numpy
+ , pandas
+ , cramjam
+ , fsspec
++, git
+ , thrift
++, setuptools-scm
+ , python-lzo
+ , pytestCheckHook
+ , pythonOlder
+@@ -15,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fastparquet";
+-  version = "0.8.1";
++  version = "2022.12.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -24,7 +27,7 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-rWrbHHcJMahaUV8+YuKkZUhdboNFUK9btjvdg74lCxc=";
++    hash = "sha256-/DSe2vZwrHHTuAXWJh9M1wCes5c4/QAVUnJVEI4Evyw=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -36,6 +39,14 @@ buildPythonPackage rec {
+     thrift
+   ];
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION="${version}";
++
++  nativeBuildInputs = [
++    git
++    cython
++    setuptools-scm
++  ];
++
+   passthru.optional-dependencies = {
+     lzo = [
+       python-lzo
