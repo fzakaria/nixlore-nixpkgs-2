@@ -1,23 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/make-options-doc: render with markdown-it-py
-Date: Thu, 19 Jan 2023 21:55:22 +0000
-Message-ID: <211598.rc1081911268@nixpkgs.nixlore.dev>
-In-Reply-To: <211598.rc1081897098@nixpkgs.nixlore.dev>
-References: <211598@nixpkgs.nixlore.dev> <211598.rc1081897098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] github-runner: 2.300.2 -> 2.301.1
+Date: Thu, 19 Jan 2023 22:00:35 +0000
+Message-ID: <211655.merged.1674165635@nixpkgs.nixlore.dev>
+In-Reply-To: <211655@nixpkgs.nixlore.dev>
+References: <211655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211598#discussion_r1081911268
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211655
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
-> @@ -104,7 +104,7 @@ def admonition(self, text, kind):
->          if kind not in admonitions:
->              raise NotImplementedError(f"admonition {kind} not supported yet")
->          tag = admonitions[kind]
-> -        return f"<{tag}><para>{text.rstrip()}</para></{tag}>"
-> +        return f"<para><{tag}>{text.rstrip()}</{tag}></para>"
-
-mostly to keep diffs small for those who want to inspect the xml diffs to verify conversions, but to an extent also to shut up the schema checks. we've run into so many problems where schema checks failed with just plain incorrect error messages, and sometimes adding extra paras helped. (the cause may have since been fixed, but we'd rather not touch this part again except to remove docbook entirely)
+Merged into release-22.11 as 6248133ddeb5b254fcc989281d1aeffb47be9e48.
