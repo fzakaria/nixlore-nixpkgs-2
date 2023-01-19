@@ -1,41 +1,50 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_gmic:_3.1.6_=E2=86=92_3.2.0?=
-Date: Thu, 19 Jan 2023 16:11:25 +0000
-Message-ID: <211600@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_gmic:_3.1.6_=E2=86=92_3.2.0?=
+Date: Thu, 19 Jan 2023 16:11:26 +0000
+Message-ID: <211600.patch.2dd0b25e1649@nixpkgs.nixlore.dev>
+In-Reply-To: <211600@nixpkgs.nixlore.dev>
+References: <211600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211600/commits/2dd0b25e164946e597c1f8a1309d73f1bff03f53
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Unbreaks on trunk/main branch: https://hydra.nixos.org/eval/1789458?filter=gmic&compare=1789440&full=
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211600
-base-commit: 486c53183dc25dd62601af90d6af3aa44151bad2
+ pkgs/tools/graphics/gmic/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
+index 8f66d054cde6..6e811e1aa3df 100644
+--- a/pkgs/tools/graphics/gmic/default.nix
++++ b/pkgs/tools/graphics/gmic/default.nix
+@@ -25,15 +25,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gmic";
+-  version = "3.1.6";
++  version = "3.2.0";
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+ 
+   src = fetchFromGitHub {
+     owner = "dtschump";
+     repo = "gmic";
+-    rev = "326ea9b7dc320b3624fe660d7b7d81669ca12e6d";
+-    sha256 = "RRCzYMN/IXViiUNnacJV3DNpku3hIHQkHbIrtixExT0=";
++    rev = "v.${version}";
++    hash = "sha256-lrIlzxXWqv046G5uRkBQnjvysaIcv+iDKxjuUEJWqcs=";
+   };
+ 
+   # TODO: build this from source
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+   gmic_stdlib = fetchurl {
+     name = "gmic_stdlib.h";
+     url = "http://gmic.eu/gmic_stdlib${lib.replaceStrings ["."] [""] version}.h";
+-    sha256 = "adObp8s+2TWaS+X/bQSphWRK6o85h+DGwlIDol6XN/4=";
++    hash = "sha256-kWHzA1Dk7F4IROq/gk+RJllry3BABMbssJxhkQ6Cp2M=";
+   };
+ 
+   nativeBuildInputs = [
