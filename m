@@ -1,72 +1,69 @@
 From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] ps-printer-app: init at unstable-2022-12-08
-Date: Thu, 19 Jan 2023 17:17:50 +0000
-Message-ID: <211615.patch.06e4198d996e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] braille-printer-app: init at unstable-2022-11-25
+Date: Thu, 19 Jan 2023 17:17:51 +0000
+Message-ID: <211615.patch.8af064dbfad2@nixpkgs.nixlore.dev>
 In-Reply-To: <211615@nixpkgs.nixlore.dev>
 References: <211615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615/commits/06e4198d996e8120ddea0ce67ae3656f09bcf75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615/commits/8af064dbfad2426f137bd10e1adb6a5e634f2207
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../printing/ps-printer-app/default.nix       | 49 +++++++++++++++++++
+ .../printing/braille-printer-app/default.nix  | 46 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/applications/printing/ps-printer-app/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/applications/printing/braille-printer-app/default.nix
 
-diff --git a/pkgs/applications/printing/ps-printer-app/default.nix b/pkgs/applications/printing/ps-printer-app/default.nix
+diff --git a/pkgs/applications/printing/braille-printer-app/default.nix b/pkgs/applications/printing/braille-printer-app/default.nix
 new file mode 100644
-index 000000000000..5277d84c9017
+index 000000000000..cc02e246b04b
 --- /dev/null
-+++ b/pkgs/applications/printing/ps-printer-app/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/applications/printing/braille-printer-app/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, callPackage
-+, cups
-+, libcupsfilters
-+, libppd
-+, pappl-retrofit
++, autoreconfHook
 +, pkg-config
-+, pappl
-+, systemd
++, cups
++, liblouis
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "ps-printer-app";
-+  version = "unstable-2022-12-08";
++  pname = "braille-printer-app";
++  version = "unstable-2022-11-25";
 +
 +  src = fetchFromGitHub {
 +    owner = "OpenPrinting";
-+    repo = "ps-printer-app";
-+    rev = "4a54b0fca81209820a2e6cd9de21d36d9af5b8d9";
-+    hash = "sha256-WYie9oXWWJJnV2hgG5+76iWYOfDnIRjYE6uYdRQMGYg=";
++    repo = pname;
++    rev = "9304787c0797c5d99a5a0d17493c9c2b21865bc8";
++    hash = "sha256-kq1zIqp26I5/4De5PxvDEulhlzn5mQ2HnDNzO6H4Dac=";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
 +  buildInputs = [
 +    cups
-+    pappl
-+    pappl-retrofit
-+    libppd
-+    libcupsfilters
-+    systemd
++    liblouis
 +  ];
 +
-+  installFlags = [
-+    "prefix=${placeholder "out"}"
-+    "localstatedir=state"
-+    "unitdir=${placeholder "out"}/lib/systemd/system"
++  postConfigure = ''
++    # Patch shebangs of generated build scripts
++    patchShebangs filter
++  '';
++
++  makeFlags = [
++    "CUPS_SERVERBIN=$(out)/lib/cups"
++    "CUPS_DATADIR=$(out)/share/cups"
++    "CUPS_SERVERROOT=$(out)/etc/cups"
 +  ];
 +
 +  meta = with lib; {
-+    description = "PostScript Printer Application";
-+    homepage = "https://github.com/OpenPrinting/ps-printer-app";
++    description = "OpenPrinting Braille Printer Application";
++    homepage = "https://github.com/OpenPrinting/braille-printer-app";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ tmarkus ];
 +    platforms = platforms.unix;
@@ -74,15 +71,15 @@ index 000000000000..5277d84c9017
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c7c3073f983..5fc572a2f765 100644
+index 5fc572a2f765..d78ee756efd3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30224,6 +30224,8 @@ with pkgs;
+@@ -28497,6 +28497,8 @@ with pkgs;
  
-   popura = callPackage ../tools/networking/popura {};
+   bottles-unwrapped = callPackage ../applications/misc/bottles { };
  
-+  ps-printer-app = callPackage ../applications/printing/ps-printer-app { };
++  braille-printer-app = callPackage ../applications/printing/braille-printer-app { };
 +
-   pureref = callPackage ../applications/graphics/pureref { };
+   brave = callPackage ../applications/networking/browsers/brave { };
  
-   shepherd = nodePackages."@nerdwallet/shepherd";
+   break-time = callPackage ../applications/misc/break-time {
