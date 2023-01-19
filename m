@@ -1,17 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/make-options-doc: use dummy store for XML conversion
-Date: Thu, 19 Jan 2023 21:24:56 +0000
-Message-ID: <211648.c1397628506@nixpkgs.nixlore.dev>
-In-Reply-To: <211648@nixpkgs.nixlore.dev>
-References: <211648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flask-babel: 2.0.0 -> 3.0.0
+Date: Thu, 19 Jan 2023 21:25:33 +0000
+Message-ID: <211654.c1397629513@nixpkgs.nixlore.dev>
+In-Reply-To: <211654@nixpkgs.nixlore.dev>
+References: <211654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211648#issuecomment-1397628506
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211654#issuecomment-1397629513
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> removing optionsXML is probably going to cause some disruption
+> Please make sure to convert any use of `flaskbabel` in Nixpkgs.
 
-Well, not for home-manager since it's using NMD which has its own optionsXML. (Hence the need for this duplicate PR)
+Ah yeah, thanks for the reminder.
