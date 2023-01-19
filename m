@@ -1,16 +1,17 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse.plugins.discourse-reactions: Init
-Date: Thu, 19 Jan 2023 17:18:00 +0000
-Message-ID: <210837.c1397333491@nixpkgs.nixlore.dev>
-In-Reply-To: <210837@nixpkgs.nixlore.dev>
-References: <210837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boot.initrd.secrets fixes
+Date: Thu, 19 Jan 2023 17:18:05 +0000
+Message-ID: <210812.c1397333579@nixpkgs.nixlore.dev>
+In-Reply-To: <210812@nixpkgs.nixlore.dev>
+References: <210812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210837#issuecomment-1397333491
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210812#issuecomment-1397333579
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talyz thank you for the feedback. Of course, I think I missed it accidentally.
-The branch is updated accordingly.
+> It's unclear to me why we need to re-invoke append-initrd-secrets for old generations though.
+
+Fair point, in this way it's neither fully stateless nor stateful.
