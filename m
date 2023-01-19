@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.2 -> 22.3.3
-Date: Thu, 19 Jan 2023 16:02:57 +0000
-Message-ID: <210842.merged.1674144177@nixpkgs.nixlore.dev>
-In-Reply-To: <210842@nixpkgs.nixlore.dev>
-References: <210842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/chrony: disable PrivateDevices setting
+Date: Thu, 19 Jan 2023 16:39:29 +0000
+Message-ID: <210959.rc1081536093@nixpkgs.nixlore.dev>
+In-Reply-To: <210959.rc1081457197@nixpkgs.nixlore.dev>
+References: <210959@nixpkgs.nixlore.dev> <210959.rc1081457197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210842
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210959#discussion_r1081536093
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89861f1ceb223006157153198d2a70ca74bb3a00.
+> diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+> @@ -203,7 +203,7 @@ in
+>            PrivateMounts = true;
+>            # System Call Filtering
+>            SystemCallArchitectures = "native";
+> -          SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "@clock" "@setuid" "capset" "chown" ];
+> +          SystemCallFilter = [ "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources" "@clock" "@setuid" "capset" "chown" ] ++ lib.optional pkgs.stdenv.hostPlatform.isAarch64 "fchownat";
+
+Everything that could be grouped together was done in the previous PR.
