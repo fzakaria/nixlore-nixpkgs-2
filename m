@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
-Date: Thu, 19 Jan 2023 15:50:03 +0000
-Message-ID: <208594.rc1081468239@nixpkgs.nixlore.dev>
-In-Reply-To: <208594.patch.1f726eee0062@nixpkgs.nixlore.dev>
-References: <208594@nixpkgs.nixlore.dev> <208594.patch.1f726eee0062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsmartcontrol: 1.1.3 -> 1.1.4
+Date: Thu, 19 Jan 2023 15:58:17 +0000
+Message-ID: <208739.rc1081479519@nixpkgs.nixlore.dev>
+In-Reply-To: <208739.rc1071298804@nixpkgs.nixlore.dev>
+References: <208739@nixpkgs.nixlore.dev> <208739.rc1071298804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#discussion_r1081468239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208739#discussion_r1081479519
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-> @@ -106,6 +106,12 @@ buildPythonPackage rec {
+> diff --git a/pkgs/tools/misc/gsmartcontrol/default.nix b/pkgs/tools/misc/gsmartcontrol/default.nix
+> @@ -1,18 +1,22 @@
 > [...]
->      # test anything substantial
->      "test_ext_imgconverter"
-> +
-> +    # fails with pygments 2.14
-> +    # TODO remove for sphinx 6
-> +    "test_viewcode"
-> +    "test_additional_targets_should_be_translated"
-> +    "test_additional_targets_should_not_be_translated"
+> -  version="1.1.3";
+> +  version="1.1.4";
+>    pname = "gsmartcontrol";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/gsmartcontrol/gsmartcontrol-${version}.tar.bz2";
+> -    sha256 = "1a8j7dkml9zvgpk83xcdajfz7g6mmpmm5k86dl5sjc24zb7n4kxn";
+> +    url = "https://github.com/ashaduri/gsmartcontrol/releases/download/v${version}/gsmartcontrol-${version}.tar.bz2";
 
-Does this break the actual code? I am a bit reluctant.
+The in autoconf files are missing from source or did I misunderstood something?
