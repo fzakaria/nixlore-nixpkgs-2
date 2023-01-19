@@ -1,45 +1,82 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvpx: fix build for BSD
-Date: Thu, 19 Jan 2023 14:59:26 +0000
-Message-ID: <211594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvpx: fix build for BSD
+Date: Thu, 19 Jan 2023 14:59:27 +0000
+Message-ID: <211594.patch.30b9347c5553@nixpkgs.nixlore.dev>
+In-Reply-To: <211594@nixpkgs.nixlore.dev>
+References: <211594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211594/commits/30b9347c55531915b729f8beafe5b6f80b507774
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This is basically the same approach FreeBSD Ports takes, except they
+use a patch instead of the configure flag.  Since we were already
+using the configure flag, I decided to go with that.
 
-This is basically the same approach FreeBSD Ports takes, except they use a patch instead of the configure flag.  Since we were already using the configure flag, I decided to go with that.
+Usually I'd submit a patch upstream for this sort of thing, but I
+didn't in this case because submitting a patch requires creating a
+Google account and agreeing to a CLA, and because Google is
+notoriously hostile to BSD patches.
 
-Usually I'd submit a patch upstream for this sort of thing, but I didn't in this case because submitting a patch requires creating a Google account and agreeing to a CLA, and because Google is notoriously hostile to BSD patches.
-
-Tested building for NetBSD.  For FreeBSD it will work once another fix I have in the works lands.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested building for NetBSD.  For FreeBSD it will work once another fix
+I have in the works lands.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211594
-base-commit: b18f7a996ed64809741a363a6274ca3dcddf4a10
+ pkgs/development/libraries/libvpx/default.nix | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
+index d78a08852521..d82bf42bef61 100644
+--- a/pkgs/development/libraries/libvpx/default.nix
++++ b/pkgs/development/libraries/libvpx/default.nix
+@@ -41,6 +41,25 @@
+ let
+   inherit (stdenv) is64bit isMips isDarwin isCygwin;
+   inherit (lib) enableFeature optional optionals;
++
++  # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
++  # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
++  # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
++  darwinVersion =
++    /**/ if stdenv.hostPlatform.osxMinVersion == "10.10" then "14"
++    else if stdenv.hostPlatform.osxMinVersion == "10.9"  then "13"
++    else if stdenv.hostPlatform.osxMinVersion == "10.8"  then "12"
++    else if stdenv.hostPlatform.osxMinVersion == "10.7"  then "11"
++    else if stdenv.hostPlatform.osxMinVersion == "10.6"  then "10"
++    else if stdenv.hostPlatform.osxMinVersion == "10.5"  then "9"
++    else "8";
++
++  kernel =
++    # Build system doesn't understand BSD, so pretend to be Linux.
++    /**/ if stdenv.isBSD then "linux"
++    else if stdenv.isDarwin then "darwin${darwinVersion}"
++    else stdenv.hostPlatform.parsed.kernel.name;
++
+ in
+ 
+ assert vp8DecoderSupport || vp8EncoderSupport || vp9DecoderSupport || vp9EncoderSupport;
+@@ -144,20 +163,8 @@ stdenv.mkDerivation rec {
+     (enableFeature (experimentalSpatialSvcSupport ||
+                     experimentalFpMbStatsSupport ||
+                     experimentalEmulateHardwareSupport) "experimental")
+-  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
+-    # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
+-    # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
+-    "--force-target=${stdenv.hostPlatform.parsed.cpu.name}-${stdenv.hostPlatform.parsed.kernel.name}${
+-            if stdenv.hostPlatform.isDarwin then
+-              if      stdenv.hostPlatform.osxMinVersion == "10.10" then "14"
+-              else if stdenv.hostPlatform.osxMinVersion == "10.9"  then "13"
+-              else if stdenv.hostPlatform.osxMinVersion == "10.8"  then "12"
+-              else if stdenv.hostPlatform.osxMinVersion == "10.7"  then "11"
+-              else if stdenv.hostPlatform.osxMinVersion == "10.6"  then "10"
+-              else if stdenv.hostPlatform.osxMinVersion == "10.5"  then "9"
+-              else "8"
+-            else ""}-gcc"
++  ] ++ optionals (stdenv.isBSD || stdenv.hostPlatform != stdenv.buildPlatform) [
++    "--force-target=${stdenv.hostPlatform.parsed.cpu.name}-${kernel}-gcc"
+     (if stdenv.hostPlatform.isCygwin then "--enable-static-msvcrt" else "")
+   ] # Experimental features
+     ++ optional experimentalSpatialSvcSupport "--enable-spatial-svc"
