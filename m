@@ -1,50 +1,62 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_gmic:_3.1.6_=E2=86=92_3.2.0?=
-Date: Thu, 19 Jan 2023 16:11:26 +0000
-Message-ID: <211600.patch.2dd0b25e1649@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_gmic-qt:_3.1.6_=E2=86=92_3.2.0?=
+Date: Thu, 19 Jan 2023 16:11:27 +0000
+Message-ID: <211600.patch.5fba98444bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <211600@nixpkgs.nixlore.dev>
 References: <211600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211600/commits/2dd0b25e164946e597c1f8a1309d73f1bff03f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211600/commits/5fba98444bb250effe594791127f1eb349cdbcbf
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/gmic/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/graphics/gmic-qt/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index 8f66d054cde6..6e811e1aa3df 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -25,15 +25,15 @@
+diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+index a937ea51784a..0e6d0b0adb4e 100644
+--- a/pkgs/tools/graphics/gmic-qt/default.nix
++++ b/pkgs/tools/graphics/gmic-qt/default.nix
+@@ -2,7 +2,6 @@
+ , mkDerivation
+ , variant ? "standalone"
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , ninja
+@@ -59,13 +58,13 @@ assert lib.assertMsg (builtins.all (d: d != null) variants.${variant}.extraDeps
  
- stdenv.mkDerivation rec {
-   pname = "gmic";
+ mkDerivation rec {
+   pname = "gmic-qt${lib.optionalString (variant != "standalone") "-${variant}"}";
 -  version = "3.1.6";
 +  version = "3.2.0";
  
-   outputs = [ "out" "lib" "dev" "man" ];
- 
    src = fetchFromGitHub {
-     owner = "dtschump";
-     repo = "gmic";
--    rev = "326ea9b7dc320b3624fe660d7b7d81669ca12e6d";
--    sha256 = "RRCzYMN/IXViiUNnacJV3DNpku3hIHQkHbIrtixExT0=";
-+    rev = "v.${version}";
-+    hash = "sha256-lrIlzxXWqv046G5uRkBQnjvysaIcv+iDKxjuUEJWqcs=";
-   };
- 
-   # TODO: build this from source
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-   gmic_stdlib = fetchurl {
-     name = "gmic_stdlib.h";
-     url = "http://gmic.eu/gmic_stdlib${lib.replaceStrings ["."] [""] version}.h";
--    sha256 = "adObp8s+2TWaS+X/bQSphWRK6o85h+DGwlIDol6XN/4=";
-+    hash = "sha256-kWHzA1Dk7F4IROq/gk+RJllry3BABMbssJxhkQ6Cp2M=";
+     owner = "c-koi";
+     repo = "gmic-qt";
+     rev = "v.${version}";
+-    sha256 = "sha256-/5wDHvJSMgEheg8YV4W40wUiHz25emIoFnGdfO8i92g=";
++    sha256 = "sha256-I5XC7zbDyBPFj4zul9rshoyeVV0hRQQ3aZQzEvYrgdc=";
    };
  
    nativeBuildInputs = [
+@@ -95,15 +94,6 @@ mkDerivation rec {
+     "-DENABLE_SYSTEM_GMIC:BOOL=ON"
+   ];
+ 
+-  patches = [
+-    # NOTE: this should be removed when a new version is released.
+-    (fetchpatch {
+-      name = "fix_filter_translation_scripts.patch";
+-      url = "https://github.com/c-koi/gmic-qt/commit/ccb9f29eda239d0c80663593cd90a6548c935b39.patch";
+-      sha256 = "sha256-OzuJ6yGuDJweQ+1uin/pmJqZV79bN9E1Zuo+0iciwzg=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs \
+       translations/filters/csv2ts.sh \
