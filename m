@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-batch: 16.2.0 -> 17.0.0
-Date: Thu, 19 Jan 2023 07:38:11 +0000
-Message-ID: <203041.merged.1674113891@nixpkgs.nixlore.dev>
-In-Reply-To: <203041@nixpkgs.nixlore.dev>
-References: <203041@nixpkgs.nixlore.dev>
+Subject: Re: buildCargoPackage fails when a dependency uses `[workspace.dependencies]`
+Date: Thu, 19 Jan 2023 22:10:09 +0000
+Message-ID: <202762.c1397679318@nixpkgs.nixlore.dev>
+In-Reply-To: <202762@nixpkgs.nixlore.dev>
+References: <202762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203041
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202762#issuecomment-1397679318
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10a886d9332f50cfd5ab90fec10b933c13227ad5.
+Upstream merged a fix for this recently though of course it'll be a while before it's available in a release: https://github.com/rust-lang/cargo/pull/11414
