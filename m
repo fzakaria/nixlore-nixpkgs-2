@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yater" <yater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiowebostv: 0.3.1 -> 0.3.2
-Date: Thu, 19 Jan 2023 07:40:53 +0000
-Message-ID: <211535.merged.1674114053@nixpkgs.nixlore.dev>
-In-Reply-To: <211535@nixpkgs.nixlore.dev>
-References: <211535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] there is no such an option
+Date: Thu, 19 Jan 2023 07:41:21 +0000
+Message-ID: <211538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211535
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211538
+X-GitHub-Login: yater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd80919d5835448c06b45b1d597276f436f4ccc9.
+there is no services.nextcloud.nginx.enableImagemagick option.
+
+###### Description of changes
+
+just stupid text
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211538
+base-commit: b83e7f5a04a3acc8e92228b0c4bae68933d504eb
