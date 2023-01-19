@@ -1,51 +1,41 @@
-From: "Vladimir Pouzanov" <farcaller@gmail.com>
+From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add support for the other shells
-Date: Thu, 19 Jan 2023 16:30:39 +0000
-Message-ID: <211603.patch.631b7f6f882b@nixpkgs.nixlore.dev>
-In-Reply-To: <211603@nixpkgs.nixlore.dev>
-References: <211603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add graphite-cli package
+Date: Thu, 19 Jan 2023 16:31:36 +0000
+Message-ID: <211604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211603/commits/631b7f6f882b05c2a5c35f088bfdd99ebbcbf1f3
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211604
+X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/users-groups.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index a727f8510f87..91d6c9026d8c 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -693,17 +693,20 @@ in {
-               users.groups.${user.name} = {};
-             '';
-           }
--          {
--            assertion = (user.shell == pkgs.fish) -> (config.programs.fish.enable == true);
-+        ] ++ (map (shell: {
-+            assertion = (user.shell == pkgs.${shell}) -> (config.programs.${shell}.enable == true);
-             message = ''
--              users.users.${user.name}.shell is set to fish, but
--              programs.fish.enable is not true. This will cause the fish shell
--              to lack the basic nix directories in its PATH and might make
-+              users.users.${user.name}.shell is set to ${shell}, but
-+              programs.${shell}.enable is not true. This will cause the ${shell}
-+              shell to lack the basic nix directories in its PATH and might make
-               logging in as that user impossible. You can fix it with:
--              programs.fish.enable = true;
-+              programs.${shell}.enable = true;
-             '';
--          }
--        ]
-+          }) [
-+          "fish"
-+          "xonsh"
-+          "zsh"
-+        ])
-     ));
- 
-     warnings =
+Simple node2nix package, with some minor metadata fixups.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211604
+base-commit: 5706ae493404c3ea3900f055ba7e289c7fcd2448
