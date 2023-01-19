@@ -1,43 +1,59 @@
-From: "axgfn" <axgfn@users.noreply.github.com>
+From: "Alex Griffin" <a@ajgrf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mullvad-vpn: add aarch64-linux support
-Date: Thu, 19 Jan 2023 20:10:08 +0000
-Message-ID: <211642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mullvad-vpn: add aarch64-linux support
+Date: Thu, 19 Jan 2023 20:10:09 +0000
+Message-ID: <211642.patch.3e1e2d08d69a@nixpkgs.nixlore.dev>
+In-Reply-To: <211642@nixpkgs.nixlore.dev>
+References: <211642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211642/commits/3e1e2d08d69ad1e3468dad0c920b853cf3e29421
 X-GitHub-Login: axgfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds aarch64-linux support to the mullvad-vpn package. Builds and functions just fine on my RockPro64.
-
-Note that upstream only supports cross-compiling to ARM (not natively compiling on ARM hosts), so we may run into problems in the future if we decide to build mullvad-vpn from source instead of repackaging binaries.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211642
-base-commit: 90fb934fec1bde7c9ce998f12f89bd83f8e825ff
+ .../networking/mullvad-vpn/default.nix        | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+index 9b1a609d8325..44cef1270326 100644
+--- a/pkgs/applications/networking/mullvad-vpn/default.nix
++++ b/pkgs/applications/networking/mullvad-vpn/default.nix
+@@ -45,10 +45,23 @@ stdenv.mkDerivation rec {
+   pname = "mullvad-vpn";
+   version = "2022.5";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
+-    sha256 = "sha256-G3B4kb+ugukYtCVH3HHI43u3n9G0dX6WyYUA3X/sZ+o=";
+-  };
++  src =
++    let
++      inherit (stdenv.hostPlatform) system;
++      selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
++      suffix = selectSystem {
++        x86_64-linux = "amd64";
++        aarch64-linux = "arm64";
++      };
++      sha256 = selectSystem {
++        x86_64-linux = "sha256-G3B4kb+ugukYtCVH3HHI43u3n9G0dX6WyYUA3X/sZ+o=";
++        aarch64-linux = "sha256-bDenh7OU9RfU6bOMy0GTBMM9KOfiqXxligNVPLcNE3A=";
++      };
++    in
++    fetchurl {
++      url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_${suffix}.deb";
++      inherit sha256;
++    };
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
+@@ -90,7 +103,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${version}/CHANGELOG.md";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.gpl3Only;
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+     maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
+   };
+ 
