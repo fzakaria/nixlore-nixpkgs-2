@@ -1,51 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.timezonefinder: update dependencies
-Date: Thu, 19 Jan 2023 20:13:02 +0000
-Message-ID: <211643.patch.586a2865866b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.timezonefinder: add meta.changelog
+Date: Thu, 19 Jan 2023 20:13:03 +0000
+Message-ID: <211643.patch.bfbb8b3d3781@nixpkgs.nixlore.dev>
 In-Reply-To: <211643@nixpkgs.nixlore.dev>
 References: <211643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211643/commits/586a2865866baebf1eb54b2053ff7918aeeee0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211643/commits/bfbb8b3d3781471aac9dc716ce6001990fc25b0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/timezonefinder/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/timezonefinder/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/timezonefinder/default.nix b/pkgs/development/python-modules/timezonefinder/default.nix
-index c747cac05c02..d5ad9696a427 100644
+index d5ad9696a427..355fa0270c99 100644
 --- a/pkgs/development/python-modules/timezonefinder/default.nix
 +++ b/pkgs/development/python-modules/timezonefinder/default.nix
-@@ -1,12 +1,14 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, cffi
- , h3
- , numba
- , numpy
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
+@@ -57,6 +57,7 @@ buildPythonPackage rec {
+   '';
  
- buildPythonPackage rec {
-@@ -24,10 +26,13 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
-+    cffi
-     poetry-core
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
-+    cffi
-     h3
-     numpy
-   ];
+   meta = with lib; {
++    changelog = "https://github.com/jannikmi/timezonefinder/blob/${version}/CHANGELOG.rst";
+     description = "Module for finding the timezone of any point on earth (coordinates) offline";
+     homepage = "https://github.com/MrMinimal64/timezonefinder";
+     license = licenses.mit;
