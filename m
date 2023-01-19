@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asdf-vm: 0.11.0 -> 0.11.1
-Date: Thu, 19 Jan 2023 05:01:38 +0000
-Message-ID: <211523.patch.59073a3fd5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <211523@nixpkgs.nixlore.dev>
-References: <211523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.FailT: unbreak
+Date: Thu, 19 Jan 2023 05:03:20 +0000
+Message-ID: <211511.rc1080811702@nixpkgs.nixlore.dev>
+In-Reply-To: <211511.patch.e45345fd318b@nixpkgs.nixlore.dev>
+References: <211511@nixpkgs.nixlore.dev> <211511.patch.e45345fd318b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211523/commits/59073a3fd5fcd0192950838783ed51ffbc9b5a9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211511#discussion_r1080811702
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/asdf-vm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2173,6 +2173,15 @@ self: super: {
+> [...]
+>    }) super.conduit-aeson;
+>  
+> +  # Ships a broken Setup.hs
+> +  # https://github.com/lehins/FailT/issues/1
+> +  FailT = overrideCabal (drv: {
+> +    postPatch = ''
+> +      ${drv.postPatch or ""}
+> +      rm Setup.hs
 
-diff --git a/pkgs/tools/misc/asdf-vm/default.nix b/pkgs/tools/misc/asdf-vm/default.nix
-index 5c6b94191c77..17e3dc37a5e6 100644
---- a/pkgs/tools/misc/asdf-vm/default.nix
-+++ b/pkgs/tools/misc/asdf-vm/default.nix
-@@ -37,13 +37,13 @@ ${asdfReshimFile}
-   '';
- in stdenv.mkDerivation rec {
-   pname = "asdf-vm";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "asdf-vm";
-     repo = "asdf";
-     rev = "v${version}";
--    sha256 = "sha256-0dO+IYLhiWe83iaP2CHj7D4o7UVqQemZBPW+6vu+RQY=";
-+    sha256 = "sha256-SCMDf+yEJNDIeF2EqGkgfA+xJek1OmMysxolBdIEnUM=";
-   };
- 
-   nativeBuildInputs = [
+The issue seems to indicate that this has already been released to Hackage.  Is this necessary?  Or do we need to update our Hackage pin first?
