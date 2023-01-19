@@ -1,24 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_gnome.nautilus:_43.1_?= =?utf-8?q?=E2=86=92_43.2?=
-Date: Thu, 19 Jan 2023 13:48:46 +0000
-Message-ID: <211581@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gnome.nautilus:_43.1_=E2=86=92_43.2?=
+Date: Thu, 19 Jan 2023 13:48:47 +0000
+Message-ID: <211581.patch.16c6a896aa2e@nixpkgs.nixlore.dev>
+In-Reply-To: <211581@nixpkgs.nixlore.dev>
+References: <211581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211581/commits/16c6a896aa2e515806f7dd7c875610cb829d9f11
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #211016.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
-----
-
-Contains a backport of [nautilus!1001](https://gitlab.gnome.org/GNOME/nautilus/-/merge_requests/1001) (commit [[1]](https://gitlab.gnome.org/GNOME/nautilus/-/commit/75992c6797094413a546c5b4867b13450b2a1959) [[2]](https://gitlab.gnome.org/GNOME/nautilus/-/commit/8de662ec89dfc6f7e9ed7b2568fa05e80331003b)) which addresses CVE-2022-37290 - the PoC is available [here](https://gitlab.gnome.org/GNOME/nautilus/-/issues/2376#note_1516782).
-
+https://gitlab.gnome.org/GNOME/nautilus/-/compare/43.1...43.2
+(cherry picked from commit e9750d3a92e645b4b7309a6633538557c88a1db7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211581
-base-commit: 247bcfdaa39c87b7b88bbcdeb7e51bc10ae5ddc4
+ pkgs/desktops/gnome/core/nautilus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/nautilus/default.nix b/pkgs/desktops/gnome/core/nautilus/default.nix
+index 2b277f42d491..5addc8311c96 100644
+--- a/pkgs/desktops/gnome/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome/core/nautilus/default.nix
+@@ -38,13 +38,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nautilus";
+-  version = "43.1";
++  version = "43.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "DaEAPAzaCKwFRqTBQ+06FpfjaCPGD6c/TS9Np3I7zK8=";
++    sha256 = "qGqap6RVURsCnOSaHYtGWcPDVbXYHXNgu00N5jev7eA=";
+   };
+ 
+   patches = [
