@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkdt: 0.5.1 -> 0.5.3
-Date: Thu, 19 Jan 2023 07:00:00 +0000
-Message-ID: <211534.patch.6ed94004401d@nixpkgs.nixlore.dev>
-In-Reply-To: <211534@nixpkgs.nixlore.dev>
-References: <211534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangram: 1.3.2 -> 2.0
+Date: Thu, 19 Jan 2023 07:00:08 +0000
+Message-ID: <211431.rc1080871736@nixpkgs.nixlore.dev>
+In-Reply-To: <211431.rc1080718261@nixpkgs.nixlore.dev>
+References: <211431@nixpkgs.nixlore.dev> <211431.rc1080718261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211534/commits/6ed94004401d043b8d68cb8e2c67a86ff6166050
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211431#discussion_r1080871736
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/vkdt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+> @@ -27,15 +45,35 @@ stdenv.mkDerivation rec {
+>      ninja
+>      pkg-config
+>      python3
+> +    blueprint-compiler
+>      wrapGAppsHook
 
-diff --git a/pkgs/applications/graphics/vkdt/default.nix b/pkgs/applications/graphics/vkdt/default.nix
-index 757bf7cb7b53..0a4933af5e80 100644
---- a/pkgs/applications/graphics/vkdt/default.nix
-+++ b/pkgs/applications/graphics/vkdt/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vkdt";
--  version = "0.5.1";
-+  version = "0.5.3";
- 
-   src = fetchurl {
-     url = "https://github.com/hanatos/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-IMCS6bJqOzPeAFZyQtjzd1rQ5ugIevqoFUW6Y0w1Pzs=";
-+    sha256 = "sha256-7b9mowMOdA4holdb5zUIqOGkB0/xB6AvJOfxA6IIfRc=";
-   };
- 
-   buildInputs = [
+wrapGApp is used in postFixup. However I think this can be dropped by moving the sed to preFixup.
