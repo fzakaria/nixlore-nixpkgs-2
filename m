@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bmon: unbreak on aarch64-darwin
-Date: Thu, 19 Jan 2023 07:59:13 +0000
-Message-ID: <209793.rc1080914724@nixpkgs.nixlore.dev>
-In-Reply-To: <209793.rc1064337314@nixpkgs.nixlore.dev>
-References: <209793@nixpkgs.nixlore.dev> <209793.rc1064337314@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jan 2023 09:12:41 +0000
+Message-ID: <209793.r1261378393@nixpkgs.nixlore.dev>
+In-Reply-To: <209793@nixpkgs.nixlore.dev>
+References: <209793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209793#discussion_r1080914724
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209793#pullrequestreview-1261378393
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/bmon/default.nix b/pkgs/tools/misc/bmon/default.nix
-> @@ -12,6 +12,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +  # https://github.com/Homebrew/homebrew-core/blob/master/Formula/bmon.rb
-> +  postPatch = ''
-> +    substituteInPlace include/bmon/bmon.h \
-> +      --replace "#define __unused__" ""
-> +    substituteInPlace src/in_proc.c \
-> +      --replace "__unused__" ""
-> +    substituteInPlace src/out_curses.c \
-> +      --replace "__unused__" ""
+Approved.
 
-Simply because upstream seems to be plain dead since 2020.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
