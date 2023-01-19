@@ -1,29 +1,19 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Wed, 18 Jan 2023 07:27:18 +0000
-Message-ID: <194634.rc1073174253@nixpkgs.nixlore.dev>
-In-Reply-To: <194634.rc1073157093@nixpkgs.nixlore.dev>
-References: <194634@nixpkgs.nixlore.dev> <194634.rc1073157093@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jan 2023 07:38:31 +0000
+Message-ID: <194634.c1396555301@nixpkgs.nixlore.dev>
+In-Reply-To: <194634@nixpkgs.nixlore.dev>
+References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r1073174253
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1396555301
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-> @@ -0,0 +1,354 @@
-> [...]
-> +    repo = "llvm-project";
-> +    inherit rev sha256;
-> +  };
-> +
-> +  inherit (releaseInfo) release_version version;
-> +
-> +  llvm_meta = {
-> +    license     = lib.licenses.ncsa;
+I was struggling to build `llvmPackages_15` with `15.0.7` to use as my `stdenv`. Is there an easy way to do that?
 
-Ah, good catch; it looks like the [re-licensing effort](https://foundation.llvm.org/docs/relicensing/) is [still ongoing](https://blog.llvm.org/posts/2022-08-14-relicensing-update/).
+I've tried various combinations of `llvmPackages_15.override` with `gitRelease`, `officialRelease`, and `monorepoSrc` without any luck. Any suggestions?
 
-I'll add [`llvm-exception`](https://github.com/NixOS/nixpkgs/blob/16d623c3fcf3d47d7e9d13105bae0ad913db7223/lib/licenses.nix#L637-L640) to the list (and update the other llvm v8+ package sets in another PR).
+I appreciate the refactoring you've done here and hope to be able to easily build LLVM (including wrapping `bintools`, providing everything necessary to use it as a `stdenv`, etc.) from arbitrary commits.
