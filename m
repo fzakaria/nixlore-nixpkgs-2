@@ -1,44 +1,45 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-guppy: unstable-2023-01-14 -> unstable-2023-01-19
-Date: Thu, 19 Jan 2023 17:00:32 +0000
-Message-ID: <211609.patch.90b9b6329326@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-hakari: 0.9.21 -> 0.9.23
+Date: Thu, 19 Jan 2023 17:00:33 +0000
+Message-ID: <211609.patch.16da568d7c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <211609@nixpkgs.nixlore.dev>
 References: <211609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211609/commits/90b9b63293268928958f3d37a74799b1b41c8545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211609/commits/16da568d7c0f9c09366d3e06add1d0868e3c51a4
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/guppy-rs/guppy/compare/d593660fbcbfe50569de5a8aad5bd1ac19885733...0f2e0627d430fa6488980f2808c472ae406d3603
----
- pkgs/development/tools/rust/cargo-guppy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/guppy-rs/guppy/compare/cargo-hakari-0.9.21...cargo-hakari-0.9.23
 
-diff --git a/pkgs/development/tools/rust/cargo-guppy/default.nix b/pkgs/development/tools/rust/cargo-guppy/default.nix
-index a951076a0717..2ea51ee354ef 100644
---- a/pkgs/development/tools/rust/cargo-guppy/default.nix
-+++ b/pkgs/development/tools/rust/cargo-guppy/default.nix
-@@ -9,16 +9,16 @@
+Changelog: https://github.com/guppy-rs/guppy/blob/cargo-hakari-0.9.23/tools/cargo-hakari/CHANGELOG.md
+---
+ pkgs/development/tools/rust/cargo-hakari/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-hakari/default.nix b/pkgs/development/tools/rust/cargo-hakari/default.nix
+index 7c48a874540b..ef44a352497b 100644
+--- a/pkgs/development/tools/rust/cargo-hakari/default.nix
++++ b/pkgs/development/tools/rust/cargo-hakari/default.nix
+@@ -2,16 +2,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-guppy";
--  version = "unstable-2023-01-14";
-+  version = "unstable-2023-01-19";
+   pname = "cargo-hakari";
+-  version = "0.9.21";
++  version = "0.9.23";
  
    src = fetchFromGitHub {
      owner = "guppy-rs";
      repo = "guppy";
--    rev = "d593660fbcbfe50569de5a8aad5bd1ac19885733";
--    sha256 = "sha256-5kJTkVAklaSWqGIRjVJX56e8cjxyKAx/2E54OF0mIuw=";
-+    rev = "0f2e0627d430fa6488980f2808c472ae406d3603";
-+    sha256 = "sha256-7ADq5yDVpYn91K/rbXWxp0+34twQ8LArD+vVd48tee4=";
+     rev = "cargo-hakari-${version}";
+-    sha256 = "sha256-wra3p3WAcGpsvW0DMMqWKFbAsrDTDnrYWQd6HS3sEls=";
++    sha256 = "sha256-Ewki2Ux233WEW7x3jgpdeMH6xoMYJQ9X3vP8CqY+0hc=";
    };
  
--  cargoSha256 = "sha256-H2ta/eH2VzEzHbYs0ugzFseLh0S5lxhB7/wvJEFGj0M=";
-+  cargoSha256 = "sha256-oVG3x0yGTqNKMaqkOJhfhqRWNwAkUgfkGr7Vxr+nY4I=";
+-  cargoHash = "sha256-aNsG3ZmTMc5myOVs4h7uI5I5jjnjPd8AC2H7sSGmtHk=";
++  cargoHash = "sha256-IpTWyp0o6OKS8h0U8ybC2Io3Tbs592UBzAWmd8zEm2I=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   cargoBuildFlags = [ "-p" "cargo-hakari" ];
+   cargoTestFlags = [ "-p" "cargo-hakari" ];
