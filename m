@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convenient-test-manager: init at 1.2.1
-Date: Thu, 19 Jan 2023 15:12:01 +0000
-Message-ID: <208778.rc1081410758@nixpkgs.nixlore.dev>
-In-Reply-To: <208778.patch.1bfe5dcdc92a@nixpkgs.nixlore.dev>
-References: <208778@nixpkgs.nixlore.dev> <208778.patch.1bfe5dcdc92a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Thu, 19 Jan 2023 15:50:03 +0000
+Message-ID: <208594.rc1081468239@nixpkgs.nixlore.dev>
+In-Reply-To: <208594.patch.1f726eee0062@nixpkgs.nixlore.dev>
+References: <208594@nixpkgs.nixlore.dev> <208594.patch.1f726eee0062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208778#discussion_r1081410758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#discussion_r1081468239
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/convenient_test_manager/default.nix b/pkgs/development/tools/convenient_test_manager/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+> @@ -106,6 +106,12 @@ buildPythonPackage rec {
 > [...]
-> +    exec = "${placeholder "out"}/bin/convenient_test_manager";
-> +    icon = "convenient_test_manager";
-> +    desktopName = "Convenient Test Manager";
-> +    genericName = "Flutter test runner";
-> +    categories = [ "Development" ];
-> +  };
+>      # test anything substantial
+>      "test_ext_imgconverter"
 > +
-> +  vendorHash = "sha256-iR/U2vQQqj95j1XkgW3/u7DQzwQrNmho9M4yLvefb4A=";
+> +    # fails with pygments 2.14
+> +    # TODO remove for sphinx 6
+> +    "test_viewcode"
+> +    "test_additional_targets_should_be_translated"
+> +    "test_additional_targets_should_not_be_translated"
 
-```suggestion
-  vendorHash = "sha256-GImFKbhAUOZn2R7274HqHaS3gq4bt/rhCUL+B+q2uXY=";
-```
-
-that hash is unstable. Can you check why that is the case?
+Does this break the actual code? I am a bit reluctant.
