@@ -1,22 +1,41 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Flutter vendorHashes are nondeterministic
-Date: Thu, 19 Jan 2023 16:46:19 +0000
-Message-ID: <211606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xmldiff: 2.4 -> 2.5
+Date: Thu, 19 Jan 2023 16:50:37 +0000
+Message-ID: <211605.c1397293440@nixpkgs.nixlore.dev>
+In-Reply-To: <211605@nixpkgs.nixlore.dev>
+References: <211605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211606
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211605#issuecomment-1397293440
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages built with Flutter work at first, but drift away from the original `vendorHash` at some point. The cause of this issue has not been determined yet, but it increases maintenance burden and makes packages suddenly red, even without changes and therefore is of utmost importance.
+Result of `nixpkgs-review pr 211605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package failed to build:
 
-**FluffyChat**, for example, **randomly broke** between 2022-08-11 and 2022-08-15, despite there being **no commits modifying it**: see https://hydra.nixos.org/build/205552823 and https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+- checkov
 
+  17 packages built:
 
-Some investigation already happened on https://github.com/NixOS/nixpkgs/pull/210287 by @NickCao.
+- atomic-operator
+- crackmapexec
+- pip-audit
+- python310Packages.cyclonedx-python-lib
+- python310Packages.fontmake
+- python310Packages.glyphslib
+- python310Packages.psrpcore
+- python310Packages.pypsrp
+- python310Packages.wavedrom
+- python310Packages.xmldiff
+- python311Packages.cyclonedx-python-lib
+- python311Packages.fontmake
+- python311Packages.glyphslib
+- python311Packages.psrpcore
+- python311Packages.pypsrp
+- python311Packages.wavedrom
+- python311Packages.xmldiff
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/211606
+`checkov` is already failing to build in the same way on master.
