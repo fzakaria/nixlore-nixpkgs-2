@@ -1,22 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lower than expected battery life on NixOS
-Date: Thu, 19 Jan 2023 01:21:46 +0000
-Message-ID: <211345.c1396320979@nixpkgs.nixlore.dev>
-In-Reply-To: <211345@nixpkgs.nixlore.dev>
-References: <211345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] librest_1_0: pick up crash fix with libsoup 3
+Date: Thu, 19 Jan 2023 01:23:17 +0000
+Message-ID: <211175.merged.1674091397@nixpkgs.nixlore.dev>
+In-Reply-To: <211175@nixpkgs.nixlore.dev>
+References: <211175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211345#issuecomment-1396320979
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211175
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that I may have found the culprit on my current device:
-
-```
-Power est.              Usage       Events/s    Category       Description
-  13.3 W    100.0%                      Device         USB device: HD User Facing (SunplusIT Inc)
-```
-
-13.3 *just* for the camera seems more than a little excessive....
+Merged into release-22.11 as b303ba07efaa0681e5b221046412894f08a05f03.
