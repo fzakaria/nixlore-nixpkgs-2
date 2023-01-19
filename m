@@ -1,31 +1,40 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tcl.tclPackageHook: add dontWrapTclBinaries parameter
-Date: Thu, 19 Jan 2023 09:48:40 +0000
-Message-ID: <211550.patch.9d9eceb7e001@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] poke: use dontWrapTclBinaries
+Date: Thu, 19 Jan 2023 09:48:41 +0000
+Message-ID: <211550.patch.48125f1ee926@nixpkgs.nixlore.dev>
 In-Reply-To: <211550@nixpkgs.nixlore.dev>
 References: <211550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211550/commits/9d9eceb7e001bb951a8cd448b763ee88bd728b43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211550/commits/48125f1ee926060577789d47d09d3800455bce07
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/tcl/tcl-package-hook.sh | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/editors/poke/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/tcl/tcl-package-hook.sh b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-index 41603037931f..8548ac66402f 100644
---- a/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-+++ b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
-@@ -41,6 +41,8 @@ findInstalledTclPkgs() {
+diff --git a/pkgs/applications/editors/poke/default.nix b/pkgs/applications/editors/poke/default.nix
+index 8f4bcfd67263..fba050a040cf 100644
+--- a/pkgs/applications/editors/poke/default.nix
++++ b/pkgs/applications/editors/poke/default.nix
+@@ -80,13 +80,13 @@ in stdenv.mkDerivation rec {
+     moveToOutput share/vim "$out"
+   '';
  
- # Wrap any freshly-installed binaries and set up their TCLLIBPATH
- wrapTclBins() {
-+    if [ "$dontWrapTclBinaries" ]; then return; fi
++  # Prevent tclPackageHook from auto-wrapping all binaries, we only
++  # need to wrap poke-gui
++  dontWrapTclBinaries = true;
 +
-     if [[ -z "${TCLLIBPATH-}" ]]; then
-         echo "skipping automatic Tcl binary wrapping (nothing to do)"
-         return
+   postFixup = lib.optionalString guiSupport ''
+     wrapProgram "$out/bin/poke-gui" \
+       --prefix TCLLIBPATH ' ' "$TCLLIBPATH"
+-
+-    # Prevent tclPackageHook from auto-wrapping all binaries, we only
+-    # need to wrap poke-gui
+-    unset TCLLIBPATH
+   '';
+ 
+   passthru = {
