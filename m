@@ -1,15 +1,26 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't clobber useArray and type in {prepend,append}ToVar
-Date: Thu, 19 Jan 2023 13:48:59 +0000
-Message-ID: <211323.c1397008207@nixpkgs.nixlore.dev>
-In-Reply-To: <211323@nixpkgs.nixlore.dev>
-References: <211323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pikchr: enable tcl support (and related stuff)
+Date: Thu, 19 Jan 2023 14:05:54 +0000
+Message-ID: <211550.rc1081309197@nixpkgs.nixlore.dev>
+In-Reply-To: <211550.patch.7f0ebaecd107@nixpkgs.nixlore.dev>
+References: <211550@nixpkgs.nixlore.dev> <211550.patch.7f0ebaecd107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211323#issuecomment-1397008207
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211550#discussion_r1081309197
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those that want to track PR progress post merge [nixpk.gs](https://nixpk.gs/pr-tracker.html?pr=211323) is a handy tool.
+> diff --git a/pkgs/tools/graphics/pikchr/default.nix b/pkgs/tools/graphics/pikchr/default.nix
+> @@ -1,6 +1,7 @@
+>  { lib
+>  , stdenv
+>  , fetchurl
+> +, tcl # optional, pass null to disable
+
+This is not recommended. Use this instead:
+
+```suggestion
+, enableTcl ? true, tcl
+```
