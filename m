@@ -1,71 +1,50 @@
 From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fastparquet: 0.8.1 -> 2022.12.0
-Date: Thu, 19 Jan 2023 15:45:55 +0000
-Message-ID: <211599.patch.a821abf92424@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.dask: 2022.10.2 -> 2023.1.0
+Date: Thu, 19 Jan 2023 15:45:56 +0000
+Message-ID: <211599.patch.fa5ac8221362@nixpkgs.nixlore.dev>
 In-Reply-To: <211599@nixpkgs.nixlore.dev>
 References: <211599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211599/commits/a821abf92424822eee900c80c535f3e0ea5693ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211599/commits/fa5ac82213623122a0c48cff7fd0b3f1da45f4f2
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastparquet/default.nix        | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dask/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index e11aac39f7e6..01523a1c98ec 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -2,12 +2,15 @@
- , buildPythonPackage
- , fetchFromGitHub
- , python
-+, cython
- , numba
- , numpy
- , pandas
- , cramjam
- , fsspec
-+, git
- , thrift
-+, setuptools-scm
- , python-lzo
- , pytestCheckHook
- , pythonOlder
-@@ -15,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index e8682d020669..e64d98fd4f64 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "fastparquet";
--  version = "0.8.1";
-+  version = "2022.12.0";
+   pname = "dask";
+-  version = "2022.10.2";
++  version = "2023.1.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -24,7 +27,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -36,17 +36,9 @@ buildPythonPackage rec {
      owner = "dask";
      repo = pname;
      rev = version;
--    hash = "sha256-rWrbHHcJMahaUV8+YuKkZUhdboNFUK9btjvdg74lCxc=";
-+    hash = "sha256-/DSe2vZwrHHTuAXWJh9M1wCes5c4/QAVUnJVEI4Evyw=";
+-    hash = "sha256-zHJR2WjHigUMWtRJW25+gk1fKGKedU53BBjwx5zaodA=";
++    hash = "sha256-avyrKBAPyYZBNgItnkNCferqb6+4yeGpBAZhSkL/fFA=";
    };
  
+-  patches = [
+-    (fetchpatch {
+-      # Fix test_repartition_npartitions on platforms other than x86-64
+-      url = "https://github.com/dask/dask/commit/65f40ad461c57065f981e6213e33b1d13cc9bc8f.patch";
+-      hash = "sha256-KyTSms4ik1kYtL+I/huAxD+zK2AAuPkwmHA9FYk601Y=";
+-    })
+-  ];
+-
    propagatedBuildInputs = [
-@@ -36,6 +39,14 @@ buildPythonPackage rec {
-     thrift
-   ];
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION="${version}";
-+
-+  nativeBuildInputs = [
-+    git
-+    cython
-+    setuptools-scm
-+  ];
-+
-   passthru.optional-dependencies = {
-     lzo = [
-       python-lzo
+     click
+     cloudpickle
