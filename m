@@ -1,19 +1,32 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "TheSirC" <TheSirC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 2.9.1 -> 2.9.2-1
-Date: Thu, 19 Jan 2023 11:22:02 +0000
-Message-ID: <211540.r1261590901@nixpkgs.nixlore.dev>
-In-Reply-To: <211540@nixpkgs.nixlore.dev>
-References: <211540@nixpkgs.nixlore.dev>
+Subject: Re: Gnum4 blocks package build on armv7 architectures
+Date: Thu, 19 Jan 2023 11:24:12 +0000
+Message-ID: <211120.c1396825659@nixpkgs.nixlore.dev>
+In-Reply-To: <211120@nixpkgs.nixlore.dev>
+References: <211120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211540#pullrequestreview-1261590901
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211120#issuecomment-1396825659
+X-GitHub-Login: TheSirC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> the sandbox option is true for linux by default [nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-sandbox](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-sandbox)
+> 
+> did you turn it off? if not then its on, if you did turn it off then turn it on
 
-Tested basic functionality.
 
-Reviewed-by: linyinfeng <linyinfeng@users.noreply.github.com>
+> ```
+> Linux raspberrypi 5.15.61-v7+ #1579 SMP Fri Aug 26 11:10:59 BST 2022 armv7l GNU/Linux
+> ```
+
+I am on Linux so it should be turned on by default then (and I did not turn it off)... still I am seeing the behavior described.
+
+> There shouldn't be a difference
+
+Seems there is though...
+
+> there's some other issue and the /bin/sh issue is just a symptom of it
+
+What do you suggest ? I must say I am really puzzled by all of this...
