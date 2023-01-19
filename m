@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] home-assistant: 2023.1.4 -> 2023.1.5
-Date: Thu, 19 Jan 2023 17:52:11 +0000
-Message-ID: <211210.merged.1674150731@nixpkgs.nixlore.dev>
-In-Reply-To: <211210@nixpkgs.nixlore.dev>
-References: <211210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ton: init at 2023.01
+Date: Thu, 19 Jan 2023 18:06:27 +0000
+Message-ID: <211294.rc1081638382@nixpkgs.nixlore.dev>
+In-Reply-To: <211294.rc1081008402@nixpkgs.nixlore.dev>
+References: <211294@nixpkgs.nixlore.dev> <211294.rc1081008402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211210
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211294#discussion_r1081638382
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00ae4c7fc46ac0fc0bd3ee9faa76e6e67d1c981c.
+> diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    readline
+> +    zlib
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "The next gen network to unite all blockchains and the existing Internet";
+> +    homepage = "https://ton.org/";
+> +    license = licenses.gpl2Only;
+
+Fixed!
