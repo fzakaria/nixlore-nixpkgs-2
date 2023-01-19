@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wavewave" <wavewave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5: 1.12.2 -> 1.14.0
-Date: Thu, 19 Jan 2023 23:03:59 +0000
-Message-ID: <211670.patch.bd3339760712@nixpkgs.nixlore.dev>
-In-Reply-To: <211670@nixpkgs.nixlore.dev>
-References: <211670@nixpkgs.nixlore.dev>
+Subject: use of `type` in setup.sh caused conflict with ruby gem build script.
+Date: Thu, 19 Jan 2023 23:05:18 +0000
+Message-ID: <211671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211670/commits/bd3339760712b546be4c1d79b17f4e1476debbb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211671
+X-GitHub-Login: wavewave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+ruby gem script uses the env variable `type` for specifying the source is "gem",  "git" or "url".. 
+see [this code](https://github.com/NixOS/nixpkgs/blob/a4f710e8584dea15a801b75a03abc400bec6c683/pkgs/development/ruby-modules/gem/default.nix#L161)
+However [this line](https://github.com/NixOS/nixpkgs/blob/a4f710e8584dea15a801b75a03abc400bec6c683/pkgs/stdenv/generic/setup.sh#L223) seems to override the variable (which seems to be introduced [here](https://github.com/NixOS/nixpkgs/commit/11c3127e38dafdf95ca71a85b1591a29b67e0c09) 
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 76efc7667811..25093347fcb8 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -25,7 +25,7 @@ assert !cppSupport || !mpiSupport;
- let inherit (lib) optional optionals; in
- 
- stdenv.mkDerivation rec {
--  version = "1.12.2";
-+  version = "1.14.0";
-   pname = "hdf5"
-     + lib.optionalString cppSupport "-cpp"
-     + lib.optionalString fortranSupport "-fortran"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${lib.versions.majorMinor version}/hdf5-${version}/src/hdf5-${version}.tar.bz2";
--    sha256 = "sha256-Goi742ITos6gyDlyAaRZZD5xVcnckeBiZ1s/sH7jiv4=";
-+    sha256 = "sha256-5OeUM0UO2uKGWkxjKBiLtFORsp10+MU47mmfCxFsK6A=";
-   };
- 
-   passthru = {
+We should use different name for such global variables for both ruby side and stdenv side. 
+and looks like `type` in setup.sh can be declared as local.
+
+cc: @Artturin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211671
