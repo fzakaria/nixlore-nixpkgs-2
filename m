@@ -1,19 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Assert that fish configuration is enabled if any user has fish as their shell
-Date: Thu, 19 Jan 2023 16:45:27 +0000
-Message-ID: <211603.c1397286232@nixpkgs.nixlore.dev>
-In-Reply-To: <211603@nixpkgs.nixlore.dev>
-References: <211603@nixpkgs.nixlore.dev>
+Subject: Flutter vendorHashes are nondeterministic
+Date: Thu, 19 Jan 2023 16:46:19 +0000
+Message-ID: <211606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211603#issuecomment-1397286232
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211606
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because that's implicit behaviour.
+Packages built with Flutter work at first, but drift away from the original `vendorHash` at some point. The cause of this issue has not been determined yet, but it increases maintenance burden and makes packages suddenly red, even without changes and therefore is of utmost importance.
 
-Also, it is quite hard to get right. If the fish package gets overridden by a user, that mechanism would fail (most likely) and that would mean that nixpkgs behaves differently suddenly although you would expect it to behave equally.
 
-It is way less error prone to require that extra configuration line instead of doing something that only works half the time, IMO.
+**FluffyChat**, for example, **randomly broke** between 2022-08-11 and 2022-08-15, despite there being **no commits modifying it**: see https://hydra.nixos.org/build/205552823 and https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+
+
+Some investigation already happened on https://github.com/NixOS/nixpkgs/pull/210287 by @NickCao.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211606
