@@ -1,24 +1,19 @@
-From: "syberant" <syberant@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: 0.19.0 -> 0.20.0
-Date: Thu, 19 Jan 2023 13:25:23 +0000
-Message-ID: <210498.r1261783335@nixpkgs.nixlore.dev>
-In-Reply-To: <210498@nixpkgs.nixlore.dev>
-References: <210498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poedit: 3.1.1 -> 3.2.2
+Date: Thu, 19 Jan 2023 17:32:15 +0000
+Message-ID: <210544.r1262284125@nixpkgs.nixlore.dev>
+In-Reply-To: <210544@nixpkgs.nixlore.dev>
+References: <210544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210498#pullrequestreview-1261783335
-X-GitHub-Login: syberant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210544#pullrequestreview-1262284125
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Alright, leaving them sounds good. Thanks for your help!
+Thanks for version bump. I tested with nix-review and it builds and runs.
 
-Then concretely I propose the following `buildInputs` which should work on darwin as well:
-```nix
-  buildInputs = [ curl ] ++ (if stdenv.isDarwin
-    then [ libiconv Security SystemConfiguration ]
-    else [ openssl ]);
-```
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
