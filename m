@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 12.9.0 -> 12.16.0
-Date: Wed, 18 Jan 2023 11:34:02 +0000
-Message-ID: <197848.c1386909881@nixpkgs.nixlore.dev>
-In-Reply-To: <197848@nixpkgs.nixlore.dev>
-References: <197848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-cognitiveservices: 13.2.0 -> 13.3.0
+Date: Thu, 19 Jan 2023 07:38:46 +0000
+Message-ID: <197614.merged.1674113926@nixpkgs.nixlore.dev>
+In-Reply-To: <197614@nixpkgs.nixlore.dev>
+References: <197614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197848#issuecomment-1386909881
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197614
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One test is failing right now
+Merged into master as 2f3c73c6110068246b7afdbe6aa783fb207c647d.
