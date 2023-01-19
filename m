@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bmon: unbreak on aarch64-darwin
-Date: Thu, 19 Jan 2023 06:24:10 +0000
-Message-ID: <209793.rc1080849613@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jan 2023 06:28:48 +0000
+Message-ID: <209793.rc1080851973@nixpkgs.nixlore.dev>
 In-Reply-To: <209793.rc1064337314@nixpkgs.nixlore.dev>
 References: <209793@nixpkgs.nixlore.dev> <209793.rc1064337314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209793#discussion_r1080849613
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209793#discussion_r1080851973
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/out_curses.c \
 > +      --replace "__unused__" ""
 
-Thanks. Can you also link it to the upstream issue with a comment?
+Added a comment and a link.
