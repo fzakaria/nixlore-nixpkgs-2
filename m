@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flask-babel: 2.0.0 -> 3.0.0
-Date: Thu, 19 Jan 2023 21:19:04 +0000
-Message-ID: <211654.r1262642249@nixpkgs.nixlore.dev>
-In-Reply-To: <211654@nixpkgs.nixlore.dev>
-References: <211654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.300.2 -> 2.301.1
+Date: Thu, 19 Jan 2023 21:19:27 +0000
+Message-ID: <211611.merged.1674163167@nixpkgs.nixlore.dev>
+In-Reply-To: <211611@nixpkgs.nixlore.dev>
+References: <211611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211654#pullrequestreview-1262642249
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211611
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please make sure to convert any use of `flaskbabel` in Nixpkgs.
+Merged into master as 5b32e6cb984b1c102bfacd961f3884844ebe8f4c.
