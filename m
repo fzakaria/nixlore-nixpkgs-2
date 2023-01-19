@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/make-options-doc: use dummy store for XML conversion
-Date: Thu, 19 Jan 2023 21:11:14 +0000
-Message-ID: <211648.c1397615482@nixpkgs.nixlore.dev>
-In-Reply-To: <211648@nixpkgs.nixlore.dev>
-References: <211648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: patch bash completion file to access python3
+Date: Thu, 19 Jan 2023 21:13:50 +0000
+Message-ID: <211617.c1397617854@nixpkgs.nixlore.dev>
+In-Reply-To: <211617@nixpkgs.nixlore.dev>
+References: <211617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211648#issuecomment-1397615482
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211617#issuecomment-1397617854
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(How did you find this PR so fast 😅? Are you watching `topic: nixos` or something?)
+Rebase onto staging. Sorry for the noise.
