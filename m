@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onefetch: 2.14.2 -> 2.15.1
-Date: Thu, 19 Jan 2023 19:35:13 +0000
-Message-ID: <211636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onefetch: 2.14.2 -> 2.15.1
+Date: Thu, 19 Jan 2023 19:35:14 +0000
+Message-ID: <211636.patch.6885007b2b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <211636@nixpkgs.nixlore.dev>
+References: <211636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211636/commits/6885007b2b4bbb506ba2a88f9d5b988db1090043
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/o2sh/onefetch/compare/2.14.2...2.15.1
 
 Changelog: https://github.com/o2sh/onefetch/blob/v2.15.1/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211636
-base-commit: 4f50411cfc6cb793479818dec6b88732474a4afe
+ pkgs/tools/misc/onefetch/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+index 934ef186ba1c..cbdbf46d9c06 100644
+--- a/pkgs/tools/misc/onefetch/default.nix
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , installShellFiles
+ , pkg-config
+@@ -15,30 +14,22 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "onefetch";
+-  version = "2.14.2";
++  version = "2.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "o2sh";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-LiX91GMJdmhosCZcL3JlzYRieqeQs+YWMAtKTzSBzZY=";
++    sha256 = "sha256-3wXZBPYths3+Vhtq4W2BTR47V63o0bq++fWLIpWrm7Y=";
+   };
+ 
+-  cargoSha256 = "sha256-D1GVwNpuqoiwJsWAZfTR9qUC1xuHR+O0bq9rxmgkYXk=";
++  cargoSha256 = "sha256-xBw2OMJMale4MWRyy6v0E0ZE4A98QXLyRu0k7L+9q8k=";
+ 
+   cargoPatches = [
+     # enable pkg-config feature of zstd
+     ./zstd-pkg-config.patch
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "use-iso-time-for-snapshot-tests";
+-      url = "https://github.com/o2sh/onefetch/commit/b8b0320d2d271bb10053403092833a26e57134d1.patch";
+-      hash = "sha256-LnC+UCvSwMePC4jBjrTKnbyypNvHHNevB2v4y+hv8Pc=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake installShellFiles pkg-config ];
+ 
+   buildInputs = [ zstd ]
