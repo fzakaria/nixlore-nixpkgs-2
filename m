@@ -1,70 +1,40 @@
-From: "m5x" <m5x@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kodi fails to build because of missing "EGL/eglextchromium.h"
-Date: Thu, 19 Jan 2023 10:38:23 +0000
-Message-ID: <211558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nomad: add LoadCredential option
+Date: Thu, 19 Jan 2023 10:38:45 +0000
+Message-ID: <211559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211558
-X-GitHub-Login: m5x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211559
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. add `kodi` to `environment.systemPackages` list in configuration.nix
-2. run `nixos-rebuild switch`
+###### Description of changes
+fixes: https://github.com/NixOS/nixpkgs/issues/178269
 
-### Build log
-```
-...
-[  4%] Built target pack-skins
-[  4%] Built target crossguid
-[  4%] Building CXX object build/network/httprequesthandler/python/CMakeFiles/network_httprequesthandlers_python.dir/HTTPPythonInvoker.cpp.o
-[  4%] Building CXX object build/network/httprequesthandler/python/CMakeFiles/network_httprequesthandlers_python.dir/HTTPPythonWsgiInvoker.cpp.o
-[  4%] Linking CXX static library network_httprequesthandlers_python.a
-[  4%] Built target network_httprequesthandlers_python
-[  5%] Building CXX object build/cores/RetroPlayer/process/X11/CMakeFiles/rp-process-x11.dir/RPProcessInfoX11.cpp.o
-[  5%] Linking CXX static library rp-process-x11.a
-[  5%] Built target rp-process-x11
-[  5%] Building CXX object build/cores/VideoPlayer/Process/X11/CMakeFiles/processX11.dir/ProcessInfoX11.cpp.o
-[  5%] Linking CXX static library processX11.a
-[  5%] Built target processX11
-[  5%] Building CXX object build/windowing/X11/CMakeFiles/windowing_X11.dir/GLContextEGL.cpp.o
-In file included from /build/source/xbmc/windowing/X11/GLContextEGL.cpp:16:
-/build/source/xbmc/windowing/X11/GLContextEGL.h:16:10: fatal error: EGL/eglextchromium.h: No such file or directory
-   16 | #include <EGL/eglextchromium.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [build/windowing/X11/CMakeFiles/windowing_X11.dir/build.make:76: build/windowing/X11/CMakeFiles/windowing_X11.dir/GLContextEGL.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:5054: build/windowing/X11/CMakeFiles/windowing_X11.dir/all] Error 2
-make: *** [Makefile:146: all] Error 2
-error: builder for '/nix/store/6g0ljp50j9y7mfs8i4lmli2lspiv6mx1-kodi-19.5.drv' failed with exit code 2
-error: 1 dependencies of derivation '/nix/store/q7ngwycy36cm2zjyp9hr6x21gqisvg3s-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/h0q80zrc3gbgbs2a4yj7kkd2yw4818mz-nixos-system-nixTest-23.05pre443927.6dccdc45851.drv' failed to build
-```
-### Additional context
-Tried on two nixos machines, both on unstable channel.
+###### Things done
 
-### Notify maintainers
-
-@aanderse
-@cpages
-@edwtjo
-@minijackson
-@peterhoeg
-@sephalon
-
-### Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.86, NixOS, 23.05 (Stoat), 23.05pre443927.6dccdc45851`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/211558
+GitHub: https://github.com/NixOS/nixpkgs/pull/211559
+base-commit: b4c6a87b240fe73d59ee71f72e513a514263c08b
