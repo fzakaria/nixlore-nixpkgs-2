@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: make email optional
-Date: Wed, 18 Jan 2023 21:49:09 +0000
-Message-ID: <209165.r1260821140@nixpkgs.nixlore.dev>
-In-Reply-To: <209165@nixpkgs.nixlore.dev>
-References: <209165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensbi: 1.1 -> 1.2
+Date: Thu, 19 Jan 2023 10:19:44 +0000
+Message-ID: <209120.merged.1674123584@nixpkgs.nixlore.dev>
+In-Reply-To: <209120@nixpkgs.nixlore.dev>
+References: <209120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209165#pullrequestreview-1260821140
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209120
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as 3836bf029740fa130b1565aa073afe938eac0171.
