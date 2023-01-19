@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] valgrind: make meta.platforms more accurate
-Date: Thu, 19 Jan 2023 20:43:23 +0000
-Message-ID: <211622.merged.1674161003@nixpkgs.nixlore.dev>
-In-Reply-To: <211622@nixpkgs.nixlore.dev>
-References: <211622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] rsbkb: init at 1.1
+Date: Thu, 19 Jan 2023 20:45:29 +0000
+Message-ID: <211647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211622
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211647
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1071e78042e4324775f87caaafdf6f580a764aa.
+Bot-based backport to `release-22.11`, triggered by a label in #211487.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211647
+base-commit: 247bcfdaa39c87b7b88bbcdeb7e51bc10ae5ddc4
