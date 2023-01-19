@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse.plugins.discourse-reactions: Init
-Date: Thu, 19 Jan 2023 12:16:59 +0000
-Message-ID: <210837.c1396889152@nixpkgs.nixlore.dev>
-In-Reply-To: <210837@nixpkgs.nixlore.dev>
-References: <210837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.nautilus:_43.1_=E2=86=92_43.2?=
+Date: Thu, 19 Jan 2023 13:48:48 +0000
+Message-ID: <211016.c1397007790@nixpkgs.nixlore.dev>
+In-Reply-To: <211016@nixpkgs.nixlore.dev>
+References: <211016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210837#issuecomment-1396889152
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211016#issuecomment-1397007790
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the `update.py` script should be able to handle this plugin. Can you try adding it to the [list of plugins](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/web-apps/discourse/update.py#L284-L304)?
+Successfully created backport PR #211581 for `release-22.11`.
