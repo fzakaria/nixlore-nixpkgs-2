@@ -1,20 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: add option to configure bulk upload
-Date: Wed, 18 Jan 2023 21:38:50 +0000
-Message-ID: <209001.c1396122026@nixpkgs.nixlore.dev>
-In-Reply-To: <209001@nixpkgs.nixlore.dev>
-References: <209001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convenient-test-manager: init at 1.2.1
+Date: Thu, 19 Jan 2023 09:28:57 +0000
+Message-ID: <208778.c1396677829@nixpkgs.nixlore.dev>
+In-Reply-To: <208778@nixpkgs.nixlore.dev>
+References: <208778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209001#issuecomment-1396122026
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208778#issuecomment-1396677829
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably need
-```
-extraOptions = {
-  "bulkupload.enabled" = false;
-};
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1730
