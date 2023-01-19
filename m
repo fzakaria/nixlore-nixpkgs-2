@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-compute: 29.0.0 -> 29.1.0
-Date: Thu, 19 Jan 2023 09:07:48 +0000
-Message-ID: <211541.patch.8d45acc8367f@nixpkgs.nixlore.dev>
-In-Reply-To: <211541@nixpkgs.nixlore.dev>
-References: <211541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.trove-classifiers: 2022.12.22 -> 2023.1.12
+Date: Thu, 19 Jan 2023 09:12:06 +0000
+Message-ID: <211473.merged.1674119526@nixpkgs.nixlore.dev>
+In-Reply-To: <211473@nixpkgs.nixlore.dev>
+References: <211473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211541/commits/8d45acc8367ffd105bfba7be8c6ecceb44a7bc00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 00245ed3ffc7..325c38412004 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-compute";
--  version = "29.0.0";
-+  version = "29.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-wkRmH/3MMxeTZr7KQMZQbjPHs2GSxAjJFZlSp75pUPI=";
-+    hash = "sha256-LVobrn9dMHyh6FDX6D/tnIOdT2NbEKS40/i8YJisKIg=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as dcc6932f8d3a8b70274e4b10cdea7ae0390a4769.
