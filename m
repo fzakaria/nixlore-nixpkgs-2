@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/goeland: init
-Date: Thu, 19 Jan 2023 21:16:31 +0000
-Message-ID: <206099.rc1081871984@nixpkgs.nixlore.dev>
+Date: Thu, 19 Jan 2023 23:41:08 +0000
+Message-ID: <206099.rc1081979083@nixpkgs.nixlore.dev>
 In-Reply-To: <206099.rc1071663561@nixpkgs.nixlore.dev>
 References: <206099@nixpkgs.nixlore.dev> <206099.rc1071663561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#discussion_r1081871984
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#discussion_r1081979083
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  options.services.goeland = {
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/development/assertions.section.md
-
-Let me know if you need any clarification.
+Thank you!
+Done: https://github.com/NixOS/nixpkgs/pull/206099/files#diff-b130a3abb4626d90fd8792f2a93102b9c99f841b19787b1be01146b57c971ed7R64
+I tested one last time that everything works well also.
