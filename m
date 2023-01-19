@@ -1,27 +1,15 @@
-From: "tehmatt" <tehmatt@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flac2all: init at version 5.1
-Date: Thu, 19 Jan 2023 04:07:01 +0000
-Message-ID: <206026.rc1080786362@nixpkgs.nixlore.dev>
-In-Reply-To: <206026.rc1080608285@nixpkgs.nixlore.dev>
-References: <206026@nixpkgs.nixlore.dev> <206026.rc1080608285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-mobile: init
+Date: Thu, 19 Jan 2023 21:50:40 +0000
+Message-ID: <206054.c1397653107@nixpkgs.nixlore.dev>
+In-Reply-To: <206054@nixpkgs.nixlore.dev>
+References: <206054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206026#discussion_r1080786362
-X-GitHub-Login: tehmatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206054#issuecomment-1397653107
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/flac2all/default.nix b/pkgs/applications/audio/flac2all/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    lame
-> +    # Optional deps
-> +    opusTools
-> +    vorbis-tools
-> +    ffmpeg
-> +  ];
-> +
-> +  # Untested
-
-It feels a bit awkward, but does work
+Great to see this! I see firefox-mobile is mentioned on https://nixos.wiki/wiki/PinePhone#Browsing so it'd be nice to have this as part of NixOS!
