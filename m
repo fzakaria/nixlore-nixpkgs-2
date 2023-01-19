@@ -1,15 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg: DBG: chan_4 [pinentry to agent_genkey] <- ERR 67108949 No pinentry <GPG Agent>
-Date: Thu, 19 Jan 2023 08:15:17 +0000
-Message-ID: <210375.c1396593430@nixpkgs.nixlore.dev>
-In-Reply-To: <210375@nixpkgs.nixlore.dev>
-References: <210375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacreader: 9.10.0 -> 9.11.0
+Date: Thu, 19 Jan 2023 08:43:54 +0000
+Message-ID: <210175.r1261335441@nixpkgs.nixlore.dev>
+In-Reply-To: <210175@nixpkgs.nixlore.dev>
+References: <210175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210375#issuecomment-1396593430
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210175#pullrequestreview-1261335441
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the `gpg --homedir .` command to work correctly, must run `gpg-agent` with the `--home .` parameter.
+Approved.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
