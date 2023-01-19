@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] rocm-related: implement more derivations
-Date: Thu, 19 Jan 2023 12:59:06 +0000
-Message-ID: <206995.c1396937049@nixpkgs.nixlore.dev>
-In-Reply-To: <206995@nixpkgs.nixlore.dev>
-References: <206995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: fix the output directory layout with -Dgnuinstall=ON
+Date: Thu, 19 Jan 2023 13:51:40 +0000
+Message-ID: <207034.merged.1674136300@nixpkgs.nixlore.dev>
+In-Reply-To: <207034@nixpkgs.nixlore.dev>
+References: <207034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206995#issuecomment-1396937049
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207034
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work, thanks!
+Merged into master as f837537cdd8abdc9bc78541a3d36edb98e6ac6e5.
