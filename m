@@ -1,19 +1,24 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vagrant fails to build on NixOS x86_64
-Date: Thu, 19 Jan 2023 19:22:56 +0000
-Message-ID: <211153.c1397489653@nixpkgs.nixlore.dev>
-In-Reply-To: <211153@nixpkgs.nixlore.dev>
-References: <211153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsbkb: init at 1.1
+Date: Thu, 19 Jan 2023 19:30:19 +0000
+Message-ID: <211487.c1397496787@nixpkgs.nixlore.dev>
+In-Reply-To: <211487@nixpkgs.nixlore.dev>
+References: <211487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211153#issuecomment-1397489653
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211487#issuecomment-1397496787
+X-GitHub-Login: ProducerMatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 That's a very good point, thanks, I've missed that detail.
+Ok, does anybody know why my git rebases pull random unrelated commits in? I must be doing something different from what you guys are.
 
-I've been attempting to build the `staging` branch however it's a lot to build and I really don't have the system capacity at hand for that at the moment.
+1. Accepted Anderson's suggestions on the GH web interface
+2. Pulled the GitHub branch to my local one
+3. Ran `git rebase -i HEAD~5` to get the interactive rebase page
+4. Left the original commit at "pick", set the second to "squash" so a note would be added, set the other 3 to "fixup"
+5. The result correctly merged all those commits.
+6. Push to GH and discover that the PR randomly tagged @figsoda's commit despite it being totally unrelated.
 
-I would think that that PR fixes it, however, I'm not able to confirm it and will wait for the next `staging` merge to happen and then confirm by closing this issue.
+This was happening last time I submitted a PR as well.
