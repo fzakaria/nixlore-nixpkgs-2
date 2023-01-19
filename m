@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensbi: 1.1 -> 1.2
-Date: Thu, 19 Jan 2023 10:19:44 +0000
-Message-ID: <209120.merged.1674123584@nixpkgs.nixlore.dev>
-In-Reply-To: <209120@nixpkgs.nixlore.dev>
-References: <209120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pjsip: add patches for CVE-2022-23537 & CVE-2022-23547
+Date: Thu, 19 Jan 2023 12:50:49 +0000
+Message-ID: <209500.c1396926814@nixpkgs.nixlore.dev>
+In-Reply-To: <209500@nixpkgs.nixlore.dev>
+References: <209500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209120
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209500#issuecomment-1396926814
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3836bf029740fa130b1565aa073afe938eac0171.
+@risicle I add it to https://github.com/NixOS/nixpkgs/pull/207806. Upstream is also going to add the patch.
