@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages: use libcxxrt on FreeBSD
-Date: Thu, 19 Jan 2023 15:34:30 +0000
-Message-ID: <211230.rc1081446328@nixpkgs.nixlore.dev>
-In-Reply-To: <211230.patch.1d20fb63f225@nixpkgs.nixlore.dev>
-References: <211230@nixpkgs.nixlore.dev> <211230.patch.1d20fb63f225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godns: 2.9.1 -> 2.9.2-1
+Date: Thu, 19 Jan 2023 15:36:39 +0000
+Message-ID: <211540.c1397171269@nixpkgs.nixlore.dev>
+In-Reply-To: <211540@nixpkgs.nixlore.dev>
+References: <211540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211230#discussion_r1081446328
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211540#issuecomment-1397171269
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-> @@ -125,7 +125,7 @@ let
->        cc = tools.clang-unwrapped;
->        libcxx = targetLlvmLibraries.libcxx;
->        extraPackages = [
-> -        targetLlvmLibraries.libcxxabi
-> +        libcxx.cxxabiLib
-
-I think you want
-```suggestion
-        targetLlvmLibraries.libcxx.cxxabiLib
-```
-?
+@ofborg build godns.src
