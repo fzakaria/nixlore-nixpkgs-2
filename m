@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] makeSetupHook: make "name" argument mandatory
-Date: Thu, 19 Jan 2023 12:57:15 +0000
-Message-ID: <211424.r1261733331@nixpkgs.nixlore.dev>
-In-Reply-To: <211424@nixpkgs.nixlore.dev>
-References: <211424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-stocks: init at 1.0.14
+Date: Thu, 19 Jan 2023 13:01:41 +0000
+Message-ID: <211349.c1396940523@nixpkgs.nixlore.dev>
+In-Reply-To: <211349@nixpkgs.nixlore.dev>
+References: <211349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211424#pullrequestreview-1261733331
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211349#issuecomment-1396940523
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1731
