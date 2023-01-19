@@ -1,155 +1,81 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: add boole.nvim
-Date: Thu, 19 Jan 2023 16:52:01 +0000
-Message-ID: <211577.c1397295507@nixpkgs.nixlore.dev>
-In-Reply-To: <211577@nixpkgs.nixlore.dev>
-References: <211577@nixpkgs.nixlore.dev>
+Subject: ghcWithPackages doesn't work for hadrian-built GHCs
+Date: Thu, 19 Jan 2023 16:52:17 +0000
+Message-ID: <211608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211577#issuecomment-1397295507
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211608
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211577` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Currently building a `ghcWithPackages` environment with any hadrian-based GHC (`ghcHEAD` and some GHC bindists built using hadrian, e.g. `pkgsMusl.haskell.packages.ghc924Binary.ghc`) will result in this error message (with different paths of course):
 
-  2 packages failed to build:
+```
+rm: cannot remove '/nix/store/ylcbm48pg76k91xiph8sjaink9bpkwfa-ghc-musl-9.7.20221224-with-packages/lib/ghc-9.7.20221224/package.conf.d/package.cache.lock': No such file or directory
+```
 
-- vimPlugins.YouCompleteMe
-- vimPlugins.vim-clap
+This is because hadrian-built GHCs have a different layout in the libdir:
 
-  132 packages built:
+```
+result/lib/ghc-9.2.4/
+result/lib/ghc-9.2.4/bin
+result/lib/ghc-9.2.4/lib
+result/lib/ghc-9.2.4/lib/bin
+result/lib/ghc-9.2.4/lib/html
+result/lib/ghc-9.2.4/lib/latex
+result/lib/ghc-9.2.4/lib/package.conf.d
+result/lib/ghc-9.2.4/lib/x86_64-linux-ghc-9.2.4
+```
 
-- tests.vim.test_vim_with_vim_nix_using_plug
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.aerial-nvim
-- vimPlugins.asyncrun-vim
-- vimPlugins.barbecue-nvim
-- vimPlugins.boole-nvim
-- vimPlugins.calendar-vim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.chad
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.coc-lua
-- vimPlugins.comment-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.copilot-vim
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.crates-nvim
-- vimPlugins.dial-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.edge
-- vimPlugins.editorconfig-vim
-- vimPlugins.fern-vim
-- vimPlugins.friendly-snippets
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.git-blame-nvim
-- vimPlugins.glow-nvim
-- vimPlugins.gruvbox-material
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.hydra-nvim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.lf-vim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.lspsaga-nvim-original
-- vimPlugins.luasnip
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neorg
-- vimPlugins.neoscroll-nvim
-- vimPlugins.neotest
-- vimPlugins.neotest-haskell
-- vimPlugins.nightfox-nvim
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lastplace
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-neoclip-lua
-- vimPlugins.nvim-notify
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ts-context-commentstring
-- vimPlugins.nvim-ts-rainbow2
-- vimPlugins.octo-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rose-pine
-- vimPlugins.satellite-nvim
-- vimPlugins.sideways-vim
-- vimPlugins.sonokai
-- vimPlugins.ssr
-- vimPlugins.switch-vim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-manix
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.toggleterm-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.treesj
-- vimPlugins.trouble-nvim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-airline
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-go
-- vimPlugins.vim-graphql
-- vimPlugins.vim-lsp
-- vimPlugins.vim-matchup
-- vimPlugins.vim-plug
-- vimPlugins.vim-rooter
-- vimPlugins.vim-sleuth
-- vimPlugins.vim-slime
-- vimPlugins.vim-snippets
-- vimPlugins.vim-zettel
-- vimPlugins.vimtex
-- vimPlugins.windows-nvim
-- vimPlugins.zoxide-vim
+It used to be:
+
+```
+result/lib/ghc-9.2.4/
+result/lib/ghc-9.2.4/Cabal-3.6.3.0
+result/lib/ghc-9.2.4/array-0.5.4.0
+result/lib/ghc-9.2.4/base-4.16.3.0
+result/lib/ghc-9.2.4/bin
+result/lib/ghc-9.2.4/binary-0.8.9.0
+result/lib/ghc-9.2.4/bytestring-0.11.3.1
+result/lib/ghc-9.2.4/containers-0.6.5.1
+result/lib/ghc-9.2.4/deepseq-1.4.6.1
+result/lib/ghc-9.2.4/directory-1.3.6.2
+result/lib/ghc-9.2.4/exceptions-0.10.4
+result/lib/ghc-9.2.4/filepath-1.4.2.2
+result/lib/ghc-9.2.4/ghc-9.2.4
+result/lib/ghc-9.2.4/ghc-bignum-1.2
+result/lib/ghc-9.2.4/ghc-boot-9.2.4
+result/lib/ghc-9.2.4/ghc-boot-th-9.2.4
+result/lib/ghc-9.2.4/ghc-compact-0.1.0.0
+result/lib/ghc-9.2.4/ghc-heap-9.2.4
+result/lib/ghc-9.2.4/ghc-prim-0.8.0
+result/lib/ghc-9.2.4/ghci-9.2.4
+result/lib/ghc-9.2.4/haskeline-0.8.2
+result/lib/ghc-9.2.4/hpc-0.6.1.0
+result/lib/ghc-9.2.4/html
+result/lib/ghc-9.2.4/include
+result/lib/ghc-9.2.4/integer-gmp-1.1
+result/lib/ghc-9.2.4/latex
+result/lib/ghc-9.2.4/libiserv-9.2.4
+result/lib/ghc-9.2.4/mtl-2.2.2
+result/lib/ghc-9.2.4/package.conf.d
+result/lib/ghc-9.2.4/parsec-3.1.15.0
+result/lib/ghc-9.2.4/pretty-1.1.3.6
+result/lib/ghc-9.2.4/process-1.6.13.2
+result/lib/ghc-9.2.4/rts
+result/lib/ghc-9.2.4/stm-2.5.0.2
+result/lib/ghc-9.2.4/template-haskell-2.18.0.0
+result/lib/ghc-9.2.4/terminfo-0.4.1.5
+result/lib/ghc-9.2.4/text-1.2.5.0
+result/lib/ghc-9.2.4/time-1.11.1.1
+result/lib/ghc-9.2.4/transformers-0.5.6.2
+result/lib/ghc-9.2.4/unix-2.7.2.2
+result/lib/ghc-9.2.4/xhtml-3000.2.2.1
+```
+
+Accounting for this is easy enough, but from a bit of tinkering it seems that simply adjust `libDir` in the `withPackages` wrapper doesn't do the trick (before e.g. `/nix/store/rwraw7nhqvc05wcc1zqrxyaickbrdhnd-ghc-9.2.4/lib/ghc-9.2.4`, after e.g. `/nix/store/j80fx40gr97l5zs05p1d0yrnwh67bgq4-ghc-9.7.20221224/lib/ghc-9.7.20221224/lib` according to `ghc --info`).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211608
