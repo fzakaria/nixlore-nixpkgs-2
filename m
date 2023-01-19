@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-gtk: 0.2.7 -> 0.4.1
-Date: Thu, 19 Jan 2023 14:47:11 +0000
-Message-ID: <205364.merged.1674139631@nixpkgs.nixlore.dev>
-In-Reply-To: <205364@nixpkgs.nixlore.dev>
-References: <205364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] river-tag-overlay: init at 1.0.0
+Date: Thu, 19 Jan 2023 20:23:50 +0000
+Message-ID: <205513.c1397552379@nixpkgs.nixlore.dev>
+In-Reply-To: <205513@nixpkgs.nixlore.dev>
+References: <205513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205364
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205513#issuecomment-1397552379
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c72e8a575d1dcec22b090bdbecc649da3694df.
+ok, marked as broken on `Aarch64`. I think this is ready. Thanks for all the help with review @urandom2
