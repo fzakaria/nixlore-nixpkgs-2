@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: 8.4.1 -> 8.4.2
-Date: Thu, 19 Jan 2023 23:44:57 +0000
-Message-ID: <211546.merged.1674171897@nixpkgs.nixlore.dev>
-In-Reply-To: <211546@nixpkgs.nixlore.dev>
-References: <211546@nixpkgs.nixlore.dev>
+Subject: Re: handbrake: cant build its ffmpeg
+Date: Thu, 19 Jan 2023 23:48:58 +0000
+Message-ID: <211297.c1397752920@nixpkgs.nixlore.dev>
+In-Reply-To: <211297@nixpkgs.nixlore.dev>
+References: <211297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211546
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211297#issuecomment-1397752920
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62421286a257d8efa457b536da8ff8ea0a5be286.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/builders-unstable-cant-find-sdl2/24797/1
