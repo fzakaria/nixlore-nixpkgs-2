@@ -1,15 +1,15 @@
-From: "Kaisia-Estrel" <Kaisia-Estrel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fennel-language-server: init at 2022-10-26
-Date: Thu, 19 Jan 2023 13:18:38 +0000
-Message-ID: <209173.reopened.1674134318@nixpkgs.nixlore.dev>
-In-Reply-To: <209173@nixpkgs.nixlore.dev>
-References: <209173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligo: 0.58.0 -> 0.59.0
+Date: Thu, 19 Jan 2023 15:47:41 +0000
+Message-ID: <209143.merged.1674143261@nixpkgs.nixlore.dev>
+In-Reply-To: <209143@nixpkgs.nixlore.dev>
+References: <209143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209173
-X-GitHub-Login: Kaisia-Estrel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209143
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as d74eee696f822c34b29fb3e34baf52d875726a68.
