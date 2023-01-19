@@ -1,17 +1,24 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "syberant" <syberant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whalebird: 4.6.5 -> 4.7.4
-Date: Thu, 19 Jan 2023 12:31:56 +0000
-Message-ID: <210506.r1261693753@nixpkgs.nixlore.dev>
-In-Reply-To: <210506@nixpkgs.nixlore.dev>
-References: <210506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.19.0 -> 0.20.0
+Date: Thu, 19 Jan 2023 13:25:23 +0000
+Message-ID: <210498.r1261783335@nixpkgs.nixlore.dev>
+In-Reply-To: <210498@nixpkgs.nixlore.dev>
+References: <210498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210506#pullrequestreview-1261693753
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210498#pullrequestreview-1261783335
+X-GitHub-Login: syberant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Alright, leaving them sounds good. Thanks for your help!
+
+Then concretely I propose the following `buildInputs` which should work on darwin as well:
+```nix
+  buildInputs = [ curl ] ++ (if stdenv.isDarwin
+    then [ libiconv Security SystemConfiguration ]
+    else [ openssl ]);
+```
