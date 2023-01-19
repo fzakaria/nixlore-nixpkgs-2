@@ -1,27 +1,19 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pureref: init at 1.11.1
-Date: Thu, 19 Jan 2023 19:15:00 +0000
-Message-ID: <211508.rc1081710274@nixpkgs.nixlore.dev>
-In-Reply-To: <211508.rc1081703316@nixpkgs.nixlore.dev>
-References: <211508@nixpkgs.nixlore.dev> <211508.rc1081703316@nixpkgs.nixlore.dev>
+Subject: Re: vagrant fails to build on NixOS x86_64
+Date: Thu, 19 Jan 2023 19:22:56 +0000
+Message-ID: <211153.c1397489653@nixpkgs.nixlore.dev>
+In-Reply-To: <211153@nixpkgs.nixlore.dev>
+References: <211153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211508#discussion_r1081710274
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211153#issuecomment-1397489653
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/pureref/default.nix b/pkgs/applications/graphics/pureref/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Reference Image Viewer";
-> +    homepage = "https://www.pureref.com";
-> +    license = licenses.unfree;
-> +    maintainers = with maintainers; [ elnudev ];
-> +    platforms = platforms.linux;
+@jerith666 That's a very good point, thanks, I've missed that detail.
 
-Oops, fixed that.
+I've been attempting to build the `staging` branch however it's a lot to build and I really don't have the system capacity at hand for that at the moment.
+
+I would think that that PR fixes it, however, I'm not able to confirm it and will wait for the next `staging` merge to happen and then confirm by closing this issue.
