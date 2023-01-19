@@ -1,17 +1,15 @@
-From: "roman" <roman@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] locate-dominating-file: init 0.0.1
-Date: Thu, 19 Jan 2023 04:37:33 +0000
-Message-ID: <210256.c1396429574@nixpkgs.nixlore.dev>
-In-Reply-To: <210256@nixpkgs.nixlore.dev>
-References: <210256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocaml: add unsafe string support
+Date: Thu, 19 Jan 2023 05:55:44 +0000
+Message-ID: <210138.merged.1674107744@nixpkgs.nixlore.dev>
+In-Reply-To: <210138@nixpkgs.nixlore.dev>
+References: <210138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#issuecomment-1396429574
-X-GitHub-Login: roman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210138
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the bats dependency is not building correctly on arm Archs.
-
-What do we do on such situations?
+Merged into master as 0b9f9e8621e2bc5b98bb396e7a1740f9aaf22bf4.
