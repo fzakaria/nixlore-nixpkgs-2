@@ -1,37 +1,155 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/nginx: update test script
-Date: Thu, 19 Jan 2023 16:51:14 +0000
-Message-ID: <211607.patch.7ec7922b04f6@nixpkgs.nixlore.dev>
-In-Reply-To: <211607@nixpkgs.nixlore.dev>
-References: <211607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: add boole.nvim
+Date: Thu, 19 Jan 2023 16:52:01 +0000
+Message-ID: <211577.c1397295507@nixpkgs.nixlore.dev>
+In-Reply-To: <211577@nixpkgs.nixlore.dev>
+References: <211577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211607/commits/7ec7922b04f6775b2fb3416fd85cea26e7480f81
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211577#issuecomment-1397295507
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/nginx.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 211577` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
-index d9d073822a14..2a7e0f48d868 100644
---- a/nixos/tests/nginx.nix
-+++ b/nixos/tests/nginx.nix
-@@ -67,10 +67,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-   };
- 
-   testScript = { nodes, ... }: let
--    etagSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/etagSystem";
--    justReloadSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/justReloadSystem";
--    reloadRestartSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/reloadRestartSystem";
--    reloadWithErrorsSystem = "${nodes.webserver.config.system.build.toplevel}/specialisation/reloadWithErrorsSystem";
-+    etagSystem = "${nodes.webserver.system.build.toplevel}/specialisation/etagSystem";
-+    justReloadSystem = "${nodes.webserver.system.build.toplevel}/specialisation/justReloadSystem";
-+    reloadRestartSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadRestartSystem";
-+    reloadWithErrorsSystem = "${nodes.webserver.system.build.toplevel}/specialisation/reloadWithErrorsSystem";
-   in ''
-     url = "http://localhost/index.html"
- 
+  2 packages failed to build:
+
+- vimPlugins.YouCompleteMe
+- vimPlugins.vim-clap
+
+  132 packages built:
+
+- tests.vim.test_vim_with_vim_nix_using_plug
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.asyncrun-vim
+- vimPlugins.barbecue-nvim
+- vimPlugins.boole-nvim
+- vimPlugins.calendar-vim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chad
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.coc-lua
+- vimPlugins.comment-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-vim
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.crates-nvim
+- vimPlugins.dial-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.edge
+- vimPlugins.editorconfig-vim
+- vimPlugins.fern-vim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.git-blame-nvim
+- vimPlugins.glow-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hydra-nvim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lf-vim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.lspsaga-nvim-original
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neorg
+- vimPlugins.neoscroll-nvim
+- vimPlugins.neotest
+- vimPlugins.neotest-haskell
+- vimPlugins.nightfox-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lastplace
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-neoclip-lua
+- vimPlugins.nvim-notify
+- vimPlugins.nvim-snippy
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-context-commentstring
+- vimPlugins.nvim-ts-rainbow2
+- vimPlugins.octo-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.satellite-nvim
+- vimPlugins.sideways-vim
+- vimPlugins.sonokai
+- vimPlugins.ssr
+- vimPlugins.switch-vim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.toggleterm-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.treesj
+- vimPlugins.trouble-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-airline
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-go
+- vimPlugins.vim-graphql
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-plug
+- vimPlugins.vim-rooter
+- vimPlugins.vim-sleuth
+- vimPlugins.vim-slime
+- vimPlugins.vim-snippets
+- vimPlugins.vim-zettel
+- vimPlugins.vimtex
+- vimPlugins.windows-nvim
+- vimPlugins.zoxide-vim
