@@ -1,21 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/goeland: init
-Date: Wed, 18 Jan 2023 23:40:50 +0000
-Message-ID: <206099.r1260934438@nixpkgs.nixlore.dev>
-In-Reply-To: <206099@nixpkgs.nixlore.dev>
-References: <206099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: fix web app linking
+Date: Thu, 19 Jan 2023 02:15:07 +0000
+Message-ID: <206401.merged.1674094507@nixpkgs.nixlore.dev>
+In-Reply-To: <206401@nixpkgs.nixlore.dev>
+References: <206401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#pullrequestreview-1260934438
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-> Thanks for the review, did learn a few things!
-
-Awesome! Looks good to me 👍
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as 3d14bd27f43b7c3ae7c9094407cedbb211941272.
