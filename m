@@ -1,35 +1,45 @@
 From: "Yingchi Long" <i@lyc.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add inclyc
-Date: Thu, 19 Jan 2023 13:52:37 +0000
-Message-ID: <211583.patch.e8ac5fb88458@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.colejcummins.llvm-syntax-highlighting: init at 0.0.3
+Date: Thu, 19 Jan 2023 13:52:38 +0000
+Message-ID: <211583.patch.2e126eb0f840@nixpkgs.nixlore.dev>
 In-Reply-To: <211583@nixpkgs.nixlore.dev>
 References: <211583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211583/commits/e8ac5fb884587dce3a6a2035d363d25be8534e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211583/commits/2e126eb0f84033e00e30a0ed2d5e20c0a0d9c771
 X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3f534813908c..bf793613d4a6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6166,6 +6166,12 @@
-     githubId = 4085046;
-     name = "Imuli";
-   };
-+  inclyc = {
-+    email = "i@lyc.dev";
-+    github = "inclyc";
-+    githubId = 36667224;
-+    name = "Yingchi Long";
-+  };
-   ineol = {
-     email = "leo.stefanesco@gmail.com";
-     github = "ineol";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index ea6206bf39af..04611c96188c 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -706,6 +706,22 @@ let
+         };
+       };
+ 
++      colejcummins.llvm-syntax-highlighting = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "llvm-syntax-highlighting";
++          publisher = "colejcummins";
++          version = "0.0.3";
++          sha256 = "sha256-D5zLp3ruq0F9UFT9emgOBDLr1tya2Vw52VvCc40TtV0=";
++        };
++        meta = with lib; {
++          description = "Lightweight syntax highlighting for LLVM IR";
++          homepage = "https://github.com/colejcummins/llvm-syntax-highlighting";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=colejcummins.llvm-syntax-highlighting";
++          maintainers = with lib.maintainers; [ inclyc ];
++          license = licenses.mit;
++        };
++      };
++
+       coolbear.systemd-unit-file = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           publisher = "coolbear";
