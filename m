@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eirnym" <eirnym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: 7.2.0 -> 9.5.0
-Date: Thu, 19 Jan 2023 14:50:16 +0000
-Message-ID: <207236.merged.1674139816@nixpkgs.nixlore.dev>
-In-Reply-To: <207236@nixpkgs.nixlore.dev>
-References: <207236@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.8-staging-2022-12-01_=E2=86=92?= =?utf-8?q?_2.1.8-staging-2023-01-10?=
+Date: Thu, 19 Jan 2023 18:45:29 +0000
+Message-ID: <207424.c1397445337@nixpkgs.nixlore.dev>
+In-Reply-To: <207424@nixpkgs.nixlore.dev>
+References: <207424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207236
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207424#issuecomment-1397445337
+X-GitHub-Login: eirnym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48f66c079c8bddbb19b7d14f7777d101a33dc025.
+ What's about date in the title?  why this date is kind'a old in comparison to the file contents?
