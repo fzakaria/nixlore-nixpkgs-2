@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h5utils: 1.13.1 -> 1.13.2
-Date: Thu, 19 Jan 2023 01:07:52 +0000
-Message-ID: <211440.merged.1674090472@nixpkgs.nixlore.dev>
-In-Reply-To: <211440@nixpkgs.nixlore.dev>
-References: <211440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangram: 1.3.2 -> 2.0
+Date: Thu, 19 Jan 2023 01:10:48 +0000
+Message-ID: <211431.rc1080717466@nixpkgs.nixlore.dev>
+In-Reply-To: <211431.patch.90a772967006@nixpkgs.nixlore.dev>
+References: <211431@nixpkgs.nixlore.dev> <211431.patch.90a772967006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211431#discussion_r1080717466
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3892b6fd780a0291e86ae0ec8328e5c0d6912d1.
+> diff --git a/pkgs/applications/networking/instant-messengers/tangram/default.nix b/pkgs/applications/networking/instant-messengers/tangram/default.nix
+> @@ -27,15 +45,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (gst-plugins-good.override { gtkSupport = true; })
+> +    gst-plugins-bad
+> +  ]);
+> +
+> +  dontPatchShebangs = true;
+>    dontWrapGApps = true;
+>  
+>    # Fixes https://github.com/NixOS/nixpkgs/issues/31168
+
+Is this pointing to the wrong issue?
