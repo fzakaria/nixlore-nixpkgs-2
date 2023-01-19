@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/chrony: disable PrivateDevices setting
-Date: Thu, 19 Jan 2023 15:43:35 +0000
-Message-ID: <210959.c1397185069@nixpkgs.nixlore.dev>
-In-Reply-To: <210959@nixpkgs.nixlore.dev>
-References: <210959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cairosvg: 2.5.2 -> 2.6.0
+Date: Thu, 19 Jan 2023 15:56:02 +0000
+Message-ID: <211018.merged.1674143762@nixpkgs.nixlore.dev>
+In-Reply-To: <211018@nixpkgs.nixlore.dev>
+References: <211018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210959#issuecomment-1397185069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211018
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin please edit previous comments and add a space or remove one to trigger ofborg instead of posting the same comment over and over again. Thanks
+Merged into master as bc577eeb386477c744d5a959f8b76945ef82bbd3.
