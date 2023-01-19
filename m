@@ -1,59 +1,73 @@
 From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] braille-printer-app: init at unstable-2022-11-25
-Date: Thu, 19 Jan 2023 17:17:51 +0000
-Message-ID: <211615.patch.8af064dbfad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] cups-browsed: init at 2.0b1
+Date: Thu, 19 Jan 2023 17:17:52 +0000
+Message-ID: <211615.patch.8c6eed63c17c@nixpkgs.nixlore.dev>
 In-Reply-To: <211615@nixpkgs.nixlore.dev>
 References: <211615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615/commits/8af064dbfad2426f137bd10e1adb6a5e634f2207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615/commits/8c6eed63c17cd4e1912f365aa14303f3bdca02be
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../printing/braille-printer-app/default.nix  | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/printing/braille-printer-app/default.nix
+ .../printing/cups-browsed/default.nix         | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/printing/cups-browsed/default.nix
 
-diff --git a/pkgs/applications/printing/braille-printer-app/default.nix b/pkgs/applications/printing/braille-printer-app/default.nix
+diff --git a/pkgs/applications/printing/cups-browsed/default.nix b/pkgs/applications/printing/cups-browsed/default.nix
 new file mode 100644
-index 000000000000..cc02e246b04b
+index 000000000000..295f24e13649
 --- /dev/null
-+++ b/pkgs/applications/printing/braille-printer-app/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/applications/printing/cups-browsed/default.nix
+@@ -0,0 +1,60 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, autoreconfHook
 +, pkg-config
 +, cups
-+, liblouis
++, libcupsfilters
++, libppd
++, glib
++, libresolv
++, withAvahi ? true
++, avahi
++, withLDAP ? true
++, openldap
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "braille-printer-app";
-+  version = "unstable-2022-11-25";
++  pname = "cups-browsed";
++  version = "2.0b2";
 +
 +  src = fetchFromGitHub {
 +    owner = "OpenPrinting";
-+    repo = pname;
-+    rev = "9304787c0797c5d99a5a0d17493c9c2b21865bc8";
-+    hash = "sha256-kq1zIqp26I5/4De5PxvDEulhlzn5mQ2HnDNzO6H4Dac=";
++    repo = "cups-browsed";
++    rev = version;
++    hash = "sha256-IJMavKZVNmniHNC6XbffoP6UzFD9wgzRAKrdsGsrH4E=";
 +  };
 +
 +  nativeBuildInputs = [ autoreconfHook pkg-config ];
 +  buildInputs = [
 +    cups
-+    liblouis
-+  ];
++    glib
++    libppd
++    libcupsfilters
++  ] ++ lib.optionals withAvahi [ avahi ]
++    ++ lib.optionals withLDAP [ openldap ]
++    ++ lib.optionals stdenv.isDarwin [ libresolv ];
 +
-+  postConfigure = ''
-+    # Patch shebangs of generated build scripts
-+    patchShebangs filter
-+  '';
++  # From weechat:
++  # Fix '_res_9_init: undefined symbol' error
++  CFLAGS = lib.optionalString stdenv.isDarwin "-DBIND_8_COMPAT=1 -lresolv";
++
++  configureFlags = [ "--with-rcdir=no" ]
++    ++ lib.optionals (!withAvahi) [ "--disable-avahi" ]
++    ++ lib.optionals (!withLDAP) [ "--disable-ldap" ];
 +
 +  makeFlags = [
 +    "CUPS_SERVERBIN=$(out)/lib/cups"
@@ -62,8 +76,8 @@ index 000000000000..cc02e246b04b
 +  ];
 +
 +  meta = with lib; {
-+    description = "OpenPrinting Braille Printer Application";
-+    homepage = "https://github.com/OpenPrinting/braille-printer-app";
++    description = "Helper daemon to browse the network for remote CUPS queues and IPP network printers";
++    homepage = "https://github.com/OpenPrinting/cups-browsed";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ tmarkus ];
 +    platforms = platforms.unix;
@@ -71,15 +85,17 @@ index 000000000000..cc02e246b04b
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5fc572a2f765..d78ee756efd3 100644
+index d78ee756efd3..1ebb97cd7bc5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28497,6 +28497,8 @@ with pkgs;
+@@ -28789,6 +28789,10 @@ with pkgs;
  
-   bottles-unwrapped = callPackage ../applications/misc/bottles { };
+   cuneiform = callPackage ../tools/graphics/cuneiform {};
  
-+  braille-printer-app = callPackage ../applications/printing/braille-printer-app { };
++  cups-browsed = callPackage ../applications/printing/cups-browsed {
++    inherit (darwin) libresolv;
++  };
 +
-   brave = callPackage ../applications/networking/browsers/brave { };
+   curseradio = callPackage ../applications/audio/curseradio { };
  
-   break-time = callPackage ../applications/misc/break-time {
+   curtail = callPackage ../applications/graphics/curtail { };
