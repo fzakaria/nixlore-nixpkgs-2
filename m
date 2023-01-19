@@ -1,19 +1,29 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fxload:_updated_to_newer_version_from_libusb1?= =?utf-8?q?=E2=80=99s_examples?=
-Date: Thu, 19 Jan 2023 12:14:54 +0000
-Message-ID: <208253.c1396886681@nixpkgs.nixlore.dev>
-In-Reply-To: <208253@nixpkgs.nixlore.dev>
-References: <208253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yewtube: init at 2.9.0, replace mps-youtube
+Date: Thu, 19 Jan 2023 14:38:44 +0000
+Message-ID: <208214.rc1081358050@nixpkgs.nixlore.dev>
+In-Reply-To: <208214.rc1064198478@nixpkgs.nixlore.dev>
+References: <208214@nixpkgs.nixlore.dev> <208214.rc1064198478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208253#issuecomment-1396886681
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208214#discussion_r1081358050
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you verify the fxload version? it should be 1.0.26
+> diff --git a/pkgs/development/python-modules/pyreadline/default.nix b/pkgs/development/python-modules/pyreadline/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    inherit pname version;
+> +    extension = "zip";
+> +    hash = "sha256-RTBZL8LoWyWxqfeWZEM9oJI3waJw5NeOpao6LHIp4tE=";
+> +  };
+> +
+> +  # https://github.com/pyreadline/pyreadline/issues/74
+> +  doCheck = false;
+> +
 
-The version seems to be 1.0.26, but the self-reported version (i.e. `fxload -V`) seems to come from the date it was built by default (which is set to unix epoch in nix build environment): https://github.com/libusb/libusb/blob/e263e32f20b903ed1d2c68fe3d80b55d7cfae52e/examples/fxload.c#L45
+Looks like pyreadline is not needed at all, I removed it
 
-Perhaps the libusb derivation could add a `"-DFXLOAD_VERSION=${version}"` to cppflags if `withExamples` is enabled, but it's cosmetic anyway so I'm not sure it matters much
+https://github.com/iamtalhaasghar/yewtube/pull/105
