@@ -1,50 +1,62 @@
-From: "EvanPiro" <EvanPiro@users.noreply.github.com>
+From: "EvanPiro" <dev.evanpiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add `foundry` pkg
-Date: Thu, 19 Jan 2023 14:09:21 +0000
-Message-ID: <211587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] try making fork build
+Date: Thu, 19 Jan 2023 14:09:22 +0000
+Message-ID: <211587.patch.2971b52245da@nixpkgs.nixlore.dev>
+In-Reply-To: <211587@nixpkgs.nixlore.dev>
+References: <211587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211587/commits/2971b52245daa3790c1237700f127a3459c1bd91
 X-GitHub-Login: EvanPiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds foundry. To build run `nix-build -A foundry` and see this issue:
-```
-error: failed to run custom build command for `svm-rs-builds v0.1.11`
-
-Caused by:
-  process didn't exit successfully: `/build/source/target/release/build/svm-rs-builds-e999b2a1b159dc46/build-script-build` (exit status: 101)
-  --- stderr
-  thread 'main' panicked at 'Failed to fetch releases: ReqwestError(reqwest::Error { kind: Request, url: Url { scheme: "https", cannot_be_a_base: false, username: "", password: None, host: Some(Domain("binaries.soliditylang.org")), port: None, path: "/linux-amd64/list.json", query: None, fragment: None }, source: hyper::Error(Connect, ConnectError("dns error", Custom { kind: Uncategorized, error: "failed to lookup address information: Temporary failure in name resolution" })) })', /build/signage-0.1.0-vendor.tar.gz/svm-rs-builds/build.rs:110:57
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-
-```
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211587
-base-commit: 486c53183dc25dd62601af90d6af3aa44151bad2
+ pkgs/development/tools/foundry/default.nix | 23 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/foundry/default.nix
+
+diff --git a/pkgs/development/tools/foundry/default.nix b/pkgs/development/tools/foundry/default.nix
+new file mode 100644
+index 000000000000..e68793e0d059
+--- /dev/null
++++ b/pkgs/development/tools/foundry/default.nix
+@@ -0,0 +1,23 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "foundry";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "EvanPiro";
++    repo = pname;
++    rev = "a3eeca23a139fded8e0ffa87615a3570c1d96c16";
++    hash = "sha256-XdT1KBl/VqUPg9Hl6XCP0aIHw7NZSfVbTNOisdfztx4=";
++  };
++
++  # cargoSha256 = lib.fakeSha256;
++  cargoSha256 = "sha256-k8D6jrGyFF4Cnl7HEvWsbHCcxdyfZTpzvfcbL3OFBJc=";
++
++  meta = with lib; {
++    description = "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.";
++    homepage = "https://github.com/EvanPiro/foundry";
++    license = licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 354fa60ea1e9..a0f0c92d3687 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6660,6 +6660,8 @@ with pkgs;
+ 
+   evtx = callPackage ../tools/security/evtx { };
+ 
++  foundry = callPackage ../development/tools/foundry { };
++
+   luckybackup = libsForQt5.callPackage ../tools/backup/luckybackup {
+     ssh = openssh;
+   };
