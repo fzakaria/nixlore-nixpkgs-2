@@ -1,15 +1,15 @@
-From: "collinarnett" <collinarnett@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vhs: fails to run chromium when running readme demo
-Date: Thu, 19 Jan 2023 11:47:20 +0000
-Message-ID: <208002.c1396849425@nixpkgs.nixlore.dev>
-In-Reply-To: <208002@nixpkgs.nixlore.dev>
-References: <208002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami-*: 20221031.1308.130cc26 -> 20221220.0956.79e1207
+Date: Thu, 19 Jan 2023 12:51:33 +0000
+Message-ID: <207806.c1396927633@nixpkgs.nixlore.dev>
+In-Reply-To: <207806@nixpkgs.nixlore.dev>
+References: <207806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208002#issuecomment-1396849425
-X-GitHub-Login: collinarnett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207806#issuecomment-1396927633
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maaslalani Any suggestions on a fix?
+@panicgh I fixed it anyway.
