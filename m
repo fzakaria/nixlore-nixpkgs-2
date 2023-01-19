@@ -1,24 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] draft: per-dso .so resolution cache on glibc
-Date: Thu, 19 Jan 2023 13:25:03 +0000
-Message-ID: <207893.rc1081254911@nixpkgs.nixlore.dev>
-In-Reply-To: <207893.rc1081254590@nixpkgs.nixlore.dev>
-References: <207893@nixpkgs.nixlore.dev> <207893.rc1081254590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami-*: 20221031.1308.130cc26 -> 20221220.0956.79e1207
+Date: Thu, 19 Jan 2023 14:26:16 +0000
+Message-ID: <207806.merged.1674138376@nixpkgs.nixlore.dev>
+In-Reply-To: <207806@nixpkgs.nixlore.dev>
+References: <207806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207893#discussion_r1081254911
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -163,7 +163,8 @@ stdenv.mkDerivation rec {
->      ++ lib.optional libiscsiSupport "--enable-libiscsi"
->      ++ lib.optional smbdSupport "--smbd=${samba}/bin/smbd"
->      ++ lib.optional uringSupport "--enable-linux-io-uring"
-> -    ++ lib.optional canokeySupport "--enable-canokey";
-> +    ++ lib.optional canokeySupport "--enable-canokey"
-> +    ++ lib.optional docSupport "--enable-docs";
-
-ah I remember the discussion, please ignore
+Merged into master as 5ea12519728ca62b6b66d7cc765337b4a6b6af79.
