@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] boot.initrd.secrets fixes
-Date: Thu, 19 Jan 2023 09:29:23 +0000
-Message-ID: <210812.rc1081004934@nixpkgs.nixlore.dev>
-In-Reply-To: <210812.rc1080989976@nixpkgs.nixlore.dev>
-References: <210812@nixpkgs.nixlore.dev> <210812.rc1080989976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: make extender available on self-references
+Date: Thu, 19 Jan 2023 10:08:25 +0000
+Message-ID: <210976.c1396725657@nixpkgs.nixlore.dev>
+In-Reply-To: <210976@nixpkgs.nixlore.dev>
+References: <210976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210812#discussion_r1081004934
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210976#issuecomment-1396725657
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -51,7 +51,7 @@ let
->            boot.loader.systemd-boot.enable = true;
->          ''}
->  
-> -        boot.initrd.secrets."/etc/secret" = /etc/nixos/secret;
-> +        boot.initrd.secrets."/etc/secret" = ./secret;
+Yes, this change should go through regardless.
 
-OK, done in 8d45d82c71b
+There were discussions about the change in my PR: https://github.com/NixOS/nixpkgs/pull/157056#discussion_r809325176 https://github.com/NixOS/nixpkgs/pull/157056#discussion_r816634635
