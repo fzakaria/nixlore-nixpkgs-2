@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The gdb package on darwin contains no binaries
-Date: Sat, 14 Jan 2023 02:31:23 +0000
-Message-ID: <147953.closed.1673663483@nixpkgs.nixlore.dev>
-In-Reply-To: <147953@nixpkgs.nixlore.dev>
-References: <147953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nomad: fix multi-plugin-dir path
+Date: Thu, 19 Jan 2023 06:28:59 +0000
+Message-ID: <147670.r1261181626@nixpkgs.nixlore.dev>
+In-Reply-To: <147670@nixpkgs.nixlore.dev>
+References: <147670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147953
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147670#pullrequestreview-1261181626
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
