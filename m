@@ -1,15 +1,15 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd initrd loads graphics driver too late
-Date: Wed, 18 Jan 2023 17:11:29 +0000
-Message-ID: <202846.c1387430329@nixpkgs.nixlore.dev>
-In-Reply-To: <202846@nixpkgs.nixlore.dev>
-References: <202846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-batch: 16.2.0 -> 17.0.0
+Date: Thu, 19 Jan 2023 07:38:11 +0000
+Message-ID: <203041.merged.1674113891@nixpkgs.nixlore.dev>
+In-Reply-To: <203041@nixpkgs.nixlore.dev>
+References: <203041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202846#issuecomment-1387430329
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203041
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would, but I'm very overwhelmed with other things right now so I'm not really sure that I can give this proper attention.
+Merged into master as 10a886d9332f50cfd5ab90fec10b933c13227ad5.
