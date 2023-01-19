@@ -1,21 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: fix broken interpreter after recent update
-Date: Thu, 19 Jan 2023 23:14:57 +0000
-Message-ID: <209844.c1397731635@nixpkgs.nixlore.dev>
-In-Reply-To: <209844@nixpkgs.nixlore.dev>
-References: <209844@nixpkgs.nixlore.dev>
+Subject: Re: MRAN retirement
+Date: Thu, 19 Jan 2023 23:58:05 +0000
+Message-ID: <209871.c1397758262@nixpkgs.nixlore.dev>
+In-Reply-To: <209871@nixpkgs.nixlore.dev>
+References: <209871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209844#issuecomment-1397731635
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209871#issuecomment-1397758262
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this might be a different problem than the one I fixed in this PR:
-> 
-> `[2904161:0115/203658.856659:FATAL:gpu_data_manager_impl_private.cc(448)] GPU process isn't usable. Goodbye.`
-> 
-> Does it display anything at all? Does `gitkraken --disable-gpu` work?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`--disable-gpu` fixes this issue. Thank you for the help.
+https://discourse.nixos.org/t/mran-microsoft-r-application-network-being-shutdown-will-this-affect-how-r-packages-get-into-nixpkgs/24671/2
