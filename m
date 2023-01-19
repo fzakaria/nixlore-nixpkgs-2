@@ -1,19 +1,15 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpackerr: 0.10.1 -> 0.11.1
-Date: Thu, 19 Jan 2023 11:06:36 +0000
-Message-ID: <211492.r1261569568@nixpkgs.nixlore.dev>
-In-Reply-To: <211492@nixpkgs.nixlore.dev>
-References: <211492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tests.kernel-config: fix
+Date: Thu, 19 Jan 2023 11:12:18 +0000
+Message-ID: <211260.merged.1674126738@nixpkgs.nixlore.dev>
+In-Reply-To: <211260@nixpkgs.nixlore.dev>
+References: <211260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211492#pullrequestreview-1261569568
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211260
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and runs successfully
-
-Reviewed-by: NULLx76 <NULLx76@users.noreply.github.com>
+Merged into master as 3653f4ece2a1afa4c81d0c95cc5bc5654f629859.
