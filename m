@@ -1,58 +1,36 @@
-From: "guangtao" <gtrunsec@hardenedlinux.org>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nomad: add LoadCredential option
-Date: Thu, 19 Jan 2023 10:38:46 +0000
-Message-ID: <211559.patch.6c46078aadb9@nixpkgs.nixlore.dev>
-In-Reply-To: <211559@nixpkgs.nixlore.dev>
-References: <211559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openmvg: 2.0 -> unstable-2022-12-30
+Date: Thu, 19 Jan 2023 11:01:24 +0000
+Message-ID: <211560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211559/commits/6c46078aadb97028534ce53db10667a5388c98cf
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211560
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nomad.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
-index c6f0624c8ceb..b1e51195247a 100644
---- a/nixos/modules/services/networking/nomad.nix
-+++ b/nixos/modules/services/networking/nomad.nix
-@@ -71,6 +71,17 @@ in
-         '';
-       };
- 
-+      credentials = mkOption {
-+        description = lib.mdDoc ''
-+          Credentials envs used to configure nomad secrets.
-+        '';
-+        type = types.attrsOf types.str;
-+        default = { };
-+
-+        example = {
-+          logs_remote_write_password = "/run/keys/nomad_write_password";
-+        };
-+      };
- 
-       settings = mkOption {
-         type = format.type;
-@@ -148,7 +159,8 @@ in
-                 };
-             in
-             "${cfg.package}/bin/nomad agent -config=/etc/nomad.json -plugin-dir=${pluginsDir}/bin" +
--            concatMapStrings (path: " -config=${path}") cfg.extraSettingsPaths;
-+            concatMapStrings (path: " -config=${path}") cfg.extraSettingsPaths +
-+            concatMapStrings (key: " -config=\${CREDENTIALS_DIRECTORY}/${key}") (lib.attrNames cfg.credentials);
-           KillMode = "process";
-           KillSignal = "SIGINT";
-           LimitNOFILE = 65536;
-@@ -157,6 +169,7 @@ in
-           Restart = "on-failure";
-           RestartSec = 2;
-           TasksMax = "infinity";
-+          LoadCredential = lib.mapAttrsToList (key: value: "${key}:${value}") cfg.credentials;
-         }
-         (mkIf cfg.enableDocker {
-           SupplementaryGroups = "docker"; # space-separated string
+The installation instructions recommend latest master. Fixes build on arm and darwin.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211560
+base-commit: 5ed481943351e9fd354aeb557679624224de38d5
