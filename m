@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edrex" <edrex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytorch-metric-learning: 1.6.3 -> 1.7.2
-Date: Thu, 19 Jan 2023 20:53:15 +0000
-Message-ID: <211649.patch.6ae435a0faeb@nixpkgs.nixlore.dev>
-In-Reply-To: <211649@nixpkgs.nixlore.dev>
-References: <211649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stacktile: init at 1.0.0
+Date: Thu, 19 Jan 2023 20:56:04 +0000
+Message-ID: <211650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211649/commits/6ae435a0faebec77828b0f7cd154ed2cd0a2d936
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211650
+X-GitHub-Login: edrex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytorch-metric-learning/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-index 82c3f8aa10e0..b0bd470b32b9 100644
---- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-+++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname   = "pytorch-metric-learning";
--  version = "1.6.3";
-+  version = "1.7.2";
- 
-   disabled = isPy27;
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "KevinMusgrave";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-7ezD3TMmNI9wRBXz5Htz10XZZaSsD0jTpEldGpIot8k=";
-+    sha256 = "sha256-f+k7WuZRgSDGbWp/TvmDkDzT02WeycwDCd/1WhR3VD8=";
-   };
- 
-   propagatedBuildInputs = [
+https://sr.ht/~leon_plickat/stacktile/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211650
+base-commit: f30a2734341993614edf1419829c03e2f63e3f4b
