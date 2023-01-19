@@ -1,41 +1,53 @@
-From: "talw" <talw@users.noreply.github.com>
+From: "Tal Walter" <talw10@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.FailT: unbreak
-Date: Thu, 19 Jan 2023 03:20:51 +0000
-Message-ID: <211511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.FailT: unbreak
+Date: Thu, 19 Jan 2023 03:20:52 +0000
+Message-ID: <211511.patch.e45345fd318b@nixpkgs.nixlore.dev>
+In-Reply-To: <211511@nixpkgs.nixlore.dev>
+References: <211511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211511/commits/e45345fd318b495f8f2b4ccd97f8cb4dd3a8ee90
 X-GitHub-Login: talw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package overrides didn't seem to be sorted in any particular way so override was placed next to a similar one
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Package overrides didn't seem to be sorted in any particular way so override was
+placed next to a similar one
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211511
-base-commit: d5af6be12868507bb0da633f46076719287e5eac
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ .../configuration-hackage2nix/broken.yaml                | 1 -
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ec9b70f4a0ce..85229a7c477d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2173,6 +2173,15 @@ self: super: {
+     testTarget = "tests";
+   }) super.conduit-aeson;
+ 
++  # Ships a broken Setup.hs
++  # https://github.com/lehins/FailT/issues/1
++  FailT = overrideCabal (drv: {
++    postPatch = ''
++      ${drv.postPatch or ""}
++      rm Setup.hs
++    '';
++  }) super.FailT;
++
+   # Disabling doctests.
+   regex-tdfa = overrideCabal {
+     testTarget = "regex-tdfa-unittest";
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 5a230e0ffa15..5d798b46af75 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1444,7 +1444,6 @@ broken-packages:
+   - fadno-braids
+   - fadno-xml
+   - failable-list
+-  - FailT
+   - failure-detector
+   - fake
+   - fake-type
