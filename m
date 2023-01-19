@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "xlambein" <xlambein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: 3.3.0 -> 3.4.0
-Date: Thu, 19 Jan 2023 20:33:20 +0000
-Message-ID: <210601.merged.1674160400@nixpkgs.nixlore.dev>
-In-Reply-To: <210601@nixpkgs.nixlore.dev>
-References: <210601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/autosuspend: init at version 4.3.0
+Date: Thu, 19 Jan 2023 21:33:52 +0000
+Message-ID: <210666.c1397637583@nixpkgs.nixlore.dev>
+In-Reply-To: <210666@nixpkgs.nixlore.dev>
+References: <210666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210601
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210666#issuecomment-1397637583
+X-GitHub-Login: xlambein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f50411cfc6cb793479818dec6b88732474a4afe.
+Thanks a lot @pennae for your suggestions, it was super helpful to improve the module.  Let me know if there's anything else you think I should change.
+
+Also, I realized the `Smb` check did not work because `samba` was not in `PATH`, so I added a small check that adds it to `PATH` if there's a `Smb` check enabled.
