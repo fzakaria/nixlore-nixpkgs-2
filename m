@@ -1,15 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-22.11] Kernels for 2023-01-18
-Date: Thu, 19 Jan 2023 11:28:15 +0000
-Message-ID: <211551.merged.1674127695@nixpkgs.nixlore.dev>
-In-Reply-To: <211551@nixpkgs.nixlore.dev>
-References: <211551@nixpkgs.nixlore.dev>
+Subject: Re: Gnum4 blocks package build on armv7 architectures
+Date: Thu, 19 Jan 2023 11:30:30 +0000
+Message-ID: <211120.c1396832270@nixpkgs.nixlore.dev>
+In-Reply-To: <211120@nixpkgs.nixlore.dev>
+References: <211120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211551
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211120#issuecomment-1396832270
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 247bcfdaa39c87b7b88bbcdeb7e51bc10ae5ddc4.
+send the output of these 3
+```
+readlink -f $(nix-build -E 'with import <nixpkgs> { system = "armv7l-linux"; }; stdenv.__bootPackages.stdenv.__bootPackages.coreutils')
+
+readlink -f $(nix-build -E 'with import <nixpkgs> { }; stdenv.__bootPackages.stdenv.__bootPackages.coreutils')
+
+nix-instantiate --eval --expr builtins.currentSystem
+```
+do both of these work
+```
+$(nix-build -E 'with import <nixpkgs> { system = "armv7l-linux"; }; stdenv.__bootPackages.stdenv.__bootPackages.coreutils')/bin/sh
+
+$(nix-build -E 'with import <nixpkgs> {  }; stdenv.__bootPackages.stdenv.__bootPackages.coreutils')/bin/sh
+```
