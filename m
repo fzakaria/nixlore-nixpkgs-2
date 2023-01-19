@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.nautilus:_43.1_=E2=86=92_43.2?=
-Date: Thu, 19 Jan 2023 13:49:36 +0000
-Message-ID: <211016.c1397009466@nixpkgs.nixlore.dev>
-In-Reply-To: <211016@nixpkgs.nixlore.dev>
-References: <211016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Some pkgsCross.mingwW64 fixes
+Date: Thu, 19 Jan 2023 14:28:41 +0000
+Message-ID: <210877.rc1081342316@nixpkgs.nixlore.dev>
+In-Reply-To: <210877.patch.7bc650eccac8@nixpkgs.nixlore.dev>
+References: <210877@nixpkgs.nixlore.dev> <210877.patch.7bc650eccac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211016#issuecomment-1397009466
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210877#discussion_r1081342316
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+> @@ -47,14 +47,18 @@ stdenv.mkDerivation rec {
+>      sed -i -e "s/\(libgettextsrc_la_LDFLAGS = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
+>    '';
+>  
+> -  strictDeps = true;
+> +  strictDeps = !stdenv.hostPlatform.isMinGW;
+
+i tested and this isn't necessary
