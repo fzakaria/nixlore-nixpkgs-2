@@ -1,15 +1,31 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] findex: init at 0.7.1
-Date: Thu, 19 Jan 2023 19:04:14 +0000
-Message-ID: <211336.c1397468105@nixpkgs.nixlore.dev>
-In-Reply-To: <211336@nixpkgs.nixlore.dev>
-References: <211336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pureref: init at 1.11.1
+Date: Thu, 19 Jan 2023 19:07:42 +0000
+Message-ID: <211508.rc1081703316@nixpkgs.nixlore.dev>
+In-Reply-To: <211508.patch.afdcfa28cccc@nixpkgs.nixlore.dev>
+References: <211508@nixpkgs.nixlore.dev> <211508.patch.afdcfa28cccc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211336#issuecomment-1397468105
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211508#discussion_r1081703316
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+> diff --git a/pkgs/applications/graphics/pureref/default.nix b/pkgs/applications/graphics/pureref/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Reference Image Viewer";
+> +    homepage = "https://www.pureref.com";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ elnudev ];
+> +    platforms = platforms.linux;
+
+```suggestion
+    platforms = [ "x86_64-linux" ];
+```
+
+platforms.linux includes other machines too.
