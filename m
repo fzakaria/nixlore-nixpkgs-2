@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aaschmid" <aaschmid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-spanner: 3.26.0 -> 3.27.0
-Date: Thu, 19 Jan 2023 15:44:19 +0000
-Message-ID: <211325.merged.1674143059@nixpkgs.nixlore.dev>
-In-Reply-To: <211325@nixpkgs.nixlore.dev>
-References: <211325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-stocks: init at 1.0.14
+Date: Thu, 19 Jan 2023 15:45:30 +0000
+Message-ID: <211349.r1262067019@nixpkgs.nixlore.dev>
+In-Reply-To: <211349@nixpkgs.nixlore.dev>
+References: <211349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211349#pullrequestreview-1262067019
+X-GitHub-Login: aaschmid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d57664dbd9d51e3afab2c7a9c8effab3f182752.
+Approved.
+
+Reviewed-by: aaschmid <aaschmid@users.noreply.github.com>
