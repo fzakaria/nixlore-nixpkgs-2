@@ -1,30 +1,31 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deal: disable test_exception_hook
-Date: Thu, 19 Jan 2023 09:31:45 +0000
-Message-ID: <211545.patch.a990a8c9a232@nixpkgs.nixlore.dev>
-In-Reply-To: <211545@nixpkgs.nixlore.dev>
-References: <211545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ton: init at 2023.01
+Date: Thu, 19 Jan 2023 09:32:24 +0000
+Message-ID: <211294.rc1081008402@nixpkgs.nixlore.dev>
+In-Reply-To: <211294.patch.56ef7f8e5f88@nixpkgs.nixlore.dev>
+References: <211294@nixpkgs.nixlore.dev> <211294.patch.56ef7f8e5f88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211545/commits/a990a8c9a232d2c954db1257037015c531f17b20
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211294#discussion_r1081008402
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deal/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    readline
+> +    zlib
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "The next gen network to unite all blockchains and the existing Internet";
+> +    homepage = "https://ton.org/";
+> +    license = licenses.gpl2Only;
 
-diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
-index a7465d57dccb..a121e4264c47 100644
---- a/pkgs/development/python-modules/deal/default.nix
-+++ b/pkgs/development/python-modules/deal/default.nix
-@@ -73,6 +73,7 @@ buildPythonPackage rec {
-     "test_source_vaa_scheme"
-     "test_vaa_scheme_and_custom_exception"
-     "test_scheme_string_validation_args_correct"
-+    "test_exception_hook"
-     "test_method_chain_decorator_with_scheme_is_fulfilled"
-     "test_scheme_contract_is_satisfied_when_setting_arg"
-     "test_scheme_contract_is_satisfied_within_chain"
+License is LGPLv2 not GPLv2
+
+```suggestion
+    license = licenses.lgpl2Only;
+```
