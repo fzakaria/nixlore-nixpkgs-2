@@ -1,41 +1,64 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "ElnuDev" <elnu@elnu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pureref: init at 1.11.1
-Date: Thu, 19 Jan 2023 02:55:14 +0000
-Message-ID: <211508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pureref: init at 1.11.1
+Date: Thu, 19 Jan 2023 02:55:15 +0000
+Message-ID: <211508.patch.afdcfa28cccc@nixpkgs.nixlore.dev>
+In-Reply-To: <211508@nixpkgs.nixlore.dev>
+References: <211508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211508/commits/afdcfa28cccc84f35007379917dde518b8916a27
 X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added PureRef, a reference image viewer. The derivation is based on the distributed AppImage. A macOS binary is available as well, but I only have a Linux machine to test on, so I couldn't package it for darwin platforms. Unfortunately, the binary cannot be directly downloaded, so `requireFile` had to be used. A reference packaging of PureRef exists [on the AUR](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=pureref). The license is unfree.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211508
-base-commit: 346981f35f8e40136b83a579d78876774d6c5221
+ .../applications/graphics/pureref/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/graphics/pureref/default.nix
+
+diff --git a/pkgs/applications/graphics/pureref/default.nix b/pkgs/applications/graphics/pureref/default.nix
+new file mode 100644
+index 000000000000..5a0774a09f43
+--- /dev/null
++++ b/pkgs/applications/graphics/pureref/default.nix
+@@ -0,0 +1,25 @@
++{ lib, appimageTools, requireFile }:
++
++appimageTools.wrapType1 rec {
++  pname = "pureref";
++  version = "1.11.1";
++
++  src = requireFile {
++    name = "PureRef-${version}_x64.Appimage";
++    sha256 = "05naywdgykqrsgc3xybskr418cyvbx7vqs994yv9w8zf98gxvbvm";
++    url = "https://www.pureref.com/download.php";
++  };
++
++  extraInstallCommands = ''
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++  '';
++
++  meta = with lib; {
++    description = "Reference Image Viewer";
++    homepage = "https://www.pureref.com";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ elnudev ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85283beb7067..d3e63feba72f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29838,6 +29838,8 @@ with pkgs;
+ 
+   popura = callPackage ../tools/networking/popura {};
+ 
++  pureref = callPackage ../applications/graphics/pureref { };
++
+   shepherd = nodePackages."@nerdwallet/shepherd";
+ 
+   skate = callPackage ../applications/misc/skate { };
