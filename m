@@ -1,19 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memray: 1.5.0 -> 1.6.0
-Date: Fri, 20 Jan 2023 08:49:28 +0000
-Message-ID: <211739.c1398081230@nixpkgs.nixlore.dev>
-In-Reply-To: <211739@nixpkgs.nixlore.dev>
-References: <211739@nixpkgs.nixlore.dev>
+Subject: `waydroid first-launch` fails to launch
+Date: Fri, 20 Jan 2023 08:50:59 +0000
+Message-ID: <211741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211739#issuecomment-1398081230
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211741
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`waydroid first-launch` fails with `ERROR: Namespace Gtk not available`
 
-  1 package built:
+### Steps To Reproduce
+```
+sudo waydroid init
+sudo waydroid first-launch
+```
+### Expected behavior
+A GUI pops open
 
-- memray
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+This in a sway session
+
+### Notify maintainers
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.2, NixOS, 22.11 (Raccoon), 22.11.20230106.2dea899`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211741
