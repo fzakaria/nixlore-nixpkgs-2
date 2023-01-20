@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yark: init at 1.2.3
-Date: Fri, 20 Jan 2023 04:06:14 +0000
-Message-ID: <211269.merged.1674187574@nixpkgs.nixlore.dev>
-In-Reply-To: <211269@nixpkgs.nixlore.dev>
-References: <211269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xneur: build with enchant2, enchant1: remove
+Date: Fri, 20 Jan 2023 04:15:33 +0000
+Message-ID: <211086.merged.1674188133@nixpkgs.nixlore.dev>
+In-Reply-To: <211086@nixpkgs.nixlore.dev>
+References: <211086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211086
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 886249ddab3e207758ab8f6b487951f46c91443b.
+Merged into master as eecef8985ed8965fa62290e5a25ee028630fb870.
