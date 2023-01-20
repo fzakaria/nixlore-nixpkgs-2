@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: add more replacements
-Date: Fri, 20 Jan 2023 00:21:45 +0000
-Message-ID: <204287.r1262819128@nixpkgs.nixlore.dev>
-In-Reply-To: <204287@nixpkgs.nixlore.dev>
-References: <204287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kratos: 0.10.1 -> 1.0.0
+Date: Fri, 20 Jan 2023 10:31:58 +0000
+Message-ID: <204407.r1263298020@nixpkgs.nixlore.dev>
+In-Reply-To: <204407@nixpkgs.nixlore.dev>
+References: <204407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204287#pullrequestreview-1262819128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204407#pullrequestreview-1263298020
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Both v0.11.0 and v0.11.1 introduced breaking changes - release notes update required.
