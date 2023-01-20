@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
-Date: Fri, 20 Jan 2023 17:03:56 +0000
-Message-ID: <211615.rc1082834228@nixpkgs.nixlore.dev>
-In-Reply-To: <211615.patch.a8739a127360@nixpkgs.nixlore.dev>
-References: <211615@nixpkgs.nixlore.dev> <211615.patch.a8739a127360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.18.1 -> 1.18.2
+Date: Fri, 20 Jan 2023 17:04:24 +0000
+Message-ID: <211694.merged.1674234264@nixpkgs.nixlore.dev>
+In-Reply-To: <211694@nixpkgs.nixlore.dev>
+References: <211694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1082834228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211694
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ autoreconfHook pkg-config ];
-> +  buildInputs = [
-> +    cups
-> +    ghostscript
-> +    poppler_utils
-> +    mupdf.bin
-
-You are sure that the bin output is not executed and should go to nativeBuildInputs?
+Merged into master as 33b9e537c755640f2a255e68cf7afe559f100adb.
