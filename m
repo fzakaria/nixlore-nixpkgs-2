@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/no-x-libs: add more replacements
-Date: Fri, 20 Jan 2023 23:10:02 +0000
-Message-ID: <204287.rc1083126666@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jan 2023 23:14:18 +0000
+Message-ID: <204287.rc1083130696@nixpkgs.nixlore.dev>
 In-Reply-To: <204287.rc1082990854@nixpkgs.nixlore.dev>
 References: <204287@nixpkgs.nixlore.dev> <204287.rc1082990854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204287#discussion_r1083126666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204287#discussion_r1083130696
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        imagemagickBig = super.imagemagickBig.override { libX11Support = false; libXtSupport = false; };
 > +      libdevil = super.libdevil-nox;
 
-Ahh, sorry, messed this up when rebasing.
+#211843
