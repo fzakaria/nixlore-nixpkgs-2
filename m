@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licensor: fix tests, this time in a longterm way
-Date: Fri, 20 Jan 2023 06:23:02 +0000
-Message-ID: <211625.r1263018763@nixpkgs.nixlore.dev>
-In-Reply-To: <211625@nixpkgs.nixlore.dev>
-References: <211625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop: fix build on Darwin after #210062
+Date: Fri, 20 Jan 2023 06:24:57 +0000
+Message-ID: <211588.merged.1674195897@nixpkgs.nixlore.dev>
+In-Reply-To: <211588@nixpkgs.nixlore.dev>
+References: <211588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211625#pullrequestreview-1263018763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211588
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ce5f70494730b55896bb6a77730ef480a0755022.
