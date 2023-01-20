@@ -1,43 +1,70 @@
-From: "dixslyf" <dixslyf@users.noreply.github.com>
+From: "Dixon Sean Low Yan Feng" <dixonseanlow@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] material-design-icons: 7.0.96 -> 7.1.96
-Date: Fri, 20 Jan 2023 05:49:43 +0000
-Message-ID: <211720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] material-design-icons: convert to `stdenvNoCC.mkDerivation`
+Date: Fri, 20 Jan 2023 05:49:44 +0000
+Message-ID: <211720.patch.6dd6c2b7b30a@nixpkgs.nixlore.dev>
+In-Reply-To: <211720@nixpkgs.nixlore.dev>
+References: <211720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211720/commits/6dd6c2b7b30a112592f194e6ed0e6a3669215132
 X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Converts the package so that it uses `stdenvNoCC.mkDerivation`, bumps the version, and adds myself as a maintainer.
-
-Related: #204925, #211429. https://github.com/NixOS/nixpkgs/pull/195031#issuecomment-1272327991, #210832
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211720
-base-commit: 608e78d0b692d4c6d636fd67971b38c28594330f
+ .../fonts/material-design-icons/default.nix   | 40 +++++++++++--------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/data/fonts/material-design-icons/default.nix b/pkgs/data/fonts/material-design-icons/default.nix
+index 82f422146ac7..43a5a890fd02 100644
+--- a/pkgs/data/fonts/material-design-icons/default.nix
++++ b/pkgs/data/fonts/material-design-icons/default.nix
+@@ -1,24 +1,30 @@
+-{ lib, fetchFromGitHub }:
++{ lib, fetchFromGitHub, stdenvNoCC }:
+ 
+-let
++stdenvNoCC.mkDerivation rec {
++  pname = "material-design-icons";
+   version = "7.0.96";
+-in fetchFromGitHub {
+-  name = "material-design-icons-${version}";
+-  owner  = "Templarian";
+-  repo   = "MaterialDesign-Webfont";
+-  rev    = "v${version}";
+ 
+-  postFetch = ''
+-    mkdir -p $out/share/fonts/{eot,truetype,woff,woff2}
+-    mv $out/fonts/*.eot $out/share/fonts/eot/
+-    mv $out/fonts/*.ttf $out/share/fonts/truetype/
+-    mv $out/fonts/*.woff $out/share/fonts/woff/
+-    mv $out/fonts/*.woff2 $out/share/fonts/woff2/
+-    shopt -s extglob dotglob
+-    rm -rf $out/!(share)
+-    shopt -u extglob dotglob
++  dontBuild = true;
++
++  src = fetchFromGitHub {
++    owner = "Templarian";
++    repo = "MaterialDesign-Webfont";
++    rev = "v${version}";
++    sha256 = "sha256-d4weq1V8Pk0xJxzTVaiyMhkMHvrH3SBkUzRQT3w7n0U=";
++    sparseCheckout = [ "fonts" ];
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/share/fonts/"{eot,truetype,woff,woff2}
++    cp fonts/*.eot "$out/share/fonts/eot/"
++    cp fonts/*.ttf "$out/share/fonts/truetype/"
++    cp fonts/*.woff "$out/share/fonts/woff/"
++    cp fonts/*.woff2 "$out/share/fonts/woff2/"
++
++    runHook postInstall
+   '';
+-  sha256 = "sha256-l60LRXLwLh+7Ls3kMTJ5eDTVpVMcqtshMv/ehIk8fCk=";
+ 
+   meta = with lib; {
+     description = "7000+ Material Design Icons from the Community";
