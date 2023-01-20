@@ -1,27 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ydotool: module init
-Date: Fri, 20 Jan 2023 10:48:01 +0000
-Message-ID: <191911.rc1082354816@nixpkgs.nixlore.dev>
-In-Reply-To: <191911.rc1080611103@nixpkgs.nixlore.dev>
-References: <191911@nixpkgs.nixlore.dev> <191911.rc1080611103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init phetch
+Date: Fri, 20 Jan 2023 21:48:45 +0000
+Message-ID: <191715.c1398992123@nixpkgs.nixlore.dev>
+In-Reply-To: <191715@nixpkgs.nixlore.dev>
+References: <191715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191911#discussion_r1082354816
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191715#issuecomment-1398992123
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ydotool.nix b/nixos/modules/programs/ydotool.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  config = lib.mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [ pkgs.ydotool ];
-> +
-> +    systemd.user.services.ydotoold = {
-> +      description = "Starts ydotoold service";
-> +      wantedBy = [ "defaul.target" ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`default.target` should be correct, `multi-user.target` is only for system services.
+https://discourse.nixos.org/t/prs-ready-for-review/1016/36
