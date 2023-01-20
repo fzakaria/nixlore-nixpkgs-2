@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2022-09-26 -> nightly-2022-12-16
-Date: Fri, 20 Jan 2023 12:22:38 +0000
-Message-ID: <206502.c1398309184@nixpkgs.nixlore.dev>
-In-Reply-To: <206502@nixpkgs.nixlore.dev>
-References: <206502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/goeland: init
+Date: Fri, 20 Jan 2023 13:58:19 +0000
+Message-ID: <206099.c1398432652@nixpkgs.nixlore.dev>
+In-Reply-To: <206099@nixpkgs.nixlore.dev>
+References: <206099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206502#issuecomment-1398309184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099#issuecomment-1398432652
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First we get this to a more recent version.
+@aanderse Just tried, not problem with the doc 👍🏽
