@@ -1,53 +1,37 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.sqlglot: 6.0.7 -> 10.5.2
-Date: Fri, 20 Jan 2023 00:44:30 +0000
-Message-ID: <211683.patch.3a8d15be543d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.proto-plus: 1.22.1 -> 1.22.2
+Date: Fri, 20 Jan 2023 00:44:31 +0000
+Message-ID: <211683.patch.141cbae9d81c@nixpkgs.nixlore.dev>
 In-Reply-To: <211683@nixpkgs.nixlore.dev>
 References: <211683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211683/commits/3a8d15be543dd3c95913bde4d34968108c9720a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211683/commits/141cbae9d81cf9e7090868e9750b6ea934fe2e7e
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlglot/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/proto-plus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlglot/default.nix b/pkgs/development/python-modules/sqlglot/default.nix
-index 05dfba949729..3d12618b8e45 100644
---- a/pkgs/development/python-modules/sqlglot/default.nix
-+++ b/pkgs/development/python-modules/sqlglot/default.nix
-@@ -5,10 +5,11 @@
- , pytestCheckHook
- , python-dateutil
- , duckdb
-+, pyspark
- }:
+diff --git a/pkgs/development/python-modules/proto-plus/default.nix b/pkgs/development/python-modules/proto-plus/default.nix
+index 032f11b8acf2..b4f4facda1d8 100644
+--- a/pkgs/development/python-modules/proto-plus/default.nix
++++ b/pkgs/development/python-modules/proto-plus/default.nix
+@@ -10,12 +10,12 @@
+ 
  buildPythonPackage rec {
-   pname = "sqlglot";
--  version = "6.0.7";
-+  version = "10.5.2";
+   pname = "proto-plus";
+-  version = "1.22.1";
++  version = "1.22.2";
+   disabled = !isPy3k;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -16,12 +17,15 @@ buildPythonPackage rec {
-     repo = "sqlglot";
-     owner = "tobymao";
-     rev = "v${version}";
--    hash = "sha256-7PBhf9NN/mCi92xSkB9ygfmfxTyOYaEyrNvL309sG5Y=";
-+    hash = "sha256-ZFc2aOhCTRFlrzgnYDSdIZxRqKZ8FvkYSZRU0OMHI34=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-bH39Ei3++AGf9lR0a+T1sdnIC7p4f+lhG1CN2Ivjovo=";
++    sha256 = "sha256-DozaPVpjTZiVt1xXPJNSwWSGy3XesOB4tf2jTbQkMWU=";
    };
  
-   propagatedBuildInputs = [ python-dateutil ];
- 
--  nativeCheckInputs = [ pytestCheckHook duckdb ];
-+  nativeCheckInputs = [ pytestCheckHook duckdb pyspark ];
-+
-+  # these integration tests assume a running Spark instance
-+  disabledTestPaths = [ "tests/dataframe/integration" ];
- 
-   pythonImportsCheck = [ "sqlglot" ];
- 
+   propagatedBuildInputs = [ protobuf ];
