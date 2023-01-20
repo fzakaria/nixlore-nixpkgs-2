@@ -1,40 +1,75 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/systemd-boot: only patch systemd-boot during update test
-Date: Fri, 20 Jan 2023 05:58:30 +0000
-Message-ID: <211723.patch.ddc5d34f6126@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/systemd-boot: pass EFI variable flags during update too
+Date: Fri, 20 Jan 2023 05:58:31 +0000
+Message-ID: <211723.patch.8f2babd0326e@nixpkgs.nixlore.dev>
 In-Reply-To: <211723@nixpkgs.nixlore.dev>
 References: <211723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211723/commits/ddc5d34f6126c7029d6aa876eac29e2aed0ee0e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211723/commits/8f2babd0326e57dc01a22bdccec376dcc7ca3ed3
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update test patches the systemd-boot binary to report a known
-version then tests that this is the version updated from. The previous
-patch would also search the kernel and initrd binaries, which would
-cause sed to write out a temporary file that might cause the disk
-to run out of space and the test to fail.
+On some systems, EFI variables are not supported or otherwise wonky.
+bootctl attempting to access them causes failures during bootloader
+installations and updates. For such systems, NixOS provides the options
+`boot.loader.efi.canTouchEfiVariables` and
+`boot.loader.systemd-boot.graceful` which pass flags to bootctl that
+change whether and how EFI variables are accessed.
 
-Only attempt to patch binaries which contain systemd-boot (usually
-`BOOT<arch>.EFI` and `systemd-boot<arch>.efi` to avoid this problem.
-As a bonus, this reduces test time by 20-30%.
+Previously, these flags were only passed to bootctl during an install
+operation. However, they also apply during an update operation, which
+can cause the same sorts of errors. This change passes the flags during
+update operations as well to prevent those errors.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/151336
 ---
- nixos/tests/systemd-boot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../systemd-boot/systemd-boot-builder.py      | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 759ddd2eb2ca..94e269ff37bb 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -101,7 +101,7 @@ in
-       # Replace version inside sd-boot with something older. See magic[] string in systemd src/boot/efi/boot.c
-       machine.succeed(
-           """
--        find /boot -iname '*.efi' -print0 | \
-+        find /boot -iname '*boot*.efi' -print0 | \
-         xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 000.0-1-notnixos ####/' '{}'
-       """
-       )
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index ea3577f138c2..db6467637974 100755
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -228,20 +228,21 @@ def main() -> None:
+         warnings.warn("NIXOS_INSTALL_GRUB env var deprecated, use NIXOS_INSTALL_BOOTLOADER", DeprecationWarning)
+         os.environ["NIXOS_INSTALL_BOOTLOADER"] = "1"
+ 
++    # flags to pass to bootctl install/update
++    bootctl_flags = []
++
++    if "@canTouchEfiVariables@" != "1":
++        bootctl_flags.append("--no-variables")
++
++    if "@graceful@" == "1":
++        bootctl_flags.append("--graceful")
++
+     if os.getenv("NIXOS_INSTALL_BOOTLOADER") == "1":
+         # bootctl uses fopen() with modes "wxe" and fails if the file exists.
+         if os.path.exists("@efiSysMountPoint@/loader/loader.conf"):
+             os.unlink("@efiSysMountPoint@/loader/loader.conf")
+ 
+-        flags = []
+-
+-        if "@canTouchEfiVariables@" != "1":
+-            flags.append("--no-variables")
+-
+-        if "@graceful@" == "1":
+-            flags.append("--graceful")
+-
+-        subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@"] + flags + ["install"])
++        subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@"] + bootctl_flags + ["install"])
+     else:
+         # Update bootloader to latest if needed
+         available_out = subprocess.check_output(["@systemd@/bin/bootctl", "--version"], universal_newlines=True).split()[2]
+@@ -270,7 +271,7 @@ def main() -> None:
+                 print("skipping systemd-boot update to %s because of known regression" % available_version)
+             else:
+                 print("updating systemd-boot from %s to %s" % (installed_version, available_version))
+-                subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@", "update"])
++                subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@"] + bootctl_flags + ["update"])
+ 
+     mkdir_p("@efiSysMountPoint@/efi/nixos")
+     mkdir_p("@efiSysMountPoint@/loader/entries")
