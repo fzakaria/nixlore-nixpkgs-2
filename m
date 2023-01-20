@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fastparquet: 0.8.1 -> 2022.12.0 and python3Packages.dask: 2022.10.2 -> 2023.1.0
-Date: Fri, 20 Jan 2023 13:21:58 +0000
-Message-ID: <211599.closed.1674220918@nixpkgs.nixlore.dev>
-In-Reply-To: <211599@nixpkgs.nixlore.dev>
-References: <211599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Plasma 5.27
+Date: Fri, 20 Jan 2023 13:22:32 +0000
+Message-ID: <211767.c1398376206@nixpkgs.nixlore.dev>
+In-Reply-To: <211767@nixpkgs.nixlore.dev>
+References: <211767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211599
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767#issuecomment-1398376206
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+lxqt-config fails due to https://github.com/lxqt/lxqt-config/issues/903
