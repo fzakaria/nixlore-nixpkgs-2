@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-pdf-sign: 0.1.2 -> 0.1.3
-Date: Fri, 20 Jan 2023 18:49:25 +0000
-Message-ID: <211804.patch.ed4c42ede2a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-pdf-sign: 0.1.2 -> 0.1.3
+Date: Fri, 20 Jan 2023 18:51:55 +0000
+Message-ID: <211804.r1264170525@nixpkgs.nixlore.dev>
 In-Reply-To: <211804@nixpkgs.nixlore.dev>
 References: <211804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211804/commits/ed4c42ede2a1e6ff4237f16b12e26e84e049bcd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211804#pullrequestreview-1264170525
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/open-pdf-sign/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/open-pdf-sign/default.nix b/pkgs/tools/misc/open-pdf-sign/default.nix
-index ca18fb3a0466..b791c53b90a1 100644
---- a/pkgs/tools/misc/open-pdf-sign/default.nix
-+++ b/pkgs/tools/misc/open-pdf-sign/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, makeWrapper, jre, nix-update-script }:
- 
- stdenv.mkDerivation rec {
--  version = "0.1.2";
-+  version = "0.1.3";
-   pname = "open-pdf-sign";
- 
-   src = fetchurl {
-     url = "https://github.com/open-pdf-sign/open-pdf-sign/releases/download/v${version}/open-pdf-sign.jar";
--    sha256 = "sha256-k7ECqrZj7MXbQN5HCcVNcKbLe9LjigQboYs65gf4awA=";
-+    sha256 = "sha256-LW+H4LzXxip2XXZtQs0mBKHpb/Byi5v7QIWdF+X5ulk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: drupol <drupol@users.noreply.github.com>
