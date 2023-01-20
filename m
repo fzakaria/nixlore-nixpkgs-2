@@ -1,81 +1,104 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] etebase-server: add changelog to meta
-Date: Fri, 20 Jan 2023 21:32:31 +0000
-Message-ID: <211828.patch.0fa1c6cf2fe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] steamtinkerlaunch: init at 11.11
+Date: Fri, 20 Jan 2023 21:32:32 +0000
+Message-ID: <211828.patch.732356fc755c@nixpkgs.nixlore.dev>
 In-Reply-To: <211828@nixpkgs.nixlore.dev>
 References: <211828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/0fa1c6cf2fe13d26789304d1176c5f612623ebb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/732356fc755c231a54c6b2c2110f0087bf8e2f95
 X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81af5f82eb56ea51dbc31106d023600377611c14)
----
- pkgs/servers/etebase/default.nix | 33 +++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+Fixes #186826
 
-diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-index 6f38b3f43e48..079b87fe9a73 100644
---- a/pkgs/servers/etebase/default.nix
-+++ b/pkgs/servers/etebase/default.nix
-@@ -1,7 +1,18 @@
--{ lib, fetchFromGitHub, buildPythonPackage, aiofiles, django_3
--, fastapi, msgpack, pynacl, redis, typing-extensions
--, withLdap ? true, python-ldap
--, withPostgres ? true, psycopg2 }:
-+{ lib
+(cherry picked from commit 5a04b35bd33dddec96625e996f9241980ca46f26)
+---
+ .../tools/games/steamtinkerlaunch/default.nix | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/tools/games/steamtinkerlaunch/default.nix
+
+diff --git a/pkgs/tools/games/steamtinkerlaunch/default.nix b/pkgs/tools/games/steamtinkerlaunch/default.nix
+new file mode 100644
+index 000000000000..3098bd2912e6
+--- /dev/null
++++ b/pkgs/tools/games/steamtinkerlaunch/default.nix
+@@ -0,0 +1,62 @@
++{ bash
++, gawk
++, git
++, gnugrep
 +, fetchFromGitHub
-+, buildPythonPackage
-+, aiofiles
-+, django_3
-+, fastapi
-+, msgpack
-+, pynacl
-+, redis
-+, typing-extensions
-+, withLdap ? true
-+, python-ldap
-+, withPostgres ? true
-+, psycopg2
++, installShellFiles
++, lib
++, makeWrapper
++, stdenv
++, unixtools
++, unzip
++, wget
++, xdotool
++, xorg
++, yad
 +}:
++
++stdenv.mkDerivation rec {
++  pname = "steamtinkerlaunch";
++  version = "11.11";
++
++  src = fetchFromGitHub {
++    owner = "sonic2kk";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-rWENtgV6spokzkhnmrrzsAQ19dROJ50ofEulU5Jx5IE=";
++  };
++
++  # hardcode PROGCMD because #150841
++  postPatch = ''
++    substituteInPlace steamtinkerlaunch --replace 'PROGCMD="''${0##*/}"' 'PROGCMD="steamtinkerlaunch"'
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installFlags = [ "PREFIX=\${out}" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/steamtinkerlaunch --prefix PATH : ${lib.makeBinPath [
++      bash
++      gawk
++      git
++      gnugrep
++      unixtools.xxd
++      unzip
++      wget
++      xdotool
++      xorg.xprop
++      xorg.xrandr
++      xorg.xwininfo
++      yad
++    ]}
++  '';
++
++  meta = with lib; {
++    description = "Linux wrapper tool for use with the Steam client for custom launch options and 3rd party programs";
++    homepage = "https://github.com/sonic2kk/steamtinkerlaunch";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ urandom ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee05731e5cf9..42840d1819f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1440,6 +1440,8 @@ with pkgs;
  
- buildPythonPackage rec {
-   pname = "etebase-server";
-@@ -11,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "server";
--    rev = version;
--    sha256 = "sha256-+MSNX+CFmIQII+SFjM2TQKCgRMOTdsOIVAP8ur4WjQY=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-+MSNX+CFmIQII+SFjM2TQKCgRMOTdsOIVAP8ur4WjQY=";
-   };
+   spectre-cli = callPackage ../tools/security/spectre-cli { };
  
-   patches = [ ./secret.patch ];
-@@ -25,8 +36,11 @@ buildPythonPackage rec {
-     pynacl
-     redis
-     typing-extensions
--  ] ++ lib.optional withLdap python-ldap
--    ++ lib.optional withPostgres psycopg2;
-+  ] ++ lib.optional withLdap [
-+    python-ldap
-+  ] ++ lib.optional withPostgres [
-+    psycopg2
-+  ];
++  steamtinkerlaunch = callPackage ../tools/games/steamtinkerlaunch {};
++
+   sx-go = callPackage ../tools/security/sx-go { };
  
-   installPhase = ''
-     mkdir -p $out/bin $out/lib
-@@ -38,7 +52,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/etesync/server";
--    description = "An Etebase (EteSync 2.0) server so you can run your own.";
-+    description = "An Etebase (EteSync 2.0) server so you can run your own";
-+    changelog = "https://github.com/etesync/server/blob/${version}/ChangeLog.md";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ felschr ];
-   };
+   systeroid = callPackage ../tools/system/systeroid { };
