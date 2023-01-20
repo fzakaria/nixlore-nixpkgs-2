@@ -1,71 +1,41 @@
-From: "Erik Rodriguez" <erik@rodgz.com>
+From: "pkosel" <pkosel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-menu: init at 0.4.1
-Date: Fri, 20 Jan 2023 01:16:29 +0000
-Message-ID: <211692.patch.7a85f4dac81d@nixpkgs.nixlore.dev>
-In-Reply-To: <211692@nixpkgs.nixlore.dev>
-References: <211692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] free-proxy: init at 1.1.0
+Date: Fri, 20 Jan 2023 01:16:57 +0000
+Message-ID: <211693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211692/commits/7a85f4dac81dbc9b7c72a40d822bd34b6b068cde
-X-GitHub-Login: rodrgz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211693
+X-GitHub-Login: pkosel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/bitwarden-menu/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/misc/bitwarden-menu/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
-new file mode 100644
-index 000000000000..95ec2826a52a
---- /dev/null
-+++ b/pkgs/applications/misc/bitwarden-menu/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonApplication
-+, fetchPypi
-+, pynput
-+, xdg
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "bitwarden-menu";
-+  version = "0.4.1";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-OC+MHEiUU6bDT2wSSDtu0KnwDwBpbLTBta0xjfuzlOI=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pynput
-+    xdg
-+  ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${version}";
-+    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database.";
-+    homepage = "https://github.com/firecat53/bitwarden-menu";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.rodrgz ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f2c773f6a4f..bcc40c0e9cc4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2860,6 +2860,8 @@ with pkgs;
- 
-   inherit (nodePackages) bitwarden-cli;
- 
-+  bitwarden-menu = python3Packages.callPackage ../applications/misc/bitwarden-menu { };
-+
-   inherit (nodePackages) concurrently;
- 
-   bklk = callPackage ../applications/misc/bklk { };
+Add [free-proxy](https://github.com/jundymek/free-proxy), a free proxy scraper written in python.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211693
+base-commit: 1abf8e426ed0a05db58bf515bd668364dfc3872a
