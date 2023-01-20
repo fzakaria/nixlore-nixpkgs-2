@@ -1,17 +1,20 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.dbaeumer.vscode-eslint: add metadata
-Date: Fri, 20 Jan 2023 07:24:01 +0000
-Message-ID: <211565.c1398008891@nixpkgs.nixlore.dev>
-In-Reply-To: <211565@nixpkgs.nixlore.dev>
-References: <211565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] onefetch: fix build
+Date: Fri, 20 Jan 2023 07:39:47 +0000
+Message-ID: <211733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211565#issuecomment-1398008891
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211733
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This package is at version `2.3.0`. Do you want to upgrade as well?
+Bot-based backport to `release-22.11`, triggered by a label in #211480.
 
-That would be the subject of another PR. But I did not do it because `2.3.0` is labeled as a pre-release.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211733
+base-commit: 23692337ab645a420975d9526fe4982458f365f0
