@@ -1,27 +1,17 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yark: init at 1.2.3
-Date: Fri, 20 Jan 2023 03:16:24 +0000
-Message-ID: <211269.rc1082076927@nixpkgs.nixlore.dev>
-In-Reply-To: <211269.rc1080721633@nixpkgs.nixlore.dev>
-References: <211269@nixpkgs.nixlore.dev> <211269.rc1080721633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katana: 0.0.2 -> 0.0.3
+Date: Fri, 20 Jan 2023 03:25:47 +0000
+Message-ID: <211442.r1262929032@nixpkgs.nixlore.dev>
+In-Reply-To: <211442@nixpkgs.nixlore.dev>
+References: <211442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269#discussion_r1082076927
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211442#pullrequestreview-1262929032
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    sha256 = "sha256-KMnQpEH2Z19Y0jBjqx2rZjmlle2M9bcuDCjDIljQEYY=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    click colorama flask requests yt-dlp
-> +  ];
-> +
-> +  doCheck = false;
+Approved.
 
-Done, thanks.
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
