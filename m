@@ -1,17 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meson-1.0.0 is out (mesa 23.0.0-rcX needs it)
-Date: Fri, 20 Jan 2023 23:10:55 +0000
-Message-ID: <211842.c1399058309@nixpkgs.nixlore.dev>
-In-Reply-To: <211842@nixpkgs.nixlore.dev>
-References: <211842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [RFC 140 2b] `pkgs/by-name`: Automated migration
+Date: Fri, 20 Jan 2023 23:12:45 +0000
+Message-ID: <211832.c1399060970@nixpkgs.nixlore.dev>
+In-Reply-To: <211832@nixpkgs.nixlore.dev>
+References: <211832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211842#issuecomment-1399058309
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832#issuecomment-1399060970
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reference for mesa: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/19778
+https://github.com/NixOS/nixpkgs/blob/31ce2fc58405e1ef3cfc96755c4970716c5ece5a/.github/workflows/editorconfig.yml#L14
 
-without that patch the mesa-23 RC does not build (missing valgrind.h), with the patch, meson whines that its too old of a release.
+`[skip editorconfig]` in the PR title skips only the editorconfig check
