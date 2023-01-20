@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.125.0 -> 0.126.0
-Date: Fri, 20 Jan 2023 22:48:36 +0000
-Message-ID: <211789.merged.1674254916@nixpkgs.nixlore.dev>
-In-Reply-To: <211789@nixpkgs.nixlore.dev>
-References: <211789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
+Date: Fri, 20 Jan 2023 22:53:47 +0000
+Message-ID: <211615.rc1083115967@nixpkgs.nixlore.dev>
+In-Reply-To: <211615.rc1082841151@nixpkgs.nixlore.dev>
+References: <211615@nixpkgs.nixlore.dev> <211615.rc1082841151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211789
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1083115967
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31ce2fc58405e1ef3cfc96755c4970716c5ece5a.
+> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +, fetchFromGitHub
+> +, autoreconfHook
+> +, cups
+> +, libcupsfilters
+> +, ghostscript
+> +, pkg-config
+> +, poppler_utils
+> +, mupdf # mutool
+
+mutool is part of mupdf and picked up by `./configure` - this will be clear in a commit I'm going to push in a moment, where I'll specify the tool paths explicitly which seems to be the better approach (cups-filters did this as well)
