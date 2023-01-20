@@ -1,22 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-install: remove root requirement for bind mount
-Date: Fri, 20 Jan 2023 02:41:27 +0000
-Message-ID: <211295.c1397857851@nixpkgs.nixlore.dev>
-In-Reply-To: <211295@nixpkgs.nixlore.dev>
-References: <211295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yark: init at 1.2.3
+Date: Fri, 20 Jan 2023 03:16:24 +0000
+Message-ID: <211269.rc1082076927@nixpkgs.nixlore.dev>
+In-Reply-To: <211269.rc1080721633@nixpkgs.nixlore.dev>
+References: <211269@nixpkgs.nixlore.dev> <211269.rc1080721633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211295#issuecomment-1397857851
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269#discussion_r1082076927
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I included a fix for systemd-boot, identical to that for grub and re-reverted the relative paths changed.
-I tested with:
-```
-nix build -f nixos/tests/installer.nix simple simpleUefiGrub simpleUefiGrubSpecialisation simpleUefiSystemdBoot
-nix build -f nixos/tests/installer.nix encryptedFSWithKeyfile fullDiskEncryption luksroot
-nix build -f nixos/tests/initrd-secrets.nix 
-nix build -f nixos/release-combined.nix nixos.amazonImage.x86_64-linux
-```
+> diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    sha256 = "sha256-KMnQpEH2Z19Y0jBjqx2rZjmlle2M9bcuDCjDIljQEYY=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    click colorama flask requests yt-dlp
+> +  ];
+> +
+> +  doCheck = false;
+
+Done, thanks.
