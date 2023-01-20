@@ -1,15 +1,15 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chickenPackages_5: overhaul ecosystem
-Date: Fri, 20 Jan 2023 04:23:51 +0000
-Message-ID: <206949.c1397908036@nixpkgs.nixlore.dev>
-In-Reply-To: <206949@nixpkgs.nixlore.dev>
-References: <206949@nixpkgs.nixlore.dev>
+Subject: Re: kwin becomes unresponsive, upstream bug?
+Date: Fri, 20 Jan 2023 08:32:02 +0000
+Message-ID: <206868.c1398064513@nixpkgs.nixlore.dev>
+In-Reply-To: <206868@nixpkgs.nixlore.dev>
+References: <206868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206949#issuecomment-1397908036
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206868#issuecomment-1398064513
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks awesome!!! I'm not a nix nor chicken expert yet (I'm learning both by making Tetris), but I'd love to help.
+The fix is in https://github.com/NixOS/nixpkgs/pull/204125, which was merged into `nixos-unstable`.
