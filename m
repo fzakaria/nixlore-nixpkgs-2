@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.libcloud: 3.6.1 -> 3.7.0
-Date: Fri, 20 Jan 2023 13:14:05 +0000
-Message-ID: <211539.merged.1674220445@nixpkgs.nixlore.dev>
-In-Reply-To: <211539@nixpkgs.nixlore.dev>
-References: <211539@nixpkgs.nixlore.dev>
+Subject: Re: Discord update check is not getting disabled on fresh installs
+Date: Fri, 20 Jan 2023 13:30:50 +0000
+Message-ID: <211197.c1398394809@nixpkgs.nixlore.dev>
+In-Reply-To: <211197@nixpkgs.nixlore.dev>
+References: <211197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211197#issuecomment-1398394809
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41d4ae90d3f307b6ee40717a99f7f999759351fb.
+Discussion on discord revealed that when the user has a read-only `settings.json` (such as when it's installed through home-manager), the wrapper prints some spurious errors. This should probably be fixed at the same time.
