@@ -1,38 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] yt-dlp: 2022.11.11 -> 2023.1.2
-Date: Fri, 20 Jan 2023 21:32:54 +0000
-Message-ID: <211828.patch.46d9b45a6bb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Merge pull request #209443 from NixOS/backport-208807-to-release-22.11
+Date: Fri, 20 Jan 2023 21:32:55 +0000
+Message-ID: <211828.patch.1f6696c38042@nixpkgs.nixlore.dev>
 In-Reply-To: <211828@nixpkgs.nixlore.dev>
 References: <211828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/46d9b45a6bb1a5174e987e502476e184253c750d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/1f6696c38042d55a57dc60d09c2c38fa48f68c05
 X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yt-dlp/yt-dlp/releases/tag/2023.01.02
-(cherry picked from commit 0c23e81752c01c9bc76f1ce368eb415343dec9ea)
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 1b01cca1a3f9..4bcb98532eba 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -20,11 +20,11 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2022.11.11";
-+  version = "2023.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-9rliAjwXp3FRR28Pbtcb6H0Bdim6XZmUUovFSFIRkbY=";
-+    sha256 = "sha256-uNe7tcFZX3GIVaMfNNigJ2pwhvXT9ULAIaje2LJtNq4=";
-   };
- 
-   propagatedBuildInputs = [ brotli certifi mutagen pycryptodomex websockets ];
+[nixlore: commit 1f6696c38042d55a57dc60d09c2c38fa48f68c05 is a merge and has no patch of its own.]
