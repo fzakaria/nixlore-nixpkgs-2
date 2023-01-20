@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: mark some broken packages as not broken
-Date: Fri, 20 Jan 2023 01:12:50 +0000
-Message-ID: <211517.c1397808653@nixpkgs.nixlore.dev>
-In-Reply-To: <211517@nixpkgs.nixlore.dev>
-References: <211517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-compute: 29.0.0 -> 29.1.0
+Date: Fri, 20 Jan 2023 01:24:53 +0000
+Message-ID: <211541.merged.1674177893@nixpkgs.nixlore.dev>
+In-Reply-To: <211541@nixpkgs.nixlore.dev>
+References: <211541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211517#issuecomment-1397808653
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211541
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the right approach. PRs like that are very welcome. Hydra does not create the file from scratch. It doesn’t build packages marked as broken at all. So it wouldn’t know which packages to remove. We only add packages to this list semi-manually when packages break and remove them in PRs like this, when someone notices that they work.
+Merged into master as c818503f9c292a62d707b0772792e977ce986823.
