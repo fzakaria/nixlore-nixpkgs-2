@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-capacity: 0.7.1 -> 0.7.3
-Date: Fri, 20 Jan 2023 21:56:37 +0000
-Message-ID: <211833.patch.94dcb01e54bf@nixpkgs.nixlore.dev>
-In-Reply-To: <211833@nixpkgs.nixlore.dev>
-References: <211833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
+Date: Fri, 20 Jan 2023 21:58:57 +0000
+Message-ID: <211615.rc1083085772@nixpkgs.nixlore.dev>
+In-Reply-To: <211615.rc1082833086@nixpkgs.nixlore.dev>
+References: <211615@nixpkgs.nixlore.dev> <211615.rc1082833086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211833/commits/94dcb01e54bfb3e9beb9dbb55f3c5055030009b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1083085772
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kube-capacity/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    mupdf.bin
+> +    libcupsfilters
+> +    zlib
+> +  ];
+> +
+> +  # Fix missing includes on darwin
+> +  prePatch = lib.strings.optionalString (stdenv.hostPlatform.libc != "glibc")
+> +    ''
 
-diff --git a/pkgs/applications/networking/cluster/kube-capacity/default.nix b/pkgs/applications/networking/cluster/kube-capacity/default.nix
-index c7d14748e80f..7e7bba1d37b3 100644
---- a/pkgs/applications/networking/cluster/kube-capacity/default.nix
-+++ b/pkgs/applications/networking/cluster/kube-capacity/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kube-capacity";
--  version = "0.7.1";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "robscott";
-     repo = pname;
--    sha256 = "sha256-+1qewL8N3WTS7GW6fpL2+RPbFQQ/3DDMgShtBi+lRtg=";
-+    sha256 = "sha256-lNpUOA6O9sOBugYp9fDklKo6U2E0nKz1ORr3qO2tibg=";
-   };
- 
--  vendorSha256 = "sha256-sMobdarMMktf34LbQnyZ6sgbfiJhWxWSQR0F+4x5J58=";
-+  vendorHash = "sha256-qfSya42wZEmJCC7o8zJQEv0BWrxTuBT2Jzcq/AfI+OE=";
- 
-   meta = with lib; {
-     description =
+> Darwin is usually detected with stdenv.isDarwin.
+
+I wasn't quite sure in this case because the issue is that upstream relies on GNU-isms in the standard library, so it could technically also occur with other systems not based glibc. But obviously, the only tested non-glibc system is Darwin. So perhaps this level of detail isn't necessary?
+
+> Have you considered using a patch to make this easier to update for a new release?
+
+Yeah, I guess that would be the better option, the substituteInPlace are a bit hacky :slightly_smiling_face:
