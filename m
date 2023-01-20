@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: 0.17.5 -> 0.17.6
+Subject: Re: mtxclient, nheko fail to build on aarch64-linux
 Date: Fri, 20 Jan 2023 12:07:01 +0000
-Message-ID: <211616.merged.1674216421@nixpkgs.nixlore.dev>
-In-Reply-To: <211616@nixpkgs.nixlore.dev>
-References: <211616@nixpkgs.nixlore.dev>
+Message-ID: <211758.c1398287493@nixpkgs.nixlore.dev>
+In-Reply-To: <211758@nixpkgs.nixlore.dev>
+References: <211758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211758#issuecomment-1398287493
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74466503274592a5210a5cf86293dac1db669549.
+I have no idea why a standard library [header](https://en.cppreference.com/w/cpp/header/compare) would depend, let alone be missing, on a different architecture.
