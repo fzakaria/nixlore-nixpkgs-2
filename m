@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysoma: 0.0.12 -> 0.0.13
-Date: Fri, 20 Jan 2023 10:03:14 +0000
-Message-ID: <211736.merged.1674208994@nixpkgs.nixlore.dev>
-In-Reply-To: <211736@nixpkgs.nixlore.dev>
-References: <211736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/systemd-boot: fix tests and upgrade issues
+Date: Fri, 20 Jan 2023 10:07:58 +0000
+Message-ID: <211723.r1263265337@nixpkgs.nixlore.dev>
+In-Reply-To: <211723@nixpkgs.nixlore.dev>
+References: <211723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211723#pullrequestreview-1263265337
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b23e40efb9f3b35690b4e3680f93882cd76a6a3.
+Approved.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
