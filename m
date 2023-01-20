@@ -1,31 +1,37 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] nixos/doc: add release note for Plasma 5.27
-Date: Fri, 20 Jan 2023 12:44:57 +0000
-Message-ID: <211767.patch.da6293b9b534@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] maliit-framework: backport GCC 12 build fix
+Date: Fri, 20 Jan 2023 12:44:58 +0000
+Message-ID: <211767.patch.a217df51cf3d@nixpkgs.nixlore.dev>
 In-Reply-To: <211767@nixpkgs.nixlore.dev>
 References: <211767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767/commits/da6293b9b534518be800eede49cad6765ad6be8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767/commits/a217df51cf3d4a6dba245eba903f1b5604ca30a1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/maliit-framework/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 22b1fe885cc3..8af1753bb781 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -10,6 +10,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+index 7c27b3b97146..ce8ebef16a89 100644
+--- a/pkgs/applications/misc/maliit-framework/default.nix
++++ b/pkgs/applications/misc/maliit-framework/default.nix
+@@ -33,6 +33,14 @@ mkDerivation rec {
+     sha256 = "sha256-q+hiupwlA0PfG+xtomCUp2zv6HQrGgmOd9CU193ucrY=";
+   };
  
- - Cinnamon has been updated to 5.6, see [the pull request](https://github.com/NixOS/nixpkgs/pull/201328#issue-1449910204) for what is changed.
- 
-+- KDE Plasma has been updated to v5.27, see [the release notes](https://kde.org/announcements/plasma/5/5.27.0/) for what is changed.
++  patches = [
++    # FIXME: backport GCC 12 build fix, remove for next release
++    (fetchpatch {
++      url = "https://github.com/maliit/framework/commit/86e55980e3025678882cb9c4c78614f86cdc1f04.diff";
++      hash = "sha256-5R+sCI05vJX5epu6hcDSWWzlZ8ns1wKEJ+u8xC6d8Xo=";
++    })
++  ];
 +
- - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
- 
- ## New Services {#sec-release-23.05-new-services}
+   buildInputs = [
+     at-spi2-atk
+     at-spi2-core
