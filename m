@@ -1,56 +1,63 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python-packages-base: use extends instead of //
-Date: Fri, 20 Jan 2023 00:50:33 +0000
-Message-ID: <211685.patch.b94fa2c25315@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tests.overriding: init
+Date: Fri, 20 Jan 2023 00:50:34 +0000
+Message-ID: <211685.patch.9c0ac5691c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <211685@nixpkgs.nixlore.dev>
 References: <211685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211685/commits/b94fa2c25315d2086cb4c50716598ffa65363593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211685/commits/9c0ac5691c5c8e8902fe5a93599b07e3f21464aa
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-// shouldn't be used when overrideAttrs is available
-
-here we can use extends instead of overrideAttrs for performance
+only outputs the first failing test atm
 ---
- .../python/python-packages-base.nix           | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/test/default.nix    |  2 ++
+ pkgs/test/overriding.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/test/overriding.nix
 
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index 92b0a456b077..738248a2cf04 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -16,17 +16,22 @@ let
-   # This function introduces `overridePythonAttrs` and it overrides the call to `buildPythonPackage`.
-   makeOverridablePythonPackage = f: origArgs:
-     let
--      ff = f origArgs;
--      overrideWith = newArgs: origArgs // (if pkgs.lib.isFunction newArgs then newArgs origArgs else newArgs);
-+      args = lib.fix (lib.extends
-+        (_: previousAttrs: {
-+          passthru = (previousAttrs.passthru or { }) // {
-+            overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
-+          };
-+        })
-+        (_: origArgs));
-+      result = f args;
-+      overrideWith = newArgs: args // (if pkgs.lib.isFunction newArgs then newArgs args else newArgs);
-     in
--      if builtins.isAttrs ff then (ff // {
-+      if builtins.isAttrs result then result
-+      else if builtins.isFunction result then {
-         overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
--      })
--      else if builtins.isFunction ff then {
--        overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
--        __functor = self: ff;
-+        __functor = self: result;
-       }
--      else ff;
-+      else result;
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 818001018b3a..445aa9a75678 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -59,6 +59,8 @@ with pkgs;
  
-   buildPythonPackage = makeOverridablePythonPackage (lib.makeOverridable (callPackage ./mk-python-derivation.nix {
-     inherit namePrefix;     # We want Python libraries to be named like e.g. "python3.6-${name}"
+   nixos-functions = callPackage ./nixos-functions {};
+ 
++  overriding = callPackage ./overriding.nix { };
++
+   patch-shebangs = callPackage ./patch-shebangs {};
+ 
+   texlive = callPackage ./texlive {};
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+new file mode 100644
+index 000000000000..eab710af5afa
+--- /dev/null
++++ b/pkgs/test/overriding.nix
+@@ -0,0 +1,23 @@
++{ lib, pkgs, stdenvNoCC }:
++
++let
++  tests =
++    let
++      p = pkgs.python3Packages.xpybutil.overridePythonAttrs (_: { dontWrapPythonPrograms = true; });
++    in
++    [
++      ({
++        name = "overridePythonAttrs";
++        expr = !lib.hasInfix "wrapPythonPrograms" p.postFixup;
++        expected = true;
++      })
++    ];
++in
++
++stdenvNoCC.mkDerivation {
++  name = "test-overriding";
++  passthru = { inherit tests; };
++  buildCommand = ''
++    touch $out
++  '' + lib.concatMapStringsSep "\n" (t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${t.name} success') || (echo '${t.name} fail' && exit 1)") tests;
++}
