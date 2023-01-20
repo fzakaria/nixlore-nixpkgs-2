@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dropbox: 11.35.0 -> 11.36.0
-Date: Fri, 20 Jan 2023 01:06:35 +0000
-Message-ID: <200943.merged.1674176795@nixpkgs.nixlore.dev>
-In-Reply-To: <200943@nixpkgs.nixlore.dev>
-References: <200943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: add easy yarn & nodejs pkg overrides
+Date: Fri, 20 Jan 2023 01:08:45 +0000
+Message-ID: <200967.c1397805867@nixpkgs.nixlore.dev>
+In-Reply-To: <200967@nixpkgs.nixlore.dev>
+References: <200967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200943
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200967#issuecomment-1397805867
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0a314a98820b94de90a0abb44ffa09a80b72a20.
+@RaitoBezarius @jtojnar conflicts are fixed now, any reason not to merge this?
