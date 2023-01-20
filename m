@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 525.78.01 -> 525.85.05
-Date: Fri, 20 Jan 2023 05:38:22 +0000
-Message-ID: <211635.merged.1674193102@nixpkgs.nixlore.dev>
-In-Reply-To: <211635@nixpkgs.nixlore.dev>
-References: <211635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-direnv: 2.2.0 -> 2.2.1
+Date: Fri, 20 Jan 2023 05:38:29 +0000
+Message-ID: <211711.merged.1674193109@nixpkgs.nixlore.dev>
+In-Reply-To: <211711@nixpkgs.nixlore.dev>
+References: <211711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211635
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211711
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 296108fda96822a855e78e3d54ceaff76ef0825e.
+Merged into master as 6aac38670188e941fd4957fd8af92bccdcdf350c.
