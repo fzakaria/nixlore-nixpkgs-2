@@ -1,29 +1,44 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [RFC 140 2b] `pkgs/by-name`: Automated migration
-Date: Fri, 20 Jan 2023 21:44:43 +0000
-Message-ID: <211832@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] documentation-highlighter: Only depend on needed files
+Date: Fri, 20 Jan 2023 21:44:44 +0000
+Message-ID: <211832.patch.f6e5ea8a2c08@nixpkgs.nixlore.dev>
+In-Reply-To: <211832@nixpkgs.nixlore.dev>
+References: <211832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832/commits/f6e5ea8a2c0872acd83b98dd37e32f28006407b7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Context
+Makes the build independency of the default.nix and update.sh file by
+explicitly specifying the files that are needed in the result
 
-This is the [second part](https://github.com/NixOS/rfcs/blob/master/rfcs/0140-simple-package-paths.md#pr-2-automated-migration) of the implementation of the accepted [RFC 140](https://github.com/NixOS/rfcs/pull/140), the automated migration. The first part is already done and can be found here: https://github.com/NixOS/nixpkgs/pull/237439.
-
-The plan for the second part can be found here: https://github.com/NixOS/nixpkgs/issues/258650
-
-This is hopefully only the first of many quality-of-life improvements to Nixpkgs by the [Nixpkgs Architecture Team](https://nixos.org/community/teams/nixpkgs-architecture).
-
-This PR is currently an old draft of the implementation, using [a slightly hacky tool](https://github.com/nixpkgs-architecture/nix-spp) to do it. Will be updated after part 1 is done.
-
-## TODO
-
-- [ ] Update the manual migration guidelines added in https://github.com/NixOS/nixpkgs/pull/254632
-
+This allows changing those files without causing a rebuild
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211832
-base-commit: 287b071e9a7130cacf7664e5c69ec3a889b800f8
+ pkgs/misc/documentation-highlighter/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/documentation-highlighter/default.nix b/pkgs/misc/documentation-highlighter/default.nix
+index 2a34e36742d5..22ea3a5f86e3 100644
+--- a/pkgs/misc/documentation-highlighter/default.nix
++++ b/pkgs/misc/documentation-highlighter/default.nix
+@@ -7,6 +7,16 @@ runCommand "documentation-highlighter" {
+     platforms = lib.platforms.all;
+     maintainers = [ lib.maintainers.grahamc ];
+   };
++  src = lib.sources.cleanSourceWith {
++    src = ./.;
++    filter = path: type: lib.elem path (map toString [
++      ./highlight.pack.js
++      ./LICENSE
++      ./loader.js
++      ./mono-blue.css
++      ./README.md
++    ]);
++  };
+ } ''
+-  cp -r ${./.} $out
++  cp -r "$src" "$out"
+ ''
