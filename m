@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dm-tree: Fix build
-Date: Fri, 20 Jan 2023 00:08:36 +0000
-Message-ID: <211301.c1397765841@nixpkgs.nixlore.dev>
-In-Reply-To: <211301@nixpkgs.nixlore.dev>
-References: <211301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: 1.7.4.3 -> 1.7.4.4
+Date: Fri, 20 Jan 2023 00:13:56 +0000
+Message-ID: <211136.merged.1674173636@nixpkgs.nixlore.dev>
+In-Reply-To: <211136@nixpkgs.nixlore.dev>
+References: <211136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211301#issuecomment-1397765841
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211136
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review failures look unrelated: https://gist.github.com/samuela/b26dd542a45daaf832d98e39aed38381
+Merged into master as 2ebcdec8c68eabd22781fcb878efdf2c3cbf414d.
