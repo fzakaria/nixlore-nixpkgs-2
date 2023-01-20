@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.49.0 -> 3.52.0
-Date: Fri, 20 Jan 2023 12:39:39 +0000
-Message-ID: <211662.r1263517131@nixpkgs.nixlore.dev>
-In-Reply-To: <211662@nixpkgs.nixlore.dev>
-References: <211662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] steam-run: add libxcrypt to FHS environment
+Date: Fri, 20 Jan 2023 12:39:53 +0000
+Message-ID: <211766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211662#pullrequestreview-1263517131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211766
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.11`, triggered by a label in #211658.
 
-diff LGTM
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211766
+base-commit: 5f876994432996374765fb4150d3280636b26c38
