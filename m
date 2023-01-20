@@ -1,17 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: 3.24 -> 3.25
-Date: Fri, 20 Jan 2023 16:33:38 +0000
-Message-ID: <211051.c1398637287@nixpkgs.nixlore.dev>
-In-Reply-To: <211051@nixpkgs.nixlore.dev>
-References: <211051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raft-canonical: 0.11.2 -> 0.16.0
+Date: Fri, 20 Jan 2023 16:43:17 +0000
+Message-ID: <210798.c1398647957@nixpkgs.nixlore.dev>
+In-Reply-To: <210798@nixpkgs.nixlore.dev>
+References: <210798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211051#issuecomment-1398637287
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210798#issuecomment-1398647957
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It breaks `alfred`. Is that OK?
+Result of `nixpkgs-review pr 210798` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-CC alfred maintainer @fpletz.
+  3 packages built:
+
+- dqlite
+- lxd
+- raft-canonical
+
+---
+
+Result of `nixpkgs-review pr 210798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- dqlite
+- lxd
+- raft-canonical
