@@ -1,80 +1,50 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mariadb-connector-c: init at 3.3.5
-Date: Fri, 20 Jan 2023 13:24:26 +0000
-Message-ID: <211772.patch.d4faf87c9fb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mariadb-connector-c: enable default v3.3.x
+Date: Fri, 20 Jan 2023 13:24:27 +0000
+Message-ID: <211772.patch.272b35bc9188@nixpkgs.nixlore.dev>
 In-Reply-To: <211772@nixpkgs.nixlore.dev>
 References: <211772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211772/commits/d4faf87c9fb20e5869a26b3e76725d7a55a89de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211772/commits/272b35bc9188cbe4ddaaf9bd30155c6f383b4031
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/connector-c/3_3.nix     | 6 ++++++
- pkgs/servers/sql/mariadb/connector-c/default.nix | 9 ++++++---
- pkgs/top-level/all-packages.nix                  | 2 ++
- 3 files changed, 14 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/servers/sql/mariadb/connector-c/3_3.nix
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/top-level/all-packages.nix                   | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/connector-c/3_3.nix b/pkgs/servers/sql/mariadb/connector-c/3_3.nix
-new file mode 100644
-index 000000000000..ec70d9998283
---- /dev/null
-+++ b/pkgs/servers/sql/mariadb/connector-c/3_3.nix
-@@ -0,0 +1,6 @@
-+{ callPackage, ... } @ args:
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index a387d01a99c4..f8267288310d 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -193,6 +193,8 @@ The module update takes care of the new config syntax and the data itself (user
+ 
+ - `services.prometheus.exporters` has a new exporter to monitor electrical power consumption based on PowercapRAPL sensor called [Scaphandre](https://github.com/hubblo-org/scaphandre), see [#239803](https://github.com/NixOS/nixpkgs/pull/239803) for more details.
+ 
++- The MariaDB C client library was upgraded from 3.2.x to 3.3.x. It is recomended to review the [upstream release notes](https://mariadb.com/kb/en/mariadb-connector-c-33-release-notes/).
 +
-+callPackage ./. (args // {
-+  version = "3.3.5";
-+  hash = "sha256-ynLrJvbbK++nfkj/lm9xvNPLRLM72Lu4ELZebQEcHlw=";
-+})
-diff --git a/pkgs/servers/sql/mariadb/connector-c/default.nix b/pkgs/servers/sql/mariadb/connector-c/default.nix
-index 578aad31440a..8bcfd3619541 100644
---- a/pkgs/servers/sql/mariadb/connector-c/default.nix
-+++ b/pkgs/servers/sql/mariadb/connector-c/default.nix
-@@ -1,12 +1,15 @@
- { lib, stdenv, fetchurl, cmake
--, curl, openssl, zlib
-+, curl, openssl, zlib, zstd
- , libiconv
- , version, hash, ...
- }:
+ - The module `services.calibre-server` has new options to configure the `host`, `port`, `auth.enable`, `auth.mode` and `auth.userDb` path, see [#216497](https://github.com/NixOS/nixpkgs/pull/216497/) for more details.
  
- with lib;
- 
--stdenv.mkDerivation {
-+let
-+  isVer33 = versionAtLeast version "3.3";
-+
-+in stdenv.mkDerivation {
-   pname = "mariadb-connector-c";
-   inherit version;
- 
-@@ -43,7 +46,7 @@ stdenv.mkDerivation {
-   '';
- 
-   nativeBuildInputs = [ cmake ];
--  propagatedBuildInputs = [ curl openssl zlib ];
-+  propagatedBuildInputs = [ curl openssl zlib ] ++ optional isVer33 zstd;
-   buildInputs = [ libiconv ];
- 
-   postInstall = ''
+ - `services.prometheus.exporters` has a new [exporter](https://github.com/hipages/php-fpm_exporter) to monitor PHP-FPM processes, see [#240394](https://github.com/NixOS/nixpkgs/pull/240394) for more details.
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 66efa060df68..2c5ce62bae61 100644
+index 2c5ce62bae61..ea4093030dac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26770,9 +26770,11 @@ with pkgs;
-   libmysqlclient = libmysqlclient_3_2;
+@@ -26767,11 +26767,11 @@ with pkgs;
+ 
+   rpcsvc-proto = callPackage ../tools/misc/rpcsvc-proto { };
+ 
+-  libmysqlclient = libmysqlclient_3_2;
++  libmysqlclient = libmysqlclient_3_3;
    libmysqlclient_3_1 = mariadb-connector-c_3_1;
    libmysqlclient_3_2 = mariadb-connector-c_3_2;
-+  libmysqlclient_3_3 = mariadb-connector-c_3_3;
-   mariadb-connector-c = mariadb-connector-c_3_2;
+   libmysqlclient_3_3 = mariadb-connector-c_3_3;
+-  mariadb-connector-c = mariadb-connector-c_3_2;
++  mariadb-connector-c = mariadb-connector-c_3_3;
    mariadb-connector-c_3_1 = callPackage ../servers/sql/mariadb/connector-c/3_1.nix { };
    mariadb-connector-c_3_2 = callPackage ../servers/sql/mariadb/connector-c/3_2.nix { };
-+  mariadb-connector-c_3_3 = callPackage ../servers/sql/mariadb/connector-c/3_3.nix { };
- 
-   mariadb-galera = callPackage ../servers/sql/mariadb/galera { };
- 
+   mariadb-connector-c_3_3 = callPackage ../servers/sql/mariadb/connector-c/3_3.nix { };
