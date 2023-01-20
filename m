@@ -1,15 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPypi: move to top level
-Date: Fri, 20 Jan 2023 20:53:19 +0000
-Message-ID: <211256.c1398920963@nixpkgs.nixlore.dev>
-In-Reply-To: <211256@nixpkgs.nixlore.dev>
-References: <211256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fossil: fix cross
+Date: Fri, 20 Jan 2023 21:02:37 +0000
+Message-ID: <211283.rc1083047635@nixpkgs.nixlore.dev>
+In-Reply-To: <211283.rc1081415498@nixpkgs.nixlore.dev>
+References: <211283@nixpkgs.nixlore.dev> <211283.rc1081415498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211256#issuecomment-1398920963
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211283#discussion_r1083047635
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added motivation to the commit message
+> diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+> @@ -23,6 +24,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "1knff50rr8f39myxj50fprb9ya87cslmwz7zzfya56l33r7i7jh3";
+>    };
+>  
+> +  depsBuildBuild = [ buildPackages.stdenv.cc ];
+
+Should we have this in cross by default?
