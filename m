@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.36.3 -> 0.36.4
-Date: Fri, 20 Jan 2023 17:44:50 +0000
-Message-ID: <211238.closed.1674236690@nixpkgs.nixlore.dev>
-In-Reply-To: <211238@nixpkgs.nixlore.dev>
-References: <211238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.teams.llvm: create
+Date: Fri, 20 Jan 2023 18:14:46 +0000
+Message-ID: <211401.c1398764268@nixpkgs.nixlore.dev>
+In-Reply-To: <211401@nixpkgs.nixlore.dev>
+References: <211401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211238
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211401#issuecomment-1398764268
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@7c6f434c done!
