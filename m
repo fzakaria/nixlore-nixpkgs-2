@@ -1,15 +1,19 @@
-From: "disconnect3d" <disconnect3d@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scan-build from libclang unable to find ccc-analyzer
-Date: Tue, 20 Dec 2022 11:45:48 +0000
-Message-ID: <151367.c1359242082@nixpkgs.nixlore.dev>
-In-Reply-To: <151367@nixpkgs.nixlore.dev>
-References: <151367@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages not deterministic
+Date: Fri, 20 Jan 2023 11:38:39 +0000
+Message-ID: <151347.c1398261003@nixpkgs.nixlore.dev>
+In-Reply-To: <151347@nixpkgs.nixlore.dev>
+References: <151347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151367#issuecomment-1359242082
-X-GitHub-Login: disconnect3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/151347#issuecomment-1398261003
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still happening on Darwin x86_64. Fix please! :)
+> Also inclined to close this, since it is basically non-actionable.
+
+Do we have a policy on whether we close nixpkgs issues when it is an upstream problem? I'd kind of like to keep it open, since it makes the reference to https://gitlab.haskell.org/ghc/ghc/-/issues/12935 easier to find :).
+
+(of course this doesn't mean we should start copying issues from all upstream project issue trackers to nixpkgs issues - that would be silly - but keeping this here seems useful to me)
