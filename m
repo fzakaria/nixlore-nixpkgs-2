@@ -1,50 +1,40 @@
 From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/qemu-vm: fix useBootLoader builds on aarch64-linux
-Date: Fri, 20 Jan 2023 05:58:29 +0000
-Message-ID: <211723.patch.8736edfd9547@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/systemd-boot: only patch systemd-boot during update test
+Date: Fri, 20 Jan 2023 05:58:30 +0000
+Message-ID: <211723.patch.ddc5d34f6126@nixpkgs.nixlore.dev>
 In-Reply-To: <211723@nixpkgs.nixlore.dev>
 References: <211723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211723/commits/8736edfd9547b2f5807c4fa7d780fcc2fef87088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211723/commits/ddc5d34f6126c7029d6aa876eac29e2aed0ee0e4
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64-linux kernel and initrd recently eclipsed 60M, causing the
-boot disk image build to run out of space and fail. Double the size of
-the image to 120M to fix the issue.
+The update test patches the systemd-boot binary to report a known
+version then tests that this is the version updated from. The previous
+patch would also search the kernel and initrd binaries, which would
+cause sed to write out a temporary file that might cause the disk
+to run out of space and the test to fail.
 
-The disk image is stored in expandable qcow2 format, so only the space
-actually used by files in the image is consumed. Therefore, other
-architectures are not unfairly penalized, and the output size does not
-suddenly double.
-
-This also fixes NixOS tests which use this option, like systemd-boot's.
+Only attempt to patch binaries which contain systemd-boot (usually
+`BOOT<arch>.EFI` and `systemd-boot<arch>.efi` to avoid this problem.
+As a bonus, this reduces test time by 20-30%.
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/systemd-boot.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 4520408ca337..06210529eb8c 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -211,7 +211,7 @@ let
-             ''
-               mkdir $out
-               diskImage=$out/disk.img
--              ${qemu}/bin/qemu-img create -f qcow2 $diskImage "60M"
-+              ${qemu}/bin/qemu-img create -f qcow2 $diskImage "120M"
-               ${if cfg.useEFIBoot then ''
-                 efiVars=$out/efi-vars.fd
-                 cp ${cfg.efi.variables} $efiVars
-@@ -225,7 +225,7 @@ let
-                       + " -drive if=pflash,format=raw,unit=1,file=$efiVars");
-         }
-         ''
--          # Create a /boot EFI partition with 60M and arbitrary but fixed GUIDs for reproducibility
-+          # Create a /boot EFI partition with 120M and arbitrary but fixed GUIDs for reproducibility
-           ${pkgs.gptfdisk}/bin/sgdisk \
-             --set-alignment=1 --new=1:34:2047 --change-name=1:BIOSBootPartition --typecode=1:ef02 \
-             --set-alignment=512 --largest-new=2 --change-name=2:EFISystem --typecode=2:ef00 \
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index 759ddd2eb2ca..94e269ff37bb 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -101,7 +101,7 @@ in
+       # Replace version inside sd-boot with something older. See magic[] string in systemd src/boot/efi/boot.c
+       machine.succeed(
+           """
+-        find /boot -iname '*.efi' -print0 | \
++        find /boot -iname '*boot*.efi' -print0 | \
+         xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 000.0-1-notnixos ####/' '{}'
+       """
+       )
