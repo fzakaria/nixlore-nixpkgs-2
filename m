@@ -1,41 +1,65 @@
-From: "Jingles52" <Jingles52@users.noreply.github.com>
+From: "Zig Uana" <git@ziguana.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] level-zero: 1.8.12 -> 1.9.4
-Date: Fri, 20 Jan 2023 16:22:03 +0000
-Message-ID: <211792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] intel-compute-runtime: add a patch to fix typo
+Date: Fri, 20 Jan 2023 16:22:04 +0000
+Message-ID: <211792.patch.02811f22ae48@nixpkgs.nixlore.dev>
+In-Reply-To: <211792@nixpkgs.nixlore.dev>
+References: <211792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211792/commits/02811f22ae488f2faeb434b967f0234004e6d34d
 X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-bumping `level-zero` and fixing a typo in `intel-compute-runtime` that is somehow only uncovered now
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211792
-base-commit: 803b5ff95a4196ddb77fe2e8371999aae67195f7
+ .../linux/intel-compute-runtime/default.nix   |  2 ++
+ .../intel-compute-runtime/fix_typo.patch      | 26 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/intel-compute-runtime/fix_typo.patch
+
+diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
+index d2d7c6218ae7..e50380d6d99d 100644
+--- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
++++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
+@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-CWiWkv3CmHhXAk2M92voeQ06ximSOnT9hgIA4rIxWmM=";
+   };
+ 
++  patches = [ ./fix_typo.patch ];
++
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ intel-gmmlib intel-graphics-compiler libva level-zero ];
+diff --git a/pkgs/os-specific/linux/intel-compute-runtime/fix_typo.patch b/pkgs/os-specific/linux/intel-compute-runtime/fix_typo.patch
+new file mode 100644
+index 000000000000..c21485bf997f
+--- /dev/null
++++ b/pkgs/os-specific/linux/intel-compute-runtime/fix_typo.patch
+@@ -0,0 +1,26 @@
++diff --git a/level_zero/core/source/fabric/fabric.cpp b/level_zero/core/source/fabric/fabric.cpp
++index 8d165eecc..269b239c1 100644
++--- a/level_zero/core/source/fabric/fabric.cpp
+++++ b/level_zero/core/source/fabric/fabric.cpp
++@@ -56,7 +56,7 @@ FabricVertex *FabricVertex::createFromDevice(Device *device) {
++     memcpy_s(fabricVertex->properties.uuid.id, ZE_MAX_UUID_SIZE, deviceProperties.uuid.id, ZE_MAX_DEVICE_UUID_SIZE);
++ 
++     if (deviceProperties.flags & ZE_DEVICE_PROPERTY_FLAG_SUBDEVICE) {
++-        fabricVertex->properties.type = ZE_FABRIC_VERTEX_EXP_TYPE_SUBEVICE;
+++        fabricVertex->properties.type = ZE_FABRIC_VERTEX_EXP_TYPE_SUBDEVICE;
++     } else {
++         fabricVertex->properties.type = ZE_FABRIC_VERTEX_EXP_TYPE_DEVICE;
++     }
++diff --git a/level_zero/core/test/unit_tests/sources/fabric/test_fabric.cpp b/level_zero/core/test/unit_tests/sources/fabric/test_fabric.cpp
++index 0d7fe2a53..a930ed1e3 100644
++--- a/level_zero/core/test/unit_tests/sources/fabric/test_fabric.cpp
+++++ b/level_zero/core/test/unit_tests/sources/fabric/test_fabric.cpp
++@@ -110,7 +110,7 @@ TEST_F(FabricVertexFixture, givenFabricVerticesAreCreatedWhenzeFabricVertexGetPr
++                                const ze_pci_ext_properties_t &pciProperties) {
++         EXPECT_TRUE(0 == std::memcmp(vertexProperties.uuid.id, deviceProperties.uuid.id, sizeof(vertexProperties.uuid.id)));
++         if (deviceProperties.flags & ZE_DEVICE_PROPERTY_FLAG_SUBDEVICE) {
++-            EXPECT_EQ(vertexProperties.type, ZE_FABRIC_VERTEX_EXP_TYPE_SUBEVICE);
+++            EXPECT_EQ(vertexProperties.type, ZE_FABRIC_VERTEX_EXP_TYPE_SUBDEVICE);
++         } else {
++             EXPECT_EQ(vertexProperties.type, ZE_FABRIC_VERTEX_EXP_TYPE_DEVICE);
++         }
