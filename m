@@ -1,271 +1,132 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixos/freshrss: fix permissions and add database test
-Date: Fri, 20 Jan 2023 21:33:02 +0000
-Message-ID: <211828.patch.d80354e22de9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_035/100]_openafs:_1.8.8.1_=E2=86=92_1.8.9?=
+Date: Fri, 20 Jan 2023 21:33:03 +0000
+Message-ID: <211828.patch.80c61e8d236e@nixpkgs.nixlore.dev>
 In-Reply-To: <211828@nixpkgs.nixlore.dev>
 References: <211828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/d80354e22de94ff636d2fd6be629839c34818f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/80c61e8d236e60ac208c0eec888ce64c6be37aa2
 X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e2787884e7d6c60e51da9e1c158e75406cac7a9)
----
- nixos/modules/services/web-apps/freshrss.nix | 49 +++++++++++---------
- nixos/tests/all-tests.nix                    |  3 +-
- nixos/tests/freshrss-pgsql.nix               | 48 +++++++++++++++++++
- nixos/tests/freshrss-sqlite.nix              | 20 ++++++++
- nixos/tests/freshrss.nix                     | 19 --------
- 5 files changed, 97 insertions(+), 42 deletions(-)
- create mode 100644 nixos/tests/freshrss-pgsql.nix
- create mode 100644 nixos/tests/freshrss-sqlite.nix
- delete mode 100644 nixos/tests/freshrss.nix
+This is needed for new Linux kernel support.
 
-diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-index c05e7b2c4f7f..89e29f7ccb51 100644
---- a/nixos/modules/services/web-apps/freshrss.nix
-+++ b/nixos/modules/services/web-apps/freshrss.nix
-@@ -60,7 +60,7 @@ in
-       };
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit c361b8af775a7a934032ddd7283cd0b41e0c04b1)
+---
+ pkgs/servers/openafs/1.8/module.nix | 61 +----------------------------
+ pkgs/servers/openafs/1.8/srcs.nix   |  6 +--
+ 2 files changed, 4 insertions(+), 63 deletions(-)
+
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index f27b8188907b..3af259d0e726 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -37,64 +37,6 @@ stdenv.mkDerivation {
  
-       port = mkOption {
--        type = with types; nullOr port;
-+        type = types.nullOr types.port;
-         default = null;
-         description = mdDoc "Database port for FreshRSS.";
-         example = 3306;
-@@ -73,7 +73,7 @@ in
-       };
+   buildInputs = [ libkrb5 ];
  
-       passFile = mkOption {
--        type = types.nullOr types.str;
-+        type = types.nullOr types.path;
-         default = null;
-         description = mdDoc "Database password file for FreshRSS.";
-         example = "/run/secrets/freshrss";
-@@ -116,12 +116,18 @@ in
-         with default values.
-       '';
-     };
--  };
- 
-+    user = mkOption {
-+      type = types.str;
-+      default = "freshrss";
-+      description = lib.mdDoc "User under which Freshrss runs.";
-+    };
-+  };
- 
-   config =
-     let
--      systemd-hardening = {
-+      defaultServiceConfig = {
-+        ReadWritePaths = "${cfg.dataDir}";
-         CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-         DeviceAllow = "";
-         LockPersonality = true;
-@@ -146,6 +152,11 @@ in
-         SystemCallArchitectures = "native";
-         SystemCallFilter = [ "@system-service" "~@resources" "~@privileged" ];
-         UMask = "0007";
-+        Type = "oneshot";
-+        User = cfg.user;
-+        Group = config.users.users.${cfg.user}.group;
-+        StateDirectory = "freshrss";
-+        WorkingDirectory = cfg.package;
-       };
-     in
-     mkIf cfg.enable {
-@@ -199,12 +210,17 @@ in
-         };
-       };
- 
--      users.users.freshrss = {
-+      users.users."${cfg.user}" = {
-         description = "FreshRSS service user";
-         isSystemUser = true;
--        group = "freshrss";
-+        group = "${cfg.user}";
-+        home = cfg.dataDir;
-       };
--      users.groups.freshrss = { };
-+      users.groups."${cfg.user}" = { };
-+
-+      systemd.tmpfiles.rules = [
-+        "d '${cfg.dataDir}' - ${cfg.user} ${config.users.users.${cfg.user}.group} - -"
-+      ];
- 
-       systemd.services.freshrss-config =
-         let
-@@ -228,30 +244,24 @@ in
-         {
-           description = "Set up the state directory for FreshRSS before use";
-           wantedBy = [ "multi-user.target" ];
--          serviceConfig = {
-+          serviceConfig = defaultServiceConfig //{
-             Type = "oneshot";
-             User = "freshrss";
-             Group = "freshrss";
-             StateDirectory = "freshrss";
-             WorkingDirectory = cfg.package;
--          } // systemd-hardening;
-+          };
-           environment = {
-             FRESHRSS_DATA_PATH = cfg.dataDir;
-           };
- 
-           script = ''
--            # create files with correct permissions
--            mkdir -m 755 -p ${cfg.dataDir}
+-  patches = [
+-    # Import of code from autoconf-archive
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=d8205bbb482554812fbe66afa3c337d991a247b6";
+-      hash = "sha256-ohkjSux+S3+6slh6uZIw5UJXlvhy9UUDpDlP0YFRwmw=";
+-    })
+-    # Use autoconf-archive m4 from src/external
+-    (fetchBase64Patch {
+-      url = "https://gerrit.openafs.org/changes/14944/revisions/ea2a0e128d71802f61b8da2e44de3c6325c5f328/patch";
+-      hash = "sha256-PAUk/MXL5p8xwhn40/UGmo3UIhvl1PB2FwgqhmqsjJ4=";
+-    })
+-    # cf: Use common macro to test compiler flags
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=790824ff749b6ee01c4d7101493cbe8773ef41c6";
+-      hash = "sha256-Zc7AjCsH7eTmZJWCrx7ci1tBjEAgcFXS9lY1YBeboLA=";
+-    })
+-    # Linux-5.17: kernel func complete_and_exit renamed
+-    (fetchBase64Patch {
+-      url = "https://gerrit.openafs.org/changes/14945/revisions/a714e865efe41aa1112f6f9c8479112660dacd6f/patch";
+-      hash = "sha256-zvyR/GOPJeAbG6ySRRMp44oT5tPujUwybyU0XR/5Xyc=";
+-    })
+-    # Linux-5.17: Kernel build uses -Wcast-function-type
+-    (fetchBase64Patch {
+-      url = "https://gerrit.openafs.org/changes/14946/revisions/449d1faf87e2841e80be38cf2b4a5cf5ff4df2d8/patch";
+-      hash = "sha256-3bRTHYeMRIleLhob56m2Xt0dWzIMDo3QrytY0K1/q7c=";
+-    })
+-    # afs: Introduce afs_IsDCacheFresh
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=0d8ce846ab2e6c45166a61f04eb3af271cbd27db";
+-      hash = "sha256-+xgRYVXz8XpT5c4Essc4VEn9Fj53vasAYhcFkK0oCBc=";
+-    })
+-    # LINUX: Don't panic on some file open errors
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=af73b9a3b1fc625694807287c0897391feaad52d";
+-      hash = "sha256-k0d+Gav1LApU24SaMI0pmR3gGfWyicqdCpTpVJLcx7U=";
+-    })
+-    # Linux-5.18 replace set_page_dirty with dirty_folio
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=6aa129e743e882cf30c35afd67eabf82274c5fca";
+-      hash = "sha256-8R0rdKYs7+Zl1sdizOZzpBjy6e9J+42R9HzsNUa/PQ4=";
+-    })
+-    # afs: introduce afs_alloc_ncr/afs_free_ncr
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=209eb92448001e59525413610356070d8e4f10a0";
+-      hash = "sha256-t455gTaK5U+m0qcyKjTqnWTOb4qz6VN/JYZzRAAV8kM=";
+-    })
+-    # afs: introduce get_dcache_readahead
+-    (fetchpatch {
+-      url = "https://git.openafs.org/?p=openafs.git;a=patch;h=44e24ae5d7dc41e54d23638d5f64ab2e81e43ad0";
+-      hash = "sha256-gtUNDSHAq+RY1Rm17YcxcUALy7FEBQf9k8/ELQlPORU=";
+-    })
+-    # Linux-5.18: replace readpages with readahead
+-    (fetchBase64Patch {
+-      url = "https://gerrit.openafs.org/changes/14953/revisions/0497b0cd7bffb6335ab9bcbf5a1310b8c6a4b299/patch";
+-      hash = "sha256-a5pd+CHHPr1mGxsF7tSlaBqoiKw2IGr1mJ7EaDHDJSw=";
+-    })
+-  ];
 -
-             # do installation or reconfigure
-             if test -f ${cfg.dataDir}/config.php; then
-               # reconfigure with settings
-               ./cli/reconfigure.php ${settingsFlags}
-               ./cli/update-user.php --user ${cfg.defaultUser} --password "$(cat ${cfg.passwordFile})"
-             else
--              # Copy the user data template directory
--              cp -r ./data ${cfg.dataDir}
--
-               # check correct folders in data folder
-               ./cli/prepare.php
-               # install with settings
-@@ -269,14 +279,9 @@ in
-         environment = {
-           FRESHRSS_DATA_PATH = cfg.dataDir;
-         };
--        serviceConfig = {
--          Type = "oneshot";
--          User = "freshrss";
--          Group = "freshrss";
--          StateDirectory = "freshrss";
--          WorkingDirectory = cfg.package;
-+        serviceConfig = defaultServiceConfig //{
-           ExecStart = "${cfg.package}/app/actualize_script.php";
--        } // systemd-hardening;
-+        };
-       };
-     };
+   hardeningDisable = [ "pic" ];
+ 
+   configureFlags = [
+@@ -102,7 +44,6 @@ stdenv.mkDerivation {
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--with-gssapi"
+-    "--disable-linux-d_splice-alias-extra-iput"
+   ];
+ 
+   preConfigure = ''
+@@ -133,6 +74,6 @@ stdenv.mkDerivation {
+     license = licenses.ipl10;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ andersk maggesi spacefrogg ];
+-    broken = kernel.isHardened || kernel.kernelAtLeast "5.19";
++    broken = kernel.isHardened;
+   };
  }
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f5aca45f4cc2..538dbf02e9da 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -214,7 +214,8 @@ in {
-   fluidd = handleTest ./fluidd.nix {};
-   fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
-   freeswitch = handleTest ./freeswitch.nix {};
--  freshrss = handleTest ./freshrss.nix {};
-+  freshrss-sqlite = handleTest ./freshrss-sqlite.nix {};
-+  freshrss-pgsql = handleTest ./freshrss-pgsql.nix {};
-   frr = handleTest ./frr.nix {};
-   fsck = handleTest ./fsck.nix {};
-   ft2-clone = handleTest ./ft2-clone.nix {};
-diff --git a/nixos/tests/freshrss-pgsql.nix b/nixos/tests/freshrss-pgsql.nix
-new file mode 100644
-index 000000000000..055bd51ed43d
---- /dev/null
-+++ b/nixos/tests/freshrss-pgsql.nix
-@@ -0,0 +1,48 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "freshrss";
-+  meta.maintainers = with lib.maintainers; [ etu stunkymonkey ];
-+
-+  nodes.machine = { pkgs, ... }: {
-+    services.freshrss = {
-+      enable = true;
-+      baseUrl = "http://localhost";
-+      passwordFile = pkgs.writeText "password" "secret";
-+      dataDir = "/srv/freshrss";
-+      database = {
-+        type = "pgsql";
-+        port = 5432;
-+        user = "freshrss";
-+        passFile = pkgs.writeText "db-password" "db-secret";
-+      };
-+    };
-+
-+    services.postgresql = {
-+      enable = true;
-+      ensureDatabases = [ "freshrss" ];
-+      ensureUsers = [
-+        {
-+          name = "freshrss";
-+          ensurePermissions = {
-+            "DATABASE freshrss" = "ALL PRIVILEGES";
-+          };
-+        }
-+      ];
-+      initialScript = pkgs.writeText "postgresql-password" ''
-+        CREATE ROLE freshrss WITH LOGIN PASSWORD 'db-secret' CREATEDB;
-+      '';
-+    };
-+
-+    systemd.services."freshrss-config" = {
-+      requires = [ "postgresql.service" ];
-+      after = [ "postgresql.service" ];
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_open_port(5432)
-+    machine.wait_for_open_port(80)
-+    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' http://127.0.0.1:80/i/")
-+    assert '<title>Login · FreshRSS</title>' in response, "Login page didn't load successfully"
-+  '';
-+})
-diff --git a/nixos/tests/freshrss-sqlite.nix b/nixos/tests/freshrss-sqlite.nix
-new file mode 100644
-index 000000000000..b821c98a7e7a
---- /dev/null
-+++ b/nixos/tests/freshrss-sqlite.nix
-@@ -0,0 +1,20 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "freshrss";
-+  meta.maintainers = with lib.maintainers; [ etu stunkymonkey ];
-+
-+  nodes.machine = { pkgs, ... }: {
-+    services.freshrss = {
-+      enable = true;
-+      baseUrl = "http://localhost";
-+      passwordFile = pkgs.writeText "password" "secret";
-+      dataDir = "/srv/freshrss";
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_open_port(80)
-+    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' http://127.0.0.1:80/i/")
-+    assert '<title>Login · FreshRSS</title>' in response, "Login page didn't load successfully"
-+  '';
-+})
-diff --git a/nixos/tests/freshrss.nix b/nixos/tests/freshrss.nix
-deleted file mode 100644
-index 7bdbf29e9230..000000000000
---- a/nixos/tests/freshrss.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--import ./make-test-python.nix ({ lib, pkgs, ... }: {
--  name = "freshrss";
--  meta.maintainers = with lib.maintainers; [ etu stunkymonkey ];
--
--  nodes.machine = { pkgs, ... }: {
--    services.freshrss = {
--      enable = true;
--      baseUrl = "http://localhost";
--      passwordFile = pkgs.writeText "password" "secret";
--    };
--  };
--
--  testScript = ''
--    machine.wait_for_unit("multi-user.target")
--    machine.wait_for_open_port(80)
--    response = machine.succeed("curl -vvv -s -H 'Host: freshrss' http://127.0.0.1:80/i/")
--    assert '<title>Login · FreshRSS</title>' in response, "Login page didn't load successfully"
--  '';
--})
+diff --git a/pkgs/servers/openafs/1.8/srcs.nix b/pkgs/servers/openafs/1.8/srcs.nix
+index b8ea522fe4fe..507ce99957ce 100644
+--- a/pkgs/servers/openafs/1.8/srcs.nix
++++ b/pkgs/servers/openafs/1.8/srcs.nix
+@@ -1,16 +1,16 @@
+ { fetchurl }:
+ rec {
+-  version = "1.8.8.1";
++  version = "1.8.9";
+   src = fetchurl {
+     url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
+-    sha256 = "sha256-58S+1wdbzWQC4/DC1bnb52rS7jxf1d3DlzozVsoj70Q=";
++    hash = "sha256-0SYXi+H0LMoYy3wMJpGsNUUY43kBcBUKdrvSX00VHwY=";
+   };
+ 
+   srcs = [
+     src
+     (fetchurl {
+       url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
+-      sha256 = "sha256-y17O3C4WS+o7SMayydbxw2v96R0GikxiqciF30j+jms=";
++      hash = "sha256-75HoVOq0qnQmhSWVSkHCoq0KLq9TDqoiu55L9FOxWTk=";
+     })
+   ];
+ }
