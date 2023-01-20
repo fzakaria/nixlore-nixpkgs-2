@@ -1,24 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 2.0.4 -> 2.0.5
-Date: Fri, 20 Jan 2023 23:15:09 +0000
-Message-ID: <211774.c1399062413@nixpkgs.nixlore.dev>
-In-Reply-To: <211774@nixpkgs.nixlore.dev>
-References: <211774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/workflows: Don't run problematic ones for #211832
+Date: Fri, 20 Jan 2023 23:17:57 +0000
+Message-ID: <211844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211774#issuecomment-1399062413
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211844
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you do the following:
+https://github.com/NixOS/nixpkgs/pull/211832 broke the workflows for all PR's temporarily because it runs into GitHub API limits. This change to the workflow files just makes sure that the problematic workflows don't run for that specific PR.
 
-1. Mark as a draft
-2. rebase on the `haskell-updates` branch and change the base branch here on github
-3. check that it still compiles
-4. unmark as a draft
-
-(I think the marking as draft and unmarking is needed so that a lot of people don't get pinged in some instances)
-
-We generally ask that all Haskell-related changes be made to the `haskell-updates` branch.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211844
+base-commit: d1f44c31a3bd001f944b05301d4a3889e70f1bcb
