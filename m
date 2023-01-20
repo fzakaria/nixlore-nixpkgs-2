@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.esbenp.prettier-vscode: 9.10.3 -> 9.10.4
-Date: Fri, 20 Jan 2023 09:10:42 +0000
-Message-ID: <211746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.esbenp.prettier-vscode: 9.10.3 -> 9.10.4
+Date: Fri, 20 Jan 2023 09:10:43 +0000
+Message-ID: <211746.patch.3878b74dfb39@nixpkgs.nixlore.dev>
+In-Reply-To: <211746@nixpkgs.nixlore.dev>
+References: <211746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211746/commits/3878b74dfb392d647ce34dbb6990840a6a76258d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #211562.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 5b8a88106f8d1a4eb341a46048b4742198bc454a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211746
-base-commit: 5f876994432996374765fb4150d3280636b26c38
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 13313090bcd8..6d0e195f2f26 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -966,8 +966,8 @@ let
+         mktplcRef = {
+           name = "prettier-vscode";
+           publisher = "esbenp";
+-          version = "9.10.3";
+-          sha256 = "sha256-BTuTTElPYRtbzQvUC3iMYlj7NDkGSDa/IppOGBXjfUM=";
++          version = "9.10.4";
++          sha256 = "sha256-khtyB0Qbm+iuM1GsAaF32YRv1VBTIy7daeCKdgwCIC8=";
+         };
+         meta = with lib; {
+           changelog = "https://marketplace.visualstudio.com/items/esbenp.prettier-vscode/changelog";
