@@ -1,30 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mydumper: 0.13.1-1 -> 0.14.1-1
-Date: Fri, 20 Jan 2023 10:57:04 +0000
-Message-ID: <211010.c1398220445@nixpkgs.nixlore.dev>
-In-Reply-To: <211010@nixpkgs.nixlore.dev>
-References: <211010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raft-canonical: 0.11.2 -> 0.16.0
+Date: Fri, 20 Jan 2023 12:21:49 +0000
+Message-ID: <210798.rc1082445909@nixpkgs.nixlore.dev>
+In-Reply-To: <210798.patch.5c10d2c46218@nixpkgs.nixlore.dev>
+References: <210798@nixpkgs.nixlore.dev> <210798.patch.5c10d2c46218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211010#issuecomment-1398220445
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210798#discussion_r1082445909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed with this patch:
-```diff
-diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
-index eee9c70fccc..891b72a25d3 100644
---- a/pkgs/tools/backup/mydumper/default.nix
-+++ b/pkgs/tools/backup/mydumper/default.nix
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
+> @@ -2,27 +2,32 @@
+> [...]
+> +
+> +  # Error: test/unit/test_uv_fs.c:51: assertion failed: _rv == RAFT_NOTFOUND (18 == 19)
+> +  # Error: child killed by signal 6 (Aborted)
+> +  postPatch = if stdenv.isx86_64 then ''
+> +    substituteInPlace test/unit/test_uv_fs.c --replace \
+> +      "TEST(UvFsCheckDir, doesNotExist, DirSetUp, DirTearDown, 0, NULL)" \
+> +      "TEST(UvFsCheckDir, doesNotExist, DirSetUp, DirTearDown, MUNIT_TEST_OPTION_TODO, NULL)"
+> +  '' else "";
 
-   cmakeFlags = [
-     "-DMYSQL_INCLUDE_DIR=${getDev libmysqlclient}/include/mysql"
-+    "-DCMAKE_SKIP_BUILD_RPATH=ON"
-   ];
-
-   meta = with lib; {
-
+```suggestion
+  postPatch = lib.optionalString stdenv.isx86_64 ''
+    substituteInPlace test/unit/test_uv_fs.c --replace \
+      "TEST(UvFsCheckDir, doesNotExist, DirSetUp, DirTearDown, 0, NULL)" \
+      "TEST(UvFsCheckDir, doesNotExist, DirSetUp, DirTearDown, MUNIT_TEST_OPTION_TODO, NULL)"
+  '';
 ```
