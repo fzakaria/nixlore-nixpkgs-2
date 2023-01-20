@@ -1,42 +1,66 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wlcs,mir: bump
-Date: Fri, 20 Jan 2023 15:35:42 +0000
-Message-ID: <211786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wlcs: 1.4.0 -> 1.5.0, mark Linux-only
+Date: Fri, 20 Jan 2023 15:35:43 +0000
+Message-ID: <211786.patch.4abd5f04c6c0@nixpkgs.nixlore.dev>
+In-Reply-To: <211786@nixpkgs.nixlore.dev>
+References: <211786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211786/commits/4abd5f04c6c0e5ee7dcbb1498e4a6d3dc01bb47d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/MirServer/mir/releases/tag/v2.12.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  As a basic test, `miral-app -kiosk -terminal kitty` WorksForMe:tm:
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Can't inherit platforms from `wayland` because it builds 3 test files on Darwin, which is not enough to build `wlcs`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211786
-base-commit: 1d400a8f6327e5b6a9222b9e431cc138044f24a4
+ pkgs/development/tools/wlcs/default.nix | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/wlcs/default.nix b/pkgs/development/tools/wlcs/default.nix
+index f2075f683b1e..7a5470a33423 100644
+--- a/pkgs/development/tools/wlcs/default.nix
++++ b/pkgs/development/tools/wlcs/default.nix
+@@ -12,27 +12,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wlcs";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MirServer";
+     repo = "wlcs";
+     rev = "v${version}";
+-    hash = "sha256-ep5BHa9PgfB50gxJySaw0YAc1upBbncOiX9PCqHLbpE=";
++    hash = "sha256-QxmWxu+w77/WE5pGXMWXm+NP95QmYo2O8ltZYrgCIWw=";
+   };
+ 
+   patches = [
+-    # Fixes pkg-config paths
+-    # Remove when https://github.com/MirServer/wlcs/pull/258 merged & in a release
++    # Improves pkg-config paths even more
++    # Remove when https://github.com/MirServer/wlcs/pull/260 merged & in a release
+     (fetchpatch {
+-      name = "0001-wlcs-pkgsconfig-use-FULL-install-vars.patch";
+-      url = "https://github.com/MirServer/wlcs/pull/258/commits/9002cb7323d94aba7fc1ce5927f445e9beb30d70.patch";
+-      hash = "sha256-+uhFRKhG59w99oES4RA+L5hHyJ5pf4ij97pTokERPys=";
+-    })
+-    (fetchpatch {
+-      name = "0002-wlcs-CMAKE_INSTALL_INCLUDEDIR-for-headers.patch";
+-      url = "https://github.com/MirServer/wlcs/pull/258/commits/71263172c9ba57be9c05f1e07dd40d1f378ca6d0.patch";
+-      hash = "sha256-nV/72W9DW3AvNGhUZ+tzmQZow3BkxEH3D6QFBZIGjj8=";
++      name = "0001-wlcs-pkgsconfig-Use-better-path-concatenations.patch";
++      url = "https://github.com/MirServer/wlcs/pull/260/commits/20f28d82fa4dfa6a6e27212dbd6b0f2e8a833c69.patch";
++      hash = "sha256-m8zPD27JbX/vN2YQgNhcRsh/O+qLfvoeky5E5ZEeD1I=";
+     })
+   ];
+ 
+@@ -72,6 +67,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/MirServer/wlcs/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ OPNA2608 ];
+-    inherit (wayland.meta) platforms;
++    platforms = platforms.linux;
+   };
+ }
