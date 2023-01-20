@@ -1,37 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdns-recursor: 4.8.0 -> 4.8.1
-Date: Fri, 20 Jan 2023 14:55:09 +0000
-Message-ID: <211779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdns-recursor: 4.8.0 -> 4.8.1
+Date: Fri, 20 Jan 2023 14:55:10 +0000
+Message-ID: <211779.patch.aa7d5394a818@nixpkgs.nixlore.dev>
+In-Reply-To: <211779@nixpkgs.nixlore.dev>
+References: <211779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211779/commits/aa7d5394a818abee6cbb35413184bd419e08087a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Important security update
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested with `pdns-recursor.tests`
-- [x] Tested compilation of all packages that depend on this change (`pdns-recursor`)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211779
-base-commit: b799bb34ee586386381a384e9de1ce74da97876f
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index 566f2ab015ff..a41581d934c6 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pdns-recursor";
+-  version = "4.8.0";
++  version = "4.8.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "zLkBehp4jpXpSOeyQO+NtTropQe5FfJgGI7zQ/f2i9w=";
++    sha256 = "17A0RwCSV+US8B/MRsvbnIWbZyocmyP684LocHZbDw0=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
