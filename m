@@ -1,21 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't include drvs in disallowedRefs as build-time deps.
-Date: Fri, 20 Jan 2023 21:07:59 +0000
-Message-ID: <211783.r1264348432@nixpkgs.nixlore.dev>
-In-Reply-To: <211783@nixpkgs.nixlore.dev>
-References: <211783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.moltenvk: fix build
+Date: Fri, 20 Jan 2023 21:22:15 +0000
+Message-ID: <211813.r1264364235@nixpkgs.nixlore.dev>
+In-Reply-To: <211813@nixpkgs.nixlore.dev>
+References: <211813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211783#pullrequestreview-1264348432
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211813#pullrequestreview-1264364235
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I wonder if `nix`'s `derivation()` builtin should already do the right thing. WDYT of filing a bug there? Sounds reasonable?
+LGTM. I’ve been busy, so I haven’t been able to bump MoltenVK to 1.2.1 (like I’d like to do). I was planning to explore whether it’s possible to use the dependencies from nixpkgs since they should be new enough now. If that would be a better solution, I can work on that this weekend and get a PR for that out.
 
-CA case is interesting. I think (hope) CA behaviour will not be changed by this context discard: our scanning operation does not need to pull in contents of checked derivations, but will still require building one to get the actual path for CA case. Thus I would guess this change will only help to non-CA builds. Which might be good enough. For CA-enabled builds such scans are probably already incorrect as there is no guarantee that build-CA has different store path from host-CA.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
