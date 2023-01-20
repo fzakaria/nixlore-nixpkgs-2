@@ -1,20 +1,19 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfxreconstruct: 0.9.16.1 -> 0.9.17
-Date: Fri, 20 Jan 2023 09:32:49 +0000
-Message-ID: <211710.r1263216852@nixpkgs.nixlore.dev>
-In-Reply-To: <211710@nixpkgs.nixlore.dev>
-References: <211710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: 0.17.5 -> 0.17.6
+Date: Fri, 20 Jan 2023 09:48:45 +0000
+Message-ID: <211616.r1263238639@nixpkgs.nixlore.dev>
+In-Reply-To: <211616@nixpkgs.nixlore.dev>
+References: <211616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211710#pullrequestreview-1263216852
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211616#pullrequestreview-1263238639
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I was waiting for this one to appear, the bot is so convenient :D
-Builds and works.
+:+1:
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
