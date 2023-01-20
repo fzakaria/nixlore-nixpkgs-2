@@ -1,15 +1,17 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nomad module does not support systemd LoadCredential + CREDENTIALS_DIRECTORY
-Date: Thu, 19 Jan 2023 17:01:31 +0000
-Message-ID: <178269.c1397309268@nixpkgs.nixlore.dev>
-In-Reply-To: <178269@nixpkgs.nixlore.dev>
-References: <178269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add a short alias for cartesianProductOfSets
+Date: Fri, 20 Jan 2023 01:30:49 +0000
+Message-ID: <178519.c1397818197@nixpkgs.nixlore.dev>
+In-Reply-To: <178519@nixpkgs.nixlore.dev>
+References: <178519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178269#issuecomment-1397309268
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178519#issuecomment-1397818197
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will take a look, thanks!
+i don't think this is something we want to do.
+
+We can make the writing experience better with better support in LSP's for autocompletion
