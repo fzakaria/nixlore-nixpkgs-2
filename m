@@ -1,70 +1,15 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.dcmstack: 0.8 -> 0.9; unbreak
-Date: Fri, 20 Jan 2023 05:12:09 +0000
-Message-ID: <211714.patch.94ce6278f994@nixpkgs.nixlore.dev>
-In-Reply-To: <211714@nixpkgs.nixlore.dev>
-References: <211714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 0.13.6 -> 0.14.3
+Date: Fri, 20 Jan 2023 05:16:11 +0000
+Message-ID: <211677.merged.1674191771@nixpkgs.nixlore.dev>
+In-Reply-To: <211677@nixpkgs.nixlore.dev>
+References: <211677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211714/commits/94ce6278f9947e81ba1e918abba2be1121fe1448
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211677
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dcmstack/default.nix       | 28 +++++++++----------
- 1 file changed, 13 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dcmstack/default.nix b/pkgs/development/python-modules/dcmstack/default.nix
-index ee554a6e2bd7..45b7fa0f5599 100644
---- a/pkgs/development/python-modules/dcmstack/default.nix
-+++ b/pkgs/development/python-modules/dcmstack/default.nix
-@@ -1,34 +1,32 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, pythonAtLeast
--, nose
-+, pythonOlder
-+, pytestCheckHook
- , nibabel
- , pydicom
-+, pylibjpeg-libjpeg
- }:
- 
- buildPythonPackage rec {
-   pname = "dcmstack";
--  version = "0.8";
--
--  disabled = pythonAtLeast "3.8";
--  # https://github.com/moloney/dcmstack/issues/67
-+  version = "0.9";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "moloney";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "1n24pp3rqz7ss1z6276fxynnppraxadbl3b9p8ijrcqnpzbzih7p";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-GVzih9H2m2ZGSuZMRuaDG78b95PI3j0WQw5M3l4KNCs=";
-   };
- 
--  propagatedBuildInputs = [ nibabel pydicom ];
-+  propagatedBuildInputs = [
-+    nibabel
-+    pydicom
-+    pylibjpeg-libjpeg
-+  ];
- 
--  checkInputs = [ nose ];
--  checkPhase = ''
--    runHook preCheck
--    nosetests
--    runHook postCheck
--  '';
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/moloney/dcmstack";
+Merged into master as 847db1b6a9b857db3d2c2381b688344fae2b9b24.
