@@ -1,8 +1,8 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pkgsStatic.go: build fails
-Date: Fri, 20 Jan 2023 17:05:00 +0000
-Message-ID: <196111.closed.1674234300@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jan 2023 22:18:29 +0000
+Message-ID: <196111.reopened.1674253109@nixpkgs.nixlore.dev>
 In-Reply-To: <196111@nixpkgs.nixlore.dev>
 References: <196111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
