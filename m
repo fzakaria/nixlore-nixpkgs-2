@@ -1,42 +1,82 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fixes for overrideAttrs (split from #201734)
-Date: Fri, 20 Jan 2023 00:50:30 +0000
-Message-ID: <211685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stdenv.mkDerivation: Make overrideAttrs overridable
+Date: Fri, 20 Jan 2023 00:50:31 +0000
+Message-ID: <211685.patch.bff126ffbc49@nixpkgs.nixlore.dev>
+In-Reply-To: <211685@nixpkgs.nixlore.dev>
+References: <211685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211685/commits/bff126ffbc49f1c1e08dc9c622081652a6a6e86d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Fixes from #201734 that don't come with a significant performance impact.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 43c8b43f808f48fd5600afcad5503eaeaf6d71b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211685
-base-commit: a1cd06f900febb73d1c4edb17685eec8499d6097
+ pkgs/stdenv/generic/make-derivation.nix | 49 +++++++++++++------------
+ 1 file changed, 25 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 81fc31d67289..b7030cab6ffd 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -18,33 +18,34 @@ let
+       # separate lines, because Nix would only show the last line of the comment.
+ 
+       # An infinite recursion here can be caused by having the attribute names of expression `e` in `.overrideAttrs(finalAttrs: previousAttrs: e)` depend on `finalAttrs`. Only the attribute values of `e` can depend on `finalAttrs`.
+-      args = rattrs (args // { inherit finalPackage; });
++      args = rattrs (args // { inherit finalPackage overrideAttrs; });
+       #              ^^^^
+ 
+-      finalPackage =
+-        mkDerivationSimple
+-          (f0:
+-            let
+-              f = self: super:
+-                # Convert f0 to an overlay. Legacy is:
+-                #   overrideAttrs (super: {})
+-                # We want to introduce self. We follow the convention of overlays:
+-                #   overrideAttrs (self: super: {})
+-                # Which means the first parameter can be either self or super.
+-                # This is surprising, but far better than the confusion that would
+-                # arise from flipping an overlay's parameters in some cases.
+-                let x = f0 super;
+-                in
+-                  if builtins.isFunction x
+-                  then
+-                    # Can't reuse `x`, because `self` comes first.
+-                    # Looks inefficient, but `f0 super` was a cheap thunk.
+-                    f0 self super
+-                  else x;
++      overrideAttrs = f0:
++        let
++          f = self: super:
++            # Convert f0 to an overlay. Legacy is:
++            #   overrideAttrs (super: {})
++            # We want to introduce self. We follow the convention of overlays:
++            #   overrideAttrs (self: super: {})
++            # Which means the first parameter can be either self or super.
++            # This is surprising, but far better than the confusion that would
++            # arise from flipping an overlay's parameters in some cases.
++            let x = f0 super;
+             in
+-              makeDerivationExtensible
+-                (self: let super = rattrs self; in super // f self super))
+-          args;
++              if builtins.isFunction x
++              then
++                # Can't reuse `x`, because `self` comes first.
++                # Looks inefficient, but `f0 super` was a cheap thunk.
++                f0 self super
++              else x;
++        in
++          makeDerivationExtensible
++            (self: let super = rattrs self; in super // f self super);
++
++      finalPackage =
++        mkDerivationSimple overrideAttrs args;
++
+     in finalPackage;
+ 
+   # makeDerivationExtensibleConst == makeDerivationExtensible (_: attrs),
