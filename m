@@ -1,45 +1,46 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/cups-pdf: fix test with socket-activated cups
-Date: Fri, 20 Jan 2023 20:59:55 +0000
-Message-ID: <211824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/cups-pdf: fix test with socket-activated cups
+Date: Fri, 20 Jan 2023 20:59:56 +0000
+Message-ID: <211824.patch.53729841e871@nixpkgs.nixlore.dev>
+In-Reply-To: <211824@nixpkgs.nixlore.dev>
+References: <211824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211824/commits/53729841e871a8604399dd003ce5a57491158eed
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The cups-pdf vm test previously waited for the
+activation of `cups.service` before testing anything.
+This method fails since
 
-The cups-pdf vm test previously waited for the activation of `cups.service`. This fails since https://github.com/NixOS/nixpkgs/commit/47d9e7d3d7d8ad19e29be1445171726bf7d602b6 .  The commit at hand alters the test so it simply waits for `multi-user.target`.
+https://github.com/NixOS/nixpkgs/commit/47d9e7d3d7d8ad19e29be1445171726bf7d602b6
 
-###### Things done
+as cups auto-stops if it is not used,
+causing the test framework to complain
+that `cups.service` will never start.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-(nothing)
-
+The commit at hand alters the test so it
+simply waits for `multi-user.target`.
+We could also switch to `cups.socket`,
+but `multi-user.target` seems to be more robust
+concerning future changes in the cups mechanisms.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211824
-base-commit: fb95bbd0b9f0cb3426f66ea4a319cac1544e4d0d
+ nixos/tests/cups-pdf.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/cups-pdf.nix b/nixos/tests/cups-pdf.nix
+index 70d14f29e2e5..957b0296a755 100644
+--- a/nixos/tests/cups-pdf.nix
++++ b/nixos/tests/cups-pdf.nix
+@@ -23,7 +23,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+ 
+   testScript = ''
+     from subprocess import run
+-    machine.wait_for_unit("cups.service")
++    machine.wait_for_unit("multi-user.target")
+     for name in ("opt", "noopt"):
+         text = f"test text {name}".upper()
+         machine.wait_until_succeeds(f"lpstat -v {name}")
