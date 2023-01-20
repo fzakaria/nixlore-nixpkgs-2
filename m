@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.0.4785 -> 4.0.4915
-Date: Fri, 20 Jan 2023 01:25:45 +0000
-Message-ID: <209593.merged.1674177945@nixpkgs.nixlore.dev>
-In-Reply-To: <209593@nixpkgs.nixlore.dev>
-References: <209593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: improve ABI name detection
+Date: Fri, 20 Jan 2023 06:15:41 +0000
+Message-ID: <210035.r1263014046@nixpkgs.nixlore.dev>
+In-Reply-To: <210035@nixpkgs.nixlore.dev>
+References: <210035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209593
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210035#pullrequestreview-1263014046
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 513a26c7c74c3a7c45bf1e5312fb49d4a18cffd2.
+LGTM
