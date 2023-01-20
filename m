@@ -1,45 +1,82 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.dcmstack: 0.8 -> 0.9; unbreak
-Date: Fri, 20 Jan 2023 05:12:07 +0000
-Message-ID: <211714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pylibjpeg-libjpeg: init at 1.3.3
+Date: Fri, 20 Jan 2023 05:12:08 +0000
+Message-ID: <211714.patch.a12fd9257712@nixpkgs.nixlore.dev>
+In-Reply-To: <211714@nixpkgs.nixlore.dev>
+References: <211714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211714/commits/a12fd9257712d19ddcc2dd5cf7b7aebd8e0e13dc
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.pylibjpeg-libjpeg: init at 1.3.3
-
-###### Description of changes
-
-Update and unbreak (previous version didn't build with Python>=3.9).
-
-@cfhammill
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211714
-base-commit: ac2ea71ddae2417cc4dd732023437082708cf703
+ .../pylibjpeg-libjpeg/default.nix             | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
+
+diff --git a/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix b/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
+new file mode 100644
+index 000000000000..245cb35aba84
+--- /dev/null
++++ b/pkgs/development/python-modules/pylibjpeg-libjpeg/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, cython
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "pylibjpeg-libjpeg";
++  version = "1.3.3";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pydicom";
++    repo = pname;
++    rev = "refs/tags/v.${version}";
++    hash = "sha256-fv3zX+P2DWMdxPKsvSPhPCV8cDX3tAMO/h5coMHBHN8=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cython];
++
++  propagatedBuildInputs = [ numpy ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++  doCheck = false;  # tests try to import 'libjpeg.data', which errors
++
++  pythonImportsCheck = [
++    "libjpeg"
++  ];
++
++  meta = with lib; {
++    description = "A JPEG, JPEG-LS and JPEG XT plugin for pylibjpeg";
++    homepage = "https://github.com/pydicom/pylibjpeg-libjpeg";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 982236532ca8..97d9073bda11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8199,6 +8199,8 @@ self: super: with self; {
+     inherit (pkgs) libusb1;
+   };
+ 
++  pylibjpeg-libjpeg = callPackage ../development/python-modules/pylibjpeg-libjpeg { };
++
+   pyliblo = callPackage ../development/python-modules/pyliblo { };
+ 
+   pylibmc = callPackage ../development/python-modules/pylibmc { };
