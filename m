@@ -1,43 +1,73 @@
 From: "Shamrock Lee" <44064051+ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] root: adjust format
-Date: Fri, 20 Jan 2023 21:32:41 +0000
-Message-ID: <211828.patch.aa69582cafb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] root: add xrootd support and workaround the xrootd runpath bug
+Date: Fri, 20 Jan 2023 21:32:42 +0000
+Message-ID: <211828.patch.cdcc53ab8554@nixpkgs.nixlore.dev>
 In-Reply-To: <211828@nixpkgs.nixlore.dev>
 References: <211828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/aa69582cafb32129d8bc1e93ae2ef314466c5afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211828/commits/cdcc53ab8554b729587e4d1bf1437682008c7766
 X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53f8736f10065812b0b38fcb2f1de3b5a7e0ea03)
+(cherry picked from commit f2fcf446d0c5715358749a3e8df723b026ba118b)
 ---
- pkgs/applications/science/misc/root/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/applications/science/misc/root/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index 12b181d2edd4..41240a191cf9 100644
+index 41240a191cf9..e7188e7672c4 100644
 --- a/pkgs/applications/science/misc/root/default.nix
 +++ b/pkgs/applications/science/misc/root/default.nix
-@@ -216,12 +216,13 @@ stdenv.mkDerivation rec {
-         --set ${lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH "$out/lib"
+@@ -48,6 +48,7 @@
+ , patchRcPathFish
+ , patchRcPathPosix
+ , tbb
++, xrootd
+ , Cocoa
+ , CoreSymbolication
+ , OpenGL
+@@ -113,6 +114,7 @@ stdenv.mkDerivation rec {
+     patchRcPathPosix
+     python.pkgs.numpy
+     tbb
++    xrootd
+   ]
+   ++ lib.optionals (!stdenv.isDarwin) [ libX11 libXpm libXft libXext libGLU libGL ]
+   ++ lib.optionals (stdenv.isDarwin) [ Cocoa CoreSymbolication OpenGL ]
+@@ -195,7 +197,7 @@ stdenv.mkDerivation rec {
+     "-Dvdt=OFF"
+     "-Dwebgui=OFF"
+     "-Dxml=ON"
+-    "-Dxrootd=OFF"
++    "-Dxrootd=ON"
+   ]
+   ++ lib.optional (stdenv.cc.libc != null) "-DC_INCLUDE_DIRS=${lib.getDev stdenv.cc.libc}/include"
+   ++ lib.optionals stdenv.isDarwin [
+@@ -209,11 +211,13 @@ stdenv.mkDerivation rec {
+ 
+   NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
+ 
++  # Workaround the xrootd runpath bug #169677 by prefixing [DY]LD_LIBRARY_PATH with ${lib.makeLibraryPath xrootd}.
++  # TODO: Remove the [DY]LDLIBRARY_PATH prefix for xrootd when #200830 get merged.
+   postInstall = ''
+     for prog in rootbrowse rootcp rooteventselector rootls rootmkdir rootmv rootprint rootrm rootslimtree; do
+       wrapProgram "$out/bin/$prog" \
+         --set PYTHONPATH "$out/lib" \
+-        --set ${lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH "$out/lib"
++        --set ${lib.optionalString stdenv.isDarwin "DY"}LD_LIBRARY_PATH "$out/lib:${lib.makeLibraryPath [ xrootd ]}"
      done
  
--    # Make ldd and sed available to the ROOT executable
--    wrapProgram "$out/bin/root" --prefix PATH : "${lib.makeBinPath [
--      gnused # sed
--      stdenv.cc # c++ ld etc.
--      stdenv.cc.libc # ldd
--    ]}"
-+    # Make ldd and sed available to the ROOT executable by prefixing PATH.
-+    wrapProgram "$out/bin/root" \
-+      --prefix PATH : "${lib.makeBinPath [
-+        gnused # sed
-+        stdenv.cc # c++ ld etc.
-+        stdenv.cc.libc # ldd
-+      ]}"
+     # Make ldd and sed available to the ROOT executable by prefixing PATH.
+@@ -222,7 +226,8 @@ stdenv.mkDerivation rec {
+         gnused # sed
+         stdenv.cc # c++ ld etc.
+         stdenv.cc.libc # ldd
+-      ]}"
++      ]}" \
++      --prefix ${lib.optionalString stdenv.hostPlatform.isDarwin "DY"}LD_LIBRARY_PATH : "${lib.makeLibraryPath [ xrootd ]}"
  
      # Patch thisroot.{sh,csh,fish}
  
