@@ -1,17 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixVersions.nix_2_13: init at 2.13.1
-Date: Fri, 20 Jan 2023 01:25:05 +0000
-Message-ID: <211290.c1397815363@nixpkgs.nixlore.dev>
-In-Reply-To: <211290@nixpkgs.nixlore.dev>
-References: <211290@nixpkgs.nixlore.dev>
+Subject: Re: worth using `--enable-alt-array-implementation` in bash 5.2+?
+Date: Fri, 20 Jan 2023 01:43:56 +0000
+Message-ID: <211490.c1397824710@nixpkgs.nixlore.dev>
+In-Reply-To: <211490@nixpkgs.nixlore.dev>
+References: <211490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211290#issuecomment-1397815363
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211490#issuecomment-1397824710
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did an rc1 release for nix-eval-jobs but there is still a double-free bug that I need to fix.
+openSUSE has
 
-@Mic92 Are you fine with merging this PR pinning `nix-eval-jobs` or do you want to wait?
+https://github.com/bmwiedemann/openSUSE/commit/ac02cc0f225644e6190b0b0ab89458156507a19f
+> - Disable alternate array implementation as it eats a lot of memory
