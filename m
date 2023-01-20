@@ -1,21 +1,28 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
-Date: Fri, 20 Jan 2023 19:28:56 +0000
-Message-ID: <211672.c1398837909@nixpkgs.nixlore.dev>
-In-Reply-To: <211672@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqitch: opt-in powerful templates
+Date: Fri, 20 Jan 2023 19:29:29 +0000
+Message-ID: <211809.rc1082967835@nixpkgs.nixlore.dev>
+In-Reply-To: <211809.patch.24e6cc417e30@nixpkgs.nixlore.dev>
+References: <211809@nixpkgs.nixlore.dev> <211809.patch.24e6cc417e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#issuecomment-1398837909
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211809#discussion_r1082967835
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR, glad to see someone else is interested in maintaining these fonts.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -914,12 +914,12 @@ let
+> [...]
+>  
+> -  AppSqitch = buildPerlModule {
+> -    version = "1.1.0";
+> +  AppSqitch = buildPerlModule rec {
+> +    version = "1.3.1";
+>      pname = "App-Sqitch";
+>      src = fetchurl {
+> -      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.1.0.tar.gz";
 
-https://github.com/notofonts/notofonts.github.io still says "WORK IN PROGRESS: [...] For now, please continue to go [...] to https://github.com/googlefonts/noto-fonts to download the entire collection." Particularly since some fonts are missing, I think using https://github.com/googlefonts/noto-fonts would be better.
-
-I already made a PR to update the fonts, https://github.com/NixOS/nixpkgs/pull/170355, but it got stalled due to koreader. I think there are also some other questions like whether switching to variable fonts is a good idea, but I think those are best answered by committing it and seeing how many people complain. Up to you if you want to reuse my Python script for processing fonts, the approach here is a bit simpler.
-
-Also style nit, https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming says " If a package is not a release but a commit from a repository, [...] the date must be in `unstable-YYYY-MM-DD` format."
+Not a huge fan of these as https://github.com/stigtsp/nix-cpan would override them anyway when it's finished (afaict) :/
+Not that the change is bad, it's just unnecessary
