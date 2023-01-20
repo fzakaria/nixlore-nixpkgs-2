@@ -1,37 +1,50 @@
-From: "K900" <me@0upti.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] maliit-framework: backport GCC 12 build fix
-Date: Fri, 20 Jan 2023 12:44:58 +0000
-Message-ID: <211767.patch.a217df51cf3d@nixpkgs.nixlore.dev>
-In-Reply-To: <211767@nixpkgs.nixlore.dev>
-References: <211767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud25Packages.apps.recognize: init at 3.3.6
+Date: Fri, 20 Jan 2023 12:49:38 +0000
+Message-ID: <211631.c1398334152@nixpkgs.nixlore.dev>
+In-Reply-To: <211631@nixpkgs.nixlore.dev>
+References: <211631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767/commits/a217df51cf3d4a6dba245eba903f1b5604ca30a1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211631#issuecomment-1398334152
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/maliit-framework/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> Is there a standard way to declaratively change settings in the databse?
 
-diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
-index 7c27b3b97146..ce8ebef16a89 100644
---- a/pkgs/applications/misc/maliit-framework/default.nix
-+++ b/pkgs/applications/misc/maliit-framework/default.nix
-@@ -33,6 +33,14 @@ mkDerivation rec {
-     sha256 = "sha256-q+hiupwlA0PfG+xtomCUp2zv6HQrGgmOd9CU193ucrY=";
-   };
- 
-+  patches = [
-+    # FIXME: backport GCC 12 build fix, remove for next release
-+    (fetchpatch {
-+      url = "https://github.com/maliit/framework/commit/86e55980e3025678882cb9c4c78614f86cdc1f04.diff";
-+      hash = "sha256-5R+sCI05vJX5epu6hcDSWWzlZ8ns1wKEJ+u8xC6d8Xo=";
-+    })
-+  ];
-+
-   buildInputs = [
-     at-spi2-atk
-     at-spi2-core
+Are you searching for extraConfig https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/nextcloud.nix#L606-L621 ? I vaguely remember that this gets merged into the DB but I am not fully sure anymore. Maybe we can add something to overrideConfig https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/nextcloud.nix#L790 ?
+
+I am using recognize on my nextcloud, although installed through the app store. If you have any questions feel free to ask me directly or in chat.
+
+I have the following dirty change for the setup service to make recognize download a required library because nextcloud is somehow not getting my PATH changes.
+
+```
+      nextcloud-setup = {
+        requires = [ "postgresql.service" ];
+        after = [ "postgresql.service" ];
+        path = config.users.users.nextcloud.packages;
+        script = ''
+          if [[ ! -e /var/lib/nextcloud/store-apps/recognize/node_modules/@tensorflow/tfjs-node/lib/napi-v8/tfjs_binding.node ]]; then
+            if [[ -d /var/lib/nextcloud/store-apps/recognize/node_modules/ ]]; then
+              cd /var/lib/nextcloud/store-apps/recognize/node_modules/
+              npm rebuild @tensorflow/tfjs-node --build-addon-from-source
+            fi
+          fi
+        '';
+      }
+```
+
+I also added the following packages to the nextcloud user:
+
+```
+      nextcloud.packages = with pkgs; [
+        # generate video thumbnails with preview generator
+        ffmpeg_5-headless
+        # required for recognize app
+        nodejs-14_x # runtime and installation requirement
+        nodejs-14_x.pkgs.node-pre-gyp # installation requirement
+        util-linux # runtime requirement for taskset
+      ];
+```
