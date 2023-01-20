@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 9.10.3 -> 9.10.4
-Date: Fri, 20 Jan 2023 09:10:00 +0000
-Message-ID: <211562.merged.1674205800@nixpkgs.nixlore.dev>
-In-Reply-To: <211562@nixpkgs.nixlore.dev>
-References: <211562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] vscode-extensions.esbenp.prettier-vscode: 9.10.3 -> 9.10.4
+Date: Fri, 20 Jan 2023 09:10:42 +0000
+Message-ID: <211746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211562
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211746
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ac5dfbc249f0a149ab6328f3d444e8ec0d82d2.
+Bot-based backport to `release-22.11`, triggered by a label in #211562.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211746
+base-commit: 5f876994432996374765fb4150d3280636b26c38
