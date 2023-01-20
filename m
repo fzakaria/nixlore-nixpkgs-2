@@ -1,15 +1,17 @@
-From: "clhodapp" <clhodapp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: make extender available on self-references
-Date: Fri, 20 Jan 2023 02:22:53 +0000
-Message-ID: <210976.c1397847850@nixpkgs.nixlore.dev>
-In-Reply-To: <210976@nixpkgs.nixlore.dev>
-References: <210976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pycaption: 1.0.1 -> 2.1.0
+Date: Fri, 20 Jan 2023 02:51:11 +0000
+Message-ID: <210768.c1397862505@nixpkgs.nixlore.dev>
+In-Reply-To: <210768@nixpkgs.nixlore.dev>
+References: <210768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210976#issuecomment-1397847850
-X-GitHub-Login: clhodapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210768#issuecomment-1397862505
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, @ncfavier was expressing concern about this change if it really increases evaluation time by that much. However, he re-ran the evaluator and it came back with +0.15% CPU time. I'm guessing that these timings are somewhat noisy because we are running in a very cloudy environment.
+> 1 package failed to build
+
+Unrelated. See #211703.
