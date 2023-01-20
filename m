@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.beartype: 0.11.0 -> 0.12.0
-Date: Fri, 20 Jan 2023 21:02:23 +0000
-Message-ID: <211825.patch.a20c3c53ea7a@nixpkgs.nixlore.dev>
-In-Reply-To: <211825@nixpkgs.nixlore.dev>
-References: <211825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't include drvs in disallowedRefs as build-time deps.
+Date: Fri, 20 Jan 2023 21:07:59 +0000
+Message-ID: <211783.r1264348432@nixpkgs.nixlore.dev>
+In-Reply-To: <211783@nixpkgs.nixlore.dev>
+References: <211783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211825/commits/a20c3c53ea7a66b6e00a57d5e1dae7d02956573c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211783#pullrequestreview-1264348432
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beartype/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/beartype/default.nix b/pkgs/development/python-modules/beartype/default.nix
-index 1a238a3937c5..1c4368cfb99f 100644
---- a/pkgs/development/python-modules/beartype/default.nix
-+++ b/pkgs/development/python-modules/beartype/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "beartype";
--  version = "0.11.0";
-+  version = "0.12.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OFS1Dqqpi7iUkL5X5zxpx3eg8wRXTnBDrH2pisanNaY=";
-+    hash = "sha256-O3VFs/MzprBwQraLECFBVUya3S6Xnat7D47WN49699c=";
-   };
- 
-   checkInputs = [
+LGTM. I wonder if `nix`'s `derivation()` builtin should already do the right thing. WDYT of filing a bug there? Sounds reasonable?
+
+CA case is interesting. I think (hope) CA behaviour will not be changed by this context discard: our scanning operation does not need to pull in contents of checked derivations, but will still require building one to get the actual path for CA case. Thus I would guess this change will only help to non-CA builds. Which might be good enough. For CA-enabled builds such scans are probably already incorrect as there is no guarantee that build-CA has different store path from host-CA.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
