@@ -1,77 +1,41 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pacakge `gimpPlugins.gmic` failed to build
-Date: Fri, 20 Jan 2023 15:37:43 +0000
-Message-ID: <211721.c1398571834@nixpkgs.nixlore.dev>
-In-Reply-To: <211721@nixpkgs.nixlore.dev>
-References: <211721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azure-cli: 2.37.0 -> 2.44.1
+Date: Fri, 20 Jan 2023 15:38:14 +0000
+Message-ID: <211787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211721#issuecomment-1398571834
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211787
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar, tried but had a compilation issue:
-```
-diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
-index a937ea51784..0e6d0b0adb4 100644
---- a/pkgs/tools/graphics/gmic-qt/default.nix
-+++ b/pkgs/tools/graphics/gmic-qt/default.nix
-@@ -2,7 +2,6 @@
- , mkDerivation
- , variant ? "standalone"
- , fetchFromGitHub
--, fetchpatch
- , cmake
- , pkg-config
- , ninja
-@@ -59,13 +58,13 @@ assert lib.assertMsg (builtins.all (d: d != null) variants.${variant}.extraDeps
- 
- mkDerivation rec {
-   pname = "gmic-qt${lib.optionalString (variant != "standalone") "-${variant}"}";
--  version = "3.1.6";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "c-koi";
-     repo = "gmic-qt";
-     rev = "v.${version}";
--    sha256 = "sha256-/5wDHvJSMgEheg8YV4W40wUiHz25emIoFnGdfO8i92g=";
-+    sha256 = "sha256-I5XC7zbDyBPFj4zul9rshoyeVV0hRQQ3aZQzEvYrgdc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -95,15 +94,6 @@ mkDerivation rec {
-     "-DENABLE_SYSTEM_GMIC:BOOL=ON"
-   ];
- 
--  patches = [
--    # NOTE: this should be removed when a new version is released.
--    (fetchpatch {
--      name = "fix_filter_translation_scripts.patch";
--      url = "https://github.com/c-koi/gmic-qt/commit/ccb9f29eda239d0c80663593cd90a6548c935b39.patch";
--      sha256 = "sha256-OzuJ6yGuDJweQ+1uin/pmJqZV79bN9E1Zuo+0iciwzg=";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs \
-       translations/filters/csv2ts.sh \
-```
-Error:
-```
-[61/96] Building CXX object CMakeFiles/gmic_qt.dir/src/HeadlessProcessor.cpp.o
-FAILED: CMakeFiles/gmic_qt.dir/src/HeadlessProcessor.cpp.o 
-/nix/store/h4xripzh81wc3wizprjiypfj7sjcj73j-gcc-wrapper-12.2.0/bin/g++ -DGMIC_HOST=standalone -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_NO_DEBUG -DQT_NO_DEBUG_OUTPUT -DQT_WIDGETS_LIB -D_IS_LINUX_ -D_IS_UNIX_ -Dcimg_appname=\"gmic\" -Dcimg_display=1 -Dcimg_use_abort -Dcimg_use_cpp11=1 -Dcimg_use_curl -Dcimg_use_fftw3 -Dcimg_use_openmp -Dcimg_use_png -Dcimg_use_vt100 -Dcimg_use_zlib -Dgmic_community -Dgmic_gui -Dgmic_is_parallel -I/build/source/build -I/build/source -I/build/source/build/gmic_qt_autogen/include -I/build/source/src -isystem /nix/store/s03hssb0lv69357s1nd00pdpf9yf4xbf-qtbase-5.15.8-dev/include/QtCore -isystem /nix/store/s03hssb0lv69357s1nd00pdpf9yf4xbf-qtbase-5.15.8-dev/./mkspecs/linux-g++ -isystem /nix/store/s03hssb0lv69357s1nd00pdpf9yf4xbf-qtbase-5.15.8-dev/include/QtWidgets -isystem /nix/store/s03hssb0lv69357s1nd00pdpf9yf4xbf-qtbase-5.15.8-dev/include/QtGui -isystem /nix/store/s03hssb0lv69357s1nd00pdpf9yf4xbf-qtbase-5.15.8-dev/include/QtNetwork -DNDEBUG -Ofast -fopenmp -fPIC -std=gnu++11 -MD -MT CMakeFiles/gmic_qt.dir/src/HeadlessProcessor.cpp.o -MF CMakeFiles/gmic_qt.dir/src/HeadlessProcessor.cpp.o.d -o CMakeFiles/gmic_qt.dir/src/HeadlessProcessor.cpp.o -c /build/source/src/HeadlessProcessor.cpp
-/build/source/src/HeadlessProcessor.cpp: In member function 'void GmicQt::HeadlessProcessor::startProcessing()':
-/build/source/src/HeadlessProcessor.cpp:154:22: error: no matching function for call to 'gmic_library::gmic_list<float>::assign()'
-  154 |   _gmicImages->assign();
-      |   ~~~~~~~~~~~~~~~~~~~^~
-In file included from /build/source/src/HeadlessProcessor.cpp:43:
-/nix/store/921zg9g89yjrb7q34bmja7gcil01a5y6-gmic-3.2.0-dev/include/gmic.h:151:19: note: candidate: 'gmic_library::gmic_list<T>& gmic_library::gmic_list<T>::assign(unsigned int) [with T = float]'
-  151 |     gmic_list<T>& assign(const unsigned int n);
-      |                   ^~~~~~
-/nix/store/921zg9g89yjrb7q34bmja7gcil01a5y6-gmic-3.2.0-dev/include/gmic.h:151:19: note:   candidate expects 1 argument, 0 provided
-ninja: build stopped: subcommand failed.
-```
+###### Description of changes
+
+[New upstream releases](https://github.com/MicrosoftDocs/azure-docs-cli/blob/main/docs-ref-conceptual/release-notes-azure-cli.md)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211787
+base-commit: bbbcb362e8a623c8125bdccb72d2d6a874548862
