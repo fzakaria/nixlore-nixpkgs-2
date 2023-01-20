@@ -1,31 +1,17 @@
-From: "Tristan" <starcraft66@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hubble: mark not broken on darwin
-Date: Fri, 20 Jan 2023 02:12:51 +0000
-Message-ID: <211699.patch.65fccfbd9bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <211699@nixpkgs.nixlore.dev>
-References: <211699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fxload: changed $out/sbin to $out/bin
+Date: Fri, 20 Jan 2023 02:13:43 +0000
+Message-ID: <211624.r1262893176@nixpkgs.nixlore.dev>
+In-Reply-To: <211624@nixpkgs.nixlore.dev>
+References: <211624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211699/commits/65fccfbd9bf4b901b9e33b36e15077aff57f35f6
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211624#pullrequestreview-1262893176
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/hubble/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Rewrite the commit message:
 
-diff --git a/pkgs/applications/networking/cluster/hubble/default.nix b/pkgs/applications/networking/cluster/hubble/default.nix
-index e6e5e6c1ce6c..a78950dde0a3 100644
---- a/pkgs/applications/networking/cluster/hubble/default.nix
-+++ b/pkgs/applications/networking/cluster/hubble/default.nix
-@@ -39,7 +39,7 @@ buildGoModule rec {
-   '';
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
-+    broken = (stdenv.isLinux && stdenv.isAarch64);
-     description = "Network, Service & Security Observability for Kubernetes using eBPF";
-     license = licenses.asl20;
-     homepage = "https://github.com/cilium/hubble/";
+`fxload: symlink sbin to bin`
