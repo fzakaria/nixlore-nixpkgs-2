@@ -1,26 +1,20 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "dantefromhell" <dantefromhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: loosen cheroot version requirement
-Date: Fri, 20 Jan 2023 14:51:02 +0000
-Message-ID: <211520.r1263744567@nixpkgs.nixlore.dev>
-In-Reply-To: <211520@nixpkgs.nixlore.dev>
-References: <211520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio-experimental: 1.1.74 -> 1.1.76
+Date: Fri, 20 Jan 2023 16:51:11 +0000
+Message-ID: <211452.c1398658532@nixpkgs.nixlore.dev>
+In-Reply-To: <211452@nixpkgs.nixlore.dev>
+References: <211452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211520#pullrequestreview-1263744567
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211452#issuecomment-1398658532
+X-GitHub-Login: dantefromhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> May you drop the merge commit with an rebase?
 
-LGTM. Thanks!
+Yeah sorry I tried to figure this one out, got distracted by real-life.
 
-----
-Result of `nixpkgs-review pr 211520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fava
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+@SuperSandro2000 
+Thanks for merging!
