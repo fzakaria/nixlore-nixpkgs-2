@@ -1,15 +1,35 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 10.3.1 -> 11.1.4
-Date: Fri, 20 Jan 2023 12:54:50 +0000
-Message-ID: <208804.merged.1674219290@nixpkgs.nixlore.dev>
-In-Reply-To: <208804@nixpkgs.nixlore.dev>
-References: <208804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
+Date: Fri, 20 Jan 2023 13:07:14 +0000
+Message-ID: <208623.rc1082511178@nixpkgs.nixlore.dev>
+In-Reply-To: <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
+References: <208623@nixpkgs.nixlore.dev> <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#discussion_r1082511178
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d12f8d563be4383fb3cf68a7767026e280e40af0.
+> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+> @@ -1,25 +1,72 @@
+> [...]
+>    '';
+>  
+> +  preBuild = ''
+> +    export buildFlagsArray=(
+> +      -tags="${tagsString}"
+> +      -ldflags='-X "main.Version=${version}" -X "main.Tags=${tagsString}"'
+> +    )
+> +  '';
+
+```suggestion
+  tags = lib.optional pamSupport "pam"
+    ++ lib.optional sqliteSupport "sqlite sqlite_unlock_notify";
+  
+  ldflags = [
+    "-X main.Version=${version}"
+    "-X main.Tags=${lib.concatStringsSep " " tags}"
+  ];
+```
