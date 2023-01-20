@@ -1,44 +1,39 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] documentation-highlighter: Only depend on needed files
-Date: Fri, 20 Jan 2023 21:44:44 +0000
-Message-ID: <211832.patch.f6e5ea8a2c08@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] zsh-clipboard: Make independent of Nix file
+Date: Fri, 20 Jan 2023 21:44:45 +0000
+Message-ID: <211832.patch.d66bed8856ef@nixpkgs.nixlore.dev>
 In-Reply-To: <211832@nixpkgs.nixlore.dev>
 References: <211832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832/commits/f6e5ea8a2c0872acd83b98dd37e32f28006407b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832/commits/d66bed8856ef0a9184a4775242df74e0402abca4
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes the build independency of the default.nix and update.sh file by
-explicitly specifying the files that are needed in the result
-
-This allows changing those files without causing a rebuild
+This way, changing the Nix file won't change the derivation
 ---
- pkgs/misc/documentation-highlighter/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/shells/zsh/zsh-clipboard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/documentation-highlighter/default.nix b/pkgs/misc/documentation-highlighter/default.nix
-index 2a34e36742d5..22ea3a5f86e3 100644
---- a/pkgs/misc/documentation-highlighter/default.nix
-+++ b/pkgs/misc/documentation-highlighter/default.nix
-@@ -7,6 +7,16 @@ runCommand "documentation-highlighter" {
-     platforms = lib.platforms.all;
-     maintainers = [ lib.maintainers.grahamc ];
-   };
-+  src = lib.sources.cleanSourceWith {
-+    src = ./.;
-+    filter = path: type: lib.elem path (map toString [
-+      ./highlight.pack.js
-+      ./LICENSE
-+      ./loader.js
-+      ./mono-blue.css
-+      ./README.md
-+    ]);
-+  };
- } ''
--  cp -r ${./.} $out
-+  cp -r "$src" "$out"
- ''
+diff --git a/pkgs/shells/zsh/zsh-clipboard/default.nix b/pkgs/shells/zsh/zsh-clipboard/default.nix
+index eb395d744728..fce8f26dd030 100644
+--- a/pkgs/shells/zsh/zsh-clipboard/default.nix
++++ b/pkgs/shells/zsh/zsh-clipboard/default.nix
+@@ -4,13 +4,13 @@ stdenv.mkDerivation rec {
+   pname = "zsh-clipboard";
+   version = "1.0";
+ 
+-  src = ./.;
++  dontUnpack = true;
+ 
+   strictDeps = true;
+   dontBuild = true;
+ 
+   installPhase = ''
+-    install -D -m0444 -t $out/share/zsh/plugins/clipboard ./clipboard.plugin.zsh
++    install -D -m0444 -T ${./clipboard.plugin.zsh} $out/share/zsh/plugins/clipboard/clipboard.plugin.zsh
+   '';
+ 
+   meta = with lib; {
