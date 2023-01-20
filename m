@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena: 4.6.1 -> 4.7.0
-Date: Fri, 20 Jan 2023 12:23:58 +0000
-Message-ID: <210443.merged.1674217438@nixpkgs.nixlore.dev>
-In-Reply-To: <210443@nixpkgs.nixlore.dev>
-References: <210443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] locate-dominating-file: init 0.0.1
+Date: Fri, 20 Jan 2023 17:23:05 +0000
+Message-ID: <210256.rc1082861329@nixpkgs.nixlore.dev>
+In-Reply-To: <210256.patch.7214894d3e86@nixpkgs.nixlore.dev>
+References: <210256@nixpkgs.nixlore.dev> <210256.patch.7214894d3e86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210443
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#discussion_r1082861329
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26268af45597004fb3088ddcea74b07024462ce6.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -12241,6 +12241,12 @@
+>      githubId = 1217934;
+>      name = "José Romildo Malaquias";
+>    };
+> +  roman = {
+
+Put this before romildo (alphabetical order).
