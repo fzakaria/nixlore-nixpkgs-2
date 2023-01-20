@@ -1,15 +1,27 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankisyncd: 2.2.0 -> 2.4.0
-Date: Fri, 20 Jan 2023 15:29:03 +0000
-Message-ID: <204267.closed.1674228543@nixpkgs.nixlore.dev>
-In-Reply-To: <204267@nixpkgs.nixlore.dev>
-References: <204267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ffmpeg: merge ffmpeg and ffmpeg-full
+Date: Fri, 20 Jan 2023 18:20:49 +0000
+Message-ID: <204198.rc1082912051@nixpkgs.nixlore.dev>
+In-Reply-To: <204198.rc1081322518@nixpkgs.nixlore.dev>
+References: <204198@nixpkgs.nixlore.dev> <204198.rc1081322518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204267
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204198#discussion_r1082912051
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+> @@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
+>  
+>    checkInputs = [ bison ];
+>  
+> -  doCheck = true;
+> +  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+
+This doesn't actually work, oddly.
+
+The manual on cross recommends what I did.
+
+Changing this in future would be a simple search&replace if you have the motivation.
