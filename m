@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memray: 1.5.0 -> 1.6.0
-Date: Fri, 20 Jan 2023 08:32:06 +0000
-Message-ID: <211739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memray: 1.5.0 -> 1.6.0
+Date: Fri, 20 Jan 2023 08:32:07 +0000
+Message-ID: <211739.patch.59a8503c6ce8@nixpkgs.nixlore.dev>
+In-Reply-To: <211739@nixpkgs.nixlore.dev>
+References: <211739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211739/commits/59a8503c6ce84cdeedf59146d870a605b900cee5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bloomberg/memray/compare/refs/tags/v1.5.0...v1.6.0
 
 Changelog: https://github.com/bloomberg/memray/releases/tag/v1.6.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211739
-base-commit: b222930fd3986ca2cb3652ad7f2c358e05e0a86c
+ pkgs/development/tools/memray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/memray/default.nix b/pkgs/development/tools/memray/default.nix
+index ee62838dc8c3..0d4a9c6ccfbf 100644
+--- a/pkgs/development/tools/memray/default.nix
++++ b/pkgs/development/tools/memray/default.nix
+@@ -8,14 +8,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "memray";
+-  version = "1.5.0";
++  version = "1.6.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "bloomberg";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BnsboMjlMDfDsqR3UU/bxQpyUaqCDuglaqwTPOF79Fc=";
++    hash = "sha256-iIbx8vK4xAFfTVO4oJ5ELNKn19Tw6LPgwEi6eFOA5yo=";
+   };
+ 
+   nativeBuildInputs = [
