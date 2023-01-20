@@ -1,17 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2p: 1.9.0 -> 2.1.0
-Date: Fri, 20 Jan 2023 05:40:24 +0000
-Message-ID: <210474.r1262992050@nixpkgs.nixlore.dev>
-In-Reply-To: <210474@nixpkgs.nixlore.dev>
-References: <210474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] vscode-extensions.streetsidesoftware.code-spell-checker: 2.12.0 -> 2.14.0
+Date: Fri, 20 Jan 2023 09:25:15 +0000
+Message-ID: <210475.c1398123896@nixpkgs.nixlore.dev>
+In-Reply-To: <210475@nixpkgs.nixlore.dev>
+References: <210475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210474#pullrequestreview-1262992050
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210475#issuecomment-1398123896
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: suhr <suhr@users.noreply.github.com>
+Please merge
