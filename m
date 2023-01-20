@@ -1,46 +1,40 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "Dylan Green" <cidkidnix@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Misc Android Fixes
-Date: Fri, 20 Jan 2023 17:16:09 +0000
-Message-ID: <211799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Make sure to provide headers to output
+Date: Fri, 20 Jan 2023 17:16:10 +0000
+Message-ID: <211799.patch.50de6fc92ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <211799@nixpkgs.nixlore.dev>
+References: <211799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211799/commits/50de6fc92ffc764e523d7546d2466754f755e2f3
 X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- Add headers output to androidNdkPkgs.libraries, since some of them are still needed to compile properly (log.h, etc...)
-- Remove hacky pie workaround that doesn't work all the time, we should be using hardeningEnable/hardeningDisable like most other platforms
-
-Todo:
-- [x] Remove the rest of the hacky workarounds, "-z,now", "-z,relro", "-z,noexecstack", and possibly "-z,muldefs"
-- [x] Remove the rest of the hacky cc-flag workarounds ("-fPIC", etc..)
-- [ ] Implement hardeningEnable/hardeningDisable stuff
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211799
-base-commit: e72146804abedf0f3c38e33115369a2509fb6676
+ pkgs/development/androidndk-pkgs/androidndk-pkgs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index 5c04ca4a50ff..5377da09e5a5 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -147,7 +147,9 @@ rec {
+   # We use androidndk from the previous stage, else we waste time or get cycles
+   # cross-compiling packages to wrap incorrectly wrap binaries we don't include
+   # anyways.
+-  libraries = runCommand "bionic-prebuilt" {} ''
++  libraries = runCommand "bionic-prebuilt" {
++     outputs = [ "headers" "out" ];
++  } ''
+     lpath=${buildAndroidndk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${buildInfo.double}/sysroot/usr/lib/${targetInfo.triple}/${sdkVer}
+     if [ ! -d $lpath ]; then
+       echo "NDK does not contain libraries for SDK version ${sdkVer} <$lpath>"
+@@ -157,5 +159,6 @@ rec {
+     cp $lpath/*.so $lpath/*.a $out/lib
+     chmod +w $out/lib/*
+     cp $lpath/* $out/lib
++    cp -r ${buildAndroidndk}/libexec/android-sdk/ndk-bundle/toolchains/llvm/prebuilt/${buildInfo.double}/sysroot/usr/include $headers
+   '';
+ }
