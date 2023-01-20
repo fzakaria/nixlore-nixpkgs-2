@@ -1,70 +1,40 @@
 From: "Dixon Sean Low Yan Feng" <dixonseanlow@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] material-design-icons: convert to `stdenvNoCC.mkDerivation`
-Date: Fri, 20 Jan 2023 05:49:44 +0000
-Message-ID: <211720.patch.6dd6c2b7b30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] material-design-icons: 7.0.96 -> 7.1.96
+Date: Fri, 20 Jan 2023 05:49:45 +0000
+Message-ID: <211720.patch.a5bcee65171c@nixpkgs.nixlore.dev>
 In-Reply-To: <211720@nixpkgs.nixlore.dev>
 References: <211720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211720/commits/6dd6c2b7b30a112592f194e6ed0e6a3669215132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211720/commits/a5bcee65171cf1f9b77ab9857cb6c14cdf98cc9a
 X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fonts/material-design-icons/default.nix   | 40 +++++++++++--------
- 1 file changed, 23 insertions(+), 17 deletions(-)
+ pkgs/data/fonts/material-design-icons/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/data/fonts/material-design-icons/default.nix b/pkgs/data/fonts/material-design-icons/default.nix
-index 82f422146ac7..43a5a890fd02 100644
+index 43a5a890fd02..c5b8ba00e95d 100644
 --- a/pkgs/data/fonts/material-design-icons/default.nix
 +++ b/pkgs/data/fonts/material-design-icons/default.nix
-@@ -1,24 +1,30 @@
--{ lib, fetchFromGitHub }:
-+{ lib, fetchFromGitHub, stdenvNoCC }:
+@@ -2,7 +2,7 @@
  
--let
-+stdenvNoCC.mkDerivation rec {
-+  pname = "material-design-icons";
-   version = "7.0.96";
--in fetchFromGitHub {
--  name = "material-design-icons-${version}";
--  owner  = "Templarian";
--  repo   = "MaterialDesign-Webfont";
--  rev    = "v${version}";
+ stdenvNoCC.mkDerivation rec {
+   pname = "material-design-icons";
+-  version = "7.0.96";
++  version = "7.1.96";
  
--  postFetch = ''
--    mkdir -p $out/share/fonts/{eot,truetype,woff,woff2}
--    mv $out/fonts/*.eot $out/share/fonts/eot/
--    mv $out/fonts/*.ttf $out/share/fonts/truetype/
--    mv $out/fonts/*.woff $out/share/fonts/woff/
--    mv $out/fonts/*.woff2 $out/share/fonts/woff2/
--    shopt -s extglob dotglob
--    rm -rf $out/!(share)
--    shopt -u extglob dotglob
-+  dontBuild = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Templarian";
-+    repo = "MaterialDesign-Webfont";
-+    rev = "v${version}";
-+    sha256 = "sha256-d4weq1V8Pk0xJxzTVaiyMhkMHvrH3SBkUzRQT3w7n0U=";
-+    sparseCheckout = [ "fonts" ];
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/share/fonts/"{eot,truetype,woff,woff2}
-+    cp fonts/*.eot "$out/share/fonts/eot/"
-+    cp fonts/*.ttf "$out/share/fonts/truetype/"
-+    cp fonts/*.woff "$out/share/fonts/woff/"
-+    cp fonts/*.woff2 "$out/share/fonts/woff2/"
-+
-+    runHook postInstall
-   '';
--  sha256 = "sha256-l60LRXLwLh+7Ls3kMTJ5eDTVpVMcqtshMv/ehIk8fCk=";
+   dontBuild = true;
  
-   meta = with lib; {
-     description = "7000+ Material Design Icons from the Community";
+@@ -10,7 +10,7 @@ stdenvNoCC.mkDerivation rec {
+     owner = "Templarian";
+     repo = "MaterialDesign-Webfont";
+     rev = "v${version}";
+-    sha256 = "sha256-d4weq1V8Pk0xJxzTVaiyMhkMHvrH3SBkUzRQT3w7n0U=";
++    sha256 = "sha256-qS7zJQkd0Q5wYLgYXa63fD3Qi2T5JWD6vXW2FoFzZxo=";
+     sparseCheckout = [ "fonts" ];
+   };
+ 
