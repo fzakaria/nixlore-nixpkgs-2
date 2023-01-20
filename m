@@ -1,15 +1,19 @@
-From: "daniels" <daniels@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python3Packages.torch: fix build on darwin
-Date: Fri, 20 Jan 2023 06:44:16 +0000
-Message-ID: <209384.c1397982245@nixpkgs.nixlore.dev>
-In-Reply-To: <209384@nixpkgs.nixlore.dev>
-References: <209384@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lightningcss:_0.17.1_=E2=86=92_0.18.0?=
+Date: Fri, 20 Jan 2023 08:17:56 +0000
+Message-ID: <209268.c1398051852@nixpkgs.nixlore.dev>
+In-Reply-To: <209268@nixpkgs.nixlore.dev>
+References: <209268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209384#issuecomment-1397982245
-X-GitHub-Login: daniels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209268#issuecomment-1398051852
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This simple fix would be very appreciated. Would fix the unfortunate situation on MacOS where PyTorch is broken on stable and Jupyter is broken on unstable.
+Result of `nixpkgs-review pr 209268` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lightningcss
