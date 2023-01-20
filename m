@@ -1,27 +1,35 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] gtk*: look for config files in /etc/
-Date: Fri, 20 Jan 2023 17:19:55 +0000
-Message-ID: <210824.rc1082858401@nixpkgs.nixlore.dev>
-In-Reply-To: <210824.rc1070555223@nixpkgs.nixlore.dev>
-References: <210824@nixpkgs.nixlore.dev> <210824.rc1070555223@nixpkgs.nixlore.dev>
+Date: Fri, 20 Jan 2023 17:21:22 +0000
+Message-ID: <210824.c1398701590@nixpkgs.nixlore.dev>
+In-Reply-To: <210824@nixpkgs.nixlore.dev>
+References: <210824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#discussion_r1082858401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#issuecomment-1398701590
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/patches/3.0-sysconfdir_install.patch b/pkgs/development/libraries/gtk/patches/3.0-sysconfdir_install.patch
-> @@ -0,0 +1,45 @@
-> [...]
-> + gtk_schemasdir = join_paths(gtk_datadir, 'glib-2.0/schemas')
-> + gtk_appdatadir = join_paths(gtk_datadir, 'metainfo')
-> +@@ -751,7 +756,7 @@ immodules = [
-> +   [ 'ipa', files([ immodule_srcdir + 'imipa.c' ]) ],
-> +   [ 'multipress', files( [ immodule_srcdir + 'gtkimcontextmultipress.c', immodule_srcdir + 'immultipress.c' ]), true,
-> +                     ['-DMULTIPRESS_LOCALEDIR="@0@"'.format(gtk_mplocaledir),
-> +-                     '-DMULTIPRESS_CONFDIR="@0@/gtk-3.0"'.format(gtk_sysconfdir)] ],
-> ++                     '-DMULTIPRESS_CONFDIR="@0@/gtk-3.0"'.format(gtk_sysconfdir_install)] ],
+> This may be obvious to GTK folks, but why is this change something we want?
 
-The path of this file gets hardcoded in the shared object and gtk tries to install the config to that path and read from it. For this single file nothing changed and you still can't easily change it.
+Added the motivation to the PR body. Forgot that first. Also @laalsaas already answered it, too.
+
+> removed entirely, like the version interpolation.
+
+Thats the only one. To nativeBuildInputs was autoreconfHook added because autoconf triggered it automatically and I didn't want to add every tool individually. 
+
+> And was this tested at all, even if on master?
+
+It was tested with one gtk application for each version and by disabling the bell on errors. With this PR we have some silence when pressing backspace in an empty input.
+
+> I'm not entirely clear on what this lets you configure that you couldn't before?
+
+Before the config file was read from the nix store path and /etc/gtk* was never read.
+
+
+
+> (I already manage a few things like GTK theme settings in `/etc/gtk-3.0/settings.ini`, for example)
+
+That didn't work at least for the bell on error setting.
