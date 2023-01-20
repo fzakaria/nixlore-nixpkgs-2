@@ -1,210 +1,252 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bintools: add isGNU and isLLVM attributes
-Date: Fri, 20 Jan 2023 00:58:59 +0000
-Message-ID: <211687.patch.89976bb25ae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gcc: use as(1) from binutils with LLVM bintools
+Date: Fri, 20 Jan 2023 00:59:00 +0000
+Message-ID: <211687.patch.e64c1a49a3f6@nixpkgs.nixlore.dev>
 In-Reply-To: <211687@nixpkgs.nixlore.dev>
 References: <211687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211687/commits/89976bb25ae6429af3e0823af08cd69d14191f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211687/commits/e64c1a49a3f6a12beb8b922d16ba8469f5d576a4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/bintools-wrapper/default.nix          | 3 ++-
- pkgs/development/compilers/llvm/10/bintools/default.nix  | 7 ++++++-
- pkgs/development/compilers/llvm/11/bintools/default.nix  | 7 ++++++-
- pkgs/development/compilers/llvm/12/bintools/default.nix  | 7 ++++++-
- pkgs/development/compilers/llvm/13/bintools/default.nix  | 7 ++++++-
- pkgs/development/compilers/llvm/14/bintools/default.nix  | 7 ++++++-
- pkgs/development/compilers/llvm/7/bintools/default.nix   | 7 ++++++-
- pkgs/development/compilers/llvm/8/bintools/default.nix   | 7 ++++++-
- pkgs/development/compilers/llvm/9/bintools/default.nix   | 7 ++++++-
- pkgs/development/compilers/llvm/git/bintools/default.nix | 7 ++++++-
- 10 files changed, 56 insertions(+), 10 deletions(-)
+LLVM does not provide a drop-in replacement for as(1).
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 6b9d6e905bf2..45ae3eba9b44 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -25,6 +25,7 @@
- , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
- , propagateDoc ? bintools != null && bintools ? man
- , extraPackages ? [], extraBuildCommands ? ""
-+, isGNU ? bintools.isGNU or false, isLLVM ? bintools.isLLVM or false
- , buildPackages ? {}
- , targetPackages ? {}
- , useMacosReexportHack ? false
-@@ -108,7 +109,7 @@ stdenv.mkDerivation {
+This makes it possible to build a GNU Fortran cross compiler from GNU
+to LLVM — e.g. buildPackages.gfortran for
+{ system = "aarch64-linux"; useLLVM = true; }
+---
+ pkgs/development/compilers/gcc/10/default.nix             | 4 ++--
+ pkgs/development/compilers/gcc/11/default.nix             | 4 ++--
+ pkgs/development/compilers/gcc/12/default.nix             | 4 ++--
+ pkgs/development/compilers/gcc/4.8/default.nix            | 4 ++--
+ pkgs/development/compilers/gcc/4.9/default.nix            | 4 ++--
+ pkgs/development/compilers/gcc/6/default.nix              | 4 ++--
+ pkgs/development/compilers/gcc/7/default.nix              | 4 ++--
+ pkgs/development/compilers/gcc/8/default.nix              | 4 ++--
+ pkgs/development/compilers/gcc/9/default.nix              | 4 ++--
+ pkgs/development/compilers/gcc/common/configure-flags.nix | 4 ++--
+ 10 files changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index b2c2ac9875aa..2751501901f2 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -13,7 +13,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , gnatboot ? null
+@@ -202,7 +202,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
  
-   passthru = {
-     inherit targetPrefix suffixSalt;
--    inherit bintools libc nativeTools nativeLibc nativePrefix;
-+    inherit bintools libc nativeTools nativeLibc nativePrefix isGNU isLLVM;
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
  
-     emacsBufferSetup = pkgs: ''
-       ; We should handle propagation here too
-diff --git a/pkgs/development/compilers/llvm/10/bintools/default.nix b/pkgs/development/compilers/llvm/10/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/10/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/10/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/11/bintools/default.nix b/pkgs/development/compilers/llvm/11/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/11/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/11/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/12/bintools/default.nix b/pkgs/development/compilers/llvm/12/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/12/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/12/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/13/bintools/default.nix b/pkgs/development/compilers/llvm/13/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/13/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/13/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/14/bintools/default.nix b/pkgs/development/compilers/llvm/14/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/14/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/14/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/7/bintools/default.nix b/pkgs/development/compilers/llvm/7/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/7/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/7/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/8/bintools/default.nix b/pkgs/development/compilers/llvm/8/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/8/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/8/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/9/bintools/default.nix b/pkgs/development/compilers/llvm/9/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/9/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/9/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
-diff --git a/pkgs/development/compilers/llvm/git/bintools/default.nix b/pkgs/development/compilers/llvm/git/bintools/default.nix
-index 53f7941e3369..3cdd79bf3f3d 100644
---- a/pkgs/development/compilers/llvm/git/bintools/default.nix
-+++ b/pkgs/development/compilers/llvm/git/bintools/default.nix
-@@ -5,7 +5,12 @@ let
-     if stdenv.hostPlatform != stdenv.targetPlatform
-     then "${stdenv.targetPlatform.config}-"
-     else "";
--in runCommand "llvm-binutils-${version}" { preferLocalBuild = true; } ''
-+in runCommand "llvm-binutils-${version}" {
-+  preferLocalBuild = true;
-+  passthru = {
-+    isLLVM = true;
-+  };
-+} ''
-    mkdir -p $out/bin
-    for prog in ${lld}/bin/*; do
-      ln -s $prog $out/bin/${prefix}$(basename $prog)
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 0724eedc29c8..265e696523da 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -13,7 +13,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , gnatboot ? null
+@@ -206,7 +206,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+ 
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
+index 4287e4d67d45..7e1847ebba98 100644
+--- a/pkgs/development/compilers/gcc/12/default.nix
++++ b/pkgs/development/compilers/gcc/12/default.nix
+@@ -13,7 +13,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , libucontext ? null
+@@ -250,7 +250,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+ 
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index e0c30f35a13d..042e561a2e36 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -12,7 +12,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man); required for Java
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , cloog ? null, isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null, boehmgc ? null
+ , zip ? null, unzip ? null, pkg-config ? null
+@@ -207,7 +207,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+       cloog
+ 
+       enableLTO
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index d886cc84ecaf..8420cfdde7d5 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -12,7 +12,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man); required for Java
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , cloog ? null, isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null, boehmgc ? null
+ , zip ? null, unzip ? null, pkg-config ? null
+@@ -227,7 +227,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+       cloog
+ 
+       enableLTO
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index f82070153b78..66b53c6d5b5e 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -14,7 +14,7 @@
+ , texinfo ? null
+ , flex
+ , perl ? null # optional, for texi2pod (then pod2man); required for Java
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null, boehmgc ? null
+ , gnatboot ? null
+@@ -238,7 +238,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+ 
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 076eec21a142..8fd990f95ffb 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -11,7 +11,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , enableMultilib ? false
+@@ -206,7 +206,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+ 
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 18054c8c19b9..2dc141b529fc 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -11,7 +11,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , enableMultilib ? false
+@@ -188,7 +188,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+ 
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 7cdde48667f6..9b5f4504db8e 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -13,7 +13,7 @@
+ , enableLTO ? !stdenv.hostPlatform.isStatic
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+-, gmp, mpfr, libmpc, gettext, which, patchelf
++, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , gnatboot ? null
+@@ -201,7 +201,7 @@ stdenv.mkDerivation ({
+       crossStageStatic libcCross threadsCross
+       version
+ 
+-      gmp mpfr libmpc isl
++      binutils gmp mpfr libmpc isl
+ 
+       enableLTO
+       enableMultilib
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 8e444d54bf39..9c88e2182ff9 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -5,7 +5,7 @@
+ , threadsCross
+ , version
+ 
+-, gmp, mpfr, libmpc, isl
++, binutils, gmp, mpfr, libmpc, isl
+ , cloog ? null
+ 
+ , enableLTO
+@@ -51,7 +51,7 @@ let
+   crossConfigureFlags =
+     # Ensure that -print-prog-name is able to find the correct programs.
+     [
+-      "--with-as=${targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-as"
++      "--with-as=${if targetPackages.stdenv.cc.bintools.isLLVM then binutils else targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-as"
+       "--with-ld=${targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-ld"
+     ]
+     ++ (if crossStageStatic then [
