@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.57.1 -> 1.58.0
-Date: Fri, 20 Jan 2023 00:38:38 +0000
-Message-ID: <211682.patch.caa22c43dbb8@nixpkgs.nixlore.dev>
-In-Reply-To: <211682@nixpkgs.nixlore.dev>
-References: <211682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.ibis-framework: 3.2.0 -> 4.0.0
+Date: Fri, 20 Jan 2023 00:44:29 +0000
+Message-ID: <211683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211682/commits/caa22c43dbb8ab9576b3a6ddcfcf4b1e4f7cf282
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211683
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tbls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/tbls/default.nix b/pkgs/tools/misc/tbls/default.nix
-index 8014461b542c..737752660a9e 100644
---- a/pkgs/tools/misc/tbls/default.nix
-+++ b/pkgs/tools/misc/tbls/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.57.1";
-+  version = "1.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     rev = "v${version}";
--    hash = "sha256-tFUkI+QNvvlorg2xk0obeFdEVKxv0T1rXr3tZUP0sGE=";
-+    hash = "sha256-uHTE4x8cCM2O4dtqqV7zm7Eqi8xsqqxSUbcFvV2Vgv8=";
-   };
- 
--  vendorHash = "sha256-E44gUzA9FW1TM0wfjVEmF5w/bgBrockluNIDkA7/hnU=";
-+  vendorHash = "sha256-qMkAmtt9ERYcZEdxqFAI9P99niP3l13iQ6M4cDCz5Kw=";
- 
-   CGO_CFLAGS = [ "-Wno-format-security" ];
- 
+While investigating why there was a new failure in #211155, I basically figured out why this package in particular was failing to build (despite it turning out to have nothing to do with that PR). So I had some spare time and updated some of the deps to get it to build and seemingly function (including fixing some of the Python 3.11 fallout)
+
+I don't actually use ibis-framework though so @cpcloud or someone should definitely test all of this
+
+Note:
+This requires #211015 to build `python3{10,11}Packages.ibis-framework`, so I've targeted this towards staging, where that PR is (but I can change it if desired -- just note that `ibis-framework` won't build until the next staging-next anyway if this does go to master)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211683
+base-commit: f910c6dace2abda0c6e014a9ac9a148dc8627012
