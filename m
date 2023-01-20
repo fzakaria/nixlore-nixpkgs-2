@@ -1,27 +1,31 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
-Date: Fri, 20 Jan 2023 22:53:47 +0000
-Message-ID: <211615.rc1083115967@nixpkgs.nixlore.dev>
-In-Reply-To: <211615.rc1082841151@nixpkgs.nixlore.dev>
-References: <211615@nixpkgs.nixlore.dev> <211615.rc1082841151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: build with gcc 11
+Date: Fri, 20 Jan 2023 22:56:11 +0000
+Message-ID: <211776.c1399047218@nixpkgs.nixlore.dev>
+In-Reply-To: <211776@nixpkgs.nixlore.dev>
+References: <211776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1083115967
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211776#issuecomment-1399047218
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +, fetchFromGitHub
-> +, autoreconfHook
-> +, cups
-> +, libcupsfilters
-> +, ghostscript
-> +, pkg-config
-> +, poppler_utils
-> +, mupdf # mutool
+i'm able to *actually* override the gcc version with this:
+```diff
+   nheko = libsForQt5.callPackage ../applications/networking/instant-messengers/nheko {
+     stdenv = gcc11Stdenv;
++    mkDerivation = libsForQt5.mkDerivationWith gcc11Stdenv.mkDerivation;
+   };
+```
 
-mutool is part of mupdf and picked up by `./configure` - this will be clear in a commit I'm going to push in a moment, where I'll specify the tool paths explicitly which seems to be the better approach (cups-filters did this as well)
+the `stdenv =` override is probably not strictly necessary then. no idea what are the implications of doing this though.
+
+**edit:** but now there's a linker error:
+```
+[ 71%] Linking CXX executable nheko
+/nix/store/i8rnhjwfzjwvdkbhzyldi81jvraiz232-binutils-2.39/bin/ld: nheko: hidden symbol `__aarch64_cas4_acq_rel' in /nix/store/pq4x2qmdfnr4y982zmxwjq61m40cnz5r-gcc-11.3.0/lib/gcc/aarch64-unknown-linux-gnu/11.3.0/libgcc.a(cas_4_4.o) is referenced by DSO
+/nix/store/i8rnhjwfzjwvdkbhzyldi81jvraiz232-binutils-2.39/bin/ld: final link failed: bad value
+collect2: error: ld returned 1 exit status
+```
