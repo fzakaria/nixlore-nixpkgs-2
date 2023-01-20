@@ -1,26 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: add more replacements
-Date: Fri, 20 Jan 2023 19:56:07 +0000
-Message-ID: <204287.c1398863352@nixpkgs.nixlore.dev>
-In-Reply-To: <204287@nixpkgs.nixlore.dev>
-References: <204287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] photoprism: 221102-905925b4d -> 221118-e58fee0fb
+Date: Fri, 20 Jan 2023 19:57:12 +0000
+Message-ID: <204521.c1398864242@nixpkgs.nixlore.dev>
+In-Reply-To: <204521@nixpkgs.nixlore.dev>
+References: <204521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204287#issuecomment-1398863352
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204521#issuecomment-1398864242
+X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes this error:
-```
-error: infinite recursion encountered
+> Is there any reason the nodePackages generation was done in the bump commit, and not the commit that edited the node-packages.json file? Not that it matters now, since this was merged, but just curious.
 
-       at /home/user/works/src-nix/nixpkgs/pkgs/top-level/all-packages.nix:20695:3:
-
-        20694|
-        20695|   libdevil-nox = libdevil.override {
-             |   ^
-        20696|     inherit (darwin.apple_sdk.frameworks) OpenGL;
-(use '--show-trace' to show detailed location information)
-```
+The reason is sloppiness on my side :( Same goes for the deletion of `=`in the `npmDepsHash` (will fix this on next version bump). Should've done a fix up of the first commit when `generate.sh` did finally work again for me. I rushed it and didn't give it a second thought, my bad.
