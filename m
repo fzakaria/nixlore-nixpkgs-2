@@ -1,36 +1,17 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] got: 0.79 -> 0.81
-Date: Fri, 20 Jan 2023 11:25:31 +0000
-Message-ID: <211760.patch.952b1a070413@nixpkgs.nixlore.dev>
-In-Reply-To: <211760@nixpkgs.nixlore.dev>
-References: <211760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fixes for overrideAttrs (split from #201734)
+Date: Fri, 20 Jan 2023 11:33:41 +0000
+Message-ID: <211685.c1398256756@nixpkgs.nixlore.dev>
+In-Reply-To: <211685@nixpkgs.nixlore.dev>
+References: <211685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211760/commits/952b1a0704135d1a44529c168ca64bac17bf11d2
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211685#issuecomment-1398256756
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/got/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The [report](https://github.com/NixOS/nixpkgs/pull/211685/checks?check_run_id=10769092028) looks great! The relevant numbers are all <1%. (And ignore cpuTime as always, although I wish -10% was true)
 
-diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
-index 00b49f2957ad..392551aace3e 100644
---- a/pkgs/applications/version-management/got/default.nix
-+++ b/pkgs/applications/version-management/got/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "got";
--  version = "0.79";
-+  version = "0.81";
- 
-   src = fetchurl {
-     url = "https://gameoftrees.org/releases/portable/got-portable-${version}.tar.gz";
--    sha256 = "sha256-eL4cCpBRhO0ctQZGg1n6+H5O6GhRKRsWcEOcRr+z2Hw=";
-+    sha256 = "sha256-ayPXOtqJIJAzDTY1T4rw9GF7KvfI2XJ/c9uo4Fs8db8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config bison ];
+If you could add some tests in `pkgs.tests`, this lgtm.
