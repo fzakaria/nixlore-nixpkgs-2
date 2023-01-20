@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] kodi: addon updates
-Date: Thu, 19 Jan 2023 21:20:30 +0000
-Message-ID: <201836.merged.1674163230@nixpkgs.nixlore.dev>
-In-Reply-To: <201836@nixpkgs.nixlore.dev>
-References: <201836@nixpkgs.nixlore.dev>
+Subject: Re: flutter: Packaging the Flutter engine
+Date: Fri, 20 Jan 2023 23:06:17 +0000
+Message-ID: <201574.c1399054890@nixpkgs.nixlore.dev>
+In-Reply-To: <201574@nixpkgs.nixlore.dev>
+References: <201574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201836
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201574#issuecomment-1399054890
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09d3ddd27f09b4b45b3862367c542771eea92ea5.
+I've been working on this and was able to build the embedded engine on host but not inside of Nix. Yesterday, I managed to pull all dependencies and "lock" them in with Nix. Currently working on trying to build the actual engine in Nix.
+
+[My Nix files for Flutter's Engine](https://github.com/ExpidusOS/sdk/tree/refactor/pkgs/development/misc/flutter-engine)
