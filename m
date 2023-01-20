@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkSSLCert: 2.57.0 -> 2.58.0
-Date: Fri, 20 Jan 2023 17:44:10 +0000
-Message-ID: <211621.merged.1674236650@nixpkgs.nixlore.dev>
-In-Reply-To: <211621@nixpkgs.nixlore.dev>
-References: <211621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.40.3 -> 2.41.0
+Date: Fri, 20 Jan 2023 17:46:55 +0000
+Message-ID: <211569.c1398736459@nixpkgs.nixlore.dev>
+In-Reply-To: <211569@nixpkgs.nixlore.dev>
+References: <211569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211621
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211569#issuecomment-1398736459
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb43ad7b941d9c3606fb35d91228da7ebddbfc5.
+Result of `nixpkgs-review pr 211569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- prometheus
