@@ -1,54 +1,50 @@
-From: "nat-418" <93013864+nat-418@users.noreply.github.com>
+From: "jboyens" <jboyens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.dirbuf-nvim: init at 2022-08-28
-Date: Fri, 20 Jan 2023 01:06:20 +0000
-Message-ID: <211688.patch.89820d609707@nixpkgs.nixlore.dev>
-In-Reply-To: <211688@nixpkgs.nixlore.dev>
-References: <211688@nixpkgs.nixlore.dev>
+Subject: google-cloud-sdk: certain components are built (by Google) with CGO enabled and must be patchElf'd
+Date: Fri, 20 Jan 2023 01:06:32 +0000
+Message-ID: <211689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211688/commits/89820d60970716b50bd839d5f1e134fd6384b15d
-X-GitHub-Login: nat-418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211689
+X-GitHub-Login: jboyens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build google-cloud-sdk with extra components like so:
+  ```
+  (google-cloud-sdk.withExtraComponents([
+    google-cloud-sdk.components.gke-gcloud-auth-plugin
+    google-cloud-sdk.components.config-connector
+  ]))
+```
+2. observe that `ldd $(nix-store -q $(which gcloud))/bin/gke-gcloud-auth-plugin` reports `not a dynamic executable`
+3. observe that `ldd $(nix-store -q $(which gcloud))/bin/config-connector` IS a dynamic executable
+4. further observe that `nix run nixpkgs#patchelf -- --print-interpreter $(nix-store -q $(which gcloud))/bin/config-connector` reports that the interpreter is `/lib64/ld-linux-x86-64.so.2` which indicates that the binary has not be patched
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index a223137c36b2..bd0299ccdcfb 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -2683,6 +2683,18 @@ final: prev:
-     meta.homepage = "https://github.com/sindrets/diffview.nvim/";
-   };
- 
-+  dirbuf-nvim = buildVimPluginFrom2Nix {
-+    pname = "dirbuf.nvim";
-+    version = "2022-08-28";
-+    src = fetchFromGitHub {
-+      owner = "elihunter173";
-+      repo = "dirbuf.nvim";
-+      rev = "ac7ad3c8e61630d15af1f6266441984f54f54fd2";
-+      sha256 = "09sbkgidj2fl7aj7kwzg37s5nynslbli9p3vwsh1yqxlag4lv6nz";
-+    };
-+    meta.homepage = "https://github.com/elihunter173/dirbuf.nvim/";
-+  };
-+
-   direnv-vim = buildVimPluginFrom2Nix {
-     pname = "direnv.vim";
-     version = "2022-04-09";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 9537ee42493e..2ba8c991512e 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -224,6 +224,7 @@ https://github.com/onsails/diaglist.nvim/,,
- https://github.com/nvim-lua/diagnostic-nvim/,,
- https://github.com/monaqa/dial.nvim/,HEAD,
- https://github.com/sindrets/diffview.nvim/,,
-+https://github.com/elihunter173/dirbuf.nvim/,HEAD,
- https://github.com/direnv/direnv.vim/,,
- https://github.com/doki-theme/doki-theme-vim/,,
- https://github.com/Mofiqul/dracula.nvim/,HEAD,
+### Build log
+```
+N/A
+```
+
+### Additional context
+There wasn't an obvious way to enable some component patching vs. not patching other things otherwise this'd be more... pull-request-y
+
+### Notify maintainers
+@iAmMrinal0 @pradyuman @stephenmw @zimbatm  
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.2, NixOS, 23.05 (Stoat), 23.05.20230115.6dccdc4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(jboyens): `"nixpkgs"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/jboyens/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211689
