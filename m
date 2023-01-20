@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"Revert_"pythonPackages.nbxmpp:_4.0.0_?= =?utf-8?q?=E2=86=92_4.0.1;_gajim:_1.6.0_=E2=86=92_1.6.1""?=
-Date: Fri, 20 Jan 2023 06:35:50 +0000
-Message-ID: <211350.c1397977508@nixpkgs.nixlore.dev>
-In-Reply-To: <211350@nixpkgs.nixlore.dev>
-References: <211350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.rq: 1.11.1 -> 1.12.0
+Date: Fri, 20 Jan 2023 06:37:13 +0000
+Message-ID: <211088.merged.1674196633@nixpkgs.nixlore.dev>
+In-Reply-To: <211088@nixpkgs.nixlore.dev>
+References: <211088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211350#issuecomment-1397977508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211088
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pythonPackages.nbxmpp gajim
+Merged into master as 2bfa6b43d198c6c7eeffcdbff5b4410520e73ad4.
