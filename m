@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwin becomes unresponsive, upstream bug?
-Date: Fri, 20 Jan 2023 20:06:22 +0000
-Message-ID: <206868.c1398873130@nixpkgs.nixlore.dev>
-In-Reply-To: <206868@nixpkgs.nixlore.dev>
-References: <206868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nativeCheckInputs
+Date: Fri, 20 Jan 2023 20:11:17 +0000
+Message-ID: <206742.c1398878516@nixpkgs.nixlore.dev>
+In-Reply-To: <206742@nixpkgs.nixlore.dev>
+References: <206742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206868#issuecomment-1398873130
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#issuecomment-1398878516
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if I knew that it fixes much more users than it breaks...
-There are reasons why larger upgrades are generally avoided on stable.
+I fixed the comment you pointed out, thank you @panicgh
