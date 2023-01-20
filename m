@@ -1,45 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] applet-window-buttons: backport build fixes for Plasma 5.27
-Date: Fri, 20 Jan 2023 12:44:56 +0000
-Message-ID: <211767.patch.c3f2eb7dba0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] nixos/doc: add release note for Plasma 5.27
+Date: Fri, 20 Jan 2023 12:44:57 +0000
+Message-ID: <211767.patch.da6293b9b534@nixpkgs.nixlore.dev>
 In-Reply-To: <211767@nixpkgs.nixlore.dev>
 References: <211767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767/commits/c3f2eb7dba0ba89c4cd33ae4d8b2d92ea5baa109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767/commits/da6293b9b534518be800eede49cad6765ad6be8f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/applet-window-buttons/default.nix          | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/applet-window-buttons/default.nix b/pkgs/development/libraries/applet-window-buttons/default.nix
-index 61187581e9aa..4f605b8af98b 100644
---- a/pkgs/development/libraries/applet-window-buttons/default.nix
-+++ b/pkgs/development/libraries/applet-window-buttons/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , mkDerivation
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , extra-cmake-modules
- , kcoreaddons
-@@ -20,6 +21,14 @@ mkDerivation rec {
-     hash = "sha256-Qww/22bEmjuq+R3o0UDcS6U+34qjaeSEy+g681/hcfE=";
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 22b1fe885cc3..8af1753bb781 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -10,6 +10,8 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-+  patches = [
-+    # FIXME: cherry-pick Plasma 5.27 build fix, remove for next release
-+    (fetchpatch {
-+      url = "https://github.com/psifidotos/applet-window-buttons/commit/924994e10402921bf22fefc099bca2914989081c.diff";
-+      hash = "sha256-4ErqmkIbkvKwns50LhI8Et1EMyvrXYcNRL1rXCxau2w=";
-+    })
-+  ];
+ - Cinnamon has been updated to 5.6, see [the pull request](https://github.com/NixOS/nixpkgs/pull/201328#issue-1449910204) for what is changed.
+ 
++- KDE Plasma has been updated to v5.27, see [the release notes](https://kde.org/announcements/plasma/5/5.27.0/) for what is changed.
 +
-   nativeBuildInputs = [
-     cmake
-     extra-cmake-modules
+ - `nixos-rebuild` now supports an extra `--specialisation` option that can be used to change specialisation for `switch` and `test` commands.
+ 
+ ## New Services {#sec-release-23.05-new-services}
