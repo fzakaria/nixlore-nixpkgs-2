@@ -1,15 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tangram: 1.3.2 -> 1.4.2
-Date: Fri, 20 Jan 2023 05:14:00 +0000
-Message-ID: <208293.closed.1674191640@nixpkgs.nixlore.dev>
-In-Reply-To: <208293@nixpkgs.nixlore.dev>
-References: <208293@nixpkgs.nixlore.dev>
+Subject: Re: StumpWM is outdated and broken
+Date: Fri, 20 Jan 2023 12:28:59 +0000
+Message-ID: <208198.c1398315052@nixpkgs.nixlore.dev>
+In-Reply-To: <208198@nixpkgs.nixlore.dev>
+References: <208198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208293
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208198#issuecomment-1398315052
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there a way to get StumpWM running on a NixOS 22.11 system? I'm hesitant to use the version from 22.05 since it no longer receives updates. Any suggestions?
