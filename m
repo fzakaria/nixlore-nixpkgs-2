@@ -1,87 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python310Packages.cached-property: fix build for Python 3.11
-Date: Fri, 20 Jan 2023 22:57:46 +0000
-Message-ID: <211839.patch.460e16d24224@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python311Packages.softlayer: update postPatch
+Date: Fri, 20 Jan 2023 22:57:47 +0000
+Message-ID: <211839.patch.fe2df4be99ed@nixpkgs.nixlore.dev>
 In-Reply-To: <211839@nixpkgs.nixlore.dev>
 References: <211839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211839/commits/460e16d242243dbfb843af2b0a1825e559b392b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211839/commits/fe2df4be99ed2ee3c6754662bbbe172215fb37de
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cached-property/default.nix               | 42 +++++++++++++++----
- 1 file changed, 33 insertions(+), 9 deletions(-)
+ .../python-modules/softlayer/default.nix      | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cached-property/default.nix b/pkgs/development/python-modules/cached-property/default.nix
-index 90cfc63b7626..555b1ce006e7 100644
---- a/pkgs/development/python-modules/cached-property/default.nix
-+++ b/pkgs/development/python-modules/cached-property/default.nix
-@@ -1,31 +1,55 @@
- { lib
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
+index abdaf2d59ccf..25bc231b814e 100644
+--- a/pkgs/development/python-modules/softlayer/default.nix
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -1,50 +1,52 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
  , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, fetchpatch
+ , click
+ , fetchFromGitHub
+ , mock
++, prettytable
+ , prompt-toolkit
+ , ptable
+ , pygments
  , pytestCheckHook
- , freezegun
-+, pythonOlder
+ , pythonOlder
+ , requests
++, rich
+ , sphinx
+ , testtools
+ , tkinter
+ , urllib3
+-, prettytable
+-, rich
+ , zeep
  }:
  
  buildPythonPackage rec {
-   pname = "cached-property";
-   version = "1.5.2";
+   pname = "softlayer";
+   version = "6.1.3";
+-  disabled = pythonOlder "3.5";
 +  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "9fa5755838eecbb2d234c3aa390bd80fbd3ac6b6869109bfc1b499f7bd89a130";
-+  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "pydanny";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-DGI8FaEjFd2bDeBDKcA0zDCE+5I6meapVNZgycE1gzs=";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "softlayer-python";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-msNW0PeDbs5iq77FBPKKWH0js/PAQz6xfbM0ycMVg5U=";
++    hash = "sha256-msNW0PeDbs5iq77FBPKKWH0js/PAQz6xfbM0ycMVg5U=";
    };
  
--  nativeCheckInputs = [ pytestCheckHook freezegun ];
-+  patches = [
-+    # Don't use asyncio.coroutine if it's not available, https://github.com/pydanny/cached-property/pull/267
-+    (fetchpatch {
-+      name = "asyncio-coroutine.patch";
-+      url = "https://github.com/pydanny/cached-property/commit/297031687679762849dedeaf24aa3a19116f095b.patch";
-+      hash = "sha256-qolrUdaX7db4hE125Lt9ICmPNYsD/uBmQrdO4q5NG3c=";
-+    })
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    freezegun
-+  ];
+   postPatch = ''
+     substituteInPlace setup.py \
+-        --replace 'rich == 12.3.0' 'rich >= 12.3.0'
++        --replace "rich ==" "rich >="
+   '';
  
-   disabledTests = [
-     # https://github.com/pydanny/cached-property/issues/131
-     "test_threads_ttl_expiry"
+   propagatedBuildInputs = [
+     click
++    prettytable
+     prompt-toolkit
+     ptable
+     pygments
+     requests
+-    urllib3
+-    prettytable
+     rich
++    urllib3
    ];
  
--  meta = {
+   nativeCheckInputs = [
+@@ -64,14 +66,17 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     # Test fails with ConnectionError trying to connect to api.softlayer.com
+-    "tests/transports/soap_tests.py"
++    "tests/transports/soap_tests.py.unstable"
+   ];
+ 
+-  pythonImportsCheck = [ "SoftLayer" ];
 +  pythonImportsCheck = [
-+    "cached_property"
++    "SoftLayer"
 +  ];
-+
-+  meta = with lib; {
-     description = "A decorator for caching properties in classes";
-     homepage = "https://github.com/pydanny/cached-property";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ ericsagnes ];
-+    changelog = "https://github.com/pydanny/cached-property/releases/tag/${version}";
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ ericsagnes ];
+ 
+   meta = with lib; {
+     description = "Python libraries that assist in calling the SoftLayer API";
+     homepage = "https://github.com/softlayer/softlayer-python";
++    changelog = "https://github.com/softlayer/softlayer-python/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ onny ];
    };
- }
