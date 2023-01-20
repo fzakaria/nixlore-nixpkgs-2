@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fps" <fps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.137 -> 2.1.140
-Date: Fri, 20 Jan 2023 12:19:52 +0000
-Message-ID: <206043.c1398306486@nixpkgs.nixlore.dev>
-In-Reply-To: <206043@nixpkgs.nixlore.dev>
-References: <206043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] lilv: fix python bindings by using full path to library
+Date: Fri, 20 Jan 2023 12:39:46 +0000
+Message-ID: <205737.c1398324886@nixpkgs.nixlore.dev>
+In-Reply-To: <205737@nixpkgs.nixlore.dev>
+References: <205737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206043#issuecomment-1398306486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737#issuecomment-1398324886
+X-GitHub-Login: fps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin can you take a look at this?
+Hi, thanks for the review. I might rather try to get that test upstream..
