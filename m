@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.5.17 -> 3.5.18
-Date: Fri, 20 Jan 2023 19:15:39 +0000
-Message-ID: <211806.patch.30e35ce15578@nixpkgs.nixlore.dev>
-In-Reply-To: <211806@nixpkgs.nixlore.dev>
-References: <211806@nixpkgs.nixlore.dev>
+Subject: error: 1 dependencies of derivation '/nix/store/gyaqib3j5k54m2y9fp3afgrszr7qbwfy-vscode-extension-ms-python-python-2022.19.13351014.drv' failed to build
+Date: Fri, 20 Jan 2023 19:16:04 +0000
+Message-ID: <211807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211806/commits/30e35ce15578163f7bac26c2221a66edf8e956e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211807
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `vscode-extensions.ms-python.python`
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 6a8bed0c92bc..5aadf802e430 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,7 +5,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.5.17";
-+  version = "3.5.18";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -13,7 +13,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7r/3rB0TI/sRTi69+tx24dGjETBhX0KS1Arhg8aeoCk=";
-+    hash = "sha256-gMOpKXLUihiNcpHF6045D1ZcYwTgyjaVIFpDRCln5rI=";
-   };
- 
-   postPatch = ''
+### Build log
+https://gist.github.com/f5dafd4ea2a761a8937367095bc9e445
+
+### Additional context
+Unusual overriden dependency fails to build
+
+### Notify maintainers
+@jraygauthier
+@jfchevrette
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.3, NixOS, 23.05 (Stoat), 23.05.20230119.d7705c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(anselmschueler): `""`
+ - nixpkgs: `/nix/store/ci0324339l5i3x7q68vigpfcf1jicsgs-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211807
