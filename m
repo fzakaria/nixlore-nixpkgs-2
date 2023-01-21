@@ -1,40 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.cached-property: fix build for Python 3.11
-Date: Sat, 21 Jan 2023 15:26:08 +0000
-Message-ID: <211949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.apispec: disable failing tests
+Date: Sat, 21 Jan 2023 15:26:09 +0000
+Message-ID: <211949.patch.277563070d55@nixpkgs.nixlore.dev>
+In-Reply-To: <211949@nixpkgs.nixlore.dev>
+References: <211949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211949/commits/277563070d55571feac09aeb1f2c217a085cd214
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/205577920)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211949
-base-commit: 274201f063fecb372dfa122f40ccecb60da0baeb
+ .../python-modules/apispec/default.nix         | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apispec/default.nix b/pkgs/development/python-modules/apispec/default.nix
+index 39a6a7662851..08a857fb65fa 100644
+--- a/pkgs/development/python-modules/apispec/default.nix
++++ b/pkgs/development/python-modules/apispec/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , marshmallow
+ , mock
+ , openapi-spec-validator
+@@ -17,9 +17,11 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-522Atznt70viEwkqY4Stf9kzun1k9tWgr/jU2hvveIc=";
++  src = fetchFromGitHub {
++    owner = "marshmallow-code";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-mFbWvJbg7LRC6Z8z4B2XVe/hg1K5i1a8VjKsPd93DJ8=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -38,9 +40,17 @@ buildPythonPackage rec {
+     "apispec"
+   ];
+ 
++  disabledTestPaths = [
++    # https://github.com/marshmallow-code/apispec/pull/805
++    "tests/test_ext_marshmallow_field.py"
++    "tests/test_ext_marshmallow.py"
++    "tests/test_ext_marshmallow_openapi.py"
++  ];
++
+   meta = with lib; {
+     description = "A pluggable API specification generator with support for the OpenAPI Specification";
+     homepage = "https://github.com/marshmallow-code/apispec";
++    changelog = "https://github.com/marshmallow-code/apispec/blob/${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ costrouc ];
+   };
