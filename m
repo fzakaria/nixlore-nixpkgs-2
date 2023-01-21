@@ -1,23 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deprecate docbook options
-Date: Sat, 21 Jan 2023 21:50:14 +0000
-Message-ID: <210917.c1399339295@nixpkgs.nixlore.dev>
-In-Reply-To: <210917@nixpkgs.nixlore.dev>
-References: <210917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gtk*: look for config files in /etc/
+Date: Sat, 21 Jan 2023 21:58:06 +0000
+Message-ID: <210824.rc1083340223@nixpkgs.nixlore.dev>
+In-Reply-To: <210824.rc1070542956@nixpkgs.nixlore.dev>
+References: <210824@nixpkgs.nixlore.dev> <210824.rc1070542956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210917#issuecomment-1399339295
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#discussion_r1083340223
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not seen an out-of-tree module add chapters to the manual
+> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
+> @@ -67,6 +74,7 @@ stdenv.mkDerivation rec {
+>    '' else null;
+>  
+>    configureFlags = [
+> +    "--sysconfdir=/etc"
 
-To summarize what I've found in sourcegraph for `meta.doc`:
- - [x] nix-darwin, which implements and/or vendors [some docbook-based generation logic](https://sourcegraph.com/github.com/LnL7/nix-darwin/-/blob/doc/manual/default.nix). It can migrate at its own pace.
- - [x] flyingcircus/fc-nixos, which uses branches per NixOS release, so being compatible with two releases in one file is not a concern for them.
-
-> not go through a deprecation period
-
-Sounds good to me
+Right but `installFlags` could be used instead of the patch.
