@@ -1,48 +1,41 @@
-From: "me00001" <me00001@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: paper-note: build failed
-Date: Sat, 21 Jan 2023 20:10:04 +0000
-Message-ID: <211985@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python310Packages.google-cloud-datastore:_disable_t?= =?utf-8?q?est_file_that_requ=E2=80=A6?=
+Date: Sat, 21 Jan 2023 20:10:24 +0000
+Message-ID: <211986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211985
-X-GitHub-Login: me00001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. be in nixos-unstable
-2. upgrade
-3. paper-note build will failed
-### Build log
-https://paste.dismail.de/?c7d3b6c1b6897ee4#Eme9MdchDD3uFhVyGj72tDsVbnuj2QSZ3d6NzmCL68Wo
+…ire credentials
 
-### Additional context
-Add any other context about the problem here.
-```
-Dependency libadwaita-1 found: NO found 1.2.1 but need: '1.2.0'
-Did not find CMake 'cmake'
-Found CMake: NO
-Run-time dependency libadwaita-1 found: NO 
-```
-### Notify maintainers
+###### Description of changes
 
-@j0lol
-me@j0.lol
+###### Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.3, NixOS, 23.05 (Stoat), 23.05pre443927.6dccdc45851`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(root): `"nixos"`
- - channels(suliman): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/211985
+GitHub: https://github.com/NixOS/nixpkgs/pull/211986
+base-commit: ba7c6ef47b14f054a4155aa75cf77742ad5a349b
