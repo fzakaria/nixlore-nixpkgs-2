@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robin Stumm" <serverkorken@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-22.11] ceph: add missing python library
-Date: Sat, 21 Jan 2023 00:04:48 +0000
-Message-ID: <211849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ceph: add missing python library
+Date: Sat, 21 Jan 2023 00:04:49 +0000
+Message-ID: <211849.patch.b3ff26418d38@nixpkgs.nixlore.dev>
+In-Reply-To: <211849@nixpkgs.nixlore.dev>
+References: <211849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211849/commits/b3ff26418d3831d3d8f15a1edbed95565c09aa2a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #210705.
+required by mgr dashboard module
 
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 2ed8ff81c5660a62c1c85846f6edb4af858b4e3e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211849
-base-commit: cdead16a444a3e5de7bc9b0af8e198b11bb01804
+ pkgs/tools/filesystems/ceph/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index be7d0dfb3407..bc3a12b935db 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -115,6 +115,7 @@ let
+   ceph-python-env = python.withPackages (ps: [
+     ps.sphinx
+     ps.flask
++    ps.routes
+     ps.cython
+     ps.setuptools
+     ps.virtualenv
