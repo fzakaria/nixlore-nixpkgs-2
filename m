@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] netbox: 3.3.9 -> 3.4.7, netbox_3_3: init at 3.3.10, RFC42-style options, more tests
-Date: Sat, 21 Jan 2023 15:09:28 +0000
-Message-ID: <206983.c1399268498@nixpkgs.nixlore.dev>
-In-Reply-To: <206983@nixpkgs.nixlore.dev>
-References: <206983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nativeCheckInputs
+Date: Sat, 21 Jan 2023 16:12:21 +0000
+Message-ID: <206742.merged.1674317541@nixpkgs.nixlore.dev>
+In-Reply-To: <206742@nixpkgs.nixlore.dev>
+References: <206742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206983#issuecomment-1399268498
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgraded to 3.4.3, and rebased due to release note conflicts
+Merged into master as 4e9efbd52a507b91e356e2f2a0f3bcc354c38a96.
