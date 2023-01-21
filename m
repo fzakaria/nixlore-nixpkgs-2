@@ -1,15 +1,17 @@
-From: "not-matthias" <not-matthias@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Jetbrains plugins
-Date: Tue, 17 Jan 2023 19:54:04 +0000
-Message-ID: <191341.c1385968658@nixpkgs.nixlore.dev>
-In-Reply-To: <191341@nixpkgs.nixlore.dev>
-References: <191341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions: move underscore-prefixed extension identifiers to quoted ones
+Date: Sat, 21 Jan 2023 01:37:00 +0000
+Message-ID: <191229.c1399136682@nixpkgs.nixlore.dev>
+In-Reply-To: <191229@nixpkgs.nixlore.dev>
+References: <191229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191341#issuecomment-1385968658
-X-GitHub-Login: not-matthias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191229#issuecomment-1399136682
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 on this. I'd love to not have to use a 3rd party flake to be able to use Github Copilot.
+What's the purpose of this change?
+
+I think the underscore prefix is to enable us to refer to the attribute without having to quote it, and to make the tab-completion of `nix repl` work.
