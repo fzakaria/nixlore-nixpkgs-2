@@ -1,40 +1,40 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] fanwood: init at 2011-05-11
-Date: Sat, 21 Jan 2023 14:16:32 +0000
-Message-ID: <211936.patch.f177ccbdf3bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] goudy-bookletter-1911: init at 2011-05-11
+Date: Sat, 21 Jan 2023 14:16:33 +0000
+Message-ID: <211936.patch.35fb11a99aa8@nixpkgs.nixlore.dev>
 In-Reply-To: <211936@nixpkgs.nixlore.dev>
 References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/f177ccbdf3bf4d17eb16728d9a215ed635d6fe27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/35fb11a99aa82e83d933c25316cbaadfb89a5128
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/fanwood/default.nix | 32 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/fonts/fanwood/default.nix
+ .../fonts/goudy-bookletter-1911/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/data/fonts/goudy-bookletter-1911/default.nix
 
-diff --git a/pkgs/data/fonts/fanwood/default.nix b/pkgs/data/fonts/fanwood/default.nix
+diff --git a/pkgs/data/fonts/goudy-bookletter-1911/default.nix b/pkgs/data/fonts/goudy-bookletter-1911/default.nix
 new file mode 100644
-index 000000000000..ef8be0a6522a
+index 000000000000..3fd0352b5557
 --- /dev/null
-+++ b/pkgs/data/fonts/fanwood/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/data/fonts/goudy-bookletter-1911/default.nix
+@@ -0,0 +1,28 @@
 +{ lib, fetchFromGitHub, stdenvNoCC }:
 +
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "fanwood";
++  pname = "goudy-bookletter-1911";
 +  version = "2011-05-11";
 +
 +  src = fetchFromGitHub {
 +    owner = "theleagueof";
 +    repo = self.pname;
-+    rev = "cbaaed9704e7d37d3dcdbdf0b472e9efd0e39432";
-+    hash = "sha256-OroFhhb4RxPHkx+/8PtFnxs1GQVXMPiYTd+2vnRbIjg=";
++    rev = "85ff5b834b4f63feb36fd2053949c19660580e48";
++    hash = "sha256-11axs1+SRQj+1lYTq2LYf1I65WrrvB/UnAgZkHPP1N8=";
 +  };
 +
 +  installPhase = ''
@@ -46,26 +46,22 @@ index 000000000000..ef8be0a6522a
 +  '';
 +
 +  meta = {
-+    description = "A serif based on the work of a famous Czech-American type designer of yesteryear";
-+    longDescription = ''
-+      Based on work of a famous Czech-American type designer of yesteryear. The
-+      package includes roman and italic.
-+    '';
-+    homepage = "https://www.theleagueofmoveabletype.com/fanwood";
++    description = "A public domain font based on Frederic Goudy’s Kennerley Oldstyle";
++    homepage = "https://www.theleagueofmoveabletype.com/goudy-bookletter-1911";
 +    license = lib.licenses.ofl;
 +    maintainers = with lib.maintainers; [ minijackson ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4e5242fdae8..9025f721737c 100644
+index 9025f721737c..c8b330e242a4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27079,6 +27079,8 @@ with pkgs;
+@@ -27133,6 +27133,8 @@ with pkgs;
  
-   fantasque-sans-mono = callPackage ../data/fonts/fantasque-sans-mono {};
+   go-font = callPackage ../data/fonts/go-font { };
  
-+  fanwood = callPackage ../data/fonts/fanwood { };
++  goudy-bookletter-1911 = callPackage ../data/fonts/goudy-bookletter-1911 { };
 +
-   fira = callPackage ../data/fonts/fira { };
+   graphite-gtk-theme = callPackage ../data/themes/graphite-gtk-theme { };
  
-   fira-code = callPackage ../data/fonts/fira-code { };
+   graphite-kde-theme = callPackage ../data/themes/graphite-kde-theme { };
