@@ -1,106 +1,75 @@
 From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3.pkgs.sphinx-hoverxref: init at 1.3.0
-Date: Sat, 21 Jan 2023 12:32:55 +0000
-Message-ID: <211923.patch.ebf252618c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3.pkgs.sphinx-jquery: init at 3.0.0
+Date: Sat, 21 Jan 2023 12:32:56 +0000
+Message-ID: <211923.patch.fd7beb4b39e2@nixpkgs.nixlore.dev>
 In-Reply-To: <211923@nixpkgs.nixlore.dev>
 References: <211923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/ebf252618c531b082e5ec035db3e6f1a50bdad01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/fd7beb4b39e271131ba82c24b7ad6c72571e2b92
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-hoverxref/default.nix              | 67 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-hoverxref/default.nix
+ .../python-modules/sphinx-jquery/default.nix  | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-jquery/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-hoverxref/default.nix b/pkgs/development/python-modules/sphinx-hoverxref/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-jquery/default.nix b/pkgs/development/python-modules/sphinx-jquery/default.nix
 new file mode 100644
-index 000000000000..c606297e1afc
+index 000000000000..6bbf8687f5a1
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-hoverxref/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/sphinx-jquery/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, flit-core
 +, pythonImportsCheckHook
-+# documentation build dependencies
-+, sphinxHook
-+, sphinx-notfound-page
-+, sphinx-prompt
-+, sphinx-rtd-theme
-+, sphinx-tabs
-+, sphinx-version-warning
-+, sphinxcontrib-autoapi
-+, sphinxcontrib-bibtex
-+, sphinxemoji
-+# runtime dependencies
 +, sphinx
-+, sphinx-jquery
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-hoverxref";
-+  version = "1.3.0";
++  pname = "sphinx-jquery";
++  version = "3.0.0";
 +  format = "flit";
-+  outputs = [ "out" "doc" ];
 +
 +  src = fetchFromGitHub {
-+    owner = "readthedocs";
-+    repo = "sphinx-hoverxref";
-+    rev = version;
-+    hash = "sha256-DJ+mHu9IeEYEyf/SD+nDNtWpTf6z7tQzG0ogaECDpkU=";
++    owner = "sphinx-contrib";
++    repo = "jquery";
++    rev = "v${version}";
++    hash = "sha256-argG+jMUqLiWo4lKWAmHmUxotHl+ddJuJZ/zcUl9u5Q=";
 +  };
 +
 +  nativeBuildInputs = [
-+    flit-core
 +    pythonImportsCheckHook
-+
-+    sphinxHook
-+    sphinx-notfound-page
-+    sphinx-prompt
-+    sphinx-rtd-theme
-+    sphinx-tabs
-+    sphinx-version-warning
-+    sphinxcontrib-autoapi
-+    sphinxcontrib-bibtex
-+    sphinxemoji
++    flit-core
 +  ];
 +
-+  propagatedBuildInputs = [ sphinx sphinx-jquery ];
++  propagatedBuildInputs = [ sphinx ];
 +
-+  pythonImportsCheck = [ "hoverxref" ];
++  pythonImportsCheck = [ "sphinxcontrib.jquery" ];
 +
 +  meta = with lib; {
-+    description = "A sphinx extension for creating tooltips on the cross references of the documentation";
-+    longDescription = ''
-+      sphinx-hoverxref is a Sphinx extension to show a floating window
-+      (tooltips or modal dialogues) on the cross references of the
-+      documentation embedding the content of the linked section on them.
-+
-+      With sphinx-hoverxref, you don’t need to click a link to see what’s
-+      in there.
-+    '';
-+    homepage = "https://github.com/readthedocs/sphinx-hoverxref";
-+    license = licenses.mit;
++    description = "A sphinx extension that ensures that jQuery is installed for use in Sphinx themes or extensions";
++    homepage = "https://github.com/sphinx-contrib/jquery";
++    license = licenses.bsd0;
 +    maintainers = with maintainers; [ kaction ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43e505eb91e4..8ead4192c672 100644
+index 8ead4192c672..b4beffa2fbcc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10730,6 +10730,8 @@ self: super: with self; {
+@@ -10808,6 +10808,8 @@ self: super: with self; {
  
-   sphinx-fortran = callPackage ../development/python-modules/sphinx-fortran { };
+   sphinx-argparse = callPackage ../development/python-modules/sphinx-argparse { };
  
-+  sphinx-hoverxref = callPackage ../development/python-modules/sphinx-hoverxref { };
++  sphinx-jquery = callPackage ../development/python-modules/sphinx-jquery { };
 +
-   sphinx-jupyterbook-latex = callPackage ../development/python-modules/sphinx-jupyterbook-latex { };
+   sphinx-autobuild = callPackage ../development/python-modules/sphinx-autobuild { };
  
-   sphinx-multitoc-numbering = callPackage ../development/python-modules/sphinx-multitoc-numbering { };
+   sphinx-autodoc-typehints = callPackage ../development/python-modules/sphinx-autodoc-typehints { };
