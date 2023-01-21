@@ -1,50 +1,84 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] League of Moveable Type fonts: update
-Date: Sat, 21 Jan 2023 14:16:27 +0000
-Message-ID: <211936@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] raleway: fetch from up-to-date repo
+Date: Sat, 21 Jan 2023 14:16:28 +0000
+Message-ID: <211936.patch.6d94034d5358@nixpkgs.nixlore.dev>
+In-Reply-To: <211936@nixpkgs.nixlore.dev>
+References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/6d94034d535833bb4025e4fd4f93ac015b6bd5b5
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Related: #204925
-
-For fonts that already were a separate package, migrate them to `stdenvNoCC` (orbitron, raleway). Add the rest as separate package.
-
-Currently, fonts are unavailable from their website, I think they moved them to GitHub, which means today those fonts cannot be rebuilt without `tarballs.nixos.org`.
-
-The league-of-moveable-type collection was change to be a `symlinkJoin`.
-
-Pinging @bergey and @Profpatsch as maintainers of the collection package: I didn't know if you wanted to be maintainer of each individual package so I took the conservative approach.
-
-@Profpatsch I also migrated the Raleway font from the `impallari` repo to the `theleagueof` one, since it is the most recent one. I think they just added a variable font.
-
-Pinging @leenaars as maintainer of Orbitron, I changed the date and the date format for coherence, if that's okay with you.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - They show up under `gnome-font-viewer`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211936
-base-commit: 3c6cb991d1375c899d7ac7cedd8eb6b3aadf0896
+ pkgs/data/fonts/raleway/default.nix | 38 +++++++++++++----------------
+ 1 file changed, 17 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/data/fonts/raleway/default.nix b/pkgs/data/fonts/raleway/default.nix
+index 935fde722ed9..c1d766f7d36b 100644
+--- a/pkgs/data/fonts/raleway/default.nix
++++ b/pkgs/data/fonts/raleway/default.nix
+@@ -1,44 +1,40 @@
+-{ lib, stdenvNoCC, fetchFromGitHub }:
++{ lib, fetchzip, stdenvNoCC }:
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (self: {
+   pname = "raleway";
+-  version = "2016-08-30";
++  version = "4.101";
+ 
+-  src = fetchFromGitHub {
+-    owner = "impallari";
+-    repo = "Raleway";
+-    rev = "fa27f47b087fc093c6ae11cfdeb3999ac602929a";
+-    hash = "sha256-mcIpE+iqG6M43I5TT95oV+5kNgphunmyxC+Jaj0JysQ=";
++  src = fetchzip {
++    url = "https://github.com/theleagueof/raleway/releases/download/${self.version}/Raleway-${self.version}.tar.xz";
++    hash = "sha256-itNHIMoRjiaqYAJoDNetkCquv47VAfel8MAzwsd//Ww=";
+   };
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    find . -name "*-Original.otf" -exec install -Dt $out/share/fonts/opentype {} \;
++    install -D -m444 -t $out/share/fonts/truetype $src/static/TTF/*.ttf
++    install -D -m444 -t $out/share/fonts/opentype $src/static/OTF/*.otf
+ 
+     runHook postInstall
+   '';
+ 
+   meta = {
+     description = "Raleway is an elegant sans-serif typeface family";
+-
+     longDescription = ''
+       Initially designed by Matt McInerney as a single thin weight, it was
+       expanded into a 9 weight family by Pablo Impallari and Rodrigo Fuenzalida
+-      in 2012 and iKerned by Igino Marini. In 2013 the Italics where added.
++      in 2012 and iKerned by Igino Marini. In 2013 the Italics where added, and
++      most recently — a variable version.
+ 
+-      It is a display face and the download features both old style and lining
+-      numerals, standard and discretionary ligatures, a pretty complete set of
+-      diacritics, as well as a stylistic alternate inspired by more geometric
+-      sans-serif typefaces than its neo-grotesque inspired default character
+-      set.
++      It features both old style and lining numerals, standard and
++      discretionary ligatures, a pretty complete set of diacritics, as well as
++      a stylistic alternate inspired by more geometric sans-serif typefaces
++      than its neo-grotesque inspired default character set.
+ 
+       It also has a sister display family, Raleway Dots.
+     '';
+-
+-    homepage = "https://github.com/impallari/Raleway";
++    homepage = "https://www.theleagueofmoveabletype.com/raleway";
+     license = lib.licenses.ofl;
+-
+-    maintainers = with lib.maintainers; [ Profpatsch ];
++    maintainers = with lib.maintainers; [ minijackson Profpatsch ];
+   };
+-}
++})
