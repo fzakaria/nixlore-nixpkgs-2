@@ -1,60 +1,98 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.kitchen: update meta
-Date: Sat, 21 Jan 2023 15:46:34 +0000
-Message-ID: <211952.patch.b6b24d278717@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.xml2rfc: add missing input
+Date: Sat, 21 Jan 2023 15:46:35 +0000
+Message-ID: <211952.patch.2acca392a201@nixpkgs.nixlore.dev>
 In-Reply-To: <211952@nixpkgs.nixlore.dev>
 References: <211952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211952/commits/b6b24d2787176e653e120882a35e32d6136c2449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211952/commits/2acca392a20123d0e89226b77d9d44bd0d9cdf09
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
 ---
- .../python-modules/kitchen/default.nix        | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../python-modules/xml2rfc/default.nix        | 50 +++++++++----------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kitchen/default.nix b/pkgs/development/python-modules/kitchen/default.nix
-index 0b6f41d2c199..e60650594855 100644
---- a/pkgs/development/python-modules/kitchen/default.nix
-+++ b/pkgs/development/python-modules/kitchen/default.nix
-@@ -1,16 +1,33 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index 9406183651b1..8eba965ec7d1 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -1,27 +1,27 @@
+ { lib
++, appdirs
+ , buildPythonPackage
++, configargparse
++, decorator
++, dict2xml
+ , fetchFromGitHub
+-, pythonOlder
+-, intervaltree
+-, pyflakes
+-, requests
+-, lxml
+ , google-i18n-address
+-, pycountry
+ , html5lib
+-, six
+-, kitchen
+-, pypdf2
+-, dict2xml
+-, weasyprint
+-, pyyaml
++, intervaltree
+ , jinja2
+-, configargparse
+-, appdirs
+-, decorator
++, lxml
++, markupsafe
+ , pycairo
++, pycountry
++, pyflakes
++, pypdf2
+ , pytestCheckHook
+ , python-fontconfig
 +, pythonOlder
-+}:
-+
++, pyyaml
++, requests
++, six
++, wcwidth
+ }:
+ 
  buildPythonPackage rec {
-   pname = "kitchen";
-   version = "1.2.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+@@ -47,22 +47,22 @@ buildPythonPackage rec {
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0g5hq2icnng9vy4www5hnr3r5srisfwp0wxw1sv5c5dxy61gak5q";
-+    hash = "sha256-uEz1gvG9FVa2DrxzcLnTMeuSR7awcM6J3+lZy6LAsDw=";
-   };
+   propagatedBuildInputs = [
++    appdirs
++    configargparse
++    dict2xml
++    google-i18n-address
++    html5lib
+     intervaltree
+     jinja2
++    lxml
++    markupsafe
++    pycountry
+     pyflakes
++    pypdf2
+     pyyaml
+     requests
+-    lxml
+-    google-i18n-address
+-    pycountry
+-    html5lib
+     six
+-    kitchen
+-    pypdf2
+-    dict2xml
+-    weasyprint
+-    configargparse
+-    appdirs
++    wcwidth
+   ];
  
-+  # Waiting for upstream's clean-up
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "kitchen"
-+  ];
-+
-   meta = with lib; {
-     description = "Kitchen contains a cornucopia of useful code";
--    license = licenses.lgpl2;
-+    homepage = "https://github.com/fedora-infra/kitchen";
-+    changelog = "https://github.com/fedora-infra/kitchen/blob/${version}/NEWS.rst";
-+    license = licenses.lgpl2Only;
-     maintainers = with maintainers; [ ];
-   };
- }
+   checkInputs = [
