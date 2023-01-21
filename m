@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add service to propagate status of activationScripts
-Date: Sat, 21 Jan 2023 06:45:05 +0000
-Message-ID: <208942.c1399193485@nixpkgs.nixlore.dev>
-In-Reply-To: <208942@nixpkgs.nixlore.dev>
-References: <208942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] samba: fix broken sssd because of bundled samba dependencies
+Date: Sat, 21 Jan 2023 10:08:01 +0000
+Message-ID: <208795.r1264610101@nixpkgs.nixlore.dev>
+In-Reply-To: <208795@nixpkgs.nixlore.dev>
+References: <208795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208942#issuecomment-1399193485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795#pullrequestreview-1264610101
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1735
+A full nixpkgs-review is too big for me to build, so I ran a few nixos tests manually. LGTM.
+
+Reviewed-by: illustris <illustris@users.noreply.github.com>
