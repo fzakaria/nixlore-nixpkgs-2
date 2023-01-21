@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.16.17 -> 0.17.3
-Date: Sat, 21 Jan 2023 20:36:17 +0000
-Message-ID: <211330.merged.1674333377@nixpkgs.nixlore.dev>
-In-Reply-To: <211330@nixpkgs.nixlore.dev>
-References: <211330@nixpkgs.nixlore.dev>
+Subject: Re: vagrant fails to build on NixOS x86_64
+Date: Sat, 21 Jan 2023 20:48:56 +0000
+Message-ID: <211153.c1399329856@nixpkgs.nixlore.dev>
+In-Reply-To: <211153@nixpkgs.nixlore.dev>
+References: <211153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211330
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211153#issuecomment-1399329856
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 194c5e39835987755b0d59c260c8774ace60dd9d.
+That's this kernel bug, I suspect: https://utcc.utoronto.ca/~cks/space/blog/linux/KernelBindBugIn6016
