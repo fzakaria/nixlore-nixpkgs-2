@@ -1,21 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycaption: 2.1.0 -> 2.1.1
-Date: Sat, 21 Jan 2023 18:25:06 +0000
-Message-ID: <211876.r1264650505@nixpkgs.nixlore.dev>
-In-Reply-To: <211876@nixpkgs.nixlore.dev>
-References: <211876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ticker: 4.5.4 -> 4.5.5
+Date: Sat, 21 Jan 2023 18:25:48 +0000
+Message-ID: <211945.r1264650571@nixpkgs.nixlore.dev>
+In-Reply-To: <211945@nixpkgs.nixlore.dev>
+References: <211945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211876#pullrequestreview-1264650505
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211945#pullrequestreview-1264650571
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-```
-passthru.optional-dependencies = {
-  transcript = [ nltk ];
-};
-```
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
