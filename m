@@ -1,15 +1,15 @@
 From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/uptime-kuma: add ping in path
-Date: Sat, 21 Jan 2023 21:56:20 +0000
-Message-ID: <212001.c1399340162@nixpkgs.nixlore.dev>
-In-Reply-To: <212001@nixpkgs.nixlore.dev>
-References: <212001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uptime-kuma: 1.19.2 -> 1.19.6
+Date: Sat, 21 Jan 2023 21:57:58 +0000
+Message-ID: <211994.c1399340374@nixpkgs.nixlore.dev>
+In-Reply-To: <211994@nixpkgs.nixlore.dev>
+References: <211994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212001#issuecomment-1399340162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211994#issuecomment-1399340374
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested uptime-kuma 1.19.6 with this module update and can confirm it works.
+Depends on #212001 because uptime-kuma changed the way the ping monitor is working: the ping executable now has to be available in path.
