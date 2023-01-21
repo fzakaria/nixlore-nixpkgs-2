@@ -1,40 +1,57 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop-beta: 6.2.0-beta.2 -> 6.3.0-beta.1
-Date: Sat, 21 Jan 2023 08:14:43 +0000
-Message-ID: <211889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop-beta: 6.2.0-beta.2 -> 6.3.0-beta.1
+Date: Sat, 21 Jan 2023 08:14:44 +0000
+Message-ID: <211889.patch.39ad68ad9973@nixpkgs.nixlore.dev>
+In-Reply-To: <211889@nixpkgs.nixlore.dev>
+References: <211889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211889/commits/39ad68ad9973bd4f77dca15917773e621c9ceb30
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-It appears that signal forked ringrtc within this release, so until they merge their changes upstream, or the stable release follows suit, we have another delta we need to inject and track.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It appears that signal forked ringrtc within this release, so until they
+merge their changes upstream, or the stable release follows suit, we
+have another delta we need to inject and track.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211889
-base-commit: f7b5b0668e2767f6b1937467b5bd25ae42626c3e
+ .../networking/instant-messengers/signal-desktop/default.nix | 5 +++--
+ .../networking/instant-messengers/signal-desktop/generic.nix | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 307a11055ee4..78ac00d6080c 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -6,7 +6,8 @@
+   };
+   signal-desktop-beta = {
+     dir = "Signal Beta";
+-    version = "6.2.0-beta.2";
+-    hash = "sha256-NVwX2xG8QGVjENy6fSA13WQyTlYuF5frcS3asDDg4Ik=";
++    ringrtcPrefix = "@signalapp/";
++    version = "6.3.0-beta.1";
++    hash = "sha256-cYJWhnyiWULnIZvI2/k1koLCd2zrL4CVMohcnSZa/TY=";
+   };
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index ee1d6b8aed1f..c3779fc9f479 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -1,5 +1,6 @@
+ { pname
+ , dir
++, ringrtcPrefix ? ""
+ , version
+ , hash
+ , stdenv
+@@ -160,7 +161,7 @@ stdenv.mkDerivation rec {
+       --replace "/opt/${dir}/${pname}" $out/bin/${pname}
+ 
+     autoPatchelf --no-recurse -- "$out/lib/${dir}/"
+-    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node"
++    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so "$out/lib/${dir}/resources/app.asar.unpacked/node_modules/${ringrtcPrefix}ringrtc/build/linux/libringrtc-x64.node"
+   '';
+ 
+   # Tests if the application launches and waits for "Link your phone to Signal Desktop":
