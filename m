@@ -1,89 +1,92 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python310Packages.nox: init at 2022.11.21
-Date: Sat, 21 Jan 2023 10:32:51 +0000
-Message-ID: <211901.patch.fcbf5bf653cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python310Packages.lsprotocol: adjust meta
+Date: Sat, 21 Jan 2023 10:32:52 +0000
+Message-ID: <211901.patch.b74f3813409e@nixpkgs.nixlore.dev>
 In-Reply-To: <211901@nixpkgs.nixlore.dev>
 References: <211901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211901/commits/fcbf5bf653cbce4ed35c492c12be8c4f354fec53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211901/commits/b74f3813409eeb8ddb3fe1081397d9f69d78001f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- .../python-modules/nox/default.nix            | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/nox/default.nix
+ .../python-modules/lsprotocol/default.nix     | 27 +++++++++++--------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
-new file mode 100644
-index 000000000000..f12f2f1b5c57
---- /dev/null
-+++ b/pkgs/development/python-modules/nox/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, flit-core
-+, argcomplete
-+, colorlog
-+, packaging
-+, virtualenv
-+, pytestCheckHook
-+, pytest-cov
-+, jinja2
-+, tox
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nox";
-+  version = "2022.11.21";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "wntrblm";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-N70yBZyrtdQvgaJzkskG3goHit8eH0di9jHycuAwzfU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pytestCheckHook
-+    pytest-cov
-+  ];
-+
-+  propagatedBuildInputs = [
-+    argcomplete
-+    colorlog
-+    packaging
-+    virtualenv
-+  ];
-+
-+  checkInputs = [
-+    jinja2
-+    tox
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://nox.thea.codes/";
-+    description = "Flexible test automation for Python";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ doronbehar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33f22478cbe0..8ce5080662a8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6162,6 +6162,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/lsprotocol/default.nix b/pkgs/development/python-modules/lsprotocol/default.nix
+index 4cd00f771d8e..3b97c36a1804 100644
+--- a/pkgs/development/python-modules/lsprotocol/default.nix
++++ b/pkgs/development/python-modules/lsprotocol/default.nix
+@@ -1,13 +1,14 @@
+ { lib
++, attrs
+ , buildPythonPackage
++, cattrs
+ , fetchFromGitHub
+ , flit-core
+-, cattrs
+-, attrs
++, jsonschema
+ , nox
+-, pytest
+ , pyhamcrest
+-, jsonschema
++, pytest
++, pythonOlder
+ }:
  
-   nomadnet = callPackage ../development/python-modules/nomadnet { };
+ buildPythonPackage rec {
+@@ -15,10 +16,12 @@ buildPythonPackage rec {
+   version = "2022.0.0a9";
+   format = "pyproject";
  
-+  nox = callPackage ../development/python-modules/nox { };
++  disabled = pythonOlder "3.7";
 +
-   nanomsg-python = callPackage ../development/python-modules/nanomsg-python {
-     inherit (pkgs) nanomsg;
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-6XecPKuBhwtkmZrGozzO+VEryI5wwy9hlvWE1oV6ajk=";
    };
+ 
+@@ -28,14 +31,14 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    cattrs
+     attrs
++    cattrs
+   ];
+ 
+   checkInputs = [
+-    pytest
+-    pyhamcrest
+     jsonschema
++    pyhamcrest
++    pytest
+   ];
+ 
+   checkPhase = ''
+@@ -47,12 +50,14 @@ buildPythonPackage rec {
+     runHook postCheck
+   '';
+ 
+-  pythonImportsCheck = [ "lsprotocol" ];
++  pythonImportsCheck = [
++    "lsprotocol"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/microsoft/lsprotocol";
+-    description = "Python implementation of the Language Server Protocol.";
++    description = "Python implementation of the Language Server Protocol";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ doronbehar ];
++    maintainers = with maintainers; [ doronbehar fab ];
+   };
+ }
