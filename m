@@ -1,15 +1,15 @@
-From: "crystalcommunication" <crystalcommunication@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: init at 1.18.0-rc1-1
-Date: Sat, 21 Jan 2023 00:11:15 +0000
-Message-ID: <207796.c1399091988@nixpkgs.nixlore.dev>
-In-Reply-To: <207796@nixpkgs.nixlore.dev>
-References: <207796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotatogram-desktop/tg_owt: supply right openssl version
+Date: Sat, 21 Jan 2023 04:50:35 +0000
+Message-ID: <207606.merged.1674276635@nixpkgs.nixlore.dev>
+In-Reply-To: <207606@nixpkgs.nixlore.dev>
+References: <207606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207796#issuecomment-1399091988
-X-GitHub-Login: crystalcommunication
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207606
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello. Forgejo has received multiple stable releases since the package was added to the repo. Please update the package.
+Merged into master as cf6795e458c2935be657916528d6f74593455c19.
