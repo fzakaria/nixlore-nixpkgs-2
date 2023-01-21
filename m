@@ -1,31 +1,36 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTests.pantheon: remove a TODO
-Date: Sat, 21 Jan 2023 15:52:16 +0000
-Message-ID: <211953.patch.5461c2c4b7e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.pantheon: ensure switchboard starts
+Date: Sat, 21 Jan 2023 15:52:17 +0000
+Message-ID: <211953.patch.009cdb01c71c@nixpkgs.nixlore.dev>
 In-Reply-To: <211953@nixpkgs.nixlore.dev>
 References: <211953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211953/commits/5461c2c4b7e753af7ac2e2b202ecfb105852f244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211953/commits/009cdb01c71c5ffefcf9d831f1dec7e0cb0a6627
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pantheon is moving away from Bamf.
+I noticed this is something that can be easily broken during libsoup3 migration.
 ---
- nixos/tests/pantheon.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/tests/pantheon.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/nixos/tests/pantheon.nix b/nixos/tests/pantheon.nix
-index 52f85f5c07da..7594c239e9b3 100644
+index 7594c239e9b3..d24d9a92c0a6 100644
 --- a/nixos/tests/pantheon.nix
 +++ b/nixos/tests/pantheon.nix
-@@ -40,7 +40,6 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
-     with subtest("Check that logging in has given the user ownership of devices"):
-         machine.succeed("getfacl -p /dev/snd/timer | grep -q ${user.name}")
+@@ -48,6 +48,12 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+         machine.wait_until_succeeds("pgrep plank")
+         machine.wait_for_window("plank")
  
--    # TODO: DBus API could eliminate this? Pantheon uses Bamf.
-     with subtest("Check if pantheon session components actually start"):
-         machine.wait_until_succeeds("pgrep gala")
-         machine.wait_for_window("gala")
++    with subtest("Open system settings"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0 io.elementary.switchboard >&2 &'")
++        # Wait for all plugins to be loaded before we check if the window is still there.
++        machine.sleep(5)
++        machine.wait_for_window("io.elementary.switchboard")
++
+     with subtest("Open elementary terminal"):
+         machine.execute("su - ${user.name} -c 'DISPLAY=:0 io.elementary.terminal >&2 &'")
+         machine.wait_for_window("io.elementary.terminal")
