@@ -1,25 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2023-01-21
-Date: Sat, 21 Jan 2023 12:31:41 +0000
-Message-ID: <211923@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #209752 from trofi/mpfr-update
+Date: Sat, 21 Jan 2023 12:31:42 +0000
+Message-ID: <211923.patch.d45443822948@nixpkgs.nixlore.dev>
+In-Reply-To: <211923@nixpkgs.nixlore.dev>
+References: <211923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/d45443822948bf35d20f085c2daccd87f2fca503
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/209180
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/211923
-base-commit: 70d8e51d872b179865cd50359d970af33ce37ddf
+[nixlore: commit d45443822948bf35d20f085c2daccd87f2fca503 is a merge and has no patch of its own.]
