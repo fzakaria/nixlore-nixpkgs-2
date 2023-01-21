@@ -1,87 +1,71 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] league-spartan: init at 2.220
-Date: Sat, 21 Jan 2023 14:16:38 +0000
-Message-ID: <211936.patch.fc032281f3af@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] linden-hill: init at 2011-05-25
+Date: Sat, 21 Jan 2023 14:16:39 +0000
+Message-ID: <211936.patch.0639959365d4@nixpkgs.nixlore.dev>
 In-Reply-To: <211936@nixpkgs.nixlore.dev>
 References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/fc032281f3afc532385c3c29416080dec9eec0c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/0639959365d446427cba9e7595c9d8552cb88097
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/league-spartan/default.nix | 40 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  6 ++--
- 2 files changed, 44 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/data/fonts/league-spartan/default.nix
+ pkgs/data/fonts/linden-hill/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/data/fonts/linden-hill/default.nix
 
-diff --git a/pkgs/data/fonts/league-spartan/default.nix b/pkgs/data/fonts/league-spartan/default.nix
+diff --git a/pkgs/data/fonts/linden-hill/default.nix b/pkgs/data/fonts/linden-hill/default.nix
 new file mode 100644
-index 000000000000..599aeca8ca65
+index 000000000000..f48313fd4ac9
 --- /dev/null
-+++ b/pkgs/data/fonts/league-spartan/default.nix
-@@ -0,0 +1,40 @@
-+{ lib, fetchzip, stdenvNoCC }:
++++ b/pkgs/data/fonts/linden-hill/default.nix
+@@ -0,0 +1,32 @@
++{ lib, fetchFromGitHub, stdenvNoCC }:
 +
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "league-spartan";
-+  version = "2.220";
++  pname = "linden-hill";
++  version = "2011-05-25";
 +
-+  src = fetchzip {
-+    url = "https://github.com/theleagueof/league-spartan/releases/download/${self.version}/LeagueSpartan-${self.version}.tar.xz";
-+    hash = "sha256-dkvWRYli8vk+E0DkZ2NWCJKfSfdo4jEcGo0puQpFVVc=";
++  src = fetchFromGitHub {
++    owner = "theleagueof";
++    repo = self.pname;
++    rev = "a3f7ae6c4cac1b7e5ce5269e1fcc6a2fbb9e31ee";
++    hash = "sha256-EjXcLjzVQeOJgLxGua8t0oMc+APOsONGGpG6VJVCgFw=";
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -D -m444 -t $out/share/fonts/truetype $src/static/TTF/*.ttf
-+    install -D -m444 -t $out/share/fonts/opentype $src/static/OTF/*.otf
++    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "A fantastic new revival of ATF's classic Spartan, a geometric sans-serif that has no problem kicking its enemies in the chest.";
++    description = "A digital version of Frederic Goudy’s Deepdene";
 +    longDescription = ''
-+      A new classic, this is a bold, modern, geometric sans-serif that has no
-+      problem kicking its enemies in the chest.
-+
-+      Taking a strong influence from ATF's classic Spartan family, we're
-+      starting our own family out with a single strong weight. We've put a few
-+      unique touches into a beautiful, historical typeface, and made sure to
-+      include an extensive characterset – currently totaling over 300 glyphs.
-+
-+      Over time, the open-source license will allow us expand League Spartan
-+      into a full family, with multiple weights and styles, and we're starting
-+      by releasing our first Bold style for this exciting, modern classic now.
++      Linden Hill is a digital version of Frederic Goudy’s Deepdene. The
++      package includes roman and italic.
 +    '';
-+    homepage = "https://www.theleagueofmoveabletype.com/league-spartan";
++    homepage = "https://www.theleagueofmoveabletype.com/linden-hill";
 +    license = lib.licenses.ofl;
 +    maintainers = with lib.maintainers; [ minijackson ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 534f13663714..23f1ba89f508 100644
+index 23f1ba89f508..504a779797ce 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27276,12 +27276,14 @@ with pkgs;
+@@ -27318,6 +27318,8 @@ with pkgs;
  
-   lato = callPackage ../data/fonts/lato {};
+   lightly-qt = libsForQt5.callPackage ../data/themes/lightly-qt { };
  
--  league-of-moveable-type = callPackage ../data/fonts/league-of-moveable-type {};
--
-   league-gothic = callPackage ../data/fonts/league-gothic { };
- 
-+  league-of-moveable-type = callPackage ../data/fonts/league-of-moveable-type {};
++  linden-hill = callPackage ../data/fonts/linden-hill { };
 +
-   league-script-number-one = callPackage ../data/fonts/league-script-number-one { };
+   line-awesome = callPackage ../data/fonts/line-awesome { };
  
-+  league-spartan = callPackage ../data/fonts/league-spartan { };
-+
-   ledger-udev-rules = callPackage ../os-specific/linux/ledger-udev-rules {};
- 
-   inherit (callPackages ../data/fonts/liberation-fonts { })
+   linja-pi-pu-lukin = callPackage ../data/fonts/linja-pi-pu-lukin {};
