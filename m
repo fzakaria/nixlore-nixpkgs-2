@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raft-canonical: 0.11.2 -> 0.16.0
-Date: Sat, 21 Jan 2023 17:39:38 +0000
-Message-ID: <210798.c1399296373@nixpkgs.nixlore.dev>
-In-Reply-To: <210798@nixpkgs.nixlore.dev>
-References: <210798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: 3.24 -> 3.25
+Date: Sat, 21 Jan 2023 17:48:25 +0000
+Message-ID: <211051.c1399298157@nixpkgs.nixlore.dev>
+In-Reply-To: <211051@nixpkgs.nixlore.dev>
+References: <211051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210798#issuecomment-1399296373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211051#issuecomment-1399298157
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One test fails:
-
-```
-UvFsCheckDir/doesNotExist                                   [ ERROR ]
-Error: Test marked TODO, but was successful.
-```
+A fix for alfred was posted on the mailing list: https://lists.open-mesh.org/mailman3/hyperkitty/list/b.a.t.m.a.n@lists.open-mesh.org/thread/EMN75STFQGVFP23GZTDY6GVQLYLLIAHQ/
