@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LLVM 10,11,12,13,14: add enableZ3 argument
-Date: Thu, 05 Jan 2023 14:15:53 +0000
-Message-ID: <163314.rc1062519660@nixpkgs.nixlore.dev>
-In-Reply-To: <163314.patch.30d8683f6ac9@nixpkgs.nixlore.dev>
-References: <163314@nixpkgs.nixlore.dev> <163314.patch.30d8683f6ac9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mmsd-tng: init
+Date: Sat, 21 Jan 2023 20:22:08 +0000
+Message-ID: <163071.c1399325933@nixpkgs.nixlore.dev>
+In-Reply-To: <163071@nixpkgs.nixlore.dev>
+References: <163071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163314#discussion_r1062519660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163071#issuecomment-1399325933
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/llvm/default.nix b/pkgs/development/compilers/llvm/10/llvm/default.nix
-> @@ -21,6 +22,7 @@
->    || stdenv.isAarch32 # broken for the armv7l builder
->  )
->  , enablePolly ? true
-> +, enableZ3 ? false # TODO: if enabled, this flag is not safe to use when cross-compiling
-
-This should be asserted
+Closing, addressed by 15046139d5475a5fe285575f998698045c65cc06 and acac950ef6a5f74db4ff602d234676e644a48c32
