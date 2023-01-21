@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: 6.2.0-beta.2 -> 6.3.0-beta.1
-Date: Sat, 21 Jan 2023 08:14:54 +0000
-Message-ID: <211889.c1399205276@nixpkgs.nixlore.dev>
-In-Reply-To: <211889@nixpkgs.nixlore.dev>
-References: <211889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmate-sh: init at 1.0.2
+Date: Sat, 21 Jan 2023 08:16:12 +0000
+Message-ID: <211819.r1264601475@nixpkgs.nixlore.dev>
+In-Reply-To: <211819@nixpkgs.nixlore.dev>
+References: <211819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211889#issuecomment-1399205276
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211819#pullrequestreview-1264601475
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1737
+And for these shell scripts, we tend to wrap it with what ever external programs it invokes, so that they works anywhere. We even have a tool to rewrite them with absolute path to external program: https://github.com/nix-community/patsh (It replaces resholve, in case you know about that one).
