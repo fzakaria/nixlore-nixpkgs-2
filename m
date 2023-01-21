@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fossil: fix cross
-Date: Sat, 21 Jan 2023 15:48:19 +0000
-Message-ID: <211283.rc1083303842@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jan 2023 15:53:08 +0000
+Message-ID: <211283.rc1083304257@nixpkgs.nixlore.dev>
 In-Reply-To: <211283.rc1081415498@nixpkgs.nixlore.dev>
 References: <211283@nixpkgs.nixlore.dev> <211283.rc1081415498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211283#discussion_r1083303842
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211283#discussion_r1083304257
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  depsBuildBuild = [ buildPackages.stdenv.cc ];
 
-> mkDerivation can't depend on pkgs and even if it could i wouldn't agree
-
-Absolutely not, I agree. What I meant though is to have an optional build -> build stdenv in the cross stdenv to build tools used during the build.
+i think its better to keep it like it currently is as we already have it documented https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/cross-compilation.chapter.md#what-if-my-packages-build-system-needs-to-build-a-c-program-to-be-run-under-the-build-environment-cross-qa-build-c-program-in-build-environment
