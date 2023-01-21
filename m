@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tartavull" <tartavull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cubiomes-viewer: 2.6.1 -> 3.0.0
-Date: Sat, 21 Jan 2023 01:03:12 +0000
-Message-ID: <211857.patch.dbfbb823b772@nixpkgs.nixlore.dev>
-In-Reply-To: <211857@nixpkgs.nixlore.dev>
-References: <211857@nixpkgs.nixlore.dev>
+Subject: Package incorrectly labelled as available in darwin
+Date: Sat, 21 Jan 2023 01:15:46 +0000
+Message-ID: <211858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211857/commits/dbfbb823b772d314bd85ce499c804db8f8b2e793
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211858
+X-GitHub-Login: tartavull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cubiomes-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/nixos-22.11/pkgs/development/python-modules/torch/default.nix#L329 indicates that is is available on darwin but it depends on `linuxHeaders_5_19` which is not available on darwin.
 
-diff --git a/pkgs/applications/misc/cubiomes-viewer/default.nix b/pkgs/applications/misc/cubiomes-viewer/default.nix
-index 5f7f101ad613..4b1a2b2a69f0 100644
---- a/pkgs/applications/misc/cubiomes-viewer/default.nix
-+++ b/pkgs/applications/misc/cubiomes-viewer/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cubiomes-viewer";
--  version = "2.6.1";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Cubitect";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ZXqe+696dNYTkNidEA+s5QQ7Euu7WOdl0EMLU5pKdOY=";
-+    sha256 = "sha256-yT8PDmMntnd5meDPJm1rekfDVgmWFSZTNFEH03AKCy0=";
-     fetchSubmodules = true;
-   };
- 
+```
+ nix-shell -p python310Packages.torch                                                                                                                                                  ~/code/tinygpt
+error: Package ‘linux-headers-5.19.16’ in /nix/store/10cy1hf6q8dxvhij5xjg3ki44fprasx0-nixpkgs/nixpkgs/pkgs/os-specific/linux/kernel-headers/default.nix:109 is not supported on ‘aarch64-darwin’, refusing to evaluate.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211858
