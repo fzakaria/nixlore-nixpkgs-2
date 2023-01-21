@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix issue 16182 `Error: _assignFirst found no valid variant!`
-Date: Sat, 21 Jan 2023 07:37:45 +0000
-Message-ID: <211082.c1399200161@nixpkgs.nixlore.dev>
-In-Reply-To: <211082@nixpkgs.nixlore.dev>
-References: <211082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] signal-desktop: 6.0.1 -> 6.2.0
+Date: Sat, 21 Jan 2023 08:02:22 +0000
+Message-ID: <211089.c1399203646@nixpkgs.nixlore.dev>
+In-Reply-To: <211089@nixpkgs.nixlore.dev>
+References: <211089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211082#issuecomment-1399200161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211089#issuecomment-1399203646
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/16182 ?  I thought the insufficient error message wasn't he main point of that issue.
+can we hold off on any signal-desktop backports until #209351 merges? this change failed to backport for a reason
