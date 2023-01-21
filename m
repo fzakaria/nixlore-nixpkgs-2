@@ -1,15 +1,30 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-vkcapture: 1.2.2 -> 1.3.0
-Date: Sat, 21 Jan 2023 08:09:15 +0000
-Message-ID: <211848.merged.1674288555@nixpkgs.nixlore.dev>
-In-Reply-To: <211848@nixpkgs.nixlore.dev>
-References: <211848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmate-sh: init at 1.0.2
+Date: Sat, 21 Jan 2023 08:11:38 +0000
+Message-ID: <211819.rc1083260721@nixpkgs.nixlore.dev>
+In-Reply-To: <211819.patch.5c01c6a97607@nixpkgs.nixlore.dev>
+References: <211819@nixpkgs.nixlore.dev> <211819.patch.5c01c6a97607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211819#discussion_r1083260721
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa7d14584cf4d40e15e884061e7340d1a7ae020d.
+> diff --git a/pkgs/tools/misc/rmate-sh/default.nix b/pkgs/tools/misc/rmate-sh/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    repo = "rmate";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-fmK6h9bqZ0zO3HWfZvPdYuZ6i/0HZ1CA3FUnkS+E9ns=";
+> +  };
+> +
+> +  buildPhase = ''
+> +    true
+> +  '';
+
+
+```suggestion
+  dontBuild = true;
+```
