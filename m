@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector: 0.68.0 -> 0.69.1
-Date: Sat, 21 Jan 2023 16:24:35 +0000
-Message-ID: <211959.patch.5f65fb8ed8bc@nixpkgs.nixlore.dev>
-In-Reply-To: <211959@nixpkgs.nixlore.dev>
-References: <211959@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/43] [staging] merge master into staging after #206742
+Date: Sat, 21 Jan 2023 16:24:41 +0000
+Message-ID: <211960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211959/commits/5f65fb8ed8bcf8c51427c340381e355fedee4d23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211960
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
-index 42f127836e4a..647b6aa0c198 100644
---- a/pkgs/tools/misc/opentelemetry-collector/default.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
-@@ -12,17 +12,17 @@ let
- in
- buildGoModule rec {
-   pname = "opentelemetry-collector";
--  version = "0.68.0";
-+  version = "0.69.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "v${version}";
--    sha256 = "sha256-hb+T4sEYagraqiAHjoy6rp+wFtsyuYmK+biX78TV7cA=";
-+    sha256 = "sha256-p/epsqaDQNPS2gd3fN/Ny0XtGIeoKI7hdZVI1bqvg4s=";
-   };
-   # there is a nested go.mod
-   sourceRoot = "source/cmd/otelcorecol";
--  vendorSha256 = "sha256-WvZzAZtkkzWjE1TBzR4bCUdux6YyZ1VUl15hKRjNPyE=";
-+  vendorHash = "sha256-AIn38bjnYX9gAaKXTyIA7Lv5/oRzy3BMK5Q+9JvapFI=";
- 
-   preBuild = ''
-     # set the build version, can't be done via ldflags
+
+Difference with current staging:
+```
+4 packages added:
+larynx (init at 0.0.2) larynx-train (init at 0.0.2) python310Packages.larynx-train (init at 0.0.2) vscode-extensions.colejcummins.llvm-syntax-highlighting (init at 0.0.3)
+
+29 packages updated:
+actionlint (1.6.22 → 1.6.23) brook (20221010 → 20230101) buildkite-agent (3.42.0 → 3.43.1) cargo-limit (0.0.9 → 0.0.10) copyq (6.3.2 → 6.4.0) easycrypt fstar graphql-engine isso jasmin-compiler maestro (1.19.0 → 1.19.5) mangal (4.0.5 → 4.0.6) matrix-dendrite newsflash (2.2.3 → 2.2.4) nixos-install-tools ocaml4.14.0-batteries ocaml4.14.0-telegraml-unstable open-pdf-sign (0.1.2 → 0.1.3) openai postgresql-test-hook python3.10-openai python3.10-pandas-stubs python3.10-pyreadstat python3.11-openai python3.11-pandas-stubs python3.11-pyreadstat readstat satysfi texlab (5.0.0 → 5.1.0)
+```
+
+ocaml stuff, fstar and jasmin is expected, postgresql-test-hook and dendrite as well. The complicated merge conflicts were about swift, stdenv, and qt6 so it seems the resolution is ok.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211960
+base-commit: ec773a0b5548d1dca984b51aca52b5925c0a6944
