@@ -1,73 +1,71 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] junction: init at 2014-05-29
-Date: Sat, 21 Jan 2023 14:16:34 +0000
-Message-ID: <211936.patch.3a0d48b58875@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] knewave: init at 2012-07-30
+Date: Sat, 21 Jan 2023 14:16:35 +0000
+Message-ID: <211936.patch.5c1725f25dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <211936@nixpkgs.nixlore.dev>
 References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/3a0d48b58875069eab1bed4d1e5ed1816f22122a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/5c1725f25dd2589a1b8c9754d814611d5dfd7c91
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/junction/default.nix | 34 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/data/fonts/junction/default.nix
+ pkgs/data/fonts/knewave/default.nix | 32 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/data/fonts/knewave/default.nix
 
-diff --git a/pkgs/data/fonts/junction/default.nix b/pkgs/data/fonts/junction/default.nix
+diff --git a/pkgs/data/fonts/knewave/default.nix b/pkgs/data/fonts/knewave/default.nix
 new file mode 100644
-index 000000000000..7f5ba5c4a201
+index 000000000000..eaadb7afc0de
 --- /dev/null
-+++ b/pkgs/data/fonts/junction/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/data/fonts/knewave/default.nix
+@@ -0,0 +1,32 @@
 +{ lib, fetchFromGitHub, stdenvNoCC }:
 +
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "junction";
-+  version = "2014-05-29";
++  pname = "knewave";
++  version = "2012-07-30";
 +
 +  src = fetchFromGitHub {
 +    owner = "theleagueof";
 +    repo = self.pname;
-+    rev = "fb73260e86dd301b383cf6cc9ca8e726ef806535";
-+    hash = "sha256-Zqh23HPWGed+JkADYjYdsVNRxqJDvC9xhnqAqWZ3Eu8=";
++    rev = "f335d5ff1f12e4acf97d4208e1c37b4d386e57fb";
++    hash = "sha256-SaJU2GlxU7V3iJNQzFKg1YugaPsiJuSZpC8NCqtWyz0=";
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
 +
++    install -D -m444 -t $out/share/fonts/truetype $src/*.ttf
 +    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Junction is a a humanist sans-serif font";
++    description = " A bold, painted face for the rocker within";
 +    longDescription = ''
-+      Junction is a a humanist sans-serif, and the first open-source type
-+      project started by The League of Moveable Type. It has been updated
-+      (2014) to include additional weights (light/bold) and expanded
-+      international support.
++      Knewave is bold, painted face. Get it? Git it.
 +    '';
-+    homepage = "https://www.theleagueofmoveabletype.com/junction";
++    homepage = "https://www.theleagueofmoveabletype.com/knewave";
 +    license = lib.licenses.ofl;
 +    maintainers = with lib.maintainers; [ minijackson ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8b330e242a4..55238330b400 100644
+index 55238330b400..e8cac48e9f07 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27226,6 +27226,8 @@ with pkgs;
+@@ -27246,6 +27246,8 @@ with pkgs;
  
-   joypixels = callPackage ../data/fonts/joypixels { };
+   khmeros = callPackage ../data/fonts/khmeros {};
  
-+  junction-font = callPackage ../data/fonts/junction { };
++  knewave = callPackage ../data/fonts/knewave { };
 +
-   junicode = callPackage ../data/fonts/junicode { };
+   kochi-substitute = callPackage ../data/fonts/kochi-substitute {};
  
-   julia-mono = callPackage ../data/fonts/julia-mono { };
+   kochi-substitute-naga10 = callPackage ../data/fonts/kochi-substitute-naga10 {};
