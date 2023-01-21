@@ -1,51 +1,24 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlab: 5.0.0 -> 5.1.0
-Date: Sat, 21 Jan 2023 13:30:41 +0000
-Message-ID: <211932.patch.bfea6e3cd49a@nixpkgs.nixlore.dev>
-In-Reply-To: <211932@nixpkgs.nixlore.dev>
-References: <211932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/make-options-doc: render with markdown-it-py
+Date: Sat, 21 Jan 2023 13:32:58 +0000
+Message-ID: <211598.rc1083290722@nixpkgs.nixlore.dev>
+In-Reply-To: <211598.rc1083090681@nixpkgs.nixlore.dev>
+References: <211598@nixpkgs.nixlore.dev> <211598.rc1083090681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211932/commits/bfea6e3cd49a90aa8684fc1251a9b01d62084ed2
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211598#discussion_r1083290722
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texlab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
+> @@ -43,6 +46,7 @@ buildPythonPackage rec {
+>    checkInputs = [
+>      psutil
+>      py
+> +  ] ++ lib.optionals (! disableTests) [
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index fb118450cfa1..44450f36f492 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -15,16 +15,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = "texlab";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-sLdW/MmgkB8is3+UGBdXA94MssI/7E2CEqC3ILRn804=";
-+    sha256 = "sha256-rTRUiRL8zGZ6F1hzCPpsakXkxSrumLRRNd+CykXw0vo=";
-   };
- 
--  cargoSha256 = "sha256-ks/+2VoilDnxgahOfC9QkyVJ8HE1NEjMsQTdfk1AK3o=";
-+  cargoSha256 = "sha256-c7/5koNdIaQx4x54qvaKI/mdioPICAjrvRhi1Jzxpu0=";
- 
-   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
- 
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   # generate the man page
-   postInstall = lib.optionalString (!isCross) ''
-     # TexLab builds man page separately in CI:
--    # https://github.com/latex-lsp/texlab/blob/v5.0.0/.github/workflows/publish.yml#L126-L130
-+    # https://github.com/latex-lsp/texlab/blob/v5.1.0/.github/workflows/publish.yml#L127-L131
-     help2man --no-info "$out/bin/texlab" > texlab.1
-     installManPage texlab.1
-   '';
+> Disabling `doCheck` does that automatically.
+
+just that apparently wasn't enough when we still had this as a set of overrides in make-options-docs, putting it in the derivation itself seems to work. :thinking: would still like to keep a minimal set of tests though even if we just used the flag wrong.
