@@ -1,13 +1,13 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ocaml: Migrate to integrated assembler for Darwin
-Date: Sat, 21 Jan 2023 18:42:25 +0000
-Message-ID: <197367.rc1083321832@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jan 2023 19:08:33 +0000
+Message-ID: <197367.rc1083324322@nixpkgs.nixlore.dev>
 In-Reply-To: <197367.rc1083314314@nixpkgs.nixlore.dev>
 References: <197367@nixpkgs.nixlore.dev> <197367.rc1083314314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197367#discussion_r1083321832
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197367#discussion_r1083324322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  '' + optionalString (stdenv.isDarwin && lib.versionOlder version "4.13") ''
 > +  '' + optionalString (stdenv.isDarwin) ''
 
-Oops already merged
+They are just optional here, nothing important.
