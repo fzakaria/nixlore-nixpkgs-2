@@ -1,58 +1,40 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: platformio depends on <= starlette 0.21.0, but attempts to build with Nixpkgs's 0.23.0
-Date: Sat, 21 Jan 2023 04:12:42 +0000
-Message-ID: <211707.c1399173057@nixpkgs.nixlore.dev>
-In-Reply-To: <211707@nixpkgs.nixlore.dev>
-References: <211707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mimic3: init at 0.2.4
+Date: Sat, 21 Jan 2023 04:15:30 +0000
+Message-ID: <211873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211707#issuecomment-1399173057
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211873
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's my workaround to get it to build again:
-> 
-> ```diff
-> diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
-> index a9b6e156b87..1d5cd60022f 100644
-> --- a/pkgs/development/embedded/platformio/core.nix
-> +++ b/pkgs/development/embedded/platformio/core.nix
-> @@ -42,7 +42,18 @@ with python3.pkgs; buildPythonApplication rec {
->      requests
->      semantic-version
->      spdx-license-list-data.json
-> -    starlette
-> +    (starlette.overrideAttrs
-> +      (old: rec {
-> +        version = "0.21.0";
-> +        src = fetchPypi {
-> +          pname = "starlette";
-> +          inherit version;
-> +          hash = "sha256-sbUjBe6PfPxIzeODSW98EauJfNcRKzPZmLExfcjvkCc=";
-> +        };
-> +        postPatch = "";
-> +        doCheck = false;
-> +        doInstallCheck = false;
-> +      }))
->      tabulate
->      uvicorn
->      wsproto
-> ```
+###### Description of changes
+This is an attempt at packaging mimic3. In its current state it builds, but fails at runtime.
 
-The [original derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/starlette/default.nix) actually fetches sources from GitHub instead of PyPI.
+###### Things done
 
-I built it like this, and didn't need to disable any tests - not sure if that's related?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-starlette.overrideAttrs ({ pname, ... }: rec {
-  version = "0.21.0";
-  src = fetchFromGitHub {
-    owner = "encode";
-    repo = pname;
-    rev = version;
-    hash = "sha256-wZtlKCD7eE4sCKfhFgWXywACAes8uo4HXkicJAMcgqk=";
-  };
-})
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211873
+base-commit: ad161ee67ce072cdef34d451031d6abebca8e93c
