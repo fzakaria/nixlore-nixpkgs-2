@@ -1,17 +1,17 @@
-From: "vivlim" <vivlim@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Distrobox and GUI apps
-Date: Sat, 21 Jan 2023 05:49:55 +0000
-Message-ID: <208817.c1399186461@nixpkgs.nixlore.dev>
-In-Reply-To: <208817@nixpkgs.nixlore.dev>
-References: <208817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add service to propagate status of activationScripts
+Date: Sat, 21 Jan 2023 06:45:05 +0000
+Message-ID: <208942.c1399193485@nixpkgs.nixlore.dev>
+In-Reply-To: <208942@nixpkgs.nixlore.dev>
+References: <208942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208817#issuecomment-1399186461
-X-GitHub-Login: vivlim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208942#issuecomment-1399193485
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure, it probably depends on what desktop environment you use if any, and how you manage your dotfiles.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think the important thing is that it runs as your user after you log in & start a graphical x session.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1735
