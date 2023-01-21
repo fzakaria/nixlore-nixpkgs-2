@@ -1,43 +1,48 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsyncd: 2.2.3 -> 2.3.1
-Date: Sat, 21 Jan 2023 14:33:10 +0000
-Message-ID: <211939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsyncd: 2.2.3 -> 2.3.1
+Date: Sat, 21 Jan 2023 14:33:11 +0000
+Message-ID: <211939.patch.6c7bcbc9f96e@nixpkgs.nixlore.dev>
+In-Reply-To: <211939@nixpkgs.nixlore.dev>
+References: <211939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211939/commits/6c7bcbc9f96ec05d975858fdea6ef814e95e8854
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version bump.
-
-The patch (https://github.com/lsyncd/lsyncd/commit/0af99d8d5ba35118e8799684a2d4a8ea4b0c6957.patch) failed to apply, because it is now available in lsyncd already (https://github.com/lsyncd/lsyncd/commit/0af99d8d5ba35118e8799684a2d4a8ea4b0c6957).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211939
-base-commit: d0779a6251552bad28979797361264ab92ee6339
+ pkgs/applications/networking/sync/lsyncd/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/lsyncd/default.nix b/pkgs/applications/networking/sync/lsyncd/default.nix
+index 85f30c7f001a..cc9663dd6fc2 100644
+--- a/pkgs/applications/networking/sync/lsyncd/default.nix
++++ b/pkgs/applications/networking/sync/lsyncd/default.nix
+@@ -3,23 +3,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lsyncd";
+-  version = "2.2.3";
++  version = "2.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "axkibe";
+     repo = "lsyncd";
+     rev = "release-${version}";
+-    sha256 = "1hbsih5hfq9lhgnxm0wb5mrj6xmlk2l0i9a79wzd5f6cnjil9l3x";
++    hash = "sha256-QBmvS1HGF3VWS+5aLgDr9AmUfEsuSz+DTFIeql2XHH4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      sha256 = "0b0h2qxh73l502p7phf6qgl8576nf6fvqqp2x5wy3nz7sc9qb1z8";
+-      name = "fix-non-versioned-lua-not-search-in-cmake.patch";
+-      url = "https://github.com/axkibe/lsyncd/pull/500/commits/0af99d8d5ba35118e8799684a2d4a8ea4b0c6957.patch";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace default-rsync.lua \
+       --replace "/usr/bin/rsync" "${rsync}/bin/rsync"
