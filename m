@@ -1,15 +1,18 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] python: improve ABI name detection
-Date: Sat, 21 Jan 2023 18:05:00 +0000
-Message-ID: <211589.merged.1674324300@nixpkgs.nixlore.dev>
-In-Reply-To: <211589@nixpkgs.nixlore.dev>
-References: <211589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ticker: 4.5.4 -> 4.5.5
+Date: Sat, 21 Jan 2023 18:08:36 +0000
+Message-ID: <211945.c1399302561@nixpkgs.nixlore.dev>
+In-Reply-To: <211945@nixpkgs.nixlore.dev>
+References: <211945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211589
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211945#issuecomment-1399302561
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 36937d4b6ddd270473fb3c3668318b1669753aa8.
+Ive add the backport due to 4.5.4 being completely broken due to the yahoo API requirement changing:
+
+  - https://github.com/achannarasappa/ticker/issues/237
+  - Fix: https://github.com/achannarasappa/ticker/commit/e4fca96c4548cca8004ae8de038b786e01c3080b
