@@ -1,41 +1,60 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libquotient: 0.7.0 -> 0.7.1
-Date: Sat, 21 Jan 2023 01:27:05 +0000
-Message-ID: <211860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libquotient: 0.7.0 -> 0.7.1
+Date: Sat, 21 Jan 2023 01:27:06 +0000
+Message-ID: <211860.patch.a9f4ee567cc1@nixpkgs.nixlore.dev>
+In-Reply-To: <211860@nixpkgs.nixlore.dev>
+References: <211860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211860/commits/a9f4ee567cc1132b89fd9f14e94b5bf135f0dba6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also add beta E2EE support, which neochat can use.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211860
-base-commit: 899f2b64c2dd2c79224adf4b3719e2a19b1d7aad
+ pkgs/development/libraries/libquotient/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libquotient/default.nix b/pkgs/development/libraries/libquotient/default.nix
+index c112f0a33485..4d029ec8030f 100644
+--- a/pkgs/development/libraries/libquotient/default.nix
++++ b/pkgs/development/libraries/libquotient/default.nix
+@@ -1,20 +1,24 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, qtmultimedia, qtkeychain }:
++{ mkDerivation, lib, fetchFromGitHub, cmake, olm, openssl, qtmultimedia, qtkeychain }:
+ 
+ mkDerivation rec {
+   pname = "libquotient";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "quotient-im";
+     repo = "libQuotient";
+     rev = version;
+-    sha256 = "sha256-9NAWphpAI7/qWDMjsx26s+hOaQh0hbzjePfESC7PtXc=";
++    hash = "sha256-3xnv1dcyeX3Kl5EH2Tlf6nXobLG1zXsFmYstnvmSAXA=";
+   };
+ 
+-  buildInputs = [ qtmultimedia qtkeychain ];
++  buildInputs = [ olm openssl qtmultimedia qtkeychain ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  cmakeFlags = [
++    "-DQuotient_ENABLE_E2EE=ON"
++  ];
++
+   # https://github.com/quotient-im/libQuotient/issues/551
+   postPatch = ''
+     substituteInPlace Quotient.pc.in \
+@@ -23,7 +27,7 @@ mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A Qt5 library to write cross-platform clients for Matrix";
++    description = "A Qt5/Qt6 library to write cross-platform clients for Matrix";
+     homepage = "https://matrix.org/docs/projects/sdk/quotient";
+     license = licenses.lgpl21;
+     maintainers = with maintainers; [ colemickens ];
