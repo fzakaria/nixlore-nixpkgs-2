@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: unstable-2023-01-04 -> unstable-2023-01-20
-Date: Sat, 21 Jan 2023 06:34:31 +0000
-Message-ID: <211884.patch.334cffb2f6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <211884@nixpkgs.nixlore.dev>
-References: <211884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunistring: enableParallelChecking = false
+Date: Sat, 21 Jan 2023 06:41:23 +0000
+Message-ID: <211885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211884/commits/334cffb2f6fc65064e5d5a27954762495fe9504a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211885
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index bdedb717d031..926e97af80b3 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "unstable-2023-01-04";
-+  version = "unstable-2023-01-20";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "fad7747720a602268525d5a900c03c252c9070dd";
--    sha256 = "2n8AEK2YZd+zZjYiDNFe45ACW2cl7YMoOpGIidsKLZU=";
-+    rev = "4d48bbe730b19963efeb3bb6f59e92aa3968b229";
-+    sha256 = "03REE7/jn1uuU89DKkGD1QqqzOt+DR6qmoyyaf8042c=";
-   };
- 
-   nativeBuildInputs = [
+enableParallelBuilding was disabled on 2018-09-09 in 4efd4053ed183 with a comment describing the test failures it caused.
+
+doCheck was disabled afterward, on 2019-08-04 in c17058226ae76.
+
+Since parallelism bug appears to be in the tests, let's disable parallel checking.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] mips64el-linux-gnuabin32, cross from powerpc64le-linux
+  - [ ] x86_64-linux
+  - [x] powerpc64le-linux
+  - [ ] aarch64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211885
+base-commit: ae71dd9dc7a0f77393177e232f248c3255cbae36
