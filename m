@@ -1,22 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Anton-4" <Anton-4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.11] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
-Date: Sat, 21 Jan 2023 14:43:22 +0000
-Message-ID: <210061.c1399264217@nixpkgs.nixlore.dev>
-In-Reply-To: <210061@nixpkgs.nixlore.dev>
-References: <210061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
+Date: Sat, 21 Jan 2023 18:28:40 +0000
+Message-ID: <210324.c1399306364@nixpkgs.nixlore.dev>
+In-Reply-To: <210324@nixpkgs.nixlore.dev>
+References: <210324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210061#issuecomment-1399264217
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1399306364
+X-GitHub-Login: Anton-4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 21 packages failed to build:
-> 
->     * chromium
-> 
->     * cqrlog
-> [...]
+@AndersonTorres do you have the time to review this again or might someone else be able to help out?
 
-@LunNova: I think you also hit some machine resource limits
+We at [roc-lang](https://github.com/roc-lang) are also blocked on this PR and I would really appreciate your input :)
