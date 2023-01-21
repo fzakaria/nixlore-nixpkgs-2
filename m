@@ -1,15 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.7_=E2=86=92_2.1.8?=
-Date: Sat, 21 Jan 2023 13:18:11 +0000
-Message-ID: <211886.c1399250290@nixpkgs.nixlore.dev>
-In-Reply-To: <211886@nixpkgs.nixlore.dev>
-References: <211886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.vector: adjust inputs
+Date: Sat, 21 Jan 2023 13:19:18 +0000
+Message-ID: <211929.c1399250459@nixpkgs.nixlore.dev>
+In-Reply-To: <211929@nixpkgs.nixlore.dev>
+References: <211929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211886#issuecomment-1399250290
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211929#issuecomment-1399250459
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit and title are using wrong version numbers. I'd also recommend this be two commits. One to bump the versions, the other to change the default kernel.
+Result of `nixpkgs-review pr 211929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- av-98
+- jrnl
+- python310Packages.ansiwrap
+- python310Packages.papermill
+- python310Packages.vector
+- python311Packages.ansiwrap
+- python311Packages.papermill
