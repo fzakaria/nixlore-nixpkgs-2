@@ -1,41 +1,21 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-public-api: 0.27.0 -> 0.27.1
-Date: Sat, 21 Jan 2023 09:07:04 +0000
-Message-ID: <211892.patch.553d3d63aa30@nixpkgs.nixlore.dev>
-In-Reply-To: <211892@nixpkgs.nixlore.dev>
-References: <211892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnma: 1.10.4 -> 1.10.6
+Date: Sat, 21 Jan 2023 09:10:58 +0000
+Message-ID: <211863.c1399213246@nixpkgs.nixlore.dev>
+In-Reply-To: <211863@nixpkgs.nixlore.dev>
+References: <211863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211892/commits/553d3d63aa30d748c4ce61eb7f1b6f7935e35046
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211863#issuecomment-1399213246
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> it will be the first release containing fix that will be addressing the same issue as the patch did
 
-diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index 2c21bf90bf18..5d1b99f02d8a 100644
---- a/pkgs/development/tools/rust/cargo-public-api/default.nix
-+++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-public-api";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-NpOufmqaNsJeWv0I0PYRMs60rvWnUA3CrwsJ9U/t8Ps=";
-+    sha256 = "sha256-mG+OjoOlpmmCpsAIs3m3FIRO36CrmWWgki9LgoXxiKo=";
-   };
- 
--  cargoSha256 = "sha256-eFCqUV5P4QSvxqCjj4Esb/E0PosU5wJK31O92pRt1XA=";
-+  cargoSha256 = "sha256-zfqqreNQhxetldE801e6/5KYFKsywXJVt7oIkm8ldS8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+If you mean [this patch](https://gitlab.gnome.org/GNOME/libnma/-/commit/6c49565725d6ae1ee85a306bed86667e9479242c), It is part of 1.10.6, you can check which tag contains a specific commit in the GitLab web UI:
+
+https://user-images.githubusercontent.com/20080233/213860095-d193ee24-493c-4f77-8fad-87cc4bca83c9.png
+
+You can also [download the tarball](https://download.gnome.org/sources/libnma/1.10/libnma-1.10.6.tar.xz) and open `org.gnome.nm-applet.eap.gschema.xml.in` and check line 3 to see if the change is there.
