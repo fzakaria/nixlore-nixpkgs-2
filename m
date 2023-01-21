@@ -1,22 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fossil: fix cross
-Date: Sat, 21 Jan 2023 14:20:19 +0000
-Message-ID: <211283.rc1083295103@nixpkgs.nixlore.dev>
-In-Reply-To: <211283.rc1081415498@nixpkgs.nixlore.dev>
-References: <211283@nixpkgs.nixlore.dev> <211283.rc1081415498@nixpkgs.nixlore.dev>
+Subject: Re: mirage-im: not working
+Date: Sat, 21 Jan 2023 14:46:07 +0000
+Message-ID: <211066.c1399264710@nixpkgs.nixlore.dev>
+In-Reply-To: <211066@nixpkgs.nixlore.dev>
+References: <211066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211283#discussion_r1083295103
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211066#issuecomment-1399264710
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-> @@ -23,6 +24,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1knff50rr8f39myxj50fprb9ya87cslmwz7zzfya56l33r7i7jh3";
->    };
->  
-> +  depsBuildBuild = [ buildPackages.stdenv.cc ];
-
-no, this adds a `cc`/`gcc` command and so it would silently break cross-compilation due to possibly having wrong arch binaries in outputs if a package's build system was not made properly
+The qml issue resulted in a segfault iirc. This just looks like dependencies were updated, and since mirage has been unmaintained upstream for more than a year, it broke. Maybe mirage should be removed from nixpkgs.
