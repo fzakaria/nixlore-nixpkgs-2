@@ -1,85 +1,37 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] iputils: format with nixpkgs-fmt
-Date: Sat, 21 Jan 2023 12:31:59 +0000
-Message-ID: <211923.patch.4d32358bea2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] xz: 5.4.0 -> 5.4.1
+Date: Sat, 21 Jan 2023 12:32:00 +0000
+Message-ID: <211923.patch.1cc478222ebe@nixpkgs.nixlore.dev>
 In-Reply-To: <211923@nixpkgs.nixlore.dev>
 References: <211923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/4d32358bea2b91c5bd7b6962366c2a0d6b1c79e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/1cc478222ebedff16e6df69ee83a124a52d468b2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://git.tukaani.org/?p=xz.git;a=blob;f=NEWS;hb=HEAD
 ---
- pkgs/os-specific/linux/iputils/default.nix | 31 +++++++++++++---------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ pkgs/tools/compression/xz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/iputils/default.nix b/pkgs/os-specific/linux/iputils/default.nix
-index 80500ceedac6..cdaf9b9bbb40 100644
---- a/pkgs/os-specific/linux/iputils/default.nix
-+++ b/pkgs/os-specific/linux/iputils/default.nix
-@@ -1,6 +1,14 @@
--{ lib, stdenv, fetchFromGitHub
--, meson, ninja, pkg-config, gettext, libxslt, docbook_xsl_ns
--, libcap, libidn2
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, gettext
-+, libxslt
-+, docbook_xsl_ns
-+, libcap
-+, libidn2
- , iproute2
- , apparmorRulesFromClosure
- }:
-@@ -16,7 +24,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-XVoQhdjBmEK8TbCpaKLjebPw7ZT8iEvyLJDTCkzezeE=";
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index 59f1901bd9fd..d49cc314b4a8 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xz";
+-  version = "5.4.0";
++  version = "5.4.1";
+ 
+   src = fetchurl {
+     url = "https://tukaani.org/xz/xz-${version}.tar.bz2";
+-    sha256 = "eV6gSUxm1QmwUt3DbcY71jTln/Kg85wWo7VkTdAdh+Y=";
++    sha256 = "3Rcqy1OGemgBL5TBc4lAGy8nShqlro+Ey/uLfjg+qNM=";
    };
  
--  outputs = ["out" "apparmor"];
-+  outputs = [ "out" "apparmor" ];
- 
-   # We don't have the required permissions inside the build sandbox:
-   # /build/source/build/ping/ping: socket: Operation not permitted
-@@ -28,8 +36,8 @@ stdenv.mkDerivation rec {
-     "-DINSTALL_SYSTEMD_UNITS=true"
-     "-DSKIP_TESTS=${lib.boolToString (!doCheck)}"
-   ]
--    # Disable idn usage w/musl (https://github.com/iputils/iputils/pull/111):
--    ++ lib.optional stdenv.hostPlatform.isMusl "-DUSE_IDN=false";
-+  # Disable idn usage w/musl (https://github.com/iputils/iputils/pull/111):
-+  ++ lib.optional stdenv.hostPlatform.isMusl "-DUSE_IDN=false";
- 
-   nativeBuildInputs = [ meson ninja pkg-config gettext libxslt.bin docbook_xsl_ns ];
-   buildInputs = [ libcap ]
-@@ -58,13 +66,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
-+    homepage = "https://github.com/iputils/iputils";
-+    changelog = "https://github.com/iputils/iputils/releases/tag/${version}";
-     description = "A set of small useful utilities for Linux networking";
--    inherit (src.meta) homepage;
--    changelog = "https://github.com/iputils/iputils/releases/tag/s${version}";
--    license = with licenses; [ gpl2Plus bsd3 ];
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ primeos lheckemann ];
--
-     longDescription = ''
-       A set of small useful utilities for Linux networking including:
- 
-@@ -73,5 +77,8 @@ stdenv.mkDerivation rec {
-       - ping: send ICMP ECHO_REQUEST to network hosts
-       - tracepath: traces path to a network host discovering MTU along this path
-     '';
-+    license = with licenses; [ gpl2Plus bsd3 ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ primeos lheckemann ];
-   };
- }
+   strictDeps = true;
