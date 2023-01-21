@@ -1,40 +1,40 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] prociono: init at 2011-05-25
-Date: Sat, 21 Jan 2023 14:16:42 +0000
-Message-ID: <211936.patch.0123af3c14a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] sniglet: init at 2011-05-25
+Date: Sat, 21 Jan 2023 14:16:43 +0000
+Message-ID: <211936.patch.c60d471bdfc0@nixpkgs.nixlore.dev>
 In-Reply-To: <211936@nixpkgs.nixlore.dev>
 References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/0123af3c14a77bd770c9233424174830667a39ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/c60d471bdfc03e8bb7c92408a12b22633966ca80
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/prociono/default.nix | 34 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/data/fonts/prociono/default.nix
+ pkgs/data/fonts/sniglet/default.nix | 33 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/data/fonts/sniglet/default.nix
 
-diff --git a/pkgs/data/fonts/prociono/default.nix b/pkgs/data/fonts/prociono/default.nix
+diff --git a/pkgs/data/fonts/sniglet/default.nix b/pkgs/data/fonts/sniglet/default.nix
 new file mode 100644
-index 000000000000..b5bdf4d22926
+index 000000000000..a109637a9a1b
 --- /dev/null
-+++ b/pkgs/data/fonts/prociono/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/data/fonts/sniglet/default.nix
+@@ -0,0 +1,33 @@
 +{ lib, fetchFromGitHub, stdenvNoCC }:
 +
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "prociono";
++  pname = "sniglet";
 +  version = "2011-05-25";
 +
 +  src = fetchFromGitHub {
 +    owner = "theleagueof";
 +    repo = self.pname;
-+    rev = "f9d9680de6d6f0c13939f23c9dd14cd7853cf844";
-+    hash = "sha256-gC5E0Z0O2cnthoBEu+UOQLsr3/a/3/JPIx3WCPsXXtk=";
++    rev = "5c6b0860bdd0d8c4f16222e4de3918c384db17c4";
++    hash = "sha256-fLT2hZT9o1Ka30EB/6oWwmalhVJ+swXLRFG99yRWd2c=";
 +  };
 +
 +  installPhase = ''
@@ -47,27 +47,26 @@ index 000000000000..b5bdf4d22926
 +  '';
 +
 +  meta = {
-+    description = "A roman serif with blackletter elements";
++    description = "A fun rounded display face that’s great for headlines";
 +    longDescription = ''
-+      "Prociono" (pro-tsee-O-no) is an Esperanto word meaning either the star
-+      Procyon or the animal species known as the raccoon. It is a roman serif
-+      with blackletter elements.
++      A rounded display face that’s great for headlines. It comes with a full
++      character set, so you can type in Icelandic or even French!
 +    '';
-+    homepage = "https://www.theleagueofmoveabletype.com/prociono";
++    homepage = "https://www.theleagueofmoveabletype.com/sniglet";
 +    license = lib.licenses.ofl;
 +    maintainers = with lib.maintainers; [ minijackson ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04512d230eb4..1d1e01acc29c 100644
+index 1d1e01acc29c..037db00770fe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27603,6 +27603,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -27684,6 +27684,8 @@ with pkgs;
  
-+  prociono = callPackage ../data/fonts/prociono { };
+   snap7 = callPackage ../development/libraries/snap7 {};
+ 
++  sniglet = callPackage ../data/fonts/sniglet { };
 +
-   profont = callPackage ../data/fonts/profont { };
+   snowblind = callPackage ../data/themes/snowblind { };
  
-   proggyfonts = callPackage ../data/fonts/proggyfonts { };
+   solarc-gtk-theme = callPackage ../data/themes/solarc { };
