@@ -1,28 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
-Date: Sat, 21 Jan 2023 15:28:02 +0000
-Message-ID: <211672.c1399271467@nixpkgs.nixlore.dev>
-In-Reply-To: <211672@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python310Packages.pygls: 0.13.0 -> 1.0.0, python310Packges.cmake-language-server: 0.1.6 -> unstable-2023-01-08
+Date: Sat, 21 Jan 2023 15:28:42 +0000
+Message-ID: <211901.rc1083301805@nixpkgs.nixlore.dev>
+In-Reply-To: <211901.rc1083301254@nixpkgs.nixlore.dev>
+References: <211901@nixpkgs.nixlore.dev> <211901.rc1083301254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#issuecomment-1399271467
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211901#discussion_r1083301805
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Particularly since some fonts are missing,
+> diff --git a/pkgs/development/tools/misc/cmake-language-server/default.nix b/pkgs/development/tools/misc/cmake-language-server/default.nix
+> @@ -1,39 +1,33 @@
+> [...]
+> +    rev = "60c376a5fda29835060687569cb212350a292116";
+> +    sha256 = "sha256-vNG43sZy2wMetY5mbgxIoei5jCCj1f8vWiovWtwzbPc=";
+>    };
+>  
+>    patches = [
+>      # Test timeouts occasionally cause the build to fail
+>      ./disable-test-timeouts.patch
+>    ];
 
-From looking at the repos, there are indeed a few fonts that are missing that were in the old repo:
-- Arimo, Cousine, Tinos (Not sure if these ones even should be in noto-fonts)
-- Noto Sans Display (The source files for this were never in the latin-greek-cyrillic repo and the Serif Display files got removed from that repo, so not sure if we are ever going to see a new version of this font)
-- Noto Kufi Arabic (This one is diffidently missing)
+Oh it actually uses [PEP 440](https://peps.python.org/pep-0440/), so I think we could then just set it as this for now until the next release:
 
-> If a package is not a release but a commit from a repository, [...] the date must be in unstable-YYYY-MM-DD format."
+```suggestion
 
-Missed that, also missed typed the year gone, fix that with a rebase.
-
-> I already made a PR to update the fonts, https://github.com/NixOS/nixpkgs/pull/170355, but it got stalled due to koreader. I think there are also some other questions like whether switching to variable fonts is a good idea, but I think those are best answered by committing it and seeing how many people complain. Up to you if you want to reuse my Python script for processing fonts, the approach here is a bit simpler.
-
-Gone look into that and see what's needed to change over to variable fonts, but probably need to mark koreader as broken for now if we change to variable fonts.
+  PDM_PEP517_SCM_VERSION = "2013.1";
+```
