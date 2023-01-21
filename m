@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: add option to configure bulk upload
-Date: Sat, 21 Jan 2023 22:00:53 +0000
-Message-ID: <209001.closed.1674338453@nixpkgs.nixlore.dev>
-In-Reply-To: <209001@nixpkgs.nixlore.dev>
-References: <209001@nixpkgs.nixlore.dev>
+Subject: Re: haskell.compiler.ghcjs has broken
+Date: Sat, 21 Jan 2023 22:37:39 +0000
+Message-ID: <208812.c1399346242@nixpkgs.nixlore.dev>
+In-Reply-To: <208812@nixpkgs.nixlore.dev>
+References: <208812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209001
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208812#issuecomment-1399346242
+X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, not very familiar with Nix. Is there a workaround to get this working for now? And is there a fix planned?
