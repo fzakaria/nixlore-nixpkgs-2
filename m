@@ -1,17 +1,23 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: 1.18.0 -> 1.19.0
-Date: Sat, 21 Jan 2023 11:34:35 +0000
-Message-ID: <211903.r1264616800@nixpkgs.nixlore.dev>
-In-Reply-To: <211903@nixpkgs.nixlore.dev>
-References: <211903@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs:_2.1.7_=E2=86=92_2.1.8?=
+Date: Sat, 21 Jan 2023 11:39:47 +0000
+Message-ID: <211886.c1399234936@nixpkgs.nixlore.dev>
+In-Reply-To: <211886@nixpkgs.nixlore.dev>
+References: <211886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211903#pullrequestreview-1264616800
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211886#issuecomment-1399234936
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Freshly booted
 
-Reviewed-by: aacebedo <aacebedo@users.noreply.github.com>
+```sh-session
+$ uname -srmo                                                                                     
+Linux 6.1.7 x86_64 GNU/Linux
+$ zfs --version                                                                                   
+zfs-2.1.8-1
+zfs-kmod-2.1.8-1
+```
