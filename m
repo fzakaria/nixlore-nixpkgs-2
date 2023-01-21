@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/7]_terraform-providers.huaweicloud:_1.44.0_=E2=86=92_1?= =?utf-8?q?.44.1?=
-Date: Sat, 21 Jan 2023 03:23:14 +0000
-Message-ID: <211866.patch.43ffbe21541e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_7/7]_terraform-providers.spotinst:_1.95.1_=E2=86=92_1.95?= =?utf-8?q?.2?=
+Date: Sat, 21 Jan 2023 03:23:15 +0000
+Message-ID: <211866.patch.089ae706fc2f@nixpkgs.nixlore.dev>
 In-Reply-To: <211866@nixpkgs.nixlore.dev>
 References: <211866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211866/commits/43ffbe21541e22a1e0226e9cc663fa39f14790e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211866/commits/089ae706fc2f12432043fb1eca24a580ea89b187
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9b0c383c64af..4aac90d2f737 100644
+index 4aac90d2f737..3ddccd2f48b2 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -544,11 +544,11 @@
-     "vendorHash": "sha256-rxh8Me+eOKPCbfHFT3tRsbM7JU67dBqv2JOiWArI/2Y="
+@@ -1050,11 +1050,11 @@
+     "vendorHash": "sha256-NO1r/EWLgH1Gogru+qPeZ4sW7FuDENxzNnpLSKstnE8="
    },
-   "huaweicloud": {
--    "hash": "sha256-GLAU/8GTo6XvNXLTu7fUUshW/b3NQyJkD/mdC+Dm3H8=",
-+    "hash": "sha256-8H9DgpZukJ6K78H6YITPgWai8lPPb8O1tITRTl/azHw=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.44.0",
-+    "rev": "v1.44.1",
+   "spotinst": {
+-    "hash": "sha256-lRElAmLXm6SqZlxT6gD1HwhdjfGest1Bic7T1MCLAK4=",
++    "hash": "sha256-JT+kWE6k22qp905soDbnptr7gJZiZ8uRZ4+ZBw++8Mo=",
+     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
+     "owner": "spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.95.1",
++    "rev": "v1.95.2",
      "spdx": "MPL-2.0",
-     "vendorHash": null
+     "vendorHash": "sha256-vW+1tH+3bT70RrHOTKemM23e0EoX3AO5AMXOAuyyKPA="
    },
