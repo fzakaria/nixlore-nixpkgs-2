@@ -1,17 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "vivlim" <vivlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
-Date: Sat, 21 Jan 2023 04:50:11 +0000
-Message-ID: <208623.r1264586865@nixpkgs.nixlore.dev>
-In-Reply-To: <208623@nixpkgs.nixlore.dev>
-References: <208623@nixpkgs.nixlore.dev>
+Subject: Re: Distrobox and GUI apps
+Date: Sat, 21 Jan 2023 05:49:55 +0000
+Message-ID: <208817.c1399186461@nixpkgs.nixlore.dev>
+In-Reply-To: <208817@nixpkgs.nixlore.dev>
+References: <208817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#pullrequestreview-1264586865
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208817#issuecomment-1399186461
+X-GitHub-Login: vivlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm not sure, it probably depends on what desktop environment you use if any, and how you manage your dotfiles.
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+I think the important thing is that it runs as your user after you log in & start a graphical x session.
