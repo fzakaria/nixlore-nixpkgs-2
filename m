@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_arrow-cpp:_Use_minimal_aws-sdk-cpp,_reducing_cl?= =?utf-8?q?osure_1.0G_=E2=86=92_417M?=
-Date: Sat, 21 Jan 2023 19:51:03 +0000
-Message-ID: <209227.merged.1674330663@nixpkgs.nixlore.dev>
-In-Reply-To: <209227@nixpkgs.nixlore.dev>
-References: <209227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuptime: 5.2.1 -> 5.2.2
+Date: Sat, 21 Jan 2023 20:01:26 +0000
+Message-ID: <209513.merged.1674331286@nixpkgs.nixlore.dev>
+In-Reply-To: <209513@nixpkgs.nixlore.dev>
+References: <209513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209513
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ebc1f977379d2001af8cf035a4c2447795c6b11.
+Merged into master as e6fe2eb0edb1da830f2326f4ddd9aecbdc71e27d.
