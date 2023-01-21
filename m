@@ -1,38 +1,42 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ocamlPackages.vorbis: use Dune 3
-Date: Sat, 21 Jan 2023 06:32:31 +0000
-Message-ID: <211883.patch.a2339d5193b0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/5]_ocamlPackages.fdkaac:_0.3.2_=E2=86=92_0.3.3?=
+Date: Sat, 21 Jan 2023 06:32:32 +0000
+Message-ID: <211883.patch.64e23c8501f4@nixpkgs.nixlore.dev>
 In-Reply-To: <211883@nixpkgs.nixlore.dev>
 References: <211883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211883/commits/a2339d5193b08d2c0dfd820e041cb71220c7e779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211883/commits/64e23c8501f4ae0b039d379e7dcfced88f169833
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/vorbis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/fdkaac/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/vorbis/default.nix b/pkgs/development/ocaml-modules/vorbis/default.nix
-index f33182e5fc19..5bfb230e6c7c 100644
---- a/pkgs/development/ocaml-modules/vorbis/default.nix
-+++ b/pkgs/development/ocaml-modules/vorbis/default.nix
-@@ -4,13 +4,13 @@ buildDunePackage rec {
-   pname = "vorbis";
-   version = "0.8.0";
+diff --git a/pkgs/development/ocaml-modules/fdkaac/default.nix b/pkgs/development/ocaml-modules/fdkaac/default.nix
+index d794e4acce79..f31a94e2c7d6 100644
+--- a/pkgs/development/ocaml-modules/fdkaac/default.nix
++++ b/pkgs/development/ocaml-modules/fdkaac/default.nix
+@@ -4,16 +4,14 @@
  
--  useDune2 = true;
-+  duneVersion = "3";
- 
+ buildDunePackage rec {
+   pname = "fdkaac";
+-  version = "0.3.2";
++  version = "0.3.3";
    src = fetchFromGitHub {
      owner = "savonet";
-     repo = "ocaml-vorbis";
-     rev = "v${version}";
--    sha256 = "1acy7yvf2y5dggzxw4vmrpdipakr98si3pw5kxw0mh7livn08al8";
-+    hash = "sha256-iCoE7I70wAp4n4XfETVKeaob2811E97/e6144bY/nqk=";
+     repo = "ocaml-fdkaac";
+-    rev = version;
+-    sha256 = "10i6hsjkrpw7zgx99zvvka3sapd7zy53k7z4b6khj9rdrbrgznv8";
++    rev = "v${version}";
++    hash = "sha256-cTPPQKBq0EFo35eK7TXlszbodHYIg1g7v+yQ/rG7Y9I=";
    };
  
+-  useDune2 = true;
+-
    buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ fdk_aac ];
+ 
