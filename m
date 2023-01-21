@@ -1,15 +1,17 @@
-From: "offsetcyan" <offsetcyan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox fails to load cursors on Wayland
-Date: Sat, 21 Jan 2023 05:21:57 +0000
-Message-ID: <207339.c1399182813@nixpkgs.nixlore.dev>
-In-Reply-To: <207339@nixpkgs.nixlore.dev>
-References: <207339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blis: 0.9.1 -> 0.7.9
+Date: Sat, 21 Jan 2023 07:57:15 +0000
+Message-ID: <207070.c1399202721@nixpkgs.nixlore.dev>
+In-Reply-To: <207070@nixpkgs.nixlore.dev>
+References: <207070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207339#issuecomment-1399182813
-X-GitHub-Login: offsetcyan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207070#issuecomment-1399202721
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When will the update that patches this go from staging to the 21.11 branch?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1736
