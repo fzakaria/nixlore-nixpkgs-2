@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.17 -> 1.11.20
-Date: Sat, 21 Jan 2023 01:41:20 +0000
-Message-ID: <211801.merged.1674265280@nixpkgs.nixlore.dev>
-In-Reply-To: <211801@nixpkgs.nixlore.dev>
-References: <211801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] element-{web,desktop}: 1.11.17 -> 1.11.20
+Date: Sat, 21 Jan 2023 01:41:59 +0000
+Message-ID: <211862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211801
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211862
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c86c5ed246a7f10684fb13881e8c8e2662565fd.
+Bot-based backport to `release-22.11`, triggered by a label in #211801.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211862
+base-commit: 4527758d314c995b0e9877c2a28c0a23a17e65c7
