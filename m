@@ -1,36 +1,17 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litecli: ignore failing test
-Date: Sat, 21 Jan 2023 21:25:47 +0000
-Message-ID: <212000.patch.840ad971499b@nixpkgs.nixlore.dev>
-In-Reply-To: <212000@nixpkgs.nixlore.dev>
-References: <212000@nixpkgs.nixlore.dev>
+Subject: Re: discussion about PIE and golang
+Date: Sat, 21 Jan 2023 21:31:02 +0000
+Message-ID: <211951.c1399336447@nixpkgs.nixlore.dev>
+In-Reply-To: <211951@nixpkgs.nixlore.dev>
+References: <211951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212000/commits/840ad971499bd686abf4a45023892490d35eea47
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211951#issuecomment-1399336447
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is introduced by sqlparse 0.4.3
+>  which is the case in pkgsMusl (but not in the normal glibc package set, since the pie hardening flag is disabled there).
 
-Resolves #211482
----
- pkgs/development/tools/database/litecli/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/tools/database/litecli/default.nix b/pkgs/development/tools/database/litecli/default.nix
-index 98a4a27e4b53..34264dad65f6 100644
---- a/pkgs/development/tools/database/litecli/default.nix
-+++ b/pkgs/development/tools/database/litecli/default.nix
-@@ -28,6 +28,10 @@ python3Packages.buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "litecli" ];
- 
-+  disabledTests = [
-+    "test_auto_escaped_col_names"
-+  ];
-+
-   meta = with lib; {
-     description = "Command-line interface for SQLite";
-     longDescription = ''
+Why is it enabled by default for musl? A quick grep through the repo shows that it's disabled in quite a few places for musl, seems like something that isn't `go` specific, shouldn't this be fixed in `stdenv` instead?
