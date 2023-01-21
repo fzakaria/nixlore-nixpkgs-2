@@ -1,38 +1,36 @@
-From: "Filippo Berto" <berto.f@protonmail.com>
+From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/43] mangal: 4.0.5 -> 4.0.6
-Date: Sat, 21 Jan 2023 16:24:43 +0000
-Message-ID: <211960.patch.e2769890ebf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/43] maestro: 1.19.0 -> 1.19.5
+Date: Sat, 21 Jan 2023 16:24:44 +0000
+Message-ID: <211960.patch.69f59098f909@nixpkgs.nixlore.dev>
 In-Reply-To: <211960@nixpkgs.nixlore.dev>
 References: <211960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211960/commits/e2769890ebf43be7b6f269e2f419b516456a6221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211960/commits/69f59098f9091e0b3fbc97681d1ef2956bbbcf36
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mangal/default.nix | 4 ++--
+ pkgs/development/mobile/maestro/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/mangal/default.nix b/pkgs/applications/misc/mangal/default.nix
-index b443c16601de..26e735039b3f 100644
---- a/pkgs/applications/misc/mangal/default.nix
-+++ b/pkgs/applications/misc/mangal/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/mobile/maestro/default.nix b/pkgs/development/mobile/maestro/default.nix
+index 847789db5e47..3a39735aea60 100644
+--- a/pkgs/development/mobile/maestro/default.nix
++++ b/pkgs/development/mobile/maestro/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "mangal";
--  version = "4.0.5";
-+  version = "4.0.6";
+ stdenv.mkDerivation rec {
+   pname = "maestro";
+-  version = "1.19.0";
++  version = "1.19.5";
  
-   src = fetchFromGitHub {
-     owner = "metafates";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-T0QoHqL07J4Fb95qluYPb0yZYwdr7vDNLlrp7zPhtrA=";
-+    hash = "sha256-nbJdePlzZFM2ihbvFIMKyYZ9C0uKjU3TE5VLduLvtKE=";
+   src = fetchurl {
+     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${version}/maestro.zip";
+-    sha256 = "1q5yz2lw3g3y11k9wgq8k5ghxmdp7c2qrz0as7r175rbmvxlf4xn";
++    sha256 = "1chrfwpxbnbn6k6ciwbflz1b8d7sd3r945m5g2d9gz1r1nn6d4v1";
    };
  
-   proxyVendor = true;
+   dontUnpack = true;
