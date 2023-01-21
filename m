@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "maj0e" <maj0e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: mysql-5.7.27: 10 advisories [5.9]
-Date: Fri, 07 Oct 2022 14:34:44 +0000
-Message-ID: <113473.closed.1665153284@nixpkgs.nixlore.dev>
-In-Reply-To: <113473@nixpkgs.nixlore.dev>
-References: <113473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/locale: set TZ to :/etc/localtime
+Date: Sat, 21 Jan 2023 10:57:49 +0000
+Message-ID: <113555.c1399228198@nixpkgs.nixlore.dev>
+In-Reply-To: <113555@nixpkgs.nixlore.dev>
+References: <113555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113473
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113555#issuecomment-1399228198
+X-GitHub-Login: maj0e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Out of curiosity I read the discussion in this PR and the [previous one](https://github.com/NixOS/nixpkgs/pull/23078). Since #114385 is merged, there should be nothing blocking this anymore?
