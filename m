@@ -1,31 +1,41 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] authenticator: remove dotlambda as maintainer, add austinbutler
-Date: Sat, 21 Jan 2023 22:03:29 +0000
-Message-ID: <212003.patch.1c7e7982770f@nixpkgs.nixlore.dev>
-In-Reply-To: <212003@nixpkgs.nixlore.dev>
-References: <212003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 3.6.4 -> 3.6.6
+Date: Sat, 21 Jan 2023 22:03:56 +0000
+Message-ID: <212004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212003/commits/1c7e7982770fba8758349be2b7d93547b289a66b
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212004
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/authenticator/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/nextcloud/desktop/compare/v3.6.4...v3.6.6
 
-diff --git a/pkgs/applications/misc/authenticator/default.nix b/pkgs/applications/misc/authenticator/default.nix
-index 7bf4beba9d97..5fb336d8de37 100644
---- a/pkgs/applications/misc/authenticator/default.nix
-+++ b/pkgs/applications/misc/authenticator/default.nix
-@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
-     description = "Two-factor authentication code generator for GNOME";
-     homepage = "https://gitlab.gnome.org/World/Authenticator";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ dotlambda ];
-+    maintainers = with lib.maintainers; [ austinbutler ];
-     platforms = lib.platforms.linux;
-   };
- }
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212004
+base-commit: 66ed9c811ea3f2a49443b8788b07244d9d982348
