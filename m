@@ -1,15 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.9.13 -> 2.9.15
-Date: Sat, 21 Jan 2023 00:28:43 +0000
-Message-ID: <210514.merged.1674260923@nixpkgs.nixlore.dev>
-In-Reply-To: <210514@nixpkgs.nixlore.dev>
-References: <210514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gaiad package to support cosmos network transactions
+Date: Sat, 21 Jan 2023 05:55:07 +0000
+Message-ID: <210491.rc1083248699@nixpkgs.nixlore.dev>
+In-Reply-To: <210491.patch.fe24c2eaefe4@nixpkgs.nixlore.dev>
+References: <210491@nixpkgs.nixlore.dev> <210491.patch.fe24c2eaefe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210514
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210491#discussion_r1083248699
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10ac7980dfb362330bfba726bf2ca134ca48c1a0.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7034,6 +7034,12 @@
+> [...]
+>      name = "Josh van Leeuwen";
+>    };
+> +  jovalie = {
+> +    email = "jovalie@proton.me";
+> +    github = "jovalie";
+> +    githubId = 18274535;
+> +    name = "Joan Puteri Zheng";
+> +  };
+
+can you break this out as a separate commit?
