@@ -1,23 +1,43 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnma: 1.10.4 -> 1.10.6
-Date: Sat, 21 Jan 2023 09:47:17 +0000
-Message-ID: <211863.c1399218469@nixpkgs.nixlore.dev>
-In-Reply-To: <211863@nixpkgs.nixlore.dev>
-References: <211863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRubyGem: don't use the bash 'type' variable name
+Date: Sat, 21 Jan 2023 09:48:57 +0000
+Message-ID: <211899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211863#issuecomment-1399218469
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211899
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > it will be the first release containing fix that will be addressing the same issue as the patch did
->
-> If you mean [this patch](https://gitlab.gnome.org/GNOME/libnma/-/commit/6c49565725d6ae1ee85a306bed86667e9479242c), It is part of 1.10.6, you can check which tag contains a specific commit in the GitLab web UI:
->
-> https://user-images.githubusercontent.com/20080233/213860095-d193ee24-493c-4f77-8fad-87cc4bca83c9.png
->
-> You can also [download the tarball](https://download.gnome.org/sources/libnma/1.10/libnma-1.10.6.tar.xz) and open `org.gnome.nm-applet.eap.gschema.xml.in` and check line 3 to see if the change is there.
+https://github.com/NixOS/nixpkgs/issues/211671
 
-You are correct I got confused by the other schema that still has the path and looks very similar.
+There is also a fix with an stdenv rebuild in staging, but we don't want to wait so long...
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211899
+base-commit: 68403fe04f6c85853ddd389c9e58dd9b9c8b0a36
