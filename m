@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyd: 1.7.2 -> 1.7.3
-Date: Sat, 21 Jan 2023 08:25:08 +0000
-Message-ID: <211869.merged.1674289508@nixpkgs.nixlore.dev>
-In-Reply-To: <211869@nixpkgs.nixlore.dev>
-References: <211869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cython: 0.29.32 -> 0.29.33
+Date: Sat, 21 Jan 2023 08:33:01 +0000
+Message-ID: <211703.closed.1674289981@nixpkgs.nixlore.dev>
+In-Reply-To: <211703@nixpkgs.nixlore.dev>
+References: <211703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211703
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7b5b0668e2767f6b1937467b5bd25ae42626c3e.
+Closed without merging.
