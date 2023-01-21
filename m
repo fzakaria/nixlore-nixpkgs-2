@@ -1,24 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splatmoji: init at 1.2.0
-Date: Sat, 21 Jan 2023 04:30:00 +0000
-Message-ID: <211874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splatmoji: init at 1.2.0
+Date: Sat, 21 Jan 2023 04:30:01 +0000
+Message-ID: <211874.patch.25b11158150e@nixpkgs.nixlore.dev>
+In-Reply-To: <211874@nixpkgs.nixlore.dev>
+References: <211874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211874/commits/25b11158150e64809ed97d8afbea882719fcac63
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-splatmoji is an emoji chooser. it claims support for Gnome, KDE, and i3, but keyboard-driven desktops is what it's tailored to.
+splatmoji is an emoji chooser. it claims support for Gnome, KDE, and i3,
+but keyboard-driven desktops is what it's tailored to.
 
 demo: <https://raw.githubusercontent.com/cspeterson/splatmoji/master/splatmoji.gif>
 
-`~/.config/splatmoji/splatmoji.conf` must exist before use, to define how to interact with the desktop environment. here's my setup for sway:
-```ini
-# ~/.config/splatmoji/splatmoji.conf
-# ensure `xdotool` & others are on PATH (environment.systemPackages) or
-# substitute their store path below
+`~/.config/splatmoji/splatmoji.conf` must exist before use, to define how
+to interact with the desktop environment. here's my setup for sway:
+
+```
+ # ~/.config/splatmoji/splatmoji.conf
+ # ensure `xdotool` & others are on PATH (environment.systemPackages) or
+ # substitute their store path below
 history_file=/home/colin/.local/state/splatmoji/history
 history_length=5
 paste_command=xdotool key ctrl+v
@@ -26,34 +31,95 @@ rofi_command=fuzzel -d -i -w 60
 xdotool_command=wtype
 xsel_command=xsel -b -i
 ```
+
 then i use it like this to have it type an emoji to whatever's in focus:
 ```sh
 $ splatmoji type
 ```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211874
-base-commit: ad161ee67ce072cdef34d451031d6abebca8e93c
+ pkgs/applications/misc/splatmoji/default.nix | 62 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/applications/misc/splatmoji/default.nix
+
+diff --git a/pkgs/applications/misc/splatmoji/default.nix b/pkgs/applications/misc/splatmoji/default.nix
+new file mode 100644
+index 000000000000..cfe95e5ef5f0
+--- /dev/null
++++ b/pkgs/applications/misc/splatmoji/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, bash
++, fetchFromGitHub
++, fpm
++, gitUpdater
++, jq
++, pandoc
++, shunit2
++, stdenv
++}:
++
++stdenv.mkDerivation rec {
++  pname = "splatmoji";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "cspeterson";
++    repo = "splatmoji";
++    rev = "v${version}";
++    sha256 = "sha256-fsZ8FhLP3vAalRJWUEi/0fe0DlwAz5zZeRZqAuwgv/U=";
++  };
++
++  nativeBuildInputs = [
++    bash
++    fpm
++    jq
++    pandoc
++    shunit2
++  ];
++
++  postPatch = ''
++    patchShebangs ./build.sh
++    patchShebangs ./test/unit_tests
++  '';
++
++  buildPhase = ''
++    ./build.sh ${version} dir
++  '';
++
++  installPhase = ''
++    mkdir -p $out
++    cp -R build/usr/* $out
++
++    patchShebangs $out/bin/splatmoji
++    # splatmoji refers to its lib and data by absolute path
++    sed -i "s:/usr/lib/splatmoji:$out/lib/splatmoji:g" $out/bin/splatmoji
++    sed -i -r "s:/usr/share/+splatmoji:$out/share/splatmoji:g" $out/lib/splatmoji/functions
++  '';
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = with lib; {
++    description = "Quickly look up and input emoji and/or emoticons/kaomoji on your GNU/Linux desktop via pop-up menu";
++    homepage = "https://github.com/cspeterson/splatmoji";
++    changelog = "https://github.com/cspeterson/splatmoji/blob/v${version}/CHANGELOG";
++    license = licenses.mit;
++    maintainers = with maintainers; [ colinsane ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a5d3d46f7f1..78d9a5ca60ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31413,6 +31413,8 @@ with pkgs;
+ 
+   speedread = callPackage ../applications/misc/speedread { };
+ 
++  splatmoji = callPackage ../applications/misc/splatmoji { };
++
+   station = callPackage ../applications/networking/station { };
+ 
+   stochas = callPackage ../applications/audio/stochas { };
