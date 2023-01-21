@@ -1,21 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start Amarok from the icon in the KDE menu
-Date: Sat, 21 Jan 2023 02:57:44 +0000
-Message-ID: <211785.c1399159983@nixpkgs.nixlore.dev>
-In-Reply-To: <211785@nixpkgs.nixlore.dev>
-References: <211785@nixpkgs.nixlore.dev>
+Subject: Re: Debugpy shouldn't depend on gdb on aarch64-darwin
+Date: Sat, 21 Jan 2023 03:13:06 +0000
+Message-ID: <211763.c1399162877@nixpkgs.nixlore.dev>
+In-Reply-To: <211763@nixpkgs.nixlore.dev>
+References: <211763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211785#issuecomment-1399159983
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211763#issuecomment-1399162877
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dbus service isn't there. A quick workaround:
-
-1. copy the org.kde.amarok.desktop file to `~/.local/share/applications`
-2. remove the dbusactivatible line from the file
-3. run `kbuildsycoca5`
-
-You should then be able to launch it normally.
+gdb is necessary for attaching to an already running process, but we can just gate this support by a flag and default it to false for aarch64-darwin (since it's not essential for using debugpy in most cases)
