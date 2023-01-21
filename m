@@ -1,92 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python310Packages.lsprotocol: adjust meta
-Date: Sat, 21 Jan 2023 10:32:52 +0000
-Message-ID: <211901.patch.b74f3813409e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python310Packages.pygls: 0.13.0 -> 1.0.0
+Date: Sat, 21 Jan 2023 10:32:53 +0000
+Message-ID: <211901.patch.bd339f42a3ca@nixpkgs.nixlore.dev>
 In-Reply-To: <211901@nixpkgs.nixlore.dev>
 References: <211901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211901/commits/b74f3813409eeb8ddb3fe1081397d9f69d78001f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211901/commits/bd339f42a3ca825490c15a27ff188a138545bb99
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
----
- .../python-modules/lsprotocol/default.nix     | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+Diff: https://github.com/openlawlibrary/pygls/compare/v0.13.0...v1.0.0
 
-diff --git a/pkgs/development/python-modules/lsprotocol/default.nix b/pkgs/development/python-modules/lsprotocol/default.nix
-index 4cd00f771d8e..3b97c36a1804 100644
---- a/pkgs/development/python-modules/lsprotocol/default.nix
-+++ b/pkgs/development/python-modules/lsprotocol/default.nix
-@@ -1,13 +1,14 @@
- { lib
-+, attrs
- , buildPythonPackage
-+, cattrs
+Changelog: https://github.com/openlawlibrary/pygls/blob/v1.0.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/pygls/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
+index a4e8bca2c8b5..199082cae15e 100644
+--- a/pkgs/development/python-modules/pygls/default.nix
++++ b/pkgs/development/python-modules/pygls/default.nix
+@@ -3,7 +3,7 @@
+ , pythonOlder
  , fetchFromGitHub
- , flit-core
--, cattrs
--, attrs
-+, jsonschema
- , nox
--, pytest
- , pyhamcrest
--, jsonschema
-+, pytest
-+, pythonOlder
- }:
+ , setuptools-scm
+-, pydantic
++, lsprotocol
+ , toml
+ , typeguard
+ , mock
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-@@ -15,10 +16,12 @@ buildPythonPackage rec {
-   version = "2022.0.0a9";
-   format = "pyproject";
+   pname = "pygls";
+-  version = "0.13.0";
++  version = "1.0.0";
+   format = "setuptools";
  
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-6XecPKuBhwtkmZrGozzO+VEryI5wwy9hlvWE1oV6ajk=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "openlawlibrary";
+     repo = "pygls";
+     rev = "v${version}";
+-    hash = "sha256-guwOnB4EEUpucfprNLLr49Yn8EdOpRzzG+cT4NCn0rA=";
++    hash = "sha256-31J4+giK1RDBS52Q/Ia3Y/Zak7fp7gRVTQ7US/eFjtM=";
    };
  
-@@ -28,14 +31,14 @@ buildPythonPackage rec {
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
    ];
  
    propagatedBuildInputs = [
--    cattrs
-     attrs
-+    cattrs
+-    pydantic
++    lsprotocol
+     typeguard
    ];
  
-   checkInputs = [
--    pytest
--    pyhamcrest
-     jsonschema
-+    pyhamcrest
-+    pytest
-   ];
- 
-   checkPhase = ''
-@@ -47,12 +50,14 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
- 
--  pythonImportsCheck = [ "lsprotocol" ];
-+  pythonImportsCheck = [
-+    "lsprotocol"
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/microsoft/lsprotocol";
--    description = "Python implementation of the Language Server Protocol.";
-+    description = "Python implementation of the Language Server Protocol";
-     license = licenses.mit;
--    maintainers = with maintainers; [ doronbehar ];
-+    maintainers = with maintainers; [ doronbehar fab ];
-   };
- }
