@@ -1,51 +1,42 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/43] texlab: 5.0.0 -> 5.1.0
-Date: Sat, 21 Jan 2023 16:25:01 +0000
-Message-ID: <211960.patch.bfea6e3cd49a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/43] cargo-limit: 0.0.9 -> 0.0.10
+Date: Sat, 21 Jan 2023 16:25:02 +0000
+Message-ID: <211960.patch.2a46e0737e39@nixpkgs.nixlore.dev>
 In-Reply-To: <211960@nixpkgs.nixlore.dev>
 References: <211960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211960/commits/bfea6e3cd49a90aa8684fc1251a9b01d62084ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211960/commits/2a46e0737e39f9f3f05dc4ec78ab65fc0344760d
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texlab/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/rust/cargo-limit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index fb118450cfa1..44450f36f492 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -15,16 +15,16 @@ let
- in
+diff --git a/pkgs/development/tools/rust/cargo-limit/default.nix b/pkgs/development/tools/rust/cargo-limit/default.nix
+index 67cd2ae525ce..37ecf5642688 100644
+--- a/pkgs/development/tools/rust/cargo-limit/default.nix
++++ b/pkgs/development/tools/rust/cargo-limit/default.nix
+@@ -8,16 +8,16 @@
+ 
  rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "5.0.0";
-+  version = "5.1.0";
+   pname = "cargo-limit";
+-  version = "0.0.9";
++  version = "0.0.10";
  
    src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = "texlab";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-sLdW/MmgkB8is3+UGBdXA94MssI/7E2CEqC3ILRn804=";
-+    sha256 = "sha256-rTRUiRL8zGZ6F1hzCPpsakXkxSrumLRRNd+CykXw0vo=";
+     owner = "alopatindev";
+     repo = "cargo-limit";
+     rev = version;
+-    sha256 = "sha256-GRitz9LOdZhbakbLZI2BUfZjqXLrsMK2MQJgixiEHaA=";
++    sha256 = "sha256-joWDB9fhCsYVZFZdr+Gfm4JaRlm5kj+CHp34Sx5iQYk=";
    };
  
--  cargoSha256 = "sha256-ks/+2VoilDnxgahOfC9QkyVJ8HE1NEjMsQTdfk1AK3o=";
-+  cargoSha256 = "sha256-c7/5koNdIaQx4x54qvaKI/mdioPICAjrvRhi1Jzxpu0=";
+-  cargoSha256 = "sha256-uiANH9HOvy41FiABTTx2D9Rz1z/F7eITc5aiofaMSfI=";
++  cargoSha256 = "sha256-dwqbG0UFeUQHa0K98ebHfjbcQuQOhK2s6ZxAT6r0cik=";
  
-   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
  
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   # generate the man page
-   postInstall = lib.optionalString (!isCross) ''
-     # TexLab builds man page separately in CI:
--    # https://github.com/latex-lsp/texlab/blob/v5.0.0/.github/workflows/publish.yml#L126-L130
-+    # https://github.com/latex-lsp/texlab/blob/v5.1.0/.github/workflows/publish.yml#L127-L131
-     help2man --no-info "$out/bin/texlab" > texlab.1
-     installManPage texlab.1
-   '';
