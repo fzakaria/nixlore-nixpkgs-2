@@ -1,71 +1,59 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] linden-hill: init at 2011-05-25
-Date: Sat, 21 Jan 2023 14:16:39 +0000
-Message-ID: <211936.patch.0639959365d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] orbitron: fix date, add myself as maintainer
+Date: Sat, 21 Jan 2023 14:16:40 +0000
+Message-ID: <211936.patch.d7a9c6604ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <211936@nixpkgs.nixlore.dev>
 References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/0639959365d446427cba9e7595c9d8552cb88097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936/commits/d7a9c6604ce829359d013a35a7fbebb98e99ba2b
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/linden-hill/default.nix | 32 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/fonts/linden-hill/default.nix
+ pkgs/data/fonts/orbitron/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/data/fonts/linden-hill/default.nix b/pkgs/data/fonts/linden-hill/default.nix
-new file mode 100644
-index 000000000000..f48313fd4ac9
---- /dev/null
-+++ b/pkgs/data/fonts/linden-hill/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, fetchFromGitHub, stdenvNoCC }:
-+
+diff --git a/pkgs/data/fonts/orbitron/default.nix b/pkgs/data/fonts/orbitron/default.nix
+index 973c79f667a3..dcbf0085141e 100644
+--- a/pkgs/data/fonts/orbitron/default.nix
++++ b/pkgs/data/fonts/orbitron/default.nix
+@@ -1,21 +1,21 @@
+ { lib, stdenvNoCC, fetchFromGitHub }:
+ 
+-stdenvNoCC.mkDerivation {
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "linden-hill";
+   pname = "orbitron";
+-  version = "20110526";
 +  version = "2011-05-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "theleagueof";
+ 
+   src = fetchFromGitHub {
+     owner = "theleagueof";
+-    repo = "orbitron";
+-    rev = "13e6a52";
 +    repo = self.pname;
-+    rev = "a3f7ae6c4cac1b7e5ce5269e1fcc6a2fbb9e31ee";
-+    hash = "sha256-EjXcLjzVQeOJgLxGua8t0oMc+APOsONGGpG6VJVCgFw=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
++    rev = "13e6a5222aa6818d81c9acd27edd701a2d744152";
+     hash = "sha256-zjNPVrDUxcQbrsg1/8fFa6Wenu1yuG/XDfKA7NVZ0rA=";
+   };
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -m444 -Dt $out/share/fonts/opentype/orbitron *.otf
+-    install -m444 -Dt $out/share/fonts/ttf/orbitron      *.ttf
++    install -D -m444 -t $out/share/fonts/truetype $src/*.ttf
 +    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A digital version of Frederic Goudy’s Deepdene";
-+    longDescription = ''
-+      Linden Hill is a digital version of Frederic Goudy’s Deepdene. The
-+      package includes roman and italic.
-+    '';
-+    homepage = "https://www.theleagueofmoveabletype.com/linden-hill";
-+    license = lib.licenses.ofl;
-+    maintainers = with lib.maintainers; [ minijackson ];
-+  };
+ 
+     runHook postInstall
+   '';
+@@ -43,6 +43,6 @@ stdenvNoCC.mkDerivation {
+     '';
+     license = licenses.ofl;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.leenaars ];
++    maintainers = with lib.maintainers; [ leenaars minijackson ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23f1ba89f508..504a779797ce 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27318,6 +27318,8 @@ with pkgs;
- 
-   lightly-qt = libsForQt5.callPackage ../data/themes/lightly-qt { };
- 
-+  linden-hill = callPackage ../data/fonts/linden-hill { };
-+
-   line-awesome = callPackage ../data/fonts/line-awesome { };
- 
-   linja-pi-pu-lukin = callPackage ../data/fonts/linja-pi-pu-lukin {};
