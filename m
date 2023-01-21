@@ -1,41 +1,102 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-hammering: init at unstable-2022-11-15
-Date: Sat, 21 Jan 2023 16:22:54 +0000
-Message-ID: <211958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-hammering: init at unstable-2022-11-15
+Date: Sat, 21 Jan 2023 16:22:55 +0000
+Message-ID: <211958.patch.63ff217996b7@nixpkgs.nixlore.dev>
+In-Reply-To: <211958@nixpkgs.nixlore.dev>
+References: <211958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211958/commits/63ff217996b7d470905bbdcac256e144fbf6700d
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jtojnar/nixpkgs-hammering
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211958
-base-commit: 4e9efbd52a507b91e356e2f2a0f3bcc354c38a96
+ pkgs/tools/nix/nixpkgs-hammering/default.nix | 63 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/tools/nix/nixpkgs-hammering/default.nix
+
+diff --git a/pkgs/tools/nix/nixpkgs-hammering/default.nix b/pkgs/tools/nix/nixpkgs-hammering/default.nix
+new file mode 100644
+index 000000000000..8cec4597d30b
+--- /dev/null
++++ b/pkgs/tools/nix/nixpkgs-hammering/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, stdenv
++, makeWrapper
++, python3
++, nix
++}:
++
++let
++  version = "unstable-2022-11-15";
++
++  src = fetchFromGitHub {
++    owner = "jtojnar";
++    repo = "nixpkgs-hammering";
++    rev = "1b038ef38fececb39b65a4cdfa7273ed9d9359b4";
++    hash = "sha256-5wZGGTahP1Tlu+WAgGx8Q9YnnHtyhfScl9j6X3W+Toc=";
++  };
++
++  meta = with lib; {
++    description = "A set of nit-picky rules that aim to point out and explain common mistakes in nixpkgs package pull requests";
++    homepage = "https://github.com/jtojnar/nixpkgs-hammering";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++
++  rust-checks = rustPlatform.buildRustPackage {
++    pname = "nixpkgs-hammering-rust-checks";
++    inherit version src meta;
++    sourceRoot = "${src.name}/rust-checks";
++    cargoHash = "sha256-YiC9mts6h15ZGdLKKmCVNNdTWDPtbDF0J5pwtjc6YKM=";
++  };
++in
++
++stdenv.mkDerivation {
++  pname = "nixpkgs-hammering";
++
++  inherit version src;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ python3 ];
++
++  installPhase = ''
++    runHook preInstall
++
++    AST_CHECK_NAMES=$(find ${rust-checks}/bin -maxdepth 1 -type f -printf "%f:")
++
++    install -Dt $out/bin tools/nixpkgs-hammer
++    wrapProgram $out/bin/nixpkgs-hammer \
++      --prefix PATH : ${lib.makeBinPath [ nix rust-checks ]} \
++      --set AST_CHECK_NAMES ''${AST_CHECK_NAMES%:}
++
++    cp -r lib overlays $out
++
++    runHook postInstall
++  '';
++
++  meta = meta // {
++    mainProgram = "nixpkgs-hammer";
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1df342fa13dd..93f48f592a76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37554,6 +37554,8 @@ with pkgs;
+ 
+   nixpkgs-fmt = callPackage ../tools/nix/nixpkgs-fmt { };
+ 
++  nixpkgs-hammering = callPackage ../tools/nix/nixpkgs-hammering { };
++
+   rnix-hashes = callPackage ../tools/nix/rnix-hashes { };
+ 
+   nixos-artwork = callPackage ../data/misc/nixos-artwork { };
