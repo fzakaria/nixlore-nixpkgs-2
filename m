@@ -1,25 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: Authelia
-Date: Mon, 09 Jan 2023 14:00:31 +0000
-Message-ID: <165345.c1375664926@nixpkgs.nixlore.dev>
-In-Reply-To: <165345@nixpkgs.nixlore.dev>
-References: <165345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.rresult: 0.6.0 -> 0.7.0
+Date: Sat, 21 Jan 2023 17:19:51 +0000
+Message-ID: <165097.c1399292523@nixpkgs.nixlore.dev>
+In-Reply-To: <165097@nixpkgs.nixlore.dev>
+References: <165097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/165345#issuecomment-1375664926
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165097#issuecomment-1399292523
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dit7ya, sorry I've been dragging my feet a bit on this PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Building the front end from source is very nice. My PR just grabs the frontend from GH releases, this started pre `buildNpmPackage` being merged.
-
-We might be able to add pnpm lockfile support to [fetch-npm-deps](https://github.com/NixOS/nixpkgs/tree/nixos-22.11/pkgs/build-support/node/fetch-npm-deps) at some point :shrug: 
-
-How did you generate the lockfile? The commonly accepted method looks like `pnpm install` then `npm install --only-lock-file` but I think that still leads to differences
-
-https://github.com/pnpm/pnpm/discussions/3367#discussioncomment-2919171
-
-Since the package.json is actually very strict and not using any semver symbols like `^` it might actually remain accurate so we might not have that issue
+https://discourse.nixos.org/t/prs-already-reviewed/2617/811
