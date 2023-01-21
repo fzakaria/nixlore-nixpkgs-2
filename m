@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discussion about PIE and golang
-Date: Sat, 21 Jan 2023 21:31:02 +0000
-Message-ID: <211951.c1399336447@nixpkgs.nixlore.dev>
-In-Reply-To: <211951@nixpkgs.nixlore.dev>
-References: <211951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nheko: build with gcc 11
+Date: Sat, 21 Jan 2023 21:46:17 +0000
+Message-ID: <211776.c1399338766@nixpkgs.nixlore.dev>
+In-Reply-To: <211776@nixpkgs.nixlore.dev>
+References: <211776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211951#issuecomment-1399336447
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211776#issuecomment-1399338766
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  which is the case in pkgsMusl (but not in the normal glibc package set, since the pie hardening flag is disabled there).
+> unless it was a security fix or something, i’d push to revert that branch to a version that ...
 
-Why is it enabled by default for musl? A quick grep through the repo shows that it's disabled in quite a few places for musl, seems like something that isn't `go` specific, shouldn't this be fixed in `stdenv` instead?
+Nothing in particular, I normally backport updates for leaf packages like nheko. Sorry I didn't pay attention to the aarch64 failure, I guess I assume it was already broken. I'm ok with reverting.
