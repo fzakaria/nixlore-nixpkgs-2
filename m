@@ -1,15 +1,17 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Improve error from `stdenv` when `srcs` is used with colliding directories
-Date: Sat, 21 Jan 2023 11:33:32 +0000
-Message-ID: <211910.c1399233900@nixpkgs.nixlore.dev>
-In-Reply-To: <211910@nixpkgs.nixlore.dev>
-References: <211910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 1.18.0 -> 1.19.0
+Date: Sat, 21 Jan 2023 11:34:35 +0000
+Message-ID: <211903.r1264616800@nixpkgs.nixlore.dev>
+In-Reply-To: <211903@nixpkgs.nixlore.dev>
+References: <211903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211910#issuecomment-1399233900
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211903#pullrequestreview-1264616800
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm only now realizing this doesn't give the error output I was hoping in the problematic cases... :man_facepalming: I'm going to have to include an explicit check.
+Approved.
+
+Reviewed-by: aacebedo <aacebedo@users.noreply.github.com>
