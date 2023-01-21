@@ -1,88 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python311Packages.paver: add missing input
-Date: Sat, 21 Jan 2023 15:46:37 +0000
-Message-ID: <211952.patch.9cef2ea597d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python311Packages.python_fedora: update meta
+Date: Sat, 21 Jan 2023 15:46:38 +0000
+Message-ID: <211952.patch.92bb58819b76@nixpkgs.nixlore.dev>
 In-Reply-To: <211952@nixpkgs.nixlore.dev>
 References: <211952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211952/commits/9cef2ea597d6bf277c4e02a9a04ccc3b777ab26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211952/commits/92bb58819b76da9838909dfc499666e0368eca86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paver/default.nix          | 44 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 12 deletions(-)
+ .../python-modules/python_fedora/default.nix  | 47 ++++++++++++++++---
+ 1 file changed, 40 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paver/default.nix b/pkgs/development/python-modules/paver/default.nix
-index 8721ef3dd601..d46d6eaa2934 100644
---- a/pkgs/development/python-modules/paver/default.nix
-+++ b/pkgs/development/python-modules/paver/default.nix
-@@ -1,33 +1,53 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, nose
- , cogapp
+diff --git a/pkgs/development/python-modules/python_fedora/default.nix b/pkgs/development/python-modules/python_fedora/default.nix
+index 6a5c6a304f14..7f4e6e2a4fd5 100644
+--- a/pkgs/development/python-modules/python_fedora/default.nix
++++ b/pkgs/development/python-modules/python_fedora/default.nix
+@@ -1,22 +1,55 @@
+-{ lib, buildPythonPackage, fetchPypi, kitchen, requests, bunch, paver
+-, six, munch, urllib3, beautifulsoup4, openidc-client, lockfile }:
++{ lib
++, beautifulsoup4
++, buildPythonPackage
++, bunch
 +, fetchPypi
- , mock
-+, nose
-+, pytestCheckHook
++, kitchen
++, lockfile
++, munch
++, openidc-client
++, paver
 +, pythonOlder
++, requests
 +, six
- , virtualenv
- }:
++, urllib3
++}:
  
  buildPythonPackage rec {
-+  pname = "paver";
-   version = "1.3.4";
--  pname   = "Paver";
+   pname = "python-fedora";
+   version = "1.1.1";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
--    inherit pname version;
--    sha256 = "d3e6498881485ab750efe40c5278982a9343bc627e137b11adced627719308c7";
-+    pname = "Paver";
-+    inherit version;
-+    hash = "sha256-0+ZJiIFIWrdQ7+QMUniYKpNDvGJ+E3sRrc7WJ3GTCMc=";
+     inherit pname version;
+-    sha256 = "56b9d841a39b4030e388e90c7b77dacd479f1ce5e2ff9b18c3954d97d5709a19";
++    hash = "sha256-VrnYQaObQDDjiOkMe3fazUefHOXi/5sYw5VNl9Vwmhk=";
    };
- 
--  buildInputs = [ cogapp mock virtualenv ];
+-  propagatedBuildInputs = [ kitchen requests bunch paver lockfile
+-    six munch urllib3 beautifulsoup4 openidc-client ];
++
 +  propagatedBuildInputs = [
++    beautifulsoup4
++    bunch
++    kitchen
++    lockfile
++    munch
++    openidc-client
++    paver
++    requests
 +    six
++    urllib3
 +  ];
 +
-+  checkInputs = [
-+    cogapp
-+    mock
-+    nose
-+    pytestCheckHook
-+    virtualenv
-+  ];
+   doCheck = false;
  
--  propagatedBuildInputs = [ nose ];
 +  pythonImportsCheck = [
-+    "paver"
++    "fedora"
 +  ];
- 
--  # the tests do not pass
--  doCheck = false;
-+  disabledTestPaths = [
-+    # Test depends on distutils
-+    "paver/tests/test_setuputils.py"
-+  ];
- 
++
    meta = with lib; {
-     description = "A Python-based build/distribution/deployment scripting tool";
--    homepage    = "https://github.com/paver/paver";
-+    homepage = "https://github.com/paver/paver";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ lovek323 ];
--    platforms   = platforms.unix;
+-    description = "Python Fedora Module";
++    description = "Module to interact with the infrastructure of the Fedora Project";
+     homepage = "https://github.com/fedora-infra/python-fedora";
+-    license = licenses.lgpl2;
++    changelog = "https://github.com/fedora-infra/python-fedora/releases/tag/1.1.1";
++    license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ ];
    };
--
  }
