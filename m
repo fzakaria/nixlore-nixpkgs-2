@@ -1,32 +1,58 @@
-From: "linsui" <linsui555@gmail.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helvum: fix build
-Date: Sat, 21 Jan 2023 04:05:19 +0000
-Message-ID: <211872.patch.c58270a3c9fb@nixpkgs.nixlore.dev>
-In-Reply-To: <211872@nixpkgs.nixlore.dev>
-References: <211872@nixpkgs.nixlore.dev>
+Subject: Re: platformio depends on <= starlette 0.21.0, but attempts to build with Nixpkgs's 0.23.0
+Date: Sat, 21 Jan 2023 04:12:42 +0000
+Message-ID: <211707.c1399173057@nixpkgs.nixlore.dev>
+In-Reply-To: <211707@nixpkgs.nixlore.dev>
+References: <211707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211872/commits/c58270a3c9fb46060ac9b1497993ecabc9f590fa
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211707#issuecomment-1399173057
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/helvum/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> Here's my workaround to get it to build again:
+> 
+> ```diff
+> diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+> index a9b6e156b87..1d5cd60022f 100644
+> --- a/pkgs/development/embedded/platformio/core.nix
+> +++ b/pkgs/development/embedded/platformio/core.nix
+> @@ -42,7 +42,18 @@ with python3.pkgs; buildPythonApplication rec {
+>      requests
+>      semantic-version
+>      spdx-license-list-data.json
+> -    starlette
+> +    (starlette.overrideAttrs
+> +      (old: rec {
+> +        version = "0.21.0";
+> +        src = fetchPypi {
+> +          pname = "starlette";
+> +          inherit version;
+> +          hash = "sha256-sbUjBe6PfPxIzeODSW98EauJfNcRKzPZmLExfcjvkCc=";
+> +        };
+> +        postPatch = "";
+> +        doCheck = false;
+> +        doInstallCheck = false;
+> +      }))
+>      tabulate
+>      uvicorn
+>      wsproto
+> ```
 
-diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
-index 798af97ab32f..684f074b4e61 100644
---- a/pkgs/applications/audio/helvum/default.nix
-+++ b/pkgs/applications/audio/helvum/default.nix
-@@ -50,6 +50,9 @@ stdenv.mkDerivation rec {
-     pipewire
-   ];
- 
-+  # FIXME: workaround for Pipewire 0.3.64 deprecated API change, remove when fixed upstream
-+  NIX_CFLAGS_COMPILE = [ "-DPW_ENABLE_DEPRECATED" ];
-+
-   meta = with lib; {
-     description = "A GTK patchbay for pipewire";
-     homepage = "https://gitlab.freedesktop.org/pipewire/helvum";
+The [original derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/starlette/default.nix) actually fetches sources from GitHub instead of PyPI.
+
+I built it like this, and didn't need to disable any tests - not sure if that's related?
+
+```nix
+starlette.overrideAttrs ({ pname, ... }: rec {
+  version = "0.21.0";
+  src = fetchFromGitHub {
+    owner = "encode";
+    repo = pname;
+    rev = version;
+    hash = "sha256-wZtlKCD7eE4sCKfhFgWXywACAes8uo4HXkicJAMcgqk=";
+  };
+})
+```
