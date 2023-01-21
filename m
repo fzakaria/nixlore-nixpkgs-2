@@ -1,21 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.wheel: 0.37.1 -> 0.38.4
-Date: Sat, 21 Jan 2023 12:22:49 +0000
-Message-ID: <210131.r1264620408@nixpkgs.nixlore.dev>
-In-Reply-To: <210131@nixpkgs.nixlore.dev>
-References: <210131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.11] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
+Date: Sat, 21 Jan 2023 14:43:22 +0000
+Message-ID: <210061.c1399264217@nixpkgs.nixlore.dev>
+In-Reply-To: <210061@nixpkgs.nixlore.dev>
+References: <210061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210131#pullrequestreview-1264620408
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210061#issuecomment-1399264217
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> 21 packages failed to build:
+> 
+>     * chromium
+> 
+>     * cqrlog
+> [...]
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/2zg9kkq8vnw9214xb0ilg0c0l2ir5kyg-wheel-0.38.4-source.drv':
-         specified: sha256-t6jV2iGBLYF7FCkt/SWcYqR2wzOHxAcFC6RhnKgv/Pk=
-            got:    sha256-yZLU0t/nz6kfnnoLL15bybOxN4+SJUaTJsCpGffl1QU=
-```
+@LunNova: I think you also hit some machine resource limits
