@@ -1,15 +1,20 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/goeland: init
-Date: Sat, 21 Jan 2023 04:06:12 +0000
-Message-ID: <206099.merged.1674273972@nixpkgs.nixlore.dev>
-In-Reply-To: <206099@nixpkgs.nixlore.dev>
-References: <206099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 8.9.1 -> 9.0.0
+Date: Sat, 21 Jan 2023 05:48:23 +0000
+Message-ID: <206240.c1399186265@nixpkgs.nixlore.dev>
+In-Reply-To: <206240@nixpkgs.nixlore.dev>
+References: <206240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206099
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206240#issuecomment-1399186265
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad161ee67ce072cdef34d451031d6abebca8e93c.
+With the interpreter fixes, I still cannot start GitKraken on Wayland (it worked before the update):
+
+```
+$ gitkraken
+[96242:0121/164716.352396:ERROR:sandbox_linux.cc(377)] InitializeSandbox() called with multiple threads in process gpu-process.
+```
