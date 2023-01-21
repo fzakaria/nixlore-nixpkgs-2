@@ -1,54 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "me00001" <me00001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sqlalchemy-migrate: mark broken on python 3.11
-Date: Sat, 21 Jan 2023 20:09:11 +0000
-Message-ID: <211984.patch.bda05fe2a3dd@nixpkgs.nixlore.dev>
-In-Reply-To: <211984@nixpkgs.nixlore.dev>
-References: <211984@nixpkgs.nixlore.dev>
+Subject: paper-note: build failed
+Date: Sat, 21 Jan 2023 20:10:04 +0000
+Message-ID: <211985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211984/commits/bda05fe2a3dd49b225b2299488956562c52e9508
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211985
+X-GitHub-Login: me00001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sqlalchemy-migrate/default.nix            | 22 ++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. be in nixos-unstable
+2. upgrade
+3. paper-note build will failed
+### Build log
+https://paste.dismail.de/?c7d3b6c1b6897ee4#Eme9MdchDD3uFhVyGj72tDsVbnuj2QSZ3d6NzmCL68Wo
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
-index bfae1d7b3b9d..e1f7fa15f589 100644
---- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
-@@ -1,6 +1,19 @@
--{ lib, stdenv, buildPythonPackage, fetchPypi, fetchpatch, python
--, scripttest, pytz, pbr, tempita, decorator, sqlalchemy
--, six, sqlparse, testrepository
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, python
-+, pythonAtLeast
-+, scripttest
-+, pytz
-+, pbr
-+, tempita
-+, decorator
-+, sqlalchemy
-+, six
-+, sqlparse
-+, testrepository
- }:
- 
- buildPythonPackage rec {
-@@ -51,5 +64,8 @@ buildPythonPackage rec {
-     description = "Schema migration tools for SQLAlchemy";
-     license = licenses.asl20;
-     maintainers = teams.openstack.members ++ (with maintainers; [ makefu ]);
-+    # using deprecated inspect.getargspec function
-+    # https://bugs.launchpad.net/sqlalchemy-migrate/+bug/2003619
-+    broken = pythonAtLeast "3.11";
-   };
- }
+### Additional context
+Add any other context about the problem here.
+```
+Dependency libadwaita-1 found: NO found 1.2.1 but need: '1.2.0'
+Did not find CMake 'cmake'
+Found CMake: NO
+Run-time dependency libadwaita-1 found: NO 
+```
+### Notify maintainers
+
+@j0lol
+me@j0.lol
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.3, NixOS, 23.05 (Stoat), 23.05pre443927.6dccdc45851`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos"`
+ - channels(suliman): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211985
