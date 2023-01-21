@@ -1,20 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ivpn{,-service}: init at 3.10.0
+Subject: Re: [PATCH 0/2] python310Packages.pytelegrambotapi: 4.8.0 -> 4.9.0
 Date: Sat, 21 Jan 2023 19:00:44 +0000
-Message-ID: <211888.c1399312294@nixpkgs.nixlore.dev>
-In-Reply-To: <211888@nixpkgs.nixlore.dev>
-References: <211888@nixpkgs.nixlore.dev>
+Message-ID: <211909.c1399312296@nixpkgs.nixlore.dev>
+In-Reply-To: <211909@nixpkgs.nixlore.dev>
+References: <211909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211888#issuecomment-1399312294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211909#issuecomment-1399312296
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211888` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 211909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages built:
 
-- ivpn
-- ivpn-service
+- python310Packages.pytelegrambotapi
+- python311Packages.pytelegrambotapi
