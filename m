@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fossil: fix cross
-Date: Sat, 21 Jan 2023 15:42:18 +0000
-Message-ID: <211283.rc1083303300@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jan 2023 15:48:19 +0000
+Message-ID: <211283.rc1083303842@nixpkgs.nixlore.dev>
 In-Reply-To: <211283.rc1081415498@nixpkgs.nixlore.dev>
 References: <211283@nixpkgs.nixlore.dev> <211283.rc1081415498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211283#discussion_r1083303300
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211283#discussion_r1083303842
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,10 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  depsBuildBuild = [ buildPackages.stdenv.cc ];
 
-mkDerivation can't depend on pkgs and even if it could i wouldn't agree
+> mkDerivation can't depend on pkgs and even if it could i wouldn't agree
 
-
-if stdenv.cc was spliced then we wouldn't have to depend on buildPackages explicitly and depsBuildBuild would automatically pick the correct drv
-(currently no `pkgsCross.aarch64-multiplatform.__splicedPackages.stdenv.cc.__spliced` )
-
-semi-related issue https://github.com/NixOS/nixpkgs/issues/211340
+Absolutely not, I agree. What I meant though is to have an optional build -> build stdenv in the cross stdenv to build tools used during the build.
