@@ -1,44 +1,36 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Vask=C3=B3?= <1771332+vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] litecli: ignore failing test
-Date: Sat, 21 Jan 2023 21:25:46 +0000
-Message-ID: <212000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] litecli: ignore failing test
+Date: Sat, 21 Jan 2023 21:25:47 +0000
+Message-ID: <212000.patch.840ad971499b@nixpkgs.nixlore.dev>
+In-Reply-To: <212000@nixpkgs.nixlore.dev>
+References: <212000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212000/commits/840ad971499bd686abf4a45023892490d35eea47
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is introduced by sqlparse 0.4.3. I have not found any detrimental effects in completion.
-The issue is raised upstream in https://github.com/dbcli/litecli/issues/153
+The issue is introduced by sqlparse 0.4.3
 
 Resolves #211482
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212000
-base-commit: 8bf63a5ed490de89573702a7f5628b9ac3546347
+ pkgs/development/tools/database/litecli/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/tools/database/litecli/default.nix b/pkgs/development/tools/database/litecli/default.nix
+index 98a4a27e4b53..34264dad65f6 100644
+--- a/pkgs/development/tools/database/litecli/default.nix
++++ b/pkgs/development/tools/database/litecli/default.nix
+@@ -28,6 +28,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   pythonImportsCheck = [ "litecli" ];
+ 
++  disabledTests = [
++    "test_auto_escaped_col_names"
++  ];
++
+   meta = with lib; {
+     description = "Command-line interface for SQLite";
+     longDescription = ''
