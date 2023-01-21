@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-music: 1.18.0 -> 1.19.0
-Date: Sat, 21 Jan 2023 11:03:28 +0000
-Message-ID: <211903.patch.d6f5a817db22@nixpkgs.nixlore.dev>
-In-Reply-To: <211903@nixpkgs.nixlore.dev>
-References: <211903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] bazel_6: 6.0.0-pre.20220720.3 -> 6.0.0
+Date: Sat, 21 Jan 2023 11:07:58 +0000
+Message-ID: <211904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211903/commits/d6f5a817db226ca035804c0b8cd2dc1a944cc27f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211904
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/youtube-music/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #211292.
 
-diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-index 6a7d7a9dc770..ed36ab263a05 100644
---- a/pkgs/applications/audio/youtube-music/default.nix
-+++ b/pkgs/applications/audio/youtube-music/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "youtube-music";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchurl {
-     url = "https://github.com/th-ch/youtube-music/releases/download/v${version}/YouTube-Music-${version}.AppImage";
--    sha256 = "sha256-7U+zyLyXMVVMtRAT5yTEUqS3/qP5Kx/Yuu263VcsbAE=";
-+    sha256 = "sha256-o/a+6EKPEcE9waXQK3hxtp7FPqokteoUAt0iOJk8bYw=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/211904
+base-commit: 62ffdb32823e8d8caca00d0d75ac8e02212de76b
