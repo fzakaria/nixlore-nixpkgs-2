@@ -1,12 +1,12 @@
 From: "jdbaldry" <jdbaldry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Sat, 21 Jan 2023 17:15:15 +0000
-Message-ID: <201562.rc1083312643@nixpkgs.nixlore.dev>
-In-Reply-To: <201562.rc1054991736@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev> <201562.rc1054991736@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jan 2023 17:15:49 +0000
+Message-ID: <201562.rc1083312710@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.rc1054991863@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.rc1054991863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1083312643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1083312710
 X-GitHub-Login: jdbaldry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,82 @@
 > [...]
 > +
-> +  cmakeFlags = [
-> +    "-DOSQUERY_VERSION=${version}"
-> +    "-DOSQUERY_OPENSSL_ARCHIVE_PATH=${opensslArchive}"
-> +  ];
+> +  passthru.tests.osquery = nixosTests.osquery;
 > +
-> +  postFixup = ''
-> +    patchelf --set-rpath "${lib.makeLibraryPath buildInputs }:$(patchelf --print-rpath $out/bin/osqueryd)" "$out/bin/osqueryd"
+> +  meta = with lib; {
+> +    description = "SQL powered operating system instrumentation, monitoring, and analytics. The system controls table is not included as it does not presently compile with the Nixpkgs toolchain. For more information, refer to https://github.com/osquery/osquery/issues/7823";
+> +    homepage = "https://osquery.io";
+> +    license = licenses.bsd3;
+> +    platforms = platforms.linux;
 
-Unfortunately, even when I use `llvmPackage.libunwind` as a propagated build input, the shared library `libunwind.so.1` is not found.
+I think it should work on both but I haven't been able to test it on MacOS myself. Should I optimistically set it to both?
