@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.typed-settings: 2.0.0 -> 2.0.2
-Date: Sat, 21 Jan 2023 12:50:47 +0000
-Message-ID: <211926.c1399245759@nixpkgs.nixlore.dev>
-In-Reply-To: <211926@nixpkgs.nixlore.dev>
-References: <211926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/make-options-doc: render with markdown-it-py
+Date: Sat, 21 Jan 2023 12:52:12 +0000
+Message-ID: <211598.c1399245985@nixpkgs.nixlore.dev>
+In-Reply-To: <211598@nixpkgs.nixlore.dev>
+References: <211598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211926#issuecomment-1399245759
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211598#issuecomment-1399245985
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Not just module chapters, right? We want to do this for the entire NixOS manual?
 
-  2 packages built:
-
-- python310Packages.typed-settings
-- python311Packages.typed-settings
+ultimately yes. that list wasn't the entire plan, just a few things that seem like logical next steps on the way to getting rid of docbook :)
