@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] giflib: patch to fix CVE-2022-28506
-Date: Sat, 21 Jan 2023 12:24:47 +0000
-Message-ID: <210520.merged.1674303887@nixpkgs.nixlore.dev>
+Date: Sat, 21 Jan 2023 12:25:25 +0000
+Message-ID: <210520.c1399241972@nixpkgs.nixlore.dev>
 In-Reply-To: <210520@nixpkgs.nixlore.dev>
 References: <210520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210520
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210520#issuecomment-1399241972
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1399da54e0f55f570c2b1058a2d95b3331743625.
+Successfully created backport PR #211921 for `staging-22.11`.
