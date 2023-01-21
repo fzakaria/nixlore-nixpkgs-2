@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vagrant fails to build on NixOS x86_64
-Date: Sat, 21 Jan 2023 20:48:56 +0000
-Message-ID: <211153.c1399329856@nixpkgs.nixlore.dev>
-In-Reply-To: <211153@nixpkgs.nixlore.dev>
-References: <211153@nixpkgs.nixlore.dev>
+Subject: Re: litecli: build fails due to failing test
+Date: Sat, 21 Jan 2023 21:01:52 +0000
+Message-ID: <211482.c1399331908@nixpkgs.nixlore.dev>
+In-Reply-To: <211482@nixpkgs.nixlore.dev>
+References: <211482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211153#issuecomment-1399329856
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211482#issuecomment-1399331908
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's this kernel bug, I suspect: https://utcc.utoronto.ca/~cks/space/blog/linux/KernelBindBugIn6016
+After bisecting I've found that the breakage is introduced by updating `sqlparse` to 0.4.3 in 539f174c28346323df925c65fcda7cea866c832e. 
+
+I've raised this [upstream](https://github.com/dbcli/litecli/issues/153). It seems to be safe to ignore this error in nixpkgs.
