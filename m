@@ -1,29 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: expand the steaming pile of unsandboxable tests
-Date: Sat, 21 Jan 2023 09:26:43 +0000
-Message-ID: <211896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: expand the steaming pile of unsandboxable tests
+Date: Sat, 21 Jan 2023 09:26:44 +0000
+Message-ID: <211896.patch.c040a98a33b2@nixpkgs.nixlore.dev>
+In-Reply-To: <211896@nixpkgs.nixlore.dev>
+References: <211896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211896/commits/c040a98a33b29ba58571702e606c322c22dd15ad
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I can't reproduce OfBorg's failure on my own hardware:
-
-  https://logs.nix.ci/?key=nixos/nixpkgs.209870&attempt_id=0d5c4dad-7738-4204-ad65-25f6ab51a5cf
-
-LibUV tests are ultra-flaky.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] aarch64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://logs.nix.ci/?key=nixos/nixpkgs.209870&attempt_id=0d5c4dad-7738-4204-ad65-25f6ab51a5cf
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/211896
-base-commit: 1b659cb5f84581925af74a58f65b781c0570ddc0
+ pkgs/development/libraries/libuv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index a350cd378bce..ec5a90cec87f 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+       "get_passwd" # passed on NixOS but failed on other Linuxes
+       "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
+       "fs_fstat" # https://github.com/libuv/libuv/issues/2235#issuecomment-1012086927
++
++      # Assertion failed in test/test-tcp-bind6-error.c on line 60: r == UV_EADDRINUSE
++      # Assertion failed in test/test-tcp-bind-error.c on line 99: r == UV_EADDRINUSE
++      "tcp_bind6_error_addrinuse" "tcp_bind_error_addrinuse_listen"
+     ] ++ lib.optionals stdenv.isDarwin [
+         # Sometimes: timeout (no output), failed uv_listen. Someone
+         # should report these failures to libuv team. There tests should
