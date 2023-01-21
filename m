@@ -1,80 +1,69 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] stdenv: fix SC2223
-Date: Sat, 21 Jan 2023 12:33:10 +0000
-Message-ID: <211923.patch.0e8263ce73cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] stdenv: fix SC2004 & SC2086
+Date: Sat, 21 Jan 2023 12:33:11 +0000
+Message-ID: <211923.patch.0417f953e2b4@nixpkgs.nixlore.dev>
 In-Reply-To: <211923@nixpkgs.nixlore.dev>
 References: <211923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/0e8263ce73cc3f78bd94b37db87fe47060761ce3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923/commits/0417f953e2b46d37fd68704d7bb24181c9c03274
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In pkgs/stdenv/generic/setup.sh line 36:
-    : ${outputs:=out}
-      ^-------------^ SC2223 (info): This default assignment may cause DoS due to globbing. Quote it.
+SC2004 (style): $/${} is unnecessary on arithmetic variables.
+SC2086 (info): Double quote to prevent globbing and word splitting.
 ---
- pkgs/stdenv/generic/setup.sh | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index be68c76d6384..62fbf9d986a9 100644
+index 62fbf9d986a9..af8c190f8534 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -32,7 +32,7 @@ if [ -n "$__structuredAttrs" ]; then
-     export NIX_ATTRS_JSON_FILE="$NIX_BUILD_TOP/.attrs.json"
-     export NIX_ATTRS_SH_FILE="$NIX_BUILD_TOP/.attrs.sh"
- else
--    : ${outputs:=out}
-+    : "${outputs:=out}"
- fi
+@@ -879,7 +879,7 @@ substituteStream() {
+ # fail loudly if provided with a binary (containing null bytes)
+ consumeEntire() {
+     # read returns non-0 on EOF, so we want read to fail
+-    if IFS='' read -r -d '' $1 ; then
++    if IFS='' read -r -d '' "$1" ; then
+         echo "consumeEntire(): ERROR: Input null bytes, won't process" >&2
+         return 1
+     fi
+@@ -1436,7 +1436,7 @@ installCheckPhase() {
+         echo "no Makefile or custom installCheckPhase, doing nothing"
+     #TODO(@oxij): should flagsArray influence make -n?
+     elif [[ -z "${installCheckTarget:-}" ]] \
+-       && ! make -n ${makefile:+-f $makefile} ${installCheckTarget:-installcheck} >/dev/null 2>&1; then
++       && ! make -n ${makefile:+-f $makefile} "${installCheckTarget:-installcheck}" >/dev/null 2>&1; then
+         echo "no installcheck target in ${makefile:-Makefile}, doing nothing"
+     else
+         # Old bash empty array hack
+@@ -1503,14 +1503,14 @@ showPhaseFooter() {
+     local startTime="$2"
+     local endTime="$3"
+     local delta=$(( endTime - startTime ))
+-    (( $delta < 30 )) && return
++    (( delta < 30 )) && return
  
- getAllOutputNames() {
-@@ -393,7 +393,7 @@ fi
- # implementation uses zip archive and zip does not support dates going back to
- # 1970.
- export SOURCE_DATE_EPOCH
--: ${SOURCE_DATE_EPOCH:=315532800}
-+: "${SOURCE_DATE_EPOCH:=315532800}"
+     local H=$((delta/3600))
+     local M=$((delta%3600/60))
+     local S=$((delta%60))
+     echo -n "$phase completed in "
+-    (( $H > 0 )) && echo -n "$H hours "
+-    (( $M > 0 )) && echo -n "$M minutes "
++    (( H > 0 )) && echo -n "$H hours "
++    (( M > 0 )) && echo -n "$M minutes "
+     echo "$S seconds"
+ }
  
+@@ -1552,7 +1552,7 @@ genericBuild() {
+         if [[ "$curPhase" = distPhase && -z "${doDist:-}" ]]; then continue; fi
  
- # Wildcard expansions that don't match should expand to an empty list.
-@@ -605,12 +605,12 @@ findInputs() {
- # in each list must be store paths, and therefore space-free.
+         if [[ -n $NIX_LOG_FD ]]; then
+-            echo "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }" >&$NIX_LOG_FD
++            echo "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }" >&"$NIX_LOG_FD"
+         fi
  
- # Make sure all are at least defined as empty
--: ${depsBuildBuild=} ${depsBuildBuildPropagated=}
--: ${nativeBuildInputs=} ${propagatedNativeBuildInputs=} ${defaultNativeBuildInputs=}
--: ${depsBuildTarget=} ${depsBuildTargetPropagated=}
--: ${depsHostHost=} ${depsHostHostPropagated=}
--: ${buildInputs=} ${propagatedBuildInputs=} ${defaultBuildInputs=}
--: ${depsTargetTarget=} ${depsTargetTargetPropagated=}
-+: "${depsBuildBuild=}" "${depsBuildBuildPropagated=}"
-+: "${nativeBuildInputs=}" "${propagatedNativeBuildInputs=}" "${defaultNativeBuildInputs=}"
-+: "${depsBuildTarget=}" "${depsBuildTargetPropagated=}"
-+: "${depsHostHost=}" "${depsHostHostPropagated=}"
-+: "${buildInputs=}" "${propagatedBuildInputs=}" "${defaultBuildInputs=}"
-+: "${depsTargetTarget=}" "${depsTargetTargetPropagated=}"
- 
- for pkg in ${depsBuildBuild[@]} ${depsBuildBuildPropagated[@]}; do
-     findInputs "$pkg" -1 -1
-@@ -1070,7 +1070,7 @@ unpackPhase() {
-     # Find the source directory.
- 
-     # set to empty if unset
--    : ${sourceRoot=}
-+    : "${sourceRoot=}"
- 
-     if [ -n "${setSourceRoot:-}" ]; then
-         runOneHook setSourceRoot
-@@ -1174,7 +1174,7 @@ configurePhase() {
-     runHook preConfigure
- 
-     # set to empty if unset
--    : ${configureScript=}
-+    : "${configureScript=}"
- 
-     if [[ -z "$configureScript" && -x ./configure ]]; then
-         configureScript=./configure
+         showPhaseHeader "$curPhase"
