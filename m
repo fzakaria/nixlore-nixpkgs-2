@@ -1,34 +1,47 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: expand the steaming pile of unsandboxable tests
-Date: Sat, 21 Jan 2023 09:26:44 +0000
-Message-ID: <211896.patch.c040a98a33b2@nixpkgs.nixlore.dev>
-In-Reply-To: <211896@nixpkgs.nixlore.dev>
-References: <211896@nixpkgs.nixlore.dev>
+Subject: `crystal.buildCrystalPackage` not running scripts
+Date: Sat, 21 Jan 2023 09:29:27 +0000
+Message-ID: <211897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211896/commits/c040a98a33b29ba58571702e606c322c22dd15ad
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211897
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://logs.nix.ci/?key=nixos/nixpkgs.209870&attempt_id=0d5c4dad-7738-4204-ad65-25f6ab51a5cf
----
- pkgs/development/libraries/libuv/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index a350cd378bce..ec5a90cec87f 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
-       "get_passwd" # passed on NixOS but failed on other Linuxes
-       "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
-       "fs_fstat" # https://github.com/libuv/libuv/issues/2235#issuecomment-1012086927
-+
-+      # Assertion failed in test/test-tcp-bind6-error.c on line 60: r == UV_EADDRINUSE
-+      # Assertion failed in test/test-tcp-bind-error.c on line 99: r == UV_EADDRINUSE
-+      "tcp_bind6_error_addrinuse" "tcp_bind_error_addrinuse_listen"
-     ] ++ lib.optionals stdenv.isDarwin [
-         # Sometimes: timeout (no output), failed uv_listen. Someone
-         # should report these failures to libuv team. There tests should
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Put an `ls -al` in the `preBuild` of #195395
+2. Try to build #195395
+3. Notice that there is no `bin` even though the `postInstall` script in the dependency gi-crystal creates `bin`
+
+### Expected behavior
+The `postInstall` script from gi-crystal is run.
+
+### Additional context
+I need the `bin/gi-crystal` to generate bindings for Collision.
+
+### Notify maintainers
+@david50407 @manveru @peterhoeg
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[annaaurora@LenOwO:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.86, NixOS, 23.05 (Stoat), 23.05.20230105.a518c77`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos"`
+ - channels(annaaurora): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/211897
