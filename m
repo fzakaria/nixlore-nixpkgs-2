@@ -1,48 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "shashurup" <shashurup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] php81Extensions.opcache, php81Extensions.opcache: fix test
-Date: Sun, 22 Jan 2023 18:25:29 +0000
-Message-ID: <212149.patch.23bf3096b785@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] Merge pull request #209838 from NixOS/backport-209745-to-release-22.11
+Date: Sun, 22 Jan 2023 18:25:30 +0000
+Message-ID: <212149.patch.ec77c0cde954@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/23bf3096b78541e2a914ae59ac153df73180a6f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/ec77c0cde954e1e666a6e99419af5f55b83d9045
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 91f785d8683da0f290d7862172a9d9b5a807a871)
----
- pkgs/top-level/php-packages.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 53f29b00ac5c..c40f7bfaa003 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -133,8 +133,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-       checkPhase = ''
-         runHook preCheck
- 
--        NO_INTERACTON=yes SKIP_PERF_SENSITIVE=yes make test
--
-+        NO_INTERACTION=yes SKIP_PERF_SENSITIVE=yes make test
-         runHook postCheck
-       '';
- 
-@@ -408,6 +407,14 @@ lib.makeScope pkgs.newScope (self: with self; {
-             valgrind.dev
-           ];
-           zendExtension = true;
-+          patches = [ ] ++ lib.optionals (lib.versionAtLeast php.version "8.1") [
-+            (fetchpatch {
-+              # See https://github.com/php/php-src/pull/10266
-+              name = "avoid-opcache-test-failures.patch";
-+              url = "https://github.com/PHP/php-src/commit/9216d14b3abfc727b0668592b48699440137aa74.patch";
-+              sha256 = "sha256-/U6LMn/QGM8BXlh+Etl1z97v3qZFiWL2G3ZopNYShGU=";
-+            })
-+          ];
-           # Tests launch the builtin webserver.
-           __darwinAllowLocalNetworking = true;
-         }
+[nixlore: commit ec77c0cde954e1e666a6e99419af5f55b83d9045 is a merge and has no patch of its own.]
