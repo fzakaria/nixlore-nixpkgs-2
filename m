@@ -1,66 +1,42 @@
-From: "novenary" <streetwalkermc@gmail.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitprompt-rs: init at 0.3.0
-Date: Sun, 22 Jan 2023 18:40:38 +0000
-Message-ID: <212151.patch.ce563f610557@nixpkgs.nixlore.dev>
-In-Reply-To: <212151@nixpkgs.nixlore.dev>
-References: <212151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdxgen: init at 6.0.14
+Date: Sun, 22 Jan 2023 18:42:40 +0000
+Message-ID: <212152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212151/commits/ce563f610557f4e2659c9b3a567bbf46116736bf
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212152
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gitprompt-rs/default.nix                  | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/version-management/gitprompt-rs/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/gitprompt-rs/default.nix b/pkgs/applications/version-management/gitprompt-rs/default.nix
-new file mode 100644
-index 000000000000..6980c8f22576
---- /dev/null
-+++ b/pkgs/applications/version-management/gitprompt-rs/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchFromGitHub, rustPlatform, git }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "gitprompt-rs";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "9ary";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "00xxz7awk01981daabp8m3kwq127y733ynijiwqgs8xvn4nkg8h6";
-+  };
-+
-+  cargoSha256 = "0avs833vb6q1avjbfygm55s83iy942xgqsx6qdzksry44n35s418";
-+
-+  postPatch = ''
-+     substituteInPlace src/main.rs \
-+       --replace 'Command::new("git")' 'Command::new("${git}/bin/git")'
-+  '';
-+
-+  meta = with lib; {
-+    description = "Simple Git prompt";
-+    homepage = "https://github.com/9ary/gitprompt-rs";
-+    license = with licenses; [ mpl20 ];
-+    maintainers = with maintainers; [ novenary ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 819c43791048..1a0c6950990b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1882,6 +1882,8 @@ with pkgs;
- 
-   gitnuro = callPackage ../applications/version-management/gitnuro { };
- 
-+  gitprompt-rs = callPackage ../applications/version-management/gitprompt-rs/default.nix { };
-+
-   gitsign = callPackage ../applications/version-management/gitsign { };
- 
-   gitstats = callPackage ../applications/version-management/gitstats { };
+https://github.com/AppThreat/cdxgen/
+Creates CycloneDX Software Bill-of-Materials (SBOM) for your projects from source and container images. Supports many languages and package managers.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212152
+base-commit: 7eb824334de36d6fe7a15c95a958e00a50eac319
