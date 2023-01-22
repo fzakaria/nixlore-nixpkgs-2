@@ -1,27 +1,23 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
-Date: Sun, 22 Jan 2023 00:06:24 +0000
-Message-ID: <211672.rc1083370397@nixpkgs.nixlore.dev>
-In-Reply-To: <211672.patch.c347bd62a16b@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev> <211672.patch.c347bd62a16b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sfnt2woff: fix build
+Date: Sun, 22 Jan 2023 00:06:50 +0000
+Message-ID: <211966.rc1083370426@nixpkgs.nixlore.dev>
+In-Reply-To: <211966.patch.9cdb6d99a703@nixpkgs.nixlore.dev>
+References: <211966@nixpkgs.nixlore.dev> <211966.patch.9cdb6d99a703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#discussion_r1083370397
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211966#discussion_r1083370426
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
-> @@ -24,48 +24,58 @@ let
-> [...]
-> -        # TODO: install OpenType, variable versions?
-> -        local out_ttf=$out/share/fonts/truetype/noto
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2328,4 +2328,7 @@ self: super: {
+>    # posix-api has had broken tests since 2020 (until at least 2023-01-11)
+>    # raehik has a fix pending: https://github.com/andrewthad/posix-api/pull/14
+>    posix-api = dontCheck super.posix-api;
 > +
-> +        # We have a mix of otf and ttf fonts
-> +        local out_font=$out/share/fonts/noto
-> +
-> +        # Remove duplicate font
-> +        rm -rf fonts/NotoLoopedThai
+> +  # multiple bounds too strict
 
-What is it a duplicate of?
+Upstream issue should be linked in this comment anyways.
