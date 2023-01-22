@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyang: 2.1.4 -> 2.1.30
-Date: Sun, 22 Jan 2023 08:52:06 +0000
-Message-ID: <211817.merged.1674377526@nixpkgs.nixlore.dev>
-In-Reply-To: <211817@nixpkgs.nixlore.dev>
-References: <211817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 229 -> 233
+Date: Sun, 22 Jan 2023 08:52:17 +0000
+Message-ID: <212017.c1399432836@nixpkgs.nixlore.dev>
+In-Reply-To: <212017@nixpkgs.nixlore.dev>
+References: <212017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211817
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212017#issuecomment-1399432836
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4508a9ccab2d73219fb6e30b60dd5b70b2e9f2b1.
+Result of `nixpkgs-review pr 212017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- diffoscope
+- diffoscopeMinimal
