@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.findpython: 0.2.2 -> 0.2.3
-Date: Sun, 22 Jan 2023 16:16:48 +0000
-Message-ID: <212131.patch.0c73df84905b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.findpython: add changelog to meta
+Date: Sun, 22 Jan 2023 16:16:49 +0000
+Message-ID: <212131.patch.1205b7cac832@nixpkgs.nixlore.dev>
 In-Reply-To: <212131@nixpkgs.nixlore.dev>
 References: <212131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212131/commits/0c73df84905b7ef6637fc96a4309026950359e60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212131/commits/1205b7cac832e8767912ac2a7d88f308a16b8699
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/findpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/findpython/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/findpython/default.nix b/pkgs/development/python-modules/findpython/default.nix
-index ba48651227ba..2c8c0b616bb7 100644
+index 2c8c0b616bb7..0b5ee1940892 100644
 --- a/pkgs/development/python-modules/findpython/default.nix
 +++ b/pkgs/development/python-modules/findpython/default.nix
-@@ -15,7 +15,7 @@
- 
- let
-   pname = "findpython";
--  version = "0.2.2";
-+  version = "0.2.3";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -25,7 +25,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gFV5YcBM8cjEukyjrHz3bsJ/qSeIpq9Cy3AeNFDElDA=";
-+    hash = "sha256-wmWo/p/QVzYDHu1uWK1VUWNO8IGaocHkX6NTDltqRlY=";
+@@ -47,6 +47,7 @@ buildPythonPackage {
+   meta = with lib; {
+     description = "A utility to find python versions on your system";
+     homepage = "https://github.com/frostming/findpython";
++    changelog = "https://github.com/frostming/findpython/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ];
    };
- 
-   nativeBuildInputs = [
