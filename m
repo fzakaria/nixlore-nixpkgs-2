@@ -1,15 +1,27 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [rose-pine-gtk] unstable-2021-02-22 -> unstable-2022-09-01 (new variants)
-Date: Sun, 22 Jan 2023 21:27:50 +0000
-Message-ID: <208903.c1399613183@nixpkgs.nixlore.dev>
-In-Reply-To: <208903@nixpkgs.nixlore.dev>
-References: <208903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo: 1.18.0-rc1-1 -> 1.18.2-0
+Date: Sun, 22 Jan 2023 22:43:10 +0000
+Message-ID: <208623.rc1083558001@nixpkgs.nixlore.dev>
+In-Reply-To: <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
+References: <208623@nixpkgs.nixlore.dev> <208623.patch.ea5910f66cdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208903#issuecomment-1399613183
-X-GitHub-Login: the-argus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208623#discussion_r1083558001
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo Thanks for looking at the packages. I've added your changes and made sure the packages both build properly.
+> diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+> @@ -1,25 +1,66 @@
+> [...]
+> +, sqliteSupport ? true
+> +}:
+>  
+> -gitea.overrideAttrs (old: rec {
+> +buildGoPackage rec {
+>    pname = "forgejo";
+> -  version = "1.18.0-rc1-1";
+> +  version = "1.18.2-0";
+
+If the suffix is always -0 we should drop it in the future.
