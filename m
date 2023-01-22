@@ -1,34 +1,48 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] php81: 8.1.13 -> 8.1.14
-Date: Sun, 22 Jan 2023 18:25:28 +0000
-Message-ID: <212149.patch.c907f5c169ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] php81Extensions.opcache, php81Extensions.opcache: fix test
+Date: Sun, 22 Jan 2023 18:25:29 +0000
+Message-ID: <212149.patch.23bf3096b785@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/c907f5c169ed6e23497c6c843907d29b8b763bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/23bf3096b78541e2a914ae59ac153df73180a6f0
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 041d551384b3d151bb8c484e172257270f389f7c)
+(cherry picked from commit 91f785d8683da0f290d7862172a9d9b5a807a871)
 ---
- pkgs/development/interpreters/php/8.1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
-index dc1b8c8581ef..6cfda280d3ef 100644
---- a/pkgs/development/interpreters/php/8.1.nix
-+++ b/pkgs/development/interpreters/php/8.1.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 53f29b00ac5c..c40f7bfaa003 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -133,8 +133,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+       checkPhase = ''
+         runHook preCheck
  
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.1.13";
--    hash = "sha256-k/z9+qo9CUoP2xjOCNIPINUm7j8HoUaoqOyCzgCyN8o=";
-+    version = "8.1.14";
-+    hash = "sha256-FMqZMz3WBKUEojaJRkhaw103nE2pbSjcUV1+tQLf+jI=";
-   });
+-        NO_INTERACTON=yes SKIP_PERF_SENSITIVE=yes make test
+-
++        NO_INTERACTION=yes SKIP_PERF_SENSITIVE=yes make test
+         runHook postCheck
+       '';
  
- in
+@@ -408,6 +407,14 @@ lib.makeScope pkgs.newScope (self: with self; {
+             valgrind.dev
+           ];
+           zendExtension = true;
++          patches = [ ] ++ lib.optionals (lib.versionAtLeast php.version "8.1") [
++            (fetchpatch {
++              # See https://github.com/php/php-src/pull/10266
++              name = "avoid-opcache-test-failures.patch";
++              url = "https://github.com/PHP/php-src/commit/9216d14b3abfc727b0668592b48699440137aa74.patch";
++              sha256 = "sha256-/U6LMn/QGM8BXlh+Etl1z97v3qZFiWL2G3ZopNYShGU=";
++            })
++          ];
+           # Tests launch the builtin webserver.
+           __darwinAllowLocalNetworking = true;
+         }
