@@ -1,25 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.audio-metadata: relax more-itertools constraint
-Date: Sun, 22 Jan 2023 10:20:29 +0000
-Message-ID: <212066.c1399447633@nixpkgs.nixlore.dev>
-In-Reply-To: <212066@nixpkgs.nixlore.dev>
-References: <212066@nixpkgs.nixlore.dev>
+Subject: Add ProtonUp-Qt
+Date: Sun, 22 Jan 2023 10:35:10 +0000
+Message-ID: <212071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212066#issuecomment-1399447633
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212071
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Install and manage GE-Proton, Luxtorpeda & more for Steam and Wine-GE & more for Lutris with this graphical user interface.
 
-  2 packages failed to build:
+**Metadata**
 
-- python311Packages.audio-metadata
-- python311Packages.ward
+* homepage URL: https://davidotek.github.io/protonup-qt/
+* source URL: https://github.com/DavidoTek/ProtonUp-Qt
+* license: gpl3
+* platforms: linux
 
-  2 packages built:
-
-- python310Packages.audio-metadata
-- python310Packages.ward
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212071
