@@ -1,88 +1,39 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] dotcolon-fonts: init collection
-Date: Sun, 22 Jan 2023 11:51:00 +0000
-Message-ID: <212090.patch.53c79444291f@nixpkgs.nixlore.dev>
-In-Reply-To: <212090@nixpkgs.nixlore.dev>
-References: <212090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.tensorflow-bin: 2.9.3 -> 2.11.0
+Date: Sun, 22 Jan 2023 11:53:34 +0000
+Message-ID: <212091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/53c79444291fca3240fe6ea3a4dd1e8267f2ce09
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212091
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/dotcolon-fonts/default.nix | 49 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/data/fonts/dotcolon-fonts/default.nix
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/dotcolon-fonts/default.nix b/pkgs/data/fonts/dotcolon-fonts/default.nix
-new file mode 100644
-index 000000000000..fcd439ce30c7
---- /dev/null
-+++ b/pkgs/data/fonts/dotcolon-fonts/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, symlinkJoin
-+, aileron
-+, vegur
-+, f5_6
-+, tenderness
-+, medio
-+, ferrum
-+, seshat
-+, penna
-+, eunomia
-+, route159
-+, f1_8
-+, nacelle
-+, melete
-+, fa_1
-+}:
-+
-+symlinkJoin {
-+  name = "dotcolon-fonts";
-+
-+  paths = [
-+    aileron
-+    vegur
-+    f5_6
-+    tenderness
-+    medio
-+    ferrum
-+    seshat
-+    penna
-+    eunomia
-+    route159
-+    f1_8
-+    nacelle
-+    melete
-+    fa_1
-+  ];
-+
-+  meta = {
-+    description = "Font Collection by Sora Sagano";
-+
-+    homepage = "https://dotcolon.net/";
-+
-+    license = with lib.licenses; [ cc0 ofl ];
-+
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ minijackson ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f25bcbfd18c..745a91f77373 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26836,6 +26836,8 @@ with pkgs;
- 
-   dosemu_fonts = callPackage ../data/fonts/dosemu-fonts { };
- 
-+  dotcolon-fonts = callPackage ../data/fonts/dotcolon-fonts { };
-+
-   e17gtk = callPackage ../data/themes/e17gtk { };
- 
-   eb-garamond = callPackage ../data/fonts/eb-garamond { };
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212091
+base-commit: 8308b25bb73da76f714b8e305ef0d130db616b18
