@@ -1,15 +1,26 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.ibis-framework: 3.2.0 -> 4.0.0
-Date: Sun, 22 Jan 2023 13:33:22 +0000
-Message-ID: <211683.c1399489435@nixpkgs.nixlore.dev>
-In-Reply-To: <211683@nixpkgs.nixlore.dev>
-References: <211683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/make-options-doc: render with markdown-it-py
+Date: Sun, 22 Jan 2023 13:34:16 +0000
+Message-ID: <211598.rc1083454803@nixpkgs.nixlore.dev>
+In-Reply-To: <211598.rc1083424740@nixpkgs.nixlore.dev>
+References: <211598@nixpkgs.nixlore.dev> <211598.rc1083424740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211683#issuecomment-1399489435
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211598#discussion_r1083454803
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That last push was a rebase to fix conflicts. The changes for fixing conflicts were renaming `checkInputs` to `nativeCheckInputs` and dropping the `python3Packages.parameterized` change since that got fixed separately by #211974
+> diff --git a/nixos/lib/make-options-doc/mergeJSON.py b/nixos/lib/make-options-doc/mergeJSON.py
+> @@ -208,19 +236,48 @@ def optionIs(option: Dict[str, Any], key: str, typ: str) -> bool:
+>          if '_type' not in option[key]: return False
+>          return option[key]['_type'] == typ
+>  
+> +    def convertCode(name: str, option: Dict[str, Any], key: str):
+> +        if optionIs(option, key, 'literalMD'):
+> +            option[key] = convertString(name, f"*{key.capitalize()}:*\n{option[key]['text']}")
+
+> does nixos-search inspect relatedPackages as well?
+
+Nope
