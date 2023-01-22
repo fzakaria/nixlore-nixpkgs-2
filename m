@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thonny: 4.0.1 -> 4.0.2
-Date: Sun, 22 Jan 2023 03:09:43 +0000
-Message-ID: <190280.merged.1674356983@nixpkgs.nixlore.dev>
-In-Reply-To: <190280@nixpkgs.nixlore.dev>
-References: <190280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cozy: 1.2.0 -> 1.2.1
+Date: Sun, 22 Jan 2023 03:10:46 +0000
+Message-ID: <190228.closed.1674357046@nixpkgs.nixlore.dev>
+In-Reply-To: <190228@nixpkgs.nixlore.dev>
+References: <190228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190228
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300886cea7f0d22b713228eccf23feaa16142026.
+Closed without merging.
