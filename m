@@ -1,17 +1,15 @@
-From: "abuibrahim" <abuibrahim@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dpdk: 22.07 -> 22.11.1
-Date: Sun, 22 Jan 2023 17:58:24 +0000
-Message-ID: <212027.r1264837426@nixpkgs.nixlore.dev>
-In-Reply-To: <212027@nixpkgs.nixlore.dev>
-References: <212027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.cython: 0.29.32 -> 0.29.33
+Date: Sun, 22 Jan 2023 18:02:01 +0000
+Message-ID: <211703.c1399562982@nixpkgs.nixlore.dev>
+In-Reply-To: <211703@nixpkgs.nixlore.dev>
+References: <211703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212027#pullrequestreview-1264837426
-X-GitHub-Login: abuibrahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211703#issuecomment-1399562982
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: abuibrahim <abuibrahim@users.noreply.github.com>
+@vcunat Can we cherry-pick this to staging-next?
