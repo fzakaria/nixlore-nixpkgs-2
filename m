@@ -1,17 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "abuibrahim" <abuibrahim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kime: 2.5.6 -> 3.0.2
-Date: Sun, 22 Jan 2023 17:41:36 +0000
-Message-ID: <211937.c1399556736@nixpkgs.nixlore.dev>
-In-Reply-To: <211937@nixpkgs.nixlore.dev>
-References: <211937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dpdk: 22.07 -> 22.11.1
+Date: Sun, 22 Jan 2023 17:58:24 +0000
+Message-ID: <212027.r1264837426@nixpkgs.nixlore.dev>
+In-Reply-To: <212027@nixpkgs.nixlore.dev>
+References: <212027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211937#issuecomment-1399556736
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212027#pullrequestreview-1264837426
+X-GitHub-Login: abuibrahim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-had a deeper look at changes to kime, and it looks like removing the yaml format as you did was correct! many apologies. :sweat: 
+Approved.
 
-kime 3 uses custom yaml tags, which aren't supported at all by the current `pkgs.format.yaml` implementation. so your initial commit (a1865a6e6d3b7574c8eb821a187ae20c1eadc18d) looks like the best solution after all. (rfc42 won't save us here, yaml merging tools also don't usually like the tags, so extraConfig really seems to be the only stable option)
+Reviewed-by: abuibrahim <abuibrahim@users.noreply.github.com>
