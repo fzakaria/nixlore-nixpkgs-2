@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
-Date: Sun, 22 Jan 2023 17:35:22 +0000
-Message-ID: <212032.rc1083511773@nixpkgs.nixlore.dev>
-In-Reply-To: <212032.rc1083493021@nixpkgs.nixlore.dev>
-References: <212032@nixpkgs.nixlore.dev> <212032.rc1083493021@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gmic:_3.1.6_=E2=86=92_3.2.0?=
+Date: Sun, 22 Jan 2023 17:36:14 +0000
+Message-ID: <211600.c1399555211@nixpkgs.nixlore.dev>
+In-Reply-To: <211600@nixpkgs.nixlore.dev>
+References: <211600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083511773
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211600#issuecomment-1399555211
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -56,6 +58,7 @@
->  
->  let
->    python = python3.withPackages (p: with p; [
-> +    markdown # can be removed when gi-docgen >= 2022.2
-
-yes, after rebasing.
+I was able to build and run `darktable` as a downsteam dependency ... can't comment on `gmic-qt`
