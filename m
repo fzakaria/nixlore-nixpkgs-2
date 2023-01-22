@@ -1,25 +1,38 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mtxclient, nheko: fix build on aarch64-linux
-Date: Sun, 22 Jan 2023 10:46:32 +0000
-Message-ID: <212051.rc1083429555@nixpkgs.nixlore.dev>
-In-Reply-To: <212051.rc1083429287@nixpkgs.nixlore.dev>
-References: <212051@nixpkgs.nixlore.dev> <212051.rc1083429287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
+Date: Sun, 22 Jan 2023 10:46:55 +0000
+Message-ID: <212032.rc1083429607@nixpkgs.nixlore.dev>
+In-Reply-To: <212032.patch.815282d1c030@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev> <212032.patch.815282d1c030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212051#discussion_r1083429555
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083429607
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22021,7 +22021,10 @@ with pkgs;
->  
->    mtpfs = callPackage ../tools/filesystems/mtpfs { };
->  
-> -  mtxclient = callPackage ../development/libraries/mtxclient { };
-> +  mtxclient = callPackage ../development/libraries/mtxclient {
-> +    # https://github.com/NixOS/nixpkgs/issues/201254
-> +    stdenv = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc11Stdenv else stdenv;
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/install-fwupdplugin-to-out.patch b/pkgs/os-specific/linux/firmware/fwupd/install-fwupdplugin-to-out.patch
+> @@ -1,37 +1,104 @@
+> [...]
+> +@@ -240,7 +240,7 @@ fwupdtool = executable(
+> +     plugin_libs,
+> +   ],
+> +   install: true,
+> +-  install_rpath: libdir_pkg,
+> ++  install_rpath: daemonlibdir,
+> +   install_dir: bindir
+> + )
 
-Any new enough gcc should work, but as we are using gcc 11 on all other platforms, i think it's a safe option to stick with it.
+Looks like something ate a line of the patch, leading to 
+
+```
+error: corrupt patch at line 105
+```
+
+when using `git apply`:
+
+```suggestion
+ )
+ 
+```
