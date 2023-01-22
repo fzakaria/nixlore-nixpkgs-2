@@ -1,17 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] findex: init at 0.7.1
-Date: Sun, 22 Jan 2023 20:18:39 +0000
-Message-ID: <211336.c1399596772@nixpkgs.nixlore.dev>
-In-Reply-To: <211336@nixpkgs.nixlore.dev>
-References: <211336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages: use libcxxrt on FreeBSD
+Date: Sun, 22 Jan 2023 22:43:10 +0000
+Message-ID: <211230.c1399629134@nixpkgs.nixlore.dev>
+In-Reply-To: <211230@nixpkgs.nixlore.dev>
+References: <211230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211336#issuecomment-1399596772
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211230#issuecomment-1399629134
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do I squash the commit into the main one after I do that?
-
-Yes please :)
+I've split the `-lunwind` change into its own commit, since it turns out it's needed independently of the change to libcxxrt.  But I don't think there's any point in splitting it into a separate PR.
