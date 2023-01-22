@@ -1,41 +1,41 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] medio: migrate to stdenvNoCC, fix download link
-Date: Sun, 22 Jan 2023 11:50:50 +0000
-Message-ID: <212090.patch.50b0534bdcb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] ferrum: migrate to stdenvNoCC, fix download link
+Date: Sun, 22 Jan 2023 11:50:51 +0000
+Message-ID: <212090.patch.2734632de8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <212090@nixpkgs.nixlore.dev>
 References: <212090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/50b0534bdcb2dffe6dd1e4a1c95a8a121ab59e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/2734632de8c8ec154045ae495840dd04453d17c1
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/medio/default.nix | 29 +++++++++++++++++------------
+ pkgs/data/fonts/ferrum/default.nix | 29 +++++++++++++++++------------
  1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/data/fonts/medio/default.nix b/pkgs/data/fonts/medio/default.nix
-index c94046f085f9..240b6fbeead8 100644
---- a/pkgs/data/fonts/medio/default.nix
-+++ b/pkgs/data/fonts/medio/default.nix
-@@ -1,24 +1,29 @@
+diff --git a/pkgs/data/fonts/ferrum/default.nix b/pkgs/data/fonts/ferrum/default.nix
+index 3f122d22daf5..33b3813cca38 100644
+--- a/pkgs/data/fonts/ferrum/default.nix
++++ b/pkgs/data/fonts/ferrum/default.nix
+@@ -1,27 +1,32 @@
 -{ lib, fetchzip }:
 +{ lib, stdenvNoCC, fetchzip }:
  
  let
    majorVersion = "0";
    minorVersion = "200";
--  pname = "medio";
+-  pname = "ferrum";
  in
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "medio";
++  pname = "ferrum";
 +  version = "${majorVersion}.${minorVersion}";
 +
 +  src = fetchzip {
 +    url = "https://dotcolon.net/download/fonts/${self.pname}_${majorVersion}${minorVersion}.zip";
-+    hash = "sha256-S+CcwD4zGVk7cIFD6K4NnpE/0mrJq4RnDJC576rhcLQ=";
++    hash = "sha256-NDJwgFWZgyhMkGRWlY55l2omEw6ju3e3dHCEsWNzQIc=";
 +    stripRoot = false;
 +  };
  
@@ -45,7 +45,7 @@ index c94046f085f9..240b6fbeead8 100644
 +    runHook preInstall
  
 -  url = "http://dotcolon.net/DL/font/${pname}.zip";
--  sha256 = "0gxcmhjlsh2pzsmj78vw4v935ax7hfk533ddlhfhfma52zyxyh7x";
+-  sha256 = "1w1b3ch7ik4264f05lxms01ls0aargvlx770a9szm682dfmizn8w";
 +    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
  
 -  postFetch = ''
@@ -57,12 +57,7 @@ index c94046f085f9..240b6fbeead8 100644
    meta = with lib; {
 -    homepage = "http://dotcolon.net/font/${pname}/";
 +    homepage = "http://dotcolon.net/font/${self.pname}/";
-     description = "Serif font designed by Sora Sagano";
-     longDescription = ''
-       Medio is a serif font designed by Sora Sagano, based roughly
-@@ -26,7 +31,7 @@ fetchzip {
-       but with hairline serifs in the style of a Didone.
-     '';
+     description = "A decorative font";
      platforms = platforms.all;
 -    maintainers = with maintainers; [ leenaars ];
 +    maintainers = with maintainers; [ leenaars minijackson ];
