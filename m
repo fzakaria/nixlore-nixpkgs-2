@@ -1,27 +1,27 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] swift: bootstrap using system stdlib
-Date: Sun, 22 Jan 2023 07:31:19 +0000
-Message-ID: <211908.rc1083404142@nixpkgs.nixlore.dev>
-In-Reply-To: <211908.rc1083382922@nixpkgs.nixlore.dev>
-References: <211908@nixpkgs.nixlore.dev> <211908.rc1083382922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coost: init at 3.0.0
+Date: Sun, 22 Jan 2023 08:07:18 +0000
+Message-ID: <212043.rc1083408129@nixpkgs.nixlore.dev>
+In-Reply-To: <212043.patch.5544335d8d82@nixpkgs.nixlore.dev>
+References: <212043@nixpkgs.nixlore.dev> <212043.patch.5544335d8d82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211908#discussion_r1083404142
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212043#discussion_r1083408129
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-> @@ -169,6 +170,21 @@ let
+> diff --git a/pkgs/development/libraries/coost/default.nix b/pkgs/development/libraries/coost/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +  # stability, and have to provide the definitions for the system stdlib.
-> +  appleSwiftCore = stdenv.mkDerivation {
-> +    name = "apple-swift-core";
-> +    dontUnpack = true;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-qpJh1yl0lYYszNHGo5Jkbzal2hnVzg7UUxiyg/Grva8=";
+> +  };
 > +
-> +    installPhase = ''
-> +      mkdir -p $out/lib/swift
-> +      cp -r \
+> +  postPatch = ''
+> +    substituteInPlace cmake/coost.pc.in \
+> +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
 
-This is modelled after libs in `apple_sdk.nix`. I think the idea is that we try to avoid users having to download the full SDK.
+May you open a upstream issue for this? Won't block this PR though.
