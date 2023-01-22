@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: enable extra features
-Date: Sun, 22 Jan 2023 17:04:54 +0000
-Message-ID: <212134.rc1083500763@nixpkgs.nixlore.dev>
-In-Reply-To: <212134.patch.feaf1a72bc08@nixpkgs.nixlore.dev>
-References: <212134@nixpkgs.nixlore.dev> <212134.patch.feaf1a72bc08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsv: 0.3.4-alpha -> 0.3.5-alpha
+Date: Sun, 22 Jan 2023 17:07:52 +0000
+Message-ID: <212118.merged.1674407272@nixpkgs.nixlore.dev>
+In-Reply-To: <212118@nixpkgs.nixlore.dev>
+References: <212118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134#discussion_r1083500763
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212118
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-> @@ -18,15 +22,25 @@ stdenv.mkDerivation rec {
-> [...]
->    configureFlags = [ "--enable-unicode" "--sysconfdir=/etc" ]
-> +    ++ lib.optionals stdenv.isLinux [
-> +      "--enable-affinity"
-> +      "--enable-capabilities"
-> +      "--enable-delayacct"
-> +    ]
-> +    ++ lib.optional openvzSupport "--enable-openvz"
-> +    ++ lib.optional vserverSupport "--enable-vserver"
-
-Unless someone really needs this, I would also drop it since we do not have kernels for it in nixpkgs: http://linux-vserver.org/Welcome_to_Linux-VServer.org
+Merged into master as f7b282c15167824fd11852d8ce68f341656515eb.
