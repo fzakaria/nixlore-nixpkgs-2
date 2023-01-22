@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apple-cursor: init at 2.0.0
-Date: Sat, 31 Dec 2022 19:45:54 +0000
-Message-ID: <171300.merged.1672515954@nixpkgs.nixlore.dev>
-In-Reply-To: <171300@nixpkgs.nixlore.dev>
-References: <171300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dictdDBs.wiktionary: 20220420 -> 20221201
+Date: Sun, 22 Jan 2023 14:39:54 +0000
+Message-ID: <171186.c1399507075@nixpkgs.nixlore.dev>
+In-Reply-To: <171186@nixpkgs.nixlore.dev>
+References: <171186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171300
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171186#issuecomment-1399507075
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 535d4d44b6737c26eefaabe5f19388cade7b0ebd.
+Please rebase and open.
