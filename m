@@ -1,39 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoscope: 229 -> 233
-Date: Sun, 22 Jan 2023 00:36:17 +0000
-Message-ID: <212017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: 229 -> 233
+Date: Sun, 22 Jan 2023 00:36:18 +0000
+Message-ID: <212017.patch.a2b154b4c286@nixpkgs.nixlore.dev>
+In-Reply-To: <212017@nixpkgs.nixlore.dev>
+References: <212017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212017/commits/a2b154b4c28659a157aa2cd9f43ef9451dd44b9b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212017
-base-commit: 300886cea7f0d22b713228eccf23feaa16142026
+ pkgs/tools/misc/diffoscope/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 1df7ef832b00..932b4072d105 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python3Packages, docutils, help2man, installShellFiles
++{ lib, stdenv, fetchurl, python3Packages, docutils, help2man, installShellFiles, fetchpatch
+ , abootimg, acl, apksigcopier, apksigner, apktool, binutils-unwrapped-all-targets, bzip2, cbfstool, cdrkit, colord, colordiff, coreutils, cpio, db, diffutils, dtc
+ , e2fsprogs, enjarify, file, findutils, fontforge-fonttools, ffmpeg, fpc, gettext, ghc, ghostscriptX, giflib, gnumeric, gnupg, gnutar
+ , gzip, html2text, hdf5, imagemagick, jdk, libarchive, libcaca, llvm, lz4, mono, ocaml, oggvideotools, openssh, openssl, pdftk, pgpdump, poppler_utils, procyon, qemu, R
+@@ -11,17 +11,22 @@
+ # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
+ python3Packages.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "229";
++  version = "233";
+ 
+   src = fetchurl {
+     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    sha256 = "sha256-IyTBwlVqOIXERdjvZPTwxhIBPOn8Dt7QbvfBazj5J/A=";
++    sha256 = "sha256-A2GYnhdjkzSFnMsy99FmckiOsbRdymAdtjp55hyFLp4=";
+   };
+ 
+   outputs = [ "out" "man" ];
+ 
+   patches = [
+     ./ignore_links.patch
++    # test_text_proper_indentation requires file >= 5.44
++    (fetchpatch {
++      url = "https://salsa.debian.org/reproducible-builds/diffoscope/-/commit/9fdb78ec0bbc69f1980499dfdcbf6f1dd5e55cc8.patch";
++      sha256 = "sha256-F0N3L9yymj2NjeIKtSnOEDsxPe+ZTb0m/M4f8LPRHg0=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -56,6 +61,11 @@ python3Packages.buildPythonApplication rec {
+ 
+   checkInputs = with python3Packages; [ pytestCheckHook ] ++ pythonPath;
+ 
++  pytestFlagsArray = [
++    # always show more information when tests fail
++    "-vv"
++  ];
++
+   postInstall = ''
+     make -C doc
+     installManPage doc/diffoscope.1
