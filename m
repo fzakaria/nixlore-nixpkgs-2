@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irqbalance: 1.9.0 -> 1.9.2
-Date: Sun, 22 Jan 2023 21:29:38 +0000
-Message-ID: <196051.merged.1674422978@nixpkgs.nixlore.dev>
-In-Reply-To: <196051@nixpkgs.nixlore.dev>
-References: <196051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basex: 10.2 -> 10.4
+Date: Sun, 22 Jan 2023 21:34:54 +0000
+Message-ID: <195935.merged.1674423294@nixpkgs.nixlore.dev>
+In-Reply-To: <195935@nixpkgs.nixlore.dev>
+References: <195935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195935
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8bfb2f1e10d98e59dc221a6230db7dfbfe81015.
+Merged into master as be4f0eeee6a56d9cd56ddcf423ebd5edb84c9533.
