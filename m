@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: 3.0.1 -> 3.2.1
-Date: Sun, 22 Jan 2023 21:55:20 +0000
-Message-ID: <195036.merged.1674424520@nixpkgs.nixlore.dev>
-In-Reply-To: <195036@nixpkgs.nixlore.dev>
-References: <195036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leatherman: 1.12.8 -> 1.12.9
+Date: Sun, 22 Jan 2023 22:03:25 +0000
+Message-ID: <194978.merged.1674425005@nixpkgs.nixlore.dev>
+In-Reply-To: <194978@nixpkgs.nixlore.dev>
+References: <194978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194978
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68faeff7fa31e8b7e109c21740ce2edabcc890f8.
+Merged into master as 29c45e860257d1ce847cff759bf9297b2b129431.
