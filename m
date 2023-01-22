@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nebula: don't run as root; add relay support
-Date: Sun, 22 Jan 2023 21:29:32 +0000
-Message-ID: <208189.rc1083547819@nixpkgs.nixlore.dev>
-In-Reply-To: <208189.patch.90581c977ff1@nixpkgs.nixlore.dev>
-References: <208189@nixpkgs.nixlore.dev> <208189.patch.90581c977ff1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: add meta section to modules
+Date: Sun, 22 Jan 2023 23:08:41 +0000
+Message-ID: <208161.rc1083562140@nixpkgs.nixlore.dev>
+In-Reply-To: <208161.patch.50b8c237b763@nixpkgs.nixlore.dev>
+References: <208161@nixpkgs.nixlore.dev> <208161.patch.50b8c237b763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208189#discussion_r1083547819
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208161#discussion_r1083562140
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -85,7 +85,11 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - The `nix.readOnlyStore` option has been renamed to `boot.readOnlyNixStore` to clarify that it configures the NixOS boot process, not the Nix daemon.
-> 
-> +<<<<<<< HEAD
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -62,7 +70,15 @@ let self = {
+> [...]
+>      };
+> +
+>      inputs = [ openssl ];
+> +
+> +    meta = with lib; {
+> +      description = "Validates Akamai v2 query string tokens";
+> +      homepage = "https://github.com/kaltura/nginx-akamai-token-validate-module";
+> +      license = with licenses; [ bsd2 ];
 
-You forgot to resolve this merge conflict
+https://github.com/kaltura/nginx-akamai-token-validate-module/blob/master/LICENSE
