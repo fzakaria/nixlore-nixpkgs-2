@@ -1,23 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.denops-vim: init at 2023-01-20
-Date: Sun, 22 Jan 2023 18:12:45 +0000
-Message-ID: <212044.rc1083517242@nixpkgs.nixlore.dev>
-In-Reply-To: <212044.rc1083391119@nixpkgs.nixlore.dev>
-References: <212044@nixpkgs.nixlore.dev> <212044.rc1083391119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't include drvs in disallowedRefs as build-time deps.
+Date: Sun, 22 Jan 2023 18:17:16 +0000
+Message-ID: <211783.c1399566066@nixpkgs.nixlore.dev>
+In-Reply-To: <211783@nixpkgs.nixlore.dev>
+References: <211783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212044#discussion_r1083517242
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211783#issuecomment-1399566066
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -338,6 +338,10 @@ self: super: {
->      dependencies = with self; [ nvim-yarp ];
->    });
->  
-> +  denops-vim = super.denops-vim.overrideAttrs (old: {
-> +    dependencies = with self; [ deno ];
-
-@figsoda opinions on the patch? Or should we wait for https://github.com/NixOS/nixpkgs/pull/208029 to get merged and use that?
+@trofi sure! I updated the description to include the reference, I didn't know about the issue when I made the PR.
