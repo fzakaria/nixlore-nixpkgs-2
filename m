@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
-Date: Sun, 22 Jan 2023 03:01:27 +0000
-Message-ID: <212032.c1399391889@nixpkgs.nixlore.dev>
-In-Reply-To: <212032@nixpkgs.nixlore.dev>
-References: <212032@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 03:03:17 +0000
+Message-ID: <212032.rc1083383385@nixpkgs.nixlore.dev>
+In-Reply-To: <212032.rc1083383041@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev> <212032.rc1083383041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#issuecomment-1399391889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083383385
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
- ➜ ldd ./result/bin/.fwupdtool-wrapped
-        linux-vdso.so.1 (0x00007ffd94ffa000)
-        libfwupdengine.so => not found
-        libfwupdutil.so => not found
-        libfwupd.so.2 => /nix/store/kynnzqab1d12frjpjvzh1qirrmvn95p3-fwupd-1.8.9-lib/lib/libfwupd.so.2 (0x00007f05a032d000)
-        libfwupdplugin.so => not found
-```
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/install-fwupdplugin-to-out.patch b/pkgs/os-specific/linux/firmware/fwupd/install-fwupdplugin-to-out.patch
+> @@ -1,37 +1,48 @@
+> [...]
+>     ],
+>     link_args: cc.get_supported_link_arguments([vflag]),
+>     link_depends: fwupdplugin_mapfile,
+> --  install: true
+> -+  install: true,
+> -+  install_dir: bindir / '..' / 'lib',
+> +-  install_dir: libdir_pkg,
+> ++  install_dir: bindir / '..' / 'lib' / f'fwupd-@fwupd_version@',
 
-some meson variable is still wrong.
-
-Using patchelf is probably not the right choice here.
-
-Edit: got it working 🎉
+At this point it would be so much easier to just combine out and lib.
