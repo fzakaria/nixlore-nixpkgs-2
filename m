@@ -1,30 +1,27 @@
 From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Update watchman (and create all the packages it now depends on)
-Date: Thu, 19 Jan 2023 09:03:03 +0000
-Message-ID: <181787.c1396644944@nixpkgs.nixlore.dev>
-In-Reply-To: <181787@nixpkgs.nixlore.dev>
-References: <181787@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 19:08:47 +0000
+Message-ID: <181787.rc1083527152@nixpkgs.nixlore.dev>
+In-Reply-To: <181787.rc1027241746@nixpkgs.nixlore.dev>
+References: <181787@nixpkgs.nixlore.dev> <181787.rc1027241746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787#issuecomment-1396644944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787#discussion_r1083527152
 X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 181787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/watchman/default.nix b/pkgs/development/tools/watchman/default.nix
+> @@ -1,46 +1,86 @@
+> [...]
+>    '';
+>  
+> -  preConfigure = ''
+> -    ./autogen.sh
+> -  '';
+> +  patches = [
+> +    ./cargo-lock.patch
+> +  ];
 
-  12 packages built:
-
-- buck
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- python310Packages.pywatchman
-- python311Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
-- wdt
+Fixed
