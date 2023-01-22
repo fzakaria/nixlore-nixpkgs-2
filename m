@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.go: build fails
-Date: Fri, 20 Jan 2023 22:18:29 +0000
-Message-ID: <196111.reopened.1674253109@nixpkgs.nixlore.dev>
-In-Reply-To: <196111@nixpkgs.nixlore.dev>
-References: <196111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dunamai: 1.13.1 -> 1.14.1
+Date: Sun, 22 Jan 2023 03:40:27 +0000
+Message-ID: <196190.closed.1674358827@nixpkgs.nixlore.dev>
+In-Reply-To: <196190@nixpkgs.nixlore.dev>
+References: <196190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196111
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196190
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
