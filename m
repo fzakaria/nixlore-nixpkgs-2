@@ -1,15 +1,15 @@
-From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: allow overriding extra R and Python packages
-Date: Sun, 22 Jan 2023 16:30:56 +0000
-Message-ID: <211941.c1399537020@nixpkgs.nixlore.dev>
-In-Reply-To: <211941@nixpkgs.nixlore.dev>
-References: <211941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: expand the steaming pile of unsandboxable tests
+Date: Sun, 22 Jan 2023 16:33:47 +0000
+Message-ID: <211896.c1399537535@nixpkgs.nixlore.dev>
+In-Reply-To: <211896@nixpkgs.nixlore.dev>
+References: <211896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211941#issuecomment-1399537020
-X-GitHub-Login: MrTarantoga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211896#issuecomment-1399537535
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I my case, I add the package to the local scope and quarto is able to have access to them. Why to you want to have an override option?
+Hmm for quite a few people it's breaking master though, so making them wait for the next staging cycle seems kinda mean.
