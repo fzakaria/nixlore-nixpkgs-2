@@ -1,39 +1,43 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godot_4: 4.0-beta10 -> 4.0-beta14
-Date: Sun, 22 Jan 2023 19:09:12 +0000
-Message-ID: <212156.patch.603239b8a022@nixpkgs.nixlore.dev>
-In-Reply-To: <212156@nixpkgs.nixlore.dev>
-References: <212156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.228 -> 0.0.230
+Date: Sun, 22 Jan 2023 19:16:25 +0000
+Message-ID: <212157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212156/commits/603239b8a022094e97ec873842ce2fe01bdc47a3
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212157
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/godot/4/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/charliermarsh/ruff/compare/v0.0.228...v0.0.230
 
-diff --git a/pkgs/development/tools/godot/4/default.nix b/pkgs/development/tools/godot/4/default.nix
-index 22b14dd283b3..abf87bd0ba19 100644
---- a/pkgs/development/tools/godot/4/default.nix
-+++ b/pkgs/development/tools/godot/4/default.nix
-@@ -52,13 +52,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "godot";
--  version = "4.0-beta10";
-+  version = "4.0-beta14";
- 
-   src = fetchFromGitHub {
-     owner = "godotengine";
-     repo = "godot";
--    rev = "d0398f62f08ce0cfba80990b21c6af4181f93fe9";
--    sha256 = "sha256-h4DpK7YC7/qMc6GAD2nvNVmrlGjKT5d7OK+1NcuZCMg=";
-+    rev = "28a24639c3c6a95b5b9828f5f02bf0dc2f5ce54b";
-+    sha256 = "sha256-qAotCc2YUg8FMK+JFHi5B4OL/cAtvWO/pYRRz8RcNUY=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/charliermarsh/ruff/releases/tag/v0.0.230
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212157
+base-commit: 0db47bd50ee411b5ca291e86f5daa0ee668a600a
