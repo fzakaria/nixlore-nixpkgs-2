@@ -1,13 +1,13 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulkan-cts: init at 1.3.4.1
-Date: Sun, 22 Jan 2023 20:57:21 +0000
-Message-ID: <202854.rc1083543191@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 21:20:54 +0000
+Message-ID: <202854.rc1083546497@nixpkgs.nixlore.dev>
 In-Reply-To: <202854.rc1083533776@nixpkgs.nixlore.dev>
 References: <202854@nixpkgs.nixlore.dev> <202854.rc1083533776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202854#discussion_r1083543191
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202854#discussion_r1083546497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # It also expects the version specified in the repository, which can be incompatible
 > +  # with the version in nixpkgs (e.g. for SPIRV-Headers), so we don't want to patch in our packages.
 
-I’d like to do that but these dependencies are not submodules.
-They are fetched by a python script that hardcodes the hashes (and I copied them from there), see the first few lines of the build instructions: https://github.com/KhronosGroup/VK-GL-CTS/blob/main/external/vulkancts/README.md#building-cts
+oh well...
