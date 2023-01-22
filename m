@@ -1,23 +1,22 @@
-From: "mskf1383" <mskf1383@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilab-bin: refactor
-Date: Sun, 22 Jan 2023 16:12:50 +0000
-Message-ID: <211867.c1399532941@nixpkgs.nixlore.dev>
-In-Reply-To: <211867@nixpkgs.nixlore.dev>
-References: <211867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
+Date: Sun, 22 Jan 2023 16:16:38 +0000
+Message-ID: <212032.rc1083493021@nixpkgs.nixlore.dev>
+In-Reply-To: <212032.patch.815282d1c030@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev> <212032.patch.815282d1c030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211867#issuecomment-1399532941
-X-GitHub-Login: mskf1383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083493021
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you test nix build "github:NixOS/nixpkgs?ref=pull/211867/head#scilab-bin", and then check which binaries under result/bin run?
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -56,6 +58,7 @@
+>  
+>  let
+>    python = python3.withPackages (p: with p; [
+> +    markdown # can be removed when gi-docgen >= 2022.2
 
-Main file is `scilab`.
-
-These files has shortcut in graphical environment programs menu:
-`scilab`, `scinotes`, `xcos`, `scilab-cli` and `scilab-adv-cli`
-
-these are only available from command line:
-`modelicac`, `modelicat` and `XML2Modelica`
+This is already the case.
