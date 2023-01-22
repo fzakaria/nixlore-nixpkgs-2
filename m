@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
-Date: Sun, 22 Jan 2023 03:13:36 +0000
-Message-ID: <212032.rc1083384096@nixpkgs.nixlore.dev>
-In-Reply-To: <212032.rc1083382967@nixpkgs.nixlore.dev>
-References: <212032@nixpkgs.nixlore.dev> <212032.rc1083382967@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 03:19:53 +0000
+Message-ID: <212032.c1399394379@nixpkgs.nixlore.dev>
+In-Reply-To: <212032@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083384096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#issuecomment-1399394379
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/install-fwupdplugin-to-out.patch b/pkgs/os-specific/linux/firmware/fwupd/install-fwupdplugin-to-out.patch
-> @@ -1,37 +1,48 @@
-> [...]
-> +diff --git a/src/meson.build b/src/meson.build
-> +index ebb262224..19e333972 100644
-> +--- a/src/meson.build
-> ++++ b/src/meson.build
-> +@@ -87,7 +87,7 @@ fwupdutil = library(
-> +   ],
-> +   install: true,
-> +   install_rpath: libdir_pkg,
-
-Good point
+Only testing the cli and the shared objects with ldd, testing the daemon on a real system tomorrow.
