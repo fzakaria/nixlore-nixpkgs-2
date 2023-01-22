@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygmt: fix build
-Date: Sun, 22 Jan 2023 21:16:31 +0000
-Message-ID: <212154.merged.1674422191@nixpkgs.nixlore.dev>
-In-Reply-To: <212154@nixpkgs.nixlore.dev>
-References: <212154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: enable extra features
+Date: Sun, 22 Jan 2023 21:18:09 +0000
+Message-ID: <212134.rc1083546067@nixpkgs.nixlore.dev>
+In-Reply-To: <212134.rc1083499736@nixpkgs.nixlore.dev>
+References: <212134@nixpkgs.nixlore.dev> <212134.rc1083499736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212154
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134#discussion_r1083546067
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c3cbe91fef678fafa8f6f99a15f8979dfd7d26f.
+> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
+> @@ -18,15 +22,25 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    configureFlags = [ "--enable-unicode" "--sysconfdir=/etc" ]
+> +    ++ lib.optionals stdenv.isLinux [
+> +      "--enable-affinity"
+> +      "--enable-capabilities"
+> +      "--enable-delayacct"
+> +    ]
+> +    ++ lib.optional openvzSupport "--enable-openvz"
+
+Just drop it. More code == more complexity.
