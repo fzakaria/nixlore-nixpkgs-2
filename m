@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/langauge-frameworks/beam: fix broken link to `elixir-ls`
-Date: Sun, 22 Jan 2023 22:25:05 +0000
-Message-ID: <212033.c1399625546@nixpkgs.nixlore.dev>
-In-Reply-To: <212033@nixpkgs.nixlore.dev>
-References: <212033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dpdk: 22.07 -> 22.11.1
+Date: Sun, 22 Jan 2023 22:53:52 +0000
+Message-ID: <212027.merged.1674428032@nixpkgs.nixlore.dev>
+In-Reply-To: <212027@nixpkgs.nixlore.dev>
+References: <212027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212033#issuecomment-1399625546
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212027
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+Merged into master as 4228679d5bbbb6f7aefbfddab3dde31b3bbbcc9e.
