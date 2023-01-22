@@ -1,17 +1,21 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build the large Terminus font into the kernel
-Date: Sun, 22 Jan 2023 13:23:40 +0000
-Message-ID: <210205.c1399483179@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 13:36:12 +0000
+Message-ID: <210205.c1399490082@nixpkgs.nixlore.dev>
 In-Reply-To: <210205@nixpkgs.nixlore.dev>
 References: <210205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#issuecomment-1399483179
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210205#issuecomment-1399490082
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The kernel only uses the framebuffer resolution and font dimensions to decide, so a 1080p display will default to the 8x16 font regardless of its physical size.
+I think there's too much personal preference and hardware-dependence involved here for this to satisfy everyone. The initial goal of this PR was to improve on the defaults, especially considering the current setup is unreliable.
 
-That's unfortunate. Then I'd :-1: on this solution, because my HiDPI laptop is 1920x1080, while my not-so-HiDPI desktop monitor is 2560x1440. This "automatic behavior" will do exactly the inverse of what I want.
+My 14", 1080p laptop looks good enough to me without any scaling, while my 32", 4k desktop monitor is hard to use without despite similar pixel densities (viewing distance matters, and that thing is way too big).
+
+I believe this was originally introduced for very high DPI laptops where the default font is comically small. In that case, it's going to look similar to a 1080p display.
+
+Like I said above, there's only so much that can be done for the kernel console. It would be great if userspace consoles were a reasonable option. I personally settled on running tuigreet in foot with a bare-minimum sway config to have sensible text rendering (couldn't get kmscon to work for some reason).
