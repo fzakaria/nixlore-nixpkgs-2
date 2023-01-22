@@ -1,27 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pprintpp: add patch to remove u from open()
-Date: Sun, 22 Jan 2023 10:08:43 +0000
-Message-ID: <212057.c1399445507@nixpkgs.nixlore.dev>
-In-Reply-To: <212057@nixpkgs.nixlore.dev>
-References: <212057@nixpkgs.nixlore.dev>
+Subject: Add Motrix
+Date: Sun, 22 Jan 2023 10:09:35 +0000
+Message-ID: <212068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212057#issuecomment-1399445507
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212068
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+A full-featured download manager
 
-  2 packages failed to build:
+**Metadata**
 
-- python310Packages.audio-metadata
-- python311Packages.audio-metadata
+* homepage URL: https://motrix.app/
+* source URL: https://github.com/agalwood/Motrix
+* license: mit
+* platforms: linux, darwin, dos
 
-  4 packages built:
-
-- python310Packages.pprintpp
-- python310Packages.tbm-utils
-- python311Packages.pprintpp
-- python311Packages.tbm-utils
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212068
