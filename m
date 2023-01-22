@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changelogger: 0.5.3 -> 0.6.0
-Date: Sun, 22 Jan 2023 13:18:35 +0000
-Message-ID: <212106.patch.cfaedf6c3bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <212106@nixpkgs.nixlore.dev>
-References: <212106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages: never inherit libiconv from darwin
+Date: Sun, 22 Jan 2023 13:19:10 +0000
+Message-ID: <212104.c1399482166@nixpkgs.nixlore.dev>
+In-Reply-To: <212104@nixpkgs.nixlore.dev>
+References: <212104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212106/commits/cfaedf6c3bd4156be3ab775faaad1585c455b7e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212104#issuecomment-1399482166
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/changelogger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 212104` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/changelogger/default.nix b/pkgs/tools/misc/changelogger/default.nix
-index c659aa543595..ce7a37c7cc1a 100644
---- a/pkgs/tools/misc/changelogger/default.nix
-+++ b/pkgs/tools/misc/changelogger/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "changelogger";
--  version = "0.5.3";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "MarkusFreitag";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-AP5cuXAuh5LX6FTsku38Zh1Y4SVaa4l5XEBTMZnYr6g=";
-+    sha256 = "sha256-g3d4BEVMQGBEKx+YVPjPrypWQNtEun/pSRgAsJY/RT4=";
-   };
- 
--  vendorSha256 = "sha256-RmLSuLZdYpA557xN7fkPZm5ektxvRHil1E2u1qR7EO0=";
-+  vendorHash = "sha256-E6J+0tZriskBnXdhQOQA240c3z+laXM5honoREjHPfM=";
- 
-   ldflags = [
-     "-s"
+(Nothing; which is good.)
