@@ -1,41 +1,42 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] seshat: migrate to stdenvNoCC, fix download link
-Date: Sun, 22 Jan 2023 11:50:52 +0000
-Message-ID: <212090.patch.4a66f56a7911@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] penna: migrate to stdenvNoCC, fix download link
+Date: Sun, 22 Jan 2023 11:50:53 +0000
+Message-ID: <212090.patch.4e477329a935@nixpkgs.nixlore.dev>
 In-Reply-To: <212090@nixpkgs.nixlore.dev>
 References: <212090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/4a66f56a79119929cf27383f4f02a046a4d86618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/4e477329a935ce239fd3ce0d7fb2c762e1ec4efd
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/seshat/default.nix | 29 +++++++++++++++++------------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ pkgs/data/fonts/penna/default.nix | 31 ++++++++++++++++++-------------
+ 1 file changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/data/fonts/seshat/default.nix b/pkgs/data/fonts/seshat/default.nix
-index 71483a04cbb7..7ed7abd5fb17 100644
---- a/pkgs/data/fonts/seshat/default.nix
-+++ b/pkgs/data/fonts/seshat/default.nix
+diff --git a/pkgs/data/fonts/penna/default.nix b/pkgs/data/fonts/penna/default.nix
+index 784f9d2573ef..893262f66e56 100644
+--- a/pkgs/data/fonts/penna/default.nix
++++ b/pkgs/data/fonts/penna/default.nix
 @@ -1,24 +1,29 @@
--{ lib,  fetchzip }:
+-{ lib, fetchzip }:
 +{ lib, stdenvNoCC, fetchzip }:
  
  let
    majorVersion = "0";
-   minorVersion = "100";
--  pname = "seshat";
+-  minorVersion = "10";
+-  pname = "penna";
++  minorVersion = "100";
  in
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "seshat";
++  pname = "penna";
 +  version = "${majorVersion}.${minorVersion}";
 +
 +  src = fetchzip {
 +    url = "https://dotcolon.net/download/fonts/${self.pname}_${majorVersion}${minorVersion}.zip";
-+    hash = "sha256-XgprDhzAbcTzZw2QOwpCnzusYheYmSlM+ApU+Y0wO2Q=";
++    hash = "sha256-fmCJnEaoUGdW9JK3J7JSm5D4qOMRW7qVKPgVE7uCH5w=";
 +    stripRoot = false;
 +  };
  
@@ -45,7 +46,7 @@ index 71483a04cbb7..7ed7abd5fb17 100644
 +    runHook preInstall
  
 -  url = "http://dotcolon.net/DL/font/${pname}.zip";
--  sha256 = "1zzgc2d0jrris92p3irmxjhdq8aj99alz0z7dlz25qf37lcilrir";
+-  sha256 = "0hk15yndm56l6rbdykpkry2flffx0567mgjcqcnsx1iyzwwla5km";
 +    install -D -m444 -t $out/share/fonts/opentype $src/*.otf
  
 -  postFetch = ''
@@ -57,11 +58,11 @@ index 71483a04cbb7..7ed7abd5fb17 100644
    meta = with lib; {
 -    homepage = "http://dotcolon.net/font/${pname}/";
 +    homepage = "http://dotcolon.net/font/${self.pname}/";
-     description = "Roman body font designed for main text by Sora Sagano";
+     description = "Geometric sans serif designed by Sora Sagano";
      longDescription = ''
-       Seshat is a Roman body font designed for the main text. By
-@@ -31,7 +36,7 @@ fetchzip {
-       It incorporates symbols and ligatures used in the European region.
+      Penna is a geometric sans serif designed by Sora Sagano,
+@@ -26,7 +31,7 @@ fetchzip {
+      with a small x-height.
      '';
      platforms = platforms.all;
 -    maintainers = with maintainers; [ leenaars ];
