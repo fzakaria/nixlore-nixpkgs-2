@@ -1,36 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20221122 -> 20221222
-Date: Sun, 22 Jan 2023 00:58:23 +0000
-Message-ID: <212021.patch.399e77983ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <212021@nixpkgs.nixlore.dev>
-References: <212021@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.fdkaac:_0.3.2_=E2=86=92_0.3.3?=
+Date: Sun, 22 Jan 2023 00:58:33 +0000
+Message-ID: <211883.r1264706020@nixpkgs.nixlore.dev>
+In-Reply-To: <211883@nixpkgs.nixlore.dev>
+References: <211883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212021/commits/399e77983ce69efc4d4052eb6b2697cba7a9776c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211883#pullrequestreview-1264706020
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index 72186c7aa873..ca7b47efad71 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parallel";
--  version = "20221122";
-+  version = "20221222";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-qj2dIkNN8UjWk/GmIyMxoSZym2oi0vcmGxf7qa2ZU50=";
-+    sha256 = "sha256-TakMe+wYqUQxtOPbSd1WP2XPIM6v0kX3zHtC74v4WX8=";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
