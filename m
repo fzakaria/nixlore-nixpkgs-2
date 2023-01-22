@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
-Date: Sun, 22 Jan 2023 03:20:43 +0000
-Message-ID: <212032.c1399394451@nixpkgs.nixlore.dev>
-In-Reply-To: <212032@nixpkgs.nixlore.dev>
-References: <212032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.6.4 -> 3.6.6
+Date: Sun, 22 Jan 2023 03:23:39 +0000
+Message-ID: <212004.rc1083384747@nixpkgs.nixlore.dev>
+In-Reply-To: <212004.rc1083365837@nixpkgs.nixlore.dev>
+References: <212004@nixpkgs.nixlore.dev> <212004.rc1083365837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#issuecomment-1399394451
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212004#discussion_r1083384747
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still looks like `result/bin/.fwupdmgr-wrapped` and `.dfu-tool-wrapped` are missing the rpath.
+> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+> @@ -26,15 +26,15 @@
+> [...]
+>    outputs = [ "out" "dev" ];
+>  
+>    src = fetchFromGitHub {
+>      owner = "nextcloud";
+>      repo = "desktop";
+>      rev = "v${version}";
+> -    sha256 = "sha256-ZtDgm9xlBQflVXsxjt4bFmRby6ni0wjaGYaoiEWH9Q0=";
+> +    sha256 = "sha256-P3LSgrcMZZM0OY3yQz8t3Cf5spJJTB+JTIpoT9U3+xc=";
+
+nixpkgs-update should be good, see #211957.
