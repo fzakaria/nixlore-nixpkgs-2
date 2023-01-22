@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sic-image-cli: 0.21.0 -> 0.21.1
-Date: Sun, 22 Jan 2023 19:47:55 +0000
-Message-ID: <211975.merged.1674416875@nixpkgs.nixlore.dev>
-In-Reply-To: <211975@nixpkgs.nixlore.dev>
-References: <211975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod_lts: 5.15.84 -> 5.15.89, linux_xanmod_main: 6.1.3 -> 6.1.7
+Date: Sun, 22 Jan 2023 19:53:16 +0000
+Message-ID: <211902.merged.1674417196@nixpkgs.nixlore.dev>
+In-Reply-To: <211902@nixpkgs.nixlore.dev>
+References: <211902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211975
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7740e5a6bd43ccb25e21ee30519bc33bdd807618.
+Merged into master as ae66f57ac4e31ddaec58f5aafe8cd2194cfd67e3.
