@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.fdkaac:_0.3.2_=E2=86=92_0.3.3?=
-Date: Sun, 22 Jan 2023 08:44:22 +0000
-Message-ID: <211883.c1399431810@nixpkgs.nixlore.dev>
-In-Reply-To: <211883@nixpkgs.nixlore.dev>
-References: <211883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ormar: switch to pythonRelaxDepsHook
+Date: Sun, 22 Jan 2023 08:44:39 +0000
+Message-ID: <211917.merged.1674377079@nixpkgs.nixlore.dev>
+In-Reply-To: <211917@nixpkgs.nixlore.dev>
+References: <211917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211883#issuecomment-1399431810
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211917
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.vorbis ocamlPackages.theora ocamlPackages.opus ocamlPackages.bjack
+Merged into master as 810901bceba8f9b849c9ca3eda902af66dbef343.
