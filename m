@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis, qgis-ltr: fix dependencies on darwin
-Date: Sat, 14 Jan 2023 01:40:25 +0000
-Message-ID: <157862.c1382627211@nixpkgs.nixlore.dev>
-In-Reply-To: <157862@nixpkgs.nixlore.dev>
-References: <157862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.cctools-apple: init at 973.0.1-609
+Date: Sun, 22 Jan 2023 17:21:33 +0000
+Message-ID: <157628.merged.1674408093@nixpkgs.nixlore.dev>
+In-Reply-To: <157628@nixpkgs.nixlore.dev>
+References: <157628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157862#issuecomment-1382627211
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157628
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that without sandboxing you might get a dependencies that mismatch and it can cause failure. Once I got a build issue because of my locale that wasn't unset. But ok I will un sandbox for this derivation. I was able to launch some test in sandbox mode.
+Merged into master as 9d57399b8e46f9d3ffd1c7dcddba9f3cae5be344.
