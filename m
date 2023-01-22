@@ -1,17 +1,17 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 0.158.0 -> 0.160.0
-Date: Sun, 22 Jan 2023 14:13:05 +0000
-Message-ID: <212042.r1264778773@nixpkgs.nixlore.dev>
-In-Reply-To: <212042@nixpkgs.nixlore.dev>
-References: <212042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab-bin: refactor
+Date: Sun, 22 Jan 2023 14:15:51 +0000
+Message-ID: <211867.c1399500552@nixpkgs.nixlore.dev>
+In-Reply-To: <211867@nixpkgs.nixlore.dev>
+References: <211867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212042#pullrequestreview-1264778773
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211867#issuecomment-1399500552
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `nix run "github:NixOS/nixpkgs?ref=pull/211867/head#scilab-bin"` if you are using flake.
 
-Reviewed-by: GovanifY <GovanifY@users.noreply.github.com>
+Should I set `mainProgram` to `scilab`? I don't think `scilab-bin` is directly callable.
