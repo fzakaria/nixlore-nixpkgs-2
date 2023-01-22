@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.57.1 -> 1.58.0
-Date: Sun, 22 Jan 2023 13:28:45 +0000
-Message-ID: <211682.merged.1674394125@nixpkgs.nixlore.dev>
-In-Reply-To: <211682@nixpkgs.nixlore.dev>
-References: <211682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.ibis-framework: 3.2.0 -> 4.0.0
+Date: Sun, 22 Jan 2023 13:33:22 +0000
+Message-ID: <211683.c1399489435@nixpkgs.nixlore.dev>
+In-Reply-To: <211683@nixpkgs.nixlore.dev>
+References: <211683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211682
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211683#issuecomment-1399489435
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08d2a9eb2aa024f389aae76509fb8600054259c9.
+That last push was a rebase to fix conflicts. The changes for fixing conflicts were renaming `checkInputs` to `nativeCheckInputs` and dropping the `python3Packages.parameterized` change since that got fixed separately by #211974
