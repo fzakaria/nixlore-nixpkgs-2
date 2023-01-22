@@ -1,15 +1,39 @@
-From: "shashurup" <shashurup@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] Merge pull request #210015 from urandom2/nextcloudpackages
-Date: Sun, 22 Jan 2023 18:25:44 +0000
-Message-ID: <212149.patch.09b46f2c1d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] icingaweb2-ipl: 0.10.0 -> 0.10.1
+Date: Sun, 22 Jan 2023 18:25:45 +0000
+Message-ID: <212149.patch.07522597f577@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/09b46f2c1d8a9bd274cf324fa73691335e2d3087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/07522597f577c291e191e52906306450c646d7fe
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 09b46f2c1d8a9bd274cf324fa73691335e2d3087 is a merge and has no patch of its own.]
+(cherry picked from commit 185fb1f8e0889008ab5be1147832333c63bf7f74)
+---
+ pkgs/servers/icingaweb2/ipl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
+index 8159b97686e5..06e545ed9606 100644
+--- a/pkgs/servers/icingaweb2/ipl.nix
++++ b/pkgs/servers/icingaweb2/ipl.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "icingaweb2-ipl";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Icinga";
+     repo = "icinga-php-library";
+     rev = "v${version}";
+-    sha256 = "sha256-nwS7mK46KSBNHdjIfzUMR4xFcHJjpNXhLYBdM7TwgNQ=";
++    hash = "sha256-zeKI8D9anPYYvNTNyl1Ej9NT7eoM4KgX5Oto783kYoI=";
+   };
+ 
+   installPhase = ''
