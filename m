@@ -1,24 +1,23 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add vimPlugins.solarized.nvim
-Date: Sun, 22 Jan 2023 21:36:26 +0000
-Message-ID: <212172.c1399615100@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 21:37:27 +0000
+Message-ID: <212172.c1399615320@nixpkgs.nixlore.dev>
 In-Reply-To: <212172@nixpkgs.nixlore.dev>
 References: <212172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212172#issuecomment-1399615100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212172#issuecomment-1399615320
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 212172` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  60 packages built:
+  58 packages built:
 
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.aerial-nvim
-- vimPlugins.barbecue-nvim
 - vimPlugins.catppuccin-nvim
 - vimPlugins.catppuccin-vim
 - vimPlugins.ccc-nvim
@@ -58,7 +57,6 @@ Result of `nixpkgs-review pr 212172` run on x86_64-linux [1](https://github.com/
 - vimPlugins.orgmode
 - vimPlugins.playground
 - vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
 - vimPlugins.solarized-nvim
 - vimPlugins.ssr
 - vimPlugins.telescope-cheat-nvim
