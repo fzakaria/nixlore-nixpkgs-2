@@ -1,49 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] yubikey-agent: unstable-2022-03-17 -> 0.1.6
-Date: Sun, 22 Jan 2023 18:26:44 +0000
-Message-ID: <212149.patch.9a4a075548f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] nixos/gitlab: set gitaly runtime dir
+Date: Sun, 22 Jan 2023 18:26:45 +0000
+Message-ID: <212149.patch.910e7a15eb47@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/9a4a075548f6882aa0228f30602d9a720c379c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/910e7a15eb47757949ead8a0d9c493fdac16becc
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/FiloSottile/yubikey-agent/compare/205a7ef2554625c7494038600d963123d6311873...v0.1.6
-(cherry picked from commit dfd957c8192967bb5dc3425f4bfb4ebae9dc7646)
----
- pkgs/tools/security/yubikey-agent/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+If `runtime_dir` is not set, gitaly will use `/tmp` as a place for sockets
+and packed binaries like `git2go`. If the gitlab instance does not experience
+much traffic and gitlay is not restarted regularly, systemd-tmpfiles will
+remove the binaries. This breaks some gitlab functionality until gitaly is
+restarted manually.
 
-diff --git a/pkgs/tools/security/yubikey-agent/default.nix b/pkgs/tools/security/yubikey-agent/default.nix
-index c4a9dfd5b0fd..76f63e58222b 100644
---- a/pkgs/tools/security/yubikey-agent/default.nix
-+++ b/pkgs/tools/security/yubikey-agent/default.nix
-@@ -3,12 +3,12 @@
- buildGoModule rec {
-   pname = "yubikey-agent";
+(cherry picked from commit b88913fb113c5da9e1eb73d448fed2d4cfc08635)
+---
+ nixos/modules/services/misc/gitlab.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index e206d5bb7c6d..69eb22f17bf0 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -40,6 +40,7 @@ let
  
--  version = "unstable-2022-03-17";
-+  version = "0.1.6";
-   src = fetchFromGitHub {
-     owner = "FiloSottile";
-     repo = "yubikey-agent";
--    rev = "205a7ef2554625c7494038600d963123d6311873";
--    sha256 = "sha256-wJpN63KY5scmez6yYFsIr3JLEUB+YSl/XvoatIIeRI0=";
-+    rev = "v${version}";
-+    sha256 = "sha256-Knk1ipBOzjmjrS2OFUMuxi1TkyDcSYlVKezDWT//ERY=";
-   };
+   gitalyToml = pkgs.writeText "gitaly.toml" ''
+     socket_path = "${lib.escape ["\""] gitalySocket}"
++    runtime_dir = "/run/gitaly"
+     bin_dir = "${cfg.packages.gitaly}/bin"
+     prometheus_listen_addr = "localhost:9236"
  
-   buildInputs =
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     substituteInPlace main.go --replace 'notify-send' ${libnotify}/bin/notify-send
-   '';
- 
--  vendorSha256 = "sha256-SnjbkDPVjAnCbM2nLqBsuaPZwOmvDTKiUbi/93BlWVQ=";
-+  vendorSha256 = "sha256-+IRPs3wm3EvIgfQRpzcVpo2JBaFQlyY/RI1G7XfVS84=";
- 
-   doCheck = false;
- 
+@@ -1353,6 +1354,7 @@ in {
+         TimeoutSec = "infinity";
+         Restart = "on-failure";
+         WorkingDirectory = gitlabEnv.HOME;
++        RuntimeDirectory = "gitaly";
+         ExecStart = "${cfg.packages.gitaly}/bin/gitaly ${gitalyToml}";
+       };
+     };
