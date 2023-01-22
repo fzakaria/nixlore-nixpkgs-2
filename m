@@ -1,33 +1,53 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bcachefs patches no longer apply on linuxPackages_latest (6.1.6+)
-Date: Sun, 22 Jan 2023 16:47:09 +0000
-Message-ID: <212086.c1399540411@nixpkgs.nixlore.dev>
-In-Reply-To: <212086@nixpkgs.nixlore.dev>
-References: <212086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] htop: enable extra features
+Date: Sun, 22 Jan 2023 16:47:16 +0000
+Message-ID: <212134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212086#issuecomment-1399540411
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I am now actually back at no longer applying kernel patches but just downloading the original kernel source.
+###### Description of changes
 
->I proposed this in the past, but the other maintainer did not like it
+I noticed that the IO tab is missing a lot of information on NixOS compared to Arch:
 
-i objected the change to patch approach previously (https://github.com/NixOS/nixpkgs/issues/121767#issuecomment-833002911)
+  Screenshots
+![Arch Linux](https://wank.party/nf0-.png)
+![NixOS 22.11](https://wank.party/DQMg.png)
 
->this would break it in unexpected ways
+~This is due to libnl/delay accounting support not being enabled.~ This is an htop bug, fixed in upstream for the next release.
 
-what now happened
+This enables the following features, following Arch Linux's configuration:
+- affinity
+- capabilities (allows htop to drop caps when running as root, requires libcap which was already linked in for some reason)
+- delay accounting (requires libnl)
+- ~OpenVZ and VServer (with feature flags, although these don't add any dependencies)~
 
->Until then, IIRC there's not much I can do without completely changing the derivation again.
+###### Things done
 
-that's a bad experience for the users
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-when just packaging upstream code, you can just revert the latest changes, so it always works for users
-
-maybe move back to that approach? i don't think it has bigger downsides than this situation
-
-cc @hyperfekt
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212134
+base-commit: 3f15ec460116d6b842ef9f9c5b5cdc4e32e27f6a
