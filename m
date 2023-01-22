@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord can't find libffmpeg.so
-Date: Wed, 21 Dec 2022 16:24:14 +0000
-Message-ID: <104340.c1361616053@nixpkgs.nixlore.dev>
-In-Reply-To: <104340@nixpkgs.nixlore.dev>
-References: <104340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendungeons: unbreak
+Date: Sun, 22 Jan 2023 02:32:11 +0000
+Message-ID: <104184.c1399388619@nixpkgs.nixlore.dev>
+In-Reply-To: <104184@nixpkgs.nixlore.dev>
+References: <104184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104340#issuecomment-1361616053
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104184#issuecomment-1399388619
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the nix version of Discord uses the discord vendored version of `ffmpeg.so`. It's located in `$out/opt/Discord/`
+Closed by #172543.
