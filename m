@@ -1,45 +1,69 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ms-python.python: 2022.19.13351014 -> 2023.1.10091012
-Date: Sun, 22 Jan 2023 13:47:36 +0000
-Message-ID: <212111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ms-python.python: 2022.19.13351014 -> 2023.1.10091012
+Date: Sun, 22 Jan 2023 13:47:37 +0000
+Message-ID: <212111.patch.a90089e31c05@nixpkgs.nixlore.dev>
+In-Reply-To: <212111@nixpkgs.nixlore.dev>
+References: <212111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212111/commits/a90089e31c053d61ee9ea09933a9af3151878678
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Depends on https://github.com/NixOS/nixpkgs/pull/211901.
-
-Update script depends on https://github.com/NixOS/nixpkgs/pull/212063.
-
-The isort is splitted into a standalone extension.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212111
-base-commit: 1ec2dce6318889717a19f4ae586b6396e950bcf0
+ .../editors/vscode/extensions/python/default.nix     | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+index f7765e6ceb1a..0a62a5b02daa 100644
+--- a/pkgs/applications/editors/vscode/extensions/python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/python/default.nix
+@@ -12,6 +12,7 @@
+ , curl
+ , coreutils
+ , gnused
++, jq
+ , nix
+ }:
+ 
+@@ -19,8 +20,8 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+   mktplcRef = {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2022.19.13351014";
+-    sha256 = "1562f4b0v76p1wfbljc5zydq7aq7k5hshxzm2v1whb77cjskiw8s";
++    version = "2023.1.10091012";
++    sha256 = "sha256-JosFv6ngJmw1XRILwTZMVxlGIdWFLFQjj4olfnVwAIM=";
+   };
+ 
+   buildInputs = [ icu ];
+@@ -29,7 +30,6 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     debugpy
+-    isort
+     jedi-language-server
+   ];
+ 
+@@ -57,14 +57,16 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+       curl
+       coreutils
+       gnused
++      jq
+       nix
+     ]}
+ 
+     api=$(curl -s 'https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery' \
+       -H 'accept: application/json;api-version=3.0-preview.1' \
+       -H 'content-type: application/json' \
+-      --data-raw '{"filters":[{"criteria":[{"filterType":7,"value":"${mktplcRef.publisher}.${mktplcRef.name}"}]}],"flags":512}')
+-    version=$(echo $api | sed -n -E 's|^.*"version":"([0-9.]+)".*$|\1|p')
++      --data-raw '{"filters":[{"criteria":[{"filterType":7,"value":"${mktplcRef.publisher}.${mktplcRef.name}"}]}],"flags":16}')
++    # Find the latest version compatible with stable vscode version
++    version=$(echo $api | jq -r '.results[0].extensions[0].versions | map(select(has("properties"))) | map(select(.properties | map(select(.key == "Microsoft.VisualStudio.Code.Engine")) | .[0].value | test("\\^[0-9.]+$"))) | .[0].version')
+ 
+     if [[ $version != ${mktplcRef.version} ]]; then
+       tmp=$(mktemp)
