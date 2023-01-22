@@ -1,27 +1,17 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htop: enable extra features
-Date: Sun, 22 Jan 2023 20:50:38 +0000
-Message-ID: <212134.rc1083541781@nixpkgs.nixlore.dev>
-In-Reply-To: <212134.rc1083499736@nixpkgs.nixlore.dev>
-References: <212134@nixpkgs.nixlore.dev> <212134.rc1083499736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.2 -> 1.39.4
+Date: Sun, 22 Jan 2023 20:57:24 +0000
+Message-ID: <212139.r1264868853@nixpkgs.nixlore.dev>
+In-Reply-To: <212139@nixpkgs.nixlore.dev>
+References: <212139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134#discussion_r1083541781
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212139#pullrequestreview-1264868853
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/htop/default.nix b/pkgs/tools/system/htop/default.nix
-> @@ -18,15 +22,25 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    configureFlags = [ "--enable-unicode" "--sysconfdir=/etc" ]
-> +    ++ lib.optionals stdenv.isLinux [
-> +      "--enable-affinity"
-> +      "--enable-capabilities"
-> +      "--enable-delayacct"
-> +    ]
-> +    ++ lib.optional openvzSupport "--enable-openvz"
+Approved.
 
-Do we want to axe it altogether then, or just off by default?
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
