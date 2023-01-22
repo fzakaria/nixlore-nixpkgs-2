@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: fix build on darwin
-Date: Sun, 22 Jan 2023 01:50:20 +0000
-Message-ID: <207271.c1399382452@nixpkgs.nixlore.dev>
-In-Reply-To: <207271@nixpkgs.nixlore.dev>
-References: <207271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-anymail: 8.6 -> 9.0
+Date: Sun, 22 Jan 2023 03:53:21 +0000
+Message-ID: <207122.closed.1674359601@nixpkgs.nixlore.dev>
+In-Reply-To: <207122@nixpkgs.nixlore.dev>
+References: <207122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207271#issuecomment-1399382452
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207122
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #212028 for `release-22.11`.
+Closed without merging.
