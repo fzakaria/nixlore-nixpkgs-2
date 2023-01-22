@@ -1,17 +1,20 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] ticker: 4.5.4 -> 4.5.5
-Date: Sun, 22 Jan 2023 06:44:00 +0000
-Message-ID: <212048.r1264722153@nixpkgs.nixlore.dev>
-In-Reply-To: <212048@nixpkgs.nixlore.dev>
-References: <212048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 22.1 -> 22.2
+Date: Sun, 22 Jan 2023 06:44:27 +0000
+Message-ID: <211938.c1399416028@nixpkgs.nixlore.dev>
+In-Reply-To: <211938@nixpkgs.nixlore.dev>
+References: <211938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212048#pullrequestreview-1264722153
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211938#issuecomment-1399416028
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 211938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+  2 packages built:
+
+- hw-probe
+- hwinfo
