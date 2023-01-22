@@ -1,42 +1,42 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] nacelle: init at 1.00
-Date: Sun, 22 Jan 2023 11:50:57 +0000
-Message-ID: <212090.patch.aec80eadbbac@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] melete: init at 0.200
+Date: Sun, 22 Jan 2023 11:50:58 +0000
+Message-ID: <212090.patch.8ba1b2e72227@nixpkgs.nixlore.dev>
 In-Reply-To: <212090@nixpkgs.nixlore.dev>
 References: <212090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/aec80eadbbac531179e0ead4bd44c0e0875354d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212090/commits/8ba1b2e722279b5e97f600766b6811f4d27d19f2
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/nacelle/default.nix | 32 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
+ pkgs/data/fonts/melete/default.nix | 32 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
  2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/fonts/nacelle/default.nix
+ create mode 100644 pkgs/data/fonts/melete/default.nix
 
-diff --git a/pkgs/data/fonts/nacelle/default.nix b/pkgs/data/fonts/nacelle/default.nix
+diff --git a/pkgs/data/fonts/melete/default.nix b/pkgs/data/fonts/melete/default.nix
 new file mode 100644
-index 000000000000..007de90b75ac
+index 000000000000..cae6bcaf4eaf
 --- /dev/null
-+++ b/pkgs/data/fonts/nacelle/default.nix
++++ b/pkgs/data/fonts/melete/default.nix
 @@ -0,0 +1,32 @@
 +{ lib, stdenvNoCC, fetchzip }:
 +
 +let
-+  majorVersion = "1";
-+  minorVersion = "00";
++  majorVersion = "0";
++  minorVersion = "200";
 +in
 +stdenvNoCC.mkDerivation (self: {
-+  pname = "nacelle";
++  pname = "melete";
 +  version = "${majorVersion}.${minorVersion}";
 +
 +  src = fetchzip {
 +    url = "https://dotcolon.net/download/fonts/${self.pname}_${majorVersion}${minorVersion}.zip";
-+    hash = "sha256-e4QsPiyfWEAYHWdwR3CkGc2UzuA3hZPYYlWtIubY0Oo=";
++    hash = "sha256-y1xtNM1Oy92gOvbr9J71XNxb1JeTzOgxKms3G2YHK00=";
 +    stripRoot = false;
 +  };
 +
@@ -50,22 +50,22 @@ index 000000000000..007de90b75ac
 +
 +  meta = with lib; {
 +    homepage = "http://dotcolon.net/font/${self.pname}/";
-+    description = "A improved version of the Aileron font";
++    description = "A headline typeface that could be used as a movie title";
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ minijackson ];
 +    license = licenses.ofl;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09db1a4996cd..7a9f66c39620 100644
+index 7a9f66c39620..96c1689d0fe8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -27231,6 +27231,8 @@ with pkgs;
+@@ -27195,6 +27195,8 @@ with pkgs;
  
-   myrica = callPackage ../data/fonts/myrica { };
+   medio = callPackage ../data/fonts/medio { };
  
-+  nacelle = callPackage ../data/fonts/nacelle { };
++  melete = callPackage ../data/fonts/melete { };
 +
-   nafees = callPackage ../data/fonts/nafees { };
+   mno16 = callPackage ../data/fonts/mno16 { };
  
-   nanum = callPackage ../data/fonts/nanum {  };
+   mnist = callPackage ../data/machine-learning/mnist { };
