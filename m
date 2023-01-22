@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-container: 2.16.0 -> 2.17.0
-Date: Sun, 22 Jan 2023 08:34:58 +0000
-Message-ID: <212047.merged.1674376498@nixpkgs.nixlore.dev>
-In-Reply-To: <212047@nixpkgs.nixlore.dev>
-References: <212047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coost: init at 3.0.0
+Date: Sun, 22 Jan 2023 08:35:04 +0000
+Message-ID: <212043.rc1083411829@nixpkgs.nixlore.dev>
+In-Reply-To: <212043.rc1083408129@nixpkgs.nixlore.dev>
+References: <212043@nixpkgs.nixlore.dev> <212043.rc1083408129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212047
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212043#discussion_r1083411829
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f4ec96d96de7c3b43dd3f06f396abc36d0f4ece.
+> diff --git a/pkgs/development/libraries/coost/default.nix b/pkgs/development/libraries/coost/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-qpJh1yl0lYYszNHGo5Jkbzal2hnVzg7UUxiyg/Grva8=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace cmake/coost.pc.in \
+> +      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+> +      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
+
+No, I don't think it's necessary to open an issue to give Nix special care
