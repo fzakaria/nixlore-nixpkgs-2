@@ -1,30 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [RFC 140 2b] `pkgs/by-name`: Automated migration
-Date: Sun, 22 Jan 2023 17:32:59 +0000
-Message-ID: <211832.rc1083511418@nixpkgs.nixlore.dev>
-In-Reply-To: <211832.patch.b0b8993bbd04@nixpkgs.nixlore.dev>
-References: <211832@nixpkgs.nixlore.dev> <211832.patch.b0b8993bbd04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
+Date: Sun, 22 Jan 2023 17:35:22 +0000
+Message-ID: <212032.rc1083511773@nixpkgs.nixlore.dev>
+In-Reply-To: <212032.rc1083493021@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev> <212032.rc1083493021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211832#discussion_r1083511418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083511773
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -8,7 +8,15 @@
-> [...]
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -56,6 +58,7 @@
 >  
-> -
-> +let
-> +  # Cache mapping from attributes to unit directories up here so it can get
-> +  # reused every time this file is called
-> +  unitDirs = builtins.foldl' (result: shard:
-> +    result // builtins.mapAttrs (name: type:
-> +      ../unit + "/${shard}/${name}/pkg-fun.nix"
+>  let
+>    python = python3.withPackages (p: with p; [
+> +    markdown # can be removed when gi-docgen >= 2022.2
 
-```suggestion
-      ../unit + "/${shard}/${name}"
-```
-Why not keep default.nix as a filename?
+yes, after rebasing.
