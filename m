@@ -1,15 +1,22 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "damhiya" <damhiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gmic:_3.1.6_=E2=86=92_3.2.0?=
-Date: Sun, 22 Jan 2023 17:16:43 +0000
-Message-ID: <211600.r1264830439@nixpkgs.nixlore.dev>
-In-Reply-To: <211600@nixpkgs.nixlore.dev>
-References: <211600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kime: 2.5.6 -> 3.0.2
+Date: Sun, 22 Jan 2023 17:32:03 +0000
+Message-ID: <211937.rc1083511273@nixpkgs.nixlore.dev>
+In-Reply-To: <211937.rc1083477953@nixpkgs.nixlore.dev>
+References: <211937@nixpkgs.nixlore.dev> <211937.rc1083477953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211600#pullrequestreview-1264830439
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211937#discussion_r1083511273
+X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gmic` builds fine after this. `gmic-qt` doesn't build though and I couldn't figure out what's happening.
+> diff --git a/nixos/modules/i18n/input-method/kime.nix b/nixos/modules/i18n/input-method/kime.nix
+> @@ -2,33 +2,32 @@
+>  with lib;
+>  let
+>    cfg = config.i18n.inputMethod.kime;
+> -  yamlFormat = pkgs.formats.yaml { };
+
+Thank you pennae. I fixed it according to RFC42.
