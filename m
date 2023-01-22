@@ -1,19 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mtxclient, nheko: fix build on aarch64-linux
-Date: Sun, 22 Jan 2023 08:16:43 +0000
-Message-ID: <212051.r1264729944@nixpkgs.nixlore.dev>
-In-Reply-To: <212051@nixpkgs.nixlore.dev>
-References: <212051@nixpkgs.nixlore.dev>
+Subject: gmic build failed
+Date: Sun, 22 Jan 2023 08:20:32 +0000
+Message-ID: <212052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212051#pullrequestreview-1264729944
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212052
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open gmic in a nix shell using the unstable channel
 
-LGTM, didn't realize the fix could be this easy.
+### Build log
+https://pastebin.com/SwdL7gkE
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@ryantm @jtojnar-
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.89, NixOS, 23.05 (Stoat), 23.05pre445203.5ed48194335`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos"`
+ - channels(loc): `"home-manager-22.11.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212052
