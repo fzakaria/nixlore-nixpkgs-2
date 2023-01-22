@@ -1,17 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.optint: 0.2.0 -> 0.3.0
-Date: Sun, 22 Jan 2023 01:28:49 +0000
-Message-ID: <207685.r1264707625@nixpkgs.nixlore.dev>
-In-Reply-To: <207685@nixpkgs.nixlore.dev>
-References: <207685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pycuda: 2022.1 -> 2022.2.2
+Date: Sun, 22 Jan 2023 03:58:11 +0000
+Message-ID: <207786.closed.1674359891@nixpkgs.nixlore.dev>
+In-Reply-To: <207786@nixpkgs.nixlore.dev>
+References: <207786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207685#pullrequestreview-1264707625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207786
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Closed without merging.
