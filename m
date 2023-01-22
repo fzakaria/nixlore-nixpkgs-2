@@ -1,27 +1,27 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satysfi: rewrite with buildDunePackage
-Date: Sun, 22 Jan 2023 02:45:48 +0000
-Message-ID: <212034.rc1083382175@nixpkgs.nixlore.dev>
-In-Reply-To: <212034.patch.185ea78a2a0e@nixpkgs.nixlore.dev>
-References: <212034@nixpkgs.nixlore.dev> <212034.patch.185ea78a2a0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
+Date: Sun, 22 Jan 2023 02:50:26 +0000
+Message-ID: <212032.rc1083382505@nixpkgs.nixlore.dev>
+In-Reply-To: <212032.patch.815282d1c030@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev> <212032.patch.815282d1c030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212034#discussion_r1083382175
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#discussion_r1083382505
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
-> @@ -51,23 +52,24 @@ in
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -114,16 +118,18 @@ let
 > [...]
-> +      batteries camlimages core_kernel ppx_deriving uutf omd re
->      ]);
+>      # daemon, plug-ins and libfwupdplugin go to out
+>      # CLI programs go to out
+>      outputs = [ "out" "lib" "dev" "devdoc" "man" "installedTests" ];
 >  
-> -    installPhase = ''
-> -      cp -r ${ipaexfont}/share/fonts/opentype/* lib-satysfi/dist/fonts/
-> -      cp -r ${junicode}/share/fonts/junicode-ttf/* lib-satysfi/dist/fonts/
-> -      cp -r ${lmodern}/share/fonts/opentype/public/lm/* lib-satysfi/dist/fonts/
-> -      cp -r ${lmmath}/share/fonts/opentype/latinmodern-math.otf lib-satysfi/dist/fonts/
+> -    src = fetchurl {
+> -      url = "https://people.freedesktop.org/~hughsient/releases/fwupd-${version}.tar.xz";
+> -      sha256 = "sha256-rfoHQ0zcKexBxA/vRg6Nlwlj/gx+hJ3sfzkyrbFh+IY=";
+> +    src = fetchFromGitHub {
 
-The double copy is avoided here: one time to `lib-satysfi/dist/fonts/` and after the whole folder is copied. So the font are directly copied to the right place.
+What is the point of switching to GitHub?
