@@ -1,22 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] gtk*: look for config files in /etc/
-Date: Sun, 22 Jan 2023 01:26:52 +0000
-Message-ID: <210824.rc1083376957@nixpkgs.nixlore.dev>
-In-Reply-To: <210824.rc1070542956@nixpkgs.nixlore.dev>
-References: <210824@nixpkgs.nixlore.dev> <210824.rc1070542956@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 01:27:15 +0000
+Message-ID: <210824.rc1083376967@nixpkgs.nixlore.dev>
+In-Reply-To: <210824.rc1083340328@nixpkgs.nixlore.dev>
+References: <210824@nixpkgs.nixlore.dev> <210824.rc1083340328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#discussion_r1083376957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210824#discussion_r1083376967
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-> @@ -67,6 +74,7 @@ stdenv.mkDerivation rec {
->    '' else null;
->  
->    configureFlags = [
-> +    "--sysconfdir=/etc"
+> diff --git a/pkgs/development/libraries/gtk/patches/2.0-sysconfdir_install.patch b/pkgs/development/libraries/gtk/patches/2.0-sysconfdir_install.patch
+> @@ -0,0 +1,470 @@
+> +diff --git a/build/win32/vs10/gtk+.sln b/build/win32/vs10/gtk+.sln
+> +index 57cba1d8b2..8224d0b9a7 100644
+> +--- a/build/win32/vs10/gtk+.sln
 
-That wouldn't work. We need to modify the ``etc`` path inside the binary and also install the im-multipress.conf at the old location.
+Oh, because when closing the git repo the line endings changed.
