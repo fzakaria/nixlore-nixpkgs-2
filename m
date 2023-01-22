@@ -1,15 +1,15 @@
-From: "fps" <fps@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] lilv: fix python bindings by using full path to library
-Date: Fri, 20 Jan 2023 12:39:46 +0000
-Message-ID: <205737.c1398324886@nixpkgs.nixlore.dev>
-In-Reply-To: <205737@nixpkgs.nixlore.dev>
-References: <205737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django-webpack-loader: 1.7.0 -> 1.8.0
+Date: Sun, 22 Jan 2023 03:48:54 +0000
+Message-ID: <205585.closed.1674359334@nixpkgs.nixlore.dev>
+In-Reply-To: <205585@nixpkgs.nixlore.dev>
+References: <205585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205737#issuecomment-1398324886
-X-GitHub-Login: fps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205585
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the review. I might rather try to get that test upstream..
+Closed without merging.
