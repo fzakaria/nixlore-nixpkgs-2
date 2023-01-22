@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Riey" <Riey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible: 6.6.0 -> 7.1.0
-Date: Sun, 22 Jan 2023 03:48:48 +0000
-Message-ID: <202775.closed.1674359328@nixpkgs.nixlore.dev>
-In-Reply-To: <202775@nixpkgs.nixlore.dev>
-References: <202775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kime: 2.5.6 -> 3.0.1
+Date: Sun, 22 Jan 2023 05:05:50 +0000
+Message-ID: <202871.closed.1674363950@nixpkgs.nixlore.dev>
+In-Reply-To: <202871@nixpkgs.nixlore.dev>
+References: <202871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202775
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202871
+X-GitHub-Login: Riey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
