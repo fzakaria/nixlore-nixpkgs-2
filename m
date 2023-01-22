@@ -1,43 +1,47 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc924Binary: remove unnecessary hadrian workaround
-Date: Sun, 22 Jan 2023 12:17:37 +0000
-Message-ID: <212099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc924Binary: remove unnecessary hadrian workaround
+Date: Sun, 22 Jan 2023 12:17:38 +0000
+Message-ID: <212099.patch.967a5ee5bbb2@nixpkgs.nixlore.dev>
+In-Reply-To: <212099@nixpkgs.nixlore.dev>
+References: <212099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212099/commits/967a5ee5bbb2f4b50a23765281ecab6c0e0143ed
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix for the issue we are working around has been released in 9.2.3 already, so we no longer need to apply it manually:
+The fix for the issue we are working around has been released in 9.2.3
+already, so we no longer need to apply it manually:
 
 https://gitlab.haskell.org/ghc/ghc/-/commit/302eb4c2185acacecaedf8a232098d142a6d6b38
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212099
-base-commit: e75c36d0557a0631a91ebb0be72da20da1a4aefb
+ pkgs/development/compilers/ghc/9.2.4-binary.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+index 4cd22a358e14..57e0db560a98 100644
+--- a/pkgs/development/compilers/ghc/9.2.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+@@ -263,20 +263,6 @@ stdenv.mkDerivation rec {
+     lib.optionalString stdenv.isLinux ''
+       find . -type f -executable -exec patchelf \
+           --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+-    '' +
+-    # The hadrian install Makefile uses 'xxx' as a temporary placeholder in path
+-    # substitution. Which can break the build if the store path / prefix happens
+-    # to contain this string. This will be fixed with 9.2.3 bindists.
+-    # https://gitlab.haskell.org/ghc/ghc/-/issues/21402
+-    ''
+-      # Detect hadrian Makefile by checking for the target that has the problem
+-      if grep '^update_package_db' ghc-${version}*/Makefile > /dev/null; then
+-        echo Hadrian bindist, applying workaround for xxx path substitution.
+-        # based on https://gitlab.haskell.org/ghc/ghc/-/commit/dd5fecb0e2990b192d92f4dfd7519ecb33164fad.patch
+-        substituteInPlace ghc-${version}*/Makefile --replace 'xxx' '\0xxx\0'
+-      else
+-        echo Not a hadrian bindist, not applying xxx path workaround.
+-      fi
+     '';
+ 
+   # fix for `configure: error: Your linker is affected by binutils #16177`
