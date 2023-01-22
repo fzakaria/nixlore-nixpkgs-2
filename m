@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
-Date: Sun, 22 Jan 2023 02:20:38 +0000
-Message-ID: <212032.c1399387198@nixpkgs.nixlore.dev>
-In-Reply-To: <212032@nixpkgs.nixlore.dev>
-References: <212032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Add patches to support Sv57 addressing on riscv64
+Date: Sun, 22 Jan 2023 02:24:40 +0000
+Message-ID: <212015.merged.1674354280@nixpkgs.nixlore.dev>
+In-Reply-To: <212015@nixpkgs.nixlore.dev>
+References: <212015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#issuecomment-1399387198
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212015
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fwupd
+Merged into staging as 658c788bc7de1036ad873e8f014d6acd04cb451c.
