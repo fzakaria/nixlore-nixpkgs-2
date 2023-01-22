@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goeland: 0.12.3 -> 0.13.0
-Date: Sun, 22 Jan 2023 00:07:00 +0000
-Message-ID: <212012.patch.8acd881cf658@nixpkgs.nixlore.dev>
-In-Reply-To: <212012@nixpkgs.nixlore.dev>
-References: <212012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
+Date: Sun, 22 Jan 2023 00:08:01 +0000
+Message-ID: <211672.c1399361914@nixpkgs.nixlore.dev>
+In-Reply-To: <211672@nixpkgs.nixlore.dev>
+References: <211672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212012/commits/8acd881cf658293c88b9545c112a495ae4ba3748
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#issuecomment-1399361914
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/feedreaders/goeland/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>     * Arimo, Cousine, Tinos (Not sure if these ones even should be in noto-fonts)
 
-diff --git a/pkgs/applications/networking/feedreaders/goeland/default.nix b/pkgs/applications/networking/feedreaders/goeland/default.nix
-index 270cb7cdb622..4c82bcdd3168 100644
---- a/pkgs/applications/networking/feedreaders/goeland/default.nix
-+++ b/pkgs/applications/networking/feedreaders/goeland/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "goeland";
--  version = "0.12.3";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "slurdge";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-R3ZkGTq0g90DkflLXr2MUBIv5Qspi3OM+sdDGqJYjyw=";
-+    sha256 = "sha256-MD8wdXOZ8Kmun8AYv/zlRKwgAcGu2A349Xr8d7SVX4s=";
-   };
- 
--  vendorSha256 = "sha256-iljGBe8c6dqEHRpMN5cz7wmminejoiXXDKuQDazDztA=";
-+  vendorHash = "sha256-BErLmtzgVqDKLFAnKugDBwj3Vgm8rM6BfWcMOhu4SWY=";
- 
-   ldflags = [
-     "-s"
+Right, in the other PR I split those out into a package croscore-fonts. Google actually has separate source repos for them under https://github.com/googlefonts/
+
+>     * Noto Sans Display (The source files for this were never in the latin-greek-cyrillic repo and the Serif Display files got removed from that repo, so not sure if we are ever going to see a new version of this font)
+
+This is another weird one, the source files got merged with the main Noto Sans fonts. So you get the Display style of the Noto Sans font, rather than a separate Noto Sans Display font. I opened https://github.com/notofonts/notobuilder/issues/17 but they haven't done anything yet.
