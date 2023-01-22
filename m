@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.29.2 -> 2.29.3
-Date: Sun, 22 Jan 2023 07:06:52 +0000
-Message-ID: <211891.merged.1674371212@nixpkgs.nixlore.dev>
-In-Reply-To: <211891@nixpkgs.nixlore.dev>
-References: <211891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mtxclient, nheko: fix build on aarch64-linux
+Date: Sun, 22 Jan 2023 07:07:10 +0000
+Message-ID: <212051.c1399418365@nixpkgs.nixlore.dev>
+In-Reply-To: <212051@nixpkgs.nixlore.dev>
+References: <212051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211891
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212051#issuecomment-1399418365
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a682785841ba4ebb75de1e26235addf83610f226.
+@ofborg build nheko
