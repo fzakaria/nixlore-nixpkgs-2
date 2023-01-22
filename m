@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghpZ54K8ZRwU62zGVSePPs97yAv9swuAY0mVDR4" <ghpZ54K8ZRwU62zGVSePPs97yAv9swuAY0mVDR4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solo2-cli: 0.2.1 -> 0.2.2
-Date: Sun, 22 Jan 2023 01:06:49 +0000
-Message-ID: <212022.patch.e65b7e3a637d@nixpkgs.nixlore.dev>
-In-Reply-To: <212022@nixpkgs.nixlore.dev>
-References: <212022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Keepassx: remove broken link on Darwin.
+Date: Sun, 22 Jan 2023 01:11:26 +0000
+Message-ID: <212023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212022/commits/e65b7e3a637d1e926f3f8988fb91f8492e2d0cf1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212023
+X-GitHub-Login: ghpZ54K8ZRwU62zGVSePPs97yAv9swuAY0mVDR4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/solo2-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As resolved per #172165.
 
-diff --git a/pkgs/tools/security/solo2-cli/default.nix b/pkgs/tools/security/solo2-cli/default.nix
-index ad3df92873a8..ea4b05b79a03 100644
---- a/pkgs/tools/security/solo2-cli/default.nix
-+++ b/pkgs/tools/security/solo2-cli/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "solo2-cli";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "solokeys";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+n+tc3BDHr93yc2TzvI1Xqpcl8fM+bF/KZdv0rWfIZ8=";
-+    sha256 = "sha256-7tpO5ir42mIKJXD0NJzEPXi/Xe6LdyEeBQWNfOdgX5I=";
-   };
- 
--  cargoSha256 = "sha256-2bBo5HXLYQj+R47exPyMbx/RIrykDHjRkLRNMjVAzEI=";
-+  cargoHash = "sha256-X+IEeztSL312Yq9Loi3cNJuVfSGk/tRRBCsy0Juji7Y=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config ];
- 
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212023
+base-commit: cdead16a444a3e5de7bc9b0af8e198b11bb01804
