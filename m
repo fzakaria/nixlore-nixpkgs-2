@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] python310Packages.afdko: 3.9.0 -> 3.9.1
-Date: Wed, 11 Jan 2023 10:24:17 +0000
-Message-ID: <182941.closed.1673432657@nixpkgs.nixlore.dev>
-In-Reply-To: <182941@nixpkgs.nixlore.dev>
-References: <182941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.elementpath: 2.5.3 -> 3.0.1
+Date: Sun, 22 Jan 2023 03:34:59 +0000
+Message-ID: <182662.closed.1674358499@nixpkgs.nixlore.dev>
+In-Reply-To: <182662@nixpkgs.nixlore.dev>
+References: <182662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182941
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182662
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
