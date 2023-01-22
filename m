@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deprecate docbook options
-Date: Sat, 21 Jan 2023 22:31:47 +0000
-Message-ID: <210917.r1264668943@nixpkgs.nixlore.dev>
-In-Reply-To: <210917@nixpkgs.nixlore.dev>
-References: <210917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Use dune 3 for a few OCaml tools
+Date: Sun, 22 Jan 2023 01:22:57 +0000
+Message-ID: <210884.merged.1674350577@nixpkgs.nixlore.dev>
+In-Reply-To: <210884@nixpkgs.nixlore.dev>
+References: <210884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210917#pullrequestreview-1264668943
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210884
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Merged into master as c5460eb4de8dc49ba96f0abe282c68e13dca5993.
