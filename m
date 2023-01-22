@@ -1,57 +1,33 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lsp-plugins: split outputs and fix indendation
-Date: Sun, 22 Jan 2023 14:09:15 +0000
-Message-ID: <212115.patch.22c7e514916a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] calf: split outputs
+Date: Sun, 22 Jan 2023 14:09:16 +0000
+Message-ID: <212115.patch.270625cd9266@nixpkgs.nixlore.dev>
 In-Reply-To: <212115@nixpkgs.nixlore.dev>
 References: <212115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212115/commits/22c7e514916a57b685aabf695aff8324d2a5ef9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212115/commits/270625cd92661068963993c74ce24682832a431d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-out is 56M
-dev is 6.7K
-doc is 23M
+out is 16M
+doc is 4.9M
 ---
- .../audio/lsp-plugins/default.nix             | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ pkgs/applications/audio/calf/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-index be841577ad79..bfc763e25467 100644
---- a/pkgs/applications/audio/lsp-plugins/default.nix
-+++ b/pkgs/applications/audio/lsp-plugins/default.nix
-@@ -4,19 +4,21 @@
- , ladspaH, php, libXrandr }:
+diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
+index 4ab651e3fb84..b4c9781ced19 100644
+--- a/pkgs/applications/audio/calf/default.nix
++++ b/pkgs/applications/audio/calf/default.nix
+@@ -10,6 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "17x4hylgq4dn9qycsdacfxy64f5cv57n2qgkvsdp524gnqzw4az3";
+   };
  
- stdenv.mkDerivation rec {
--        pname = "lsp-plugins";
--        version = "1.2.4";
-+  pname = "lsp-plugins";
-+  version = "1.2.4";
- 
--        src = fetchurl {
--                url = "https://github.com/sadko4u/${pname}/releases/download/${version}/${pname}-src-${version}.tar.gz";
--                sha256 = "sha256-GTrcUy10bN9Xj2I7uuGyP82c6NVpnQbXTI85H231yyo=";
--        };
-+  src = fetchurl {
-+    url = "https://github.com/sadko4u/${pname}/releases/download/${version}/${pname}-src-${version}.tar.gz";
-+    sha256 = "sha256-GTrcUy10bN9Xj2I7uuGyP82c6NVpnQbXTI85H231yyo=";
-+  };
- 
--        nativeBuildInputs = [ pkg-config php makeWrapper ];
--        buildInputs = [ jack2 libsndfile libGLU libGL lv2 cairo ladspaH libXrandr ];
-+  outputs = [ "out" "dev" "doc" ];
- 
--        makeFlags = [
--                "PREFIX=${placeholder "out"}"
-+  nativeBuildInputs = [ pkg-config php makeWrapper ];
-+  buildInputs = [ jack2 libsndfile libGLU libGL lv2 cairo ladspaH libXrandr ];
++  outputs = [ "out" "doc" ];
 +
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-   ];
+   enableParallelBuilding = true;
  
-   NIX_CFLAGS_COMPILE = "-DLSP_NO_EXPERIMENTAL";
+   nativeBuildInputs = [ pkg-config ];
