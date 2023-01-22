@@ -1,12 +1,12 @@
 From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
-Date: Sun, 22 Jan 2023 07:19:10 +0000
-Message-ID: <186276.rc1083402785@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 08:18:57 +0000
+Message-ID: <186276.rc1083409836@nixpkgs.nixlore.dev>
 In-Reply-To: <186276.rc1083323703@nixpkgs.nixlore.dev>
 References: <186276@nixpkgs.nixlore.dev> <186276.rc1083323703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#discussion_r1083402785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#discussion_r1083409836
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +    # as it needs to be used with timescaledb, simply use the condition from there
 > +    broken = versionOlder postgresql.version "12";
 
-`timescaledb` and `timescaledb-toolkit` have different version schemes. So it might happen, the latest version of `timescaledb` does support a new postgresql version, but the latest version of `timescaldb-toolkit` doesn't. And the other way round. But yes, it will most likely be short periods of time.
+I would need to change (in `pkgs/servers/sql/postgresql/packages.nix`)
+`timescaledb_toolkit = super.callPackage ./ext/timescaledb_toolkit.nix { };`
+to
+`timescaledb_toolkit = self.callPackage ./ext/timescaledb_toolkit.nix { };`
+to get access to `timescaledb` and it would be the first extension to do so.
+
+So I would like to avoid that. A tiny bit of duplication is better than an additional
+dependency in my mind.
