@@ -1,38 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.trainer: add missing dependency
-Date: Sun, 22 Jan 2023 10:54:39 +0000
-Message-ID: <212078.patch.6f2741d27d12@nixpkgs.nixlore.dev>
-In-Reply-To: <212078@nixpkgs.nixlore.dev>
-References: <212078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.aio-geojson-client: remove asynctest
+Date: Sun, 22 Jan 2023 10:57:13 +0000
+Message-ID: <212076.c1399453767@nixpkgs.nixlore.dev>
+In-Reply-To: <212076@nixpkgs.nixlore.dev>
+References: <212076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212078/commits/6f2741d27d127da77669e26eee84312bf94997ef
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212076#issuecomment-1399453767
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trainer/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 212076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
-index 4a530c1300be..c68eec2c9006 100644
---- a/pkgs/development/python-modules/trainer/default.nix
-+++ b/pkgs/development/python-modules/trainer/default.nix
-@@ -9,6 +9,7 @@
- , torch-bin
- , tensorboardx
- , protobuf
-+, psutil
- 
- , pytestCheckHook
- , soundfile
-@@ -41,6 +42,7 @@ buildPythonPackage {
-     soundfile
-     tensorboardx
-     protobuf
-+    psutil
-   ];
- 
-   # only one test and that requires training data from the internet
+  1 package failed to build:
+
+- python311Packages.aio-geojson-geonetnz-volcano
+
+  16 packages built:
+
+- home-assistant-component-tests.geo_json_events
+- home-assistant-component-tests.geonetnz_quakes
+- home-assistant-component-tests.geonetnz_volcano
+- home-assistant-component-tests.nsw_rural_fire_service_feed
+- home-assistant-component-tests.usgs_earthquakes_feed
+- python310Packages.aio-geojson-client
+- python310Packages.aio-geojson-generic-client
+- python310Packages.aio-geojson-geonetnz-quakes
+- python310Packages.aio-geojson-geonetnz-volcano
+- python310Packages.aio-geojson-nsw-rfs-incidents
+- python310Packages.aio-geojson-usgs-earthquakes
+- python311Packages.aio-geojson-client
+- python311Packages.aio-geojson-generic-client
+- python311Packages.aio-geojson-geonetnz-quakes
+- python311Packages.aio-geojson-nsw-rfs-incidents
+- python311Packages.aio-geojson-usgs-earthquakes
