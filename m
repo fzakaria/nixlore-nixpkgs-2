@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-22.05] nixos/qemu-vm: allow custom partition- and filesystem layouts
-Date: Sun, 01 Jan 2023 13:40:32 +0000
-Message-ID: <180310.closed.1672580432@nixpkgs.nixlore.dev>
-In-Reply-To: <180310@nixpkgs.nixlore.dev>
-References: <180310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigloo: 4.4b -> 4.4c-4
+Date: Sun, 22 Jan 2023 02:59:19 +0000
+Message-ID: <180431.c1399391561@nixpkgs.nixlore.dev>
+In-Reply-To: <180431@nixpkgs.nixlore.dev>
+References: <180431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180310
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180431#issuecomment-1399391561
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please reopen.
