@@ -1,29 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.denops-vim: init at 2023-01-20
-Date: Sun, 22 Jan 2023 07:15:41 +0000
-Message-ID: <212044.rc1083402436@nixpkgs.nixlore.dev>
-In-Reply-To: <212044.rc1083391119@nixpkgs.nixlore.dev>
-References: <212044@nixpkgs.nixlore.dev> <212044.rc1083391119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] swift: bootstrap using system stdlib
+Date: Sun, 22 Jan 2023 07:31:19 +0000
+Message-ID: <211908.rc1083404142@nixpkgs.nixlore.dev>
+In-Reply-To: <211908.rc1083382922@nixpkgs.nixlore.dev>
+References: <211908@nixpkgs.nixlore.dev> <211908.rc1083382922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212044#discussion_r1083402436
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211908#discussion_r1083404142
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -338,6 +338,10 @@ self: super: {
->      dependencies = with self; [ nvim-yarp ];
->    });
->  
-> +  denops-vim = super.denops-vim.overrideAttrs (old: {
-> +    dependencies = with self; [ deno ];
+> diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+> @@ -169,6 +170,21 @@ let
+> [...]
+> +  # stability, and have to provide the definitions for the system stdlib.
+> +  appleSwiftCore = stdenv.mkDerivation {
+> +    name = "apple-swift-core";
+> +    dontUnpack = true;
+> +
+> +    installPhase = ''
+> +      mkdir -p $out/lib/swift
+> +      cp -r \
 
-Hmm, I've found a way by using `sed` to patch in the `g:denops#deno` variable. It's pretty ugly though:
-```sh
-sed -i "1s,^,let g:denops#deno = '\${deno}/bin/deno'\n," \
--i "${out}"/plugin/denops.vim
-```
-
-I haven't tested this, but I think it should work.
+This is modelled after libs in `apple_sdk.nix`. I think the idea is that we try to avoid users having to download the full SDK.
