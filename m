@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cozy: 1.2.0 -> 1.2.1
-Date: Sun, 22 Jan 2023 03:10:46 +0000
-Message-ID: <190228.closed.1674357046@nixpkgs.nixlore.dev>
-In-Reply-To: <190228@nixpkgs.nixlore.dev>
-References: <190228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.boxx: 0.10.5 -> 0.10.6
+Date: Sun, 22 Jan 2023 03:12:03 +0000
+Message-ID: <190137.closed.1674357123@nixpkgs.nixlore.dev>
+In-Reply-To: <190137@nixpkgs.nixlore.dev>
+References: <190137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190137
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
