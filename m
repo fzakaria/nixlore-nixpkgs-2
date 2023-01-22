@@ -1,47 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] chromium: Drop passthru.updateScript
-Date: Sun, 22 Jan 2023 18:25:57 +0000
-Message-ID: <212149.patch.fa384ddffd74@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] chromiumBeta: 109.0.5414.46 -> 109.0.5414.61
+Date: Sun, 22 Jan 2023 18:25:58 +0000
+Message-ID: <212149.patch.05143b5da0e8@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/fa384ddffd74539314cb9e60ed5b4f3cbcf5d640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/05143b5da0e8d36c67e8910be98996a8020538b0
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script for Chromium does not behave like other update
-scripts, e.g., it updates all channels and ungoogled-chromium (not just
-a single package). This causes issues when r-ryantm (the bot that runs
-nixpkgs-update) tries to update chromium and ungoogled-chromium (which
-it started to do recently):
-- https://github.com/NixOS/nixpkgs/pull/207185
-- https://github.com/NixOS/nixpkgs/pull/207482
-- https://github.com/NixOS/nixpkgs/pull/207596
-- https://github.com/NixOS/nixpkgs/pull/208048
-- https://github.com/NixOS/nixpkgs/pull/208287
-
-We could make the update script work as expected by other tooling but
-Chromium requires special attention anyway so it might also be for the
-best to do it manually for now (at least someone needs to ensure that
-the correct labels are set and that security fixes (~ all updates) are
-backported).
-
-(cherry picked from commit c9ca13ce9abb2f872c1a24f49fcc027343146a98)
+(cherry picked from commit 6e1f2baf4ae08fc59589940315d60046eb236983)
 ---
- pkgs/applications/networking/browsers/chromium/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 34c6f773046a..1511459058d7 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -231,6 +231,5 @@ in stdenv.mkDerivation {
-     inherit (chromium) upstream-info browser;
-     mkDerivation = chromium.mkChromiumDerivation;
-     inherit chromeSrc sandboxExecutableName;
--    updateScript = ./update.py;
-   };
- }
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 7e13b02619ce..74942ffd03f3 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "109.0.5414.46",
+-    "sha256": "17wzll9024c80fhgxi33ix1rpmqh9sbpx6qvw9cvhdlmhn0b5017",
+-    "sha256bin64": "199n8a7pjnhbgkm2dwh9hq7pzf39x932bh6b056jqp032d5c00ns",
++    "version": "109.0.5414.61",
++    "sha256": "1dk832ishjhba0rnf57w7vqrr8dyqga6zsgw9945i7zz997fpjyi",
++    "sha256bin64": "1s1d7h9ygzpa5b39pdivn5vvpm7fpnhw5p3lz8blrgn61m8h6jg6",
+     "deps": {
+       "gn": {
+         "version": "2022-11-10",
