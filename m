@@ -1,15 +1,15 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add filterFiles to lib and lib.sources
-Date: Fri, 20 Jan 2023 00:53:01 +0000
-Message-ID: <188301.c1397795660@nixpkgs.nixlore.dev>
-In-Reply-To: <188301@nixpkgs.nixlore.dev>
-References: <188301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ipyvuetify: 1.8.2 -> 1.8.3
+Date: Sun, 22 Jan 2023 01:02:31 +0000
+Message-ID: <188484.c1399369856@nixpkgs.nixlore.dev>
+In-Reply-To: <188484@nixpkgs.nixlore.dev>
+References: <188484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188301#issuecomment-1397795660
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188484#issuecomment-1399369856
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have pushed a new version with a lot of the changes made that had been pointed out. It is also much faster than before.
+#191333
