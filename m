@@ -1,17 +1,23 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: 0.23.0 -> 0.23.1
-Date: Sun, 22 Jan 2023 04:58:00 +0000
-Message-ID: <211596.r1264716907@nixpkgs.nixlore.dev>
-In-Reply-To: <211596@nixpkgs.nixlore.dev>
-References: <211596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.denops-vim: init at 2023-01-20
+Date: Sun, 22 Jan 2023 05:00:23 +0000
+Message-ID: <212044.rc1083391392@nixpkgs.nixlore.dev>
+In-Reply-To: <212044.rc1083391119@nixpkgs.nixlore.dev>
+References: <212044@nixpkgs.nixlore.dev> <212044.rc1083391119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211596#pullrequestreview-1264716907
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212044#discussion_r1083391392
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -338,6 +338,10 @@ self: super: {
+>      dependencies = with self; [ nvim-yarp ];
+>    });
+>  
+> +  denops-vim = super.denops-vim.overrideAttrs (old: {
+> +    dependencies = with self; [ deno ];
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Ah, I missed that (closed but) pre-existing PR. Could it be that Deno isn't on `$PATH`?
