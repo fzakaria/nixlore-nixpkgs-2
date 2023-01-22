@@ -1,48 +1,53 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] lib/systems: add doublesFromPattern(s)
-Date: Sun, 22 Jan 2023 23:25:31 +0000
-Message-ID: <212188.patch.5b0efc95ad41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] meta.hydraPlatforms: allow patterns
+Date: Sun, 22 Jan 2023 23:25:32 +0000
+Message-ID: <212188.patch.1d6e6145f129@nixpkgs.nixlore.dev>
 In-Reply-To: <212188@nixpkgs.nixlore.dev>
 References: <212188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212188/commits/5b0efc95ad41115a7a8a79f8038c747ac6ae9915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212188/commits/1d6e6145f1293c1dc6beeef4e7962af87ceabcb5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/default.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/stdenv/generic/check-meta.nix |  2 +-
+ pkgs/top-level/release-lib.nix     | 10 ++++++----
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 78ccd50ba79a..3482b87efc66 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -27,6 +27,25 @@ rec {
-     let removeFunctions = a: lib.filterAttrs (_: v: !builtins.isFunction v) a;
-     in a: b: removeFunctions a == removeFunctions b;
- 
-+  # This function returns the elements of `systems.doubles.all`
-+  # which match its argument, which can be either a pattern (see
-+  # `lib.systems.inspect.patterns`) or a nix-double string.  It is
-+  # used mainly for backward compatibility with existing code that
-+  # expects `meta.{bad,hydra,""}platforms` to be a list of strings.
-+  doublesFromPattern = pattern:
-+    if lib.isString pattern
-+    then [pattern]
-+    else lib.filter
-+      (double: lib.meta.platformMatch (elaborate double) pattern)
-+      doubles.all;
-+
-+  # like above, but applied to a (disjunctive) list, with some
-+  # optimizations for common cases on Hydra
-+  doublesFromPatterns = patterns:
-+    if lib.all lib.isString patterns
-+    then patterns
-+    else lib.concatMap doublesFromPattern patterns;
-+
-   /* List of all Nix system doubles the nixpkgs flake will expose the package set
-      for. All systems listed here must be supported by nixpkgs as `localSystem`.
- 
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 63fd00d266e4..e2392e2ed45d 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -273,7 +273,7 @@ let
+     priority = int;
+     pkgConfigModules = listOf str;
+     platforms = listOf (either str (attrsOf anything));   # see lib.meta.platformMatch
+-    hydraPlatforms = listOf str;
++    hydraPlatforms = platforms;
+     broken = bool;
+     unfree = bool;
+     unsupported = bool;
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index 38e6f8072776..f16baaa8e018 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -146,10 +146,12 @@ rec {
+   /* Recursively map a (nested) set of derivations to an isomorphic
+      set of meta.platforms values. */
+   packagePlatforms = mapAttrs (name: value:
+-      if isDerivation value then
+-        value.meta.hydraPlatforms
+-          or (lib.subtractLists (value.meta.badPlatforms or [])
+-               (value.meta.platforms or [ "x86_64-linux" ]))
++      if isDerivation value
++      then if value?meta.hydraPlatforms
++           then lib.systems.doublesFromPatterns value.meta.hydraPlatforms
++           else (lib.subtractLists
++             (lib.systems.doublesFromPatterns (value.meta.badPlatforms or []))
++             (value.meta.platforms or [ "x86_64-linux" ]))
+       else if value.recurseForDerivations or false || value.recurseForRelease or false then
+         packagePlatforms value
+       else
