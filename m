@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basex: 10.2 -> 10.4
-Date: Sun, 22 Jan 2023 21:34:54 +0000
-Message-ID: <195935.merged.1674423294@nixpkgs.nixlore.dev>
-In-Reply-To: <195935@nixpkgs.nixlore.dev>
-References: <195935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semver-tool: 3.3.0 -> 3.4.0
+Date: Sun, 22 Jan 2023 21:35:57 +0000
+Message-ID: <195747.merged.1674423357@nixpkgs.nixlore.dev>
+In-Reply-To: <195747@nixpkgs.nixlore.dev>
+References: <195747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195747
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be4f0eeee6a56d9cd56ddcf423ebd5edb84c9533.
+Merged into master as 6409d88d0888e6ef7e9c60edaf5e55f26ef99240.
