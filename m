@@ -1,15 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/meta.nix: make availableOn work when meta.platforms is missing
-Date: Sun, 22 Jan 2023 12:14:10 +0000
-Message-ID: <208687.merged.1674389650@nixpkgs.nixlore.dev>
-In-Reply-To: <208687@nixpkgs.nixlore.dev>
-References: <208687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [rose-pine-gtk] unstable-2021-02-22 -> unstable-2022-09-01 (new variants)
+Date: Sun, 22 Jan 2023 13:42:48 +0000
+Message-ID: <208903.rc1083456095@nixpkgs.nixlore.dev>
+In-Reply-To: <208903.patch.fc0c3f538258@nixpkgs.nixlore.dev>
+References: <208903@nixpkgs.nixlore.dev> <208903.patch.fc0c3f538258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208687
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208903#discussion_r1083456095
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c9c29cfdb67a63f84dbbd291a11830f1521c5a0.
+> diff --git a/pkgs/data/icons/rose-pine/default.nix b/pkgs/data/icons/rose-pine/default.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +}:
+> +stdenv.mkDerivation rec {
+
+```suggestion
+{ stdenvNoCC
+, lib
+, fetchFromGitHub
+, gtk
+}:
+
+stdenvNoCC.mkDerivation rec {
+```
+
+Usually this is the formatting I would use here, suggested by `nixpkgs-fmt`.
+
+Also use `stdenvNoCC`, because we do not need a complete compiler toolchain for this package.
