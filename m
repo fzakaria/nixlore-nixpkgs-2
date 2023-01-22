@@ -1,15 +1,86 @@
-From: "shashurup" <shashurup@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge pull request #209746 from NixOS/backport-209541-to-release-22.11
-Date: Sun, 22 Jan 2023 18:25:38 +0000
-Message-ID: <212149.patch.7632115599ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] cubicle: 1.1.2 -> 1.2.0
+Date: Sun, 22 Jan 2023 18:25:39 +0000
+Message-ID: <212149.patch.b3864081f6c2@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/7632115599ed29601e6171ff70f8d9a42beae83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/b3864081f6c2941bbb11d10659fe061d6ea90b84
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7632115599ed29601e6171ff70f8d9a42beae83f is a merge and has no patch of its own.]
+(cherry picked from commit 140052d2df941f359b01a630961edd4eea9ada16)
+---
+ .../science/logic/cubicle/default.nix         | 34 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 29 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/cubicle/default.nix b/pkgs/applications/science/logic/cubicle/default.nix
+index aa3fba635ffc..4719a69c0128 100644
+--- a/pkgs/applications/science/logic/cubicle/default.nix
++++ b/pkgs/applications/science/logic/cubicle/default.nix
+@@ -1,18 +1,40 @@
+-{ lib, stdenv, fetchurl, ocamlPackages }:
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, which
++, ocamlPackages
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cubicle";
+-  version = "1.1.2";
++  version = "1.2.0";
+   src = fetchurl {
+-    url = "http://cubicle.lri.fr/cubicle-${version}.tar.gz";
+-    sha256 = "10kk80jdmpdvql88sdjsh7vqzlpaphd8vip2lp47aarxjkwjlz1q";
++    url = "https://github.com/cubicle-model-checker/cubicle/archive/refs/tags/${version}.tar.gz";
++    hash = "sha256-/EtbXpyXqRm0jGcMfGLAEwdr92061edjFys1V7/w6/Y=";
+   };
+ 
++  # https://github.com/cubicle-model-checker/cubicle/issues/1
+   postPatch = ''
+-    substituteInPlace Makefile.in --replace "\\n" ""
++    substituteInPlace Makefile.in \
++      --replace "@OCAMLC@" "ocamlfind ocamlc -package num" \
++      --replace "@OCAMLOPT@" "ocamlfind ocamlopt -package num"
+   '';
+ 
+-  buildInputs = with ocamlPackages; [ ocaml findlib functory ];
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    which
++  ] ++ (with ocamlPackages; [
++    findlib
++    ocaml
++  ]);
++
++  buildInputs = with ocamlPackages; [
++    functory
++    num
++  ];
+ 
+   meta = with lib; {
+     description = "An open source model checker for verifying safety properties of array-based systems";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9d029c0c2c89..1f0ede992bfb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35803,9 +35803,7 @@ with pkgs;
+ 
+   crypto-org-wallet = callPackage ../applications/blockchains/crypto-org-wallet { };
+ 
+-  cubicle = callPackage ../applications/science/logic/cubicle {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
+-  };
++  cubicle = callPackage ../applications/science/logic/cubicle { };
+ 
+   cvc3 = callPackage ../applications/science/logic/cvc3 {
+     gmp = lib.overrideDerivation gmp (_: { dontDisableStatic = true; });
