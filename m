@@ -1,39 +1,56 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib/lists: add cartesianProductOfLists
-Date: Sun, 22 Jan 2023 23:25:33 +0000
-Message-ID: <212188.patch.e295c1d2a800@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib/attrsets.nix: add intersectPatterns
+Date: Sun, 22 Jan 2023 23:25:34 +0000
+Message-ID: <212188.patch.d7465f67db23@nixpkgs.nixlore.dev>
 In-Reply-To: <212188@nixpkgs.nixlore.dev>
 References: <212188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212188/commits/e295c1d2a8002ea6f15c4dd69c44ce247013e559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212188/commits/d7465f67db233cdf26ed21f2e032d102b9c25c6c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/lists.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ lib/attrsets.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index 5d9af0cf7114..a60c634bd97e 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -673,9 +673,15 @@ rec {
-       => [ "13" "14" "23" "24" ]
-   */
-   crossLists = builtins.trace
--    "lib.crossLists is deprecated, use lib.cartesianProductOfSets instead"
-+    "lib.crossLists is deprecated, use lib.cartesianProductOfLists instead"
-     (f: foldl (fs: args: concatMap (f: map f args) fs) [f]);
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 0335146e2a6b..04e32c3636cd 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -840,6 +840,33 @@ rec {
+     ) [pattern attrs]));
  
-+  cartesianProductOfLists = lists:
-+    let
-+      inherit (lib) cartesianProductOfSets toString nameValuePair genAttrs attrValues;
-+      attrs = builtins.listToAttrs (imap0 (i: nameValuePair (builtins.toString i)) lists);
-+      cross = cartesianProductOfSets attrs;
-+    in map attrValues cross;
  
-   /* Remove duplicate elements from the list. O(n^2) complexity.
++  /* Pattern intersection.  Specifically, the following is true
++     if it does not `throw`:
++
++     forall patternList,
++     forall arg,
++         matchAttrs (intersectPatterns patternList) arg
++      == all (matchAttrs patternList) arg
++
++     Type:
++       intersectPatterns :: [ AttrSet ] -> AttrSet
++   */
++  intersectPatterns = let
++    inherit (lib) any unique isFunction elem;
++    inherit (lib.strings) concatStringsSep;
++    mergeLeaves = path: list:
++      let list' = unique list; in
++      # avoid introducing any new dependencies on function equality
++      assert any isFunction list -> throw "function found in pattern list at path '${concatStringsSep "." path}'";
++      assert length list == 0 -> throw "this should not happen; path '${concatStringsSep "." path}'";
++      assert length list' != 1 -> throw "disjoint patterns intersected at path '${concatStringsSep "." path}', values=${builtins.toString list'}";
++      elemAt list' 0;
++    intersectPatterns' = path: list:
++      if       !(any isAttrs list) then mergeLeaves path list
++      else if    all isAttrs list  then mapAttrs (k: v: intersectPatterns' (path++[k]) v) (zipAttrs list)
++      else throw "mix of attrsets and non-attrsets at path '${concatStringsSep "." path}', values = ${concatStringsSep "\n" (map builtins.toJSON list)}";
++  in list: (intersectPatterns' [] list);
++
+   /* Override only the attributes that are already present in the old set
+     useful for deep-overriding.
  
