@@ -1,39 +1,39 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] icingaweb2-ipl: 0.10.0 -> 0.10.1
-Date: Sun, 22 Jan 2023 18:25:45 +0000
-Message-ID: <212149.patch.07522597f577@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] icingaweb2: 2.11.1 -> 2.11.3
+Date: Sun, 22 Jan 2023 18:25:46 +0000
+Message-ID: <212149.patch.19d1c1a6dedb@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/07522597f577c291e191e52906306450c646d7fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/19d1c1a6dedb60828e7a3a687ca4ff4e7dd450d5
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 185fb1f8e0889008ab5be1147832333c63bf7f74)
+(cherry picked from commit 62fd1ccad15eacbb610c90697817857bbffdc9cb)
 ---
- pkgs/servers/icingaweb2/ipl.nix | 4 ++--
+ pkgs/servers/icingaweb2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
-index 8159b97686e5..06e545ed9606 100644
---- a/pkgs/servers/icingaweb2/ipl.nix
-+++ b/pkgs/servers/icingaweb2/ipl.nix
+diff --git a/pkgs/servers/icingaweb2/default.nix b/pkgs/servers/icingaweb2/default.nix
+index 712a41f966cc..875744898f62 100644
+--- a/pkgs/servers/icingaweb2/default.nix
++++ b/pkgs/servers/icingaweb2/default.nix
 @@ -2,13 +2,13 @@
  
  stdenvNoCC.mkDerivation rec {
-   pname = "icingaweb2-ipl";
--  version = "0.10.0";
-+  version = "0.10.1";
+   pname = "icingaweb2";
+-  version = "2.11.1";
++  version = "2.11.3";
  
    src = fetchFromGitHub {
      owner = "Icinga";
-     repo = "icinga-php-library";
+     repo = "icingaweb2";
      rev = "v${version}";
--    sha256 = "sha256-nwS7mK46KSBNHdjIfzUMR4xFcHJjpNXhLYBdM7TwgNQ=";
-+    hash = "sha256-zeKI8D9anPYYvNTNyl1Ej9NT7eoM4KgX5Oto783kYoI=";
+-    hash = "sha256-MRk+ZshdOUg311+FNuEM+jspYM4ZqqQLx5dRBM1KNpI=";
++    hash = "sha256-DxAWSU6nleTRkgtU6cW5KEJ0aQuzom+kGwTOk1Kg8CI=";
    };
  
-   installPhase = ''
+   nativeBuildInputs = [ makeWrapper ];
