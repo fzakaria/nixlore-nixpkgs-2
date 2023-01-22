@@ -1,48 +1,49 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems: add doublesFromPattern(s)
-Date: Sun, 22 Jan 2023 23:22:37 +0000
-Message-ID: <212187.patch.618b182d4edc@nixpkgs.nixlore.dev>
-In-Reply-To: <212187@nixpkgs.nixlore.dev>
-References: <212187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] compilers/ghc: reflect musl/glibc correctly in meta.platforms
+Date: Sun, 22 Jan 2023 23:25:30 +0000
+Message-ID: <212188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212187/commits/618b182d4edc64f894f1288d4da6c4d90648dcd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212188
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/default.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+###### Description of changes
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 78ccd50ba79a..3482b87efc66 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -27,6 +27,25 @@ rec {
-     let removeFunctions = a: lib.filterAttrs (_: v: !builtins.isFunction v) a;
-     in a: b: removeFunctions a == removeFunctions b;
- 
-+  # This function returns the elements of `systems.doubles.all`
-+  # which match its argument, which can be either a pattern (see
-+  # `lib.systems.inspect.patterns`) or a nix-double string.  It is
-+  # used mainly for backward compatibility with existing code that
-+  # expects `meta.{bad,hydra,""}platforms` to be a list of strings.
-+  doublesFromPattern = pattern:
-+    if lib.isString pattern
-+    then [pattern]
-+    else lib.filter
-+      (double: lib.meta.platformMatch (elaborate double) pattern)
-+      doubles.all;
-+
-+  # like above, but applied to a (disjunctive) list, with some
-+  # optimizations for common cases on Hydra
-+  doublesFromPatterns = patterns:
-+    if lib.all lib.isString patterns
-+    then patterns
-+    else lib.concatMap doublesFromPattern patterns;
-+
-   /* List of all Nix system doubles the nixpkgs flake will expose the package set
-      for. All systems listed here must be supported by nixpkgs as `localSystem`.
- 
+Closes #212098
+
+Includes
+- [ ] https://github.com/NixOS/nixpkgs/pull/212185
+- [ ] https://github.com/NixOS/nixpkgs/pull/212186
+- [ ] https://github.com/NixOS/nixpkgs/pull/212187
+- [ ] https://github.com/NixOS/nixpkgs/pull/212194
+
+Cc: @sternenseemann
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212188
+base-commit: 3da3074f5cbd215eb509d107c10dec9693b525b1
