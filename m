@@ -1,17 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "ValdikSS" <ValdikSS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] findex: init at 0.7.1
-Date: Sun, 22 Jan 2023 15:16:39 +0000
-Message-ID: <211336.r1264790433@nixpkgs.nixlore.dev>
-In-Reply-To: <211336@nixpkgs.nixlore.dev>
-References: <211336@nixpkgs.nixlore.dev>
+Subject: Re: Eventual near-hangs with transparent hugepages
+Date: Sun, 22 Jan 2023 19:44:34 +0000
+Message-ID: <211548.c1399587974@nixpkgs.nixlore.dev>
+In-Reply-To: <211548@nixpkgs.nixlore.dev>
+References: <211548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211336#pullrequestreview-1264790433
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211548#issuecomment-1399587974
+X-GitHub-Login: ValdikSS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Is this supposed to work on darwin ? If not, could you add a ``meta.platforms`` field ?
+I'm not a Nix user but I experience something similar. Did by a chance update to Kernel 6.1 enable MGLRU by default? `cat /sys/kernel/mm/lru_gen/enabled`
