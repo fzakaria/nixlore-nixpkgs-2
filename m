@@ -1,26 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: 3.7.3 -> 3.7.4
-Date: Sun, 22 Jan 2023 08:58:18 +0000
-Message-ID: <212055.rc1083414853@nixpkgs.nixlore.dev>
-In-Reply-To: <212055.patch.9bc59980ab7c@nixpkgs.nixlore.dev>
-References: <212055@nixpkgs.nixlore.dev> <212055.patch.9bc59980ab7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.22.0 -> 0.23.0
+Date: Sun, 22 Jan 2023 09:01:38 +0000
+Message-ID: <211877.c1399434163@nixpkgs.nixlore.dev>
+In-Reply-To: <211877@nixpkgs.nixlore.dev>
+References: <211877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212055#discussion_r1083414853
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211877#issuecomment-1399434163
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-> @@ -104,7 +103,22 @@ in stdenv.mkDerivation rec {
->        --prefix PATH ":" ${lib.makeBinPath [ coreutils findutils gnugrep gawk gnused ]}
->    '';
->  
-> -  passthru.tests = { inherit (nixosTests) postfix postfix-raise-smtpd-tls-security-level; };
-> +  passthru = {
-> +    tests = { inherit (nixosTests) postfix postfix-raise-smtpd-tls-security-level; };
-> +
-> +    updateScript = writeScript "update-postfix" ''
+Result of `nixpkgs-review pr 211877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Leaving the update-script as a separate file is more readable IMO.
+  1 test built:
+
+- nixosTests.phosh
