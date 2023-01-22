@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytibber: 0.26.9 -> 0.26.11
-Date: Sun, 22 Jan 2023 20:36:09 +0000
-Message-ID: <212161.c1399600788@nixpkgs.nixlore.dev>
-In-Reply-To: <212161@nixpkgs.nixlore.dev>
-References: <212161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: enable extra features
+Date: Sun, 22 Jan 2023 20:39:38 +0000
+Message-ID: <212134.c1399601773@nixpkgs.nixlore.dev>
+In-Reply-To: <212134@nixpkgs.nixlore.dev>
+References: <212134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212161#issuecomment-1399600788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134#issuecomment-1399601773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> This is due to libnl/delay accounting support not being enabled.
 
-  3 packages built:
-
-- home-assistant-component-tests.tibber
-- python310Packages.pytibber
-- python311Packages.pytibber
+That is wrong. By default the global option ``Show tabs for screens`` is turned off which means the tab is not displayed but you can still hid Tab and I am using the IO Tab right now already.
