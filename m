@@ -1,38 +1,54 @@
 From: "zlalanne" <zlalanne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins: resolve github repository redirects
-Date: Sun, 22 Jan 2023 21:06:52 +0000
-Message-ID: <212172.patch.60d9b29eb197@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.solarized-nvim: init at 2022-12-02
+Date: Sun, 22 Jan 2023 21:06:53 +0000
+Message-ID: <212172.patch.3ffdf2419dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <212172@nixpkgs.nixlore.dev>
 References: <212172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212172/commits/60d9b29eb1972752d28a410533c1e15907758ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212172/commits/3ffdf2419dc1dd3e26be8360097560a33c5321ab
 X-GitHub-Login: zlalanne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 6b2a8bad1a6c..8dce26f130b3 100644
+index 8dce26f130b3..98d7a8db2f4d 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4727,12 +4727,12 @@ final: prev:
- 
-   mason-lspconfig-nvim = buildVimPluginFrom2Nix {
-     pname = "mason-lspconfig.nvim";
--    version = "2023-01-19";
-+    version = "2023-01-22";
-     src = fetchFromGitHub {
-       owner = "williamboman";
-       repo = "mason-lspconfig.nvim";
--      rev = "5b388c0de30f1605671ebfb9a20a620cda50ffce";
--      sha256 = "1c01jacxp96s2xd8w2hvp46ai49lw8dsmv372l8jj6794dqm1bfv";
-+      rev = "d7ff61a828d59bc593ea3e2020508c114048d790";
-+      sha256 = "03rmdhp30kzvc98gaagxbm3cm0q1mqy28wjih6r7l14kp3qv8bv1";
-     };
-     meta.homepage = "https://github.com/williamboman/mason-lspconfig.nvim/";
+@@ -7500,6 +7500,18 @@ final: prev:
+     meta.homepage = "https://github.com/norcalli/snippets.nvim/";
    };
+ 
++  solarized-nvim = buildVimPluginFrom2Nix {
++    pname = "solarized.nvim";
++    version = "2022-12-02";
++    src = fetchFromGitHub {
++      owner = "shaunsingh";
++      repo = "solarized.nvim";
++      rev = "36615f1e4d16b87def801a75132f4aab5944e9fc";
++      sha256 = "1nn12zpsgiq9idsa93s04m8l2mpb2aq7f7n11cs2yhv2kbb9krlf";
++    };
++    meta.homepage = "https://github.com/shaunsingh/solarized.nvim/";
++  };
++
+   sonokai = buildVimPluginFrom2Nix {
+     pname = "sonokai";
+     version = "2023-01-14";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index aa02a8971584..1cd0de9f1249 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -630,6 +630,7 @@ https://github.com/kovisoft/slimv/,,
+ https://github.com/gorkunov/smartpairs.vim/,,
+ https://github.com/camspiers/snap/,,
+ https://github.com/norcalli/snippets.nvim/,,
++https://github.com/shaunsingh/solarized.nvim/,HEAD,
+ https://github.com/sainnhe/sonokai/,,
+ https://github.com/chikatoike/sourcemap.vim/,,
+ https://github.com/liuchengxu/space-vim/,,
