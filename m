@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.49.0 -> 1.51.0
-Date: Sat, 21 Jan 2023 18:07:11 +0000
-Message-ID: <205395.c1399302219@nixpkgs.nixlore.dev>
-In-Reply-To: <205395@nixpkgs.nixlore.dev>
-References: <205395@nixpkgs.nixlore.dev>
+Subject: Re: protontricks: 1.7.0 -> 1.10.0
+Date: Sun, 22 Jan 2023 02:12:24 +0000
+Message-ID: <205292.c1399386292@nixpkgs.nixlore.dev>
+In-Reply-To: <205292@nixpkgs.nixlore.dev>
+References: <205292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205395#issuecomment-1399302219
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205292#issuecomment-1399386292
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pop_var_context` line is irrelevant here.  That's apparently a regression in bash which is probably harmless except for adding that confusing line.
+Updated in #211976!
