@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Sun, 22 Jan 2023 18:25:36 +0000
-Message-ID: <102547.c1399567716@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 19:43:05 +0000
+Message-ID: <102547.c1399587566@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-1399567716
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-1399587566
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilya-fedin I seem to have issues with HDMI output as well, though not exactly yours. What does "acp" stand for and how can I disable it pleasE ?
+@teto ACP seems to be ALSA Card Profile, as per:
+https://pipewire.pages.freedesktop.org/wireplumber/configuration/alsa.html#device-properties
+
+I have the same issues with HDMI output disappearing if I enabled it and disconnect my monitor.
+I have no idea what's the consequence of disabling it though.. Would I need to manually declare my devices?
