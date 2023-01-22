@@ -1,47 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rtorrent: make directory permissions configurable
-Date: Sun, 22 Jan 2023 18:45:20 +0000
-Message-ID: <212153.patch.c0dc2ef1ff9e@nixpkgs.nixlore.dev>
-In-Reply-To: <212153@nixpkgs.nixlore.dev>
-References: <212153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] lazpaint: 7.1.5 -> 7.2.2
+Date: Sun, 22 Jan 2023 18:54:54 +0000
+Message-ID: <212149.closed.1674413694@nixpkgs.nixlore.dev>
+In-Reply-To: <212149@nixpkgs.nixlore.dev>
+References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212153/commits/c0dc2ef1ff9ebd70faf9f8d259b397a3e2e256ed
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/rtorrent.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-index 627439e1079b..64cda7fb675f 100644
---- a/nixos/modules/services/torrent/rtorrent.nix
-+++ b/nixos/modules/services/torrent/rtorrent.nix
-@@ -19,6 +19,15 @@ in {
-       '';
-     };
- 
-+    dataPermissions = mkOption {
-+      type = types.str;
-+      default = "0750";
-+      example = "0755";
-+      description = lib.mdDoc ''
-+        Unix Permissions in octal on the rtorrent directory.
-+      '';
-+    };
-+
-     downloadDir = mkOption {
-       type = types.str;
-       default = "${cfg.dataDir}/download";
-@@ -205,7 +214,7 @@ in {
-         };
-       };
- 
--      tmpfiles.rules = [ "d '${cfg.dataDir}' 0750 ${cfg.user} ${cfg.group} -" ];
-+      tmpfiles.rules = [ "d '${cfg.dataDir}' ${cfg.dataPermissions} ${cfg.user} ${cfg.group} -" ];
-     };
-   };
- }
+Closed without merging.
