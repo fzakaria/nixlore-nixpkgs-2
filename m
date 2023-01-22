@@ -1,35 +1,35 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] mariadb_105: 10.5.17 -> 10.5.18
-Date: Sun, 22 Jan 2023 18:26:39 +0000
-Message-ID: <212149.patch.ca057a0b1b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] mariadb_106: 10.6.10 -> 10.6.11
+Date: Sun, 22 Jan 2023 18:26:40 +0000
+Message-ID: <212149.patch.3d967d8c68d1@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/ca057a0b1b6491220b45271de3a046dd9e72bfdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/3d967d8c68d19e88423f8731089de7fcfb1389f9
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-10-5-18-release-notes/
-(cherry picked from commit b217e7dfcb3e6d5747eedf4d40060a0f26e3bd61)
+https://mariadb.com/kb/en/mariadb-10-6-11-release-notes/
+(cherry picked from commit 4a6b0747ed79496fff7e6c764e32b98355bbdd41)
 ---
  pkgs/servers/sql/mariadb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 41ab8343230f..7d617825777b 100644
+index 7d617825777b..d5471c38a4ef 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -245,8 +245,8 @@ in
+@@ -252,8 +252,8 @@ in
      };
-     mariadb_105 = self.callPackage generic {
-       # Supported until 2025-06-24
--      version = "10.5.17";
--      hash = "sha256-hJyEC3b0hWUDtD7zqEH8lx6LUYjI3zaQkTv1aZaRt2E=";
-+      version = "10.5.18";
-+      hash = "sha256-NZOw3MDy6A6YF3AZ9dz6XMjBQXLOFhpvpQ+AhPLO90k=";
+     mariadb_106 = self.callPackage generic {
+       # Supported until 2026-07
+-      version = "10.6.10";
+-      hash = "sha256-atn6hvDIXI7q+tJkNUnV/13ShyAClk51R1LekYY6o7c=";
++      version = "10.6.11";
++      hash = "sha256-V4S6TF2Hk7rbpYNIV2gk2YSewVLpy+5HoXZRYdhAyUo=";
        inherit (self.darwin) cctools;
        inherit (self.darwin.apple_sdk.frameworks) CoreServices;
      };
