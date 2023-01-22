@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] surface-control: 0.4.3-1 -> 0.4.3-2
-Date: Sun, 22 Jan 2023 21:44:47 +0000
-Message-ID: <196206.c1399616762@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 21:48:23 +0000
+Message-ID: <196206.merged.1674424103@nixpkgs.nixlore.dev>
 In-Reply-To: <196206@nixpkgs.nixlore.dev>
 References: <196206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196206#issuecomment-1399616762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196206
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build surface-control surface-control.passthru.tests
+Merged into master as 8975b172d4750140f10ec13577813b7c23923c84.
