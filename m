@@ -1,39 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.aio-geojson-client: add changelog to meta
-Date: Sun, 22 Jan 2023 10:50:41 +0000
-Message-ID: <212076.patch.094062727293@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.aio-geojson-client: remove asynctest
+Date: Sun, 22 Jan 2023 10:50:42 +0000
+Message-ID: <212076.patch.8f12f5e1d34a@nixpkgs.nixlore.dev>
 In-Reply-To: <212076@nixpkgs.nixlore.dev>
 References: <212076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212076/commits/094062727293b987affec3cee5cf10787c45234c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212076/commits/8f12f5e1d34a6632e08b82ef8fe72959bd586993
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aio-geojson-client/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/aio-geojson-client/default.nix  | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aio-geojson-client/default.nix b/pkgs/development/python-modules/aio-geojson-client/default.nix
-index b0629483d014..a7796367b8b0 100644
+index a7796367b8b0..a23b41b66396 100644
 --- a/pkgs/development/python-modules/aio-geojson-client/default.nix
 +++ b/pkgs/development/python-modules/aio-geojson-client/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "exxamalte";
-     repo = "python-aio-geojson-client";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
+@@ -1,11 +1,12 @@
+ { lib
+ , aiohttp
+ , aresponses
+-, asynctest
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , geojson
+ , haversine
++, mock
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+@@ -25,6 +26,15 @@ buildPythonPackage rec {
      hash = "sha256-5GiQgtbvYeleovFbXO2vlr2XPsDIWZiElM64O+urMcY=";
    };
  
-@@ -45,6 +45,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module for accessing GeoJSON feeds";
-     homepage = "https://github.com/exxamalte/python-aio-geojson-client";
-+    changelog = "https://github.com/exxamalte/python-aio-geojson-client/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
++  patches = [
++    # Remove asynctest, https://github.com/exxamalte/python-aio-geojson-client/pull/35
++    (fetchpatch {
++      name = "remove-asynctest.patch";
++      url = "https://github.com/exxamalte/python-aio-geojson-client/commit/bf617d9898a99b026b43b28bd87bb6479f518c0a.patch";
++      hash = "sha256-uomH3LCaklfGURDs8SsnvNyHkubbe+5dleLEjW+I+M4=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+     geojson
+@@ -33,7 +43,7 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     aresponses
+-    asynctest
++    mock
+     pytest-asyncio
+     pytestCheckHook
+   ];
