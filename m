@@ -1,38 +1,27 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-conduit: link against system rocksdb
-Date: Sun, 22 Jan 2023 02:45:03 +0000
-Message-ID: <212036.patch.9aae9bab7a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <212036@nixpkgs.nixlore.dev>
-References: <212036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satysfi: rewrite with buildDunePackage
+Date: Sun, 22 Jan 2023 02:45:48 +0000
+Message-ID: <212034.rc1083382175@nixpkgs.nixlore.dev>
+In-Reply-To: <212034.patch.185ea78a2a0e@nixpkgs.nixlore.dev>
+References: <212034@nixpkgs.nixlore.dev> <212034.patch.185ea78a2a0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212036/commits/9aae9bab7a1c75ec80f235de8bfe37b5f4484162
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212034#discussion_r1083382175
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-conduit/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
+> @@ -51,23 +52,24 @@ in
+> [...]
+> +      batteries camlimages core_kernel ppx_deriving uutf omd re
+>      ]);
+>  
+> -    installPhase = ''
+> -      cp -r ${ipaexfont}/share/fonts/opentype/* lib-satysfi/dist/fonts/
+> -      cp -r ${junicode}/share/fonts/junicode-ttf/* lib-satysfi/dist/fonts/
+> -      cp -r ${lmodern}/share/fonts/opentype/public/lm/* lib-satysfi/dist/fonts/
+> -      cp -r ${lmmath}/share/fonts/opentype/latinmodern-math.otf lib-satysfi/dist/fonts/
 
-diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
-index bcf47813e92d..5f8fe6a2cc20 100644
---- a/pkgs/servers/matrix-conduit/default.nix
-+++ b/pkgs/servers/matrix-conduit/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitLab, stdenv, darwin, nixosTests }:
-+{ lib, rustPlatform, fetchFromGitLab, stdenv, darwin, nixosTests, rocksdb_6_23 }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "matrix-conduit";
-@@ -30,6 +30,9 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.Security
-   ];
- 
-+  ROCKSDB_INCLUDE_DIR = "${rocksdb_6_23}/include";
-+  ROCKSDB_LIB_DIR = "${rocksdb_6_23}/lib";
-+
-   # tests failed on x86_64-darwin with SIGILL: illegal instruction
-   doCheck = !(stdenv.isx86_64 && stdenv.isDarwin);
- 
+The double copy is avoided here: one time to `lib-satysfi/dist/fonts/` and after the whole folder is copied. So the font are directly copied to the right place.
