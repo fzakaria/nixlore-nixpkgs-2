@@ -1,37 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ed: 1.18 -> 1.19
-Date: Sun, 22 Jan 2023 09:27:30 +0000
-Message-ID: <212059.patch.b58f89b2f3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <212059@nixpkgs.nixlore.dev>
-References: <212059@nixpkgs.nixlore.dev>
+Subject: Add anylogic-ple
+Date: Sun, 22 Jan 2023 09:30:49 +0000
+Message-ID: <212060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212059/commits/b58f89b2f3b4ff1ac9120d4c5775d09019346a4c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212060
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.gnu.org/archive/html/info-gnu/2023-01/msg00004.html
----
- pkgs/applications/editors/ed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+AnyLogic Personal Learning Edition is a cross-platform multimethod simulation modeling tool developed by The AnyLogic Company (former XJ Technologies). It supports agent-based, discrete event, and system dynamics simulation methodologies
 
-diff --git a/pkgs/applications/editors/ed/default.nix b/pkgs/applications/editors/ed/default.nix
-index f5ed28cedf68..b7b70eb501ea 100644
---- a/pkgs/applications/editors/ed/default.nix
-+++ b/pkgs/applications/editors/ed/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (rec {
-   pname = "ed";
--  version = "1.18";
-+  version = "1.19";
- 
-   src = fetchurl {
-     url = "mirror://gnu/ed/${pname}-${version}.tar.lz";
--    sha256 = "sha256-rKjvrZgAxYdySiC5eqj8R+a1pH34Fgb+q6gxsHRGK08=";
-+    hash = "sha256-zi8uXEJHkKqW0J2suT2bv9wLfrYknJy3U4RS6Ox3zUg=";
-   };
- 
-   nativeBuildInputs = [ lzip ];
+**Metadata**
+
+* homepage URL: https://www.anylogic.com/
+* source URL: https://files.anylogic.com/$pkgname-$pkgver.linux.x86_64.tgz.bin
+* license: nonfree
+* platforms: linux, darwin, dos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212060
