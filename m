@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] htop: enable extra features
-Date: Sun, 22 Jan 2023 16:59:22 +0000
-Message-ID: <212134.rc1083499736@nixpkgs.nixlore.dev>
-In-Reply-To: <212134.patch.feaf1a72bc08@nixpkgs.nixlore.dev>
-References: <212134@nixpkgs.nixlore.dev> <212134.patch.feaf1a72bc08@nixpkgs.nixlore.dev>
+Date: Sun, 22 Jan 2023 17:00:17 +0000
+Message-ID: <212134.rc1083499850@nixpkgs.nixlore.dev>
+In-Reply-To: <212134.rc1083499736@nixpkgs.nixlore.dev>
+References: <212134@nixpkgs.nixlore.dev> <212134.rc1083499736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134#discussion_r1083499736
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212134#discussion_r1083499850
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +    ++ lib.optional openvzSupport "--enable-openvz"
 
-Do we need this? I don't think we have openvz support in nixos. I cannot speak about other linux distributions but I would say its not maintained anymore for many years: https://en.wikipedia.org/wiki/OpenVZ
+I was not sure myself. If it's not supported then it can go.
