@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libquotient: 0.7.0 -> 0.7.1
-Date: Sun, 22 Jan 2023 08:43:57 +0000
-Message-ID: <211860.c1399431763@nixpkgs.nixlore.dev>
-In-Reply-To: <211860@nixpkgs.nixlore.dev>
-References: <211860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.json-logging: add missing input
+Date: Sun, 22 Jan 2023 08:44:09 +0000
+Message-ID: <211918.merged.1674377049@nixpkgs.nixlore.dev>
+In-Reply-To: <211918@nixpkgs.nixlore.dev>
+References: <211918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211860#issuecomment-1399431763
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211918
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 7cc05eed4a886167d850b8a05a312e70f71fb104.
