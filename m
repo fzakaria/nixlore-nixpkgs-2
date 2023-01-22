@@ -1,43 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "shashurup" <shashurup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] julia_18-bin: 1.8.4 -> 1.8.5
-Date: Sun, 22 Jan 2023 18:26:23 +0000
-Message-ID: <212149.patch.04bf5c167179@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] Merge pull request #210322 from NixOS/backport-209985-to-release-22.11
+Date: Sun, 22 Jan 2023 18:26:24 +0000
+Message-ID: <212149.patch.9d544f198ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <212149@nixpkgs.nixlore.dev>
 References: <212149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/04bf5c167179d2e79c52f31d60d912207aad681b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212149/commits/9d544f198ac603820dc421bea84b269b7481af66
 X-GitHub-Login: shashurup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dab251a32af94e12d67535cf60060e702cec0fdc)
----
- pkgs/development/compilers/julia/1.8-bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/julia/1.8-bin.nix b/pkgs/development/compilers/julia/1.8-bin.nix
-index b72cb8f18743..01806fc208a1 100644
---- a/pkgs/development/compilers/julia/1.8-bin.nix
-+++ b/pkgs/development/compilers/julia/1.8-bin.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "julia-bin";
--  version = "1.8.4";
-+  version = "1.8.5";
- 
-   src = {
-     x86_64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/x64/${lib.versions.majorMinor version}/julia-${version}-linux-x86_64.tar.gz";
--      sha256 = "sha256-8EJ6TXkQxH3Hwx9lun7Kr+27wOzrOcMgo3+jNZgAT9U=";
-+      sha256 = "sha256-5xokgW6P6dX0gHZky7tCc49aqf4FOX01yB1MXWSbnQU=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://julialang-s3.julialang.org/bin/linux/aarch64/${lib.versions.majorMinor version}/julia-${version}-linux-aarch64.tar.gz";
--      sha256 = "sha256-3EeYwc6HaPo1ly6LFJyjqF/GnhB0tgmnKyz+1cSqcFA=";
-+      sha256 = "sha256-ofY3tExx6pvJbXw+80dyTAVKHlInuYCt6/wzWZ5RU6Q=";
-     };
-   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
+[nixlore: commit 9d544f198ac603820dc421bea84b269b7481af66 is a merge and has no patch of its own.]
