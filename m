@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirrel-sql: 4.4.0 -> 4.5.1
-Date: Mon, 23 Jan 2023 22:29:19 +0000
-Message-ID: <209299.merged.1674512959@nixpkgs.nixlore.dev>
-In-Reply-To: <209299@nixpkgs.nixlore.dev>
-References: <209299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: make email optional
+Date: Mon, 23 Jan 2023 22:30:55 +0000
+Message-ID: <209165.rc1084638078@nixpkgs.nixlore.dev>
+In-Reply-To: <209165.rc1062729236@nixpkgs.nixlore.dev>
+References: <209165@nixpkgs.nixlore.dev> <209165.rc1062729236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209299
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209165#discussion_r1084638078
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109fc99d1c67397444e35f74503d4d9acaa1bf7a.
+> diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
+> @@ -20,16 +20,20 @@ let
+> [...]
+>          echo ${lib.escapeShellArg (lib.showOption prefix)}': If `github` is specified, `githubId` must be too.'
+>          # Calling this too often would hit non-authenticated API limits, but this
+>          # shouldn't happen since such errors will get fixed rather quickly
+>          info=$(curl -sS https://api.github.com/users/${checkedAttrs.github})
+>          id=$(jq -r '.id' <<< "$info")
+>          echo "The GitHub ID for GitHub user ${checkedAttrs.github} is $id:"
+>          echo -e "    githubId = $id;\n"
+> +      '' ++ lib.optional (checkedAttrs.email == null && checkedAttrs.github == null && checkedAttrs.matrix == null) ''
+
+Good point. Maybe we could then set their GitHub ID to `null` or something to signify that it's invalid?
