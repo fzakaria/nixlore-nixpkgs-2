@@ -1,36 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-http-client: Disable failing test
-Date: Mon, 23 Jan 2023 07:33:10 +0000
-Message-ID: <212221.patch.1f7009e14b57@nixpkgs.nixlore.dev>
-In-Reply-To: <212221@nixpkgs.nixlore.dev>
-References: <212221@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.mpi4py` fails tests with segfault on unstable
+Date: Mon, 23 Jan 2023 07:54:11 +0000
+Message-ID: <212220.c1399931296@nixpkgs.nixlore.dev>
+In-Reply-To: <212220@nixpkgs.nixlore.dev>
+References: <212220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212221/commits/1f7009e14b573fd77a4d9971c23308cf70d41ef6
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212220#issuecomment-1399931296
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit afa8c47666496f2aa813e599bb7545e4c9ff2ab0)
-But don't update pname like the original commit does.
----
- .../python-modules/python-http-client/default.nix            | 5 +++++
- 1 file changed, 5 insertions(+)
+Bisected to https://github.com/NixOS/nixpkgs/commit/ef1b67da0ec3d89d2075537d34997f463f68c7a3
 
-diff --git a/pkgs/development/python-modules/python-http-client/default.nix b/pkgs/development/python-modules/python-http-client/default.nix
-index 78a3b018c7ea..c0b1ca318546 100644
---- a/pkgs/development/python-modules/python-http-client/default.nix
-+++ b/pkgs/development/python-modules/python-http-client/default.nix
-@@ -25,6 +25,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # checks date in license file and subsequently fails after new years
-+    "test_daterange"
-+  ];
-+
-   pythonImportsCheck = [
-     "python_http_client"
-   ];
+@bzizou
