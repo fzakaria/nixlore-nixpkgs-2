@@ -1,40 +1,61 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio: 6.1.5 -> 6.1.6
-Date: Mon, 23 Jan 2023 14:49:54 +0000
-Message-ID: <212272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: 6.1.5 -> 6.1.6
+Date: Mon, 23 Jan 2023 14:49:55 +0000
+Message-ID: <212272.patch.9f0ca1220abc@nixpkgs.nixlore.dev>
+In-Reply-To: <212272@nixpkgs.nixlore.dev>
+References: <212272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212272/commits/9f0ca1220abcb6f6489119d009440bc95ff19aa0
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Version bump, https://github.com/platformio/platformio-core/releases/tag/v6.1.6
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/platformio/platformio-core/releases/tag/v6.1.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212272
-base-commit: cab67d5d317db79cdd05d08992202e4a1202240b
+ pkgs/development/embedded/platformio/default.nix              | 4 ++--
+ .../embedded/platformio/use-local-spdx-license-list.patch     | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/embedded/platformio/default.nix b/pkgs/development/embedded/platformio/default.nix
+index 241914fa3e1e..6fd8592a12cf 100644
+--- a/pkgs/development/embedded/platformio/default.nix
++++ b/pkgs/development/embedded/platformio/default.nix
+@@ -3,14 +3,14 @@
+ let
+   callPackage = newScope self;
+ 
+-  version = "6.1.5";
++  version = "6.1.6";
+ 
+   # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
+   src = fetchFromGitHub {
+     owner = "platformio";
+     repo = "platformio-core";
+     rev = "v${version}";
+-    sha256 = "sha256-7Wx3O2zL5Dlbk7rooiHutpN63kAjhuYijgsZru+oaOI=";
++    sha256 = "sha256-BEeMfdmAWqFbQUu8YKKrookQVgmhfZBqXnzeb2gfhms=";
+   };
+ 
+   self = {
+diff --git a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
+index 1f809822cb58..6db8585a55f3 100644
+--- a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
++++ b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
+@@ -6,13 +6,13 @@ index 1e5f935a..26d1ac6a 100644
+      @staticmethod
+      @memoized(expire="1h")
+      def load_spdx_licenses():
+--        version = "3.18"
++-        version = "3.19"
+ -        spdx_data_url = (
+ -            "https://raw.githubusercontent.com/spdx/license-list-data/"
+ -            "v%s/json/licenses.json" % version
+ -        )
+ -        return json.loads(fetch_remote_content(spdx_data_url))
+-+        # version = "3.18"
+++        # version = "3.19"
+ +        # spdx_data_url = (
+ +            # "https://raw.githubusercontent.com/spdx/license-list-data/"
+ +            # "v%s/json/licenses.json" % version
