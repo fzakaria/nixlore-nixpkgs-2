@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backintime: 1.3.2 -> 1.3.3
-Date: Mon, 23 Jan 2023 15:24:24 +0000
-Message-ID: <209480.merged.1674487464@nixpkgs.nixlore.dev>
-In-Reply-To: <209480@nixpkgs.nixlore.dev>
-References: <209480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: get rid of `with lib;` and friends
+Date: Mon, 23 Jan 2023 22:16:43 +0000
+Message-ID: <209325.rc1084628065@nixpkgs.nixlore.dev>
+In-Reply-To: <209325.rc1064223409@nixpkgs.nixlore.dev>
+References: <209325@nixpkgs.nixlore.dev> <209325.rc1064223409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209480
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209325#discussion_r1084628065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3954218cf613eba8e0dcefa9abe337d26bc48fd0.
+> diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+> @@ -1,8 +1,9 @@
+>  { config, lib, pkgs, ... }:
+>  
+> -with lib;
+> -
+>  let
+> +  inherit (lib)
+> +    literalExpression mdDoc mkIf mkMerge mkOption mkRenamedOptionModule types;
+
+> And it is depressing to look at `meta = with pkgs.lib.maintainers; { maintainers = []; };`. Such a heavy machinery to empty lists?
+
+It is empty to convey that the package needs a maintainer.
