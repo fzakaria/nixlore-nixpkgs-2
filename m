@@ -1,16 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sqitch: opt-in powerful templates
-Date: Mon, 23 Jan 2023 17:17:11 +0000
-Message-ID: <211809.c1400701299@nixpkgs.nixlore.dev>
-In-Reply-To: <211809@nixpkgs.nixlore.dev>
-References: <211809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
+Date: Mon, 23 Jan 2023 17:57:35 +0000
+Message-ID: <212032.merged.1674496655@nixpkgs.nixlore.dev>
+In-Reply-To: <212032@nixpkgs.nixlore.dev>
+References: <212032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211809#issuecomment-1400701299
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related:
-- https://github.com/NixOS/nixpkgs/pull/209174
+Merged into master as e2881617a4b5355e45c51f616cf4f7c198c5fe13.
