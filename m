@@ -1,15 +1,15 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] freeipa: init at 4.10.1
-Date: Mon, 23 Jan 2023 08:15:17 +0000
-Message-ID: <207115.c1399952122@nixpkgs.nixlore.dev>
-In-Reply-To: <207115@nixpkgs.nixlore.dev>
-References: <207115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.49.0 -> 3.51.1
+Date: Mon, 23 Jan 2023 11:09:46 +0000
+Message-ID: <207179.merged.1674472186@nixpkgs.nixlore.dev>
+In-Reply-To: <207179@nixpkgs.nixlore.dev>
+References: <207179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207115#issuecomment-1399952122
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 ready for merge?
+Merged into master as cfa43f308af0ecdbdcc1ee5054c6e73f67fd979d.
