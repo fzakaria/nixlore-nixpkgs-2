@@ -1,42 +1,47 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: fix failing test on 32-bit platforms
-Date: Mon, 23 Jan 2023 09:42:41 +0000
-Message-ID: <212234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: fix failing test on 32-bit platforms
+Date: Mon, 23 Jan 2023 09:42:42 +0000
+Message-ID: <212234.patch.e7a14d6e1c80@nixpkgs.nixlore.dev>
+In-Reply-To: <212234@nixpkgs.nixlore.dev>
+References: <212234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212234/commits/e7a14d6e1c80e4c1f5a227a15ddb795c1e3f5a7c
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/junegunn/fzf/issues/3127
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] i686-linux
-  - [X] armv7l-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212234
-base-commit: 5bd1073f47c5e0229a70dcd764d1fceeafb5cd58
+ pkgs/tools/misc/fzf/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 6a29151a5178..8e84b5d6fc7c 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , buildGoModule
+ , fetchFromGitHub
++, fetchpatch
+ , writeText
+ , writeShellScriptBin
+ , runtimeShell
+@@ -46,6 +47,16 @@ buildGoModule rec {
+     "-s" "-w" "-X main.version=${version} -X main.revision=${src.rev}"
+   ];
+ 
++  patches = [
++    # fix for test failure on 32-bit platforms
++    # can be removed in the next release of fzf
++    # https://github.com/junegunn/fzf/issues/3127
++    (fetchpatch {
++      url = "https://github.com/junegunn/fzf/commit/aa7361337d3f78ae1e32283ba395446025323abb.patch";
++      hash = "sha256-ZmBdJa7eq9f58f2pL7QrtDSApkQJQBH/Em12J5xk3Q4=";
++    })
++  ];
++
+   # The vim plugin expects a relative path to the binary; patch it to abspath.
+   postPatch = ''
+     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/fzf.vim
