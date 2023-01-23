@@ -1,13 +1,13 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compdb: init at 0.2.0
-Date: Mon, 23 Jan 2023 13:25:26 +0000
-Message-ID: <210570.rc1084053446@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jan 2023 13:30:02 +0000
+Message-ID: <210570.rc1084058518@nixpkgs.nixlore.dev>
 In-Reply-To: <210570.rc1083747684@nixpkgs.nixlore.dev>
 References: <210570@nixpkgs.nixlore.dev> <210570.rc1083747684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210570#discussion_r1084053446
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210570#discussion_r1084058518
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  compdb = python3Packages.callPackage ../development/python-modules/compdb { };
 
-Makes sense.
-But in reality they are not sorted (or then there's additional logic on top of that which I don't understand), so I don't know where this package belongs.
+Roughly sorted, actually. Humans do make mistakes.
