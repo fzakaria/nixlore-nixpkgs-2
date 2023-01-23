@@ -1,39 +1,102 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.lualdap: init at 1.3.0-1
-Date: Mon, 23 Jan 2023 23:05:54 +0000
-Message-ID: <212327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.lualdap: init at 1.3.0-1
+Date: Mon, 23 Jan 2023 23:05:55 +0000
+Message-ID: <212327.patch.99341e067649@nixpkgs.nixlore.dev>
+In-Reply-To: <212327@nixpkgs.nixlore.dev>
+References: <212327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212327/commits/99341e067649cbef523b93bb64c6071e778e0159
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212327
-base-commit: d01c0443544dc4251791c1941edf6722030ea8af
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 34 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    |  7 ++++
+ 3 files changed, 42 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index d6d2a9da0687..b8f8bf6ef488 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -65,6 +65,7 @@ luaevent,,,,,,
+ luaexpat,,,,1.4.1-1,,arobyn flosse
+ luaffi,,,http://luarocks.org/dev,,,
+ luafilesystem,,,,1.8.0-1,,flosse
++lualdap,,,,,,aanderse
+ lualogging,,,,,,
+ luaossl,,,,,5.1,
+ luaposix,,,,34.1.1-1,,vyp lblasc
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index d33ff9907a9a..31891967df4f 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2019,6 +2019,40 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++lualdap = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
++, fetchgit, lua
++}:
++buildLuarocksPackage {
++  pname = "lualdap";
++  version = "1.3.0-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/lualdap-1.3.0-1.rockspec";
++    sha256 = "0b51sm0fz4kiim20w538v31k9g20wq3msxdkh17drkr60ab25sc8";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/lualdap/lualdap",
++  "rev": "be380f5d98f779c813a4fb4ae1400262366fc8d4",
++  "date": "2021-06-05T15:49:42+02:00",
++  "path": "/nix/store/99sy73yz6sidqhkl0kwdsd7r853aw38n-lualdap",
++  "sha256": "133d8br5f24z03ni38m0czrqfz0mr0ksdrc1g73rawpmiqarpps8",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path"]) ;
++
++  disabled = with lua; (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://lualdap.github.io/lualdap/";
++    description = "A Lua interface to the OpenLDAP library";
++    maintainers = with lib.maintainers; [ aanderse ];
++    license.fullName = "MIT";
++  };
++}) {};
++
+ lualogging = callPackage({ buildLuarocksPackage, luaOlder, luaAtLeast
+ , fetchgit, luasocket
+ }:
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 6488ed507a66..419842a09677 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -27,6 +27,7 @@
+ , mariadb
+ , mpfr
+ , neovim-unwrapped
++, openldap
+ , openssl
+ , pcre
+ , pkg-config
+@@ -329,6 +330,12 @@ with prev;
+     disabled = luaOlder "5.1" || luaAtLeast "5.4" || isLuaJIT;
+   });
+ 
++  lualdap = prev.luaLib.overrideLuarocks prev.lualdap (drv: {
++    externalDeps = [
++      { name = "LDAP"; dep = openldap; }
++    ];
++  });
++
+   luaossl = prev.luaLib.overrideLuarocks prev.luaossl (drv: {
+     externalDeps = [
+       { name = "CRYPTO"; dep = openssl; }
