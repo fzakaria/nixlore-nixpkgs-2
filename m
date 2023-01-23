@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: broaden platforms
-Date: Mon, 23 Jan 2023 04:17:07 +0000
-Message-ID: <212127.merged.1674447427@nixpkgs.nixlore.dev>
-In-Reply-To: <212127@nixpkgs.nixlore.dev>
-References: <212127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libiconv: use libc header on NetBSD
+Date: Mon, 23 Jan 2023 04:21:01 +0000
+Message-ID: <212170.r1264992572@nixpkgs.nixlore.dev>
+In-Reply-To: <212170@nixpkgs.nixlore.dev>
+References: <212170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212127
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212170#pullrequestreview-1264992572
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a972ffd898186ac7955d86d84b036507b1e173bf.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
