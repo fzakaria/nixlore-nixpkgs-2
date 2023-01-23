@@ -1,17 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 4.6.2 -> 5.0.0
-Date: Mon, 23 Jan 2023 21:37:48 +0000
-Message-ID: <212299.r1266384648@nixpkgs.nixlore.dev>
-In-Reply-To: <212299@nixpkgs.nixlore.dev>
-References: <212299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vouch-proxy: 0.37.3 -> 0.39.0
+Date: Mon, 23 Jan 2023 21:37:49 +0000
+Message-ID: <212294.r1266384702@nixpkgs.nixlore.dev>
+In-Reply-To: <212294@nixpkgs.nixlore.dev>
+References: <212294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212299#pullrequestreview-1266384648
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212294#pullrequestreview-1266384702
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Looks good, thanks!
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
