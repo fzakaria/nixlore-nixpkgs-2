@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.49.0 -> 3.51.1
-Date: Mon, 23 Jan 2023 11:09:46 +0000
-Message-ID: <207179.merged.1674472186@nixpkgs.nixlore.dev>
-In-Reply-To: <207179@nixpkgs.nixlore.dev>
-References: <207179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigil: 1.9.10 -> 1.9.20
+Date: Mon, 23 Jan 2023 13:42:10 +0000
+Message-ID: <207384.c1400369385@nixpkgs.nixlore.dev>
+In-Reply-To: <207384@nixpkgs.nixlore.dev>
+References: <207384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207179
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207384#issuecomment-1400369385
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfa43f308af0ecdbdcc1ee5054c6e73f67fd979d.
+@ofborg build sigil sigil.passthru.tests
