@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nsnake: init at 3.0.1
-Date: Mon, 23 Jan 2023 22:59:11 +0000
-Message-ID: <206906.rc1084656079@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jan 2023 22:59:18 +0000
+Message-ID: <206906.rc1084656170@nixpkgs.nixlore.dev>
 In-Reply-To: <206906.patch.cfde0671b9d7@nixpkgs.nixlore.dev>
 References: <206906@nixpkgs.nixlore.dev> <206906.patch.cfde0671b9d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#discussion_r1084656079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206906#discussion_r1084656170
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/nsnake/default.nix b/pkgs/games/nsnake/default.nix
 > @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "alexdantas";
-> +    repo = "nSnake";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-MixwIhyymruruV8G8PjmR9EoZBpaDVBCKBccSFL0lS8=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pkgs.ncurses ];
+> +{ stdenv, fetchFromGitHub, pkgs, lib }:
 
 ```suggestion
-  propagatedBuildInputs = [ ncurses ];
+{ stdenv, fetchFromGitHub, lib, ncurses }:
 ```
