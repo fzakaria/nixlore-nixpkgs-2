@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goeland: 0.12.3 -> 0.13.0
-Date: Mon, 23 Jan 2023 01:09:42 +0000
-Message-ID: <212012.merged.1674436182@nixpkgs.nixlore.dev>
-In-Reply-To: <212012@nixpkgs.nixlore.dev>
-References: <212012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 0.9.36 -> 0.9.37
+Date: Mon, 23 Jan 2023 01:10:56 +0000
+Message-ID: <211961.c1399671564@nixpkgs.nixlore.dev>
+In-Reply-To: <211961@nixpkgs.nixlore.dev>
+References: <211961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211961#issuecomment-1399671564
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80f251b441a7582192f53867e4ce1b676860beea.
+Failing on darwin due to `note: ld: framework not found SystemConfiguration`
