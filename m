@@ -1,58 +1,47 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] pkg-configPackages: Fixes for darwin
-Date: Mon, 23 Jan 2023 17:17:22 +0000
-Message-ID: <212282.patch.75a70ff129f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] doc: Add pkg-config section
+Date: Mon, 23 Jan 2023 17:17:23 +0000
+Message-ID: <212282.patch.159ad20b894a@nixpkgs.nixlore.dev>
 In-Reply-To: <212282@nixpkgs.nixlore.dev>
 References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/75a70ff129f6442ee8554470d71ce48fab00a527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/159ad20b894a9af2893cacfcca19fcec7f21fa06
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/pkg-config-packages.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ doc/languages-frameworks/index.xml             | 1 +
+ doc/languages-frameworks/pkg-config.section.md | 9 +++++++++
+ 2 files changed, 10 insertions(+)
+ create mode 100644 doc/languages-frameworks/pkg-config.section.md
 
-diff --git a/pkgs/top-level/pkg-config-packages.nix b/pkgs/top-level/pkg-config-packages.nix
-index 41613e20caf4..e30b6cc45509 100644
---- a/pkgs/top-level/pkg-config-packages.nix
-+++ b/pkgs/top-level/pkg-config-packages.nix
-@@ -68,7 +68,9 @@ pkgs: {
-   "gtk+-3.0" = pkgs.gtk3;
-   "gtk+-x11-2.0" = pkgs.gtk2-x11;
-   "gtksourceview-3.0" = pkgs.gtksourceview3;
--  hidapi-libusb = pkgs.hidapi;
-+  hidapi = if pkgs.stdenv.isDarwin then pkgs.hidapi else null;
-+  hidapi-hidraw = if pkgs.stdenv.isDarwin then null else pkgs.hidapi;
-+  hidapi-libusb = if pkgs.stdenv.isDarwin then null else pkgs.hidapi;
-   icu-i18n = pkgs.icu;
-   icu-uc = pkgs.icu;
-   icu-io = pkgs.icu;
-@@ -132,7 +134,7 @@ pkgs: {
-   pthread = null; # in stdenv
-   libpulse = pkgs.libpulseaudio;
-   libpulse-simple = pkgs.libpulseaudio;
--  libpulse-mainloop-glib = pkgs.libpulseaudio;
-+  libpulse-mainloop-glib = if pkgs.stdenv.isDarwin then null else pkgs.libpulseaudio;
-   python = pkgs.python3;
- 
-   Qt5Concurrent = pkgs.qt5.qtbase;
-@@ -174,10 +176,11 @@ pkgs: {
-   tensorflow = pkgs.libtensorflow;
-   uuid = pkgs.libossp_uuid;
-   "vte-2.91" = pkgs.vte;
--  wayland-client = pkgs.wayland;
--  wayland-cursor = pkgs.wayland;
--  egl = pkgs.libGL;
--  wayland-server = pkgs.wayland;
-+  wayland-client = if pkgs.stdenv.isDarwin then null else pkgs.wayland;
-+  wayland-cursor = if pkgs.stdenv.isDarwin then null else pkgs.wayland;
-+  egl = if pkgs.stdenv.isDarwin then null else pkgs.libGL;
-+  wayland-scanner = pkgs.wayland;
-+  wayland-server = if pkgs.stdenv.isDarwin then null else pkgs.wayland;
-   "webkit2gtk-4.0" = pkgs.webkitgtk;
-   "webkit2gtk-web-extension-4.0" = pkgs.webkitgtk;
-   x11 = pkgs.xorg.libX11;
+diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
+index 7d404643d369..3774924c0be4 100644
+--- a/doc/languages-frameworks/index.xml
++++ b/doc/languages-frameworks/index.xml
+@@ -32,6 +32,7 @@
+  <xi:include href="octave.section.xml" />
+  <xi:include href="perl.section.xml" />
+  <xi:include href="php.section.xml" />
++ <xi:include href="pkg-config.section.xml" />
+  <xi:include href="python.section.xml" />
+  <xi:include href="qt.section.xml" />
+  <xi:include href="r.section.xml" />
+diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
+new file mode 100644
+index 000000000000..f19f56840345
+--- /dev/null
++++ b/doc/languages-frameworks/pkg-config.section.md
+@@ -0,0 +1,9 @@
++# pkg-config {#sec-pkg-config}
++
++*pkg-config* is a unified interface for declaring and querying built C/C++ libraries.
++
++Nixpkgs provides a couple of facilities for working with this tool.
++
++ - A [setup hook](#setup-hook-pkg-config) bundled with in the `pkg-config` package, to bring a derivation's declared build inputs into the environment.
++ - The [`validatePkgConfig` setup hook](https://nixos.org/manual/nixpkgs/stable/#validatepkgconfig), for packages that provide pkg-config modules.
++ - The `pkg-configPackages` package set: a set of aliases, named after the modules they provide. This is meant to be used by language-to-nix integrations. Hand-written packages should use the normal Nixpkgs attribute name instead.
