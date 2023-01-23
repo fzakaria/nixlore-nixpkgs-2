@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] p3x-onenote: 2020.10.111 -> 2022.10.117
-Date: Mon, 23 Jan 2023 20:49:14 +0000
-Message-ID: <212308.closed.1674506954@nixpkgs.nixlore.dev>
-In-Reply-To: <212308@nixpkgs.nixlore.dev>
-References: <212308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filezilla: 3.61.0 -> 3.62.2
+Date: Mon, 23 Jan 2023 21:08:18 +0000
+Message-ID: <212062.r1266340793@nixpkgs.nixlore.dev>
+In-Reply-To: <212062@nixpkgs.nixlore.dev>
+References: <212062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212062#pullrequestreview-1266340793
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
