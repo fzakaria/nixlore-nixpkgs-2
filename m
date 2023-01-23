@@ -1,30 +1,17 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/blocky: restart on failure
-Date: Mon, 23 Jan 2023 16:46:10 +0000
-Message-ID: <212279.patch.271dbd928e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <212279@nixpkgs.nixlore.dev>
-References: <212279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 13.1.2 -> 13.3.1
+Date: Mon, 23 Jan 2023 16:51:11 +0000
+Message-ID: <212264.r1265969375@nixpkgs.nixlore.dev>
+In-Reply-To: <212264@nixpkgs.nixlore.dev>
+References: <212264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212279/commits/271dbd928e3d6b26237cc00d4f549349b8120554
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212264#pullrequestreview-1265969375
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/blocky.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/networking/blocky.nix b/nixos/modules/services/networking/blocky.nix
-index 971448545616..30a41fa6a421 100644
---- a/nixos/modules/services/networking/blocky.nix
-+++ b/nixos/modules/services/networking/blocky.nix
-@@ -31,6 +31,7 @@ in
-       serviceConfig = {
-         DynamicUser = true;
-         ExecStart = "${pkgs.blocky}/bin/blocky --config ${configFile}";
-+        Restart = "on-failure";
- 
-         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
