@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] driftctl: 0.38.1 -> 0.38.2
-Date: Mon, 23 Jan 2023 20:46:57 +0000
-Message-ID: <210838.merged.1674506817@nixpkgs.nixlore.dev>
-In-Reply-To: <210838@nixpkgs.nixlore.dev>
-References: <210838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.20.1 -> 0.20.2
+Date: Mon, 23 Jan 2023 22:30:35 +0000
+Message-ID: <211035.merged.1674513035@nixpkgs.nixlore.dev>
+In-Reply-To: <211035@nixpkgs.nixlore.dev>
+References: <211035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210838
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 596adf9e924854540374794fd64533d8014bcd02.
+Merged into master as f67a4729f6f39f88bfba605d5306b0fd73dc3d8b.
