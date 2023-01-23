@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightd: 5.6 -> 5.7
-Date: Mon, 23 Jan 2023 05:28:59 +0000
-Message-ID: <201691.merged.1674451739@nixpkgs.nixlore.dev>
-In-Reply-To: <201691@nixpkgs.nixlore.dev>
-References: <201691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clight: 4.8 -> 4.9
+Date: Mon, 23 Jan 2023 05:29:11 +0000
+Message-ID: <201690.merged.1674451751@nixpkgs.nixlore.dev>
+In-Reply-To: <201690@nixpkgs.nixlore.dev>
+References: <201690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201690
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f2a064b9b2a87b2db06d5028bb0f3b87689e418.
+Merged into master as d3f8f28077ee6686aedfb9b5edf26dd97260dd41.
