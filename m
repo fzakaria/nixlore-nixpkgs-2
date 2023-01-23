@@ -1,21 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.packages.ghc94: package builds fail if Requires.private in required pc file are not available in the build environment
-Date: Mon, 23 Jan 2023 23:42:12 +0000
-Message-ID: <212192.c1401157174@nixpkgs.nixlore.dev>
-In-Reply-To: <212192@nixpkgs.nixlore.dev>
-References: <212192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] laspy: init at 2.3.0
+Date: Mon, 23 Jan 2023 23:44:11 +0000
+Message-ID: <212331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212192#issuecomment-1401157174
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At some point, someone had posted about having to add a bunch of `addPkgconfigDepend` when building the `haskell-gi` family of libraries with ghc-9.4.  As far as I know, no one ever figured out what was wrong, or why it is required on ghc-9.4, and not ghc-9.2.
+###### Description of changes
 
-(_edit_: after a little searching, I think I was thinking of https://github.com/NixOS/nixpkgs/pull/205814)
+Adds laspy, a pythonic interface for reading/modifying/creating .LAS LIDAR files
 
-I just took a look, and it appears that `zeromq4-haskell` builds fine with ghc-9.2.
+###### Things done
 
-If you're able to look into this, and figure out why `zeromq4-haskell` builds fine on ghc-9.2 and not ghc-9.4, it would be very helpful.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212331
+base-commit: 00766fe9ea6da19a5a44893d3ceac3292b7d6222
