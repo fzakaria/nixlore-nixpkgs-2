@@ -1,60 +1,21 @@
-From: "gunnihinn" <gunnihinn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: factor: a standard working directory is set to be in /nix/store
-Date: Mon, 23 Jan 2023 12:18:05 +0000
-Message-ID: <212254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Added packages n98-magerun and n98-magerun2
+Date: Mon, 23 Jan 2023 12:21:50 +0000
+Message-ID: <212249.c1400255969@nixpkgs.nixlore.dev>
+In-Reply-To: <212249@nixpkgs.nixlore.dev>
+References: <212249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212254
-X-GitHub-Login: gunnihinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212249#issuecomment-1400255969
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Just to make my point here.
 
-This is a regression of [46300](https://github.com/NixOS/nixpkgs/issues/46300).
+I'm asking you to check if it would be possible to build the phar from the source because security wise, I'm a bit reluctant to use a random phar file and add it in Nix.
 
-The Factor programming language sets up a repl that expects to live in a writable directory, but lives in `/nix/store` instead.
+Of course, for someone using Magento every day, this is a nonsense because you use the tool everyday and you know that site, but for someone like me who never used anything from Magento... I'm a bit reluctant putting trust into something I never heard of yet.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the `factor-lang` package.
-2. Run the first two steps of the tutorial:
-```
-USE: tools.scaffold
-"palindrome" scaffold-work
-```
-Error message:
-```
-Unix system call “mkdir” failed:
-
-Read-only file system (30)
-
-It was called with the following arguments:
-
-"/nix/store/yg965y0vqcjkqaflg1f1vwf4r4574rv5-factor-lang-0.98/..."
-511
-```
-### Expected behavior
-Factor should write to `/var/lib/factor` as per the patches in [MR 48727](https://github.com/NixOS/nixpkgs/pull/48727). That directory exists, is owned by my system user and group, and has 775 permissions.
-
-### Notify maintainers
-
-@vrthra @spacefrogg
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81, NixOS, 22.11 (Raccoon), 22.11.726.04a75b2eecc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(gunnarm): `""`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/212254
+This is the reason why I prefer to check if it would be possible to build it from the Github source and/or download the asset from Github directly.
