@@ -1,61 +1,43 @@
 From: "Fabrizio Balliano" <fabrizio.balliano@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] Added magerun2
-Date: Mon, 23 Jan 2023 11:25:25 +0000
-Message-ID: <212249.patch.dfa6b2a55121@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] using variable
+Date: Mon, 23 Jan 2023 11:25:26 +0000
+Message-ID: <212249.patch.9ce61b531fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <212249@nixpkgs.nixlore.dev>
 References: <212249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212249/commits/dfa6b2a551215a06d829f66496ac5cef3f50d99a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212249/commits/9ce61b531fb948fa2cd8fc2b45b79c703a8a0b74
 X-GitHub-Login: fballiano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/n98-magerun2/default.nix     | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/development/php-packages/n98-magerun2/default.nix
+ pkgs/development/php-packages/n98-magerun/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/n98-magerun2/default.nix b/pkgs/development/php-packages/n98-magerun2/default.nix
-new file mode 100644
-index 000000000000..0b795c3e6b36
---- /dev/null
-+++ b/pkgs/development/php-packages/n98-magerun2/default.nix
-@@ -0,0 +1,36 @@
-+{ mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
-+
-+let
-+  pname = "n98-magerun2";
-+  version = "6.1.1";
-+in
-+mkDerivation {
-+  inherit pname version;
-+
-+  src = fetchurl {
-+    url = "https://files.magerun.net/n98-magerun2-${version}.phar";
-+    sha256 = "bf3b68aa35c3b46d0c618b695021e454250956e5e9a467f5da01abf027172245";
-+  };
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    install -D $src $out/libexec/n98-magerun2/n98-magerun2-${version}.phar
-+    makeWrapper ${php}/bin/php $out/bin/n98-magerun2 \
-+      --add-flags "$out/libexec/n98-magerun2/n98-magerun2-${version}.phar" \
-+      --prefix PATH : ${lib.makeBinPath [ unzip ]}
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "The swiss army knife for Magento 2 developers";
-+    license = licenses.mit;
-+    homepage = "https://magerun.net/";
-+    changelog = "https://magerun.net/category/magerun/";
-+    maintainers = with maintainers; [ offline ] ++ teams.php.members;
-+  };
-+}
+diff --git a/pkgs/development/php-packages/n98-magerun/default.nix b/pkgs/development/php-packages/n98-magerun/default.nix
+index 88040eed2343..6768ea6e796d 100644
+--- a/pkgs/development/php-packages/n98-magerun/default.nix
++++ b/pkgs/development/php-packages/n98-magerun/default.nix
+@@ -8,7 +8,7 @@ mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+-    url = "https://files.magerun.net/n98-magerun-2.3.0.phar";
++    url = "https://files.magerun.net/n98-magerun-${version}.phar";
+     sha256 = "b3e09dafccd4dd505a073c4e8789d78ea3def893cfc475a214e1154bff3aa8e4";
+   };
+ 
+@@ -19,9 +19,9 @@ mkDerivation {
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/bin
+-    install -D $src $out/libexec/n98-magerun/n98-magerun.phar
++    install -D $src $out/libexec/n98-magerun/n98-magerun-${version}.phar
+     makeWrapper ${php}/bin/php $out/bin/n98-magerun \
+-      --add-flags "$out/libexec/n98-magerun/n98-magerun.phar" \
++      --add-flags "$out/libexec/n98-magerun/n98-magerun-${version}.phar" \
+       --prefix PATH : ${lib.makeBinPath [ unzip ]}
+     runHook postInstall
+   '';
