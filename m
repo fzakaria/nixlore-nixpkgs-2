@@ -1,41 +1,85 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Thibault Gagnaux" <tgagnaux@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] manifest-tool: init at v2.0.6
-Date: Mon, 23 Jan 2023 08:26:27 +0000
-Message-ID: <212227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manifest-tool: init at v2.0.6
+Date: Mon, 23 Jan 2023 08:26:28 +0000
+Message-ID: <212227.patch.e3374aff8a74@nixpkgs.nixlore.dev>
+In-Reply-To: <212227@nixpkgs.nixlore.dev>
+References: <212227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212227/commits/e3374aff8a747472bafe7cfab2116f362f852590
 X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init [manifest-tool](https://github.com/estesp/manifest-tool), a _command line tool to create and query container image manifest list/indexes_.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212227
-base-commit: ec2b9a7bfeecc8ea90a88c2c8cf737b1511572cc
+ .../tools/manifest-tool/default.nix           | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/tools/manifest-tool/default.nix
+
+diff --git a/pkgs/development/tools/manifest-tool/default.nix b/pkgs/development/tools/manifest-tool/default.nix
+new file mode 100644
+index 000000000000..21e7f35ab6db
+--- /dev/null
++++ b/pkgs/development/tools/manifest-tool/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, git
++, stdenv
++, testers
++, manifest-tool
++}:
++
++buildGoModule rec {
++  pname = "manifest-tool";
++  version = "2.0.6";
++  gitCommit = "2ed9312726765567a84f2acc44a0c8a6e50f4b7a";
++  modRoot = "v2";
++
++  src = fetchFromGitHub {
++    owner = "estesp";
++    repo = "manifest-tool";
++    rev = "v${version}";
++    sha256 = "sha256-oopk++IdNF6msxOszT0fKxQABgWKbaQZ2aNH9chqWU0=";
++    leaveDotGit = true;
++    postFetch = ''
++      git -C $out rev-parse HEAD > $out/.git-revision
++      rm -rf $out/.git
++    '';
++  };
++
++  vendorHash = null;
++
++  nativeBuildInputs = [ git ];
++
++  preConfigure = ''
++    ldflags="-X main.gitCommit=$(cat .git-revision)"
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = manifest-tool;
++  };
++
++  meta = with lib; {
++    description = "Command line tool to create and query container image manifest list/indexes";
++    homepage = "https://github.com/estesp/manifest-tool";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ tricktron ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afab231cfb9b..1dee9e3c9fcf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8893,6 +8893,8 @@ with pkgs;
+ 
+   mani = callPackage ../development/tools/mani { };
+ 
++  manifest-tool = callPackage ../development/tools/manifest-tool { };
++
+   mask = callPackage ../development/tools/mask { };
+ 
+   mathpix-snipping-tool = callPackage ../tools/misc/mathpix-snipping-tool { };
