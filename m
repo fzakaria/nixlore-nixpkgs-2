@@ -1,55 +1,41 @@
-From: "zlalanne" <zlalanne@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.solarized-nvim: init at 2022-12-02
-Date: Mon, 23 Jan 2023 10:50:06 +0000
-Message-ID: <212244.patch.1c296e8de901@nixpkgs.nixlore.dev>
-In-Reply-To: <212244@nixpkgs.nixlore.dev>
-References: <212244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo: 1.18.2-0 -> 1.18.2-1
+Date: Mon, 23 Jan 2023 10:52:06 +0000
+Message-ID: <212245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212244/commits/1c296e8de901872695b8bf4cb5731e5f750b69b0
-X-GitHub-Login: zlalanne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212245
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ffdf2419dc1dd3e26be8360097560a33c5321ab)
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+###### Description of changes
+Update forgeko to 1.18.2-1.
+[Release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/RELEASE-NOTES.md#1-18-2-1)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 23fbd610fbe8..ac89005d9a08 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -7212,6 +7212,18 @@ final: prev:
-     meta.homepage = "https://github.com/norcalli/snippets.nvim/";
-   };
- 
-+  solarized-nvim = buildVimPluginFrom2Nix {
-+    pname = "solarized.nvim";
-+    version = "2022-12-02";
-+    src = fetchFromGitHub {
-+      owner = "shaunsingh";
-+      repo = "solarized.nvim";
-+      rev = "36615f1e4d16b87def801a75132f4aab5944e9fc";
-+      sha256 = "1nn12zpsgiq9idsa93s04m8l2mpb2aq7f7n11cs2yhv2kbb9krlf";
-+    };
-+    meta.homepage = "https://github.com/shaunsingh/solarized.nvim/";
-+  };
-+
-   sonokai = buildVimPluginFrom2Nix {
-     pname = "sonokai";
-     version = "2022-11-13";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 6efb073364be..889dfd673f79 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -605,6 +605,7 @@ https://github.com/kovisoft/slimv/,,
- https://github.com/gorkunov/smartpairs.vim/,,
- https://github.com/camspiers/snap/,,
- https://github.com/norcalli/snippets.nvim/,,
-+https://github.com/shaunsingh/solarized.nvim/,HEAD,
- https://github.com/sainnhe/sonokai/,,
- https://github.com/chikatoike/sourcemap.vim/,,
- https://github.com/liuchengxu/space-vim/,,
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212245
+base-commit: 6ed8578aef56dfe1b3417b19852f67c1c7268b32
