@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] relic: 7.5.3 -> 7.5.4
-Date: Mon, 23 Jan 2023 08:20:12 +0000
-Message-ID: <212225.patch.d776f4ed22e9@nixpkgs.nixlore.dev>
-In-Reply-To: <212225@nixpkgs.nixlore.dev>
-References: <212225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] dotnet-sdk_7.0: 7.0.101 -> 7.0.102
+Date: Mon, 23 Jan 2023 08:21:45 +0000
+Message-ID: <212226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212225/commits/d776f4ed22e9e1aa2ff73f826a33cf42ceadf52e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212226
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/relic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #210153.
 
-diff --git a/pkgs/development/tools/relic/default.nix b/pkgs/development/tools/relic/default.nix
-index 6fb5507b87d6..6652e5547f12 100644
---- a/pkgs/development/tools/relic/default.nix
-+++ b/pkgs/development/tools/relic/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "relic";
--  version = "7.5.3";
-+  version = "7.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "sassoftware";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-urueDWvHhDsIiLIAatAforBM//UEJz8wUHEVyhwV7JY=";
-+    sha256 = "sha256-rm52XrN0554copqIllfaNC9EIZ+6rxVeZWTWR2y9X14=";
-   };
- 
--  vendorSha256 = "sha256-wlylASK2RES0nbf6UZHJBrYQaz9jrq5j7/KF1wYOqE0=";
-+  vendorHash = "sha256-389ki4hsx7l2gHSiOHledo/ZP+I3NAkk1K8anq2kfEE=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/sassoftware/relic";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212226
+base-commit: 0d9c95cc2832ec908edc46b6a38385961b025203
