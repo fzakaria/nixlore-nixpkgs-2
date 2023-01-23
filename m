@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nifoc" <nifoc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
-Date: Mon, 23 Jan 2023 17:17:40 +0000
-Message-ID: <212282.c1400701999@nixpkgs.nixlore.dev>
-In-Reply-To: <212282@nixpkgs.nixlore.dev>
-References: <212282@nixpkgs.nixlore.dev>
+Subject: Re: ruby/nix-bundle-install: all packages with git sources are broken
+Date: Mon, 23 Jan 2023 17:24:49 +0000
+Message-ID: <212277.c1400712064@nixpkgs.nixlore.dev>
+In-Reply-To: <212277@nixpkgs.nixlore.dev>
+References: <212277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#issuecomment-1400701999
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212277#issuecomment-1400712064
+X-GitHub-Login: nifoc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.defaultPkgConfigPackages
+I don't think #211899 has landed in `nixpkgs-unstable` yet?
