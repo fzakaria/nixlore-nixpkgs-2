@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumo: 1.9.2 -> 1.15.0
-Date: Mon, 23 Jan 2023 06:46:07 +0000
-Message-ID: <205310.c1399883252@nixpkgs.nixlore.dev>
-In-Reply-To: <205310@nixpkgs.nixlore.dev>
-References: <205310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventstat: 0.04.13 -> 0.05.00
+Date: Mon, 23 Jan 2023 06:46:48 +0000
+Message-ID: <205308.c1399883607@nixpkgs.nixlore.dev>
+In-Reply-To: <205308@nixpkgs.nixlore.dev>
+References: <205308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205310#issuecomment-1399883252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205308#issuecomment-1399883607
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sumo sumo.passthru.tests
+@ofborg build eventstat eventstat.passthru.tests
