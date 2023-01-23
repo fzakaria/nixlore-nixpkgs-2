@@ -1,15 +1,15 @@
-From: "jurienhamaker" <jurienhamaker@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect URL to the NVIDIA Vulkan beta driver in nixos-unstable.
-Date: Mon, 23 Jan 2023 08:45:21 +0000
-Message-ID: <211413.c1399981138@nixpkgs.nixlore.dev>
-In-Reply-To: <211413@nixpkgs.nixlore.dev>
-References: <211413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] performous: 1.1 -> 1.2.0
+Date: Mon, 23 Jan 2023 10:16:54 +0000
+Message-ID: <211104.merged.1674469014@nixpkgs.nixlore.dev>
+In-Reply-To: <211104@nixpkgs.nixlore.dev>
+References: <211104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211413#issuecomment-1399981138
-X-GitHub-Login: jurienhamaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211104
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aashish-fuse I tried exactly the same. But just like you, my Nix-fu is also quite limited haha
+Merged into master as 07d5406f8d34d3de701cea5c1ae7981db222a37a.
