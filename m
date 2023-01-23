@@ -1,15 +1,15 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wev fails to run on Gnome
-Date: Mon, 23 Jan 2023 11:47:29 +0000
-Message-ID: <162026.closed.1674474449@nixpkgs.nixlore.dev>
-In-Reply-To: <162026@nixpkgs.nixlore.dev>
-References: <162026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixStatic: make relocatable
+Date: Mon, 23 Jan 2023 19:48:12 +0000
+Message-ID: <161812.c1400888518@nixpkgs.nixlore.dev>
+In-Reply-To: <161812@nixpkgs.nixlore.dev>
+References: <161812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162026
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161812#issuecomment-1400888518
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You can grab unstable releases from https://github.com/nix-community/nix-unstable-installer/releases
