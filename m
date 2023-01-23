@@ -1,17 +1,27 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "the-argus" <the-argus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: Implement cmdline-tools and patcher
-Date: Mon, 23 Jan 2023 14:24:50 +0000
-Message-ID: <208793.c1400434635@nixpkgs.nixlore.dev>
-In-Reply-To: <208793@nixpkgs.nixlore.dev>
-References: <208793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [rose-pine-gtk] unstable-2021-02-22 -> unstable-2022-09-01 (new variants)
+Date: Mon, 23 Jan 2023 15:04:21 +0000
+Message-ID: <208903.rc1084169181@nixpkgs.nixlore.dev>
+In-Reply-To: <208903.rc1070468362@nixpkgs.nixlore.dev>
+References: <208903@nixpkgs.nixlore.dev> <208903.rc1070468362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208793#issuecomment-1400434635
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208903#discussion_r1084169181
+X-GitHub-Login: the-argus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @SuperSandro2000, I'm always okay to rebase and squash commits in a PR. I fact, I think it's a better approach than the freedom of keeping commits in a PR. Please do it.
+> diff --git a/pkgs/data/themes/rose-pine-gtk/default.nix b/pkgs/data/themes/rose-pine-gtk/default.nix
+> @@ -1,20 +1,20 @@
+> [...]
+> +  gtk-engine-murrine,
+> +  gtk_engines,
+>  }:
+> -
+>  stdenv.mkDerivation rec {
+> -  pname = "rose-pine-gtk-theme";
+> -  version = "unstable-2021-02-22";
+> +  pname = "rose-pine-${variant}-gtk-theme";
 
-Regarding the slow process of merging PRs, I have a little bit of time to share here, so I can own the androidenv directory to make the progress faster, if you guys are okay with that.
+@adamcstephens resolved this.
