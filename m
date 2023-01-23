@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.2.0 -> 2.3.1
-Date: Sun, 22 Jan 2023 22:55:14 +0000
-Message-ID: <210107.c1399631530@nixpkgs.nixlore.dev>
-In-Reply-To: <210107@nixpkgs.nixlore.dev>
-References: <210107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update of all Jitsi Meet components
+Date: Mon, 23 Jan 2023 05:40:56 +0000
+Message-ID: <210101.c1399832872@nixpkgs.nixlore.dev>
+In-Reply-To: <210101@nixpkgs.nixlore.dev>
+References: <210101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210107#issuecomment-1399631530
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210101#issuecomment-1399832872
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1745
+@ofborg build jibri jibri.passthru.tests jicofo jicofo.passthru.tests jitsi-meet jitsi-meet-prosody jitsi-meet-prosody.passthru.tests jitsi-meet.passthru.tests jitsi-videobridge jitsi-videobridge.passthru.tests
