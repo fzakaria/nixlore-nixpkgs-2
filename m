@@ -1,30 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.lupupy: add changelog to meta
-Date: Mon, 23 Jan 2023 19:52:58 +0000
-Message-ID: <212297.patch.6323cfc2fd56@nixpkgs.nixlore.dev>
-In-Reply-To: <212297@nixpkgs.nixlore.dev>
-References: <212297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlroots: backport patch for free() of ununitialized
+Date: Mon, 23 Jan 2023 19:55:06 +0000
+Message-ID: <212298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212297/commits/6323cfc2fd5696f399c38839444cecf6c665fd0c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212298
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lupupy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/lupupy/default.nix b/pkgs/development/python-modules/lupupy/default.nix
-index 5397641094a8..9f2e31fbc7df 100644
---- a/pkgs/development/python-modules/lupupy/default.nix
-+++ b/pkgs/development/python-modules/lupupy/default.nix
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to control Lupusec alarm control panels";
-     homepage = "https://github.com/majuss/lupupy";
-+    changelog = "https://github.com/majuss/lupupy/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+This cherrypicks an upstream-but-unreleased commit for the following build failure.  Strangely, this warning is not emittted on x86_64.
+```
+FAILED: libwlroots.so.11.p/render_egl.c.o
+gcc -Ilibwlroots.so.11.p -I. -I.. -Iinclude -I../include -Iprotocol -I../protocol -Irender/gles2/shaders -Irender/vulkan/shade
+../render/egl.c: In function 'egl_init_display':
+../render/egl.c:179:17: error: 'external_only' may be used uninitialized in this function [-Werror=maybe-uninitialized]
+  179 |                 free(external_only);
+      |                 ^~~~~~~~~~~~~~~~~~~
+../render/egl.c:128:29: note: 'external_only' was declared here
+  128 |                 EGLBoolean *external_only;
+      |                             ^~~~~~~~~~~~~
+../render/egl.c:178:17: error: 'modifiers' may be used uninitialized in this function [-Werror=maybe-uninitialized]
+  178 |                 free(modifiers);
+      |                 ^~~~~~~~~~~~~~~
+../render/egl.c:127:27: note: 'modifiers' was declared here
+  127 |                 uint64_t *modifiers;
+      |                           ^~~~~~~~~
+cc1: all warnings being treated as errors
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] powerpc64le-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212298
+base-commit: 130844dafbd813dad9d617adbcdd7264ad65187c
