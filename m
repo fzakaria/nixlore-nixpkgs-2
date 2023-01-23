@@ -1,37 +1,28 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] lib.hydraJob: Tolerate null
-Date: Mon, 23 Jan 2023 17:17:31 +0000
-Message-ID: <212282.patch.473ac9692e09@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] tests.defaultPkgConfigPackages: Add recurseIntoAttrs
+Date: Mon, 23 Jan 2023 17:17:32 +0000
+Message-ID: <212282.patch.f192e96d0771@nixpkgs.nixlore.dev>
 In-Reply-To: <212282@nixpkgs.nixlore.dev>
 References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/473ac9692e09451ef6025e50ccfa19efe5ae69a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/f192e96d0771a9c8fa8e8c73e6ef66af56a548f8
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By allowing null, we allow code to avoid filterAttrs, improving
-laziness in real world use cases.
-Specifically, this strategy prevents infinite recursion errors,
-performance issues and possibly other errors that are unrelated to
-the user's code.
 ---
- lib/customisation.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 101c9e62b9e6..42d711cf5fb9 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -252,7 +252,8 @@ rec {
-       outputsList = map makeOutput outputs;
- 
-       drv' = (lib.head outputsList).value;
--    in lib.deepSeq drv' drv';
-+    in if drv == null then null else
-+      lib.deepSeq drv' drv';
- 
-   /* Make a set of packages with a common scope. All packages called
-      with the provided `callPackage` will be evaluated with the same
+diff --git a/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix b/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
+index e34e1435c3c5..ba0e89438089 100644
+--- a/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
++++ b/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
+@@ -80,4 +80,4 @@ let
+     fi
+   '';
+ in
+-  allTests // { inherit tests-combined; }
++  lib.recurseIntoAttrs allTests // { inherit tests-combined; }
