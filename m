@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf-terraforming: 0.8.8 -> 0.9.0
-Date: Mon, 23 Jan 2023 21:12:40 +0000
-Message-ID: <211630.merged.1674508360@nixpkgs.nixlore.dev>
-In-Reply-To: <211630@nixpkgs.nixlore.dev>
-References: <211630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsnes2: init at 2.0.10
+Date: Mon, 23 Jan 2023 21:32:23 +0000
+Message-ID: <212018.r1266374226@nixpkgs.nixlore.dev>
+In-Reply-To: <212018@nixpkgs.nixlore.dev>
+References: <212018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211630
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212018#pullrequestreview-1266374226
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed55da7d444fbd5064f98691548ff5864250ea69.
+Approved.
+
+Tested basic functionality, works
+
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
