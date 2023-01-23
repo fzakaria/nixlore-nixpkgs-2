@@ -1,88 +1,45 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] tests.pkg-configPackages: Filter out unsupported packages
-Date: Mon, 23 Jan 2023 17:17:18 +0000
-Message-ID: <212282.patch.e93cfb250b68@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] tests.pkg-configPackages: Filter out broken packages
+Date: Mon, 23 Jan 2023 17:17:19 +0000
+Message-ID: <212282.patch.04b06e83dc34@nixpkgs.nixlore.dev>
 In-Reply-To: <212282@nixpkgs.nixlore.dev>
 References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/e93cfb250b683f3ffd9adc957c14b5b3b2e108ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/04b06e83dc3438512896abdb38b7d6a8dd8adb26
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/default.nix             | 17 ++++++++++++++++-
- pkgs/test/pkg-config-packages.nix | 24 +++++++++++++++++++++++-
- 2 files changed, 39 insertions(+), 2 deletions(-)
+Some packages are only marked broken on specific platforms, so we
+filter those out as well.
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 8ff0e163395f..82134b051d4e 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -51,7 +51,22 @@ with pkgs;
- 
-   php = recurseIntoAttrs (callPackages ./php {});
- 
--  pkg-configPackages = callPackage ./pkg-config-packages.nix { };
-+  pkg-configPackages =
-+    let
-+      # pkg-configPackages test needs a Nixpkgs with allowUnsupportedPlatform
-+      # in order to filter out the unsupported packages without throwing any errors
-+      # tryEval would be too fragile, masking different problems as if they're
-+      # unsupported platform problems.
-+      allPkgs = import ../top-level {
-+        system = pkgs.stdenv.hostPlatform.system;
-+        localSystem = pkgs.stdenv.hostPlatform.system;
-+        config = {
-+          allowUnsupportedSystem = true;
-+        };
-+        overlays = [];
-+      };
-+    in
-+    allPkgs.callPackage ./pkg-config-packages.nix { };
- 
-   rustCustomSysroot = callPackage ./rust-sysroot {};
-   buildRustCrate = callPackage ../build-support/rust/build-rust-crate/test { };
+Consequently, this might not raise an error if the attribute value
+needs to point to a different pkgs attribute, but this is not something
+we can detect. For now, we'll have to rely on users of such pkg-config
+packages to report that kind of error.
+
+There's really not much we can do about this here.
+---
+ pkgs/test/pkg-config-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
 diff --git a/pkgs/test/pkg-config-packages.nix b/pkgs/test/pkg-config-packages.nix
-index d61902cf1f46..8e4e5253f9b1 100644
+index 8e4e5253f9b1..2d14d9402f0e 100644
 --- a/pkgs/test/pkg-config-packages.nix
 +++ b/pkgs/test/pkg-config-packages.nix
-@@ -1,6 +1,8 @@
- { lib, pkg-config, pkg-configPackages, runCommand }:
- let
--  allTests = lib.mapAttrs (k: v: if v == null then null else makePkgConfigTest k v) pkg-configPackages;
-+  inherit (lib.strings) escapeNixIdentifier;
-+
-+  allTests = lib.mapAttrs (k: v: if v == null then null else makePkgConfigTestMaybe k v) pkg-configPackages;
+@@ -30,6 +30,13 @@ let
+       # single test, which we want to do in `passthru.tests`, or interactively.
+       null
  
-   # nix-build rejects attribute names with periods
-   # This will build those regardless.
-@@ -10,6 +12,26 @@ let
-     touch $out
-   '';
++    else if ! pkg?meta.broken
++    then
++      throw "pkg-config module `${escapeNixIdentifier moduleName}` does not have a `meta.broken` attribute. This can't be right. Please check the attribute value for `${escapeNixIdentifier moduleName}` in `pkgs/top-level/pkg-config.packages.nix` in Nixpkgs."
++
++    else if pkg.meta.broken
++    then null
++
+     else makePkgConfigTest moduleName pkg;
  
-+  makePkgConfigTestMaybe = moduleName: pkg:
-+    if ! lib.isDerivation pkg
-+    then
-+      throw "pkg-config module `${escapeNixIdentifier moduleName}` is not defined to be a derivation. Please check the attribute value for `${escapeNixIdentifier moduleName}` in `pkgs/top-level/pkg-config-packages.nix` in Nixpkgs."
-+
-+    else if ! pkg?meta.unsupported
-+    then
-+      throw "pkg-config module `${escapeNixIdentifier moduleName}` does not have a `meta.unsupported` attribute. This can't be right. Please check the attribute value for `${escapeNixIdentifier moduleName}` in `pkgs/top-level/pkg-config-packages.nix` in Nixpkgs."
-+
-+    else if pkg.meta.unsupported
-+    then
-+      # We return `null` instead of doing a `filterAttrs`, because with
-+      # `filterAttrs` the evaluator would not be able to return the attribute
-+      # set without first evaluating all of the attribute _values_. This would
-+      # be rather expensive, and severly slow down the use case of getting a
-+      # single test, which we want to do in `passthru.tests`, or interactively.
-+      null
-+
-+    else makePkgConfigTest moduleName pkg;
-+
    makePkgConfigTest = moduleName: pkg: runCommand "check-pkg-config-${moduleName}" {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ pkg ];
