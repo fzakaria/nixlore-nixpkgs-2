@@ -1,25 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add xmake
-Date: Mon, 23 Jan 2023 09:08:06 +0000
-Message-ID: <212231@nixpkgs.nixlore.dev>
+Subject: Tachidesk-JUI
+Date: Mon, 23 Jan 2023 09:26:00 +0000
+Message-ID: <212232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212231
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212232
+X-GitHub-Login: DarkReaperBoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Project description**
-
-A lightweight cross-platform build utility based on Lua
+A free and open source manga reader to read manga from a [Tachidesk-Server](https://github.com/Suwayomi/Tachidesk-Server) instance.
 
 **Metadata**
 
-* homepage URL: https://xmake.io
-* source URL: https://github.com/xmake-io/xmake
-* license: asl20
-* platforms: unix
+* homepage URL: https://github.com/Suwayomi
+* source URL: https://github.com/Suwayomi/Tachidesk-JUI
+* license: MPL-2.0
+* platforms: linux, android, windows, mac os
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/212231
+GitHub: https://github.com/NixOS/nixpkgs/issues/212232
