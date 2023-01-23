@@ -1,15 +1,19 @@
-From: "nifoc" <nifoc@users.noreply.github.com>
+From: "deinferno" <deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mastodon: fails to build webpush-f14a4d5
-Date: Mon, 23 Jan 2023 15:50:28 +0000
-Message-ID: <212263.closed.1674489028@nixpkgs.nixlore.dev>
-In-Reply-To: <212263@nixpkgs.nixlore.dev>
-References: <212263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: 1.13.1 -> 1.13.2
+Date: Mon, 23 Jan 2023 15:55:03 +0000
+Message-ID: <212273.c1400580184@nixpkgs.nixlore.dev>
+In-Reply-To: <212273@nixpkgs.nixlore.dev>
+References: <212273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212263
-X-GitHub-Login: nifoc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212273#issuecomment-1400580184
+X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 212273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- autorandr
