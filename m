@@ -1,63 +1,47 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin: 10.8.8 -> 10.8.9
-Date: Mon, 23 Jan 2023 09:49:34 +0000
-Message-ID: <212236.patch.575f56d82cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <212236@nixpkgs.nixlore.dev>
-References: <212236@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[22.11]_zfs:_2.1.7_=E2=86=92_2.1.8?=
+Date: Mon, 23 Jan 2023 09:53:24 +0000
+Message-ID: <212237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212236/commits/575f56d82cdb3773b72a5f8e09ad8472cf4a3ddc
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212237
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix            | 4 ++--
- pkgs/servers/jellyfin/disable-warnings.patch | 6 ++++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 1943d107ad0f..b7973a8e1d41 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -14,13 +14,13 @@
- 
- buildDotnetModule rec {
-   pname = "jellyfin";
--  version = "10.8.8"; # ensure that jellyfin-web has matching version
-+  version = "10.8.9"; # ensure that jellyfin-web has matching version
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
-     rev = "v${version}";
--    sha256 = "3+JwcHZGENX9PgHdtRmzffi6p2p68Ngs3WOiEwAY8zU=";
-+    sha256 = "kvtC9qtVuewR9W6sq963/tNgZbWSpygpBqcXnHuvX0Q=";
-   };
- 
-   patches = [
-diff --git a/pkgs/servers/jellyfin/disable-warnings.patch b/pkgs/servers/jellyfin/disable-warnings.patch
-index 0127513b5ea7..1e13f77d0f1a 100644
---- a/pkgs/servers/jellyfin/disable-warnings.patch
-+++ b/pkgs/servers/jellyfin/disable-warnings.patch
-@@ -1,8 +1,8 @@
- diff --git a/jellyfin.ruleset b/jellyfin.ruleset
--index 5ac5f4923..88621857b 100644
-+index 1c834de82..bf70fef1e 100644
- --- a/jellyfin.ruleset
- +++ b/jellyfin.ruleset
--@@ -54,6 +54,31 @@
-+@@ -54,6 +54,33 @@
-      <Rule Id="SA1602" Action="None" />
-      <!-- disable warning SA1633: The file header is missing or not located at the top of the file -->
-      <Rule Id="SA1633" Action="None" />
-@@ -31,6 +31,8 @@ index 5ac5f4923..88621857b 100644
- +    <Rule Id="SA1208" Action="None" />
- +    <!-- disable warning SA1208: The property's documentation summary text should begin with: 'Gets a value indicating whether' -->
- +    <Rule Id="SA1623" Action="None" />
-++    <!-- disable warning SA1625: Element documentation should not be copied and pasted -->
-++    <Rule Id="SA1625" Action="None" />
-    </Rules>
-  
-    <Rules AnalyzerId="Microsoft.CodeAnalysis.NetAnalyzers" RuleNamespace="Microsoft.Design">
+###### Description of changes
+https://github.com/openzfs/zfs/releases/tag/zfs-2.1.8
+
+2.1.9 staging always just starts at the last version cut.
+
+(cherry picked from commit 12cb062985575535fd4d6514cbce74b1f086bc29)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/211886
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212237
+base-commit: 6eb2af1b88814ca90e6a33761ff71ffd6c360839
