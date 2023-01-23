@@ -1,40 +1,39 @@
-From: "Alok Parlikar" <alok@cobaltspeech.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkg-config: prepend added flags
-Date: Mon, 23 Jan 2023 23:03:07 +0000
-Message-ID: <212326.patch.6a621a21272a@nixpkgs.nixlore.dev>
-In-Reply-To: <212326@nixpkgs.nixlore.dev>
-References: <212326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.lualdap: init at 1.3.0-1
+Date: Mon, 23 Jan 2023 23:05:54 +0000
+Message-ID: <212327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212326/commits/6a621a21272a4c266e10a685179f0e6de45dd085
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212327
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The go toolchain calls pkg-config using "--" to separate flags and
-packages. For example:
+###### Description of changes
 
-pkg-config --cflags -- zlib
+###### Things done
 
-This breaks if addFlags are appended. This commit therefore prepends the
-addFlags to the command.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit 272bb3dfa6bfdc07d0e2ca813bc6963a65206044)
 ---
- pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-index 1aa14cfeb7cc..1d43c8e162ab 100644
---- a/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-+++ b/pkgs/build-support/pkg-config-wrapper/pkg-config-wrapper.sh
-@@ -12,7 +12,7 @@ if [ -z "${NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@:-}" ]; then
-     source @out@/nix-support/add-flags.sh
- fi
- 
--set -- "$@" @addFlags@
-+set -- @addFlags@ "$@"
- 
- if (( ${#role_suffixes[@]} > 0 )); then
-     # replace env var with nix-modified one
+GitHub: https://github.com/NixOS/nixpkgs/pull/212327
+base-commit: d01c0443544dc4251791c1941edf6722030ea8af
