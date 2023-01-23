@@ -1,45 +1,45 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] tests.pkg-configPackages: Filter out broken packages
-Date: Mon, 23 Jan 2023 17:17:19 +0000
-Message-ID: <212282.patch.04b06e83dc34@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] zlib: Add tests.pkg-configPackages
+Date: Mon, 23 Jan 2023 17:17:20 +0000
+Message-ID: <212282.patch.b576b17fb00a@nixpkgs.nixlore.dev>
 In-Reply-To: <212282@nixpkgs.nixlore.dev>
 References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/04b06e83dc3438512896abdb38b7d6a8dd8adb26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/b576b17fb00af05968a0ccaddf7ee63857d8d5e2
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages are only marked broken on specific platforms, so we
-filter those out as well.
-
-Consequently, this might not raise an error if the attribute value
-needs to point to a different pkgs attribute, but this is not something
-we can detect. For now, we'll have to rely on users of such pkg-config
-packages to report that kind of error.
-
-There's really not much we can do about this here.
 ---
- pkgs/test/pkg-config-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/zlib/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/test/pkg-config-packages.nix b/pkgs/test/pkg-config-packages.nix
-index 8e4e5253f9b1..2d14d9402f0e 100644
---- a/pkgs/test/pkg-config-packages.nix
-+++ b/pkgs/test/pkg-config-packages.nix
-@@ -30,6 +30,13 @@ let
-       # single test, which we want to do in `passthru.tests`, or interactively.
-       null
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 52654b6541e3..0aa37c86b795 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -8,6 +8,7 @@
+ # the `.pc` file lists only the main output's lib dir.
+ # If false, and if `{ static = true; }`, the .a stays in the main output.
+ , splitStaticOutput ? shared && static
++, tests
+ }:
  
-+    else if ! pkg?meta.broken
-+    then
-+      throw "pkg-config module `${escapeNixIdentifier moduleName}` does not have a `meta.broken` attribute. This can't be right. Please check the attribute value for `${escapeNixIdentifier moduleName}` in `pkgs/top-level/pkg-config.packages.nix` in Nixpkgs."
-+
-+    else if pkg.meta.broken
-+    then null
-+
-     else makePkgConfigTest moduleName pkg;
+ # Without either the build will actually still succeed because the build
+@@ -125,6 +126,14 @@ stdenv.mkDerivation rec {
+     "SHARED_MODE=1"
+   ];
  
-   makePkgConfigTest = moduleName: pkg: runCommand "check-pkg-config-${moduleName}" {
++  passthru = {
++    tests = {
++      # NB: this may test a different variant of zlib than the package that
++      #     carries this `tests` attribute, due to overriding.
++      pkg-configPackages = tests.pkg-configPackages.zlib;
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://zlib.net";
+     description = "Lossless data-compression library";
