@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-planner: 2.7 -> 3.0.5
-Date: Mon, 23 Jan 2023 05:34:11 +0000
-Message-ID: <159249.closed.1674452051@nixpkgs.nixlore.dev>
-In-Reply-To: <159249@nixpkgs.nixlore.dev>
-References: <159249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] matomo: 4.5.0 -> 4.7.1, module improvements
+Date: Mon, 23 Jan 2023 17:33:35 +0000
+Message-ID: <159509.r1266040237@nixpkgs.nixlore.dev>
+In-Reply-To: <159509@nixpkgs.nixlore.dev>
+References: <159509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159249
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159509#pullrequestreview-1266040237
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+please rebase
