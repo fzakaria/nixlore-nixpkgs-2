@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Detegr" <Detegr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compdb: init at 0.2.0
-Date: Mon, 23 Jan 2023 13:30:02 +0000
-Message-ID: <210570.rc1084058518@nixpkgs.nixlore.dev>
+Date: Mon, 23 Jan 2023 13:37:31 +0000
+Message-ID: <210570.rc1084066776@nixpkgs.nixlore.dev>
 In-Reply-To: <210570.rc1083747684@nixpkgs.nixlore.dev>
 References: <210570@nixpkgs.nixlore.dev> <210570.rc1083747684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210570#discussion_r1084058518
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210570#discussion_r1084066776
+X-GitHub-Login: Detegr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  compdb = python3Packages.callPackage ../development/python-modules/compdb { };
 
-Roughly sorted, actually. Humans do make mistakes.
+Moved under `DEVELOPMENT / TOOLS` to a correct alphabetical position.
