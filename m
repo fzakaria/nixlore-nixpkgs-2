@@ -1,31 +1,39 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add updater script for `xorg.*` packages
-Date: Mon, 23 Jan 2023 15:44:46 +0000
-Message-ID: <207978.c1400565066@nixpkgs.nixlore.dev>
-In-Reply-To: <207978@nixpkgs.nixlore.dev>
-References: <207978@nixpkgs.nixlore.dev>
+Subject: Re: bottles: fails to use gstreamer
+Date: Mon, 23 Jan 2023 19:13:01 +0000
+Message-ID: <207641.c1400846247@nixpkgs.nixlore.dev>
+In-Reply-To: <207641@nixpkgs.nixlore.dev>
+References: <207641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207978#issuecomment-1400565066
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207641#issuecomment-1400846247
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The autogeneration script injects questionable and outdated things like hardeningDisable = [ "bindnow" "relro" ];. I don't think it's relevant for most packages (or any at all).
->
-> personally i like the autogeneration script
+SuperSamus, try to disable/remove dxvk if you have it in your Wine prefixes without bottles. You need a patched wine with child window rendering support for it to work with dxvk. I successfully ran Oblivion without DXVK that way. 
 
-If we are to keep it it would be nice to have an update script for its packages. It looks like our existing scripts assume 1-to-1 mapping of `.nix`<->package.
+> However, the fact that this environment variable needs to be set at all makes me think that there is a bigger problem somewhere else.
 
-> > The autogeneration script injects questionable and outdated things like hardeningDisable = [ "bindnow" "relro" ];. I don't think it's relevant for most packages (or any at all).
->
-> [27b9f5d](https://github.com/NixOS/nixpkgs/commit/27b9f5d65ee452c9a1a49a2e245b2a45ee1d65ab)
->
-> > Breaks the module system at runtime otherwise.
+https://github.com/NixOS/nixpkgs/issues/53631
 
-Do you know the details of it? What module system is it talking about: Mesa's, Xorg's or something else? I would like to poke at the details to narrow it down to really affected programs.
+i fix this with the following in either home-manager's home.nix (but i use it on my home.nix though now)or configuration.nix, either works
 
-The only time I saw problems with any of that is non-inline IFUNC resolvers: https://bugs.gentoo.org/788625#c9. Anything else has a high chance of being a genuine bug.
-
-I don't see any reason to apply it to, say, `xorg.xset`.
+```
+home.sessionVariables = { GST_PLUGIN_SYSTEM_PATH_1_0 = lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" [
+				pkgs.gst_all_1.gst-plugins-base
+				pkgs.pkgsi686Linux.gst_all_1.gst-plugins-base
+				pkgs.gst_all_1.gst-plugins-good
+				pkgs.pkgsi686Linux.gst_all_1.gst-plugins-good
+				pkgs.gst_all_1.gst-plugins-bad
+				pkgs.pkgsi686Linux.gst_all_1.gst-plugins-bad
+				pkgs.gst_all_1.gst-plugins-ugly
+				pkgs.pkgsi686Linux.gst_all_1.gst-plugins-ugly
+				pkgs.gst_all_1.gst-libav
+				pkgs.pkgsi686Linux.gst_all_1.gst-libav
+				pkgs.gst_all_1.gst-vaapi
+				pkgs.pkgsi686Linux.gst_all_1.gst-vaapi
+			];
+};
+```
