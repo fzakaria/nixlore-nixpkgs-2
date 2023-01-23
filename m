@@ -1,51 +1,39 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p3x-onenote: 2020.10.111 -> 2022.10.117
-Date: Mon, 23 Jan 2023 20:46:39 +0000
-Message-ID: <212308.patch.47b7faf19900@nixpkgs.nixlore.dev>
-In-Reply-To: <212308@nixpkgs.nixlore.dev>
-References: <212308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roon-server: 2.0-1182 -> 2.0-1193
+Date: Mon, 23 Jan 2023 20:47:24 +0000
+Message-ID: <212309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212308/commits/47b7faf19900a67e43f300e97eab6aa0ea8b6967
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212309
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c58a3b82cfc0c2dfbde67471dd9f14b720a20e9e)
----
- pkgs/applications/office/p3x-onenote/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/office/p3x-onenote/default.nix b/pkgs/applications/office/p3x-onenote/default.nix
-index 1653e9ec8223..43b511c74a6b 100644
---- a/pkgs/applications/office/p3x-onenote/default.nix
-+++ b/pkgs/applications/office/p3x-onenote/default.nix
-@@ -1,23 +1,19 @@
- { lib, stdenv, appimageTools, desktop-file-utils, fetchurl }:
- 
- let
--  version = "2020.10.111";
-+  version = "2022.10.117";
-   name = "p3x-onenote-${version}";
- 
-   plat = {
-     aarch64-linux = "-arm64";
-     armv7l-linux = "-armv7l";
--    i386-linux = "-i386";
--    i686-linux = "-i386";
-     x86_64-linux = "";
-   }.${stdenv.hostPlatform.system};
- 
-   sha256 = {
--    aarch64-linux = "0a3c0w1312l6k2jvn7cn8priibnh8wg0184zjcli29f9ds1afl5s";
--    armv7l-linux = "172m2d94zzm8q61pvnjy01cl5fg11ad9hfh1han0gycnv3difniy";
--    i386-linux = "12m0i5sb15sbysp5fvhbj4k36950m7kpjr12n88r5fpkyh13ihsp";
--    i686-linux = "12m0i5sb15sbysp5fvhbj4k36950m7kpjr12n88r5fpkyh13ihsp";
--    x86_64-linux = "0bn48r55l5dh8zcf8ijh3z6hlyp3s6fvfyqc1csvnslm63dfkzcq";
-+    aarch64-linux = "0plpwymm1bgzbzwk2689lw1fadxdwxzzn5dmayk1ayxz1k3pj9wi";
-+    armv7l-linux = "1pvr8f1ccl4nyfmshn3v3jfaa5x519rsy57g4pdapffj10vpbkb8";
-+    x86_64-linux = "12j2py8yb81ngahbkbi7269izpc5aydd432cbv0sw45ighhyqhmr";
-   }.${stdenv.hostPlatform.system};
- 
-   src = fetchurl {
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212309
+base-commit: 596adf9e924854540374794fd64533d8014bcd02
