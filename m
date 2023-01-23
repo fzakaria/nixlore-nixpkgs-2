@@ -1,15 +1,25 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 1.8.4 -> 1.8.9
-Date: Mon, 23 Jan 2023 17:58:26 +0000
-Message-ID: <212032.c1400752145@nixpkgs.nixlore.dev>
-In-Reply-To: <212032@nixpkgs.nixlore.dev>
-References: <212032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunistring: enableParallelChecking = false
+Date: Mon, 23 Jan 2023 18:01:47 +0000
+Message-ID: <211885.rc1084377739@nixpkgs.nixlore.dev>
+In-Reply-To: <211885.patch.f81ab570496e@nixpkgs.nixlore.dev>
+References: <211885@nixpkgs.nixlore.dev> <211885.patch.f81ab570496e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212032#issuecomment-1400752145
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211885#discussion_r1084377739
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking this over! We should probably make those patches ordered, so it's easier to `git am`/`git format-patch` for rebasing in the future.
+> diff --git a/pkgs/development/libraries/libunistring/default.nix b/pkgs/development/libraries/libunistring/default.nix
+> @@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+>          ./unistdio/test-u16-vasnprintf3.sh: line 16: ./test-u16-vasnprintf1: No such file or directory
+>          FAIL unistdio/test-u16-vasnprintf3.sh (exit status: 1)
+>    */
+> -  enableParallelBuilding = false;
+> +  enableParallelBuilding = !doCheck || (with stdenv; hostPlatform!=buildPlatform);
+
+> Since parallelism bug appears to be in the tests
+
+If only the tests can't handle parallelism, why not disable it just for them with `enableParallelChecking = false`?
