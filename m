@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python310Packages.jpylyzer fails to build on zfs
-Date: Mon, 23 Jan 2023 20:57:04 +0000
-Message-ID: <205780.c1400968151@nixpkgs.nixlore.dev>
-In-Reply-To: <205780@nixpkgs.nixlore.dev>
-References: <205780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jpylyzer: skip `test_testfiles` by default
+Date: Mon, 23 Jan 2023 23:12:37 +0000
+Message-ID: <205846.merged.1674515557@nixpkgs.nixlore.dev>
+In-Reply-To: <205846@nixpkgs.nixlore.dev>
+References: <205846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/205780#issuecomment-1400968151
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/asciidoc-fail-tests-on-one-nixos-machine/24840/4
+Merged into master as ee7de9a1c7074cce4000e012fdb25bf17ee2e7c5.
