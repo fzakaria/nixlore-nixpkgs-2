@@ -1,15 +1,15 @@
-From: "neowsl" <neowsl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bun fails at startup
-Date: Sun, 22 Jan 2023 07:55:10 +0000
-Message-ID: <202331.c1399424457@nixpkgs.nixlore.dev>
-In-Reply-To: <202331@nixpkgs.nixlore.dev>
-References: <202331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.limnoria: 2022.11.10 -> 2023.1.12
+Date: Mon, 23 Jan 2023 06:12:11 +0000
+Message-ID: <202056.merged.1674454331@nixpkgs.nixlore.dev>
+In-Reply-To: <202056@nixpkgs.nixlore.dev>
+References: <202056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202331#issuecomment-1399424457
-X-GitHub-Login: neowsl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202056
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR for a new bun-baseline package a few months ago: https://github.com/NixOS/nixpkgs/pull/203379, but it's taking a while to get reviewed. Might make it easier to install in the future!
+Merged into master as 6ad1873637378ecf45a11a7ee62ed33344a3da70.
