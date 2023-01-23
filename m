@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.6.1 -> 3.6.3
-Date: Mon, 23 Jan 2023 06:26:20 +0000
-Message-ID: <202992.merged.1674455180@nixpkgs.nixlore.dev>
-In-Reply-To: <202992@nixpkgs.nixlore.dev>
-References: <202992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: 1.15.1 -> 1.17.0 and opx activation
+Date: Mon, 23 Jan 2023 07:54:42 +0000
+Message-ID: <202873.c1399931704@nixpkgs.nixlore.dev>
+In-Reply-To: <202873@nixpkgs.nixlore.dev>
+References: <202873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202992
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202873#issuecomment-1399931704
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c2c2d48cb4125b579b85d7df211b024e679491.
+This broke mpi4py https://github.com/NixOS/nixpkgs/issues/212220
