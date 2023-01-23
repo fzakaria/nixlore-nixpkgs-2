@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtar: apply patches for CVE-2021-33640, CVE-2021-33643, CVE-2021-33644, CVE-2021-33645 and CVE-2021-33646
-Date: Mon, 23 Jan 2023 08:13:41 +0000
-Message-ID: <210915.c1399950385@nixpkgs.nixlore.dev>
-In-Reply-To: <210915@nixpkgs.nixlore.dev>
-References: <210915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastpass-cli: 1.3.3 -> 1.3.4
+Date: Mon, 23 Jan 2023 08:13:55 +0000
+Message-ID: <210811.merged.1674461635@nixpkgs.nixlore.dev>
+In-Reply-To: <210811@nixpkgs.nixlore.dev>
+References: <210811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210915#issuecomment-1399950385
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210811
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #212223 for `release-22.11`.
+Merged into master as 99d467f758ff897137f83a45701f76bd1c431dbb.
