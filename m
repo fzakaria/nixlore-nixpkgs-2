@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clight: 4.8 -> 4.9
-Date: Mon, 23 Jan 2023 05:29:11 +0000
-Message-ID: <201690.merged.1674451751@nixpkgs.nixlore.dev>
-In-Reply-To: <201690@nixpkgs.nixlore.dev>
-References: <201690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sasutils: 0.3.12 -> 0.3.13
+Date: Mon, 23 Jan 2023 05:30:12 +0000
+Message-ID: <201578.c1399827588@nixpkgs.nixlore.dev>
+In-Reply-To: <201578@nixpkgs.nixlore.dev>
+References: <201578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201578#issuecomment-1399827588
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3f8f28077ee6686aedfb9b5edf26dd97260dd41.
+@ofborg build sasutils sasutils.passthru.tests
