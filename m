@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CorbanR" <CorbanR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-linter: 0.5.1 -> 0.6.0
-Date: Mon, 23 Jan 2023 16:55:05 +0000
-Message-ID: <212280.patch.89b29c744878@nixpkgs.nixlore.dev>
-In-Reply-To: <212280@nixpkgs.nixlore.dev>
-References: <212280@nixpkgs.nixlore.dev>
+Subject: Re: ruby/nix-bundle-install: all packages with git sources are broken
+Date: Mon, 23 Jan 2023 17:02:44 +0000
+Message-ID: <212277.c1400678270@nixpkgs.nixlore.dev>
+In-Reply-To: <212277@nixpkgs.nixlore.dev>
+References: <212277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212280/commits/89b29c74487821d584f4f1f6bd956e2109504b11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212277#issuecomment-1400678270
+X-GitHub-Login: CorbanR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kube-linter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I believe my issue is similar / caused by the same bug you are experiencing 
 
-diff --git a/pkgs/development/tools/kube-linter/default.nix b/pkgs/development/tools/kube-linter/default.nix
-index 690095d44fbe..6261cdc1b501 100644
---- a/pkgs/development/tools/kube-linter/default.nix
-+++ b/pkgs/development/tools/kube-linter/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kube-linter";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackrox";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-FEiUnJFmrHj97aSjfJtsjS9Qy4A6mzXicIrJZdgZbag=";
-+    sha256 = "sha256-/iwNyThgdXAXu1ulf68+X7nA9wE9jEqN7F5wuT5GMwk=";
-   };
- 
--  vendorSha256 = "sha256-5dsM5jfD/apRs5NT/XqM8eHEgiyGQHHG3MG6cOFQKr8=";
-+  vendorHash = "sha256-jWXR7tHYT15h7QSxinYyPaBs5utUmdeWWm+GPpfwiA4=";
- 
-   ldflags = [
-     "-s" "-w" "-X golang.stackrox.io/kube-linter/internal/version.version=${version}"
+### Steps To Reproduce
+Steps to reproduce the behavior:
+Just trying to install bundix is broken.
+1. `nix shell nixpkgs#bundix`
+
+### Build log
+```
+https://gist.github.com/CorbanR/7e1ec1d6376dce2ea9348f0e015202e4
+
+```
+
+### Additional context
+n/a
+
+### Notify maintainers
+Maintainers already notified .
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.6.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/qvkzwk5awk8np49w7yd8alisl316l2dr-source`
+```
