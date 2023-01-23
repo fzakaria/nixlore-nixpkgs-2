@@ -1,17 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: init at 4.1.1
-Date: Sun, 22 Jan 2023 17:05:00 +0000
-Message-ID: <204031.c1399544584@nixpkgs.nixlore.dev>
-In-Reply-To: <204031@nixpkgs.nixlore.dev>
-References: <204031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moolticute: 0.55.0 -> 1.00.1
+Date: Mon, 23 Jan 2023 06:31:28 +0000
+Message-ID: <203577.c1399875951@nixpkgs.nixlore.dev>
+In-Reply-To: <203577@nixpkgs.nixlore.dev>
+References: <203577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204031#issuecomment-1399544584
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203577#issuecomment-1399875951
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there are any remaining issue, just waiting for a merge rn. 
-
-Not sure if there's anything I should do other than adding the approval label to get this merged.
+@ofborg build moolticute moolticute.passthru.tests
