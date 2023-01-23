@@ -1,47 +1,50 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] doc: Add pkg-config section
-Date: Mon, 23 Jan 2023 17:17:23 +0000
-Message-ID: <212282.patch.159ad20b894a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] Revert "zlib: Add tests.pkg-configPackages"
+Date: Mon, 23 Jan 2023 17:17:24 +0000
+Message-ID: <212282.patch.90fdbf5f394f@nixpkgs.nixlore.dev>
 In-Reply-To: <212282@nixpkgs.nixlore.dev>
 References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/159ad20b894a9af2893cacfcca19fcec7f21fa06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282/commits/90fdbf5f394f3bb7d49992702157df7d93056055
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/index.xml             | 1 +
- doc/languages-frameworks/pkg-config.section.md | 9 +++++++++
- 2 files changed, 10 insertions(+)
- create mode 100644 doc/languages-frameworks/pkg-config.section.md
+`passthru.tests` is an interesting addition, but it is too manual
+of a solution, and is unlikely to be as useful as it needs to be
+to cover its cost of adding this to a ton of packages.
 
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index 7d404643d369..3774924c0be4 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -32,6 +32,7 @@
-  <xi:include href="octave.section.xml" />
-  <xi:include href="perl.section.xml" />
-  <xi:include href="php.section.xml" />
-+ <xi:include href="pkg-config.section.xml" />
-  <xi:include href="python.section.xml" />
-  <xi:include href="qt.section.xml" />
-  <xi:include href="r.section.xml" />
-diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
-new file mode 100644
-index 000000000000..f19f56840345
---- /dev/null
-+++ b/doc/languages-frameworks/pkg-config.section.md
-@@ -0,0 +1,9 @@
-+# pkg-config {#sec-pkg-config}
-+
-+*pkg-config* is a unified interface for declaring and querying built C/C++ libraries.
-+
-+Nixpkgs provides a couple of facilities for working with this tool.
-+
-+ - A [setup hook](#setup-hook-pkg-config) bundled with in the `pkg-config` package, to bring a derivation's declared build inputs into the environment.
-+ - The [`validatePkgConfig` setup hook](https://nixos.org/manual/nixpkgs/stable/#validatepkgconfig), for packages that provide pkg-config modules.
-+ - The `pkg-configPackages` package set: a set of aliases, named after the modules they provide. This is meant to be used by language-to-nix integrations. Hand-written packages should use the normal Nixpkgs attribute name instead.
+This reverts commit c25dd2f01e93d79237c56b61f51c034616be0a11.
+---
+ pkgs/development/libraries/zlib/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 0aa37c86b795..52654b6541e3 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -8,7 +8,6 @@
+ # the `.pc` file lists only the main output's lib dir.
+ # If false, and if `{ static = true; }`, the .a stays in the main output.
+ , splitStaticOutput ? shared && static
+-, tests
+ }:
+ 
+ # Without either the build will actually still succeed because the build
+@@ -126,14 +125,6 @@ stdenv.mkDerivation rec {
+     "SHARED_MODE=1"
+   ];
+ 
+-  passthru = {
+-    tests = {
+-      # NB: this may test a different variant of zlib than the package that
+-      #     carries this `tests` attribute, due to overriding.
+-      pkg-configPackages = tests.pkg-configPackages.zlib;
+-    };
+-  };
+-
+   meta = with lib; {
+     homepage = "https://zlib.net";
+     description = "Lossless data-compression library";
