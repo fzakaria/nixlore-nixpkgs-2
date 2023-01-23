@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: optimize exitHook
-Date: Mon, 23 Jan 2023 22:51:07 +0000
-Message-ID: <209506.r1266520180@nixpkgs.nixlore.dev>
-In-Reply-To: <209506@nixpkgs.nixlore.dev>
-References: <209506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: add `buildGrammar` to `passthru`
+Date: Mon, 23 Jan 2023 23:10:27 +0000
+Message-ID: <209198.merged.1674515427@nixpkgs.nixlore.dev>
+In-Reply-To: <209198@nixpkgs.nixlore.dev>
+References: <209198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209506#pullrequestreview-1266520180
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209198
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know to little about dhcpd and how it interacts with the other services to know if we should merge this or not.
+Merged into master as d811234cbaf359716654e49719b8638c45829655.
