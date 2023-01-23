@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhdm: 0.9.1.40 -> 0.9.2
-Date: Mon, 23 Jan 2023 05:26:12 +0000
-Message-ID: <199853.closed.1674451572@nixpkgs.nixlore.dev>
-In-Reply-To: <199853@nixpkgs.nixlore.dev>
-References: <199853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Draft: cargo-deb: 1.30.0 -> 1.41.0
+Date: Mon, 23 Jan 2023 23:34:15 +0000
+Message-ID: <200019.closed.1674516855@nixpkgs.nixlore.dev>
+In-Reply-To: <200019@nixpkgs.nixlore.dev>
+References: <200019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199853
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200019
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
