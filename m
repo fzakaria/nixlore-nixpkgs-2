@@ -1,15 +1,17 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config generates double entry preventing me from rebuilding
-Date: Wed, 11 Jan 2023 14:48:16 +0000
-Message-ID: <185151.c1378863564@nixpkgs.nixlore.dev>
-In-Reply-To: <185151@nixpkgs.nixlore.dev>
-References: <185151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
+Date: Mon, 23 Jan 2023 17:31:43 +0000
+Message-ID: <185327.r1266037536@nixpkgs.nixlore.dev>
+In-Reply-To: <185327@nixpkgs.nixlore.dev>
+References: <185327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185151#issuecomment-1378863564
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327#pullrequestreview-1266037536
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here on Parallels VM on macOS M1
+Changes requested.
+
+please rebase
