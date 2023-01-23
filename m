@@ -1,61 +1,115 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] miriway: init at unstable-2022-12-18
-Date: Mon, 23 Jan 2023 02:03:13 +0000
-Message-ID: <212199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] miriway: init at unstable-2022-12-18
+Date: Mon, 23 Jan 2023 02:03:14 +0000
+Message-ID: <212199.patch.73e9c838f7eb@nixpkgs.nixlore.dev>
+In-Reply-To: <212199@nixpkgs.nixlore.dev>
+References: <212199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212199/commits/73e9c838f7eb270063d87d96a52c4b24f49a8c6d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Packages [Miriway](https://github.com/Miriway/Miriway), an example desktop environment based on the Mir Wayland compositor
-- Adds a module for enabling Miriway and providing a system-wide configuration, if desired (similar to WMs like Sway or Awesome, the provided default / system-wide config can be copied to a user's home and adjusted as needed there)
-
-  An example of a configured session
-```
-ctrl-alt=t:tym
-enable-x11=
-add-wayland-extensions=all
-
-shell-component=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
-
-shell-component=waybar
-shell-component=wbg Pictures/miriway-wallpaper
-
-shell-meta=s:synapse
-```
-\+ some tinkering with `waybar`:
-
-  ![image](https://user-images.githubusercontent.com/23431373/213951385-62fd219f-0b73-4b48-8815-097a14d573b6.png)
-
-I gave writing a `nixosTest` a shot but didn't manage to get Mir to launch in a test VM. It tended to either hard-crash on software rendering due to KMS / EGL stuff being unavailable, or just seemingly do nothing Wayland-y / easy to test on the dummy drivers. Might give this a shot another time.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212199
-base-commit: fd4a8714246702880269224271b83b4961331f5a
+ .../window-managers/miriway/default.nix       | 76 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/miriway/default.nix
+
+diff --git a/pkgs/applications/window-managers/miriway/default.nix b/pkgs/applications/window-managers/miriway/default.nix
+new file mode 100644
+index 000000000000..48378eda67b8
+--- /dev/null
++++ b/pkgs/applications/window-managers/miriway/default.nix
+@@ -0,0 +1,76 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, unstableGitUpdater
++, cmake
++, pkg-config
++, mir
++, libxkbcommon
++}:
++
++stdenv.mkDerivation rec {
++  pname = "miriway";
++  version = "unstable-2022-12-18";
++
++  src = fetchFromGitHub {
++    owner = "Miriway";
++    repo = "Miriway";
++    rev = "d294c303cb99b7becb0d6686be9a09f0a1f57596";
++    hash = "sha256-H+IZgI1IQxNl5yAygbDKXkyXajGHV/mp9gEqZcp0TeE=";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "\''${CMAKE_INSTALL_PREFIX}/bin" "\''${CMAKE_INSTALL_BINDIR}" \
++      --replace "/usr/share" "\''${CMAKE_INSTALL_DATADIR}" \
++      --replace "/etc" "\''${CMAKE_INSTALL_SYSCONFDIR}"
++
++    sed -i -e '/project(/a include(GNUInstallDirs)' CMakeLists.txt
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    mir
++    libxkbcommon
++  ];
++
++  passthru = {
++    updateScript = unstableGitUpdater { };
++    providedSessions = [ "miriway" ];
++  };
++
++  meta = with lib; {
++    description = "Mir based Wayland compositor";
++    longDescription = ''
++      Miriway is a starting point for creating a Wayland based desktop environment using Mir.
++
++      At the core of Miriway is miriway-shell, a Mir based Wayland compositor that provides:
++
++      - A "floating windows" window managament policy;
++      - Support for Wayland (and via Xwayland) X11 applications;
++      - Dynamic workspaces;
++      - Additional Wayland support for "shell components" such as panels and docs; and,
++      - Configurable shortcuts for launching standard apps such as launcher and terminal emulator.
++
++      In addition to miriway-shell, Miriway has:
++
++      - A "terminal emulator finder" script miriway-terminal, that works with most terminal emulators;
++      - A launch script miriway to simplify starting Miriway;
++      - A default configuration file miriway-shell.config; and,
++      - A greeter configuration miriway.desktop so Miriway can be selected at login
++
++      Miriway has been tested with shell components from several desktop environments and there are notes on
++      enabling these in miriway-shell.config.
++    '';
++    homepage = "https://github.com/Miriway/Miriway";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ OPNA2608 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 649e19e17661..cf79769dc9ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24730,6 +24730,8 @@ with pkgs;
+ 
+   mir = callPackage ../servers/mir { };
+ 
++  miriway = callPackage ../applications/window-managers/miriway { };
++
+   icinga2 = callPackage ../servers/monitoring/icinga2 { };
+ 
+   icinga2-agent = callPackage ../servers/monitoring/icinga2 {
