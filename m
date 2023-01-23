@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] disable tpm-crb on riscv64
-Date: Mon, 23 Jan 2023 17:04:52 +0000
-Message-ID: <212268.c1400681802@nixpkgs.nixlore.dev>
-In-Reply-To: <212268@nixpkgs.nixlore.dev>
-References: <212268@nixpkgs.nixlore.dev>
+Subject: Re: ruby/nix-bundle-install: all packages with git sources are broken
+Date: Mon, 23 Jan 2023 17:13:00 +0000
+Message-ID: <212277.c1400694740@nixpkgs.nixlore.dev>
+In-Reply-To: <212277@nixpkgs.nixlore.dev>
+References: <212277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212268#issuecomment-1400681802
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212277#issuecomment-1400694740
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also #207969
+Would you mind trying reverting https://github.com/NixOS/nixpkgs/pull/211899?
