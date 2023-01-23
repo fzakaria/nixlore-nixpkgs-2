@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
-Date: Mon, 23 Jan 2023 21:53:38 +0000
-Message-ID: <208594.r1266414869@nixpkgs.nixlore.dev>
-In-Reply-To: <208594@nixpkgs.nixlore.dev>
-References: <208594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudlog: init at 2.3
+Date: Mon, 23 Jan 2023 22:04:41 +0000
+Message-ID: <208712.c1401057748@nixpkgs.nixlore.dev>
+In-Reply-To: <208712@nixpkgs.nixlore.dev>
+References: <208712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#pullrequestreview-1266414869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712#issuecomment-1401057748
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@ofborg build python310Packages.pygments python310Packages.sphinx
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1749
