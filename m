@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knockpy: 5.4.0 -> 6.1.0
-Date: Tue, 24 Jan 2023 09:27:46 +0000
-Message-ID: <212398.patch.6c2281a79f93@nixpkgs.nixlore.dev>
-In-Reply-To: <212398@nixpkgs.nixlore.dev>
-References: <212398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] python310Packages.aio-geojson-client: 0.17 -> 0.18, python310Packages.aio-geojson-geonetnz-quakes: 0.14 -> 0.15, python310Packages.aio-geojson-geonetnz-volcano: 0.7 -> 0.8
+Date: Tue, 24 Jan 2023 09:28:38 +0000
+Message-ID: <212399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212398/commits/6c2281a79f938ea2a9670fe75483e2e7433acb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212399
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/guelfoweb/knock/releases/tag/6.1.0
----
- pkgs/tools/security/knockpy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/knockpy/default.nix b/pkgs/tools/security/knockpy/default.nix
-index 8f0cd43bd167..a3342e0b3809 100644
---- a/pkgs/tools/security/knockpy/default.nix
-+++ b/pkgs/tools/security/knockpy/default.nix
-@@ -5,13 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knockpy";
--  version = "5.4.0";
-+  version = "6.1.0";
-+  format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "guelfoweb";
-     repo = "knock";
-     rev = "refs/tags/${version}";
--    hash = "sha256-If8w6Z75nQsayJBqJs+D9++7kqCbkmwkszOaMATDTpY=";
-+    hash = "sha256-O4tXq4pDzuTBEGAls2I9bfBRdHssF4rFBec4OtfUx6A=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212399
+base-commit: 5a99c240a96ab61f37c6990b0d9c8a1aee4123e1
