@@ -1,15 +1,27 @@
-From: "shikanime" <shikanime@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hatch check phase fail at build time
-Date: Tue, 24 Jan 2023 20:35:00 +0000
-Message-ID: <209358.closed.1674592500@nixpkgs.nixlore.dev>
-In-Reply-To: <209358@nixpkgs.nixlore.dev>
-References: <209358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 12 to 13
+Date: Tue, 24 Jan 2023 20:49:20 +0000
+Message-ID: <209304.rc1085905937@nixpkgs.nixlore.dev>
+In-Reply-To: <209304@nixpkgs.nixlore.dev>
+References: <209304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209358
-X-GitHub-Login: shikanime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209304#discussion_r1085905937
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/kubo-migrator/src.nix b/pkgs/applications/networking/kubo-migrator/src.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +      hash = "sha256-YkFtFsYueCd24WsRINq7Q5wvFjoIVAqlN9yy9y6kNrw=";
+> +    })
+> +    (fetchpatch {
+> +      name = "fix-fs-repo-11-to-12.patch";
+> +      url = "https://github.com/ipfs/fs-repo-migrations/pull/163/commits/408f58ffdf9869bcb51cd4d8d99d5aefd65df593.patch";
+> +      hash = "sha256-IkRkwNVDLSU8wWmtFuxM5H0g6Jkkso/i8k5XmjMrLA8=";
+> +    })
+> +  ];
+
+i suggest to commit this as one patchfile to nixpkgs
