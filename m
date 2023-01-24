@@ -1,76 +1,120 @@
 From: "Norbert Melzer" <timmelzer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.drawilleplot: init at 0.1.0
-Date: Tue, 24 Jan 2023 10:21:02 +0000
-Message-ID: <212407.patch.ac3d289481a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hledger-utils: init at 1.12.1
+Date: Tue, 24 Jan 2023 10:21:03 +0000
+Message-ID: <212407.patch.ac47db290b06@nixpkgs.nixlore.dev>
 In-Reply-To: <212407@nixpkgs.nixlore.dev>
 References: <212407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212407/commits/ac3d289481a3d4519cfce58a3a56d630416dbbcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212407/commits/ac47db290b0600c64649d19dea8aa0ca5b3bd2e7
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/drawilleplot/default.nix   | 37 +++++++++++++++++++
+ .../python-modules/hledger-utils/default.nix  | 68 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/drawilleplot/default.nix
+ 3 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hledger-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/drawilleplot/default.nix b/pkgs/development/python-modules/drawilleplot/default.nix
+diff --git a/pkgs/development/python-modules/hledger-utils/default.nix b/pkgs/development/python-modules/hledger-utils/default.nix
 new file mode 100644
-index 000000000000..1ed452c1d109
+index 000000000000..58fe5f3e8714
 --- /dev/null
-+++ b/pkgs/development/python-modules/drawilleplot/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/hledger-utils/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, drawille
++, fetchFromGitLab
++, setuptools
++, setuptools-scm
++, unittestCheckHook
++, hledger
++, perl
++, rich
++, pandas
++, scipy
++, psutil
 +, matplotlib
++, drawilleplot
++, asteval
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "drawilleplot";
-+  version = "0.1.0";
++  pname = "hledger-utils";
++  version = "1.12.1";
 +
-+  format = "setuptools";
++  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ZEDroo7KkI2VxdESb2QDX+dPY4UahuuK9L0EddrxJjQ=";
++  src = fetchFromGitLab {
++    owner = "nobodyinperson";
++    repo = "hledger-utils";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-uAFqBNRET3RaWDTyV53onrBs1fjPR4b5rAvg5lweUN0=";
 +  };
 +
-+  doCheck = false; # does not have any tests at all
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  propagatedBuildInputs = [
-+    drawille
++    rich
++    pandas
++    scipy
++    psutil
 +    matplotlib
++    drawilleplot
++    asteval
 +  ];
 +
-+  pythonImportsCheck = [
-+    "drawilleplot"
++  checkInputs = [
++    unittestCheckHook
 +  ];
++
++  nativeCheckInputs = [
++    hledger
++    perl
++  ];
++
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
 +
 +  meta = with lib; {
-+    description = "matplotlib backend for graph output in unicode terminals using drawille";
-+    homepage = "https://github.com/gooofy/drawilleplot";
-+    license = licenses.asl20;
++    description = "Utilities extending hledger";
++    homepage = "https://gitlab.com/nobodyinperson/hledger-utils";
++    license = with licenses; [cc0 cc-by-40 gpl3];
 +    maintainers = with maintainers; [ nobbz ];
 +    platforms = platforms.all;
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf00bf10fc8b..d58b4e4c5687 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29831,6 +29831,7 @@ with pkgs;
+   hledger-interest = haskell.lib.compose.justStaticExecutables haskellPackages.hledger-interest;
+   hledger-ui = haskell.lib.compose.justStaticExecutables haskellPackages.hledger-ui;
+   hledger-web = haskell.lib.compose.justStaticExecutables haskellPackages.hledger-web;
++  hledger-utils = with python3.pkgs; toPythonApplication hledger-utils;
+ 
+   homebank = callPackage ../applications/office/homebank {
+     gtk = gtk3;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfcd4127b3fb..ed5abdbd50c8 100644
+index ed5abdbd50c8..81a7953e44f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2816,6 +2816,8 @@ self: super: with self; {
+@@ -4319,6 +4319,8 @@ self: super: with self; {
  
-   drawille = callPackage ../development/python-modules/drawille { };
+   hkdf = callPackage ../development/python-modules/hkdf { };
  
-+  drawilleplot = callPackage ../development/python-modules/drawilleplot { };
++  hledger-utils = callPackage ../development/python-modules/hledger-utils { };
 +
-   dremel3dpy = callPackage ../development/python-modules/dremel3dpy { };
+   hlk-sw16 = callPackage ../development/python-modules/hlk-sw16 { };
  
-   drf-jwt = callPackage ../development/python-modules/drf-jwt { };
+   hmmlearn = callPackage ../development/python-modules/hmmlearn { };
