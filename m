@@ -1,53 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.python-stdnum: remove coverage
-Date: Tue, 24 Jan 2023 19:50:19 +0000
-Message-ID: <212479.patch.3c86e6f24918@nixpkgs.nixlore.dev>
-In-Reply-To: <212479@nixpkgs.nixlore.dev>
-References: <212479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwl: 0.3.1 -> 0.4
+Date: Tue, 24 Jan 2023 19:50:39 +0000
+Message-ID: <212462.rc1085846594@nixpkgs.nixlore.dev>
+In-Reply-To: <212462.patch.04eb4cabdbbf@nixpkgs.nixlore.dev>
+References: <212462@nixpkgs.nixlore.dev> <212462.patch.04eb4cabdbbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212479/commits/3c86e6f249181d80c53fa5ca1db974523ffcfb77
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212462#discussion_r1085846594
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add optional-dependencies
----
- .../python-modules/python-stdnum/default.nix         | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
+> @@ -39,18 +39,18 @@ stdenv.mkDerivation rec {
+> [...]
+> -    xwayland
+> +    xorg.xcbutilwm
+>    ];
+>  
+>    # Allow users to set their own list of patches
+>    patches = totalPatches;
+>  
+> -  # Last line of config.mk enables XWayland
 
-diff --git a/pkgs/development/python-modules/python-stdnum/default.nix b/pkgs/development/python-modules/python-stdnum/default.nix
-index 1ed3ffd6649b..19142bc13fb8 100644
---- a/pkgs/development/python-modules/python-stdnum/default.nix
-+++ b/pkgs/development/python-modules/python-stdnum/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , pytestCheckHook
- , pythonOlder
-+, zeep
- }:
- 
- buildPythonPackage rec {
-@@ -17,10 +18,21 @@ buildPythonPackage rec {
-     hash = "sha256-vMdj2cSa4j2l0remhtX9He7J2QUTQRYKENGscjomvsA=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace " --cov=stdnum --cov-report=term-missing:skip-covered --cov-report=html" ""
-+  '';
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
- 
-+  passthru.optional-dependencies = {
-+    SOAP = [
-+      zeep
-+    ];
-+  };
-+
-   pythonImportsCheck = [
-     "stdnum"
-   ];
+This won't be fun if the file gets bigger and now `13-14` is in the middle. Can we:
+```
+cat <<EOF >config.mk
+XWAYLAND = -DXWAYLAND
+XLIBS = xcb xcb-icccm
+EOF
+```
+Or something?
