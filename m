@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sentry-sdk: 1.12.1 -> 1.14.0
-Date: Tue, 24 Jan 2023 08:43:34 +0000
-Message-ID: <212389.patch.2f91288a69bf@nixpkgs.nixlore.dev>
-In-Reply-To: <212389@nixpkgs.nixlore.dev>
-References: <212389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] linuxPackages.rtl8189es: 2022-08-30 -> 2022-10-30
+Date: Tue, 24 Jan 2023 08:43:57 +0000
+Message-ID: <212390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212389/commits/2f91288a69bf896a628d5b0ff687ade7b7e73bd3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212390
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/getsentry/sentry-python/compare/refs/tags/1.12.1...1.14.0
+Bot-based backport to `release-22.11`, triggered by a label in #206268.
 
-Changelog: https://github.com/getsentry/sentry-python/blob/1.14.0/CHANGELOG.md
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 07cfdca5c2c5..e01c1828fe60 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.12.1";
-+  version = "1.14.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "getsentry";
-     repo = "sentry-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ugCbjhOZTJ1+DeTKDTQJMIO6wjkqVL5tvPGoRrZKwGI=";
-+    hash = "sha256-2STQKIAoaGLreGGkqOSrNrByu7j+7oxZihwp9COhuGM=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/212390
+base-commit: d7c1b2e0a106b92f013a951a8d6556cd65608359
