@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] suitesparse-graphblas: 7.2.0 -> 7.4.3
-Date: Mon, 23 Jan 2023 14:16:37 +0000
-Message-ID: <196207.c1400422510@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 08:01:21 +0000
+Message-ID: <196207.c1401517557@nixpkgs.nixlore.dev>
 In-Reply-To: <196207@nixpkgs.nixlore.dev>
 References: <196207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196207#issuecomment-1400422510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196207#issuecomment-1401517557
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for suitesparse-graphblas is: http://faculty.cse.tamu.edu/davis/Gr
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/DrTimothyAldenDavis/GraphBLAS/releases/tag/v7.4.2)
+- [Release on GitHub](https://github.com/DrTimothyAldenDavis/GraphBLAS/releases/tag/v7.4.3)
 
-- [Compare changes on GitHub](https://github.com/DrTimothyAldenDavis/GraphBLAS/compare/v7.2.0...v7.4.2)
+- [Compare changes on GitHub](https://github.com/DrTimothyAldenDavis/GraphBLAS/compare/v7.2.0...v7.4.3)
 
 ###### Impact
 
@@ -34,7 +34,7 @@ meta.homepage for suitesparse-graphblas is: http://faculty.cse.tamu.edu/davis/Gr
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7.4.2 in filename of file in /nix/store/3q740038m17cigpfkblw5f1hqn4iimi3-suitesparse-graphblas-7.4.2
+- found 7.4.3 in filename of file in /nix/store/lpbay2b4ynxq4ghdl364rflp8ba7ci6d-suitesparse-graphblas-7.4.3
 
 ---
 
@@ -52,7 +52,7 @@ suitesparse-graphblas
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/3q740038m17cigpfkblw5f1hqn4iimi3-suitesparse-graphblas-7.4.2 \
+nix-store -r /nix/store/lpbay2b4ynxq4ghdl364rflp8ba7ci6d-suitesparse-graphblas-7.4.3 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -64,12 +64,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A suitesparse-graphblas https://github.com/r-ryantm/nixpkgs/archive/6095fdbda200fa383926f5b0ca8814f58340e6a5.tar.gz
+nix-build -A suitesparse-graphblas https://github.com/r-ryantm/nixpkgs/archive/b2b74c29b62ba2c4d75f1992c1c904f36a2acf8b.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/3q740038m17cigpfkblw5f1hqn4iimi3-suitesparse-graphblas-7.4.2
-ls -la /nix/store/3q740038m17cigpfkblw5f1hqn4iimi3-suitesparse-graphblas-7.4.2/bin
+ls -la /nix/store/lpbay2b4ynxq4ghdl364rflp8ba7ci6d-suitesparse-graphblas-7.4.3
+ls -la /nix/store/lpbay2b4ynxq4ghdl364rflp8ba7ci6d-suitesparse-graphblas-7.4.3/bin
 ```
 ---
 
