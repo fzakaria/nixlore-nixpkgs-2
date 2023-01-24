@@ -1,17 +1,15 @@
-From: "strager" <strager@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
-Date: Tue, 24 Jan 2023 08:35:49 +0000
-Message-ID: <210324.c1401552638@nixpkgs.nixlore.dev>
-In-Reply-To: <210324@nixpkgs.nixlore.dev>
-References: <210324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildBazelPackage: make bazel explicit
+Date: Tue, 24 Jan 2023 08:36:15 +0000
+Message-ID: <210269.c1401553056@nixpkgs.nixlore.dev>
+In-Reply-To: <210269@nixpkgs.nixlore.dev>
+References: <210269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1401552638
-X-GitHub-Login: strager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1401553056
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are many blockers to solve here.
-
-What blockers are you referring to?
+@ofborg build verible  bazel-watcher envoy
