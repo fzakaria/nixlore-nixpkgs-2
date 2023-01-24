@@ -1,31 +1,32 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 12:01:55 +0000
-Message-ID: <212328.rc1085203148@nixpkgs.nixlore.dev>
-In-Reply-To: <212328.rc1085174699@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev> <212328.rc1085174699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] attrsets: clarify that mapAttrs maps over *leaf* attrs
+Date: Tue, 24 Jan 2023 12:06:54 +0000
+Message-ID: <212189.rc1085210852@nixpkgs.nixlore.dev>
+In-Reply-To: <212189.patch.a4e3e1625821@nixpkgs.nixlore.dev>
+References: <212189@nixpkgs.nixlore.dev> <212189.patch.a4e3e1625821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085203148
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212189#discussion_r1085210852
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flutter-engine/deps.nix b/pkgs/development/libraries/flutter-engine/deps.nix
-> @@ -0,0 +1,735 @@
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -480,8 +480,10 @@ rec {
 > [...]
-> +    url = "https://${owner}.googlesource.com/${repo}.git";
-> +    inherit rev sha256 fetchSubmodules;
-> +  };
-> +
-> +  toolchainArch = if hostPlatform.isx86_64 then "amd64" else if hostPlatform.isAarch64 then "aarch64" else throws "Unsupported platform";
-> +  ## Note: this must match Flutter Engine's DEPS file
-> +in {
-> +  "src/buildtools/linux-x64/clang" = fetchcipd {
+>  
+>    /* Like `mapAttrs`, except that it recursively applies itself to
+> -     attribute sets.  Also, the first argument of the argument
+> -     function is a *list* of the names of the containing attributes.
+> +     the *leaf* attributes of a potentially-nested attribute set:
+> +     the second argument of the function will never be an attrset.
+> +     Also, the first argument of the argument function is a *list*
+> +     of the names of the containing attributes.
 
-flutter's clang_15 throws
+```suggestion
+     of the attribute names that form the path to the leaf attribute.
 
-> clang-15: error: unable to execute command: posix_spawn failed: No such file or directory
-
-https://github.com/milahu/nixpkgs/tree/flutter-engine/init
+     For a function that gives you control over what counts as a leaf,
+     see `mapAttrsRecursiveCond`.
+```
