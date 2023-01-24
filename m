@@ -1,54 +1,35 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "surfaceflinger" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jazz2: init at 1.8.0
-Date: Tue, 24 Jan 2023 13:17:40 +0000
-Message-ID: <212426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add surfaceflinger
+Date: Tue, 24 Jan 2023 13:17:41 +0000
+Message-ID: <212426.patch.ecde48723a5d@nixpkgs.nixlore.dev>
+In-Reply-To: <212426@nixpkgs.nixlore.dev>
+References: <212426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212426/commits/ecde48723a5d91a0f98ea4816f115345edf94441
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added a derivation for [Jazz² Resurrection](https://github.com/deathkiller/jazz2-native).
-
-I've set few cmake flags so it won't download prebuilt dependencies, cmake also couldn't find 2 libraries so I fixed it up there too.
-
-If you want to play, you will need original assets, preferably from [GOG](https://www.gog.com/en/game/jazz_jackrabbit_2_collection). GOG's installer sadly has to be ran with wine.
-
-In `~/.local/share/Jazz² Resurrection` you should have this structure of all assets:
-```
-.
-└── Source
-    ├── HTML
-    ├── JCSHelp
-    ├── Tiles
-    └── UserLevels
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212426
-base-commit: dd3eded9880ec00d930b7f03a0f532416e2752c0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2b7272fe496f..269ccc47996f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14716,6 +14716,12 @@
+     githubId = 187109;
+     name = "Bjarki Ágúst Guðmundsson";
+   };
++  surfaceflinger = {
++    email = "nat@nekopon.pl";
++    github = "surfaceflinger";
++    githubId = 44725111;
++    name = "nat";
++  };
+   suryasr007 = {
+     email = "94suryateja@gmail.com";
+     github = "suryasr007";
