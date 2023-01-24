@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.54 -> 2.4.55
-Date: Tue, 24 Jan 2023 23:38:37 +0000
-Message-ID: <212500.merged.1674603517@nixpkgs.nixlore.dev>
-In-Reply-To: <212500@nixpkgs.nixlore.dev>
-References: <212500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] apacheHttpd: 2.4.54 -> 2.4.55
+Date: Tue, 24 Jan 2023 23:39:15 +0000
+Message-ID: <212507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212500
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212507
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72c6f0ff5dfb6504d101c0384de1758be9469e61.
+Bot-based backport to `release-22.11`, triggered by a label in #212500.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212507
+base-commit: 27e8a1d48d619864dbd2478694cd9dda95765d57
