@@ -1,22 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ecwolf: replace `fetchurl` with `fetchFromBitbucket` & 1.3.3 -> 1.4.0
-Date: Tue, 24 Jan 2023 14:52:13 +0000
-Message-ID: <211602.rc1085436433@nixpkgs.nixlore.dev>
-In-Reply-To: <211602.patch.d0d65badfcb9@nixpkgs.nixlore.dev>
-References: <211602@nixpkgs.nixlore.dev> <211602.patch.d0d65badfcb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dqlite: 1.9.0 -> 1.13.0
+Date: Tue, 24 Jan 2023 15:58:05 +0000
+Message-ID: <211803.c1402185423@nixpkgs.nixlore.dev>
+In-Reply-To: <211803@nixpkgs.nixlore.dev>
+References: <211803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211602#discussion_r1085436433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211803#issuecomment-1402185423
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
-> @@ -45,6 +61,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    meta = with lib; {
-> +    broken = stdenv.isDarwin;
+And now that raft-canonical has been merged.
 
-broken usually goes last in meta. That it was first was a mistake from a treewide change. Also a short comment why is usually very helpful for people on that platform.
+Result of `nixpkgs-review pr 211803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- dqlite
+- lxd
+
+----
+
+Result of `nixpkgs-review pr 211803` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- dqlite
+- lxd
