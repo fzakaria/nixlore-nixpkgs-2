@@ -1,30 +1,44 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {documentation-highlighter,zsh-clipboard}: Remove dependency on Nix files
-Date: Tue, 24 Jan 2023 00:31:31 +0000
-Message-ID: <212336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] documentation-highlighter: Only depend on needed files
+Date: Tue, 24 Jan 2023 00:31:32 +0000
+Message-ID: <212336.patch.f6e5ea8a2c08@nixpkgs.nixlore.dev>
+In-Reply-To: <212336@nixpkgs.nixlore.dev>
+References: <212336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212336/commits/f6e5ea8a2c0872acd83b98dd37e32f28006407b7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-`pkgs.documentation-highlighter` and `pkgs.zsh-clipboard` currently depend on the Nix files that define them, meaning that they have to be rebuilt whenever those files change. This PR fixes that.
+Makes the build independency of the default.nix and update.sh file by
+explicitly specifying the files that are needed in the result
 
-Note that the NixOS and nixpkgs manuals depend on `documentation-highlighter` (ping @grahamc), I verified that they still build.
-
-This was noticed while working on https://github.com/NixOS/nixpkgs/pull/211832.
-
-###### Things done
-
-On x86_64-linux:
-- [x] `nix-build -A documentation-highlighter`
-- [x] `nix-build -A zsh-clipboard`
-- [x] `nix-build nixos/release.nix -A manualHTML.x86_64-linux`
-- [x] `nix-build doc`
-
+This allows changing those files without causing a rebuild
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212336
-base-commit: 51d4fcf02e0ce03a039296d43150dee465faa87c
+ pkgs/misc/documentation-highlighter/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/documentation-highlighter/default.nix b/pkgs/misc/documentation-highlighter/default.nix
+index 2a34e36742d5..22ea3a5f86e3 100644
+--- a/pkgs/misc/documentation-highlighter/default.nix
++++ b/pkgs/misc/documentation-highlighter/default.nix
+@@ -7,6 +7,16 @@ runCommand "documentation-highlighter" {
+     platforms = lib.platforms.all;
+     maintainers = [ lib.maintainers.grahamc ];
+   };
++  src = lib.sources.cleanSourceWith {
++    src = ./.;
++    filter = path: type: lib.elem path (map toString [
++      ./highlight.pack.js
++      ./LICENSE
++      ./loader.js
++      ./mono-blue.css
++      ./README.md
++    ]);
++  };
+ } ''
+-  cp -r ${./.} $out
++  cp -r "$src" "$out"
+ ''
