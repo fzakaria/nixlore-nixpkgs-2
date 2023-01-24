@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipython: Add to top-level
-Date: Tue, 24 Jan 2023 11:56:02 +0000
-Message-ID: <212414.c1401817545@nixpkgs.nixlore.dev>
-In-Reply-To: <212414@nixpkgs.nixlore.dev>
-References: <212414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.13.7 -> 1.13.8
+Date: Tue, 24 Jan 2023 11:59:09 +0000
+Message-ID: <212412.r1267365354@nixpkgs.nixlore.dev>
+In-Reply-To: <212412@nixpkgs.nixlore.dev>
+References: <212412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212414#issuecomment-1401817545
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212412#pullrequestreview-1267365354
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the motivation to add this to the top-level?
+Approved.
 
-An increasing amount of packages are being added to the top-level I've been noticing. This is really problematic, as it significantly increases the risk of mixing Python versions. A very good reason is IMO needed to add this to the top-level.
+Thanks for the PR! Changes look good to me and the executable works.
+
+Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>
