@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken links in Nixpkgs unstable Manual
-Date: Tue, 24 Jan 2023 16:09:30 +0000
-Message-ID: <208875.closed.1674576570@nixpkgs.nixlore.dev>
-In-Reply-To: <208875@nixpkgs.nixlore.dev>
-References: <208875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.path.append: init
+Date: Tue, 24 Jan 2023 17:34:30 +0000
+Message-ID: <208887.c1402330555@nixpkgs.nixlore.dev>
+In-Reply-To: <208887@nixpkgs.nixlore.dev>
+References: <208887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208875
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208887#issuecomment-1402330555
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@roberth Does it also look good to you? If so I'd appreciate a mergin :)
