@@ -1,15 +1,15 @@
 From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildBazelPackage: make bazel explicit
-Date: Tue, 24 Jan 2023 08:33:24 +0000
-Message-ID: <210269.c1401550430@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 08:33:44 +0000
+Message-ID: <210269.c1401550757@nixpkgs.nixlore.dev>
 In-Reply-To: <210269@nixpkgs.nixlore.dev>
 References: <210269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1401550430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1401550757
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.jaxlib
+@ofborg build verible, bazel-watcher, envoy
