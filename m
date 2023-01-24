@@ -1,34 +1,17 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `panamax` 1.0.3 -> 1.0.6
-Date: Tue, 24 Jan 2023 09:58:51 +0000
-Message-ID: <212404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-linter: 0.5.1 -> 0.6.0
+Date: Tue, 24 Jan 2023 10:06:15 +0000
+Message-ID: <212280.r1267181271@nixpkgs.nixlore.dev>
+In-Reply-To: <212280@nixpkgs.nixlore.dev>
+References: <212280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212404
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212280#pullrequestreview-1267181271
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Approved.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: panamax
-
-current version: 1.0.3
-desired version: 1.0.6
-
-###### Notify maintainers
-
-maintainers: @figsoda
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/212404
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>
