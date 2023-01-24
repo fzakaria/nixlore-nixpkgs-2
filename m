@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.fakeredis: 2.4.0 -> 2.5.0
-Date: Tue, 24 Jan 2023 07:40:41 +0000
-Message-ID: <212377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.fakeredis: 2.4.0 -> 2.5.0
+Date: Tue, 24 Jan 2023 07:40:42 +0000
+Message-ID: <212377.patch.d1375763018d@nixpkgs.nixlore.dev>
+In-Reply-To: <212377@nixpkgs.nixlore.dev>
+References: <212377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212377/commits/d1375763018d381f002f6cd8e58794441b5258ba
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/dsoftwareinc/fakeredis-py/compare/refs/tags/v2.4.0...v2.5.0
 
 Changelog: https://github.com/cunla/fakeredis-py/releases/tag/v2.5.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212377
-base-commit: a92a2eb54a715f9b3a40eae64e7a2100b8a59a36
+ pkgs/development/python-modules/fakeredis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+index 0352a4e7d174..e2c64333df02 100644
+--- a/pkgs/development/python-modules/fakeredis/default.nix
++++ b/pkgs/development/python-modules/fakeredis/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fakeredis";
+-  version = "2.4.0";
++  version = "2.5.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "dsoftwareinc";
+     repo = "fakeredis-py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-LKUDwx3EEcOQFhUjTe5xm3AQRuwTGsYY27Vmg2R9ofc=";
++    hash = "sha256-yb6Tuko7swrrFRQmtXAhm1kl16O813epOOCzOMEg58E=";
+   };
+ 
+   nativeBuildInputs = [
