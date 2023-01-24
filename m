@@ -1,60 +1,46 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teleport: 11.1.4 -> 11.2.3
-Date: Tue, 24 Jan 2023 18:38:54 +0000
-Message-ID: <212472.patch.0185d7088e98@nixpkgs.nixlore.dev>
-In-Reply-To: <212472@nixpkgs.nixlore.dev>
-References: <212472@nixpkgs.nixlore.dev>
+Subject: vvave: icons missing
+Date: Tue, 24 Jan 2023 18:41:12 +0000
+Message-ID: <212473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212472/commits/0185d7088e98dbf5c73c55544654d97d2f9c4cef
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212473
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/teleport/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Describe the bug
+In vvave every icons other than the minimize, maximize and close icons are missing/invisible.
 
-diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
-index cf1ef65b61a8..9025c9151bb7 100644
---- a/pkgs/servers/teleport/default.nix
-+++ b/pkgs/servers/teleport/default.nix
-@@ -23,13 +23,13 @@ let
-     owner = "gravitational";
-     repo = "teleport";
-     rev = "v${version}";
--    hash = "sha256-8S+r5pd8icOljGkxqLsZKmh4+nIwPQErs7RK88q0vOQ=";
-+    hash = "sha256-dr+tmWVO7yXRLTvJZoFZzayRWETa8wC/aZ7S/vh8qyk=";
-   };
--  version = "11.1.4";
-+  version = "11.2.3";
- 
-   rdpClient = rustPlatform.buildRustPackage rec {
-     pname = "teleport-rdpclient";
--    cargoHash = "sha256-XuJTdpb2eIeXnVtuSOlHjZQ8PpwxK4/4siK2S2h6xIw=";
-+    cargoHash = "sha256-8NTzX9HeGg9U3bmiZHXHTcKnbJk55YfY2bkjilEyg0g=";
-     inherit version src;
- 
-     buildAndTestSubdir = "lib/srv/desktop/rdp/rdpclient";
-@@ -53,16 +53,16 @@ let
-   webassets = fetchFromGitHub {
-     owner = "gravitational";
-     repo = "webassets";
--    # Submodule rev from https://github.com/gravitational/teleport/tree/v11.1.4
--    rev = "5f2597d5987804d37e61da8ae9d1a5a2d6b43ef4";
--    hash = "sha256-meRinI4VsJuRoJznVULHL38bUIu352lf5LRPLlef1OA=";
-+    # Submodule rev from https://github.com/gravitational/teleport/tree/v11.2.3
-+    rev = "cbddcfda9d5ccba11f02ee61bd305c1f600ee6b0";
-+    hash = "sha256-XPcQaMyf6kEj5RDRKjNO5b+n1zj/TpBHcDnGhYVUbts=";
-   };
- in
- buildGoModule rec {
-   pname = "teleport";
- 
-   inherit src version;
--  vendorHash = "sha256-nlwBjeh0BlZ3vUQxvaYW0aK5Y2YK1gEar9s1IMJJEMY=";
-+  vendorHash = "sha256-rWdRVOaPPK2oXK6fXka4FtuxEkaQf4igm7xlg0wauMs=";
- 
-   subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
-   tags = [ "libfido2" "webassets_embed" ]
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install vvave
+2. Launch vvave
+
+### Expected behavior
+No icon is missing.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/81317317/214379990-631cef7a-9cb9-4c63-8828-fafe5d71dc9e.png)
+
+### Notify maintainers
+@onny 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[annaaurora@LenOwO:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.86, NixOS, 23.05 (Stoat), 23.05.20230120.5ed4819`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixos"`
+ - channels(annaaurora): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212473
