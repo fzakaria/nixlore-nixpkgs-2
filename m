@@ -1,42 +1,38 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "SharzyL" <me@sharzy.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] python311Packages.aiocache: 0.11.1 -> 0.12.0
-Date: Tue, 24 Jan 2023 15:15:23 +0000
-Message-ID: <212441.patch.c7961565fd6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] circt: 1.29.0 -> 1.30.0
+Date: Tue, 24 Jan 2023 15:15:24 +0000
+Message-ID: <212441.patch.fe33f762c16c@nixpkgs.nixlore.dev>
 In-Reply-To: <212441@nixpkgs.nixlore.dev>
 References: <212441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212441/commits/c7961565fd6d5c1d692eba9c2da3d27c7e813625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212441/commits/fe33f762c16ce47901303063c7e755421225262c
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/aio-libs/aiocache/releases/tag/v0.12.0
-
-Diff: https://github.com/aio-libs/aiocache/compare/0.11.1...v0.12.0
+Release notes: https://github.com/llvm/circt/releases/tag/firtool-1.30.0
 ---
- pkgs/development/python-modules/aiocache/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/circt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
-index 54979dbd7ba4..7ca49b495f1c 100644
---- a/pkgs/development/python-modules/aiocache/default.nix
-+++ b/pkgs/development/python-modules/aiocache/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "aiocache";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
+diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+index a8e36cbc785f..7bf6a64eeb84 100644
+--- a/pkgs/development/compilers/circt/default.nix
++++ b/pkgs/development/compilers/circt/default.nix
+@@ -13,12 +13,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "circt";
+-  version = "1.29.0";
++  version = "1.30.0";
    src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = pname;
--    rev = version;
--    sha256 = "1czs8pvhzi92qy2dch2995rb62mxpbhd80dh2ir7zpa9qcm6wxvx";
-+    rev = "v${version}";
-+    sha256 = "sha256-jNfU5jT2xLgwVeVp8jXrQ6QQuUDwMOxf+hZ7VFsMFpM=";
+     owner = "llvm";
+     repo = "circt";
+     rev = "firtool-${version}";
+-    sha256 = "sha256-HsXwh98RZuXvK/KkZ2NAGwWNLxUAQVj+WKzZXd4C4Is=";
++    sha256 = "sha256-VP1QwY/gA8wxjpzbAlEV5r2Q8sTt3K2sGdKmxr6ndB8=";
+     fetchSubmodules = true;
    };
  
-   propagatedBuildInputs = [
