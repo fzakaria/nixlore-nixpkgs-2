@@ -1,27 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Tue, 24 Jan 2023 15:14:47 +0000
-Message-ID: <209192.rc1085471215@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.rc1085357751@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.rc1085357751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add llvm packages 15
+Date: Tue, 24 Jan 2023 15:23:14 +0000
+Message-ID: <209536.rc1085484163@nixpkgs.nixlore.dev>
+In-Reply-To: <209536.patch.c0dd5bbb2fee@nixpkgs.nixlore.dev>
+References: <209536@nixpkgs.nixlore.dev> <209536.patch.c0dd5bbb2fee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1085471215
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#discussion_r1085484163
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
-> @@ -0,0 +1,231 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15036,6 +15044,15 @@ with pkgs;
 > [...]
-> +    };
-> +  };
-> +  config = mkIf cfg.enable {
+> +    buildLlvmTools = buildPackages.llvmPackages_15.tools;
+> +    targetLlvmLibraries = targetPackages.llvmPackages_15.libraries or llvmPackages_15.libraries;
+> +    # Clang 12 is required because it support __attribute__((using_if_exists))
+> +    # https://github.com/llvm/llvm-project/blob/llvmorg-14.0.6/libcxx/include/__config#L423-L424
+> +    stdenv = if stdenv.isDarwin then llvmPackages_13.stdenv else stdenv;
+> +  }));
 > +
-> +    # expose cockpit-bridge system-wide
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    # allow cockpit to find it's plugins
+>    llvmPackages_latest = llvmPackages_14;
 
-Fixed
+update to llvmPackages_15
