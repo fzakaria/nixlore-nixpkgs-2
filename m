@@ -1,62 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.37 -> 1.0.38, add figsoda as a maintainer
-Date: Tue, 24 Jan 2023 02:57:35 +0000
-Message-ID: <212353.patch.ff7f296c2ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <212353@nixpkgs.nixlore.dev>
-References: <212353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: set GOPRIVATE for git.sr.ht
+Date: Tue, 24 Jan 2023 02:59:01 +0000
+Message-ID: <212354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212353/commits/ff7f296c2ebdfa243a78d4bee5f959ee7562d999
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212354
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dtolnay/cargo-expand/compare/1.0.37...1.0.38
+> https://sourcehut.org/blog/2023-01-09-gomodulemirror/
+> SourceHut will disable git access for the Go Module Mirror on February 24th, 2023.
 
-Changelog: https://github.com/dtolnay/cargo-expand/releases/tag/1.0.38
+cc @nixos/golang
+
+Will probably merge two weeks or so before above date to make sure it lands in channels.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/rust/cargo-expand/default.nix          | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index 6112b01e79f4..5e699f9a7b06 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -1,30 +1,26 @@
- { lib
--, stdenv
- , rustPlatform
- , fetchFromGitHub
--, libiconv
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.37";
-+  version = "1.0.38";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-BdaOtbZ+F1cgoZRmoQM/5Rzx4OUHmqSnsApeNfWz+J8=";
-+    sha256 = "sha256-n7GDvniwkyCYiu7/qw0TQsVsTZfjcSpkF2Qo/uO60e4=";
-   };
- 
--  cargoHash = "sha256-2wD0QJFTW8cIv8S1JSgffBqlcPOVd151WuKlaZF+6aA=";
--
--  buildInputs = lib.optional stdenv.isDarwin libiconv;
-+  cargoHash = "sha256-oA+8bceow7Cdao9FhkXkfFyrCpgvR4NJHddevbhUFkA=";
- 
-   meta = with lib; {
--    description =
--      "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
-+    description = "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
-     homepage = "https://github.com/dtolnay/cargo-expand";
-+    changelog = "https://github.com/dtolnay/cargo-expand/releases/tag/${version}";
-     license = with licenses; [ mit asl20 ];
--    maintainers = with maintainers; [ xrelkd ];
-+    maintainers = with maintainers; [ figsoda xrelkd ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/212354
+base-commit: 836b0d2fab2f24e19f28c5c8091f334b9a311836
