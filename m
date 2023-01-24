@@ -1,86 +1,41 @@
-From: "=" <jslight90@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab: 15.8.0 -> 15.8.1
-Date: Tue, 24 Jan 2023 13:19:18 +0000
-Message-ID: <212427.patch.b08f5bc81264@nixpkgs.nixlore.dev>
-In-Reply-To: <212427@nixpkgs.nixlore.dev>
-References: <212427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bird: 2.0.11 -> 2.0.12
+Date: Tue, 24 Jan 2023 13:20:18 +0000
+Message-ID: <212428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212427/commits/b08f5bc81264ac6f9ef377d9281a2b37426e5732
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212428
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2023/01/31/security-release-gitlab-15-8-1-released/
+https://gitlab.nic.cz/labs/bird/-/blob/v2.0.12/NEWS
 
-Resolves CVE-2022-3411
-Resolves CVE-2022-4138
-Resolves CVE-2022-3759
-Resolves CVE-2023-0518
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../version-management/gitlab/gitaly/default.nix     |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix              |  2 +-
- 3 files changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index c4d5aeaeb4a8..06eb8d78f06e 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,14 +1,14 @@
- {
--  "version": "15.8.0",
--  "repo_hash": "sha256-/3HEgKHSXieRDD3INcRSB64gzs40Ze8mvJv4+BqxGCU=",
-+  "version": "15.8.1",
-+  "repo_hash": "sha256-AdgebB7IY18u/J1F67oNnwVYmmeYJPNCI/yll2eZEiQ=",
-   "yarn_hash": "1famdjvsbhvnkg5sp2vnc3jzaixww41833pb0427s3qpig0fc7az",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v15.8.0-ee",
-+  "rev": "v15.8.1-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "15.8.0",
--    "GITLAB_PAGES_VERSION": "15.8.0",
-+    "GITALY_SERVER_VERSION": "15.8.1",
-+    "GITLAB_PAGES_VERSION": "15.8.1",
-     "GITLAB_SHELL_VERSION": "14.15.0",
--    "GITLAB_WORKHORSE_VERSION": "15.8.0"
-+    "GITLAB_WORKHORSE_VERSION": "15.8.1"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index cadf5917faf0..28452edbfe46 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -11,7 +11,7 @@ let
-     gemdir = ./.;
-   };
- 
--  version = "15.8.0";
-+  version = "15.8.1";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -22,7 +22,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      sha256 = "sha256-bDCjOhvR/dYd25hMNRbeIsBdWX4dF71FO6jqYuSsBVM=";
-+      sha256 = "sha256-TolduUm8OhpubHXMCyy0vQhj65lauh5eST5UDvdWNVE=";
-     };
- 
-     vendorSha256 = "sha256-8P5X/bqeI1hY45IGsvEWOg3GuetEQF/XtZzUMdX22pA=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 8abf574709de..7a808ee2ff64 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "15.8.0";
-+  version = "15.8.1";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+GitHub: https://github.com/NixOS/nixpkgs/pull/212428
+base-commit: 5e46415165e1e0531a4b44b8ab3a3cd17ce9918f
