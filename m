@@ -1,76 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mkdocstrings: 0.19.1 -> 0.20.0
-Date: Tue, 24 Jan 2023 08:33:14 +0000
-Message-ID: <212386.patch.7a6117b8b14b@nixpkgs.nixlore.dev>
-In-Reply-To: <212386@nixpkgs.nixlore.dev>
-References: <212386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.cometblue-lite: 0.5.3 -> 0.7.0
+Date: Tue, 24 Jan 2023 08:37:04 +0000
+Message-ID: <212387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212386/commits/7a6117b8b14b29f05d4b8d2db6d33b42677dfd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212387
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mkdocstrings/mkdocstrings/blob/0.20.0/CHANGELOG.md
----
- .../python-modules/mkdocstrings/default.nix   | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/mkdocstrings/default.nix b/pkgs/development/python-modules/mkdocstrings/default.nix
-index 8eca00e712f0..4d367c809d44 100644
---- a/pkgs/development/python-modules/mkdocstrings/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings";
--  version = "0.19.1";
-+  version = "0.20.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,10 +22,16 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "mkdocstrings";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-VCWUV+3vXmKbAXImAqY/K4vsA64gHBg83VkxbJua/ao=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-eFHcwbYEIwVWvDJWlmeUvEdqp3NYAF8SgdHJGw6bEMc=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'dynamic = ["version"]' 'version = "${version}"' \
-+      --replace 'license = "ISC"' 'license = {text = "ISC"}'
-+  '';
-+
-   nativeBuildInputs = [
-     pdm-pep517
-   ];
-@@ -43,12 +49,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'dynamic = ["version"]' 'version = "${version}"' \
--      --replace 'license = "ISC"' 'license = {text = "ISC"}'
--  '';
--
-   pythonImportsCheck = [
-     "mkdocstrings"
-   ];
-@@ -58,6 +58,11 @@ buildPythonPackage rec {
-     "tests/test_extension.py"
-   ];
- 
-+  disabledTests = [
-+    # Not all requirements are available
-+    "test_disabling_plugin"
-+  ];
-+
-   meta = with lib; {
-     description = "Automatic documentation from sources for MkDocs";
-     homepage = "https://github.com/mkdocstrings/mkdocstrings";
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212387
+base-commit: f203bcdff14aca0aaeeedaf9b4438b3f3bcada2e
