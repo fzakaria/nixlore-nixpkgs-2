@@ -1,15 +1,28 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime-music: remove python-Levenshtein
-Date: Tue, 24 Jan 2023 13:43:03 +0000
-Message-ID: <212425.c1401970892@nixpkgs.nixlore.dev>
-In-Reply-To: <212425@nixpkgs.nixlore.dev>
-References: <212425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.4.0 -> 2.5.0
+Date: Tue, 24 Jan 2023 13:43:37 +0000
+Message-ID: <212377.c1401972007@nixpkgs.nixlore.dev>
+In-Reply-To: <212377@nixpkgs.nixlore.dev>
+References: <212377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212425#issuecomment-1401970892
-X-GitHub-Login: jshholland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212377#issuecomment-1401972007
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a typo in the commit message though (`ublime-music`)
+Result of `nixpkgs-review pr 212377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.celery-redbeat
+- python311Packages.fastapi-mail
+
+  5 packages built:
+
+- baserow
+- python310Packages.celery-redbeat
+- python310Packages.fakeredis
+- python310Packages.fastapi-mail
+- python311Packages.fakeredis
