@@ -1,15 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgconf-unwrapped: 1.9.3 -> 1.9.4
-Date: Tue, 24 Jan 2023 23:58:48 +0000
-Message-ID: <212487.merged.1674604728@nixpkgs.nixlore.dev>
-In-Reply-To: <212487@nixpkgs.nixlore.dev>
-References: <212487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pkgconf-unwrapped: 1.9.3 -> 1.9.4
+Date: Tue, 24 Jan 2023 23:59:26 +0000
+Message-ID: <212509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212487
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212509
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 000178d44d0cf57116452b16a5a4a8aec8515bdf.
+Bot-based backport to `release-22.11`, triggered by a label in #212487.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212509
+base-commit: 27e8a1d48d619864dbd2478694cd9dda95765d57
