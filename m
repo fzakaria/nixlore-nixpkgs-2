@@ -1,27 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trilium-desktop: add darwin support
-Date: Tue, 24 Jan 2023 12:41:31 +0000
-Message-ID: <210772.rc1085264750@nixpkgs.nixlore.dev>
-In-Reply-To: <210772.patch.96726e8fb961@nixpkgs.nixlore.dev>
-References: <210772@nixpkgs.nixlore.dev> <210772.patch.96726e8fb961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raft-canonical: 0.11.2 -> 0.16.0
+Date: Tue, 24 Jan 2023 13:25:07 +0000
+Message-ID: <210798.c1401945987@nixpkgs.nixlore.dev>
+In-Reply-To: <210798@nixpkgs.nixlore.dev>
+References: <210798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210772#discussion_r1085264750
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210798#issuecomment-1401945987
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16420,4 +16420,10 @@
-> [...]
->      githubId = 60792;
->    };
-> +  eliandoran = {
-> +    email = "contact@eliandoran.me";
-> +    name = "Elian Doran";
-> +    github = "eliandoran";
-> +    githubId = 21236836;
-> +  };
+Ok, let's try this again:
 
-I think the entries here should be alphabetically sorted.
+Result of `nixpkgs-review pr 210798` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- dqlite
+- lxd
+- raft-canonical
+
+---
+
+Result of `nixpkgs-review pr 210798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- dqlite
+- lxd
+- raft-canonical
