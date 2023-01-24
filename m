@@ -1,40 +1,58 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nimPackages.base45: init at 20230124
-Date: Tue, 24 Jan 2023 23:20:16 +0000
-Message-ID: <212504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nimPackages.base45: init at 20230124
+Date: Tue, 24 Jan 2023 23:20:17 +0000
+Message-ID: <212504.patch.862f9d7f54e7@nixpkgs.nixlore.dev>
+In-Reply-To: <212504@nixpkgs.nixlore.dev>
+References: <212504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212504/commits/862f9d7f54e72d7e6d46c5bfd172b81ca8d801bf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A utility for encoding and decoding to [base45](https://datatracker.ietf.org/doc/draft-faltstrom-base45/). Sometimes necessary for dealing with QR codes.
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212504
-base-commit: ecbc5d3f407b04d847cfbea5f4ab0f92bddaf00a
+ .../nim-packages/base45/default.nix           | 19 +++++++++++++++++++
+ pkgs/top-level/nim-packages.nix               |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/nim-packages/base45/default.nix
+
+diff --git a/pkgs/development/nim-packages/base45/default.nix b/pkgs/development/nim-packages/base45/default.nix
+new file mode 100644
+index 000000000000..b63f3073e774
+--- /dev/null
++++ b/pkgs/development/nim-packages/base45/default.nix
+@@ -0,0 +1,19 @@
++{ lib, buildNimPackage, fetchFromSourcehut }:
++
++buildNimPackage rec {
++  pname = "base45";
++  version = "20230124";
++  src = fetchFromSourcehut {
++    owner = "~ehmry";
++    repo = pname;
++    rev = version;
++    hash = "sha256-9he+14yYVGt2s1IuRLPRsv23xnJzERkWRvIHr3PxFYk=";
++  };
++  doCheck = true;
++  meta = src.meta // {
++    description = "Base45 library for Nim";
++    license = lib.licenses.unlicense;
++    mainProgram = pname;
++    maintainers = with lib.maintainers; [ ehmry ];
++  };
++}
+diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+index ca52d7f52b56..e4629ccb609f 100644
+--- a/pkgs/top-level/nim-packages.nix
++++ b/pkgs/top-level/nim-packages.nix
+@@ -16,6 +16,8 @@ lib.makeScope newScope (self:
+ 
+     base32 = callPackage ../development/nim-packages/base32 { };
+ 
++    base45 = callPackage ../development/nim-packages/base45 { };
++
+     bumpy = callPackage ../development/nim-packages/bumpy { };
+ 
+     c2nim = callPackage ../development/nim-packages/c2nim { };
