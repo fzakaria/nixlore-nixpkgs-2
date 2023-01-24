@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.20.2679 -> 0.20.2688
-Date: Tue, 24 Jan 2023 00:20:00 +0000
-Message-ID: <212334.patch.f3745b1a7c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <212334@nixpkgs.nixlore.dev>
-References: <212334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmium-tool: 1.14.0 -> 1.15.0
+Date: Tue, 24 Jan 2023 00:21:24 +0000
+Message-ID: <212284.r1266629944@nixpkgs.nixlore.dev>
+In-Reply-To: <212284@nixpkgs.nixlore.dev>
+References: <212284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212334/commits/f3745b1a7c0b065a62a67852446ed6e41b98a558
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212284#pullrequestreview-1266629944
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index a2a2486bc170..a672433583c1 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule rec {
-   pname = "jackett";
--  version = "0.20.2679";
-+  version = "0.20.2688";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha512-uB1gOtalInBOFulmdHvA9ycPt0CvEefXZyGhYwUZ+bjyMaM1T6QcrPeSjuBQ10nIrRmqrXMSZB3cvthSwm+Rrw==";
-+    hash = "sha512-e2uJ4uV6e3cwvnt3hw8qAYmUOhoyfX93YEgsV1pT/lZynYS7/FRF2jgo8ZUa1WC8lr/+tBQl+17jkxuQoIT7AA==";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+:+1: change LGTM
+:+1: commit LGTM
+:heavy_check_mark: `osmium` command seems to work (tested `osmium --help` and `osmium --version`)
+
+:shipit: Ship it!
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>
