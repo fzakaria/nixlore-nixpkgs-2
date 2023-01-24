@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nektro" <nektro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add llvm packages 15
-Date: Tue, 24 Jan 2023 03:07:07 +0000
-Message-ID: <209536.c1401337517@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 03:08:31 +0000
+Message-ID: <209536.c1401338408@nixpkgs.nixlore.dev>
 In-Reply-To: <209536@nixpkgs.nixlore.dev>
 References: <209536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#issuecomment-1401337517
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#issuecomment-1401338408
+X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > since it doesn't build under aarch64-linux.
-> 
-> Really ? Can I have a build log or a way to build if I don't have arm machine.
+> I don't think so, since it doesn't build under aarch64-linux.
 
-Here is the build log on ofborg: https://logs.nix.ci/?key=nixos/nixpkgs.209536&attempt_id=a26d3c8f-3178-4417-917a-bea85254c8c9
+then why does hydra have all the checks set to green?
+
+edit: oh its the ones that are gray that didnt report a status back to github
