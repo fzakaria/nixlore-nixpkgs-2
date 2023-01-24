@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: enable sandboxing options
-Date: Mon, 23 Jan 2023 23:41:46 +0000
-Message-ID: <208780.c1401156896@nixpkgs.nixlore.dev>
-In-Reply-To: <208780@nixpkgs.nixlore.dev>
-References: <208780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudlog: init at 2.3
+Date: Tue, 24 Jan 2023 01:52:37 +0000
+Message-ID: <208712.merged.1674525157@nixpkgs.nixlore.dev>
+In-Reply-To: <208712@nixpkgs.nixlore.dev>
+References: <208712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208780#issuecomment-1401156896
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolving conflicts.
+Merged into master as 17631ae82d8fe762842d818031c69955f4b0b897.
