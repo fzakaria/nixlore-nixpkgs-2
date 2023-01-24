@@ -1,49 +1,41 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 08:57:58 +0000
-Message-ID: <212328.rc1084973711@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.sfrbox-api: 0.0.4 -> 0.0.5
+Date: Tue, 24 Jan 2023 08:58:26 +0000
+Message-ID: <212393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1084973711
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flutter-engine/package.nix b/pkgs/development/libraries/flutter-engine/package.nix
-> @@ -0,0 +1,177 @@
-> [...]
-> +        if [[ -d ${src} ]]; then
-> +          mkdir -p $out/${name}
-> +          cp -r -P --no-preserve=mode,ownership ${src}/* $out/${name}
-> +          find ${src} -type f -name '.*' | xargs -I {} cp --no-preserve=mode,ownership {} $out/${name}
-> +        else
-> +          cp -P --no-preserve=mode,ownership ${src} $out/${name}
-> +        fi
-> +      '') flutter-deps))}
+Changelog: https://github.com/hacf-fr/sfrbox-api/releases/tag/v0.0.5
 
-why so complicated?
+###### Description of changes
 
-ideally just symlink the sources (read-only)
+###### Things done
 
-```
-        mkdir -p $(dirname $out/${name})
-        ln -s -v ${src} $out/${name}
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-... but this breaks with boringssl
-
-```
-'/nix/store/cn9amfxr1j75qfhzj5d61fj6ml18yrxg-flutter-engine-src-857bd6b74c5eb56151bfafe91e7fa6a82b6fee25/src/third_party/boringssl' -> '/nix/store/m98kr2c96cc9i6ms8hfxp889ysyvrxlr-source'
-ln: failed to create symbolic link '/nix/store/cn9amfxr1j75qfhzj5d61fj6ml18yrxg-flutter-engine-src-857bd6b74c5eb56151bfafe91e7fa6a82b6fee25/src/third_party/boringssl/src': Permission denied
-```
-
-so ...
-
-```
-mkdir -p $(dirname $out/${name})
-cp -r ${src} $out/${name}
-chmod -R +w $out/${name}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212393
+base-commit: 6276b34bfed43675d8165c01be4605391af86acf
