@@ -1,19 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmate-sh: init at 1.0.2
+Subject: Re: [PATCH 0/2] github actions: skip treewide PRs
 Date: Tue, 24 Jan 2023 00:54:04 +0000
-Message-ID: <211819.c1401220026@nixpkgs.nixlore.dev>
-In-Reply-To: <211819@nixpkgs.nixlore.dev>
-References: <211819@nixpkgs.nixlore.dev>
+Message-ID: <211845.c1401220029@nixpkgs.nixlore.dev>
+In-Reply-To: <211845@nixpkgs.nixlore.dev>
+References: <211845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211819#issuecomment-1401220026
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211845#issuecomment-1401220029
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is thus no longer recommended.
-
-@NickCao Citation needed. 
-
-As _many_ have said, build-time dependency on python2 in the sandbox is fine.
+Context for this: https://github.com/NixOS/nixpkgs/pull/211832 which made all CI runs run into API rate limits
