@@ -1,31 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 11:43:04 +0000
-Message-ID: <212328.rc1085174699@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: Suspend does not work
+Date: Tue, 24 Jan 2023 11:44:39 +0000
+Message-ID: <212415.c1401804703@nixpkgs.nixlore.dev>
+In-Reply-To: <212415@nixpkgs.nixlore.dev>
+References: <212415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085174699
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212415#issuecomment-1401804703
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flutter-engine/deps.nix b/pkgs/development/libraries/flutter-engine/deps.nix
-> @@ -0,0 +1,735 @@
-> [...]
-> +    url = "https://${owner}.googlesource.com/${repo}.git";
-> +    inherit rev sha256 fetchSubmodules;
-> +  };
-> +
-> +  toolchainArch = if hostPlatform.isx86_64 then "amd64" else if hostPlatform.isAarch64 then "aarch64" else throws "Unsupported platform";
-> +  ## Note: this must match Flutter Engine's DEPS file
-> +in {
-> +  "src/buildtools/linux-x64/clang" = fetchcipd {
-
-flutter requires clang_15, which is not-yet in nixpkgs https://github.com/NixOS/nixpkgs/pull/209536
-
-clang_14 throws
-
-> error: unknown warning option '-Wno-unqualified-std-cast-call'
+Upstream kernel bug: https://bugzilla.kernel.org/show_bug.cgi?id=216944. I don't think reverting Pipewire is appropriate given the very limited impact.
