@@ -1,17 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth: 1.16.6 -> 1.16.7
-Date: Tue, 24 Jan 2023 15:36:58 +0000
-Message-ID: <211342.r1267742559@nixpkgs.nixlore.dev>
-In-Reply-To: <211342@nixpkgs.nixlore.dev>
-References: <211342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.42.0 -> 3.43.0
+Date: Tue, 24 Jan 2023 17:01:30 +0000
+Message-ID: <211532.closed.1674579690@nixpkgs.nixlore.dev>
+In-Reply-To: <211532@nixpkgs.nixlore.dev>
+References: <211532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211342#pullrequestreview-1267742559
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211532
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+Closed without merging.
