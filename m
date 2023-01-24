@@ -1,32 +1,52 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.cloudsmith-api: fix package name
-Date: Tue, 24 Jan 2023 16:55:36 +0000
-Message-ID: <212456.patch.5a80f1da5787@nixpkgs.nixlore.dev>
-In-Reply-To: <212456@nixpkgs.nixlore.dev>
-References: <212456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.Pyro4: disable on Python >= 3.11
+Date: Tue, 24 Jan 2023 16:55:44 +0000
+Message-ID: <212433.c1402271701@nixpkgs.nixlore.dev>
+In-Reply-To: <212433@nixpkgs.nixlore.dev>
+References: <212433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212456/commits/5a80f1da5787a63c4d4578a5d84548123bbfbe74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212433#issuecomment-1402271701
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: ckie <25263210+ckiee@users.noreply.github.com>
----
- pkgs/development/python-modules/cloudsmith-api/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 212433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cloudsmith-api/default.nix b/pkgs/development/python-modules/cloudsmith-api/default.nix
-index 05eb2348cc7a..285e90c22526 100644
---- a/pkgs/development/python-modules/cloudsmith-api/default.nix
-+++ b/pkgs/development/python-modules/cloudsmith-api/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "0";
-+  pname = "cloudsmith-api";
-   version = "2.0.1";
-   format = "wheel";
- 
+  3 packages failed to build:
+
+- dvc
+- dvc-with-remotes
+- python311Packages.maestral
+
+  28 packages built:
+
+- baserow
+- maestral (python310Packages.maestral)
+- maestral-gui
+- paperless-ngx
+- python310Packages.Pyro4
+- python310Packages.Pyro5
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-email
+- python310Packages.django-celery-results
+- python310Packages.django-health-check
+- python310Packages.django-raster
+- python310Packages.djmail
+- python310Packages.dvc-task
+- python310Packages.flower
+- python310Packages.kombu
+- python311Packages.Pyro5
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
