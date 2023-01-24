@@ -1,13 +1,13 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 17:24:31 +0000
-Message-ID: <212328.rc1085654001@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 17:26:36 +0000
+Message-ID: <212328.rc1085656597@nixpkgs.nixlore.dev>
+In-Reply-To: <212328.rc1085654001@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev> <212328.rc1085654001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085654001
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085656597
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,20 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    echo "Building flatc"
 > +    ninja flatc -j$NIX_BUILD_CORES
 
-the build system ignores $NIX_BUILD_CORES
-this will cause problems on build servers, usually OOM
-and random "internal compiler error: Segmentation fault"
-this can be hard to fix, but should at least be mentioned in a comment
-
-also, the `flutter-engine-${runtimeMode}` expression should have
-
-```nix
-{
-  requiredSystemFeatures = [ "big-parallel" ];
-
-  meta = with lib; {
-    # This build takes a long time; particularly on slow architectures
-    # 5 minutes on 128x3.6GHz -> maybe 4 hours on 4x2.4GHz
-    timeout = 8 * 3600;
-  };
-```
+Oh interesting, it takes only about 10 minutes on my system but I also have a Ryzen 5 3600. I'll add an argument to disable `-j$NIX_BUILD_CORES`.
