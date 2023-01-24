@@ -1,36 +1,37 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fzf: 0.36.0 -> 0.37.0
-Date: Tue, 24 Jan 2023 21:34:09 +0000
-Message-ID: <212481.c1402715942@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 21:34:19 +0000
+Message-ID: <212481.c1402716296@nixpkgs.nixlore.dev>
 In-Reply-To: <212481@nixpkgs.nixlore.dev>
 References: <212481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212481#issuecomment-1402715942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212481#issuecomment-1402716296
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212481` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 212481` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  32 packages built:
+  1 package marked as broken and skipped:
 
-- adl
-- arsenal
-- felix-fm
-- fishPlugins.forgit
-- fishPlugins.fzf-fish
 - fontpreview
+
+  1 package failed to build:
+
+- arsenal
+
+  25 packages built:
+
+- felix-fm
 - fzf
 - fzf-git-sh
 - fzf-zsh
-- kakounePlugins.fzf-kak
 - navi
 - python310Packages.pyfzf
 - python311Packages.pyfzf
 - spacevim
-- sway-launcher-desktop
 - sysz
 - tmuxPlugins.extrakto
 - tmuxPlugins.fuzzback
