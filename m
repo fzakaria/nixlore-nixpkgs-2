@@ -1,30 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.python-stdnum: add changelog to meta
-Date: Tue, 24 Jan 2023 19:50:18 +0000
-Message-ID: <212479.patch.c73fbbd79ee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.python-stdnum: remove coverage
+Date: Tue, 24 Jan 2023 19:50:19 +0000
+Message-ID: <212479.patch.3c86e6f24918@nixpkgs.nixlore.dev>
 In-Reply-To: <212479@nixpkgs.nixlore.dev>
 References: <212479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212479/commits/c73fbbd79ee5875eea13d80b1cae00f6e8db44e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212479/commits/3c86e6f249181d80c53fa5ca1db974523ffcfb77
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add optional-dependencies
 ---
- pkgs/development/python-modules/python-stdnum/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/python-stdnum/default.nix         | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/development/python-modules/python-stdnum/default.nix b/pkgs/development/python-modules/python-stdnum/default.nix
-index 14efde9224b5..1ed3ffd6649b 100644
+index 1ed3ffd6649b..19142bc13fb8 100644
 --- a/pkgs/development/python-modules/python-stdnum/default.nix
 +++ b/pkgs/development/python-modules/python-stdnum/default.nix
-@@ -28,6 +28,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to handle standardized numbers and codes";
-     homepage = "https://arthurdejong.org/python-stdnum/";
-+    changelog = "https://github.com/arthurdejong/python-stdnum/blob/${version}/ChangeLog";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ johbo ];
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , pytestCheckHook
+ , pythonOlder
++, zeep
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,10 +18,21 @@ buildPythonPackage rec {
+     hash = "sha256-vMdj2cSa4j2l0remhtX9He7J2QUTQRYKENGscjomvsA=";
    };
+ 
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace " --cov=stdnum --cov-report=term-missing:skip-covered --cov-report=html" ""
++  '';
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+ 
++  passthru.optional-dependencies = {
++    SOAP = [
++      zeep
++    ];
++  };
++
+   pythonImportsCheck = [
+     "stdnum"
+   ];
