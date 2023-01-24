@@ -1,39 +1,55 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] json-plot: use buildGoModule
-Date: Tue, 24 Jan 2023 00:43:30 +0000
-Message-ID: <212341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] json-plot: use buildGoModule
+Date: Tue, 24 Jan 2023 00:43:31 +0000
+Message-ID: <212341.patch.1d0d0a31ec7b@nixpkgs.nixlore.dev>
+In-Reply-To: <212341@nixpkgs.nixlore.dev>
+References: <212341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212341/commits/1d0d0a31ec7b96a6aad62b99694dcb9926da7854
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212341
-base-commit: 71bcd827fbad46a0d5c2d5e9a4a2e291eaed2c3e
+ .../graphics/json-plot/default.nix            | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/json-plot/default.nix b/pkgs/applications/graphics/json-plot/default.nix
+index 9b43518a87d2..39c4b45cd1d6 100644
+--- a/pkgs/applications/graphics/json-plot/default.nix
++++ b/pkgs/applications/graphics/json-plot/default.nix
+@@ -1,10 +1,9 @@
+ { lib
+ , fetchFromGitHub
+-, buildGoPackage
++, fetchpatch
++, buildGoModule
+ }:
+-# upstream is pretty stale, but it still works, so until they merge module
+-# support we have to use gopath: see sgreben/jp#29
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "json-plot";
+   version = "1.1.12";
+ 
+@@ -15,7 +14,17 @@ buildGoPackage rec {
+     hash = "sha256-WWARAh/CF3lGli3VLRzAGaCA8xQyryPi8WcuwvdInjk=";
+   };
+ 
+-  goPackagePath = "github.com/sgreben/jp";
++  vendorHash = "sha256-EPrlaUHAGATNFv3qgWKGmJdu9EHsV/0DJKEvQck+fWc=";
++
++  patches = [
++    # Add Go Modules support
++    (fetchpatch {
++      url = "https://github.com/sgreben/jp/commit/9516fb4d7c5b011071b4063ea8e8e9667e57a777.patch";
++      hash = "sha256-Vz5HnStrCpMN1L7dne7JDX5F57up3EBPPf/9hN9opRc=";
++    })
++  ];
++
++  ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+     description = "Dead simple terminal plots from JSON (or CSV) data. Bar charts, line charts, scatter plots, histograms and heatmaps are supported.";
