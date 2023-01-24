@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: unstable-2023-01-10 -> unstable-2023-01-22
-Date: Tue, 24 Jan 2023 00:55:56 +0000
-Message-ID: <211788.merged.1674521756@nixpkgs.nixlore.dev>
-In-Reply-To: <211788@nixpkgs.nixlore.dev>
-References: <211788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmate-sh: init at 1.0.2
+Date: Tue, 24 Jan 2023 00:56:48 +0000
+Message-ID: <211819.c1401221641@nixpkgs.nixlore.dev>
+In-Reply-To: <211819@nixpkgs.nixlore.dev>
+References: <211819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211788
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211819#issuecomment-1401221641
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71bcd827fbad46a0d5c2d5e9a4a2e291eaed2c3e.
+> As _many_ have said, build-time dependency on python2 in the sandbox is fine.
+
+Yes, yes, that is fine, but keeping python2 around for long (one of resholve's dependency is stuck with python2 and there seems to be no way to easily migrate away from that) is not the best thing I could imagine, and we should really give patsh and other alternatives a chance.
