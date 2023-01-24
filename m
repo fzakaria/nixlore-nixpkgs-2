@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] python310Packages.fastbencode: 0.1 -> 0.2
-Date: Tue, 24 Jan 2023 15:15:34 +0000
-Message-ID: <212441.patch.66cf322e315b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] qovery-cli: 0.48.6 -> 0.49.0
+Date: Tue, 24 Jan 2023 15:15:35 +0000
+Message-ID: <212441.patch.969b740bada1@nixpkgs.nixlore.dev>
 In-Reply-To: <212441@nixpkgs.nixlore.dev>
 References: <212441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212441/commits/66cf322e315b67d70b5f04047de77a4e2807dea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212441/commits/969b740bada1175df247765e26aeb1258b0559cb
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastbencode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/Qovery/qovery-cli/compare/v0.48.6...v0.49.0
 
-diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-index 2b63ee846b84..82522db24ae2 100644
---- a/pkgs/development/python-modules/fastbencode/default.nix
-+++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -8,14 +8,14 @@
+Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.49.0
+---
+ pkgs/tools/admin/qovery-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
+index 84c894a57fcf..3b35207e8499 100644
+--- a/pkgs/tools/admin/qovery-cli/default.nix
++++ b/pkgs/tools/admin/qovery-cli/default.nix
+@@ -8,16 +8,16 @@
  
- buildPythonPackage rec {
-   pname = "fastbencode";
--  version = "0.1";
-+  version = "0.2";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "qovery-cli";
+-  version = "0.48.6";
++  version = "0.49.0";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wal451pQSLuoM9kNbnSKVZUMqLWfEukXwqLI58p+tvU=";
-+    hash = "sha256-V465xHANZwXXH7yNfVe8os2Yfsos7B2ed7ngcC2x5W8=";
+   src = fetchFromGitHub {
+     owner = "Qovery";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-y6dhp5CUq9fJq7Vjib1g1P0TMCeBIcR32LHqNvMgjZI=";
++    hash = "sha256-O5JUWD7Wbe/5BM5fr6z76Re7PpRwFJV++lze+pv5el0=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-9BXuxeLL3MwefhtV2SLplAgY/KQI1crWrTNSSC4hUXw=";
++  vendorHash = "sha256-Hb4bqOK4h68ZCN/bTPQLd4hC7oZUrj21DupVA4GrlNA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
