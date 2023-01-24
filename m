@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.js2py: 0.71 -> 0.74
-Date: Tue, 24 Jan 2023 17:29:19 +0000
-Message-ID: <211995.rc1085660002@nixpkgs.nixlore.dev>
-In-Reply-To: <211995.rc1085655411@nixpkgs.nixlore.dev>
-References: <211995@nixpkgs.nixlore.dev> <211995.rc1085655411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.23.0 -> 0.23.1
+Date: Tue, 24 Jan 2023 17:33:38 +0000
+Message-ID: <211596.c1402329536@nixpkgs.nixlore.dev>
+In-Reply-To: <211596@nixpkgs.nixlore.dev>
+References: <211596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211995#discussion_r1085660002
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211596#issuecomment-1402329536
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/js2py/default.nix b/pkgs/development/python-modules/js2py/default.nix
-> @@ -1,20 +1,18 @@
-> [...]
->  , six
->  , pyjsparser
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "js2py";
-> -  version = "0.71";
-> +  pname = "Js2Py";
-
-Done.
+I think this blew up in Hydra? https://hydra.nixos.org/build/206729862
