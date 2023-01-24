@@ -1,136 +1,42 @@
-From: "surfaceflinger" <nat@nekopon.pl>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jazz2: init at 1.8.0
-Date: Tue, 24 Jan 2023 13:17:42 +0000
-Message-ID: <212426.patch.8b0eecfb96c5@nixpkgs.nixlore.dev>
-In-Reply-To: <212426@nixpkgs.nixlore.dev>
-References: <212426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab: 15.7.5 -> 15.8.1
+Date: Tue, 24 Jan 2023 13:19:16 +0000
+Message-ID: <212427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212426/commits/8b0eecfb96c5cf1323dd1ffc61f9801d20e7cf88
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212427
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/jazz2/content.nix     | 20 ++++++++++++++
- pkgs/games/jazz2/game.nix        | 47 ++++++++++++++++++++++++++++++++
- pkgs/games/jazz2/nocontent.patch | 12 ++++++++
- pkgs/top-level/all-packages.nix  |  4 +++
- 4 files changed, 83 insertions(+)
- create mode 100644 pkgs/games/jazz2/content.nix
- create mode 100644 pkgs/games/jazz2/game.nix
- create mode 100644 pkgs/games/jazz2/nocontent.patch
+###### Description of changes
 
-diff --git a/pkgs/games/jazz2/content.nix b/pkgs/games/jazz2/content.nix
-new file mode 100644
-index 000000000000..0a0e72075635
---- /dev/null
-+++ b/pkgs/games/jazz2/content.nix
-@@ -0,0 +1,20 @@
-+{ jazz2
-+, lib
-+, runCommand
-+}:
-+
-+runCommand "jazz2-content"
-+{
-+  inherit (jazz2) version src;
-+
-+  preferLocalBuild = true;
-+
-+  meta = with lib; {
-+    description = "Assets needed for jazz2";
-+    homepage = "https://github.com/deathkiller/jazz2-native";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ surfaceflinger ];
-+  };
-+} ''
-+  cp -r $src/Content $out
-+''
-diff --git a/pkgs/games/jazz2/game.nix b/pkgs/games/jazz2/game.nix
-new file mode 100644
-index 000000000000..fab888b6178c
---- /dev/null
-+++ b/pkgs/games/jazz2/game.nix
-@@ -0,0 +1,47 @@
-+{ cmake
-+, fetchFromGitHub
-+, glew
-+, glfw
-+, jazz2-content
-+, lib
-+, libGL
-+, libopenmpt
-+, libvorbis
-+, openal
-+, SDL2
-+, stdenv
-+, xorg
-+, zlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "jazz2";
-+  version = "1.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "deathkiller";
-+    repo = "jazz2-native";
-+    rev = version;
-+    sha256 = "fi1waoLAcnZB0lX+8+wQFoBYOSvVXYK3JKiu81GGF4U=";
-+  };
-+
-+  patches = [ ./nocontent.patch ];
-+
-+  buildInputs = [ libGL SDL2 zlib glew glfw openal libvorbis libopenmpt xorg.libSM xorg.libICE xorg.libXext ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    "-DNCINE_DOWNLOAD_DEPENDENCIES=OFF"
-+    "-DGLFW_INCLUDE_DIR=${glfw}/include/GLFW"
-+    "-DLIBOPENMPT_INCLUDE_DIR=${libopenmpt.dev}/include/libopenmpt"
-+    "-DNCINE_OVERRIDE_CONTENT_PATH=${jazz2-content}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Open-source Jazz Jackrabbit 2 reimplementation";
-+    homepage = "https://github.com/deathkiller/jazz2-native";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ surfaceflinger ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/games/jazz2/nocontent.patch b/pkgs/games/jazz2/nocontent.patch
-new file mode 100644
-index 000000000000..28ced9426b49
---- /dev/null
-+++ b/pkgs/games/jazz2/nocontent.patch
-@@ -0,0 +1,12 @@
-+diff --git a/cmake/ncine_installation.cmake b/cmake/ncine_installation.cmake
-+index 9ccb707..89c350f 100644
-+--- a/cmake/ncine_installation.cmake
-++++ b/cmake/ncine_installation.cmake
-+@@ -195,7 +195,6 @@ endif()
-+ #endif()
-+ 
-+ if(NOT EMSCRIPTEN)
-+-	install(DIRECTORY "${NCINE_ROOT}/Content/" DESTINATION ${DATA_INSTALL_DESTINATION})
-+ else()
-+ 	install(FILES "${CMAKE_BINARY_DIR}/${CPACK_EXECUTABLE_NAME}.html" DESTINATION ".")
-+ 	install(FILES "${CMAKE_BINARY_DIR}/${CPACK_EXECUTABLE_NAME}.data" DESTINATION ".")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 189bbc677e86..0497157a786a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35877,6 +35877,10 @@ with pkgs;
- 
-   fish-fillets-ng = callPackage ../games/fish-fillets-ng { };
- 
-+  jazz2 = callPackage ../games/jazz2/game.nix { };
-+
-+  jazz2-content = callPackage ../games/jazz2/content.nix { };
-+
-   jumpy = callPackage ../games/jumpy { };
- 
-   flightgear = libsForQt5.callPackage ../games/flightgear { };
+https://about.gitlab.com/releases/2023/01/22/gitlab-15-8-released/
+https://about.gitlab.com/releases/2023/01/31/security-release-gitlab-15-8-1-released/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212427
+base-commit: 11c775b852612a60b449129dd3f9c5837dd13647
