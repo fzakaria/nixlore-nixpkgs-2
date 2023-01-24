@@ -1,27 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yark: init at 1.2.3
-Date: Tue, 24 Jan 2023 01:30:35 +0000
-Message-ID: <211269.rc1084743188@nixpkgs.nixlore.dev>
-In-Reply-To: <211269.rc1084066083@nixpkgs.nixlore.dev>
-References: <211269@nixpkgs.nixlore.dev> <211269.rc1084066083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.10.0 -> 2.11.0
+Date: Tue, 24 Jan 2023 01:40:21 +0000
+Message-ID: <211173.c1401292335@nixpkgs.nixlore.dev>
+In-Reply-To: <211173@nixpkgs.nixlore.dev>
+References: <211173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269#discussion_r1084743188
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211173#issuecomment-1401292335
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  # There aren't any unit tests. If test discovery runs, it will crash, halting the build.
-> +  # When upstream adds unit tests, please configure them here. Thanks! ~ C.
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "YouTube archiving made simple";
-> +    homepage = "https://github.com/Owez/yark";
-> +    license = licenses.mit;
-
-@MostAwesomeDude would you like to open a followup PR adding yourself as a maintainer?
+I tried looking into packaging `tensorflow-io`, but I'm failing already at fecthing the bazel deps.
+Commit: https://github.com/SomeoneSerge/nixpkgs/commit/06a64bdcbd29091a6fc98919d05c8cbdac7fe925
+Error: https://gist.github.com/SomeoneSerge/c9cad38bf446126cf5d5cbd09e54925e
