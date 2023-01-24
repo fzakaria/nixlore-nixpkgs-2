@@ -1,17 +1,23 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "dantefromhell" <dantefromhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtracefs: 1.5.0 -> 1.6.4, trace-cmd: 3.1.2 -> 3.1.6
-Date: Tue, 24 Jan 2023 15:47:46 +0000
-Message-ID: <207850.c1402169789@nixpkgs.nixlore.dev>
-In-Reply-To: <207850@nixpkgs.nixlore.dev>
-References: <207850@nixpkgs.nixlore.dev>
+Subject: Re: vscode-fhs: GitHub login is broken
+Date: Tue, 24 Jan 2023 22:07:48 +0000
+Message-ID: <207855.c1402755666@nixpkgs.nixlore.dev>
+In-Reply-To: <207855@nixpkgs.nixlore.dev>
+References: <207855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207850#issuecomment-1402169789
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207855#issuecomment-1402755666
+X-GitHub-Login: dantefromhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> libtracefs 1.6.4 and trace-cmd 3.1.6 are out.
+I also see the issue happening with a range of commands executed from the VSCode integrated terminal running `bash`.
 
-Thanks for notifying me. The new versions contain only bugfixes, so it's safe to update them. I've updated the PR content as well as the title.
+Enabling `set -x` shows the issue is repeadetly triggered by
+```
+++++ /nix/store/9s2g6srlxnqzzclj017jf2hjcnay7dcy-vte-0.68.0/libexec/vte-urlencode-cwd
+*** stack smashing detected ***: terminated
+```
+
+The overall output is rather lenghty, the particular line can be found at line 32 of [this gist](https://gist.github.com/dantefromhell/256669eb96772f90946af00712e1167b#file-gistfile1-txt-L32)
