@@ -1,15 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nut: tries to start upsd and upsdrv in netclient mode (should only start upsmon)
-Date: Sat, 21 Jan 2023 21:52:09 +0000
-Message-ID: <177139.closed.1674337929@nixpkgs.nixlore.dev>
-In-Reply-To: <177139@nixpkgs.nixlore.dev>
-References: <177139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p3x-onenote: 2020.10.111 -> 2022.4.127
+Date: Tue, 24 Jan 2023 00:53:57 +0000
+Message-ID: <177228.c1401219953@nixpkgs.nixlore.dev>
+In-Reply-To: <177228@nixpkgs.nixlore.dev>
+References: <177228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177139
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177228#issuecomment-1401219953
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed by #201488, while improvements such as `stdenvNoCC` are always welcome.
