@@ -1,27 +1,52 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 17:44:54 +0000
-Message-ID: <212328.rc1085678140@nixpkgs.nixlore.dev>
-In-Reply-To: <212328.rc1085654001@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev> <212328.rc1085654001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libepoxy: fix build without x11 support
+Date: Tue, 24 Jan 2023 17:45:15 +0000
+Message-ID: <212465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085678140
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212465
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flutter-engine/package.nix b/pkgs/development/libraries/flutter-engine/package.nix
-> @@ -0,0 +1,218 @@
-> [...]
-> +
-> +  ## TODO: add more builds and possibly better cross-compiling
-> +  buildPhase = ''
-> +    cd $out/lib/flutter/$runtimeMode
-> +    export TERM=dumb
-> +
-> +    echo "Building flatc"
-> +    ninja flatc -j$NIX_BUILD_CORES
+###### Description of changes
+Fixed this error:
+```
+libepoxy> In file included from ../include/epoxy/egl.h:46,
+libepoxy>                  from ../src/dispatch_common.h:59,
+libepoxy>                  from ../src/dispatch_common.c:174:
+libepoxy> include/epoxy/egl_generated.h:11:10: fatal error: EGL/eglplatform.h: No such file or directory
+libepoxy>    11 | #include "EGL/eglplatform.h"
+libepoxy>       |          ^~~~~~~~~~~~~~~~~~~
+libepoxy> compilation terminated.
+libepoxy> [10/19] Compiling C object 'test/misc defines.p/miscdefines.c.o'
+libepoxy> [11/19] Compiling C object 'test/header guards.p/headerguards.c.o'
+libepoxy> [12/19] Compiling C object test/gl_version.p/gl_version.c.o
+libepoxy> ninja: build stopped: subcommand failed.
+```
+###### Things done
 
-I've added an argument to disable parallel building.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212465
+base-commit: 25ac66a272cde71066e7c3435fb82f6032087659
