@@ -1,38 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.6.0 -> 1.6.1
-Date: Tue, 24 Jan 2023 09:44:11 +0000
-Message-ID: <212401.patch.0a5d24a6a917@nixpkgs.nixlore.dev>
-In-Reply-To: <212401@nixpkgs.nixlore.dev>
-References: <212401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cometblue-lite: 0.5.3 -> 0.7.0
+Date: Tue, 24 Jan 2023 09:44:48 +0000
+Message-ID: <212387.c1401642240@nixpkgs.nixlore.dev>
+In-Reply-To: <212387@nixpkgs.nixlore.dev>
+References: <212387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212401/commits/0a5d24a6a9175560183c9e3dd75966ddfec9704a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212387#issuecomment-1401642240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.1
-(cherry picked from commit 8732560381bd5862bb409113a3e6ab45b387ec19)
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 212387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 18856c556772..288aa6f4e78d 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-JAnM3+LkZfCGy5/BjIjf4Kr2zMI5JFZJdQYSCZIWlLo=";
-+    sha256 = "sha256-RsL2ujS8t+V+R8sDS/M45fx9zO3dqSEqLvO9MUbZe+0=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+  2 packages built:
+
+- python310Packages.cometblue-lite
+- python311Packages.cometblue-lite
