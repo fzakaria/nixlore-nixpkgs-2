@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 22:16:06 +0000
-Message-ID: <212328.c1402764812@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert 14 fonts
+Date: Tue, 24 Jan 2023 22:16:36 +0000
+Message-ID: <212476.c1402765292@nixpkgs.nixlore.dev>
+In-Reply-To: <212476@nixpkgs.nixlore.dev>
+References: <212476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#issuecomment-1402764812
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212476#issuecomment-1402765292
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on adding the GTK library to be built, I had to use touch on all files because it tries zipping the files and there's a timestamp error when touch isn't used.
+@ofborg build alkalami amiri ankacoder anonymousPro camingo-code cardo cooper-hewitt dm-sans fantasque-sans-mono fira-go garamond-libre hackgen-font hackgen-nf-font helvetica-neue-lt-std
