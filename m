@@ -1,15 +1,19 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Jazz=C2=B2_Resurrection_(run_Jazz_Jackrabbit_2)?=
-Date: Tue, 24 Jan 2023 13:28:47 +0000
-Message-ID: <189179.c1401951062@nixpkgs.nixlore.dev>
-In-Reply-To: <189179@nixpkgs.nixlore.dev>
-References: <189179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] potreeconverter: init at unstable-2022-08-04
+Date: Tue, 24 Jan 2023 18:19:57 +0000
+Message-ID: <189305.c1402387563@nixpkgs.nixlore.dev>
+In-Reply-To: <189305@nixpkgs.nixlore.dev>
+References: <189305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189179#issuecomment-1401951062
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189305#issuecomment-1402387563
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:^) https://github.com/NixOS/nixpkgs/pull/212426
+Result of `nixpkgs-review pr 189305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- potreeconverter
