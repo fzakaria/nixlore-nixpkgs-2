@@ -1,31 +1,35 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libomxil-bellagio: clarify license
-Date: Tue, 24 Jan 2023 00:11:28 +0000
-Message-ID: <212333.patch.08a798cc547d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libomxil-bellagio: fix build with clang
+Date: Tue, 24 Jan 2023 00:11:29 +0000
+Message-ID: <212333.patch.5719610c77d6@nixpkgs.nixlore.dev>
 In-Reply-To: <212333@nixpkgs.nixlore.dev>
 References: <212333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212333/commits/08a798cc547df228f9c633fb3ac7d5f5d09c4777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212333/commits/5719610c77d6b49f498038a4e876d7774d25e023
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libomxil-bellagio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/libomxil-bellagio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/libomxil-bellagio/default.nix b/pkgs/development/libraries/libomxil-bellagio/default.nix
-index 82ee6c88865e..9c6eded392d5 100644
+index 9c6eded392d5..67d9ec29b207 100644
 --- a/pkgs/development/libraries/libomxil-bellagio/default.nix
 +++ b/pkgs/development/libraries/libomxil-bellagio/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+@@ -23,9 +23,9 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # fails
+ 
+-  # Fix for #40213, probably permanent, because upstream doesn't seem to be
+-  # developed anymore. Alternatively, gcc7Stdenv could be used.
+-  NIX_CFLAGS_COMPILE = "-Wno-error=array-bounds -Wno-error=stringop-overflow=8";
++  NIX_CFLAGS_COMPILE =
++    if stdenv.cc.isGNU then "-Wno-error=array-bounds -Wno-error=stringop-overflow=8"
++    else "-Wno-error=absolute-value -Wno-error=enum-conversion -Wno-error=logical-not-parentheses -Wno-error=non-literal-null-conversion";
+ 
    meta = with lib; {
      homepage = "https://omxil.sourceforge.net/";
-     description = "An opensource implementation of the Khronos OpenMAX Integration Layer API to access multimedia components";
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Plus;
-     platforms = platforms.linux;
-   };
- }
