@@ -1,29 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fuse: split outputs and clean up
-Date: Tue, 24 Jan 2023 03:50:10 +0000
-Message-ID: <209128.rc1084792791@nixpkgs.nixlore.dev>
-In-Reply-To: <209128.rc1068295403@nixpkgs.nixlore.dev>
-References: <209128@nixpkgs.nixlore.dev> <209128.rc1068295403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cockpit: init at 284
+Date: Tue, 24 Jan 2023 03:56:15 +0000
+Message-ID: <209192.rc1084794685@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.patch.c0d9f21f50a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209128#discussion_r1084792791
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1084794685
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-> @@ -43,50 +44,73 @@ in stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
+> @@ -0,0 +1,231 @@
 > [...]
-> +  #
-> +  # - A udev rules `/etc/udev/rules.d/99-fuse3.rules` to configure `/dev/fuse`.
-> +  #   This is included in systemd-udevd default rules since very early time, thus unneeded.
-> +  #   https://github.com/systemd/systemd/blob/0cf2dcf15402c60498165dbd3f14536766c05051/rules.d/50-udev-default.rules.in#L94
-> +  #
-> +  # - An example commented `/etc/fuse.conf`.
-> +  #   In NixOS, we control and generate it in `nixos/modules/programs/fuse.nix`.
-> +  #   Also the example actually enables nothing.
+> +
+> +    # allow cockpit to find it's plugins
+> +    environment.pathsToLink = [ "/share/cockpit" ];
+> +
+> +    # generate cockpit settings
+> +    environment.etc."cockpit/cockpit.conf".source = settingsFormat.generate "cockpit.conf" cfg.settings;
+> +
+> +    security.pam.services.cockpit = {};
 
-> I meant the docs output.
-
-If we split the current `common` output further into `udev` and `docs` outputs. What should the top-level `fuse-common` point to? It is not used in nixpkgs now though.
+**❔ question:** dumb question, why this is required?
