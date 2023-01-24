@@ -1,39 +1,54 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotags: use buildGoModule
-Date: Tue, 24 Jan 2023 00:36:59 +0000
-Message-ID: <212338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotags: use buildGoModule
+Date: Tue, 24 Jan 2023 00:37:00 +0000
+Message-ID: <212338.patch.3055e5d16c5f@nixpkgs.nixlore.dev>
+In-Reply-To: <212338@nixpkgs.nixlore.dev>
+References: <212338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212338/commits/3055e5d16c5fe978977fca1d0a456f14d723d7b3
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212338
-base-commit: 71bcd827fbad46a0d5c2d5e9a4a2e291eaed2c3e
+ pkgs/development/tools/gotags/default.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/gotags/default.nix b/pkgs/development/tools/gotags/default.nix
+index c4c0b7cbb06f..9fa71187aa31 100644
+--- a/pkgs/development/tools/gotags/default.nix
++++ b/pkgs/development/tools/gotags/default.nix
+@@ -1,6 +1,6 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "gotags";
+   version = "1.4.1";
+ 
+@@ -8,10 +8,20 @@ buildGoPackage rec {
+     owner = "jstemmer";
+     repo = pname;
+     rev = "4c0c4330071a994fbdfdff68f412d768fbcca313";
+-    sha256 = "sha256-cHTgt+zW6S6NDWBE6NxSXNPdn84CLD8WmqBe+uXN8sA=";
++    hash = "sha256-cHTgt+zW6S6NDWBE6NxSXNPdn84CLD8WmqBe+uXN8sA=";
+   };
+ 
+-  goPackagePath = "github.com/jstemmer/gotags";
++  vendorHash = null;
++
++  patches = [
++    # Add Go Modules support
++    (fetchpatch {
++      url = "https://github.com/jstemmer/gotags/commit/9146999bce9a88e15b5f123d1aa1613926dd9a9c.patch";
++      hash = "sha256-6v/Ws15y50S6iCI1c0kEw5WHSg+1WqVT4mwdQKoi5G8=";
++    })
++  ];
++
++  ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+     description = "ctags-compatible tag generator for Go";
