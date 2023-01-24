@@ -1,15 +1,15 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "PyroLagus" <PyroLagus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Tue, 24 Jan 2023 01:41:55 +0000
-Message-ID: <206598.c1401293278@nixpkgs.nixlore.dev>
-In-Reply-To: <206598@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Tue, 24 Jan 2023 23:24:33 +0000
+Message-ID: <206559.c1402822114@nixpkgs.nixlore.dev>
+In-Reply-To: <206559@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#issuecomment-1401293278
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1402822114
+X-GitHub-Login: PyroLagus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @SuperSandro2000 I did the change 👍
+I've been using this patch with pipewire, and I haven't had any crashes happen yet.
