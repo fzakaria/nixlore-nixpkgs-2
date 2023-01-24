@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.47.4 -> 0.48.0
-Date: Tue, 24 Jan 2023 15:09:29 +0000
-Message-ID: <212233.merged.1674572969@nixpkgs.nixlore.dev>
-In-Reply-To: <212233@nixpkgs.nixlore.dev>
-References: <212233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb: 2.9.1 -> 2.9.2
+Date: Tue, 24 Jan 2023 15:11:34 +0000
+Message-ID: <212424.c1402105335@nixpkgs.nixlore.dev>
+In-Reply-To: <212424@nixpkgs.nixlore.dev>
+References: <212424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212233
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212424#issuecomment-1402105335
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c86fff5bcfd65fff9a76a093315c9a585087bf.
+@ofborg build postgresqlPackages.timescaledb
