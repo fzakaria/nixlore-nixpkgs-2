@@ -1,40 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.python-engineio: add patch for mocking issue
-Date: Tue, 24 Jan 2023 17:45:55 +0000
-Message-ID: <212466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.python-engineio: add patch for mocking issue
+Date: Tue, 24 Jan 2023 17:45:56 +0000
+Message-ID: <212466.patch.9af21018cec6@nixpkgs.nixlore.dev>
+In-Reply-To: <212466@nixpkgs.nixlore.dev>
+References: <212466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212466/commits/9af21018cec6a2f29de73b20773acc62e5d9a9df
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/205945385)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212466
-base-commit: 740037965ba3bbb387322b152930de649449dcec
+ .../python-modules/python-engineio/default.nix       | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
+index 0337029e248e..f1a079d5896e 100644
+--- a/pkgs/development/python-modules/python-engineio/default.nix
++++ b/pkgs/development/python-modules/python-engineio/default.nix
+@@ -4,6 +4,7 @@
+ , buildPythonPackage
+ , eventlet
+ , fetchFromGitHub
++, fetchpatch
+ , iana-etc
+ , libredirect
+ , mock
+@@ -24,10 +25,19 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "miguelgrinberg";
+     repo = "python-engineio";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-fymO9WqkYaRsHKCJHQJpySHqZor2t8BfVrfYUfYoJno=";
+   };
+ 
++  patches = [
++    # Address Python 3.11 mocking issue, https://github.com/miguelgrinberg/python-engineio/issues/279
++    (fetchpatch {
++      name = "mocking-issue-py311.patch";
++      url = "https://github.com/miguelgrinberg/python-engineio/commit/ac3911356fbe933afa7c11d56141f0e228c01528.patch";
++      hash = "sha256-LNMhjX8kqOI3y8XugCHxCPEC6lF83NROfIczXWiLuqY=";
++    })
++  ];
++
+   nativeCheckInputs = [
+     aiohttp
+     eventlet
