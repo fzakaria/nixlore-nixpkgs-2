@@ -1,27 +1,27 @@
 From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 12 to 13
-Date: Tue, 24 Jan 2023 20:49:20 +0000
-Message-ID: <209304.rc1085905937@nixpkgs.nixlore.dev>
-In-Reply-To: <209304@nixpkgs.nixlore.dev>
-References: <209304@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 20:50:49 +0000
+Message-ID: <209304.rc1085907180@nixpkgs.nixlore.dev>
+In-Reply-To: <209304.patch.9c8786082708@nixpkgs.nixlore.dev>
+References: <209304@nixpkgs.nixlore.dev> <209304.patch.9c8786082708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209304#discussion_r1085905937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209304#discussion_r1085907180
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/kubo-migrator/src.nix b/pkgs/applications/networking/kubo-migrator/src.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/applications/networking/kubo-migrator/unwrapped.nix b/pkgs/applications/networking/kubo-migrator/unwrapped.nix
+> @@ -1,27 +1,17 @@
 > [...]
-> +      hash = "sha256-YkFtFsYueCd24WsRINq7Q5wvFjoIVAqlN9yy9y6kNrw=";
-> +    })
-> +    (fetchpatch {
-> +      name = "fix-fs-repo-11-to-12.patch";
-> +      url = "https://github.com/ipfs/fs-repo-migrations/pull/163/commits/408f58ffdf9869bcb51cd4d8d99d5aefd65df593.patch";
-> +      hash = "sha256-IkRkwNVDLSU8wWmtFuxM5H0g6Jkkso/i8k5XmjMrLA8=";
-> +    })
-> +  ];
+> -    # contain the latest migration fs-repo-11-to-12/v1.0.2
+> -    # The fs-repo-migrations code itself is the same between
+> -    # the two versions but the migration code, which is built
+> -    # into separate binaries, is not.
+> -    rev = "fs-repo-11-to-12/v1.0.2";
+> -    sha256 = "sha256-CG4utwH+/+Igw+SP3imhl39wijlB53UGtkJG5Mwh+Ik=";
+> -  };
+> +  src = callPackage ./src.nix { };
 
-i suggest to commit this as one patchfile to nixpkgs
+why so complicated?
