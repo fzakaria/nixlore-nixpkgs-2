@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_terraform-providers.google-beta:_4.49.0_=E2=86=92_4?= =?utf-8?q?.50.0?=
-Date: Tue, 24 Jan 2023 03:19:28 +0000
-Message-ID: <212358.patch.156b7c82fee4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_terraform-providers.kubernetes:_2.16.1_=E2=86=92_2.?= =?utf-8?q?17.0?=
+Date: Tue, 24 Jan 2023 03:19:29 +0000
+Message-ID: <212358.patch.dbfdf1c1798f@nixpkgs.nixlore.dev>
 In-Reply-To: <212358@nixpkgs.nixlore.dev>
 References: <212358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212358/commits/156b7c82fee409c82cdfce4cb6f1edba5fd86226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212358/commits/dbfdf1c1798f8ca3fe3d30dfcb18007b2ea78cb7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 19e8ebca44b7..3c4feab80e81 100644
+index 3c4feab80e81..b5d6c52d24ae 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -452,12 +452,12 @@
-     "vendorHash": "sha256-oModEw/gaQCDHLf+2EKf1O1HQSGWnqEReXowE6F7W0o="
+@@ -643,11 +643,11 @@
+     "vendorHash": "sha256-lXQHo66b9X0jZhoF+5Ix5qewQGyI82VPJ7gGzc2CHao="
    },
-   "google-beta": {
--    "hash": "sha256-EGwErLYIL0OEIZJQgQizJqqAsZwn1ewPOqAEyg4tC7Q=",
-+    "hash": "sha256-OrotSvDNK7PC6nyHEAvmTOYgdYFiHEE8YwfWcOAbPsk=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
+   "kubernetes": {
+-    "hash": "sha256-aKGcKmnlYxNS7SrFW2SouRQUXYy339qHrDtQMXGD4DE=",
++    "hash": "sha256-mjxFKCUmXg9CPz/ZZWPr1F8DSUadNroEEwvJgwHYk5s=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
      "owner": "hashicorp",
-     "proxyVendor": true,
-     "repo": "terraform-provider-google-beta",
--    "rev": "v4.49.0",
-+    "rev": "v4.50.0",
+     "repo": "terraform-provider-kubernetes",
+-    "rev": "v2.16.1",
++    "rev": "v2.17.0",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-oModEw/gaQCDHLf+2EKf1O1HQSGWnqEReXowE6F7W0o="
+     "vendorHash": null
    },
