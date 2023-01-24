@@ -1,66 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.particle: add changelog to meta
-Date: Tue, 24 Jan 2023 17:19:55 +0000
-Message-ID: <212463.patch.2c3e1e152717@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.particle: 0.21.0 -> 0.21.1
+Date: Tue, 24 Jan 2023 17:19:56 +0000
+Message-ID: <212463.patch.d737af5de875@nixpkgs.nixlore.dev>
 In-Reply-To: <212463@nixpkgs.nixlore.dev>
 References: <212463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212463/commits/2c3e1e15271759534b7b4a8d569c93fb2fe5c1ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212463/commits/d737af5de8759fc835e54b339bed703cb1198856
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/scikit-hep/particle/releases/tag/v0.21.1
 ---
- .../python-modules/particle/default.nix       | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../python-modules/particle/default.nix       | 40 +++++++++++--------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/development/python-modules/particle/default.nix b/pkgs/development/python-modules/particle/default.nix
-index 1564a4c21761..42896aeb0e60 100644
+index 42896aeb0e60..aaa62ada8ba3 100644
 --- a/pkgs/development/python-modules/particle/default.nix
 +++ b/pkgs/development/python-modules/particle/default.nix
-@@ -19,6 +19,7 @@ buildPythonPackage rec {
+@@ -1,32 +1,44 @@
+ { lib
++, attrs
+ , buildPythonPackage
+ , fetchFromGitHub
+ , fetchPypi
+-, setuptools-scm
+-, attrs
+-, deprecated
++, hatch-vcs
++, hatchling
+ , hepunits
++, pandas
+ , pytestCheckHook
++, pythonOlder
++, setuptools-scm
+ , tabulate
+-, pandas
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "particle";
+-  version = "0.21.0";
++  version = "0.21.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
      inherit pname version;
-     sha256 = "sha256-SDdIg05+gfLNaQ+glitTf3Z/6K9HBci62mjIu9rIoX0=";
+-    sha256 = "sha256-SDdIg05+gfLNaQ+glitTf3Z/6K9HBci62mjIu9rIoX0=";
++    hash = "sha256-Mw9IVQoXZU8ByU6OI2Wtmo3PJuVz6KzzH7I+pPYkssQ=";
    };
+ 
++  postPatch = ''
++    # Disable benchmark tests, so we won't need pytest-benchmark and pytest-cov
++    # as dependencies
++    substituteInPlace pyproject.toml \
++      --replace '"--benchmark-disable",' ""
++  '';
 +
    nativeBuildInputs = [
-     setuptools-scm
+-    setuptools-scm
++    hatch-vcs
++    hatchling
    ];
-@@ -29,6 +30,12 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     attrs
+-    deprecated
      hepunits
    ];
  
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    tabulate
-+    pandas
-+  ];
-+
-   pythonImportsCheck = [
+@@ -40,15 +52,9 @@ buildPythonPackage rec {
      "particle"
    ];
-@@ -41,16 +48,13 @@ buildPythonPackage rec {
-     rm tests/particle/test_performance.py
-   '';
  
--  nativeCheckInputs = [
--    pytestCheckHook
--    tabulate
--    pandas
--  ];
+-  preCheck = ''
+-    # Disable benchmark tests, so we won't need pytest-benchmark and pytest-cov
+-    # as dependencies
+-    substituteInPlace pyproject.toml \
+-      --replace '"--benchmark-disable", ' ""
+-    rm tests/particle/test_performance.py
+-  '';
+-
+-
++  disabledTestPaths = [
++    "tests/particle/test_performance.py"
++  ];
  
--  meta = {
--    description = "Package to deal with particles, the PDG particle data table, PDGIDs, etc.";
-+
-+  meta = with lib; {
-+    description = "Package to deal with particles, the PDG particle data table and others";
-     homepage = "https://github.com/scikit-hep/particle";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ doronbehar ];
-+    changelog = "https://github.com/scikit-hep/particle/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ doronbehar ];
-   };
- }
+   meta = with lib; {
+     description = "Package to deal with particles, the PDG particle data table and others";
