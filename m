@@ -1,41 +1,60 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teleport: 11.1.4 -> 11.2.3
-Date: Tue, 24 Jan 2023 18:38:53 +0000
-Message-ID: <212472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport: 11.1.4 -> 11.2.3
+Date: Tue, 24 Jan 2023 18:38:54 +0000
+Message-ID: <212472.patch.0185d7088e98@nixpkgs.nixlore.dev>
+In-Reply-To: <212472@nixpkgs.nixlore.dev>
+References: <212472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212472/commits/0185d7088e98dbf5c73c55544654d97d2f9c4cef
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-New upstream version.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212472
-base-commit: eb95aa0392d4a6f0eb3ac66eb0329397eafde4fb
+ pkgs/servers/teleport/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/teleport/default.nix b/pkgs/servers/teleport/default.nix
+index cf1ef65b61a8..9025c9151bb7 100644
+--- a/pkgs/servers/teleport/default.nix
++++ b/pkgs/servers/teleport/default.nix
+@@ -23,13 +23,13 @@ let
+     owner = "gravitational";
+     repo = "teleport";
+     rev = "v${version}";
+-    hash = "sha256-8S+r5pd8icOljGkxqLsZKmh4+nIwPQErs7RK88q0vOQ=";
++    hash = "sha256-dr+tmWVO7yXRLTvJZoFZzayRWETa8wC/aZ7S/vh8qyk=";
+   };
+-  version = "11.1.4";
++  version = "11.2.3";
+ 
+   rdpClient = rustPlatform.buildRustPackage rec {
+     pname = "teleport-rdpclient";
+-    cargoHash = "sha256-XuJTdpb2eIeXnVtuSOlHjZQ8PpwxK4/4siK2S2h6xIw=";
++    cargoHash = "sha256-8NTzX9HeGg9U3bmiZHXHTcKnbJk55YfY2bkjilEyg0g=";
+     inherit version src;
+ 
+     buildAndTestSubdir = "lib/srv/desktop/rdp/rdpclient";
+@@ -53,16 +53,16 @@ let
+   webassets = fetchFromGitHub {
+     owner = "gravitational";
+     repo = "webassets";
+-    # Submodule rev from https://github.com/gravitational/teleport/tree/v11.1.4
+-    rev = "5f2597d5987804d37e61da8ae9d1a5a2d6b43ef4";
+-    hash = "sha256-meRinI4VsJuRoJznVULHL38bUIu352lf5LRPLlef1OA=";
++    # Submodule rev from https://github.com/gravitational/teleport/tree/v11.2.3
++    rev = "cbddcfda9d5ccba11f02ee61bd305c1f600ee6b0";
++    hash = "sha256-XPcQaMyf6kEj5RDRKjNO5b+n1zj/TpBHcDnGhYVUbts=";
+   };
+ in
+ buildGoModule rec {
+   pname = "teleport";
+ 
+   inherit src version;
+-  vendorHash = "sha256-nlwBjeh0BlZ3vUQxvaYW0aK5Y2YK1gEar9s1IMJJEMY=";
++  vendorHash = "sha256-rWdRVOaPPK2oXK6fXka4FtuxEkaQf4igm7xlg0wauMs=";
+ 
+   subPackages = [ "tool/tbot" "tool/tctl" "tool/teleport" "tool/tsh" ];
+   tags = [ "libfido2" "webassets_embed" ]
