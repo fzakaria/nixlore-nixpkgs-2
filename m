@@ -1,39 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.Pyro4: disable on Python >= 3.11
-Date: Tue, 24 Jan 2023 14:01:59 +0000
-Message-ID: <212433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.pyro4: add changelog to meta
+Date: Tue, 24 Jan 2023 14:02:00 +0000
+Message-ID: <212433.patch.06062919733c@nixpkgs.nixlore.dev>
+In-Reply-To: <212433@nixpkgs.nixlore.dev>
+References: <212433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212433/commits/06062919733cb29519d3bf0621fa2bc6ac21bf50
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212433
-base-commit: bb2097d7c8ce30c3a0ca8a33e590581aefe25404
+ pkgs/development/python-modules/pyro4/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyro4/default.nix b/pkgs/development/python-modules/pyro4/default.nix
+index 70aaaa7b4cfb..8d783c7ef0a7 100644
+--- a/pkgs/development/python-modules/pyro4/default.nix
++++ b/pkgs/development/python-modules/pyro4/default.nix
+@@ -37,7 +37,9 @@ buildPythonPackage rec {
+   ];
+ 
+   # add testsupport.py to PATH
+-  preCheck = "PYTHONPATH=tests/PyroTests:$PYTHONPATH";
++  preCheck = ''
++    PYTHONPATH=tests/PyroTests:$PYTHONPATH
++  '';
+ 
+ 
+   pytestFlagsArray = [
+@@ -61,6 +63,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Distributed object middleware for Python (RPC)";
+     homepage = "https://github.com/irmen/Pyro4";
++    changelog = "https://github.com/irmen/Pyro4/releases/tag/{version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ prusnak ];
+   };
