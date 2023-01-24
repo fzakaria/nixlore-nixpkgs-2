@@ -1,19 +1,19 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pokefinder: fix build on darwin
-Date: Tue, 24 Jan 2023 04:14:45 +0000
-Message-ID: <212361.r1266758757@nixpkgs.nixlore.dev>
+Date: Tue, 24 Jan 2023 04:18:13 +0000
+Message-ID: <212361.c1401375439@nixpkgs.nixlore.dev>
 In-Reply-To: <212361@nixpkgs.nixlore.dev>
 References: <212361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212361#pullrequestreview-1266758757
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212361#issuecomment-1401375439
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 212361` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good, but testing on macOS would be a bit inconvenient for me atm
+  1 package built:
 
-Reviewed-by: leo60228 <leo60228@users.noreply.github.com>
+- pokefinder
