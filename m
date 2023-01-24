@@ -1,33 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: set GOPRIVATE for git.sr.ht
-Date: Tue, 24 Jan 2023 02:59:02 +0000
-Message-ID: <212354.patch.9338fd8efd1e@nixpkgs.nixlore.dev>
-In-Reply-To: <212354@nixpkgs.nixlore.dev>
-References: <212354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dxvk: fix Darwin build
+Date: Tue, 24 Jan 2023 03:00:15 +0000
+Message-ID: <212355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212354/commits/9338fd8efd1e6da3aae70e453d3d5e05bd56aaa9
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212355
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://sourcehut.org/blog/2023-01-09-gomodulemirror/
-> SourceHut will disable git access for the Go Module Mirror on February 24th, 2023.
----
- pkgs/build-support/go/module.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 647f2a2f7adc..0cfa8380be95 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -98,6 +98,8 @@ let
-       runHook preConfigure
-       export GOCACHE=$TMPDIR/go-cache
-       export GOPATH="$TMPDIR/go"
-+      # https://sourcehut.org/blog/2023-01-09-gomodulemirror/
-+      export GOPRIVATE=git.sr.ht
-       cd "${modRoot}"
-       runHook postConfigure
-     '';
+The build fails on Darwin because it tries to build DXVK 2.0, which isn’t compatible with the MoltenVK patches required for DXVK to work. Fix the build, so it uses the older version as required on Darwin.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212355
+base-commit: 836b0d2fab2f24e19f28c5c8091f334b9a311836
