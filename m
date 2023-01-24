@@ -1,39 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eternal-terminal: add changelog to meta
-Date: Tue, 24 Jan 2023 21:53:02 +0000
-Message-ID: <212495.patch.efce80c33ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <212495@nixpkgs.nixlore.dev>
-References: <212495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Tue, 24 Jan 2023 21:53:46 +0000
+Message-ID: <212328.rc1085980127@nixpkgs.nixlore.dev>
+In-Reply-To: <212328.rc1085978856@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev> <212328.rc1085978856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212495/commits/efce80c33ab28538eabfcd191bbd223e03c6d674
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085980127
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/eternal-terminal/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -497,6 +499,8 @@ with pkgs;
+>  
+>    frugal = callPackage ../development/tools/frugal { };
+>  
+> +  gclient-wrapped = callPackage ../development/tools/gclient-wrapped {};
 
-diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
-index c9ed68206b87..22ed2dcb80e7 100644
---- a/pkgs/tools/networking/eternal-terminal/default.nix
-+++ b/pkgs/tools/networking/eternal-terminal/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "MisterTea";
-     repo = "EternalTerminal";
--    rev = "et-v${version}";
-+    rev = "refs/tags/et-v${version}";
-     hash = "sha256-9W9Pz0VrFU+HNpf98I3CLrn8+kpjjNLOUK8gGcDJcI8=";
-   };
- 
-@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Remote shell that automatically reconnects without interrupting the session";
-     homepage = "https://eternalterminal.dev/";
-+    changelog = "https://github.com/MisterTea/EternalTerminal/releases/tag/et-v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ dezgeg ];
-     platforms = platforms.linux ++ platforms.darwin;
+It's a wrapper, wouldn't it make sense to called it `gclient-wrapped` like all of the other wrapped things in nixpkgs?
