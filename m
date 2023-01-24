@@ -1,17 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.0.2 -> 4.1.0
-Date: Tue, 24 Jan 2023 12:08:52 +0000
-Message-ID: <212316.c1401833583@nixpkgs.nixlore.dev>
-In-Reply-To: <212316@nixpkgs.nixlore.dev>
-References: <212316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.13.7 -> 1.13.8
+Date: Tue, 24 Jan 2023 12:10:40 +0000
+Message-ID: <212412.merged.1674562240@nixpkgs.nixlore.dev>
+In-Reply-To: <212412@nixpkgs.nixlore.dev>
+References: <212412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212316#issuecomment-1401833583
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212412
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do you test? Do you run a separate test instance?
-
-Personally I just run the integration tests, but maybe somebody else does it this way?
+Merged into master as 597e016751782e7c71bacc5dbfa71d83255bad26.
