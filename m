@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "strager" <strager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildBazelPackage: make bazel explicit
-Date: Tue, 24 Jan 2023 08:33:44 +0000
-Message-ID: <210269.c1401550757@nixpkgs.nixlore.dev>
-In-Reply-To: <210269@nixpkgs.nixlore.dev>
-References: <210269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: 0.9.1 -> 0.10.1
+Date: Tue, 24 Jan 2023 08:35:27 +0000
+Message-ID: <210324.c1401552283@nixpkgs.nixlore.dev>
+In-Reply-To: <210324@nixpkgs.nixlore.dev>
+References: <210324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210269#issuecomment-1401550757
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210324#issuecomment-1401552283
+X-GitHub-Login: strager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build verible, bazel-watcher, envoy
+> @strager could it be that using zig 0.10.1 here would fix the issues on darwin?
+
+Nope. Zig 0.10.1 on Darwin still has issues.
