@@ -1,195 +1,144 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] llvm*Packages.clang: mark hardeningUnsupportedFlags fortify3
-Date: Tue, 24 Jan 2023 22:34:01 +0000
-Message-ID: <212498.patch.74ea4fe24fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gcc: mark hardeningUnsupportedFlags fortify3 for all but gcc 12
+Date: Tue, 24 Jan 2023 22:34:02 +0000
+Message-ID: <212498.patch.c09e1fa406f9@nixpkgs.nixlore.dev>
 In-Reply-To: <212498@nixpkgs.nixlore.dev>
 References: <212498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212498/commits/74ea4fe24fb8fe40732ca4f16a70de36ba01ff61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212498/commits/c09e1fa406f95abff9d6eab173629c61806bb661
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's very unclear what the status of FORTIFY_SOURCE=3 support
-in clang is
 ---
- pkgs/development/compilers/llvm/10/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/11/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/12/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/13/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/14/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/5/clang/default.nix   | 3 ++-
- pkgs/development/compilers/llvm/6/clang/default.nix   | 3 ++-
- pkgs/development/compilers/llvm/7/clang/default.nix   | 3 ++-
- pkgs/development/compilers/llvm/8/clang/default.nix   | 3 ++-
- pkgs/development/compilers/llvm/9/clang/default.nix   | 3 ++-
- pkgs/development/compilers/llvm/git/clang/default.nix | 3 ++-
- 11 files changed, 22 insertions(+), 11 deletions(-)
+ pkgs/development/compilers/gcc/10/default.nix      | 1 +
+ pkgs/development/compilers/gcc/11/default.nix      | 1 +
+ pkgs/development/compilers/gcc/4.8/default.nix     | 2 +-
+ pkgs/development/compilers/gcc/4.9/default.nix     | 1 +
+ pkgs/development/compilers/gcc/6/default.nix       | 1 +
+ pkgs/development/compilers/gcc/7/default.nix       | 1 +
+ pkgs/development/compilers/gcc/8/default.nix       | 1 +
+ pkgs/development/compilers/gcc/9/default.nix       | 1 +
+ pkgs/stdenv/linux/bootstrap-tools-musl/default.nix | 1 +
+ pkgs/stdenv/linux/bootstrap-tools/default.nix      | 1 +
+ 10 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
-index 0f3c943b527e..37292e040520 100644
---- a/pkgs/development/compilers/llvm/10/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/10/clang/default.nix
-@@ -91,8 +91,9 @@ let
-     '';
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+index 1a0a6e4b0d0e..7bee124d797f 100644
+--- a/pkgs/development/compilers/gcc/10/default.nix
++++ b/pkgs/development/compilers/gcc/10/default.nix
+@@ -269,6 +269,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
+index 20da9a97aa5c..024cd3e7f830 100644
+--- a/pkgs/development/compilers/gcc/11/default.nix
++++ b/pkgs/development/compilers/gcc/11/default.nix
+@@ -275,6 +275,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
-index fa8080c998fb..9108392129d7 100644
---- a/pkgs/development/compilers/llvm/11/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/11/clang/default.nix
-@@ -96,8 +96,9 @@ let
-     '';
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 810706ed0f3d..b3a16b18bced 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -283,7 +283,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+     isGNU = true;
+-    hardeningUnsupportedFlags = [ "stackprotector" ];
++    hardeningUnsupportedFlags = [ "stackprotector" "fortify3" ];
+   };
  
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index e25af867e537..ba2dadb05e94 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -303,6 +303,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
-index ed99f4fe7bc9..5fa4f2e920c7 100644
---- a/pkgs/development/compilers/llvm/12/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/12/clang/default.nix
-@@ -90,8 +90,9 @@ let
-     '';
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index fcb667b2413f..42969b28605f 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -321,6 +321,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langAda langGo version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index bb6a6b66a20f..9118adaab006 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -276,6 +276,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/13/clang/default.nix b/pkgs/development/compilers/llvm/13/clang/default.nix
-index 056a1b7e0f0d..bc09187c33ac 100644
---- a/pkgs/development/compilers/llvm/13/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/13/clang/default.nix
-@@ -84,8 +84,9 @@ let
-     '';
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index d4cd1f5aadc9..2ea7a51b64d4 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -253,6 +253,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langFortran langGo version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+index 248a92a2965a..9c9fdd35b29d 100644
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ b/pkgs/development/compilers/gcc/9/default.nix
+@@ -267,6 +267,7 @@ stdenv.mkDerivation ({
+   passthru = {
+     inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
+     isGNU = true;
++    hardeningUnsupportedFlags = [ "fortify3" ];
+   };
  
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/14/clang/default.nix b/pkgs/development/compilers/llvm/14/clang/default.nix
-index 55d879fb76e4..b4cadbe8ca38 100644
---- a/pkgs/development/compilers/llvm/14/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/14/clang/default.nix
-@@ -87,8 +87,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
-index 57d6fe6ae7f8..5cccbc44cb4a 100644
---- a/pkgs/development/compilers/llvm/5/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/5/clang/default.nix
-@@ -84,8 +84,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
-index 1b37efe3f08e..104baeafd10e 100644
---- a/pkgs/development/compilers/llvm/6/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/6/clang/default.nix
-@@ -84,8 +84,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
-index d146e5b5f815..5c40ba143960 100644
---- a/pkgs/development/compilers/llvm/7/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/7/clang/default.nix
-@@ -96,8 +96,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
-index bc2ed03eed90..e00bc1c319ae 100644
---- a/pkgs/development/compilers/llvm/8/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/8/clang/default.nix
-@@ -102,8 +102,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
-index 7819676e33a8..fa9cabf36711 100644
---- a/pkgs/development/compilers/llvm/9/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/9/clang/default.nix
-@@ -97,8 +97,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
-diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
-index 8f2663b7e896..35d196b4b6e3 100644
---- a/pkgs/development/compilers/llvm/git/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/git/clang/default.nix
-@@ -88,8 +88,9 @@ let
-     '';
- 
-     passthru = {
--      isClang = true;
-       inherit libllvm;
-+      isClang = true;
-+      hardeningUnsupportedFlags = [ "fortify3" ];
-     };
- 
-     meta = llvm_meta // {
+   enableParallelBuilding = true;
+diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+index d690f4026721..569f0c6f31e2 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
++++ b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
+@@ -15,4 +15,5 @@ derivation ({
+   langC = true;
+   langCC = true;
+   isGNU = true;
++  hardeningUnsupportedFlags = [ "fortify3" ];
+ } // extraAttrs)
+diff --git a/pkgs/stdenv/linux/bootstrap-tools/default.nix b/pkgs/stdenv/linux/bootstrap-tools/default.nix
+index d690f4026721..569f0c6f31e2 100644
+--- a/pkgs/stdenv/linux/bootstrap-tools/default.nix
++++ b/pkgs/stdenv/linux/bootstrap-tools/default.nix
+@@ -15,4 +15,5 @@ derivation ({
+   langC = true;
+   langCC = true;
+   isGNU = true;
++  hardeningUnsupportedFlags = [ "fortify3" ];
+ } // extraAttrs)
