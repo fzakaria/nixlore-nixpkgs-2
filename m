@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8189es: 2022-08-30 -> 2022-10-30
-Date: Tue, 24 Jan 2023 08:43:58 +0000
-Message-ID: <206268.c1401560656@nixpkgs.nixlore.dev>
-In-Reply-To: <206268@nixpkgs.nixlore.dev>
-References: <206268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: init at 1.27.2.13801
+Date: Tue, 24 Jan 2023 11:50:06 +0000
+Message-ID: <206288.rc1085185212@nixpkgs.nixlore.dev>
+In-Reply-To: <206288.rc1063964231@nixpkgs.nixlore.dev>
+References: <206288@nixpkgs.nixlore.dev> <206288.rc1063964231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206268#issuecomment-1401560656
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206288#discussion_r1085185212
+X-GitHub-Login: AnatolyPopov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #212390
+> diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    cp -r ${appimageContents}/.DirIcon $out/share/icons/${name}.svg
+> +    cp -r ${desktopItem}/share/applications/*  $out/share/applications/
+> +    makeWrapper ${appimage}/bin/${name} $out/bin/${name} --append-flags "--update-failed"
+> +  '';
+> +  meta = with lib; {
+> +    description = "Jetbrains Toolbox";
+> +    homepage = "https://jetbrains.com/";
+> +    license = licenses.gpl3Only;
+
+Fixed.
