@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] eks-node-viewer: init at 0.2.0
-Date: Mon, 23 Jan 2023 23:17:54 +0000
-Message-ID: <210510.rc1084670014@nixpkgs.nixlore.dev>
-In-Reply-To: <210510.patch.d52fbe60ff18@nixpkgs.nixlore.dev>
-References: <210510@nixpkgs.nixlore.dev> <210510.patch.d52fbe60ff18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] deepin(library): init at 20.8
+Date: Tue, 24 Jan 2023 01:36:50 +0000
+Message-ID: <210477.rc1084745517@nixpkgs.nixlore.dev>
+In-Reply-To: <210477.rc1070547785@nixpkgs.nixlore.dev>
+References: <210477@nixpkgs.nixlore.dev> <210477.rc1070547785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210510#discussion_r1084670014
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477#discussion_r1084745517
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/eks-node-viewer/default.nix b/pkgs/applications/networking/cluster/eks-node-viewer/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/desktops/deepin/library/image-editor/default.nix b/pkgs/desktops/deepin/library/image-editor/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "eks-node-viewer";
-> +  version = "2022-12-10";
+> +    substituteInPlace libimageviewer/CMakeLists.txt --replace '/usr' '$out'
+> +    substituteInPlace libimagevisualresult/CMakeLists.txt --replace '/usr' '$out'
+> +  '';
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "awslabs";
-> +    repo = pname;
-> +    rev = version;
+> +  nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
+> +
+> +  buildInputs = [
+> +    dtk
 
-The repo has no tags or branch named like this.
+The `dtk` build input should also be removed from `pkgs/desktops/deepin/library/image-editor/default.nix`, I suppose.
