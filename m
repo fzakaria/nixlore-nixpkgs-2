@@ -1,30 +1,28 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb: 2.9.1 -> 2.9.2
-Date: Tue, 24 Jan 2023 19:26:23 +0000
-Message-ID: <212467.r1268151931@nixpkgs.nixlore.dev>
-In-Reply-To: <212467@nixpkgs.nixlore.dev>
-References: <212467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add qtbase
+Date: Tue, 24 Jan 2023 19:32:45 +0000
+Message-ID: <212460.c1402483810@nixpkgs.nixlore.dev>
+In-Reply-To: <212460@nixpkgs.nixlore.dev>
+References: <212460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212467#pullrequestreview-1268151931
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212460#issuecomment-1402483810
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> It seems to already build fine? Have you tested on the latest nixos-unstable?
 
-It doesn't run:
-`machine # [   26.600244] postgres[975]: [975] FATAL:  could not load library "/nix/store/1q1py7cbqkizxlpimk6mklka5plwjrd2-postgresql-and-plugins-13.9/lib/timescaledb.so": /nix/store/1q1py7cbqkizxlpimk6mklka5plwjrd2-postgresql-and-plugins-13.9/lib/timescaledb.so: undefined symbol: errstart_cold`
-
-Diff in `//nixpkgs/nixos/tests/postgresql.nix` to test:
-```diff
-        services.postgresql = {
-          enable = true;
-          package = postgresql-package;
-+         extraPlugins = [ pkgs.timescaledb ];
-+         settings.shared_preload_libraries = "timescaledb";
-        };
+Checked in master branch.
+The `murmur` dependencies include the `qttools` package, but it is not used directly:
+```
+nix show-derivation -f ./default.nix murmur
+...
+"nativeBuildInputs": "/nix/store/j0mq22m4pkizxxpi98x1bbjd3nf7mzfs-cmake-3.24.3 /nix/store/5cip8xpjb9g10nwyzyslxpck3anc4r4h-pkg-config-wrapper-0.29.2 /nix/store/abax98471z8fshv4b9p46bkh3lxmpy0z-python3-3.10.9 /nix/store/8pqhafkn9wh8rqwlw8a0zqiswsxpv941-hook /nix/store/apb89vb082a80pgkr2495xdhd73bvq8s-qttools-5.15.8-dev",
+...
 ```
 
-P.S. It was already broken before, but with `undefined symbol: table_open` instead, so something has probably changed.
+> (just to set the flag)
+
+Add `config.fonts.fontconfig.enable = true` ? From is already present in the `environment.noXlibs`.
