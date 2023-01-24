@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-error-reporting: 1.8.0 -> 1.8.1
-Date: Tue, 24 Jan 2023 20:30:12 +0000
-Message-ID: <212482.patch.46faa4a17310@nixpkgs.nixlore.dev>
-In-Reply-To: <212482@nixpkgs.nixlore.dev>
-References: <212482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] disable tpm-crb on riscv64
+Date: Tue, 24 Jan 2023 20:31:41 +0000
+Message-ID: <212268.c1402603063@nixpkgs.nixlore.dev>
+In-Reply-To: <212268@nixpkgs.nixlore.dev>
+References: <212268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212482/commits/46faa4a1731027411b4b4f6c78e406493a27296b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212268#issuecomment-1402603063
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-error-reporting/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is acpi not an x86 thing?
 
-diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index e0b495b92af6..5a062f4a85c2 100644
---- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-error-reporting";
--  version = "1.8.0";
-+  version = "1.8.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XFOgoe6xphHyp/zbd+RR+9dXebMcU7/c2ETFGy+lg3U=";
-+    hash = "sha256-Xl+Jc05daQZPh4xggf/JYYlJ5Lx6LafqWhMcVdk/r6o=";
-   };
- 
-   propagatedBuildInputs = [
+It can be used on [ARM Servers](https://docs.kernel.org/arm64/arm-acpi.html), [Raspberry Pi's](https://lore.kernel.org/all/20211201182339.GG1220664@bill-the-cat/T/) and in the future probably with [RISC-V Servers](https://lpc.events/event/11/contributions/1099/attachments/781/1602/LPC_2021_ACPI_RISCV_Sunil.pdf) as well.
