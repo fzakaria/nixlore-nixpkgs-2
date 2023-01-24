@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibata-extra-cursors: mark as broken
-Date: Tue, 24 Jan 2023 17:21:38 +0000
-Message-ID: <212461.c1402309668@nixpkgs.nixlore.dev>
-In-Reply-To: <212461@nixpkgs.nixlore.dev>
-References: <212461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metadata-cleaner: 2.3.1 -> 2.4.0
+Date: Tue, 24 Jan 2023 17:22:10 +0000
+Message-ID: <212360.merged.1674580930@nixpkgs.nixlore.dev>
+In-Reply-To: <212360@nixpkgs.nixlore.dev>
+References: <212360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212461#issuecomment-1402309668
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212360
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as bdf53b62578d5ef385f6bf0be59f42d1212c509a.
