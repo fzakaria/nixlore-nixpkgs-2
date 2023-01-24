@@ -1,34 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dateparser: patch ReDoS
-Date: Tue, 24 Jan 2023 02:53:22 +0000
-Message-ID: <212352.patch.7ad3c78cf0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <212352@nixpkgs.nixlore.dev>
-References: <212352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitor: 0.14.0 -> 0.15.0
+Date: Tue, 24 Jan 2023 02:56:15 +0000
+Message-ID: <212230.merged.1674528975@nixpkgs.nixlore.dev>
+In-Reply-To: <212230@nixpkgs.nixlore.dev>
+References: <212230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212352/commits/7ad3c78cf0b6472c2acc39741d4024f51c802f7b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212230
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dateparser/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index ca9e2f823748..b6b8d6dede98 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -34,6 +34,11 @@ buildPythonPackage rec {
- 
-   patches = [
-     ./regex-compat.patch
-+    (fetchpatch {
-+      name = "prevent-redos-in-spanish-sentence-splitting-regex.patch";
-+      url = "https://github.com/scrapinghub/dateparser/pull/1084.patch";
-+      hash = "sha256-5dJ4TnrM0Eq9W02GWOTEpRnZzk1QzNQEc7JbEPfDVgY=";
-+    })
-   ];
- 
-   postPatch = ''
+Merged into master as 836b0d2fab2f24e19f28c5c8091f334b9a311836.
