@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.4.0 -> 2.5.0
-Date: Tue, 24 Jan 2023 13:43:37 +0000
-Message-ID: <212377.c1401972007@nixpkgs.nixlore.dev>
-In-Reply-To: <212377@nixpkgs.nixlore.dev>
-References: <212377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime-music: remove python-Levenshtein
+Date: Tue, 24 Jan 2023 13:47:48 +0000
+Message-ID: <212425.c1401978170@nixpkgs.nixlore.dev>
+In-Reply-To: <212425@nixpkgs.nixlore.dev>
+References: <212425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212377#issuecomment-1401972007
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212425#issuecomment-1401978170
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212377` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> In #208232 python-Levenshtein was removed.
 
-  2 packages failed to build:
-
-- python311Packages.celery-redbeat
-- python311Packages.fastapi-mail
-
-  5 packages built:
-
-- baserow
-- python310Packages.celery-redbeat
-- python310Packages.fakeredis
-- python310Packages.fastapi-mail
-- python311Packages.fakeredis
+It was a duplicate package, use `levenshtein` instead.
