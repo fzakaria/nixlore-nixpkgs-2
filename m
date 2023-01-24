@@ -1,27 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Misc changes
-Date: Tue, 24 Jan 2023 16:31:34 +0000
-Message-ID: <212123.rc1085583625@nixpkgs.nixlore.dev>
-In-Reply-To: <212123.patch.e9c4598ccba3@nixpkgs.nixlore.dev>
-References: <212123@nixpkgs.nixlore.dev> <212123.patch.e9c4598ccba3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Tue, 24 Jan 2023 16:32:09 +0000
+Message-ID: <212328.rc1085584397@nixpkgs.nixlore.dev>
+In-Reply-To: <212328.rc1085174699@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev> <212328.rc1085174699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212123#discussion_r1085583625
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085584397
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/wallutils/default.nix b/pkgs/tools/graphics/wallutils/default.nix
-> @@ -1,57 +1,70 @@
+> diff --git a/pkgs/development/libraries/flutter-engine/deps.nix b/pkgs/development/libraries/flutter-engine/deps.nix
+> @@ -0,0 +1,735 @@
 > [...]
->      description = "Utilities for handling monitors, resolutions, and (timed) wallpapers";
->      inherit (src.meta) homepage;
-> -    license = licenses.bsd3;
-> -    maintainers = with maintainers; [ ];
-> -    platforms = platforms.linux;
-> +    license = lib.licenses.bsd3;
-> +    maintainers = [ lib.maintainers.AndersonTorres ];
-> +    inherit (wayland.meta) platforms;
+> +    url = "https://${owner}.googlesource.com/${repo}.git";
+> +    inherit rev sha256 fetchSubmodules;
+> +  };
+> +
+> +  toolchainArch = if hostPlatform.isx86_64 then "amd64" else if hostPlatform.isAarch64 then "aarch64" else throws "Unsupported platform";
+> +  ## Note: this must match Flutter Engine's DEPS file
+> +in {
+> +  "src/buildtools/linux-x64/clang" = fetchcipd {
 
-This would include darwin, unfortunately...
+flutter's clang &rarr; posix_spawn failed
+
+nixpkgs' clang &rarr; `/nix/store/178vvank67pg2ckr5ic5gmdkm3ri72f3-binutils-2.39/bin/ld: cannot find -lstdc++: No such file or directory`
+seems like compiler flags are wrong
+see the `toolchain.ninja` file (where is it generated? by `gn`?)
