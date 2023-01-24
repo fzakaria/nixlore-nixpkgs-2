@@ -1,15 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.14.3 -> 0.14.5
-Date: Tue, 24 Jan 2023 17:46:28 +0000
-Message-ID: <212212.merged.1674582388@nixpkgs.nixlore.dev>
-In-Reply-To: <212212@nixpkgs.nixlore.dev>
-References: <212212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Tue, 24 Jan 2023 17:48:18 +0000
+Message-ID: <212328.rc1085682018@nixpkgs.nixlore.dev>
+In-Reply-To: <212328.rc1085132502@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev> <212328.rc1085132502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212212
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085682018
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e9c6c2cfdd7580d436ba57dc65b01e0b1722030.
+> diff --git a/pkgs/development/libraries/flutter-engine/package.nix b/pkgs/development/libraries/flutter-engine/package.nix
+> @@ -0,0 +1,177 @@
+> +## RFC: should we use "hostPackages" to get the packages we need for "nativeBuildInputs"?
+> +{ lib, stdenv, stdenvNoCC, hostPlatform, callPackage, fetchFromGitHub, fetchurl, writeText,
+> +  ninja, gnumake, patchelf, python3, clang-tools, pkg-config, openssh, git, gclient-wrapped }:
+
+Done
