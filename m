@@ -1,18 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: add qtbase
-Date: Tue, 24 Jan 2023 20:20:40 +0000
-Message-ID: <212460.c1402581809@nixpkgs.nixlore.dev>
-In-Reply-To: <212460@nixpkgs.nixlore.dev>
-References: <212460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.marco: 1.26.0 -> 1.26.1
+Date: Tue, 24 Jan 2023 20:22:04 +0000
+Message-ID: <212431.r1268239036@nixpkgs.nixlore.dev>
+In-Reply-To: <212431@nixpkgs.nixlore.dev>
+References: <212431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212460#issuecomment-1402581809
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212431#pullrequestreview-1268239036
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So is your change for closure disk size improvements?
+Approved.
 
-This change is only required to build the `murmur` package correctly when the `environment.noXlibs` variable is active.
-Or where can this change be moved to?
+Reviewed-by: ckiee <ckiee@users.noreply.github.com>
