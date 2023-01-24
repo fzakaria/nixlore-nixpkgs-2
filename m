@@ -1,52 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] awstats: add changelog to meta
-Date: Tue, 24 Jan 2023 21:27:39 +0000
-Message-ID: <212492.patch.5a2d98d6b2d1@nixpkgs.nixlore.dev>
-In-Reply-To: <212492@nixpkgs.nixlore.dev>
-References: <212492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add qtbase
+Date: Tue, 24 Jan 2023 21:30:15 +0000
+Message-ID: <212460.c1402699372@nixpkgs.nixlore.dev>
+In-Reply-To: <212460@nixpkgs.nixlore.dev>
+References: <212460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212492/commits/5a2d98d6b2d1a78d17acd0213ac2b84a4072b7a6
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212460#issuecomment-1402699372
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/awstats/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/awstats/default.nix b/pkgs/tools/system/awstats/default.nix
-index 83625e305114..21b76adf3e59 100644
---- a/pkgs/tools/system/awstats/default.nix
-+++ b/pkgs/tools/system/awstats/default.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchurl, perlPackages, jdk }:
-+{ lib
-+, fetchurl
-+, perlPackages
-+, jdk
-+}:
- 
- perlPackages.buildPerlPackage rec {
-   pname = "awstats";
-@@ -15,6 +19,7 @@ perlPackages.buildPerlPackage rec {
-   '';
- 
-   outputs = [ "bin" "out" "doc" ]; # bin just links the user-run executable
-+
-   propagatedBuildOutputs = [ ]; # otherwise out propagates bin -> cycle
- 
-   buildInputs = with perlPackages; [ ]; # plugins will need some
-@@ -53,10 +58,10 @@ perlPackages.buildPerlPackage rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://www.awstats.org/docs/awstats_changelog.txt";
-     description = "Real-time logfile analyzer to get advanced statistics";
-     homepage = "https://awstats.org";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-   };
- }
--
+```
+ckie@cookiemonster ~/git/nixpkgs -> nix-build -E 'let tlp= import ./. {}; in (tlp.nixos ({pkgs, ...}:{ environment.noXlibs = true; boot.isContainer = true; system.build.a = pkgs.murmur;})).a'
+/nix/store/fggw966hdanpkqfb15yynxv9fmm4xwyn-murmur-1.4.287
+```
+✨
