@@ -1,27 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 21:46:48 +0000
-Message-ID: <212328.rc1085972942@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add qtbase
+Date: Tue, 24 Jan 2023 21:46:58 +0000
+Message-ID: <212460.c1402733421@nixpkgs.nixlore.dev>
+In-Reply-To: <212460@nixpkgs.nixlore.dev>
+References: <212460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085972942
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212460#issuecomment-1402733421
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/depot_tools/default.nix b/pkgs/development/tools/depot_tools/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    version = "git_revision:89ada246fcbf10f330011e4991d017332af2365b";
-> +
-> +    # Get from "cipd_client_version.digests" in depot_tools
-> +    hashes = builtins.listToAttrs (map (line:
-> +      let
-> +        segments = builtins.split " +" line;
-> +      in { name = builtins.head segments; value = lib.last segments; })
-> +    (lib.filter (line: !(hasPrefix "#" line || line == "")) (splitString "\n" (readFile ./cipd_client_version.digests))));
-
-use the file `${depot_tools.outPath}/cipd_client_version.digests`
+@ckiee thanks!
