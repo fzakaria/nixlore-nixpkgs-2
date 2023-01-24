@@ -1,29 +1,20 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 08:12:52 +0000
-Message-ID: <212328.rc1084924804@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.garminconnect: 0.1.50 -> 0.1.51
+Date: Tue, 24 Jan 2023 08:12:55 +0000
+Message-ID: <212383.c1401529332@nixpkgs.nixlore.dev>
+In-Reply-To: <212383@nixpkgs.nixlore.dev>
+References: <212383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1084924804
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212383#issuecomment-1401529332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchcipd/builder.sh b/pkgs/build-support/fetchcipd/builder.sh
-> @@ -0,0 +1,5 @@
-> +source $stdenv/setup
-> +
-> +cipd ensure -root $NIX_BUILD_TOP -ensure-file $ensureFile
-> +mkdir -p $out
-> +cp -r $(readlink -e $NIX_BUILD_TOP/src)/* $out
+Result of `nixpkgs-review pr 212383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-or simply
+  2 packages built:
 
-```sh
-cipd ensure -root $out -ensure-file $ensureFile
-```
-
-problem with `cp dir1/* dir2/`: dotfiles are not copied (fix: shopt -s dotglob)
+- python310Packages.garminconnect
+- python311Packages.garminconnect
