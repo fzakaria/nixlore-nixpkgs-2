@@ -1,19 +1,27 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add llvm packages 15
-Date: Tue, 24 Jan 2023 03:08:31 +0000
-Message-ID: <209536.c1401338408@nixpkgs.nixlore.dev>
-In-Reply-To: <209536@nixpkgs.nixlore.dev>
-References: <209536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: get rid of `with lib;` and friends
+Date: Tue, 24 Jan 2023 03:13:39 +0000
+Message-ID: <209325.rc1084780891@nixpkgs.nixlore.dev>
+In-Reply-To: <209325.rc1064223409@nixpkgs.nixlore.dev>
+References: <209325@nixpkgs.nixlore.dev> <209325.rc1064223409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#issuecomment-1401338408
-X-GitHub-Login: nektro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209325#discussion_r1084780891
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think so, since it doesn't build under aarch64-linux.
+> diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+> @@ -1,8 +1,9 @@
+>  { config, lib, pkgs, ... }:
+>  
+> -with lib;
+> -
+>  let
+> +  inherit (lib)
+> +    literalExpression mdDoc mkIf mkMerge mkOption mkRenamedOptionModule types;
 
-then why does hydra have all the checks set to green?
+> It is empty to convey that the package needs a maintainer.
 
-edit: oh its the ones that are gray that didnt report a status back to github
+What is the difference for `meta.maintainers = [ ];`?
