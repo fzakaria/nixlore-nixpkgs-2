@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flask_login: 0.6.1 -> 0.6.2
-Date: Sun, 22 Jan 2023 03:35:01 +0000
-Message-ID: <184492.closed.1674358501@nixpkgs.nixlore.dev>
-In-Reply-To: <184492@nixpkgs.nixlore.dev>
-References: <184492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpg123: 1.29.3 -> 1.31.1
+Date: Tue, 24 Jan 2023 05:02:37 +0000
+Message-ID: <184379.merged.1674536557@nixpkgs.nixlore.dev>
+In-Reply-To: <184379@nixpkgs.nixlore.dev>
+References: <184379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184492
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184379
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 22e731bdf2956e762d951221fff884d2e3ad211c.
