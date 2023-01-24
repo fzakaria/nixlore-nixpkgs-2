@@ -1,55 +1,54 @@
-From: "damhiya" <damhiya@users.noreply.github.com>
+From: "thyol" <thyol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Suspend does not work
-Date: Tue, 24 Jan 2023 11:42:53 +0000
-Message-ID: <212415@nixpkgs.nixlore.dev>
+Subject: flexoptix-app build error 404
+Date: Tue, 24 Jan 2023 11:43:01 +0000
+Message-ID: <212416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212415
-X-GitHub-Login: damhiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212416
+X-GitHub-Login: thyol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I can't suspend my system with recent nixos-unstable branch. This is the related kernel log.
-```
-[  147.167036] sof-audio-pci-intel-tgl 0000:00:1f.3: hda_dsp_set_hw_params_upon_resume: failure in hda_dsp_dais_suspend
-[  147.167039] sof-audio-pci-intel-tgl 0000:00:1f.3: error: setting hw_params flag during suspend -22
-[  147.167040] sof-audio-pci-intel-tgl 0000:00:1f.3: PM: pci_pm_suspend(): snd_sof_suspend+0x0/0x10 [snd_sof] returns -22
-[  147.167051] sof-audio-pci-intel-tgl 0000:00:1f.3: PM: dpm_run_callback(): pci_pm_suspend+0x0/0x160 returns -22
-[  147.167054] sof-audio-pci-intel-tgl 0000:00:1f.3: PM: failed to suspend async: error -22
-[  147.492087] PM: Some devices failed to suspend, or early wake event detected
-```
-
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Install pipewire with recent nixos-unstable branch (1b1f50645af2a70dc93eae18bfd88d330bfbcf7f)
-2. run `systemctl suspend`
+1. nix-shell -p flexoptix-app
 
-### Expected behavior
-The system should suspend without error.
+### Build log
+```
+building '/nix/store/zcjhh13xzdn7s5jgghnin6j3lij1vcwx-flexoptix-app-5.13.1.AppImage.drv'...
 
+trying https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.5.13.1.AppImage
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+trying https://www.flexoptix.net/static/frontend/Flexoptix/default/en_US/files/99-tprogrammer.rules
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+copying path '/nix/store/nrj5bvmib14wvg6asg62s7h9n1zc508s-SDL2_mixer-2.0.4' from 'https://cache.nixos.org'...
+  0   196    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download flexoptix-app-5.13.1.AppImage from any mirror
+```
 ### Additional context
-There is a related report on pipewire: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2960
-It seems the problem occurs with pipewire 0.3.64
-
-One possible solution is reverting https://github.com/NixOS/nixpkgs/pull/210351 and wait until the upstream fix the bug. Suspending is critical for laptop.
+Add any other context about the problem here.
 
 ### Notify maintainers
-@jtojnar @kranzes @K900 
+
+@dasJ
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.0.19, NixOS, 23.05 (Stoat), 23.05.20230123.1b1f506`
+ - host os: `Linux 5.15.89, NixOS, 22.11 (Raccoon), 22.11.1876.339fc3dcc98`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - channels(aron): `""`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/212415
+GitHub: https://github.com/NixOS/nixpkgs/issues/212416
