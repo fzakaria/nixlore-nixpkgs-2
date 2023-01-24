@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.garminconnect: 0.1.50 -> 0.1.51
-Date: Tue, 24 Jan 2023 08:05:46 +0000
-Message-ID: <212383.patch.5e58b5f6790a@nixpkgs.nixlore.dev>
-In-Reply-To: <212383@nixpkgs.nixlore.dev>
-References: <212383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimacy: init at 0.6.2
+Date: Tue, 24 Jan 2023 08:06:56 +0000
+Message-ID: <212255.rc1084919144@nixpkgs.nixlore.dev>
+In-Reply-To: <212255.patch.22c85eab53fa@nixpkgs.nixlore.dev>
+References: <212255@nixpkgs.nixlore.dev> <212255.patch.22c85eab53fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212383/commits/5e58b5f6790a5028208baed2d43a0ceaf38978ad
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212255#discussion_r1084919144
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/cyberjunky/python-garminconnect/releases/tag/0.1.51
----
- pkgs/development/python-modules/garminconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/minimacy/default.nix b/pkgs/development/compilers/minimacy/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  NIX_CFLAGS_COMPILE = "-Wno-unused-result";
+> +
+> +  patchPhase = lib.optional stdenv.isDarwin
+> +    ''
+> +      substituteInPlace ./macos/cmdline/makefile \
+> +        --replace gcc cc
 
-diff --git a/pkgs/development/python-modules/garminconnect/default.nix b/pkgs/development/python-modules/garminconnect/default.nix
-index 6d9db5a901c5..9a4303b1dd5e 100644
---- a/pkgs/development/python-modules/garminconnect/default.nix
-+++ b/pkgs/development/python-modules/garminconnect/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "garminconnect";
--  version = "0.1.50";
-+  version = "0.1.51";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "cyberjunky";
-     repo = "python-garminconnect";
-     rev = "refs/tags/${version}";
--    hash = "sha256-M9FH8xbNo5NF2PktiG4SpZl4tjH7H937Rbqhe6VV+Bk=";
-+    hash = "sha256-SEolk0bbq3vNNMFz5B/qELaiCFCZFXJD4zTH8hBUX+Y=";
-   };
- 
-   propagatedBuildInputs = [
+`$(CC)` is more proper, as for cross compilation scenarios, the compiler could be prefixed with the target name resulting in something like `riscv64-unknown-gnu-gcc`
