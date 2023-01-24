@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfstudio: remove libgccjit dependency
-Date: Tue, 24 Jan 2023 00:14:23 +0000
-Message-ID: <211334.rc1084700253@nixpkgs.nixlore.dev>
-In-Reply-To: <211334.patch.210852bd518f@nixpkgs.nixlore.dev>
-References: <211334@nixpkgs.nixlore.dev> <211334.patch.210852bd518f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yark: init at 1.2.3
+Date: Tue, 24 Jan 2023 01:30:35 +0000
+Message-ID: <211269.rc1084743188@nixpkgs.nixlore.dev>
+In-Reply-To: <211269.rc1084066083@nixpkgs.nixlore.dev>
+References: <211269@nixpkgs.nixlore.dev> <211269.rc1084066083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211334#discussion_r1084700253
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211269#discussion_r1084743188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
-> @@ -49,7 +50,7 @@ in
->        sha256 = "sha256-wQgVWz2kS+XkrqvCAUishizfDrCwGyVDAAU4Yzj4uYU=";
->      };
->      extraBuildInputs = [
-> -      libgccjit #for libstdc++.so.6 and libgomp.so.1
-> +      (lib.getLib gcc)  # for libstdc++.so.6 and libgomp.so.1
+> diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  # There aren't any unit tests. If test discovery runs, it will crash, halting the build.
+> +  # When upstream adds unit tests, please configure them here. Thanks! ~ C.
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "YouTube archiving made simple";
+> +    homepage = "https://github.com/Owez/yark";
+> +    license = licenses.mit;
 
-Does `stdenv.cc.cc.lib` work here?
+@MostAwesomeDude would you like to open a followup PR adding yourself as a maintainer?
