@@ -1,15 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages: use libcxxrt on FreeBSD
-Date: Tue, 24 Jan 2023 21:18:40 +0000
-Message-ID: <211230.merged.1674595120@nixpkgs.nixlore.dev>
-In-Reply-To: <211230@nixpkgs.nixlore.dev>
-References: <211230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils: 2.39 -> 2.40
+Date: Tue, 24 Jan 2023 22:59:42 +0000
+Message-ID: <211126.c1402799385@nixpkgs.nixlore.dev>
+In-Reply-To: <211126@nixpkgs.nixlore.dev>
+References: <211126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211230
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211126#issuecomment-1402799385
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ae30c9f45a82bae0e8a41be1ff75858801765ce.
+Fixing minor snag on `darwin` where `allowedRequisites` had to be extended slightly to cover split `binutils` as:
+
+```diff
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -733,6 +733,7 @@ rec {
+         pcre.out
+         gettext
+         binutils.bintools
++        binutils.bintools.lib
+         darwin.binutils
+         darwin.binutils.bintools
+         curl.out
+```
+
+It does not affect existing linux builds.
