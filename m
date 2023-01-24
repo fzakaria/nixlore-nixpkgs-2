@@ -1,22 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 22:08:12 +0000
-Message-ID: <212328.rc1085993048@nixpkgs.nixlore.dev>
-In-Reply-To: <212328.rc1085978856@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev> <212328.rc1085978856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nurl: 0.3.5 -> 0.3.6
+Date: Tue, 24 Jan 2023 22:09:05 +0000
+Message-ID: <212464.merged.1674598145@nixpkgs.nixlore.dev>
+In-Reply-To: <212464@nixpkgs.nixlore.dev>
+References: <212464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085993048
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212464
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -497,6 +499,8 @@ with pkgs;
->  
->    frugal = callPackage ../development/tools/frugal { };
->  
-> +  gclient-wrapped = callPackage ../development/tools/gclient-wrapped {};
-
-That kinda makes sense except `kubernetes-helm-wrapped` is one that has wrapped in its name.
+Merged into master as 0327a40ccb0252764b583f3f09297f1bf60d535e.
