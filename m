@@ -1,19 +1,20 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-livesplit-one: init at 0.2.0
-Date: Tue, 24 Jan 2023 08:20:40 +0000
-Message-ID: <212262.r1266987541@nixpkgs.nixlore.dev>
-In-Reply-To: <212262@nixpkgs.nixlore.dev>
-References: <212262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.gehomesdk: 0.5.7 -> 0.5.8
+Date: Tue, 24 Jan 2023 08:21:50 +0000
+Message-ID: <212380.c1401539359@nixpkgs.nixlore.dev>
+In-Reply-To: <212380@nixpkgs.nixlore.dev>
+References: <212380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212262#pullrequestreview-1266987541
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212380#issuecomment-1401539359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 212380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change the PR title and commit message to `obs-studio-plugins.obs-livesplit-one: init at 0.2.0`. This lets the CI test the changes.
+  2 packages built:
 
-I'll try out the plugin later.
+- python310Packages.gehomesdk
+- python311Packages.gehomesdk
