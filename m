@@ -1,15 +1,20 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.9.0 -> 2.10.0
-Date: Tue, 24 Jan 2023 22:36:35 +0000
-Message-ID: <212458.merged.1674599795@nixpkgs.nixlore.dev>
-In-Reply-To: <212458@nixpkgs.nixlore.dev>
-References: <212458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] changelogger: 0.5.3 -> 0.6.0
+Date: Tue, 24 Jan 2023 22:38:38 +0000
+Message-ID: <212499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212458
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212499
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ccfb9191d6b6f334eab817b007f377893aa5bb.
+Bot-based backport to `release-22.11`, triggered by a label in #212106.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212499
+base-commit: 27e8a1d48d619864dbd2478694cd9dda95765d57
