@@ -1,87 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sublime-music: rename python-Levenshtein
-Date: Tue, 24 Jan 2023 13:16:25 +0000
-Message-ID: <212425.patch.83f2d1f1e934@nixpkgs.nixlore.dev>
-In-Reply-To: <212425@nixpkgs.nixlore.dev>
-References: <212425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n98-magerun: init at 2.3.0, n98-magerun2: init at 6.1.1
+Date: Tue, 24 Jan 2023 13:16:34 +0000
+Message-ID: <212296.c1401934356@nixpkgs.nixlore.dev>
+In-Reply-To: <212296@nixpkgs.nixlore.dev>
+References: <212296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212425/commits/83f2d1f1e9349d58ee13de39ced75a8d3d4419d0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212296#issuecomment-1401934356
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/sublime-music/default.nix           | 34 +++++++++++--------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+Hi @fballiano,
 
-diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-index 7b30e85ee56d..d469c9689a5d 100644
---- a/pkgs/applications/audio/sublime-music/default.nix
-+++ b/pkgs/applications/audio/sublime-music/default.nix
-@@ -1,5 +1,5 @@
--{ fetchFromGitLab
--, lib
-+{ lib
-+, fetchFromGitLab
- , python3Packages
- , gobject-introspection
- , gtk3
-@@ -9,8 +9,10 @@
- , chromecastSupport ? false
- , serverSupport ? false
- , keyringSupport ? true
--, notifySupport ? true, libnotify
--, networkSupport ? true, networkmanager
-+, notifySupport ? true
-+, libnotify
-+, networkSupport ? true
-+, networkmanager
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -38,12 +40,21 @@ python3Packages.buildPythonApplication rec {
-     "python-mpv"
-   ];
- 
-+  postPatch = ''
-+    sed -i "/--cov/d" setup.cfg
-+    sed -i "/--no-cov-on-fail/d" setup.cfg
-+    # https://github.com/sublime-music/sublime-music/pull/370
-+    # Can be removed in later versions (probably > 0.11.16)
-+    substituteInPlace pyproject.toml \
-+      --replace 'python-Levenshtein = "^0.12.0"' 'Levenshtein = ">0.12.0"'
-+  '';
-+
-   buildInputs = [
-     gtk3
-     pango
-   ]
--   ++ lib.optional notifySupport libnotify
--   ++ lib.optional networkSupport networkmanager
-+  ++ lib.optional notifySupport libnotify
-+  ++ lib.optional networkSupport networkmanager
-   ;
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -59,16 +70,11 @@ python3Packages.buildPythonApplication rec {
-     requests
-     semver
-   ]
--   ++ lib.optional chromecastSupport PyChromecast
--   ++ lib.optional keyringSupport keyring
--   ++ lib.optional serverSupport bottle
-+  ++ lib.optional chromecastSupport PyChromecast
-+  ++ lib.optional keyringSupport keyring
-+  ++ lib.optional serverSupport bottle
-   ;
- 
--  postPatch = ''
--    sed -i "/--cov/d" setup.cfg
--    sed -i "/--no-cov-on-fail/d" setup.cfg
--  '';
--
-   # hook for gobject-introspection doesn't like strictDeps
-   # https://github.com/NixOS/nixpkgs/issues/56943
-   strictDeps = false;
+I don't think making a fork is a good solution.
+
+I think that the best temporary solution is to use https://github.com/netz98/n98-magerun1-dist until things are sorted out.
+By using this repo, you get the benefit of having `magerun` always up to date in Nix/NixOS without worrying about doing it yourself.
