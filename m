@@ -1,41 +1,78 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] panamax: 1.0.3 -> 1.0.6
-Date: Tue, 24 Jan 2023 15:31:46 +0000
-Message-ID: <212443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] panamax: 1.0.3 -> 1.0.6
+Date: Tue, 24 Jan 2023 15:31:47 +0000
+Message-ID: <212443.patch.37cab2f8e793@nixpkgs.nixlore.dev>
+In-Reply-To: <212443@nixpkgs.nixlore.dev>
+References: <212443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212443/commits/37cab2f8e793e2038ea6019d5787482b09f01a37
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-closes #212404
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212443
-base-commit: b3c86fff5bcfd65fff9a76a093315c9a585087bf
+ .../tools/rust/panamax/default.nix            | 25 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/panamax/default.nix b/pkgs/development/tools/rust/panamax/default.nix
+index 0d040afd421d..6dd1d5e32bd8 100644
+--- a/pkgs/development/tools/rust/panamax/default.nix
++++ b/pkgs/development/tools/rust/panamax/default.nix
+@@ -1,19 +1,34 @@
+-{ lib, rustPlatform, fetchCrate, pkg-config, openssl, stdenv, Security }:
++{ lib
++, rustPlatform
++, fetchCrate
++, pkg-config
++, libgit2
++, openssl
++, zlib
++, stdenv
++, darwin
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "panamax";
+-  version = "1.0.3";
++  version = "1.0.6";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-w4waFdzd/Ps0whOp39QLBE/YF2eyc4t2Ili7FskUt1M=";
++    sha256 = "sha256-/JW2QB5PtwKo0TLU/QmkgsE6/ne+51EVmWyGn7Lljdw=";
+   };
+ 
+-  cargoSha256 = "sha256-52snmkTFHI26xJo9qJkmqh1M5lLzhDxw8WT6uFd57aw=";
++  cargoSha256 = "sha256-aKdDismdPcExqznS6S2LvAij6gv9/Hw2FBvkhr9rJGo=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
++  buildInputs = [
++    libgit2
++    openssl
++    zlib
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
+ 
+   meta = with lib; {
+     description = "Mirror rustup and crates.io repositories for offline Rust and cargo usage";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 71d2342c0224..f08278b93d2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15719,9 +15719,7 @@ with pkgs;
+   maturin = callPackage ../development/tools/rust/maturin {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  panamax = callPackage ../development/tools/rust/panamax {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  panamax = callPackage ../development/tools/rust/panamax { };
+ 
+   ograc = callPackage ../development/tools/rust/ograc { };
+ 
