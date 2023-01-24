@@ -1,19 +1,20 @@
-From: "jshholland" <jshholland@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime-music: remove python-Levenshtein
-Date: Tue, 24 Jan 2023 13:42:22 +0000
-Message-ID: <212425.r1267521178@nixpkgs.nixlore.dev>
-In-Reply-To: <212425@nixpkgs.nixlore.dev>
-References: <212425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.anybadge: add missing inputs
+Date: Tue, 24 Jan 2023 13:42:59 +0000
+Message-ID: <212429.c1401970746@nixpkgs.nixlore.dev>
+In-Reply-To: <212429@nixpkgs.nixlore.dev>
+References: <212429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212425#pullrequestreview-1267521178
-X-GitHub-Login: jshholland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212429#issuecomment-1401970746
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 212429` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me, builds and runs fine on my x86_64-linux box here. Thanks!
+  2 packages built:
 
-Reviewed-by: jshholland <jshholland@users.noreply.github.com>
+- anybadge (python310Packages.anybadge)
+- python311Packages.anybadge
