@@ -1,23 +1,18 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Tue, 24 Jan 2023 19:25:53 +0000
-Message-ID: <212328.rc1085815471@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb: 2.9.1 -> 2.9.2
+Date: Tue, 24 Jan 2023 19:26:15 +0000
+Message-ID: <212467.rc1085815909@nixpkgs.nixlore.dev>
+In-Reply-To: <212467.patch.8e7698746a71@nixpkgs.nixlore.dev>
+References: <212467@nixpkgs.nixlore.dev> <212467.patch.8e7698746a71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1085815471
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212467#discussion_r1085815909
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flutter-engine/package.nix b/pkgs/development/libraries/flutter-engine/package.nix
-> @@ -0,0 +1,255 @@
-> +## RFC: should we use "hostPackages" to get the packages we need for "nativeBuildInputs"?
-> +{ lib,
+> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+> @@ -8,7 +8,7 @@
 
-avoid duplicating inputs in default.nix and package.nix
-maybe just merge package.nix into default.nix
-
-also, please use nixpkgs-fmt
+On the line above this, can you correct the comment to use `settings` instead of `extraConfig`?
