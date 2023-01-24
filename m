@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timescaledb: 2.9.1 -> 2.9.2
-Date: Tue, 24 Jan 2023 15:11:34 +0000
-Message-ID: <212424.c1402105335@nixpkgs.nixlore.dev>
-In-Reply-To: <212424@nixpkgs.nixlore.dev>
-References: <212424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ipython: 8.4.0 -> 8.8.0
+Date: Tue, 24 Jan 2023 15:13:40 +0000
+Message-ID: <212417.closed.1674573220@nixpkgs.nixlore.dev>
+In-Reply-To: <212417@nixpkgs.nixlore.dev>
+References: <212417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212424#issuecomment-1402105335
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212417
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build postgresqlPackages.timescaledb
+Closed without merging.
