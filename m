@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow-probability: 0.15.0 -> 0.19.0
-Date: Wed, 25 Jan 2023 20:07:58 +0000
-Message-ID: <212421.c1404165461@nixpkgs.nixlore.dev>
-In-Reply-To: <212421@nixpkgs.nixlore.dev>
-References: <212421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vorta: 0.8.9 -> 0.8.10
+Date: Wed, 25 Jan 2023 20:31:33 +0000
+Message-ID: <212547.r1270068636@nixpkgs.nixlore.dev>
+In-Reply-To: <212547@nixpkgs.nixlore.dev>
+References: <212547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212421#issuecomment-1404165461
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212547#pullrequestreview-1270068636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I just realized that nixpkgs-review isn't really going to work on this PR due to tensorflow being broken on master as you mentioned... Hmm I guess best to fix tensorflow first -- otherwise merging this really won't do much good anyways.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
