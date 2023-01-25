@@ -1,24 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hledger-utils: init at 1.12.1 (also init so far unpackaged dependencies)
-Date: Wed, 25 Jan 2023 10:15:08 +0000
-Message-ID: <212407.c1403379180@nixpkgs.nixlore.dev>
-In-Reply-To: <212407@nixpkgs.nixlore.dev>
-References: <212407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.26.1 -> 0.26.2
+Date: Wed, 25 Jan 2023 10:15:14 +0000
+Message-ID: <212535.merged.1674641714@nixpkgs.nixlore.dev>
+In-Reply-To: <212535@nixpkgs.nixlore.dev>
+References: <212535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212407#issuecomment-1403379180
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212535
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212407` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- hledger-utils (python310Packages.hledger-utils)
-- python310Packages.drawille
-- python310Packages.drawilleplot
-- python311Packages.drawille
-- python311Packages.drawilleplot
-- python311Packages.hledger-utils
+Merged into master as 82376f13f9eb75081b500d5a8ebe70f8419283a1.
