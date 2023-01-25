@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet 5 is EOL
-Date: Tue, 24 Jan 2023 01:51:12 +0000
-Message-ID: <173115.closed.1674525072@nixpkgs.nixlore.dev>
-In-Reply-To: <173115@nixpkgs.nixlore.dev>
-References: <173115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.9.2 -> 2.12.2
+Date: Wed, 25 Jan 2023 12:38:33 +0000
+Message-ID: <173294.c1403545040@nixpkgs.nixlore.dev>
+In-Reply-To: <173294@nixpkgs.nixlore.dev>
+References: <173294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/173115
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173294#issuecomment-1403545040
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+superseded by later updates.
