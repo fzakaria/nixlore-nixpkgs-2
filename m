@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "stephaneyfx" <stephaneyfx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] nixos/tests/musescore: fix
-Date: Mon, 23 Jan 2023 23:19:08 +0000
-Message-ID: <203759.merged.1674515948@nixpkgs.nixlore.dev>
-In-Reply-To: <203759@nixpkgs.nixlore.dev>
-References: <203759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfire: 0.7.2 -> 0.7.4
+Date: Wed, 25 Jan 2023 05:16:08 +0000
+Message-ID: <203754.c1403108665@nixpkgs.nixlore.dev>
+In-Reply-To: <203754@nixpkgs.nixlore.dev>
+References: <203754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203759
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203754#issuecomment-1403108665
+X-GitHub-Login: stephaneyfx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as b9c40d63f729d821b465d03443959204c7a7019c.
+May I help with this PR? I got `wayfire` 0.7.5 to build locally. If I should open a separate PR instead, please let me know.
