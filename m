@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] river-tag-overlay: init at 1.0.0
-Date: Tue, 24 Jan 2023 18:18:51 +0000
-Message-ID: <205513.merged.1674584331@nixpkgs.nixlore.dev>
-In-Reply-To: <205513@nixpkgs.nixlore.dev>
-References: <205513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarml: init at unstable-2023-06-25
+Date: Wed, 25 Jan 2023 10:09:53 +0000
+Message-ID: <205407.rc1086439627@nixpkgs.nixlore.dev>
+In-Reply-To: <205407.patch.26e7964ad124@nixpkgs.nixlore.dev>
+References: <205407@nixpkgs.nixlore.dev> <205407.patch.26e7964ad124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205513
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205407#discussion_r1086439627
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 464de79400fb7a95beeaa2217a95e22093a5d68f.
+> diff --git a/pkgs/development/compilers/lunarml/default.nix b/pkgs/development/compilers/lunarml/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +, withExamples ? false
+> +}:
+> +
+> +let
+> +  name = "lunarml";
+> +in
+> +stdenvNoCC.mkDerivation {
+> +  inherit name;
+
+Please use `pname`
