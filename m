@@ -1,15 +1,29 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: set PRINT_MODE:STANDARD on macOS
-Date: Wed, 25 Jan 2023 10:28:57 +0000
-Message-ID: <212423.merged.1674642537@nixpkgs.nixlore.dev>
-In-Reply-To: <212423@nixpkgs.nixlore.dev>
-References: <212423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: backport fix for static linking
+Date: Wed, 25 Jan 2023 10:31:20 +0000
+Message-ID: <212540.rc1086463183@nixpkgs.nixlore.dev>
+In-Reply-To: <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
+References: <212540@nixpkgs.nixlore.dev> <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212423
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212540#discussion_r1086463183
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7607aa2f27f76fedb1e671a72dfee20c8d5388cd.
+> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+> @@ -118,4 +119,13 @@ stdenv.mkDerivation (finalAttrs: {
+>    passthru.tests = {
+>      inherit cmake nix samba;
+>    };
+> +} // lib.optionalAttrs stdenv.hostPlatform.isStatic {
+> +  patches = [
+> +    # fixes static linking; upstream in releases after 3.6.2
+> +    # https://github.com/libarchive/libarchive/pull/1825 merged upstream
+> +    (fetchpatch {
+
+```suggestion
+    (fetchpatch {
+       name = "001-only-add-iconv-to-pc-file-if-needed.patch";
+```
