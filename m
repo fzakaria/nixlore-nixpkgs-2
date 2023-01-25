@@ -1,27 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "maxmoehl" <maxmoehl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] globalprotect-openconnect: 1.4.8 -> 1.4.9
-Date: Wed, 25 Jan 2023 12:15:59 +0000
-Message-ID: <212587.rc1086565007@nixpkgs.nixlore.dev>
-In-Reply-To: <212587.rc1086564536@nixpkgs.nixlore.dev>
-References: <212587@nixpkgs.nixlore.dev> <212587.rc1086564536@nixpkgs.nixlore.dev>
+Subject: Packaging request for csvq
+Date: Wed, 25 Jan 2023 12:17:42 +0000
+Message-ID: <212595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212587#discussion_r1086565007
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212595
+X-GitHub-Login: maxmoehl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-> @@ -1,22 +1,19 @@
-> [...]
-> -    owner = "yuezk";
-> -    repo = "GlobalProtect-openconnect";
-> -    fetchSubmodules = true;
-> -    rev = "v${version}";
-> -    sha256 = "sha256-PQAlGeHVayImKalCNv2SwPcxD0ts4BVSqeo1hKYmnMA=";
-> +  src = fetchurl {
-> +    url = "https://github.com/yuezk/GlobalProtect-openconnect/releases/download/v${version}/globalprotect-openconnect-${version}.tar.gz";
-> +    sha256 = "0b7s3gf0gznlpmf9dxfq77254zlxmpajhzzn3scrdrvf413sjl0f";
+**csvq**
+From the homepage:
+> Csvq is a command line tool to operate CSV files. You can read, update, delete CSV records with SQL-like query.
+> 
+> You can also execute multiple operations sequentially in managed transactions by passing a procedure or using the interactive shell. In the multiple operations, you can use variables, cursors, temporary tables, and other features.
 
-Also, what's the reason for using `fetchurl` instead?
+**Metadata**
+
+* homepage URL: https://mithrandie.github.io/csvq/
+* source URL: https://github.com/mithrandie/csvq
+* license: mit
+* platforms: unix, linux, darwin, bsd, netbsd, openbsd, (windows)
+
+**Note**
+
+I'm just getting started with nix and don't have a lot of experience with the nix DSL. If I find time I could look into this myself but some pointers where to start when submitting new packages are appreciated. If someone else is interested in doing this, that's also fine for me (and will probably be a lot quicker :smile:)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212595
