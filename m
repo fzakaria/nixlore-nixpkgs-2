@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libarchive: backport fix for static linking
-Date: Wed, 25 Jan 2023 12:57:44 +0000
-Message-ID: <212540.c1403567586@nixpkgs.nixlore.dev>
-In-Reply-To: <212540@nixpkgs.nixlore.dev>
-References: <212540@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 13:08:22 +0000
+Message-ID: <212540.rc1086618702@nixpkgs.nixlore.dev>
+In-Reply-To: <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
+References: <212540@nixpkgs.nixlore.dev> <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212540#issuecomment-1403567586
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212540#discussion_r1086618702
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, squash the commits into only one.
+> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+> @@ -118,4 +119,16 @@ stdenv.mkDerivation (finalAttrs: {
+>    passthru.tests = {
+>      inherit cmake nix samba;
+>    };
+> -})
+> +})).overrideAttrs(previousAttrs:
 
-Done.
+Such an elegance!
