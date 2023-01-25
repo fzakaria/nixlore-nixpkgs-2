@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssl_1_1 mark as insecure/remove before 23.05 branchoff
-Date: Wed, 25 Jan 2023 08:25:15 +0000
-Message-ID: <210452.c1403249321@nixpkgs.nixlore.dev>
-In-Reply-To: <210452@nixpkgs.nixlore.dev>
-References: <210452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: option to enable speech synthesis
+Date: Wed, 25 Jan 2023 08:44:04 +0000
+Message-ID: <210453.rc1086347349@nixpkgs.nixlore.dev>
+In-Reply-To: <210453.rc1071298134@nixpkgs.nixlore.dev>
+References: <210453@nixpkgs.nixlore.dev> <210453.rc1071298134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210452#issuecomment-1403249321
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210453#discussion_r1086347349
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] sslsplit: https://github.com/droe/sslsplit/commit/e17de8454a65d2b9ba432856971405dfcf1e7522
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -82,6 +83,7 @@ let
+>              ++ lib.optional sndioSupport sndio
+>              ++ lib.optional jackSupport libjack2
+>              ++ lib.optional smartcardSupport opensc
+> +            ++ lib.optional (cfg.speechSynthesisSupport or false) speechd
+
+@SuperSandro2000 Would you mind clarifying? I'm sorry, I did not understand the problem, I think.
