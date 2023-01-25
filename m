@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: 7.1-572-g26966134 -> 11.0
-Date: Sat, 14 Jan 2023 00:41:24 +0000
-Message-ID: <164600.closed.1673656884@nixpkgs.nixlore.dev>
-In-Reply-To: <164600@nixpkgs.nixlore.dev>
-References: <164600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow-tensorboard: 2.6.0 -> 2.8.0 [WIP]
+Date: Wed, 25 Jan 2023 12:42:25 +0000
+Message-ID: <164730.c1403549312@nixpkgs.nixlore.dev>
+In-Reply-To: <164730@nixpkgs.nixlore.dev>
+References: <164730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164600
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164730#issuecomment-1403549312
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+superseded by later updates.
