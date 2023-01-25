@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] session-desktop: 1.10.3 -> 1.10.4
-Date: Wed, 25 Jan 2023 10:39:33 +0000
-Message-ID: <212128.c1403409039@nixpkgs.nixlore.dev>
-In-Reply-To: <212128@nixpkgs.nixlore.dev>
-References: <212128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-livesplit-one: init at 0.2.0
+Date: Wed, 25 Jan 2023 10:43:06 +0000
+Message-ID: <212262.c1403413128@nixpkgs.nixlore.dev>
+In-Reply-To: <212262@nixpkgs.nixlore.dev>
+References: <212262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212128#issuecomment-1403409039
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212262#issuecomment-1403413128
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@ofborg build obs-studio-plugins.obs-livesplit-one
