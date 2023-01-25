@@ -1,17 +1,17 @@
-From: "mdr" <mdr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] detekt: init at 1.22.0
-Date: Wed, 25 Jan 2023 12:00:26 +0000
-Message-ID: <211352.c1403500110@nixpkgs.nixlore.dev>
-In-Reply-To: <211352@nixpkgs.nixlore.dev>
-References: <211352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: unstable-2022-09-29 -> unstable-2023-01-17
+Date: Wed, 25 Jan 2023 14:36:29 +0000
+Message-ID: <211266.c1403719625@nixpkgs.nixlore.dev>
+In-Reply-To: <211266@nixpkgs.nixlore.dev>
+References: <211266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211352#issuecomment-1403500110
-X-GitHub-Login: mdr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211266#issuecomment-1403719625
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff LGTM, build and test passing on all platforms.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for the review and suggestions, much appreciated!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1751
