@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: 0.11.1 -> 0.11.2
-Date: Wed, 25 Jan 2023 09:34:29 +0000
-Message-ID: <212362.c1403328243@nixpkgs.nixlore.dev>
-In-Reply-To: <212362@nixpkgs.nixlore.dev>
-References: <212362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Wed, 25 Jan 2023 09:34:39 +0000
+Message-ID: <212328.rc1086400608@nixpkgs.nixlore.dev>
+In-Reply-To: <212328@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212362#issuecomment-1403328243
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1086400608
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog link doesn't work
+> diff --git a/pkgs/development/libraries/flutter-engine/default.nix b/pkgs/development/libraries/flutter-engine/default.nix
+> @@ -0,0 +1,399 @@
+> [...]
+> +          shellFixes = [
+> +            "src/third_party/dart/tools/sdks/dart-sdk/bin/dart2js"
+> +            "src/flutter/tools/gn"
+> +          ];
+> +
+> +          patches = [
+> +            ./gn.patch # Disables angle tests via gn
+> +            ./atk-object.patch # Fixes redeclaration issue (https://github.com/flutter/engine/pull/36056)
+
+the PR was merged 3 months ago, lets just update src
