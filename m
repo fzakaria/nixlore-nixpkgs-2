@@ -1,21 +1,20 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
-Date: Wed, 25 Jan 2023 17:48:20 +0000
-Message-ID: <212282.rc1086967297@nixpkgs.nixlore.dev>
-In-Reply-To: <212282.rc1086750168@nixpkgs.nixlore.dev>
-References: <212282@nixpkgs.nixlore.dev> <212282.rc1086750168@nixpkgs.nixlore.dev>
+Subject: Re: Fill pkg-configPackages using a script
+Date: Wed, 25 Jan 2023 17:52:58 +0000
+Message-ID: <212290.c1404008713@nixpkgs.nixlore.dev>
+In-Reply-To: <212290@nixpkgs.nixlore.dev>
+References: <212290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#discussion_r1086967297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212290#issuecomment-1404008713
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/pkg-config-packages.nix b/pkgs/top-level/pkg-config-packages.nix
-> @@ -0,0 +1,202 @@
-> +/* A set of aliases to be used in generated expressions.
-> +
-> +   In case of ambiguity, this will pick a sensible default.
+After discussion with @Ericson2314 we'll also want to use a script to fill a complete set of non-unique packages anyway, so the solution has two parts
 
- - https://github.com/NixOS/nixpkgs/issues/212290
+ - generate a database for all packages
+ - curate the set of default packages from the set of all packages
+
+I'll also note that we may want to switch to a json as the primary data source, which would allow the consumer to do more. Platform-specific exceptions can be overlaid on top of that in Nix, or be represented in the json. Examples: `hidapi`, `wayland`. Both are packages that have a different set of pkg-config modules depending on the platform.
