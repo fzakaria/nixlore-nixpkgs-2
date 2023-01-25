@@ -1,27 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Misc changes
-Date: Wed, 25 Jan 2023 13:16:57 +0000
-Message-ID: <212123.rc1086628429@nixpkgs.nixlore.dev>
-In-Reply-To: <212123.rc1085583625@nixpkgs.nixlore.dev>
-References: <212123@nixpkgs.nixlore.dev> <212123.rc1085583625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.gd4o: fix build on darwin and probably on linux
+Date: Wed, 25 Jan 2023 13:18:41 +0000
+Message-ID: <212502.rc1086630139@nixpkgs.nixlore.dev>
+In-Reply-To: <212502.rc1086434726@nixpkgs.nixlore.dev>
+References: <212502@nixpkgs.nixlore.dev> <212502.rc1086434726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212123#discussion_r1086628429
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212502#discussion_r1086630139
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/wallutils/default.nix b/pkgs/tools/graphics/wallutils/default.nix
-> @@ -1,57 +1,70 @@
-> [...]
->      description = "Utilities for handling monitors, resolutions, and (timed) wallpapers";
->      inherit (src.meta) homepage;
-> -    license = licenses.bsd3;
-> -    maintainers = with maintainers; [ ];
-> -    platforms = platforms.linux;
-> +    license = lib.licenses.bsd3;
-> +    maintainers = [ lib.maintainers.AndersonTorres ];
-> +    inherit (wayland.meta) platforms;
+> diff --git a/pkgs/development/ocaml-modules/gd4o/default.nix b/pkgs/development/ocaml-modules/gd4o/default.nix
+> @@ -12,6 +12,9 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ ocaml findlib libjpeg libpng ];
+>    propagatedBuildInputs = [ gd zlib freetype ];
+>  
+> +  prePatch = ''
+> +    substituteInPlace Makefile --replace gcc cc
+> +  '';
 
-OK, I will break Apple again :)
+Weird I thought command-line variable have lower precedence than variable defined with `CC=gcc` in makefile and we must use `CC ?= gcc` to allow such override.
