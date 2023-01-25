@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.denonavr: add changelog to meta
-Date: Wed, 25 Jan 2023 01:22:20 +0000
-Message-ID: <212513.patch.de71f7ccdd82@nixpkgs.nixlore.dev>
-In-Reply-To: <212513@nixpkgs.nixlore.dev>
-References: <212513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hck: 0.7.5 -> 0.8.2
+Date: Wed, 25 Jan 2023 01:26:05 +0000
+Message-ID: <212317.merged.1674609965@nixpkgs.nixlore.dev>
+In-Reply-To: <212317@nixpkgs.nixlore.dev>
+References: <212317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212513/commits/de71f7ccdd82b1321fb74a5b0e2f36fa4f367b2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212317
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/denonavr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
-index 2017fc831ae7..14fe85c6af51 100644
---- a/pkgs/development/python-modules/denonavr/default.nix
-+++ b/pkgs/development/python-modules/denonavr/default.nix
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Automation Library for Denon AVR receivers";
-     homepage = "https://github.com/scarface-4711/denonavr";
-+    changelog = "https://github.com/ol-iver/denonavr/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ colemickens ];
-   };
+Merged into master as 299eb96de142e6e8a617a99c3e5d64663499bb74.
