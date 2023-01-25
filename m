@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Misc changes
-Date: Wed, 25 Jan 2023 15:45:48 +0000
-Message-ID: <212123.rc1086810513@nixpkgs.nixlore.dev>
-In-Reply-To: <212123.rc1086793129@nixpkgs.nixlore.dev>
-References: <212123@nixpkgs.nixlore.dev> <212123.rc1086793129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
+Date: Wed, 25 Jan 2023 15:52:40 +0000
+Message-ID: <212282.rc1086819258@nixpkgs.nixlore.dev>
+In-Reply-To: <212282.rc1086641221@nixpkgs.nixlore.dev>
+References: <212282@nixpkgs.nixlore.dev> <212282.rc1086641221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212123#discussion_r1086810513
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#discussion_r1086819258
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/wallutils/default.nix b/pkgs/tools/graphics/wallutils/default.nix
-> @@ -1,57 +1,71 @@
+> diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
+> @@ -0,0 +1,9 @@
 > [...]
->      inherit (src.meta) homepage;
-> -    license = licenses.bsd3;
-> -    maintainers = with maintainers; [ ];
-> -    platforms = platforms.linux;
-> +    license = lib.licenses.bsd3;
-> +    maintainers = [ lib.maintainers.AndersonTorres ];
-> +    inherit (wayland.meta) platforms;
-> +    badPlatforms = lib.platforms.darwin;
+> +
+> +*pkg-config* is a unified interface for declaring and querying built C/C++ libraries.
+> +
+> +Nixpkgs provides a couple of facilities for working with this tool.
+> +
+> + - A [setup hook](#setup-hook-pkg-config) bundled with in the `pkg-config` package, to bring a derivation's declared build inputs into the environment.
+> + - The [`validatePkgConfig` setup hook](https://nixos.org/manual/nixpkgs/stable/#validatepkgconfig), for packages that provide pkg-config modules.
+> + - The `pkg-configPackages` package set: a set of aliases, named after the modules they provide. This is meant to be used by language-to-nix integrations. Hand-written packages should use the normal Nixpkgs attribute name instead.
 
-no donut for you
+A should, not a must. I prefer breaking rules over making rules anyway. Gee that sounds cheesy.
