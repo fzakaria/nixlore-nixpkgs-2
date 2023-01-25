@@ -1,39 +1,49 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/wireless: fix failure on missing config file
-Date: Wed, 25 Jan 2023 23:49:30 +0000
-Message-ID: <212685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/wireless: fix failure on missing config file
+Date: Wed, 25 Jan 2023 23:49:31 +0000
+Message-ID: <212685.patch.688d658a9689@nixpkgs.nixlore.dev>
+In-Reply-To: <212685@nixpkgs.nixlore.dev>
+References: <212685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212685/commits/688d658a9689194787f6df15b83daad7e78f20bc
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This change prevents doing the secret substitution when the config is
+missing, which would result in an error.
 
-Fix issue #212347
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested via
-  - [x] `nixosTests.wpa_supplicant`
-  - [x] `nixosTests.connman`
-- [x] Tested compilation of all packages that depend on this change (none)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The service can be useful even without configuration; for example
+connman controls wpa_supplicant using dbus and as such it does not need
+a config file nor any other declarative options.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212685
-base-commit: b21240601d07108a391e5767c6d1d3b47bd7ff6f
+ .../modules/services/networking/wpa_supplicant.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 119575bdddb4..0595e9e6df23 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -121,11 +121,15 @@ let
+         ''}
+ 
+         # substitute environment variables
+-        ${pkgs.gawk}/bin/awk '{
+-          for(varname in ENVIRON)
+-            gsub("@"varname"@", ENVIRON[varname])
+-          print
+-        }' "${configFile}" > "${finalConfig}"
++        if [ -f "${configFile}" ]; then
++          ${pkgs.gawk}/bin/awk '{
++            for(varname in ENVIRON)
++              gsub("@"varname"@", ENVIRON[varname])
++            print
++          }' "${configFile}" > "${finalConfig}"
++        else
++          touch "${finalConfig}"
++        fi
+ 
+         iface_args="-s ${optionalString cfg.dbusControlled "-u"} -D${cfg.driver} ${configStr}"
+ 
