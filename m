@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.gd4o: fix build on darwin and probably on linux
-Date: Wed, 25 Jan 2023 09:51:19 +0000
-Message-ID: <212502.c1403348197@nixpkgs.nixlore.dev>
-In-Reply-To: <212502@nixpkgs.nixlore.dev>
-References: <212502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartgithg: 22.1.1 -> 22.1.3
+Date: Wed, 25 Jan 2023 09:52:10 +0000
+Message-ID: <212283.c1403349096@nixpkgs.nixlore.dev>
+In-Reply-To: <212283@nixpkgs.nixlore.dev>
+References: <212283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212502#issuecomment-1403348197
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212283#issuecomment-1403349096
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ocamlPackages.gd4o
+Result of `nixpkgs-review pr 212283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- smartgithg
