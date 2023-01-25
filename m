@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-datastore: 2.11.0 -> 2.13.2
-Date: Wed, 25 Jan 2023 08:22:35 +0000
-Message-ID: <212550.merged.1674634955@nixpkgs.nixlore.dev>
-In-Reply-To: <212550@nixpkgs.nixlore.dev>
-References: <212550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
+Date: Wed, 25 Jan 2023 08:22:48 +0000
+Message-ID: <212331.rc1086327662@nixpkgs.nixlore.dev>
+In-Reply-To: <212331@nixpkgs.nixlore.dev>
+References: <212331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212550
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331#discussion_r1086327662
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b4a1b19c97c20c5899a238cd4d10774e54bb8a0.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -580,6 +580,11 @@ in mkLicense lset) ({
+>      fullName = "Licence Art Libre 1.3";
+>    };
+>  
+> +  laspy = {
+> +    fullName = "laspy license";
+> +    url = "https://github.com/laspy/laspy/blob/master/LICENSE.txt";
+
+What do you think about referring to a particular commit hash here? Ensures reproducibility :slightly_smiling_face:
