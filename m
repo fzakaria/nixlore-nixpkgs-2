@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.whois: 0.9.23 -> 0.9.24
-Date: Wed, 25 Jan 2023 02:17:38 +0000
-Message-ID: <212518.patch.a2aee0de1e62@nixpkgs.nixlore.dev>
-In-Reply-To: <212518@nixpkgs.nixlore.dev>
-References: <212518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: fix build
+Date: Wed, 25 Jan 2023 02:30:42 +0000
+Message-ID: <212475.c1403013256@nixpkgs.nixlore.dev>
+In-Reply-To: <212475@nixpkgs.nixlore.dev>
+References: <212475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212518/commits/a2aee0de1e62cf4f9b9a3df0c143413a251277c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212475#issuecomment-1403013256
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/whois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+:thinking: Not a merge blocker since the change *should be* fine, I am curious why a `fix build` patch suddenly needed? Since I cannot find an error log on [hydra](https://hydra.nixos.org/job/nixpkgs/trunk/webkitgtk_4_1.x86_64-linux), can you provide the last ~100 lines of the full log (or link to related PR/hydra build)? Specifically, are you getting
 
-diff --git a/pkgs/development/python-modules/whois/default.nix b/pkgs/development/python-modules/whois/default.nix
-index 78368377fac4..7ec9251eb0ee 100644
---- a/pkgs/development/python-modules/whois/default.nix
-+++ b/pkgs/development/python-modules/whois/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "whois";
--  version = "0.9.23";
-+  version = "0.9.24";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "DannyCork";
-     repo = "python-whois";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HYzCdWX0gz1W73ZPlrdt+kqUPbBRrDnkGJE56nQ3UVc=";
-+    hash = "sha256-DxjfRBJh/qLafxXN2VcXHTWuajDg6lvmJ5U86Na3L5g=";
-   };
- 
-   propagatedBuildInputs = [
+```
+error: comparison of integer expressions of different signedness ...
+...
+...
+... some/all warnings being treated as errors
+```
+
+or are you getting
+
+```
+warning: comparison of integer expressions of different signedness ...
+```
