@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
-Date: Wed, 25 Jan 2023 07:05:03 +0000
-Message-ID: <187303.rc1086265689@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 07:12:21 +0000
+Message-ID: <187303.rc1086269459@nixpkgs.nixlore.dev>
 In-Reply-To: <187303.rc1086248998@nixpkgs.nixlore.dev>
 References: <187303@nixpkgs.nixlore.dev> <187303.rc1086248998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r1086265689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#discussion_r1086269459
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib; {
 > +    description = "DisplayCAL Modernization Project (Migrated to Python 3)";
 
-That's a reasonable point. DisplayCAL is a long-established name in the space it exists, so the migration of it just referencing it by name make sense in the context, but I can certainly see how a more generic name is better suited for users unfamiliar with the project--especially since if you search by name DisplayCAL should already show up.
+Aside: `ikhal` via `khal` can get you a TUI calendar compatible with `vdirsyncer` (with the caveat that it's Python so it's slow and breaks frequently to where multiple people have overlays to disable `doCheck` because CI passing isn't a requirement for their upstream it seems).
