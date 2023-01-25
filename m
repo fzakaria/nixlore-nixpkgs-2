@@ -1,20 +1,20 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.26.1 -> 0.26.2
-Date: Wed, 25 Jan 2023 04:51:14 +0000
-Message-ID: <212535.c1403094288@nixpkgs.nixlore.dev>
-In-Reply-To: <212535@nixpkgs.nixlore.dev>
-References: <212535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pycaption: 2.1.0 -> 2.1.1
+Date: Wed, 25 Jan 2023 04:52:55 +0000
+Message-ID: <212144.r1268706107@nixpkgs.nixlore.dev>
+In-Reply-To: <212144@nixpkgs.nixlore.dev>
+References: <212144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212535#issuecomment-1403094288
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212144#pullrequestreview-1268706107
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212535` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Changes: https://github.com/pbs/pycaption/compare/2.1.0...2.1.1
+diff LGTM, handling of optional dependencies is in accordance with `doc/languages-frameworks/python.section.md`, builds fine.
 
-- openai (python310Packages.openai)
-- python311Packages.openai
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
