@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilab-bin: refactor
-Date: Wed, 25 Jan 2023 14:59:31 +0000
-Message-ID: <211867.c1403752320@nixpkgs.nixlore.dev>
-In-Reply-To: <211867@nixpkgs.nixlore.dev>
-References: <211867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python310Packages.pygls: 0.13.0 -> 1.0.0, python310Packges.cmake-language-server: 0.1.6 -> unstable-2023-01-08
+Date: Wed, 25 Jan 2023 20:03:14 +0000
+Message-ID: <211901.rc1087114935@nixpkgs.nixlore.dev>
+In-Reply-To: <211901.rc1086693173@nixpkgs.nixlore.dev>
+References: <211901@nixpkgs.nixlore.dev> <211901.rc1086693173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211867#issuecomment-1403752320
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211901#discussion_r1087114935
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it has problem with using local/system/environment variables.
+> diff --git a/pkgs/development/tools/misc/cmake-language-server/default.nix b/pkgs/development/tools/misc/cmake-language-server/default.nix
+> @@ -1,39 +1,35 @@
+> [...]
+>      repo = pname;
+> -    rev = "refs/tags/v${version}";
+> -    sha256 = "sha256-B7dhCQo3g2E8+fzyl1RhaYQE6TFoqoLtp9Z7sZcv5xk=";
+> +    rev = "60c376a5fda29835060687569cb212350a292116";
+> +    hash = "sha256-vNG43sZy2wMetY5mbgxIoei5jCCj1f8vWiovWtwzbPc=";
+>    };
+>  
+> +  PDM_PEP517_SCM_VERSION = "2013.1";
 
-I guess it is rather that the previous package does not expose `scilab-bin` and other binaries, which are called by `scilab` or other wrappers and shouldn't be run directly.
-
-For the other issue, this could be related to the fact that `autoPatchelfHook` removes all references to FHS libraries. So fixing NixOS support may break support for other Linux...
+Thanks for checking. Changed.
