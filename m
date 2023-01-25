@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] kodi: 19.4 -> 20.0
-Date: Wed, 25 Jan 2023 17:00:53 +0000
-Message-ID: <201835.rc1086911070@nixpkgs.nixlore.dev>
-In-Reply-To: <201835.patch.0c3c47ab7a8a@nixpkgs.nixlore.dev>
-References: <201835@nixpkgs.nixlore.dev> <201835.patch.0c3c47ab7a8a@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 17:46:15 +0000
+Message-ID: <201835.rc1086964444@nixpkgs.nixlore.dev>
+In-Reply-To: <201835.rc1086911070@nixpkgs.nixlore.dev>
+References: <201835@nixpkgs.nixlore.dev> <201835.rc1086911070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201835#discussion_r1086911070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201835#discussion_r1086964444
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,5 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  bento4 = fetchFromGitHub {
 
-Why not use our https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/video/bento4/default.nix ?
+- our `bento4` doesn't resemble what upstream distributes so this isn't currently an option, though i did some work on that and could fix it ...if i find motivation to do so
+- even if i were to fix the above point `kodi` is nefarious for vendoring their own modified dependencies for years and years on end - i took a look and what `kodi` has for `bento4` isn't even close to the upstream release :disappointed:
