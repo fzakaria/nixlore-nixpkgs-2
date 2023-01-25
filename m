@@ -1,15 +1,15 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lima-bin: init binary derivation at 0.14.2
-Date: Wed, 25 Jan 2023 19:00:13 +0000
-Message-ID: <209171.c1404093861@nixpkgs.nixlore.dev>
-In-Reply-To: <209171@nixpkgs.nixlore.dev>
-References: <209171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waf: 2.0.24 -> 2.0.25
+Date: Wed, 25 Jan 2023 21:37:15 +0000
+Message-ID: <209306.c1404255005@nixpkgs.nixlore.dev>
+In-Reply-To: <209306@nixpkgs.nixlore.dev>
+References: <209306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209171#issuecomment-1404093861
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209306#issuecomment-1404255005
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tricktron you have merge conflicts (maybe due to my changes on `lima` that are now merged).
+Changes: https://gitlab.com/ita1024/waf/-/blob/master/ChangeLog#L1
