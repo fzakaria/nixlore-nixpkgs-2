@@ -1,15 +1,15 @@
-From: "LazyGeniusMan" <LazyGeniusMan@users.noreply.github.com>
+From: "pleshevskiy" <pleshevskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fusuma: 1.3.0 -> 2.4.1, fusumaPlugins init
-Date: Tue, 24 Jan 2023 02:13:46 +0000
-Message-ID: <190783.closed.1674526426@nixpkgs.nixlore.dev>
-In-Reply-To: <190783@nixpkgs.nixlore.dev>
-References: <190783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
+Date: Wed, 25 Jan 2023 20:26:13 +0000
+Message-ID: <190921.c1404183929@nixpkgs.nixlore.dev>
+In-Reply-To: <190921@nixpkgs.nixlore.dev>
+References: <190921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190783
-X-GitHub-Login: LazyGeniusMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1404183929
+X-GitHub-Login: pleshevskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What blocks this MR from merging?
