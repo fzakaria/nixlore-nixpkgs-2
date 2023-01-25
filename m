@@ -1,107 +1,100 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] nixos/make-options-doc: don't use inspect for optionsToDocbook
-Date: Wed, 25 Jan 2023 23:45:38 +0000
-Message-ID: <212684.patch.3e45994a3bd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] nixos/make-option-docs: wrap md parser+renderer into Converter
+Date: Wed, 25 Jan 2023 23:45:39 +0000
+Message-ID: <212684.patch.ba1f533134d2@nixpkgs.nixlore.dev>
 In-Reply-To: <212684@nixpkgs.nixlore.dev>
 References: <212684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684/commits/3e45994a3bd92be78891e869352cb5d9741b1046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684/commits/ba1f533134d230e4bc65d3f6072c63993e07228a
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the rules are fixed, and we want to support all of them (or throw a
-useful error message). this will also become the base for a generic
-renderer system, so let's just list all the rules statically.
+the new rendering tool will consist of a number of different Converters,
+each with a possibly specialized Renderer.
 ---
- .../lib/make-options-doc/optionsToDocbook.py  | 56 +++++++++++++------
- 1 file changed, 39 insertions(+), 17 deletions(-)
+ nixos/lib/make-options-doc/default.nix        |  1 +
+ .../lib/make-options-doc/optionsToDocbook.py  | 37 ++++++++++++-------
+ 2 files changed, 24 insertions(+), 14 deletions(-)
 
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 01db7bcbee9b..b7a47f9713e6 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -177,6 +177,7 @@ in rec {
+         in [
+           markdown-it-py
+           mdit-py-plugins
++          p.frozendict
+         ]))
+     ];
+   } ''
 diff --git a/nixos/lib/make-options-doc/optionsToDocbook.py b/nixos/lib/make-options-doc/optionsToDocbook.py
-index 021623d10a7a..14a2c39b13a1 100644
+index 14a2c39b13a1..d671c046ee1b 100644
 --- a/nixos/lib/make-options-doc/optionsToDocbook.py
 +++ b/nixos/lib/make-options-doc/optionsToDocbook.py
-@@ -4,7 +4,6 @@ import os
+@@ -2,8 +2,9 @@ import collections
+ import json
+ import os
  import sys
- from typing import Any, Dict, List
+-from typing import Any, Dict, List
  from collections.abc import MutableMapping, Sequence
--import inspect
++from typing import Any, Dict, List
++from frozendict import frozendict
  
  # for MD conversion
  import markdown_it
-@@ -22,16 +21,39 @@ class Renderer(markdown_it.renderer.RendererProtocol):
+@@ -15,8 +16,6 @@ from mdit_py_plugins.deflist import deflist_plugin
+ from mdit_py_plugins.myst_role import myst_role_plugin
+ from xml.sax.saxutils import escape, quoteattr
+ 
+-manpage_urls = json.load(open(os.getenv('MANPAGE_URLS')))
+-
+ class Renderer(markdown_it.renderer.RendererProtocol):
      __output__ = "docbook"
      def __init__(self, parser=None):
-         self.rules = {
--            k: v
--            for k, v in inspect.getmembers(self, predicate=inspect.ismethod)
--            if not (k.startswith("render") or k.startswith("_"))
--        } | {
--            "container_{.note}_open": self._note_open,
--            "container_{.note}_close": self._note_close,
--            "container_{.important}_open": self._important_open,
--            "container_{.important}_close": self._important_close,
--            "container_{.warning}_open": self._warning_open,
--            "container_{.warning}_close": self._warning_close,
-+            'text': self.text,
-+            'paragraph_open': self.paragraph_open,
-+            'paragraph_close': self.paragraph_close,
-+            'hardbreak': self.hardbreak,
-+            'softbreak': self.softbreak,
-+            'code_inline': self.code_inline,
-+            'code_block': self.code_block,
-+            'link_open': self.link_open,
-+            'link_close': self.link_close,
-+            'list_item_open': self.list_item_open,
-+            'list_item_close': self.list_item_close,
-+            'bullet_list_open': self.bullet_list_open,
-+            'bullet_list_close': self.bullet_list_close,
-+            'em_open': self.em_open,
-+            'em_close': self.em_close,
-+            'strong_open': self.strong_open,
-+            'strong_close': self.strong_close,
-+            'fence': self.fence,
-+            'blockquote_open': self.blockquote_open,
-+            'blockquote_close': self.blockquote_close,
-+            'dl_open': self.dl_open,
-+            'dl_close': self.dl_close,
-+            'dt_open': self.dt_open,
-+            'dt_close': self.dt_close,
-+            'dd_open': self.dd_open,
-+            'dd_close': self.dd_close,
-+            'myst_role': self.myst_role,
-+            "container_{.note}_open": self.note_open,
-+            "container_{.note}_close": self.note_close,
-+            "container_{.important}_open": self.important_open,
-+            "container_{.important}_close": self.important_close,
-+            "container_{.warning}_open": self.warning_open,
-+            "container_{.warning}_close": self.warning_close,
-         }
-     def render(self, tokens: Sequence[Token], options: OptionsDict, env: MutableMapping) -> str:
-         assert '-link-tag-stack' not in env
-@@ -113,17 +135,17 @@ class Renderer(markdown_it.renderer.RendererProtocol):
-         return "<para><blockquote>"
-     def blockquote_close(self, token, tokens, i, options, env):
-         return "</blockquote></para>"
--    def _note_open(self, token, tokens, i, options, env):
-+    def note_open(self, token, tokens, i, options, env):
-         return "<para><note>"
--    def _note_close(self, token, tokens, i, options, env):
-+    def note_close(self, token, tokens, i, options, env):
-         return "</note></para>"
--    def _important_open(self, token, tokens, i, options, env):
-+    def important_open(self, token, tokens, i, options, env):
-         return "<para><important>"
--    def _important_close(self, token, tokens, i, options, env):
-+    def important_close(self, token, tokens, i, options, env):
-         return "</important></para>"
--    def _warning_open(self, token, tokens, i, options, env):
-+    def warning_open(self, token, tokens, i, options, env):
-         return "<para><warning>"
--    def _warning_close(self, token, tokens, i, options, env):
-+    def warning_close(self, token, tokens, i, options, env):
-         return "</warning></para>"
-     # markdown-it emits tokens based on the html syntax tree, but docbook is
-     # slightly different. html has <dl>{<dt/>{<dd/>}}</dl>,
+@@ -187,21 +186,31 @@ class Renderer(markdown_it.renderer.RendererProtocol):
+             title = f"<refentrytitle>{escape(page)}</refentrytitle>"
+             vol = f"<manvolnum>{escape(section)}</manvolnum>"
+             ref = f"<citerefentry>{title}{vol}</citerefentry>"
+-            if man in manpage_urls:
+-                return f"<link xlink:href={quoteattr(manpage_urls[man])}>{ref}</link>"
++            if man in env['manpage_urls']:
++                return f"<link xlink:href={quoteattr(env['manpage_urls'][man])}>{ref}</link>"
+             else:
+                 return ref
+         raise NotImplementedError("md node not supported yet", token)
+ 
+-md = (
+-    markdown_it.MarkdownIt(renderer_cls=Renderer)
+-    # TODO maybe fork the plugin and have only a single rule for all?
+-    .use(container_plugin, name="{.note}")
+-    .use(container_plugin, name="{.important}")
+-    .use(container_plugin, name="{.warning}")
+-    .use(deflist_plugin)
+-    .use(myst_role_plugin)
+-)
++class Converter:
++    def __init__(self, manpage_urls: Dict[str, str]):
++        self._md = markdown_it.MarkdownIt(renderer_cls=Renderer)
++        # TODO maybe fork the plugin and have only a single rule for all?
++        self._md.use(container_plugin, name="{.note}")
++        self._md.use(container_plugin, name="{.important}")
++        self._md.use(container_plugin, name="{.warning}")
++        self._md.use(deflist_plugin)
++        self._md.use(myst_role_plugin)
++
++        self._manpage_urls = frozendict(manpage_urls)
++
++    def render(self, src: str) -> str:
++        env = {
++            'manpage_urls': self._manpage_urls
++        }
++        return self._md.render(src, env)
++
++md = Converter(json.load(open(os.getenv('MANPAGE_URLS'))))
+ 
+ # converts in-place!
+ def convertMD(options: Dict[str, Any]) -> str:
