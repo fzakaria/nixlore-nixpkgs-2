@@ -1,47 +1,35 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Philipp Schuster" <phip1611@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ttfb: init at 1.6.0
-Date: Wed, 25 Jan 2023 16:41:37 +0000
-Message-ID: <212636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add phip1611
+Date: Wed, 25 Jan 2023 16:41:38 +0000
+Message-ID: <212636.patch.f3354c2f1142@nixpkgs.nixlore.dev>
+In-Reply-To: <212636@nixpkgs.nixlore.dev>
+References: <212636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212636/commits/f3354c2f114264d9a13adaef42cd37d08a8c5912
 X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds ttfb to nixpkgs.
-
-This is my first-ever upstreamed package.
-I don't know what to set in the maintainers attribute.
-
-###### Description of changes
-
-Adds the CLI utility <https://github.com/phip1611/ttfb> to to nixpkgs.
-It works on Linux and MacOS.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212636
-base-commit: 4fa16343fc8f27dfafcc93e594407c5b1c247e7d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7311dadb1eef..bd6ab65941c9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11254,6 +11254,12 @@
+     githubId = 3737;
+     name = "Peter Jones";
+   };
++  phip1611 = {
++    email = "phip1611@gmail.com";
++    github = "phip1611";
++    githubId = 5737016;
++    name = "Philipp Schuster";
++  };
+   pkharvey = {
+     email = "kayharvey@protonmail.com";
+     github = "pkharvey";
