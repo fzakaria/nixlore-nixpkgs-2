@@ -1,41 +1,96 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libredirect: add more wrappers
-Date: Wed, 25 Jan 2023 22:40:06 +0000
-Message-ID: <212678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libredirect: add more wrappers
+Date: Wed, 25 Jan 2023 22:40:07 +0000
+Message-ID: <212678.patch.eb620ff9f79d@nixpkgs.nixlore.dev>
+In-Reply-To: <212678@nixpkgs.nixlore.dev>
+References: <212678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212678/commits/eb620ff9f79d39903a1f222ad5fbfc72f4f6f161
 X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This appears to satisfy the JVM and most coreutils programs like mkdir, etc., as used in self-contained installers like Revenera InstallAnywhere.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This appears to satisfy the JVM and most coreutils programs like mkdir,
+etc., as used in self-contained installers like Revenera
+InstallAnywhere.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212678
-base-commit: 38d87c9132518e5ceef40bc1199a4030f7d02d4b
+ pkgs/build-support/libredirect/libredirect.c | 50 ++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index 1222d2ee75c6..9f438d67dc69 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -201,6 +201,37 @@ WRAPPER(int, __xstat64)(int ver, const char * path, struct stat64 * st)
+ WRAPPER_DEF(__xstat64)
+ #endif
+ 
++#ifdef __linux__
++WRAPPER(int, statx)(int dirfd, const char * restrict pathname, int flags,
++    unsigned int mask, struct statx * restrict statxbuf)
++{
++    int (*statx_real) (int, const char * restrict, int,
++        unsigned int, struct statx * restrict) = LOOKUP_REAL(statx);
++    char buf[PATH_MAX];
++    return statx_real(dirfd, rewrite(pathname, buf), flags, mask, statxbuf);
++}
++WRAPPER_DEF(statx)
++#endif
++
++WRAPPER(int, fstatat)(int dirfd, const char * pathname, struct stat * statbuf, int flags)
++{
++    int (*fstatat_real) (int, const char *, struct stat *, int) = LOOKUP_REAL(fstatat);
++    char buf[PATH_MAX];
++    return fstatat_real(dirfd, rewrite(pathname, buf), statbuf, flags);
++}
++WRAPPER_DEF(fstatat);
++
++// In musl libc, fstatat64 is simply a macro for fstatat
++#if !defined(__APPLE__) && !defined(fstatat64)
++WRAPPER(int, fstatat64)(int dirfd, const char * pathname, struct stat64 * statbuf, int flags)
++{
++    int (*fstatat64_real) (int, const char *, struct stat64 *, int) = LOOKUP_REAL(fstatat64);
++    char buf[PATH_MAX];
++    return fstatat64_real(dirfd, rewrite(pathname, buf), statbuf, flags);
++}
++WRAPPER_DEF(fstatat64);
++#endif
++
+ WRAPPER(int, stat)(const char * path, struct stat * st)
+ {
+     int (*__stat_real) (const char *, struct stat *) = LOOKUP_REAL(stat);
+@@ -209,6 +240,17 @@ WRAPPER(int, stat)(const char * path, struct stat * st)
+ }
+ WRAPPER_DEF(stat)
+ 
++// In musl libc, stat64 is simply a macro for stat
++#if !defined(__APPLE__) && !defined(stat64)
++WRAPPER(int, stat64)(const char * path, struct stat64 * st)
++{
++    int (*stat64_real) (const char *, struct stat64 *) = LOOKUP_REAL(stat64);
++    char buf[PATH_MAX];
++    return stat64_real(rewrite(path, buf), st);
++}
++WRAPPER_DEF(stat64)
++#endif
++
+ WRAPPER(int, access)(const char * path, int mode)
+ {
+     int (*access_real) (const char *, int mode) = LOOKUP_REAL(access);
+@@ -346,6 +388,14 @@ WRAPPER(int, system)(const char *command)
+ }
+ WRAPPER_DEF(system)
+ 
++WRAPPER(int, chdir)(const char *path)
++{
++    int (*chdir_real) (const char *) = LOOKUP_REAL(chdir);
++    char buf[PATH_MAX];
++    return chdir_real(rewrite(path, buf));
++}
++WRAPPER_DEF(chdir);
++
+ WRAPPER(int, mkdir)(const char *path, mode_t mode)
+ {
+     int (*mkdir_real) (const char *path, mode_t mode) = LOOKUP_REAL(mkdir);
