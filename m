@@ -1,22 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nebula: don't run as root; add relay support
-Date: Wed, 25 Jan 2023 01:11:15 +0000
-Message-ID: <208189.rc1086106116@nixpkgs.nixlore.dev>
-In-Reply-To: <208189.rc1083547819@nixpkgs.nixlore.dev>
-References: <208189@nixpkgs.nixlore.dev> <208189.rc1083547819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craftos-pc: 2.6.6 -> 2.7.3
+Date: Wed, 25 Jan 2023 02:32:46 +0000
+Message-ID: <208549.c1403014570@nixpkgs.nixlore.dev>
+In-Reply-To: <208549@nixpkgs.nixlore.dev>
+References: <208549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208189#discussion_r1086106116
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208549#issuecomment-1403014570
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -85,7 +85,11 @@ In addition to numerous new and upgraded packages, this release has the followin
-> 
->  - The `nix.readOnlyStore` option has been renamed to `boot.readOnlyNixStore` to clarify that it configures the NixOS boot process, not the Nix daemon.
-> 
-> +<<<<<<< HEAD
+> I can't find an official statement whether aarch64-linux was supported by upstream…
 
-Ooof, thanks!
+I just had a chat with the developer on Discord, and it appears upstream supports `aarch64-linux` (they have it in the Debian and Raspbian repositories).
