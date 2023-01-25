@@ -1,27 +1,24 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Wed, 25 Jan 2023 09:11:28 +0000
-Message-ID: <212328.rc1086375071@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlTestHook: run postgresqlTestSetupPost hook after setting up
+Date: Wed, 25 Jan 2023 09:11:43 +0000
+Message-ID: <212555.c1403298139@nixpkgs.nixlore.dev>
+In-Reply-To: <212555@nixpkgs.nixlore.dev>
+References: <212555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1086375071
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212555#issuecomment-1403298139
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flutter-engine/default.nix b/pkgs/development/libraries/flutter-engine/default.nix
-> @@ -0,0 +1,399 @@
-> [...]
-> +          inherit buildGtk enableFontconfig;
-> +        };
-> +
-> +        requiredSystemFeatures = optional enableParallelBuilding "big-parallel";
-> +
-> +        configurePhase = ''
-> +          # Update time
-> +          find src -type f -exec touch {} +
+Result of `nixpkgs-review pr 212555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-"find exec" is slow. use `find src -type f -print0 | xargs -0 touch`
+  1 package marked as broken and skipped:
+
+- hasura-graphql-engine
+
+  2 packages built:
+
+- dendrite
+- postgresqlTestHook
