@@ -1,178 +1,98 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] nixos-render-docs: don't use env for renderer state
-Date: Wed, 25 Jan 2023 23:45:48 +0000
-Message-ID: <212684.patch.c63a550e7b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] nixos-render-docs: move some options helpers to new module
+Date: Wed, 25 Jan 2023 23:45:49 +0000
+Message-ID: <212684.patch.aa3fd2865bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <212684@nixpkgs.nixlore.dev>
 References: <212684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684/commits/c63a550e7b23c4de6eec39a5671a38f460c6b495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684/commits/aa3fd2865bbe878c12d8a4495526db280097fe5e
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since we keep the renderer around for a long time we don't need to stick
-renderer state into env, we can use the renderer instance itself instead.
 ---
- .../src/nixos_render_docs/__init__.py         | 11 ++---
- .../src/nixos_render_docs/docbook.py          | 45 ++++++++++---------
- .../src/nixos_render_docs/md.py               |  5 ++-
- 3 files changed, 32 insertions(+), 29 deletions(-)
+ .../src/nixos_render_docs/__init__.py             | 15 +++++----------
+ .../src/nixos_render_docs/options.py              | 12 ++++++++++++
+ .../src/nixos_render_docs/types.py                |  4 ++++
+ 3 files changed, 21 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+ create mode 100644 pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/types.py
 
 diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py
-index abd794039710..b4fd100a1f70 100644
+index b4fd100a1f70..b8dc8e7f08eb 100644
 --- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py
 +++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py
-@@ -21,6 +21,8 @@ from .md import md_escape
+@@ -18,6 +18,7 @@ from xml.sax.saxutils import escape, quoteattr
+ 
+ from .docbook import make_xml_id, DocBookRenderer
+ from .md import md_escape
++from .options import option_is
  
  class Converter:
      def __init__(self, manpage_urls: Dict[str, str]):
-+        self._manpage_urls = frozendict(manpage_urls)
-+
-         self._md = markdown_it.MarkdownIt(
-             "commonmark",
-             {
-@@ -28,7 +30,7 @@ class Converter:
-                 'html': False,       # not useful since we target many formats
-                 'typographer': True, # required for smartquotes
-             },
--            renderer_cls=DocBookRenderer
-+            renderer_cls=lambda parser: DocBookRenderer(self._manpage_urls, parser)
-         )
-         # TODO maybe fork the plugin and have only a single rule for all?
-         self._md.use(container_plugin, name="{.note}")
-@@ -38,13 +40,8 @@ class Converter:
-         self._md.use(myst_role_plugin)
-         self._md.enable(["smartquotes", "replacements"])
+@@ -47,16 +48,10 @@ md = Converter(json.load(open(os.getenv('MANPAGE_URLS'))))
  
--        self._manpage_urls = frozendict(manpage_urls)
+ # converts in-place!
+ def convertMD(options: Dict[str, Any]) -> str:
+-    def optionIs(option: Dict[str, Any], key: str, typ: str) -> bool:
+-        if key not in option: return False
+-        if type(option[key]) != dict: return False
+-        if '_type' not in option[key]: return False
+-        return option[key]['_type'] == typ
 -
-     def render(self, src: str) -> str:
--        env = {
--            'manpage_urls': self._manpage_urls
--        }
--        return self._md.render(src, env)
-+        return self._md.render(src)
+     def convertCode(name: str, option: Dict[str, Any], key: str):
+-        if optionIs(option, key, 'literalMD'):
++        if option_is(option, key, 'literalMD'):
+             option[key] = md.render(f"*{key.capitalize()}:*\n{option[key]['text']}")
+-        elif optionIs(option, key, 'literalExpression'):
++        elif option_is(option, key, 'literalExpression'):
+             code = option[key]['text']
+             # for multi-line code blocks we only have to count ` runs at the beginning
+             # of a line, but this is much easier.
+@@ -70,14 +65,14 @@ def convertMD(options: Dict[str, Any]) -> str:
+             ticks, sep = ('`' * (longest + (3 if multiline else 1)), '\n' if multiline else ' ')
+             code = f"{ticks}{sep}{code}{sep}{ticks}"
+             option[key] = md.render(f"*{key.capitalize()}:*\n{code}")
+-        elif optionIs(option, key, 'literalDocBook'):
++        elif option_is(option, key, 'literalDocBook'):
+             option[key] = f"<para><emphasis>{key.capitalize()}:</emphasis> {option[key]['text']}</para>"
+         elif key in option:
+             raise Exception(f"{name} {key} has unrecognized type", option[key])
  
- md = Converter(json.load(open(os.getenv('MANPAGE_URLS'))))
- 
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py
-index dddfa13dfdc3..ef627fd7318d 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py
-@@ -1,6 +1,6 @@
--from collections.abc import MutableMapping, Sequence
-+from collections.abc import Mapping, MutableMapping, Sequence
- from frozendict import frozendict # type: ignore[attr-defined]
--from typing import Any, Optional
-+from typing import Any, cast, Optional
- 
- import markdown_it
- from markdown_it.token import Token
-@@ -22,15 +22,19 @@ _xml_id_translate_table = {
- def make_xml_id(s: str) -> str:
-     return s.translate(_xml_id_translate_table)
- 
-+class Deflist:
-+    has_dd = False
+     for (name, option) in options.items():
+         try:
+-            if optionIs(option, 'description', 'mdDoc'):
++            if option_is(option, 'description', 'mdDoc'):
+                 option['description'] = md.render(option['description']['text'])
+             elif markdownByDefault:
+                 option['description'] = md.render(option['description'])
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+new file mode 100644
+index 000000000000..0bba89a1e9a0
+--- /dev/null
++++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
+@@ -0,0 +1,12 @@
++from typing import Optional
 +
- class DocBookRenderer(Renderer):
-     __output__ = "docbook"
--    def render(self, tokens: Sequence[Token], options: OptionsDict,
--               env: MutableMapping[str, Any]) -> str:
--        assert '-link-tag-stack' not in env
--        env['-link-tag-stack'] = []
--        assert '-deflist-stack' not in env
--        env['-deflist-stack'] = []
--        return super().render(tokens, options, env)
-+    _link_tags: list[str]
-+    _deflists: list[Deflist]
++from .types import Option
 +
-+    def __init__(self, manpage_urls: Mapping[str, str], parser: Optional[markdown_it.MarkdownIt] = None):
-+        super().__init__(manpage_urls, parser)
-+        self._link_tags = []
-+        self._deflists = []
++def option_is(option: Option, key: str, typ: str) -> Optional[dict[str, str]]:
++    if key not in option:
++        return None
++    if type(option[key]) != dict:
++        return None
++    if option[key].get('_type') != typ: # type: ignore[union-attr]
++        return None
++    return option[key] # type: ignore[return-value]
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/types.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/types.py
+new file mode 100644
+index 000000000000..f6825ac936a9
+--- /dev/null
++++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/types.py
+@@ -0,0 +1,4 @@
++from typing import Optional, Tuple
 +
-     def renderInline(self, tokens: Sequence[Token], options: OptionsDict,
-                      env: MutableMapping[str, Any]) -> str:
-         # HACK to support docbook links and xrefs. link handling is only necessary because the docbook
-@@ -72,12 +76,13 @@ class DocBookRenderer(Renderer):
-         return f"<programlisting>{escape(token.content)}</programlisting>"
-     def link_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                   env: MutableMapping[str, Any]) -> str:
--        env['-link-tag-stack'].append(token.tag)
--        (attr, start) = ('linkend', 1) if token.attrs['href'][0] == '#' else ('xlink:href', 0)
--        return f"<{token.tag} {attr}={quoteattr(token.attrs['href'][start:])}>"
-+        self._link_tags.append(token.tag)
-+        href = cast(str, token.attrs['href'])
-+        (attr, start) = ('linkend', 1) if href[0] == '#' else ('xlink:href', 0)
-+        return f"<{token.tag} {attr}={quoteattr(href[start:])}>"
-     def link_close(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                    env: MutableMapping[str, Any]) -> str:
--        return f"</{env['-link-tag-stack'].pop()}>"
-+        return f"</{self._link_tags.pop()}>"
-     def list_item_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                        env: MutableMapping[str, Any]) -> str:
-         return "<listitem>"
-@@ -137,24 +142,24 @@ class DocBookRenderer(Renderer):
-     # we have to reject multiple definitions for the same term for time being.
-     def dl_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                 env: MutableMapping[str, Any]) -> str:
--        env['-deflist-stack'].append({})
-+        self._deflists.append(Deflist())
-         return "<para><variablelist>"
-     def dl_close(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                  env: MutableMapping[str, Any]) -> str:
--        env['-deflist-stack'].pop()
-+        self._deflists.pop()
-         return "</variablelist></para>"
-     def dt_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                 env: MutableMapping[str, Any]) -> str:
--        env['-deflist-stack'][-1]['has-dd'] = False
-+        self._deflists[-1].has_dd = False
-         return "<varlistentry><term>"
-     def dt_close(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                  env: MutableMapping[str, Any]) -> str:
-         return "</term>"
-     def dd_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                 env: MutableMapping[str, Any]) -> str:
--        if env['-deflist-stack'][-1]['has-dd']:
-+        if self._deflists[-1].has_dd:
-             raise Exception("multiple definitions per term not supported")
--        env['-deflist-stack'][-1]['has-dd'] = True
-+        self._deflists[-1].has_dd = True
-         return "<listitem>"
-     def dd_close(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                  env: MutableMapping[str, Any]) -> str:
-@@ -178,8 +183,8 @@ class DocBookRenderer(Renderer):
-             title = f"<refentrytitle>{escape(page)}</refentrytitle>"
-             vol = f"<manvolnum>{escape(section)}</manvolnum>"
-             ref = f"<citerefentry>{title}{vol}</citerefentry>"
--            if man in env['manpage_urls']:
--                return f"<link xlink:href={quoteattr(env['manpage_urls'][man])}>{ref}</link>"
-+            if man in self._manpage_urls:
-+                return f"<link xlink:href={quoteattr(self._manpage_urls[man])}>{ref}</link>"
-             else:
-                 return ref
-         raise NotImplementedError("md node not supported yet", token)
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-index 93bd68c51a6f..01e9659ce27e 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-@@ -1,4 +1,4 @@
--from collections.abc import MutableMapping, Sequence
-+from collections.abc import Mapping, MutableMapping, Sequence
- from typing import Any, Optional
- 
- import markdown_it
-@@ -19,7 +19,8 @@ def md_escape(s: str) -> str:
-     return s.translate(_md_escape_table)
- 
- class Renderer(markdown_it.renderer.RendererProtocol):
--    def __init__(self, parser: Optional[markdown_it.MarkdownIt] = None):
-+    def __init__(self, manpage_urls: Mapping[str, str], parser: Optional[markdown_it.MarkdownIt] = None):
-+        self._manpage_urls = manpage_urls
-         self.rules = {
-             'text': self.text,
-             'paragraph_open': self.paragraph_open,
++OptionLoc = str | dict[str, str]
++Option = dict[str, str | dict[str, str] | list[OptionLoc]]
