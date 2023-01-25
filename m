@@ -1,48 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libarchive: backport fix for static linking
-Date: Wed, 25 Jan 2023 06:06:37 +0000
-Message-ID: <212540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: backport fix for static linking
+Date: Wed, 25 Jan 2023 06:06:38 +0000
+Message-ID: <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <212540@nixpkgs.nixlore.dev>
+References: <212540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212540/commits/201148d02bd106c593d1def08d05bb410e5c669b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-libarchive 3.6.2 broke static linking, which is causing the nixStatic jobs to fail on Hydra:
+libarchive 3.6.2 broke static linking, which is causing the
+nixStatic jobs to fail on Hydra:
 
 - https://hydra.nixos.org/job/nixpkgs/cross-trunk/powerpc64le-nixCrossStatic.nixStatic.x86_64-linux
 - https://hydra.nixos.org/job/nixpkgs/cross-trunk/mips64el-nixCrossStatic.nixStatic.x86_64-linux
 
-This commit backports the fix (merged upstream) from libarchive 3.6.3 (unreleased).
+This commit backports the fix (merged upstream) from libarchive
+3.6.3.
 
-- https://github.com/libarchive/libarchive/pull/1825
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212540
-base-commit: 98f981942ed81379de1febee48cd2617a3ba07a0
+ .../libraries/libarchive/default.nix            | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index 381689f9cb65..c8f050c300ce 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , acl
+ , attr
+ , autoreconfHook
+@@ -29,7 +30,7 @@ let
+   autoreconfHook = buildPackages.autoreconfHook269;
+ in
+ assert xarSupport -> libxml2 != null;
+-stdenv.mkDerivation (finalAttrs: {
++(stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+   version = "3.6.2";
+ 
+@@ -118,4 +119,16 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests = {
+     inherit cmake nix samba;
+   };
+-})
++})).overrideAttrs(previousAttrs:
++  assert previousAttrs.version == "3.6.2";
++  lib.optionalAttrs stdenv.hostPlatform.isStatic {
++    patches = [
++      # fixes static linking; upstream in releases after 3.6.2
++      # https://github.com/libarchive/libarchive/pull/1825 merged upstream
++      (fetchpatch {
++        name = "001-only-add-iconv-to-pc-file-if-needed.patch";
++        url = "https://github.com/libarchive/libarchive/commit/1f35c466aaa9444335a1b854b0b7223b0d2346c2.patch";
++        hash = "sha256-lb+zwWSH6/MLUIROvu9I/hUjSbb2jOWO755WC/r+lbY=";
++      })
++    ];
++  })
