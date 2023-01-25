@@ -1,26 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: backport fix for static linking
-Date: Wed, 25 Jan 2023 10:25:14 +0000
-Message-ID: <212540.rc1086456797@nixpkgs.nixlore.dev>
-In-Reply-To: <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
-References: <212540@nixpkgs.nixlore.dev> <212540.patch.201148d02bd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hledger-utils: init at 1.12.1 (also init so far unpackaged dependencies)
+Date: Wed, 25 Jan 2023 10:26:07 +0000
+Message-ID: <212407.c1403393125@nixpkgs.nixlore.dev>
+In-Reply-To: <212407@nixpkgs.nixlore.dev>
+References: <212407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212540#discussion_r1086456797
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212407#issuecomment-1403393125
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
-> @@ -31,7 +32,7 @@ in
->  assert xarSupport -> libxml2 != null;
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "libarchive";
-> -  version = "3.6.2";
-> +  version = "3.6.2";   # please drop the patch at the bottom of the file when bumping
+Result of `nixpkgs-review pr 212407` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  6 packages failed to build:
 
-Redundant.
+- hledger-utils (python310Packages.hledger-utils)
+- python310Packages.drawille
+- python310Packages.drawilleplot
+- python311Packages.drawille
+- python311Packages.drawilleplot
+- python311Packages.hledger-utils
