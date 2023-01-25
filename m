@@ -1,44 +1,59 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] wine: 7.x -> 8.x
-Date: Wed, 25 Jan 2023 17:46:06 +0000
-Message-ID: <212645@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] winePackages.{unstable,staging,wayland}: 7.20 -> 7.21
+Date: Wed, 25 Jan 2023 17:46:07 +0000
+Message-ID: <212645.patch.c8a6c65d97ac@nixpkgs.nixlore.dev>
+In-Reply-To: <212645@nixpkgs.nixlore.dev>
+References: <212645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212645/commits/c8a6c65d97ac5c22681bbf96bd6a136527e640b1
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.winehq.org/announce/8.0
-
-Includes some cleanups based on the changelog.
-Needs testing (nixpkgs-review will probably take a while).
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212645
-base-commit: f3b37396bdcf0975111fd41ad7863fbbe13ec385
+ pkgs/applications/emulators/wine/sources.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index 0e8f129f91f6..adf561762ae3 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -73,9 +73,9 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the SHA256 for staging as well.
+-    version = "7.20";
++    version = "7.21";
+     url = "https://dl.winehq.org/wine/source/7.x/wine-${version}.tar.xz";
+-    sha256 = "sha256-dRt58itan3LJ7BX3VbALE9PtBz6RaMPvStq9nbN9DVA=";
++    sha256 = "sha256-zFbstwHD5RwixIY7bOP4oXMyU0BXxtOTTr6ysELJcso=";
+     inherit (stable) gecko32 gecko64 patches;
+ 
+     mono = fetchurl rec {
+@@ -105,7 +105,7 @@ in rec {
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+     inherit (unstable) version;
+-    sha256 = "sha256-yzZE06FBoPL65+m8MrKlmW5cSIcX3dZYAOY9wjEJaJw=";
++    sha256 = "sha256-u32UYkJKezPZkKar2IwFt8RDAyeixop1dhG8jQjsNpQ=";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";
+@@ -115,12 +115,12 @@ in rec {
+ 
+   wayland = fetchFromGitLab rec {
+     # https://gitlab.collabora.com/alf/wine/-/tree/wayland
+-    version = "7.20";
+-    sha256 = "sha256-UrukAnlfrr6eeVwFSEOWSVSfyMHbMT1o1tfXxow61xY=";
++    version = "7.21";
++    sha256 = "sha256-Pv9+lWwjhYobdB0wtyU8VGixGFNasL3ZBKnYRXP6Lx4=";
+     domain = "gitlab.collabora.com";
+     owner = "alf";
+     repo = "wine";
+-    rev = "1dc9821ef0b6109c74d0c95cd5418caf7f9feaf1";
++    rev = "053ee2d23d825f800baa16e455a218834aa2dec0";
+ 
+     inherit (unstable) gecko32 gecko64;
+ 
