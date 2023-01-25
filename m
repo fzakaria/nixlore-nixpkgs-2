@@ -1,26 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
-Date: Wed, 25 Jan 2023 15:59:43 +0000
-Message-ID: <212282.rc1086828235@nixpkgs.nixlore.dev>
-In-Reply-To: <212282.rc1086742240@nixpkgs.nixlore.dev>
-References: <212282@nixpkgs.nixlore.dev> <212282.rc1086742240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Misc changes
+Date: Wed, 25 Jan 2023 16:04:59 +0000
+Message-ID: <212123.r1269644240@nixpkgs.nixlore.dev>
+In-Reply-To: <212123@nixpkgs.nixlore.dev>
+References: <212123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#discussion_r1086828235
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212123#pullrequestreview-1269644240
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-> @@ -125,6 +126,14 @@ stdenv.mkDerivation rec {
->      "SHARED_MODE=1"
->    ];
->  
-> +  passthru = {
-> +    tests = {
-> +      # NB: this may test a different variant of zlib than the package that
-> +      #     carries this `tests` attribute, due to overriding.
-> +      pkg-configPackages = tests.pkg-configPackages.zlib;
+Approved.
 
-Maybe we should just ignore this idea and rely on asynchronous testing of the whole `pkg-configPackages` on hydra.
+Reviewed-by: wegank <wegank@users.noreply.github.com>
