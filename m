@@ -1,27 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] just: 1.11.0 -> 1.13.0
-Date: Wed, 25 Jan 2023 14:30:17 +0000
-Message-ID: <212606.rc1086712581@nixpkgs.nixlore.dev>
-In-Reply-To: <212606.rc1086707679@nixpkgs.nixlore.dev>
-References: <212606@nixpkgs.nixlore.dev> <212606.rc1086707679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goda: 0.5.4 -> 0.5.5
+Date: Wed, 25 Jan 2023 14:30:41 +0000
+Message-ID: <212611.r1269463738@nixpkgs.nixlore.dev>
+In-Reply-To: <212611@nixpkgs.nixlore.dev>
+References: <212611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212606#discussion_r1086712581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212611#pullrequestreview-1269463738
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-> @@ -10,21 +10,21 @@
-> [...]
-> -  cargoHash = "sha256-pgktCRxYlxo/kMdBm3/dzdU3rOXSNFY9IIE8j8Dgro0=";
-> +  cargoHash = "sha256-91C/5m2avsW7GKQDg/Ez9fzzFhe8ih1De1RbV/MBJbM=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
->  
-> -  nativeCheckInputs = [ coreutils bash ];
-> +  checkInputs = [ coreutils bash ];
+Approved.
 
-doesn't both already exist in stdenv.mkDerivation?
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
