@@ -1,59 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql80: 8.0.31 -> 8.0.32
-Date: Wed, 25 Jan 2023 22:02:32 +0000
-Message-ID: <212674.patch.731c2eb574cb@nixpkgs.nixlore.dev>
-In-Reply-To: <212674@nixpkgs.nixlore.dev>
-References: <212674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poke: 2.4 -> 3.0
+Date: Wed, 25 Jan 2023 22:03:20 +0000
+Message-ID: <212675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212674/commits/731c2eb574cb91162871d83dcf5f073c5ddfaf57
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212675
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the following security issues:
-* CVE-2023-21836
-* CVE-2023-21863
-* CVE-2023-21867
-* CVE-2023-21868
-* CVE-2023-21869
-* CVE-2023-21870
-* CVE-2023-21871
-* CVE-2023-21873
-* CVE-2023-21875
-* CVE-2023-21876
-* CVE-2023-21877
-* CVE-2023-21878
-* CVE-2023-21879
-* CVE-2023-21880
-* CVE-2023-21881
-* CVE-2023-21882
-* CVE-2023-21883
-* CVE-2023-21887
+Changes: https://www.jemarch.net/poke-3.0-relnotes.html
 
-Changelog:
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-32.html
-(cherry picked from commit 42d6fe1a13bd3ce7743ba322143348eb1205592e)
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 98563bda6cd0..2958cebfc9fd 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -6,11 +6,11 @@
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "8.0.31";
-+  version = "8.0.32";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Z7uMunWyjpXH95SFY/AfuEUo/LsaNduoOdTORP4Bm6o=";
-+    sha256 = "sha256-Hw2SojeJgkRxbdWB95k1bgc8LaY8Oy5KAeEDLL7VDig=";
-   };
- 
-   nativeBuildInputs = [ bison cmake pkg-config ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/212675
+base-commit: 1badc6db75d797f53c77d18d89c4eb8616d205cc
