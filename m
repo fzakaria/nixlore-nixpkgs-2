@@ -1,198 +1,256 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/25] nixos-render-docs: add manual chapter rendering support
-Date: Wed, 25 Jan 2023 23:46:01 +0000
-Message-ID: <212684.patch.8b8670db100e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/25] nixos/manual: render module chapters with nixos-render-docs
+Date: Wed, 25 Jan 2023 23:46:02 +0000
+Message-ID: <212684.patch.0a6e6cf7e698@nixpkgs.nixlore.dev>
 In-Reply-To: <212684@nixpkgs.nixlore.dev>
 References: <212684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684/commits/8b8670db100efed03a979f7ec24c353f72c0bdbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684/commits/0a6e6cf7e698a6a08a62d8863e2c66b36d5db0d9
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is not yet able to produce manual-combined.xml, but the intention
-is to add that support before too long. for now we'll concentrate on
-getting the basics working: concatenating a list of chapters into a
-manual-combined fragment, which will be rendered via docbook.
----
- .../src/nixos_render_docs/__init__.py         |   4 +
- .../src/nixos_render_docs/manual.py           | 143 ++++++++++++++++++
- 2 files changed, 147 insertions(+)
- create mode 100644 pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
+this converts meta.doc into an md pointer, not an xml pointer. since we
+no longer need xml for manual chapters we can also remove support for
+manual chapters from md-to-db.sh
 
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py
-index e65eadcbbf90..5af13267b14d 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/__init__.py
-@@ -4,6 +4,7 @@ import sys
- from typing import Any, Dict
- 
- from .md import Converter
-+from . import manual
- from . import options
- 
- def main() -> None:
-@@ -12,9 +13,12 @@ def main() -> None:
-     commands = parser.add_subparsers(dest='command', required=True)
- 
-     options.build_cli(commands.add_parser('options'))
-+    manual.build_cli(commands.add_parser('manual'))
- 
-     args = parser.parse_args()
-     if args.command == 'options':
-         options.run_cli(args)
-+    elif args.command == 'manual':
-+        manual.run_cli(args)
-     else:
-         raise RuntimeError('command not hooked up', args)
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-new file mode 100644
-index 000000000000..361bc0877893
---- /dev/null
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -0,0 +1,143 @@
-+import argparse
-+import json
-+
-+from abc import abstractmethod
-+from collections.abc import MutableMapping, Sequence
-+from typing import Any, cast, NamedTuple, Optional, Union
-+from xml.sax.saxutils import escape, quoteattr
-+from markdown_it.token import Token
-+from markdown_it.utils import OptionsDict
-+
-+from .docbook import DocBookRenderer
-+from .md import Converter
-+
-+class RenderedSection:
-+    id: Optional[str]
-+    chapters: list[str]
-+
-+    def __init__(self, id: Optional[str]) -> None:
-+        self.id = id
-+        self.chapters = []
-+
-+class BaseConverter(Converter):
-+    _sections: list[RenderedSection]
-+
-+    def __init__(self, manpage_urls: dict[str, str]):
-+        super().__init__(manpage_urls)
-+        self._sections = []
-+
-+    def add_section(self, id: Optional[str], chapters: list[str]) -> None:
-+        self._sections.append(RenderedSection(id))
-+        for content in chapters:
-+            self._md.renderer._title_seen = False # type: ignore[attr-defined]
-+            self._sections[-1].chapters.append(self._render(content))
-+
-+    @abstractmethod
-+    def finalize(self) -> str: raise NotImplementedError()
-+
-+class ManualDocBookRenderer(DocBookRenderer):
-+    # needed to check correctness of chapters.
-+    # we may want to use front matter instead of this kind of heuristic.
-+    _title_seen = False
-+
-+    def _heading_tag(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-+                     env: MutableMapping[str, Any]) -> tuple[str, dict[str, str]]:
-+        (tag, attrs) = super()._heading_tag(token, tokens, i, options, env)
-+        if self._title_seen:
-+            if token.tag == 'h1':
-+                raise RuntimeError("only one title heading allowed", token)
-+            return (tag, attrs)
-+        self._title_seen = True
-+        return ("chapter", attrs | {
-+            'xmlns': "http://docbook.org/ns/docbook",
-+            'xmlns:xlink': "http://www.w3.org/1999/xlink",
-+        })
-+
-+    # TODO minimize docbook diffs with existing conversions. remove soon.
-+    def paragraph_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-+                       env: MutableMapping[str, Any]) -> str:
-+        return super().paragraph_open(token, tokens, i, options, env) + "\n "
-+    def paragraph_close(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-+                        env: MutableMapping[str, Any]) -> str:
-+        return "\n" + super().paragraph_close(token, tokens, i, options, env)
-+    def code_block(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-+                   env: MutableMapping[str, Any]) -> str:
-+        return f"<programlisting>\n{escape(token.content)}</programlisting>"
-+    def fence(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-+              env: MutableMapping[str, Any]) -> str:
-+        info = f" language={quoteattr(token.info)}" if token.info != "" else ""
-+        return f"<programlisting{info}>\n{escape(token.content)}</programlisting>"
-+
-+class DocBookConverter(BaseConverter):
-+    __renderer__ = ManualDocBookRenderer
-+
-+    def finalize(self) -> str:
-+        result = []
-+
-+        for section in self._sections:
-+            id = "id=" + quoteattr(section.id) if section.id is not None else ""
-+            result.append(f'<section {id}>')
-+            result += section.chapters
-+            result.append(f'</section>')
-+
-+        return "\n".join(result)
-+
-+
-+
-+class Section:
-+    id: Optional[str] = None
-+    chapters: list[str]
-+
-+    def __init__(self) -> None:
-+        self.chapters = []
-+
-+class SectionAction(argparse.Action):
-+    def __call__(self, parser: argparse.ArgumentParser, ns: argparse.Namespace,
-+                 values: Union[str, Sequence[Any], None], opt_str: Optional[str] = None) -> None:
-+        sections = getattr(ns, self.dest)
-+        if sections is None: sections = []
-+        sections.append(Section())
-+        setattr(ns, self.dest, sections)
-+
-+class SectionIDAction(argparse.Action):
-+    def __call__(self, parser: argparse.ArgumentParser, ns: argparse.Namespace,
-+                 values: Union[str, Sequence[Any], None], opt_str: Optional[str] = None) -> None:
-+        sections = getattr(ns, self.dest)
-+        if sections is None: raise argparse.ArgumentError(self, "no active section")
-+        sections[-1].id = cast(str, values)
-+
-+class ChaptersAction(argparse.Action):
-+    def __call__(self, parser: argparse.ArgumentParser, ns: argparse.Namespace,
-+                 values: Union[str, Sequence[Any], None], opt_str: Optional[str] = None) -> None:
-+        sections = getattr(ns, self.dest)
-+        if sections is None: raise argparse.ArgumentError(self, "no active section")
-+        sections[-1].chapters.extend(cast(Sequence[str], values))
-+
-+def _build_cli_db(p: argparse.ArgumentParser) -> None:
-+    p.add_argument('--manpage-urls', required=True)
-+    p.add_argument("outfile")
-+    p.add_argument("--section", dest="contents", action=SectionAction, nargs=0)
-+    p.add_argument("--section-id", dest="contents", action=SectionIDAction)
-+    p.add_argument("--chapters", dest="contents", action=ChaptersAction, nargs='+')
-+
-+def _run_cli_db(args: argparse.Namespace) -> None:
-+    with open(args.manpage_urls, 'r') as manpage_urls:
-+        md = DocBookConverter(json.load(manpage_urls))
-+        for section in args.contents:
-+            chapters = []
-+            for p in section.chapters:
-+                with open(p, 'r') as f:
-+                    chapters.append(f.read())
-+            md.add_section(section.id, chapters)
-+        with open(args.outfile, 'w') as f:
-+            f.write(md.finalize())
-+
-+def build_cli(p: argparse.ArgumentParser) -> None:
-+    formats = p.add_subparsers(dest='format', required=True)
-+    _build_cli_db(formats.add_parser('docbook'))
-+
-+def run_cli(args: argparse.Namespace) -> None:
-+    if args.format == 'docbook':
-+        _run_cli_db(args)
-+    else:
-+        raise RuntimeError('format not hooked up', args)
+since pandoc converts smart quotes to docbook quote elements and our
+nixos-render-docs does not we lose this distinction in the rendered
+output. that's probably not that bad, our stylesheet didn't make use of
+this anyway (and pre-23.05 versions of the chapters didn't use quote
+elements either).
+
+also updates the nixpkgs manual to clarify that option docs support all
+extensions (although it doesn't support headings at all, so heading
+anchors don't work by extension).
+---
+ .../contributing-to-documentation.chapter.md  |  14 +-
+ nixos/doc/manual/default.nix                  |  15 +-
+ .../development/meta-attributes.section.md    |  26 +-
+ .../development/meta-attributes.section.xml   |  29 +-
+ nixos/doc/manual/md-to-db.sh                  |  18 -
+ nixos/modules/i18n/input-method/default.nix   |   2 +-
+ nixos/modules/i18n/input-method/default.xml   | 275 ----------
+ nixos/modules/misc/meta.nix                   |   2 +-
+ .../programs/digitalbitbox/default.nix        |   2 +-
+ .../programs/digitalbitbox/default.xml        |  70 ---
+ nixos/modules/programs/plotinus.nix           |   2 +-
+ nixos/modules/programs/plotinus.xml           |  30 --
+ nixos/modules/programs/zsh/oh-my-zsh.nix      |   2 +-
+ nixos/modules/programs/zsh/oh-my-zsh.xml      | 154 ------
+ nixos/modules/security/acme/default.nix       |   2 +-
+ nixos/modules/security/acme/default.xml       | 395 --------------
+ nixos/modules/services/backup/borgbackup.nix  |   2 +-
+ nixos/modules/services/backup/borgbackup.xml  | 215 --------
+ .../services/databases/foundationdb.nix       |   2 +-
+ .../services/databases/foundationdb.xml       | 425 ---------------
+ .../modules/services/databases/postgresql.nix |   2 +-
+ .../modules/services/databases/postgresql.xml | 250 ---------
+ nixos/modules/services/desktops/flatpak.nix   |   2 +-
+ nixos/modules/services/desktops/flatpak.xml   |  59 ---
+ .../services/development/blackfire.nix        |   2 +-
+ .../services/development/blackfire.xml        |  61 ---
+ nixos/modules/services/editors/emacs.nix      |   2 +-
+ nixos/modules/services/editors/emacs.xml      | 490 ------------------
+ nixos/modules/services/hardware/trezord.nix   |   2 +-
+ nixos/modules/services/hardware/trezord.xml   |  29 --
+ nixos/modules/services/mail/mailman.nix       |   2 +-
+ nixos/modules/services/mail/mailman.xml       | 112 ----
+ nixos/modules/services/matrix/mjolnir.nix     |   2 +-
+ nixos/modules/services/matrix/mjolnir.xml     | 148 ------
+ nixos/modules/services/matrix/synapse.nix     |   2 +-
+ nixos/modules/services/matrix/synapse.xml     | 263 ----------
+ nixos/modules/services/misc/gitlab.nix        |   2 +-
+ nixos/modules/services/misc/gitlab.xml        | 143 -----
+ .../services/misc/sourcehut/default.nix       |   2 +-
+ .../services/misc/sourcehut/default.xml       | 113 ----
+ .../services/misc/taskserver/default.nix      |   2 +-
+ .../services/misc/taskserver/default.xml      | 130 -----
+ nixos/modules/services/misc/weechat.nix       |   2 +-
+ nixos/modules/services/misc/weechat.xml       |  63 ---
+ .../services/monitoring/parsedmarc.nix        |   2 +-
+ .../services/monitoring/parsedmarc.xml        | 126 -----
+ .../monitoring/prometheus/exporters.nix       |   2 +-
+ .../monitoring/prometheus/exporters.xml       | 245 ---------
+ .../litestream/default.nix                    |   2 +-
+ .../litestream/default.xml                    |  62 ---
+ .../networking/firefox-syncserver.nix         |   2 +-
+ .../networking/firefox-syncserver.xml         |  79 ---
+ .../modules/services/networking/mosquitto.nix |   2 +-
+ .../modules/services/networking/mosquitto.xml | 149 ------
+ nixos/modules/services/networking/pleroma.nix |   2 +-
+ nixos/modules/services/networking/pleroma.xml | 244 ---------
+ nixos/modules/services/networking/prosody.nix |   2 +-
+ nixos/modules/services/networking/prosody.xml |  92 ----
+ .../modules/services/networking/yggdrasil.nix |   2 +-
+ .../modules/services/networking/yggdrasil.xml | 157 ------
+ nixos/modules/services/search/meilisearch.nix |   2 +-
+ nixos/modules/services/search/meilisearch.xml |  87 ----
+ nixos/modules/services/web-apps/akkoma.nix    |   2 +-
+ nixos/modules/services/web-apps/akkoma.xml    | 398 --------------
+ nixos/modules/services/web-apps/discourse.nix |   2 +-
+ nixos/modules/services/web-apps/discourse.xml | 331 ------------
+ nixos/modules/services/web-apps/grocy.nix     |   2 +-
+ nixos/modules/services/web-apps/grocy.xml     |  84 ---
+ .../modules/services/web-apps/jitsi-meet.nix  |   2 +-
+ .../modules/services/web-apps/jitsi-meet.xml  |  55 --
+ nixos/modules/services/web-apps/keycloak.nix  |   2 +-
+ nixos/modules/services/web-apps/keycloak.xml  | 177 -------
+ nixos/modules/services/web-apps/lemmy.nix     |   2 +-
+ nixos/modules/services/web-apps/lemmy.xml     |  53 --
+ nixos/modules/services/web-apps/matomo.nix    |   2 +-
+ nixos/modules/services/web-apps/matomo.xml    | 107 ----
+ nixos/modules/services/web-apps/nextcloud.nix |   2 +-
+ nixos/modules/services/web-apps/nextcloud.xml | 333 ------------
+ nixos/modules/services/web-apps/pict-rs.nix   |   2 +-
+ nixos/modules/services/web-apps/pict-rs.xml   | 185 -------
+ nixos/modules/services/web-apps/plausible.nix |   2 +-
+ nixos/modules/services/web-apps/plausible.xml |  45 --
+ nixos/modules/services/web-servers/garage.nix |   2 +-
+ nixos/modules/services/web-servers/garage.xml | 206 --------
+ .../services/x11/desktop-managers/gnome.nix   |   2 +-
+ .../services/x11/desktop-managers/gnome.xml   | 261 ----------
+ .../x11/desktop-managers/pantheon.nix         |   2 +-
+ .../x11/desktop-managers/pantheon.xml         | 171 ------
+ .../system/boot/loader/external/external.nix  |   2 +-
+ .../system/boot/loader/external/external.xml  |  43 --
+ 90 files changed, 66 insertions(+), 7237 deletions(-)
+ delete mode 100644 nixos/modules/i18n/input-method/default.xml
+ delete mode 100644 nixos/modules/programs/digitalbitbox/default.xml
+ delete mode 100644 nixos/modules/programs/plotinus.xml
+ delete mode 100644 nixos/modules/programs/zsh/oh-my-zsh.xml
+ delete mode 100644 nixos/modules/security/acme/default.xml
+ delete mode 100644 nixos/modules/services/backup/borgbackup.xml
+ delete mode 100644 nixos/modules/services/databases/foundationdb.xml
+ delete mode 100644 nixos/modules/services/databases/postgresql.xml
+ delete mode 100644 nixos/modules/services/desktops/flatpak.xml
+ delete mode 100644 nixos/modules/services/development/blackfire.xml
+ delete mode 100644 nixos/modules/services/editors/emacs.xml
+ delete mode 100644 nixos/modules/services/hardware/trezord.xml
+ delete mode 100644 nixos/modules/services/mail/mailman.xml
+ delete mode 100644 nixos/modules/services/matrix/mjolnir.xml
+ delete mode 100644 nixos/modules/services/matrix/synapse.xml
+ delete mode 100644 nixos/modules/services/misc/gitlab.xml
+ delete mode 100644 nixos/modules/services/misc/sourcehut/default.xml
+ delete mode 100644 nixos/modules/services/misc/taskserver/default.xml
+ delete mode 100644 nixos/modules/services/misc/weechat.xml
+ delete mode 100644 nixos/modules/services/monitoring/parsedmarc.xml
+ delete mode 100644 nixos/modules/services/monitoring/prometheus/exporters.xml
+ delete mode 100644 nixos/modules/services/network-filesystems/litestream/default.xml
+ delete mode 100644 nixos/modules/services/networking/firefox-syncserver.xml
+ delete mode 100644 nixos/modules/services/networking/mosquitto.xml
+ delete mode 100644 nixos/modules/services/networking/pleroma.xml
+ delete mode 100644 nixos/modules/services/networking/prosody.xml
+ delete mode 100644 nixos/modules/services/networking/yggdrasil.xml
+ delete mode 100644 nixos/modules/services/search/meilisearch.xml
+ delete mode 100644 nixos/modules/services/web-apps/akkoma.xml
+ delete mode 100644 nixos/modules/services/web-apps/discourse.xml
+ delete mode 100644 nixos/modules/services/web-apps/grocy.xml
+ delete mode 100644 nixos/modules/services/web-apps/jitsi-meet.xml
+ delete mode 100644 nixos/modules/services/web-apps/keycloak.xml
+ delete mode 100644 nixos/modules/services/web-apps/lemmy.xml
+ delete mode 100644 nixos/modules/services/web-apps/matomo.xml
+ delete mode 100644 nixos/modules/services/web-apps/nextcloud.xml
+ delete mode 100644 nixos/modules/services/web-apps/pict-rs.xml
+ delete mode 100644 nixos/modules/services/web-apps/plausible.xml
+ delete mode 100644 nixos/modules/services/web-servers/garage.xml
+ delete mode 100644 nixos/modules/services/x11/desktop-managers/gnome.xml
+ delete mode 100644 nixos/modules/services/x11/desktop-managers/pantheon.xml
+ delete mode 100644 nixos/modules/system/boot/loader/external/external.xml
+
+[nixlore: this patch is 325294 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
+diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
+diff --git a/nixos/doc/manual/development/meta-attributes.section.md b/nixos/doc/manual/development/meta-attributes.section.md
+diff --git a/nixos/doc/manual/from_md/development/meta-attributes.section.xml b/nixos/doc/manual/from_md/development/meta-attributes.section.xml
+diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
+diff --git a/nixos/modules/i18n/input-method/default.xml b/nixos/modules/i18n/input-method/default.xml
+diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
+diff --git a/nixos/modules/programs/digitalbitbox/default.nix b/nixos/modules/programs/digitalbitbox/default.nix
+diff --git a/nixos/modules/programs/digitalbitbox/default.xml b/nixos/modules/programs/digitalbitbox/default.xml
+diff --git a/nixos/modules/programs/plotinus.nix b/nixos/modules/programs/plotinus.nix
+diff --git a/nixos/modules/programs/plotinus.xml b/nixos/modules/programs/plotinus.xml
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.nix b/nixos/modules/programs/zsh/oh-my-zsh.nix
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.xml b/nixos/modules/programs/zsh/oh-my-zsh.xml
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+diff --git a/nixos/modules/security/acme/default.xml b/nixos/modules/security/acme/default.xml
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+diff --git a/nixos/modules/services/backup/borgbackup.xml b/nixos/modules/services/backup/borgbackup.xml
+diff --git a/nixos/modules/services/databases/foundationdb.nix b/nixos/modules/services/databases/foundationdb.nix
+diff --git a/nixos/modules/services/databases/foundationdb.xml b/nixos/modules/services/databases/foundationdb.xml
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
+diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
+diff --git a/nixos/modules/services/desktops/flatpak.xml b/nixos/modules/services/desktops/flatpak.xml
+diff --git a/nixos/modules/services/development/blackfire.nix b/nixos/modules/services/development/blackfire.nix
+diff --git a/nixos/modules/services/development/blackfire.xml b/nixos/modules/services/development/blackfire.xml
+diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+diff --git a/nixos/modules/services/editors/emacs.xml b/nixos/modules/services/editors/emacs.xml
+diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
+diff --git a/nixos/modules/services/hardware/trezord.xml b/nixos/modules/services/hardware/trezord.xml
+diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+diff --git a/nixos/modules/services/mail/mailman.xml b/nixos/modules/services/mail/mailman.xml
+diff --git a/nixos/modules/services/matrix/mjolnir.nix b/nixos/modules/services/matrix/mjolnir.nix
+diff --git a/nixos/modules/services/matrix/mjolnir.xml b/nixos/modules/services/matrix/mjolnir.xml
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+diff --git a/nixos/modules/services/matrix/synapse.xml b/nixos/modules/services/matrix/synapse.xml
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+diff --git a/nixos/modules/services/misc/gitlab.xml b/nixos/modules/services/misc/gitlab.xml
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+diff --git a/nixos/modules/services/misc/sourcehut/default.xml b/nixos/modules/services/misc/sourcehut/default.xml
+diff --git a/nixos/modules/services/misc/taskserver/default.nix b/nixos/modules/services/misc/taskserver/default.nix
+diff --git a/nixos/modules/services/misc/taskserver/default.xml b/nixos/modules/services/misc/taskserver/default.xml
+diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
+diff --git a/nixos/modules/services/misc/weechat.xml b/nixos/modules/services/misc/weechat.xml
+diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+diff --git a/nixos/modules/services/monitoring/parsedmarc.xml b/nixos/modules/services/monitoring/parsedmarc.xml
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.xml b/nixos/modules/services/monitoring/prometheus/exporters.xml
+diff --git a/nixos/modules/services/network-filesystems/litestream/default.nix b/nixos/modules/services/network-filesystems/litestream/default.nix
+diff --git a/nixos/modules/services/network-filesystems/litestream/default.xml b/nixos/modules/services/network-filesystems/litestream/default.xml
+diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
+diff --git a/nixos/modules/services/networking/firefox-syncserver.xml b/nixos/modules/services/networking/firefox-syncserver.xml
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+diff --git a/nixos/modules/services/networking/mosquitto.xml b/nixos/modules/services/networking/mosquitto.xml
+diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
+diff --git a/nixos/modules/services/networking/pleroma.xml b/nixos/modules/services/networking/pleroma.xml
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+diff --git a/nixos/modules/services/networking/prosody.xml b/nixos/modules/services/networking/prosody.xml
+diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+diff --git a/nixos/modules/services/networking/yggdrasil.xml b/nixos/modules/services/networking/yggdrasil.xml
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+diff --git a/nixos/modules/services/search/meilisearch.xml b/nixos/modules/services/search/meilisearch.xml
+diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+diff --git a/nixos/modules/services/web-apps/akkoma.xml b/nixos/modules/services/web-apps/akkoma.xml
+diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
+diff --git a/nixos/modules/services/web-apps/discourse.xml b/nixos/modules/services/web-apps/discourse.xml
+diff --git a/nixos/modules/services/web-apps/grocy.nix b/nixos/modules/services/web-apps/grocy.nix
+diff --git a/nixos/modules/services/web-apps/grocy.xml b/nixos/modules/services/web-apps/grocy.xml
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.xml b/nixos/modules/services/web-apps/jitsi-meet.xml
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+diff --git a/nixos/modules/services/web-apps/keycloak.xml b/nixos/modules/services/web-apps/keycloak.xml
+diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+diff --git a/nixos/modules/services/web-apps/lemmy.xml b/nixos/modules/services/web-apps/lemmy.xml
+diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
+diff --git a/nixos/modules/services/web-apps/matomo.xml b/nixos/modules/services/web-apps/matomo.xml
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
+diff --git a/nixos/modules/services/web-apps/pict-rs.nix b/nixos/modules/services/web-apps/pict-rs.nix
+diff --git a/nixos/modules/services/web-apps/pict-rs.xml b/nixos/modules/services/web-apps/pict-rs.xml
+diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+diff --git a/nixos/modules/services/web-apps/plausible.xml b/nixos/modules/services/web-apps/plausible.xml
+diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+diff --git a/nixos/modules/services/web-servers/garage.xml b/nixos/modules/services/web-servers/garage.xml
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.xml b/nixos/modules/services/x11/desktop-managers/gnome.xml
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.xml b/nixos/modules/services/x11/desktop-managers/pantheon.xml
+diff --git a/nixos/modules/system/boot/loader/external/external.nix b/nixos/modules/system/boot/loader/external/external.nix
+diff --git a/nixos/modules/system/boot/loader/external/external.xml b/nixos/modules/system/boot/loader/external/external.xml
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0a6e6cf7e698a6a08a62d8863e2c66b36d5db0d9.patch
