@@ -1,58 +1,26 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql80: 8.0.31 -> 8.0.32
-Date: Wed, 25 Jan 2023 18:48:23 +0000
-Message-ID: <212651.patch.42d6fe1a13bd@nixpkgs.nixlore.dev>
-In-Reply-To: <212651@nixpkgs.nixlore.dev>
-References: <212651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwl: 0.3.1 -> 0.4
+Date: Wed, 25 Jan 2023 18:54:44 +0000
+Message-ID: <212600.rc1087055974@nixpkgs.nixlore.dev>
+In-Reply-To: <212600.rc1086939112@nixpkgs.nixlore.dev>
+References: <212600@nixpkgs.nixlore.dev> <212600.rc1086939112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212651/commits/42d6fe1a13bd3ce7743ba322143348eb1205592e
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1087055974
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the following security issues:
-* CVE-2023-21836
-* CVE-2023-21863
-* CVE-2023-21867
-* CVE-2023-21868
-* CVE-2023-21869
-* CVE-2023-21870
-* CVE-2023-21871
-* CVE-2023-21873
-* CVE-2023-21875
-* CVE-2023-21876
-* CVE-2023-21877
-* CVE-2023-21878
-* CVE-2023-21879
-* CVE-2023-21880
-* CVE-2023-21881
-* CVE-2023-21882
-* CVE-2023-21883
-* CVE-2023-21887
+> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
+> @@ -88,9 +98,10 @@ stdenv.mkDerivation rec {
+>        - Limited to 2000 SLOC to promote hackability
+>        - Tied to as few external dependencies as possible
+>      '';
+> -    license = licenses.gpl3Only;
+> -    maintainers = with maintainers; [ AndersonTorres ];
+> +    changelog = "https://github.com/djpohly/dwl/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.AndersonTorres ];
 
-Changelog:
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-32.html
----
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 98563bda6cd0..2958cebfc9fd 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -6,11 +6,11 @@
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "8.0.31";
-+  version = "8.0.32";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${self.mysqlVersion}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Z7uMunWyjpXH95SFY/AfuEUo/LsaNduoOdTORP4Bm6o=";
-+    sha256 = "sha256-Hw2SojeJgkRxbdWB95k1bgc8LaY8Oy5KAeEDLL7VDig=";
-   };
- 
-   nativeBuildInputs = [ bison cmake pkg-config ]
+If no one appears to share the maintainership, I can possibly undo this.
