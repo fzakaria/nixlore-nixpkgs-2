@@ -1,13 +1,13 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Wed, 25 Jan 2023 18:28:29 +0000
-Message-ID: <212328.rc1087022983@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 18:32:08 +0000
+Message-ID: <212328.rc1087027895@nixpkgs.nixlore.dev>
 In-Reply-To: <212328.rc1086400608@nixpkgs.nixlore.dev>
 References: <212328@nixpkgs.nixlore.dev> <212328.rc1086400608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1087022983
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1087027895
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            ./gn.patch # Disables angle tests via gn
 > +            ./atk-object.patch # Fixes redeclaration issue (https://github.com/flutter/engine/pull/36056)
 
-yepp, lets just keep this for now. updating should be automated (derive deps.nix from the DEPS file), at least as a future goal. see also https://github.com/input-output-hk/gclient2nix/blob/master/gclient2nix.py and https://chromium.googlesource.com/chromium/tools/depot_tools/+/refs/heads/main/gclient_eval.py
+Yeah, the goal for this PR is to make it at least build. I think we can get this ready for merging here pretty soon. Last thing I'm working on is some hashes in `deps.nix` for multiple platforms because of how `${platform}` is a variable in DEPS. We also need to fix the linked libraries for the GTK linked library version of Flutter, `libgtk.so` and many other libraries are missing but it was linked.
