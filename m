@@ -1,36 +1,37 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 20.7.4 -> 20.8.10
-Date: Wed, 25 Jan 2023 20:04:39 +0000
-Message-ID: <212656.patch.7deb1d93103d@nixpkgs.nixlore.dev>
-In-Reply-To: <212656@nixpkgs.nixlore.dev>
-References: <212656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwl: 0.3.1 -> 0.4
+Date: Wed, 25 Jan 2023 20:07:52 +0000
+Message-ID: <212600.rc1087118564@nixpkgs.nixlore.dev>
+In-Reply-To: <212600.rc1086939112@nixpkgs.nixlore.dev>
+References: <212600@nixpkgs.nixlore.dev> <212600.rc1086939112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212656/commits/7deb1d93103d166586dd6a55e1e1f67baad8fc0d
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1087118564
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
+> @@ -88,9 +98,10 @@ stdenv.mkDerivation rec {
+>        - Limited to 2000 SLOC to promote hackability
+>        - Tied to as few external dependencies as possible
+>      '';
+> -    license = licenses.gpl3Only;
+> -    maintainers = with maintainers; [ AndersonTorres ];
+> +    changelog = "https://github.com/djpohly/dwl/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.AndersonTorres ];
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 274c7b00d6d1..c26b2f46e7f6 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "20.7.4";
-+  version = "20.8.10";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/drawio-x86_64-${version}.rpm";
--    sha256 = "sha256-gmC8s+0eef09wcLE9fBiG82rRPXijRyR1WTlp4gYPq4=";
-+    sha256 = "118e9c9a328c92aeeda3c5925c8d8ed50d0993c07715726447ee720699958626";
-   };
- 
-   nativeBuildInputs = [
+In this particular case the readability is the same. 
+
+----------------------
+Specially I prefer 
+
+```nix
+builtins.attrValues {
+  inherit (lib.maintainers) the various developers;
+};
+```
+
+but no one besides me likes it.
