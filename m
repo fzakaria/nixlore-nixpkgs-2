@@ -1,43 +1,27 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] domination: 1.2.5 -> 1.2.7
-Date: Wed, 25 Jan 2023 14:28:59 +0000
-Message-ID: <212620.patch.93bbad717039@nixpkgs.nixlore.dev>
-In-Reply-To: <212620@nixpkgs.nixlore.dev>
-References: <212620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] just: 1.11.0 -> 1.13.0
+Date: Wed, 25 Jan 2023 14:29:10 +0000
+Message-ID: <212606.rc1086711201@nixpkgs.nixlore.dev>
+In-Reply-To: <212606.rc1086707679@nixpkgs.nixlore.dev>
+References: <212606@nixpkgs.nixlore.dev> <212606.rc1086707679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212620/commits/93bbad7170393c6fccb02d81dbbbac68c3b230d4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212606#discussion_r1086711201
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f95d02f3df75c27c3f76176c35f0ed425bf9af6)
----
- pkgs/games/domination/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+> @@ -10,21 +10,21 @@
+> [...]
+> -  cargoHash = "sha256-pgktCRxYlxo/kMdBm3/dzdU3rOXSNFY9IIE8j8Dgro0=";
+> +  cargoHash = "sha256-91C/5m2avsW7GKQDg/Ez9fzzFhe8ih1De1RbV/MBJbM=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>    buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+>  
+> -  nativeCheckInputs = [ coreutils bash ];
+> +  checkInputs = [ coreutils bash ];
 
-diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
-index 919d22b41dae..e46aaded0f13 100644
---- a/pkgs/games/domination/default.nix
-+++ b/pkgs/games/domination/default.nix
-@@ -26,7 +26,7 @@ let
- 
- in stdenv.mkDerivation {
-   pname = "domination";
--  version = "1.2.5";
-+  version = "1.2.7";
- 
-   # The .zip releases do not contain the build.xml file
-   src = fetchsvn {
-@@ -34,8 +34,8 @@ in stdenv.mkDerivation {
-     # There are no tags in the repository.
-     # Look for commits like "new version x.y.z info on website"
-     # or "website update for x.y.z".
--    rev = "2212";
--    sha256 = "sha256-XuPMxGDap8x7I+U7+1C+DlkQkoV/u2FCwYyTZFWmYHM=";
-+    rev = "2261";
-+    sha256 = "sha256-xvlPC7M6DaF3g2O3vQDmcdp7914qOaiikY02RTgAVkM=";
-   };
- 
-   nativeBuildInputs = [
+The checks certainly require coreutils & IIRC require bash. But this should remain native
