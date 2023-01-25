@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go: various gccgo changes
-Date: Wed, 25 Jan 2023 09:20:05 +0000
-Message-ID: <211850.c1403308987@nixpkgs.nixlore.dev>
-In-Reply-To: <211850@nixpkgs.nixlore.dev>
-References: <211850@nixpkgs.nixlore.dev>
+Subject: Re: platformio depends on <= starlette 0.21.0, but attempts to build with Nixpkgs's 0.23.0
+Date: Wed, 25 Jan 2023 09:29:29 +0000
+Message-ID: <211707.c1403321054@nixpkgs.nixlore.dev>
+In-Reply-To: <211707@nixpkgs.nixlore.dev>
+References: <211707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211850#issuecomment-1403308987
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211707#issuecomment-1403321054
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd appreciate it if you wait me or one of the go maintainers merge.
+solved by 62b9dc3abb57084d9c50806c34bbee8f098fad17
