@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
-Date: Wed, 25 Jan 2023 17:59:10 +0000
-Message-ID: <212282.r1269857827@nixpkgs.nixlore.dev>
-In-Reply-To: <212282@nixpkgs.nixlore.dev>
-References: <212282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzzFull: dont create dangling symlink
+Date: Wed, 25 Jan 2023 18:00:41 +0000
+Message-ID: <212281.merged.1674669641@nixpkgs.nixlore.dev>
+In-Reply-To: <212281@nixpkgs.nixlore.dev>
+References: <212281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#pullrequestreview-1269857827
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212281
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I am happy to do that as follow-up then.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into staging as beeddf20bd20628f8e6b10fd09f25e34b6d61a19.
