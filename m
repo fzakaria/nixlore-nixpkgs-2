@@ -1,27 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mikilio" <Mikilio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] detekt: init at 1.22.0
-Date: Wed, 25 Jan 2023 11:09:46 +0000
-Message-ID: <211352.rc1086503474@nixpkgs.nixlore.dev>
-In-Reply-To: <211352.rc1086447701@nixpkgs.nixlore.dev>
-References: <211352@nixpkgs.nixlore.dev> <211352.rc1086447701@nixpkgs.nixlore.dev>
+Subject: Re: package request for texlive package: expl3
+Date: Wed, 25 Jan 2023 11:17:40 +0000
+Message-ID: <211145.c1403454292@nixpkgs.nixlore.dev>
+In-Reply-To: <211145@nixpkgs.nixlore.dev>
+References: <211145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211352#discussion_r1086503474
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211145#issuecomment-1403454292
+X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/detekt/default.nix b/pkgs/development/tools/detekt/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +
-> +  dontUnpack = true;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    makeWrapper ${jre_headless}/bin/java $out/bin/${pname} --add-flags "-jar $src"
+Maybe it was. It was missing when I tried compiling my LaTeX doc. 
+I already solved the issue for me by manually upgrading the mirror on my fork. I've noticed that nixpkgs uses a mirror at the end of every year to pull texlive packages. So my request would be to update the mirror being used since 2022 has ended. If it hasn't been done already while I wasn't looking ofc.
 
-Referencing $src would cause the built store path ($out) to depend on another store path ($src), and the reference is hidden inside the wrapper script, causing confusion especially when the users would like to do something with the jar (running it with a custom jre, etc.)
+​
+
+On Jan 16, 2023, 21:55, at 21:55, Dmitry Kalinkin ***@***.***> wrote:
+>Is this just `texlive.l3kernel`?
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/issues/211145#issuecomment-1384540519
+>You are receiving this because you authored the thread.
+>
+>Message ID: ***@***.***>
