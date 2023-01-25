@@ -1,39 +1,87 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo: use buildGoModule
-Date: Wed, 25 Jan 2023 11:44:52 +0000
-Message-ID: <212589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo: use buildGoModule
+Date: Wed, 25 Jan 2023 11:44:53 +0000
+Message-ID: <212589.patch.f37a8bd3391a@nixpkgs.nixlore.dev>
+In-Reply-To: <212589@nixpkgs.nixlore.dev>
+References: <212589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212589/commits/f37a8bd3391aabbdb6378c0b673b9ebed469512b
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212589
-base-commit: 051bc5ea276de249941425ef0e3a0dc5706cda4e
+ .../version-management/forgejo/default.nix    | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/version-management/forgejo/default.nix b/pkgs/applications/version-management/forgejo/default.nix
+index e00853393e05..91b3b0cd9cd1 100644
+--- a/pkgs/applications/version-management/forgejo/default.nix
++++ b/pkgs/applications/version-management/forgejo/default.nix
+@@ -1,18 +1,18 @@
+ { lib
+ , stdenv
+-, buildGoPackage
++, buildGoModule
+ , fetchurl
+ , makeWrapper
+ , git
+ , bash
+-, gzip
+ , openssh
++, gzip
+ , pam
+ , pamSupport ? true
+ , sqliteSupport ? true
+ }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "forgejo";
+   version = "1.18.2-1";
+ 
+@@ -23,10 +23,13 @@ buildGoPackage rec {
+     hash = "sha256-XSh17AwPtC+Y24lgjjXJzT/uBHg+0hWZ2RZ/eNF4mCY=";
+   };
+ 
++  vendorHash = null;
++
++  subPackages = [ "." ];
++
+   outputs = [ "out" "data" ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-
+   buildInputs = lib.optional pamSupport pam;
+ 
+   patches = [
+@@ -39,22 +42,23 @@ buildGoPackage rec {
+ 
+   tags = lib.optional pamSupport "pam"
+     ++ lib.optionals sqliteSupport [ "sqlite" "sqlite_unlock_notify" ];
++
+   ldflags = [
++    "-s"
++    "-w"
+     "-X main.Version=${version}"
+     "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
+   ];
+ 
+   postInstall = ''
+     mkdir $data
+-    cp -R ./go/src/${goPackagePath}/{public,templates,options} $data
++    cp -R ./{public,templates,options} $data
+     mkdir -p $out
+-    cp -R ./go/src/${goPackagePath}/options/locale $out/locale
++    cp -R ./options/locale $out/locale
+     wrapProgram $out/bin/gitea \
+       --prefix PATH : ${lib.makeBinPath [ bash git gzip openssh ]}
+   '';
+ 
+-  goPackagePath = "code.gitea.io/gitea";
+-
+   meta = with lib; {
+     description = "A self-hosted lightweight software forge";
+     homepage = "https://forgejo.org";
