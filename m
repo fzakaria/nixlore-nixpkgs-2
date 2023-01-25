@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.geoalchemy2: 0.12.5 -> 0.13.1
-Date: Wed, 25 Jan 2023 10:13:52 +0000
-Message-ID: <212179.merged.1674641632@nixpkgs.nixlore.dev>
-In-Reply-To: <212179@nixpkgs.nixlore.dev>
-References: <212179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.15.0 -> 0.16.0
+Date: Wed, 25 Jan 2023 10:14:54 +0000
+Message-ID: <212536.merged.1674641694@nixpkgs.nixlore.dev>
+In-Reply-To: <212536@nixpkgs.nixlore.dev>
+References: <212536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212179
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212536
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36aeaa3a6d7b4c4358b725344104bc8103290422.
+Merged into master as 39be9f6abc187189260162e8d781909f387ef759.
