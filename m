@@ -1,29 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
-Date: Wed, 25 Jan 2023 14:29:17 +0000
-Message-ID: <212282.rc1086711357@nixpkgs.nixlore.dev>
-In-Reply-To: <212282.patch.3be7ea8c891b@nixpkgs.nixlore.dev>
-References: <212282@nixpkgs.nixlore.dev> <212282.patch.3be7ea8c891b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb: 2.9.1 -> 2.9.2
+Date: Wed, 25 Jan 2023 14:32:55 +0000
+Message-ID: <212467.rc1086715894@nixpkgs.nixlore.dev>
+In-Reply-To: <212467.rc1085815909@nixpkgs.nixlore.dev>
+References: <212467@nixpkgs.nixlore.dev> <212467.rc1085815909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#discussion_r1086711357
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212467#discussion_r1086715894
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-> @@ -51,6 +51,23 @@ with pkgs;
-> [...]
->  
-> +  pkg-configPackages =
-> +    let
-> +      # pkg-configPackages test needs a Nixpkgs with allowUnsupportedPlatform
-> +      # in order to filter out the unsupported packages without throwing any errors
-> +      # tryEval would be too fragile, masking different problems as if they're
-> +      # unsupported platform problems.
-> +      allPkgs = import ../top-level {
+> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+> @@ -8,7 +8,7 @@
 
-```suggestion
-      allPkgs = import pkgs.path {
-```
+Ah excellent, sorry for the oversight-- works well now. Another formatting nit though; `postgresql_package` should _realllly_ be `postgresqlPackage`, or maybe even `postgresPackage`. 
+
+NixOS (and most of Nixpkgs) tend to be camelCase everywhere unless it's something where we're explicitly translating into another format, like [RFC42](https://github.com/NixOS/rfcs/pull/42) `settings`. (Though, it seems the Postgres test is full of violations)
