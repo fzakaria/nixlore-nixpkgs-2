@@ -1,47 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.spdx-tools: add changelog to emta
-Date: Wed, 25 Jan 2023 19:37:53 +0000
-Message-ID: <212654.patch.f29dabe16ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <212654@nixpkgs.nixlore.dev>
-References: <212654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exprtk: init at 2021-12-31
+Date: Wed, 25 Jan 2023 19:48:37 +0000
+Message-ID: <212655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212654/commits/f29dabe16ea441aa1b3efd994dc50100587e1a74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212655
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update disabled
----
- pkgs/development/python-modules/spdx-tools/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/spdx-tools/default.nix b/pkgs/development/python-modules/spdx-tools/default.nix
-index 057fbfa80272..d1e66d676464 100644
---- a/pkgs/development/python-modules/spdx-tools/default.nix
-+++ b/pkgs/development/python-modules/spdx-tools/default.nix
-@@ -13,12 +13,13 @@
- buildPythonPackage rec {
-   pname = "spdx-tools";
-   version = "0.7.0";
-+  format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-QqKMKBedWOFYF1av9IgQuyJ6b5mNhhMpIZVJdEDcAK8=";
-+    hash = "sha256-QqKMKBedWOFYF1av9IgQuyJ6b5mNhhMpIZVJdEDcAK8=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -40,6 +41,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "SPDX parser and tools";
-     homepage = "https://github.com/spdx/tools-python";
-+    changelog = "https://github.com/spdx/tools-python/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = teams.determinatesystems.members;
-   };
+This adds ExprTk, a C++ library for mathematical expression parsing and evaluation: https://www.partow.net/programming/exprtk/index.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212655
+base-commit: a68364533bb4180f09d01a5b44102e132309225b
