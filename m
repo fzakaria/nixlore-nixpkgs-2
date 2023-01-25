@@ -1,13 +1,13 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reshape: init at 0.6.1
-Date: Wed, 25 Jan 2023 08:27:40 +0000
-Message-ID: <211357.rc1086332121@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 08:38:43 +0000
+Message-ID: <211357.rc1086342120@nixpkgs.nixlore.dev>
 In-Reply-To: <211357.rc1086212178@nixpkgs.nixlore.dev>
 References: <211357@nixpkgs.nixlore.dev> <211357.rc1086212178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211357#discussion_r1086332121
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211357#discussion_r1086342120
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +  # Disabled because requires a running Postgres instance.
 > +  doCheck = false;
 
-It seems to be executed before Postgres
+Got a very strange idea:
+```
+postBuild = ''
+ preCheckHooks+=('postgresqlConn')
+ postgresqlConn() {
+     export POSTGRES_CONNECTION_STRING="$PGHOST"
+ }
+''
+```
+But we really should have a way of running custom commands after `postgresqlTestHook` and before the checks run.
