@@ -1,85 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.yark: 1.2.3 -> 1.2.4
-Date: Wed, 25 Jan 2023 04:42:00 +0000
-Message-ID: <212533.patch.73b53c5db724@nixpkgs.nixlore.dev>
-In-Reply-To: <212533@nixpkgs.nixlore.dev>
-References: <212533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-code: 6.2.0 -> 7.0.0
+Date: Wed, 25 Jan 2023 04:44:38 +0000
+Message-ID: <212534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212533/commits/73b53c5db7248be77342864f60deb8108b19089e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212534
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/yark/default.nix           | 41 ++++++++++++++++---
- 1 file changed, 36 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/yark/default.nix b/pkgs/development/python-modules/yark/default.nix
-index c9be7901c14a..c2ac28e64d9b 100644
---- a/pkgs/development/python-modules/yark/default.nix
-+++ b/pkgs/development/python-modules/yark/default.nix
-@@ -1,26 +1,57 @@
--{ lib, buildPythonPackage, fetchPypi,
--  click, colorama, flask, requests, yt-dlp }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, poetry-core
-+, pythonRelaxDepsHook
-+, click
-+, colorama
-+, flask
-+, requests
-+, yt-dlp
-+, progress
-+}:
- 
- buildPythonPackage rec {
-   pname = "yark";
--  version = "1.2.3";
-+  version = "1.2.4";
-+
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-KMnQpEH2Z19Y0jBjqx2rZjmlle2M9bcuDCjDIljQEYY=";
-+    sha256 = "fdd50d0e832b4522cbe24433f42ed571a1f199f571c1d0c98472b94a501db9cf";
-   };
- 
-+  pythonRelaxDeps = [
-+    "requests"
-+  ];
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-   propagatedBuildInputs = [
--    click colorama flask requests yt-dlp
-+    click
-+    colorama
-+    flask
-+    progress
-+    requests
-+    yt-dlp
-   ];
- 
-   # There aren't any unit tests. If test discovery runs, it will crash, halting the build.
-   # When upstream adds unit tests, please configure them here. Thanks! ~ C.
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "yark"
-+  ];
-+
-   meta = with lib; {
-     description = "YouTube archiving made simple";
-     homepage = "https://github.com/Owez/yark";
-     license = licenses.mit;
-+    maintainers = [ ];
-   };
- }
+https://github.com/NixOS/nixpkgs/issues/170361
+https://github.com/bobby285271/what-changed/issues/16
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212534
+base-commit: 39f937d55d65c1d46962cf823b99c9e74aada57b
