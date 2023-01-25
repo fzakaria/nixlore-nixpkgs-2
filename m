@@ -1,20 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aiohttp build is flaky
-Date: Wed, 25 Jan 2023 15:13:12 +0000
-Message-ID: <212625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] domination: 1.2.5 -> 1.2.7
+Date: Wed, 25 Jan 2023 15:18:00 +0000
+Message-ID: <212620.r1269554537@nixpkgs.nixlore.dev>
+In-Reply-To: <212620@nixpkgs.nixlore.dev>
+References: <212620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212625
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212620#pullrequestreview-1269554537
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While trying to test https://github.com/NixOS/nixpkgs/pull/212624, the aiohttp build failed twice for me.
+Approved.
 
-It seems there's some flakyness in the tests.
-
-I don't have build logs anymore, but it's the aiohttp that's pulled in by `black` (which is necessary to build VM tests).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/212625
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
