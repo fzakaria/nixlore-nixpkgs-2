@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "delan" <delan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] babashka: 1.0.167 -> 1.0.168
-Date: Wed, 25 Jan 2023 04:05:22 +0000
-Message-ID: <208158.merged.1674619522@nixpkgs.nixlore.dev>
-In-Reply-To: <208158@nixpkgs.nixlore.dev>
-References: <208158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer-bin: init at 2022.1228.0
+Date: Wed, 25 Jan 2023 07:43:24 +0000
+Message-ID: <208236.c1403214194@nixpkgs.nixlore.dev>
+In-Reply-To: <208236@nixpkgs.nixlore.dev>
+References: <208236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208158
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208236#issuecomment-1403214194
+X-GitHub-Login: delan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 09d8b77f44431400df4f41a36a4484111b6f23ce.
+@huantianad i’m not sure, i guess it depends on how stable the osu client hash is across builds of the same derivation, but i don’t know how to check the client hash (the invalid client hash error doesn’t seem to expose it).
