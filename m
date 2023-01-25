@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ott:_0.32_=E2=86=92_0.33?=
-Date: Wed, 25 Jan 2023 09:32:22 +0000
-Message-ID: <212369.merged.1674639142@nixpkgs.nixlore.dev>
-In-Reply-To: <212369@nixpkgs.nixlore.dev>
-References: <212369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.requests-aws4auth: 1.1.2 -> 1.2.0
+Date: Wed, 25 Jan 2023 09:32:36 +0000
+Message-ID: <212508.r1268986051@nixpkgs.nixlore.dev>
+In-Reply-To: <212508@nixpkgs.nixlore.dev>
+References: <212508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212369
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212508#pullrequestreview-1268986051
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b8218888d62758485585d54c9232b3c3b5ac4d5.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
