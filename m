@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.path.append: init
-Date: Tue, 24 Jan 2023 17:34:30 +0000
-Message-ID: <208887.c1402330555@nixpkgs.nixlore.dev>
-In-Reply-To: <208887@nixpkgs.nixlore.dev>
-References: <208887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-assume-role: init at 0.3.2
+Date: Wed, 25 Jan 2023 04:04:28 +0000
+Message-ID: <208952.c1403066075@nixpkgs.nixlore.dev>
+In-Reply-To: <208952@nixpkgs.nixlore.dev>
+References: <208952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208887#issuecomment-1402330555
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208952#issuecomment-1403066075
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Does it also look good to you? If so I'd appreciate a mergin :)
+This package seems to be abandoned by upstream, and there is builtin support for assuming roles in awscli: https://awscli.amazonaws.com/v2/documentation/api/latest/reference/sts/assume-role.html
