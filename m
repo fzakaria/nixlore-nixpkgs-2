@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: do no use renamed options in tests
-Date: Wed, 25 Jan 2023 15:41:24 +0000
-Message-ID: <212538.merged.1674661284@nixpkgs.nixlore.dev>
-In-Reply-To: <212538@nixpkgs.nixlore.dev>
-References: <212538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Misc changes
+Date: Wed, 25 Jan 2023 15:45:48 +0000
+Message-ID: <212123.rc1086810513@nixpkgs.nixlore.dev>
+In-Reply-To: <212123.rc1086793129@nixpkgs.nixlore.dev>
+References: <212123@nixpkgs.nixlore.dev> <212123.rc1086793129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212123#discussion_r1086810513
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3f76c225d69f52d14244900547b355097c319a1.
+> diff --git a/pkgs/tools/graphics/wallutils/default.nix b/pkgs/tools/graphics/wallutils/default.nix
+> @@ -1,57 +1,71 @@
+> [...]
+>      inherit (src.meta) homepage;
+> -    license = licenses.bsd3;
+> -    maintainers = with maintainers; [ ];
+> -    platforms = platforms.linux;
+> +    license = lib.licenses.bsd3;
+> +    maintainers = [ lib.maintainers.AndersonTorres ];
+> +    inherit (wayland.meta) platforms;
+> +    badPlatforms = lib.platforms.darwin;
+
+no donut for you
