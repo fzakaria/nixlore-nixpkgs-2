@@ -1,20 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2023.1.6 -> 2023.1.7
-Date: Wed, 25 Jan 2023 09:34:04 +0000
-Message-ID: <212560.c1403327738@nixpkgs.nixlore.dev>
-In-Reply-To: <212560@nixpkgs.nixlore.dev>
-References: <212560@nixpkgs.nixlore.dev>
+Subject: Fix gmic-qt 3.2.0 build
+Date: Wed, 25 Jan 2023 09:44:47 +0000
+Message-ID: <212563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212560#issuecomment-1403327738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212563
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We broke gmic-qt during the https://github.com/NixOS/nixpkgs/pull/211600 bump.
 
-  2 packages built:
+After contacting upstream, it seems like the cmake build is not maintained anymore: https://github.com/c-koi/gmic-qt/issues/171#issuecomment-1403332887. They migrated to `qmake`.
 
-- python310Packages.hahomematic
-- python311Packages.hahomematic
+We should align with them and rewrite a qmake derivation for gmic-qt.
+
+Edit: jtojnar advise not to migrate to qmake but instead fix the cmake issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212563
