@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mydumper: 0.13.1-1 -> 0.14.1-1
-Date: Wed, 25 Jan 2023 17:29:55 +0000
-Message-ID: <211010.c1403982135@nixpkgs.nixlore.dev>
-In-Reply-To: <211010@nixpkgs.nixlore.dev>
-References: <211010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trilium-desktop: add darwin support
+Date: Wed, 25 Jan 2023 19:28:07 +0000
+Message-ID: <210772.rc1087084109@nixpkgs.nixlore.dev>
+In-Reply-To: <210772.rc1085264750@nixpkgs.nixlore.dev>
+References: <210772@nixpkgs.nixlore.dev> <210772.rc1085264750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211010#issuecomment-1403982135
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210772#discussion_r1087084109
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @r-ryantm
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16420,4 +16420,10 @@
+> [...]
+>      githubId = 60792;
+>    };
+> +  eliandoran = {
+> +    email = "contact@eliandoran.me";
+> +    name = "Elian Doran";
+> +    github = "eliandoran";
+> +    githubId = 21236836;
+> +  };
+
+@FliegendeWurst , good point. Fixed!
