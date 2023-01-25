@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.26.1 -> 0.26.2
-Date: Wed, 25 Jan 2023 10:15:14 +0000
-Message-ID: <212535.merged.1674641714@nixpkgs.nixlore.dev>
-In-Reply-To: <212535@nixpkgs.nixlore.dev>
-References: <212535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylsp-mypy: 0.6.4 -> 0.6.5
+Date: Wed, 25 Jan 2023 10:17:17 +0000
+Message-ID: <212178.c1403381932@nixpkgs.nixlore.dev>
+In-Reply-To: <212178@nixpkgs.nixlore.dev>
+References: <212178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212535
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212178#issuecomment-1403381932
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82376f13f9eb75081b500d5a8ebe70f8419283a1.
+Result of `nixpkgs-review pr 212178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python311Packages.pylsp-mypy
+
+  1 package built:
+
+- python310Packages.pylsp-mypy
