@@ -1,47 +1,77 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] winePackages.stable: 7.0.1 -> 8.0
-Date: Wed, 25 Jan 2023 17:46:10 +0000
-Message-ID: <212645.patch.45af4636b390@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] wine: remove openalSupport
+Date: Wed, 25 Jan 2023 17:46:11 +0000
+Message-ID: <212645.patch.55b08c0d5676@nixpkgs.nixlore.dev>
 In-Reply-To: <212645@nixpkgs.nixlore.dev>
 References: <212645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212645/commits/45af4636b3903a56286b7c3542b49318fc3895be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212645/commits/55b08c0d56766b0bc5b560e531fd1b43fb7396eb
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/wine/sources.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+From https://www.winehq.org/announce/8.0:
 
-diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-index 7a06e68149f8..b203fe4a4e6a 100644
---- a/pkgs/applications/emulators/wine/sources.nix
-+++ b/pkgs/applications/emulators/wine/sources.nix
-@@ -24,9 +24,9 @@ let fetchurl = args@{url, sha256, ...}:
- in rec {
- 
-   stable = fetchurl rec {
--    version = "7.0.1";
--    url = "https://dl.winehq.org/wine/source/7.0/wine-${version}.tar.xz";
--    sha256 = "sha256-gHyqeBIbFiUPJA0oKKB8pOPGCXOeVSTvD0z4muSagWw=";
-+    version = "8.0";
-+    url = "https://dl.winehq.org/wine/source/8.0/wine-${version}.tar.xz";
-+    sha256 = "sha256-AnLCCTj4chrkUQr6qLNgN0V91XZh5NZkIxB5uekceS4=";
- 
-     ## see http://wiki.winehq.org/Gecko
-     gecko32 = fetchurl rec {
-@@ -42,9 +42,9 @@ in rec {
- 
-     ## see http://wiki.winehq.org/Mono
-     mono = fetchurl rec {
--      version = "7.0.0";
-+      version = "7.4.0";
-       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
--      sha256 = "sha256-s35vyeWQ5YIkPcJdcqX8wzDDp5cN/cmKeoHSOEW6iQA=";
-+      sha256 = "sha256-ZBP/Mo679+x2icZI/rNUbYEC3thlB50fvwMxsUs6sOw=";
-     };
- 
-     patches = [
+"The OpenAL library is no longer used."
+---
+ pkgs/applications/emulators/wine/base.nix    | 3 +--
+ pkgs/applications/emulators/wine/default.nix | 3 +--
+ pkgs/top-level/wine-packages.nix             | 1 -
+ 3 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index ae38f5d3326f..a3c3eee4566d 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -71,7 +71,6 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+   ++ lib.optional cupsSupport            pkgs.cups
+   ++ lib.optional gettextSupport         pkgs.gettext
+   ++ lib.optional dbusSupport            pkgs.dbus
+-  ++ lib.optional openalSupport          pkgs.openal
+   ++ lib.optional cairoSupport           pkgs.cairo
+   ++ lib.optional odbcSupport            pkgs.unixODBC
+   ++ lib.optional netapiSupport          pkgs.samba4
+@@ -101,7 +100,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+   ++ lib.optionals (openglSupport && !stdenv.isDarwin) [ pkgs.libGLU pkgs.libGL pkgs.mesa.osmesa pkgs.libdrm ]
+   ++ lib.optionals stdenv.isDarwin (with pkgs.buildPackages.darwin.apple_sdk.frameworks; [
+      CoreServices Foundation ForceFeedback AppKit OpenGL IOKit DiskArbitration Security
+-     ApplicationServices AudioToolbox CoreAudio AudioUnit CoreMIDI OpenAL OpenCL Cocoa Carbon
++     ApplicationServices AudioToolbox CoreAudio AudioUnit CoreMIDI OpenCL Cocoa Carbon
+   ])
+   ++ lib.optionals (stdenv.isLinux && !waylandSupport) (with pkgs.xorg; [
+      libX11 libXi libXcursor libXrandr libXrender libXxf86vm libXcomposite libXext
+diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
+index 37953f73c5dc..70e910f2a19d 100644
+--- a/pkgs/applications/emulators/wine/default.nix
++++ b/pkgs/applications/emulators/wine/default.nix
+@@ -18,7 +18,6 @@
+   gstreamerSupport ? false,
+   cupsSupport ? false,
+   dbusSupport ? false,
+-  openalSupport ? false,
+   openclSupport ? false,
+   cairoSupport ? false,
+   odbcSupport ? false,
+@@ -49,7 +48,7 @@ let wine-build = build: release:
+         wineRelease = release;
+         supportFlags = {
+           inherit
+-            cupsSupport gettextSupport dbusSupport openalSupport cairoSupport
++            cupsSupport gettextSupport dbusSupport cairoSupport
+             odbcSupport netapiSupport cursesSupport vaSupport pcapSupport
+             v4lSupport saneSupport gphoto2Support krb5Support ldapSupport fontconfigSupport
+             alsaSupport pulseaudioSupport xineramaSupport gtkSupport openclSupport
+diff --git a/pkgs/top-level/wine-packages.nix b/pkgs/top-level/wine-packages.nix
+index c133e1472ebc..8ad136507620 100644
+--- a/pkgs/top-level/wine-packages.nix
++++ b/pkgs/top-level/wine-packages.nix
+@@ -30,7 +30,6 @@ rec {
+   full = base.override {
+     gtkSupport = stdenv.isLinux;
+     gstreamerSupport = true;
+-    openalSupport = true;
+     openclSupport = true;
+     odbcSupport = true;
+     netapiSupport = stdenv.isLinux;
