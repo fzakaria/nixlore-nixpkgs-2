@@ -1,15 +1,20 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Wed, 25 Jan 2023 04:20:28 +0000
-Message-ID: <212328.c1403077980@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txtpbfmt: unstable-2022-06-08 -> unstable-2023-01-18
+Date: Wed, 25 Jan 2023 04:21:32 +0000
+Message-ID: <212397.r1268690500@nixpkgs.nixlore.dev>
+In-Reply-To: <212397@nixpkgs.nixlore.dev>
+References: <212397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#issuecomment-1403077980
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212397#pullrequestreview-1268690500
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Engine now builds (again) but we're using our own toolchain now and the better cross-compiling setup has been added in.
+Approved.
+
+Changes: https://github.com/protocolbuffers/txtpbfmt/compare/fc78c767cd6a4e6e3953f5d72f1e0e4c5811990b...fcc1fa29197ce17bc56812f84f5ff311f767fcd1
+diff LGTM
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
