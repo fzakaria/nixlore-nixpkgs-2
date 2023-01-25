@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk: 3.24.35 -> 3.24.36
-Date: Wed, 25 Jan 2023 09:54:39 +0000
-Message-ID: <212510.closed.1674640479@nixpkgs.nixlore.dev>
-In-Reply-To: <212510@nixpkgs.nixlore.dev>
-References: <212510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-redis-lock: disable tests for linux
+Date: Wed, 25 Jan 2023 09:56:19 +0000
+Message-ID: <212270.c1403354369@nixpkgs.nixlore.dev>
+In-Reply-To: <212270@nixpkgs.nixlore.dev>
+References: <212270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212510
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212270#issuecomment-1403354369
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please rebase PR
