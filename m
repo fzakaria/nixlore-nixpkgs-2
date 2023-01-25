@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "stefanradziuk" <stefanradziuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokodon: init at 22.11.2
-Date: Sat, 14 Jan 2023 11:22:27 +0000
-Message-ID: <170466.c1382717168@nixpkgs.nixlore.dev>
-In-Reply-To: <170466@nixpkgs.nixlore.dev>
-References: <170466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfdiff: 0.92 -> 0.93
+Date: Wed, 25 Jan 2023 23:09:11 +0000
+Message-ID: <170181.c1404341822@nixpkgs.nixlore.dev>
+In-Reply-To: <170181@nixpkgs.nixlore.dev>
+References: <170181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466#issuecomment-1382717168
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170181#issuecomment-1404341822
+X-GitHub-Login: stefanradziuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you know it worked for me! Thank you @matthiasbeyer and @samueldr
+Is this ready to merge? Would be nice to drop Python 2 here.
