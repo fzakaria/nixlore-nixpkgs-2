@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux-qq: init at 3.0.0-571
-Date: Wed, 25 Jan 2023 11:03:33 +0000
-Message-ID: <212574.c1403436912@nixpkgs.nixlore.dev>
-In-Reply-To: <212574@nixpkgs.nixlore.dev>
-References: <212574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] awstats: 7.8 -> 7.9
+Date: Wed, 25 Jan 2023 11:04:36 +0000
+Message-ID: <212569.merged.1674644676@nixpkgs.nixlore.dev>
+In-Reply-To: <212569@nixpkgs.nixlore.dev>
+References: <212569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212574#issuecomment-1403436912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212569
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in https://github.com/NixOS/nixpkgs/pull/208086
+Merged into release-22.11 as c344fd2fbefd05222ec3c4be47a49b168b1169fc.
