@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-asset: 3.17.0 -> 3.17.1
-Date: Wed, 25 Jan 2023 03:08:22 +0000
-Message-ID: <212524.patch.be3837249cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <212524@nixpkgs.nixlore.dev>
-References: <212524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-providers: update 2023-01-25
+Date: Wed, 25 Jan 2023 03:10:00 +0000
+Message-ID: <212525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212524/commits/be3837249cc65f397d586047761cca22efffe636
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212525
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index de650d07ac1a..e32bcf970264 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-asset";
--  version = "3.17.0";
-+  version = "3.17.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CsTfdEgDeHdrYWLqMt3WpYOcxT9BuQ2M8sqg0ZIwmvM=";
-+    hash = "sha256-EFMiiPlHwKkc7tjOcbqiAlnb+3oBsTBlg6Ey0vvs+Mc=";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/NixOS/nixpkgs/actions/runs/4002481526
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212525
+base-commit: 776cc63480b9d3f03779608a3b90f1394be9c9d3
