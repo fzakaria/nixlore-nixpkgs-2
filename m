@@ -1,45 +1,39 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] step-ca: fix flaky test parallelism
-Date: Wed, 25 Jan 2023 14:55:15 +0000
-Message-ID: <212623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] step-ca: fix flaky test parallelism
+Date: Wed, 25 Jan 2023 14:55:16 +0000
+Message-ID: <212623.patch.72bd24702bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <212623@nixpkgs.nixlore.dev>
+References: <212623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212623/commits/72bd24702bd495a7c5ed4bfeb4a8d33c2a28dde4
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-step-ca seems to run some tests using the global `localhost` interface inside the build sandbox, and on big x86_64-linux machines we've observed they occasionally fail.
+step-ca seems to run some tests using the global `localhost` interface
+inside the build sandbox, and on big x86_64-linux machines we've
+observed they occasionally fail.
 
 This restricts the tests to one core.
 
-Fixes failure [[hydra](https://hydra.nixos.org/build/206729862), [local:fail](https://i.ckie.dev/i6lgcBV.txt), [local:flaky-succeess](https://i.ckie.dev/JVjgu3u.txt)] introduced in #211596.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (ckie: `--help only`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://hydra.nixos.org/build/206729862
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212623
-base-commit: 6eab504d00c7736c06ba735228a95354710e9289
+ pkgs/tools/security/step-ca/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
+index d5d84909f772..8a6cc97ff15d 100644
+--- a/pkgs/tools/security/step-ca/default.nix
++++ b/pkgs/tools/security/step-ca/default.nix
+@@ -46,6 +46,9 @@ buildGoModule rec {
+   # Tests start http servers which need to bind to local addresses:
+   # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+   __darwinAllowLocalNetworking = true;
++  # Tests need to run in a reproducible order, otherwise they run unreliably on
++  # (at least) x86_64-linux.
++  checkFlags = [ "-p 1" ];
+ 
+   passthru.tests.step-ca = nixosTests.step-ca;
+ 
