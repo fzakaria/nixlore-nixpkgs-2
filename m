@@ -1,39 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.perf: only use systemtap where available
-Date: Wed, 25 Jan 2023 10:14:08 +0000
-Message-ID: <212572.patch.568a2b3dc55d@nixpkgs.nixlore.dev>
-In-Reply-To: <212572@nixpkgs.nixlore.dev>
-References: <212572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mailchecker: 5.0.6 -> 5.0.7
+Date: Wed, 25 Jan 2023 10:16:47 +0000
+Message-ID: <212562.merged.1674641807@nixpkgs.nixlore.dev>
+In-Reply-To: <212562@nixpkgs.nixlore.dev>
+References: <212562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212572/commits/568a2b3dc55dfd2aac860686aa11d7e531f44ad9
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212562
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes pkgsMusl.perf.
----
- pkgs/os-specific/linux/kernel/perf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index ae028b980ce2..c1f6fd03a2e1 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -108,7 +108,6 @@ stdenv.mkDerivation {
-     libunwind
-     zlib
-     openssl
--    systemtap.stapBuild
-     numactl
-     python3
-     perl
-@@ -116,6 +115,7 @@ stdenv.mkDerivation {
-   ] ++ (if (lib.versionAtLeast kernel.version "5.19")
-   then [ libbfd libopcodes ]
-   else [ libbfd_2_38 libopcodes_2_38 ])
-+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform systemtap) systemtap.stapBuild
-   ++ lib.optional withGtk gtk2
-   ++ lib.optional withZstd zstd
-   ++ lib.optional withLibcap libcap
+Merged into master as ba2891d0524c22de19581c16ce81e2762811d0e1.
