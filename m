@@ -1,19 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.6.6 -> 2.7.2
-Date: Wed, 25 Jan 2023 09:09:02 +0000
-Message-ID: <212402.c1403294963@nixpkgs.nixlore.dev>
-In-Reply-To: <212402@nixpkgs.nixlore.dev>
-References: <212402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Wed, 25 Jan 2023 09:11:28 +0000
+Message-ID: <212328.rc1086375071@nixpkgs.nixlore.dev>
+In-Reply-To: <212328@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212402#issuecomment-1403294963
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1086375071
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/flutter-engine/default.nix b/pkgs/development/libraries/flutter-engine/default.nix
+> @@ -0,0 +1,399 @@
+> [...]
+> +          inherit buildGtk enableFontconfig;
+> +        };
+> +
+> +        requiredSystemFeatures = optional enableParallelBuilding "big-parallel";
+> +
+> +        configurePhase = ''
+> +          # Update time
+> +          find src -type f -exec touch {} +
 
-  1 package built:
-
-- haproxy
+"find exec" is slow. use `find src -type f -print0 | xargs -0 touch`
