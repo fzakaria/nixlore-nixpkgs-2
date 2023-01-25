@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mlgmpidl: 1.2.12 -> 1.2.14
-Date: Mon, 02 Jan 2023 09:09:10 +0000
-Message-ID: <153168.closed.1672650550@nixpkgs.nixlore.dev>
-In-Reply-To: <153168@nixpkgs.nixlore.dev>
-References: <153168@nixpkgs.nixlore.dev>
+Subject: Re: Add flashrom to fwupd in order to support StarBook Mk V
+Date: Wed, 25 Jan 2023 23:24:11 +0000
+Message-ID: <153238.c1404353580@nixpkgs.nixlore.dev>
+In-Reply-To: <153238@nixpkgs.nixlore.dev>
+References: <153238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/153168
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153238#issuecomment-1404353580
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@danth do you still have the patch lying around to enable `flashrom` in `fwupd`? I tried with an overlay setting `haveFlashrom = true` but it seems meson cannot find `flashrom` for some reason. Did you run into the same issue?
