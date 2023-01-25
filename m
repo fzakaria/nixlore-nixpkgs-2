@@ -1,66 +1,43 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladspa-sdk: fix cross and clean up
-Date: Wed, 25 Jan 2023 09:51:43 +0000
-Message-ID: <212567.patch.ed7e04c64843@nixpkgs.nixlore.dev>
-In-Reply-To: <212567@nixpkgs.nixlore.dev>
-References: <212567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trufflehog: 3.25.2 -> 3.25.3
+Date: Wed, 25 Jan 2023 10:02:11 +0000
+Message-ID: <212568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212567/commits/ed7e04c648433b4c09d8aca5915753d9941c6d47
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mkdirhier sed is no longer necessary as this string does not
-appear in the current Makefile.
+Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.25.2...v3.25.3
 
-The default Make target runs tests, so we need to move that to
-checkPhase so it's disabled when cross-compiling.
+Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.25.3
 
-Might as well take the opportunity to enable strictDeps, but it
-doesn't really matter since there are no dependencies.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../applications/audio/ladspa-sdk/default.nix | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/ladspa-sdk/default.nix b/pkgs/applications/audio/ladspa-sdk/default.nix
-index 47a36ed1b5df..8055683a3fcf 100644
---- a/pkgs/applications/audio/ladspa-sdk/default.nix
-+++ b/pkgs/applications/audio/ladspa-sdk/default.nix
-@@ -1,4 +1,5 @@
- { lib, stdenv, fetchurl }:
-+
- stdenv.mkDerivation rec {
-   pname = "ladspa-sdk";
-   version = "1.15";
-@@ -7,12 +8,27 @@ stdenv.mkDerivation rec {
-     sha256 = "1vgx54cgsnc3ncl9qbgjbmq12c444xjafjkgr348h36j16draaa2";
-   };
- 
-+  sourceRoot = "ladspa_sdk_${version}/src";
-+
-+  strictDeps = true;
-+
-   patchPhase = ''
--    cd src
-     sed -i 's@/usr/@$(out)/@g'  Makefile
--    sed -i 's@-mkdirhier@mkdir -p@g'  Makefile
-   '';
- 
-+  makeFlags = [
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "CPP=${stdenv.cc.targetPrefix}c++"
-+  ];
-+
-+  # The default target also runs tests, which we don't want to do in
-+  # the build phase as it would break cross.
-+  buildFlags = [ "targets" ];
-+
-+  # Tests try to create and play a sound file.  Playing will fail, but
-+  # it's probably still useful to run the part that creates the file.
-+  doCheck = true;
-+
-   meta = {
-     description = "The SDK for the LADSPA audio plugin standard";
-     longDescription = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/212568
+base-commit: 5512c7c552efaceafe0c0cf3c56f057473d63aaa
