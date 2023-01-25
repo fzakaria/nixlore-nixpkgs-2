@@ -1,100 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pywbem: add changelog to meta
-Date: Wed, 25 Jan 2023 10:42:29 +0000
-Message-ID: <212578.patch.8f95b6f17dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <212578@nixpkgs.nixlore.dev>
-References: <212578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drive: 0.3.8.1 -> 0.4.0
+Date: Wed, 25 Jan 2023 10:45:07 +0000
+Message-ID: <212579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212578/commits/8f95b6f17dd45845e67dd298efd1b28e8dcd0ada
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212579
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
----
- .../python-modules/pywbem/default.nix         | 38 +++++++++++--------
- 1 file changed, 22 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index 56d2c27b1cc9..e02d767ce938 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -1,26 +1,25 @@
- { lib
- , buildPythonPackage
-+, decorator
- , fetchPypi
--, libxml2
--, m2crypto
--, ply
--, pyyaml
--, six
--, pbr
--, pythonOlder
--, nocasedict
--, nocaselist
--, yamlloader
--, requests-mock
-+, FormEncode
- , httpretty
-+, libxml2
- , lxml
- , mock
-+, nocasedict
-+, nocaselist
-+, pbr
-+, ply
- , pytest
-+, pythonOlder
-+, pytz
-+, pyyaml
- , requests
--, decorator
--, FormEncode
-+, requests-mock
-+, six
- , testfixtures
--, pytz
-+, yamlloader
- }:
- 
- buildPythonPackage rec {
-@@ -28,9 +27,11 @@ buildPythonPackage rec {
-   version = "1.6.0";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-4mqwMkR17lMp10lx+UK0sxW2rA7a8njnDha1YDJ475g=";
-+    hash = "sha256-4mqwMkR17lMp10lx+UK0sxW2rA7a8njnDha1YDJ475g=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -42,7 +43,7 @@ buildPythonPackage rec {
-     pyyaml
-     six
-     yamlloader
--  ] ++ lib.optionals (pythonOlder "3.0") [ m2crypto ];
-+  ];
- 
-   nativeCheckInputs = [
-     decorator
-@@ -57,9 +58,14 @@ buildPythonPackage rec {
-     testfixtures
-   ];
- 
-+  pythonImportsCheck = [
-+    "pywbem"
-+  ];
-+
-   meta = with lib; {
-     description = "Support for the WBEM standard for systems management";
-     homepage = "https://pywbem.github.io";
-+    changelog = "https://github.com/pywbem/pywbem/blob/${version}/docs/changes.rst";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ peterhoeg ];
-   };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212579
+base-commit: f51cf4bf14eee966fbbf0d0ef1e65062bb4bb2fe
