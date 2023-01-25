@@ -1,31 +1,25 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fwupd: do no use renamed options in tests
-Date: Wed, 25 Jan 2023 05:37:56 +0000
-Message-ID: <212538.patch.d469096dbd9a@nixpkgs.nixlore.dev>
-In-Reply-To: <212538@nixpkgs.nixlore.dev>
-References: <212538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages: cleaned up iconv dependencies of inputs to synthpop
+Date: Wed, 25 Jan 2023 05:47:25 +0000
+Message-ID: <212539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212538/commits/d469096dbd9ad40efeea430762f82b70a72f2d55
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212539
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installed-tests/fwupd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/tests/installed-tests/fwupd.nix b/nixos/tests/installed-tests/fwupd.nix
-index 65614e2689d8..c095a50dc836 100644
---- a/nixos/tests/installed-tests/fwupd.nix
-+++ b/nixos/tests/installed-tests/fwupd.nix
-@@ -5,7 +5,7 @@ makeInstalledTest {
- 
-   testConfig = {
-     services.fwupd.enable = true;
--    services.fwupd.disabledPlugins = lib.mkForce []; # don't disable test plugin
-+    services.fwupd.daemonSettings.DisabledPlugins = lib.mkForce [ ]; # don't disable test plugin
-     services.fwupd.enableTestRemote = true;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212539
+base-commit: 9995a3a8f17c33608f53d149f10e77509fb55c8e
