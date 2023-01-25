@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ca-certs:_0.2.2_=E2=86=92_0.2.3?=
-Date: Wed, 25 Jan 2023 07:20:19 +0000
-Message-ID: <211356.merged.1674631219@nixpkgs.nixlore.dev>
-In-Reply-To: <211356@nixpkgs.nixlore.dev>
-References: <211356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reshape: init at 0.6.1
+Date: Wed, 25 Jan 2023 07:43:18 +0000
+Message-ID: <211357.rc1086297389@nixpkgs.nixlore.dev>
+In-Reply-To: <211357.rc1086212178@nixpkgs.nixlore.dev>
+References: <211357@nixpkgs.nixlore.dev> <211357.rc1086212178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211356
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211357#discussion_r1086297389
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a6aa4571befa4f012e6ce804ea65b3a96e2dc0.
+> diff --git a/pkgs/development/tools/reshape/default.nix b/pkgs/development/tools/reshape/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  cargoPatches = [
+> +    ./add-Cargo.lock.patch
+> +  ];
+> +
+> +  cargoHash = "sha256-UL/vP8055JRbbf5bqf0V3wGh+iF9ztVhyoMrtNs/c+4=";
+> +
+> +  # Disabled because requires a running Postgres instance.
+> +  doCheck = false;
+
+I couldn't find a way to create new env variables between postgres setting `PGHOST` and the tests executing.
+
+This is required because the tests read the `POSTGRES_CONNECTION_STRING` which is not set by postgres.
