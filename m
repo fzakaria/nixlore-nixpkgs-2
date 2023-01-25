@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prosody: support mod_http_file_share
-Date: Sun, 15 Jan 2023 01:48:14 +0000
-Message-ID: <171855.rc1070475789@nixpkgs.nixlore.dev>
-In-Reply-To: <171855.patch.d4954e0df299@nixpkgs.nixlore.dev>
-References: <171855@nixpkgs.nixlore.dev> <171855.patch.d4954e0df299@nixpkgs.nixlore.dev>
+Subject: Re: `path:` or `file:` flake URLs containing whitespace do not work
+Date: Wed, 25 Jan 2023 09:56:15 +0000
+Message-ID: <171821.c1403354285@nixpkgs.nixlore.dev>
+In-Reply-To: <171821@nixpkgs.nixlore.dev>
+References: <171821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171855#discussion_r1070475789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171821#issuecomment-1403354285
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -266,6 +266,15 @@ let
-> [...]
->      else throw "Invalid Lua value";
->  
-> +  settingsToLua = prefix: settings: generators.toKeyValue {
-> +      listsAsDuplicateKeys = false;
-> +      mkKeyValue = k:
-> +        generators.mkKeyValueDefault {
-> +          mkValueString = toLua;
-> +          } " = " (prefix + k);
-
-```suggestion
-        } " = " (prefix + k);
-```
+Closing this as it basically duplicates the linked issue.
