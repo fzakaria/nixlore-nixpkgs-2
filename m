@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter.engine: init
-Date: Wed, 25 Jan 2023 22:36:51 +0000
-Message-ID: <212328.c1404317166@nixpkgs.nixlore.dev>
-In-Reply-To: <212328@nixpkgs.nixlore.dev>
-References: <212328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libepoxy: fix build without x11 support
+Date: Wed, 25 Jan 2023 22:39:59 +0000
+Message-ID: <212465.c1404319544@nixpkgs.nixlore.dev>
+In-Reply-To: <212465@nixpkgs.nixlore.dev>
+References: <212465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#issuecomment-1404317166
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212465#issuecomment-1404319544
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've set `platforms` to have only `x86_64-linux` since CIPD is missing dependencies we need for other platforms. Until we can find a workaround, `flutter-engine` will only support that.
+Could you rebase this on a commit that is common to both `staging` and `master`? That makes it easier to test, as I don't need to build the world.
+
+`git merge-base origin/staging origin/master` yields 79a606608ea7e8211decfe67477e2e7d88840c5f currently.
