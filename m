@@ -1,15 +1,19 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: fix build
-Date: Wed, 25 Jan 2023 10:07:37 +0000
-Message-ID: <212475.c1403369183@nixpkgs.nixlore.dev>
-In-Reply-To: <212475@nixpkgs.nixlore.dev>
-References: <212475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: 6.2.1 -> 6.2.4
+Date: Wed, 25 Jan 2023 10:07:39 +0000
+Message-ID: <212495.r1269045989@nixpkgs.nixlore.dev>
+In-Reply-To: <212495@nixpkgs.nixlore.dev>
+References: <212495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212475#issuecomment-1403369183
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212495#pullrequestreview-1269045989
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen this happen locally as I tried to update `nixos-unstable-small`. I tried to replicate it now to give you the logs but it doesn't seem to be happening anymore. I guess I will close this 🤷
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
