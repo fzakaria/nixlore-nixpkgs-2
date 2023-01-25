@@ -1,13 +1,13 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reshape: init at 0.6.1
-Date: Wed, 25 Jan 2023 07:43:18 +0000
-Message-ID: <211357.rc1086297389@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 08:01:10 +0000
+Message-ID: <211357.rc1086310046@nixpkgs.nixlore.dev>
 In-Reply-To: <211357.rc1086212178@nixpkgs.nixlore.dev>
 References: <211357@nixpkgs.nixlore.dev> <211357.rc1086212178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211357#discussion_r1086297389
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211357#discussion_r1086310046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Disabled because requires a running Postgres instance.
 > +  doCheck = false;
 
-I couldn't find a way to create new env variables between postgres setting `PGHOST` and the tests executing.
-
-This is required because the tests read the `POSTGRES_CONNECTION_STRING` which is not set by postgres.
+Is `preCheck` executed in the right time window?
