@@ -1,27 +1,26 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwl: 0.3.1 -> 0.4
-Date: Wed, 25 Jan 2023 17:33:36 +0000
-Message-ID: <212600.rc1086946784@nixpkgs.nixlore.dev>
-In-Reply-To: <212600.rc1086937218@nixpkgs.nixlore.dev>
-References: <212600@nixpkgs.nixlore.dev> <212600.rc1086937218@nixpkgs.nixlore.dev>
+Date: Wed, 25 Jan 2023 17:34:13 +0000
+Message-ID: <212600.rc1086947694@nixpkgs.nixlore.dev>
+In-Reply-To: <212600.rc1086939112@nixpkgs.nixlore.dev>
+References: <212600@nixpkgs.nixlore.dev> <212600.rc1086939112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1086946784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1086947694
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-> @@ -40,41 +48,43 @@ stdenv.mkDerivation rec {
-> [...]
-> -  NIX_CFLAGS_COMPILE = [
-> -    # https://github.com/djpohly/dwl/issues/186
-> -    "-Wno-error=unused-result"
-> -  ];
-> -
-> -  dontConfigure = true;
-> +  configurePhase = let
-> +    config-nix.mk = substituteAll {
+> @@ -88,9 +98,10 @@ stdenv.mkDerivation rec {
+>        - Limited to 2000 SLOC to promote hackability
+>        - Tied to as few external dependencies as possible
+>      '';
+> -    license = licenses.gpl3Only;
+> -    maintainers = with maintainers; [ AndersonTorres ];
+> +    changelog = "https://github.com/djpohly/dwl/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = [ lib.maintainers.AndersonTorres ];
 
-Thinking a little better, I will try to use make flags.
+I am getting rid of `with`.
