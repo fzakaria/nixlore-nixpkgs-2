@@ -1,23 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Thu, 26 Jan 2023 12:40:20 +0000
-Message-ID: <209870.c1404947845@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaxtomp3: use resholve not PATH
+Date: Thu, 26 Jan 2023 12:43:40 +0000
+Message-ID: <209620.c1404953847@nixpkgs.nixlore.dev>
+In-Reply-To: <209620@nixpkgs.nixlore.dev>
+References: <209620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1404947845
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209620#issuecomment-1404953847
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added commit c2233440b97fe6a1f0f2cbceabcd30143b28251e in case #206907 merges first.  This factors the external bootstrap machinery out of `gcc/11` and allows enabling it on `gcc12` as well.  It causes no change to eval for `gcc11`-based `stdenv`:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-$ nix-instantiate . -A stdenv
-/nix/store/ac9lv1v51jdx32xrmqmq68q7xhh6s207-stdenv-linux.drv
-$ git switch --detach HEAD^
-$ nix-instantiate . -A stdenv
-/nix/store/ac9lv1v51jdx32xrmqmq68q7xhh6s207-stdenv-linux.drv
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1754
