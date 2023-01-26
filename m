@@ -1,57 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linuxPackages.ipu6-drivers: Reuse ivsc-driver source
-Date: Thu, 26 Jan 2023 16:01:25 +0000
-Message-ID: <212799.patch.b38d6054d789@nixpkgs.nixlore.dev>
-In-Reply-To: <212799@nixpkgs.nixlore.dev>
-References: <212799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos-render-docs: init, use for some manual rendering to docbook
+Date: Thu, 26 Jan 2023 16:09:40 +0000
+Message-ID: <212684.rc1088052809@nixpkgs.nixlore.dev>
+In-Reply-To: <212684.rc1087630326@nixpkgs.nixlore.dev>
+References: <212684@nixpkgs.nixlore.dev> <212684.rc1087630326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/b38d6054d789ec8f12a11ed7c2107ce770be7a98
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684#discussion_r1088052809
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the ivsc-driver is packaged as well, we can reuse the source
-files.
----
- pkgs/os-specific/linux/ipu6-drivers/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+> diff --git a/nixos/doc/manual/development/meta-attributes.section.md b/nixos/doc/manual/development/meta-attributes.section.md
+> @@ -23,15 +23,15 @@ file.
+> [...]
+>    };
+>  }
+>  ```
+>  
+>  -   `maintainers` contains a list of the module maintainers.
+>  
+> --   `doc` points to a valid DocBook file containing the module
+> +-   `doc` points to a valid CommonMark file containing the module
 
-diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-index d9c291032d5b..155e384a119d 100644
---- a/pkgs/os-specific/linux/ipu6-drivers/default.nix
-+++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-@@ -1,18 +1,10 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, ivsc-driver
- , kernel
- }:
- 
--let
--  ivsc-driver = fetchFromGitHub {
--    owner = "intel";
--    repo = "ivsc-driver";
--    rev = "94ecb88b3ac238d9145ac16230d6e0779bb4fd32";
--    hash = "sha256-Q7iyKw4WFSX42E4AtoW/zYRKpknWZSU66V5VPAx6AjA=";
--  };
--in
--
- stdenv.mkDerivation rec {
-   pname = "ipu6-drivers";
-   version = "unstable-2023-01-17";
-@@ -26,9 +18,9 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     cp --no-preserve=mode --recursive --verbose \
--      ${ivsc-driver}/backport-include \
--      ${ivsc-driver}/drivers \
--      ${ivsc-driver}/include \
-+      ${ivsc-driver.src}/backport-include \
-+      ${ivsc-driver.src}/drivers \
-+      ${ivsc-driver.src}/include \
-       .
-   '';
- 
+oh, totally! and while at it we could also update that section to clarify that all markdown extensions are available for options
