@@ -1,17 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ripgrep doesn't build on aarch64-linux (binfmt)
-Date: Thu, 26 Jan 2023 23:18:54 +0000
-Message-ID: <212853.c1405802546@nixpkgs.nixlore.dev>
-In-Reply-To: <212853@nixpkgs.nixlore.dev>
-References: <212853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hck: 0.8.2 -> 0.9.1
+Date: Thu, 26 Jan 2023 23:41:20 +0000
+Message-ID: <212827.r1271932506@nixpkgs.nixlore.dev>
+In-Reply-To: <212827@nixpkgs.nixlore.dev>
+References: <212827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212853#issuecomment-1405802546
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212827#pullrequestreview-1271932506
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the problem on my machine and on GitHub actions. Both using QEMU.
+Approved.
 
-https://github.com/bbigras/nix-config/actions/runs/4018126001/jobs/6903357457#step:6:4574
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
