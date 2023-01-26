@@ -1,27 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] wine: 7.x -> 8.x
-Date: Thu, 26 Jan 2023 23:15:57 +0000
-Message-ID: <212645.rc1088433407@nixpkgs.nixlore.dev>
-In-Reply-To: <212645.rc1088414232@nixpkgs.nixlore.dev>
-References: <212645@nixpkgs.nixlore.dev> <212645.rc1088414232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] linuxPackages.ax99100: fix build on newer kernels
+Date: Thu, 26 Jan 2023 23:43:56 +0000
+Message-ID: <212783.merged.1674776636@nixpkgs.nixlore.dev>
+In-Reply-To: <212783@nixpkgs.nixlore.dev>
+References: <212783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212645#discussion_r1088433407
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212783
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-> @@ -115,12 +115,12 @@ in rec {
-> [...]
-> -    sha256 = "sha256-UrukAnlfrr6eeVwFSEOWSVSfyMHbMT1o1tfXxow61xY=";
-> +    version = "8.0";
-> +    hash = "sha256-xjk3Eq1aatF+0rDK09cEbIQAhSWCm67Sz5JXlIESuUs=";
->      domain = "gitlab.collabora.com";
->      owner = "alf";
->      repo = "wine";
-> -    rev = "1dc9821ef0b6109c74d0c95cd5418caf7f9feaf1";
-> +    rev = "6677c044abb711f423fadfb61f2c9a37da6ff686";
-
-Thanks for clarifying and checking; I've changed the rev/hash and rebased it into the original update commit.
+Merged into release-22.11 as 5ede086b2ea9762515f82d05be26182d6c3d0e92.
