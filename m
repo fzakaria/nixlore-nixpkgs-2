@@ -1,63 +1,99 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ipu6 webcam support
-Date: Thu, 26 Jan 2023 16:01:18 +0000
-Message-ID: <212799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linuxPackages.ipu6-drivers: init at 2023-01-17
+Date: Thu, 26 Jan 2023 16:01:19 +0000
+Message-ID: <212799.patch.3c4862636fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <212799@nixpkgs.nixlore.dev>
+References: <212799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/3c4862636fd6a29f69a7b43f82a3cf070a9c650d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Playing around with ipu6 stack to get the webcam on my 12th gen laptop going.
-
-The overall versioning of things is pretty odd, so I went off of the latest commits.
-
-- [x] kernel driver `linuxPackages.ipu6-drivers`
-  - https://github.com/intel/ipu6-drivers
-  - [x] can hopefully reuse the `ivsc-driver` source?
-- [x] firmware `ipu6-camera-bin`, `ipu6ep-camera-bin`
-  - https://github.com/intel/ipu6-camera-bins
-  - top-level attributes for tiger lake (11th gen: `ipu6-camera-bin`) and alder lake (12th gen: `ipu6ep-camera-bin`)
-- [x] userspace hal `ipu6-camera-hal`, `ipu6ep-camera-hal`
-  - https://github.com/intel/ipu6-camera-ha
-- [x] gstreamer plugin `gst_all_1.istreamersrc`
-  - https://github.com/intel/icamerasrc/tree/icamerasrc_slim_api
-  - [x] fails to build: `gstcamerawfovinterface.h:159:70: error: 'camera_view_rotation_t' has not been declared`
-    - https://github.com/intel/ipu6-camera-hal/issues/1
-    - not sure if putting it below `gst_all_1` is correct
- - [x] kernel driver `ivsc-driver`
-   - https://github.com/intel/ivsc-driver
- - [x] firmware `ivsc-firmare`
-   - https://github.com/intel/ivsc-firmware
-
-I still need to understand how to install the individual bits and pieces.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212799
-base-commit: 8422db6f0da1b2e7920f1d0c3be4c2e583a497a1
+ .../linux/ipu6-drivers/default.nix            | 60 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ipu6-drivers/default.nix
+
+diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+new file mode 100644
+index 000000000000..d9c291032d5b
+--- /dev/null
++++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+@@ -0,0 +1,60 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, kernel
++}:
++
++let
++  ivsc-driver = fetchFromGitHub {
++    owner = "intel";
++    repo = "ivsc-driver";
++    rev = "94ecb88b3ac238d9145ac16230d6e0779bb4fd32";
++    hash = "sha256-Q7iyKw4WFSX42E4AtoW/zYRKpknWZSU66V5VPAx6AjA=";
++  };
++in
++
++stdenv.mkDerivation rec {
++  pname = "ipu6-drivers";
++  version = "unstable-2023-01-17";
++
++  src = fetchFromGitHub {
++    owner = "intel";
++    repo = pname;
++    rev = "f83b0747b297cc42325668aaf69471d89253b88e";
++    hash = "sha256-yl2ZtJUTh1/qmTA8USd+FBCUAY5qNdh4bSvFRPImQNI=";
++  };
++
++  postPatch = ''
++    cp --no-preserve=mode --recursive --verbose \
++      ${ivsc-driver}/backport-include \
++      ${ivsc-driver}/drivers \
++      ${ivsc-driver}/include \
++      .
++  '';
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  makeFlags = kernel.makeFlags ++ [
++    "KERNELRELEASE=${kernel.modDirVersion}"
++    "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++  ];
++
++  enableParallelBuilding = true;
++
++  preInstall = ''
++    sed -i -e "s,INSTALL_MOD_DIR=,INSTALL_MOD_PATH=$out INSTALL_MOD_DIR=," Makefile
++  '';
++
++  installTargets = [
++    "modules_install"
++  ];
++
++  meta = {
++    homepage = "https://github.com/intel/ipu6-drivers";
++    description = "IPU6 kernel driver";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ hexa ];
++    platforms = [ "x86_64-linux" ];
++    broken = kernel.kernelOlder "5.15";
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 56225b6d4241..d3d352cc7835 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -330,6 +330,8 @@ in {
+ 
+     intel-speed-select = if lib.versionAtLeast kernel.version "5.3" then callPackage ../os-specific/linux/intel-speed-select { } else null;
+ 
++    ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
++
+     ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
+ 
+     it87 = callPackage ../os-specific/linux/it87 {};
