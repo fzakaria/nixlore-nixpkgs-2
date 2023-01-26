@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jazz2: init at 1.8.0
-Date: Thu, 26 Jan 2023 21:04:37 +0000
-Message-ID: <212426.c1405649269@nixpkgs.nixlore.dev>
-In-Reply-To: <212426@nixpkgs.nixlore.dev>
-References: <212426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-symlinks-relative: run on all outputs
+Date: Thu, 26 Jan 2023 22:02:00 +0000
+Message-ID: <212286.c1405728063@nixpkgs.nixlore.dev>
+In-Reply-To: <212286@nixpkgs.nixlore.dev>
+References: <212286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212426#issuecomment-1405649269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212286#issuecomment-1405728063
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1758
+Sorry for leaving you hanging.  It does look good to me, for what it's worth.
