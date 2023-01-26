@@ -1,17 +1,19 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: 11.1.4 -> 11.2.3
-Date: Thu, 26 Jan 2023 11:19:42 +0000
-Message-ID: <212472.c1404867140@nixpkgs.nixlore.dev>
-In-Reply-To: <212472@nixpkgs.nixlore.dev>
-References: <212472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: fix config parameter name
+Date: Thu, 26 Jan 2023 11:41:22 +0000
+Message-ID: <212440.r1270909544@nixpkgs.nixlore.dev>
+In-Reply-To: <212440@nixpkgs.nixlore.dev>
+References: <212440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212472#issuecomment-1404867140
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212440#pullrequestreview-1270909544
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Happy successful build. Will probably merge if someone confirms the daemon runs.
+Approved.
 
-FWIW, the tests run the daemon.
+This is also required to be able to update to version 1.8.10, as otherwise fwupd tries to migrate the setting automatically and throws an error because `/etc/fwupd/` is not writable
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
