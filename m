@@ -1,87 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python310Packages.sphinx-rtd-theme: 1.1.1 -> 1.2.0
-Date: Thu, 26 Jan 2023 11:20:51 +0000
-Message-ID: <212763.patch.1d71a154a24e@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] neon: 0.32.4 -> 0.32.5
+Date: Thu, 26 Jan 2023 11:20:52 +0000
+Message-ID: <212763.patch.99eda60ce6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/1d71a154a24ed32615ba31f97dd6afc780bd3231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/99eda60ce6e7ba4e335e4f23c60259bffe2db4df
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/readthedocs/sphinx_rtd_theme/releases/tag/1.2.0
+https://github.com/notroj/neon/compare/0.32.3...0.32.4
 ---
- .../sphinx-rtd-theme/default.nix              | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/neon/darwin-fix-configure.patch | 4 ++--
+ pkgs/development/libraries/neon/default.nix                | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-index 998ee4b8ed77..8d2ff5a8a05a 100644
---- a/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx-rtd-theme/default.nix
-@@ -4,25 +4,22 @@
- , docutils
- , sphinx
- , readthedocs-sphinx-ext
-+, sphinx-jquery
- , pytestCheckHook
-+, pythonRelaxDepsHook
- }:
+diff --git a/pkgs/development/libraries/neon/darwin-fix-configure.patch b/pkgs/development/libraries/neon/darwin-fix-configure.patch
+index 87222a9c0ce0..b8bbd288f7a2 100644
+--- a/pkgs/development/libraries/neon/darwin-fix-configure.patch
++++ b/pkgs/development/libraries/neon/darwin-fix-configure.patch
+@@ -2,9 +2,9 @@ diff -Nuar neon-0.29.6/configure neon-0.29.6-darwin-fix-configure/configure
+ --- neon-0.29.6/configure	2011-05-03 14:25:31.000000000 +0200
+ +++ neon-0.29.6-darwin-fix-configure/configure	2012-06-06 23:32:21.000000000 +0200
+ @@ -4184,7 +4184,7 @@
+- $as_echo "$ne_cv_os_uname" >&6; }
++ case x"$ne_cv_os_uname" in #(
++   x"Darwin") :
+  
+- if test "$ne_cv_os_uname" = "Darwin"; then
+ -  CPPFLAGS="$CPPFLAGS -no-cpp-precomp"
+ +  CPPFLAGS="$CPPFLAGS"
+    LDFLAGS="$LDFLAGS -flat_namespace"
+diff --git a/pkgs/development/libraries/neon/default.nix b/pkgs/development/libraries/neon/default.nix
+index 7ce06a49884e..f26dbf5ace45 100644
+--- a/pkgs/development/libraries/neon/default.nix
++++ b/pkgs/development/libraries/neon/default.nix
+@@ -15,12 +15,12 @@ let
+ in
  
- buildPythonPackage rec {
-   pname = "sphinx-rtd-theme";
--  version = "1.1.1";
-+  version = "1.2.0";
-+  format = "setuptools";
+ stdenv.mkDerivation rec {
+-  version = "0.32.4";
++  version = "0.32.5";
+   pname = "neon";
  
-   src = fetchPypi {
-     pname = "sphinx_rtd_theme";
-     inherit version;
--    sha256 = "sha256-YUbIRfHhlHs8PdRDLCiZihaTzMdCtPmtfGMSnwdXwQM=";
-+    sha256 = "sha256-oNi9Gi7VLgszjL4ZxLLu88XnoEh2l1PaxqnwWce2Qbg=";
+   src = fetchurl {
+     url = "https://notroj.github.io/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-seISDkrgfflSxKhYcxYZczEVxfQ4ll3k+rQda/fnpQg=";
++    sha256 = "sha256-SHLhL4Alct7dSwL4cAZYFLLVFB99va9wju2rgmtRpYo=";
    };
  
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "docutils <0.18" "docutils" \
--      --replace "sphinx >=1.6,<6" "sphinx"
--  '';
--
-   preBuild = ''
-     # Don't use NPM to fetch assets. Assets are included in sdist.
-     export CI=1
-@@ -31,18 +28,28 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     docutils
-     sphinx
-+    sphinx-jquery
-   ];
- 
-   nativeCheckInputs = [
--    readthedocs-sphinx-ext
-     pytestCheckHook
-+    pythonRelaxDepsHook
-+    readthedocs-sphinx-ext
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "docutils"
-+    "sphinxcontrib-jquery"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "sphinx_rtd_theme"
-   ];
- 
-   meta = with lib; {
--    description = "ReadTheDocs.org theme for Sphinx";
-+    description = "Sphinx theme for readthedocs.org";
-     homepage = "https://github.com/readthedocs/sphinx_rtd_theme";
-+    changelog = "https://github.com/readthedocs/sphinx_rtd_theme/blob/${version}/docs/changelog.rst";
-     license = licenses.mit;
--    platforms = platforms.unix;
-   };
--
- }
+   patches = optionals stdenv.isDarwin [ ./darwin-fix-configure.patch ];
