@@ -1,62 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs: fix splice through unsupported hosts
-Date: Thu, 26 Jan 2023 20:28:36 +0000
-Message-ID: <212832.patch.47ac733bd078@nixpkgs.nixlore.dev>
-In-Reply-To: <212832@nixpkgs.nixlore.dev>
-References: <212832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_efficient-compression-tool:_0.9.1_=E2=86=92_0.9.4?=
+Date: Thu, 26 Jan 2023 20:34:21 +0000
+Message-ID: <212833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212832/commits/47ac733bd078a39642179d65e374dd5525559056
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212833
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, unless unsupported platforms were allowed, the following
-would fail to evaluate (from an "x86_64-linux" system):
+###### Description of changes
 
-    pkgsCross.x86_64-freebsd.__splicedPackages.docutils.__spliced.buildHost
+Supersedes  #207833
 
-It shouldn't have, because the buildHost package ends up being for
-Linux.  This broke evaluation of e.g. pkgsCross.x86_64-freebsd.libdrm,
-because it has docutils in nativeBuildInputs.  mkDerivation would try
-to go through __spliced.buildHost on docutils to get to the Linux
-version, but the check in ensurePythonModules would kick in first,
-triggering the meta check because of the equality check in the
-implementation of hasPythonModule, which would fail because Python is
-not marked as supported on FreeBSD in Nixpkgs at the moment.  Thus,
-even though they're not supposed to be, the meta checks would be
-triggered even though the only attribute being accessed on the
-unsupported derivation was __spliced.
+###### Things done
 
-We can fix this by using the same mechanism used to implement the meta
-checks themselves: lib.extendDerivation.  Now, attempting to access
-drvPath or outPath on an attribute that fails the validity check will
-produce the same error as before, but other accesses will be allowed
-through, fixing splicing.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I've tested evaluation of packages that pass and fail the validity
-check, and confirmed that the behaviour is still correct.
 ---
- pkgs/development/interpreters/python/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index ef358c7b63fc..bb709694dc61 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -36,8 +36,12 @@
-             stdenv
-           ];
-           providesSetupHook = lib.attrByPath [ "provides" "setupHook"] false;
--          valid = value: !lib.isDerivation value || pythonPackages.hasPythonModule value || providesSetupHook value || lib.elem value exceptions;
--          func = name: value: if (valid value) then value else throw "${name} should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python packages set.";
-+          valid = value: pythonPackages.hasPythonModule value || providesSetupHook value || lib.elem value exceptions;
-+          func = name: value:
-+            if lib.isDerivation value then
-+              lib.extendDerivation (valid value || throw "${name} should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python packages set.") {} value
-+            else
-+              value;
-         in lib.mapAttrs func items;
-       in ensurePythonModules (callPackage
-         # Function that when called
+GitHub: https://github.com/NixOS/nixpkgs/pull/212833
+base-commit: 6465e9428e678d178365a3ff2bc88556ad281083
