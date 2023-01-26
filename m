@@ -1,23 +1,27 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvq: init at 1.17.11
-Date: Thu, 26 Jan 2023 19:29:29 +0000
-Message-ID: <212722.rc1088257173@nixpkgs.nixlore.dev>
-In-Reply-To: <212722.patch.3432428bf71f@nixpkgs.nixlore.dev>
-References: <212722@nixpkgs.nixlore.dev> <212722.patch.3432428bf71f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos-render-docs: init, use for some manual rendering to docbook
+Date: Thu, 26 Jan 2023 19:39:12 +0000
+Message-ID: <212684.rc1088266194@nixpkgs.nixlore.dev>
+In-Reply-To: <212684.patch.4e2e950ab11a@nixpkgs.nixlore.dev>
+References: <212684@nixpkgs.nixlore.dev> <212684.patch.4e2e950ab11a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212722#discussion_r1088257173
-X-GitHub-Login: pinn3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684#discussion_r1088266194
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/csvq/default.nix b/pkgs/development/tools/csvq/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildGoModule, fetchFromGitHub, lib }:
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
+> @@ -212,6 +215,51 @@ def dd_close(self, token: Token, tokens: Sequence[Token], i: int, options: Optio
+> [...]
+> +def _is_escaped(srcCharCode: tuple[int, ...], pos: int) -> bool:
+> +    found = 0
+> +    while pos >= 0 and srcCharCode[pos] == 92: # ord('\\')
+> +        found += 1
+> +        pos -= 1
+> +    return found % 2 == 1
 > +
-> +buildGoModule rec {
-> +  pname = "csvq";
-> +  version = "1.17.1";
+> +_INLINE_ANCHOR_PATTERN = re.compile(r"\{\s*#([\w-]+)\s*\}")
 
-Why not use the latest version? ([`1.17.11`](https://github.com/mithrandie/csvq/releases/tag/v1.17.11))
+Maybe also underscore? https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id
