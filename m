@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubedb-cli: 0.29.0 -> 0.30.0
-Date: Thu, 26 Jan 2023 05:01:32 +0000
-Message-ID: <208443.merged.1674709292@nixpkgs.nixlore.dev>
-In-Reply-To: <208443@nixpkgs.nixlore.dev>
-References: <208443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: init at 0.1.10
+Date: Thu, 26 Jan 2023 12:43:38 +0000
+Message-ID: <208333.c1404953776@nixpkgs.nixlore.dev>
+In-Reply-To: <208333@nixpkgs.nixlore.dev>
+References: <208333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208443
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208333#issuecomment-1404953776
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efcb2378988361a4865b7bb23cbb671d20ea2ec0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1754
