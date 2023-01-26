@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twilio: 7.16.1 -> 7.16.2
-Date: Thu, 26 Jan 2023 09:20:17 +0000
-Message-ID: <212732.c1404733997@nixpkgs.nixlore.dev>
-In-Reply-To: <212732@nixpkgs.nixlore.dev>
-References: <212732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 6.2.0 -> 6.3.0
+Date: Thu, 26 Jan 2023 09:20:45 +0000
+Message-ID: <212736.c1404734478@nixpkgs.nixlore.dev>
+In-Reply-To: <212736@nixpkgs.nixlore.dev>
+References: <212736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212732#issuecomment-1404733997
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212736#issuecomment-1404734478
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.twilio
-- python310Packages.twilio
-- python311Packages.twilio
+In https://github.com/Mic92/nixpkgs/commit/966609236bddfe52dde86675b922f0ab6e203b1c I also add an updateScript but this still relies on having a feature in nix-update first (https://github.com/Mic92/nix-update/pull/137) but also nix-update might break by having two versions in one file.
