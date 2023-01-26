@@ -1,40 +1,32 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] isocodes: fix cross to non-Python platforms
-Date: Thu, 26 Jan 2023 11:20:28 +0000
-Message-ID: <212763.patch.ff58d2801cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] isocodes: enable parallel building
+Date: Thu, 26 Jan 2023 11:20:29 +0000
+Message-ID: <212763.patch.40d92d3be5f0@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/ff58d2801cff7bc6885559fda1de65cf6e267faf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/40d92d3be5f049f2667a986af139a81fa92bf0e3
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were being patched for the host system's Python, which was
-incorrect, as they are not installed.  But the patching turns out not
-to be required at all any more, as the build system runs the scripts
-with the python3 command instead of directly.
+Tested at -j8.
 ---
- pkgs/development/libraries/iso-codes/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/libraries/iso-codes/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
-index c38c72ccd04c..55865a4a04d7 100644
+index 55865a4a04d7..aca509b3b036 100644
 --- a/pkgs/development/libraries/iso-codes/default.nix
 +++ b/pkgs/development/libraries/iso-codes/default.nix
-@@ -9,13 +9,6 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-QI95nfQTVGj6fKNetrBcQAS+pEPYHKWLibLkgkAagrs=";
-   };
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
  
--  patchPhase = ''
--    for i in `find . -name \*.py`
--    do
--        sed -i -e "s|#!/usr/bin/env python|#!${python3}/bin/python|" $i
--    done
--  '';
--
    nativeBuildInputs = [ gettext python3 ];
  
++  enableParallelBuilding = true;
++
    meta = with lib; {
+     homepage = "https://salsa.debian.org/iso-codes-team/iso-codes";
+     description = "Various ISO codes packaged as XML files";
