@@ -1,27 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pzant" <pzant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: set version to latest / elixir_1_14
-Date: Thu, 26 Jan 2023 14:59:10 +0000
-Message-ID: <211133.c1405136983@nixpkgs.nixlore.dev>
-In-Reply-To: <211133@nixpkgs.nixlore.dev>
-References: <211133@nixpkgs.nixlore.dev>
+Subject: Re: win-virtio erased
+Date: Thu, 26 Jan 2023 16:26:25 +0000
+Message-ID: <211106.c1405266518@nixpkgs.nixlore.dev>
+In-Reply-To: <211106@nixpkgs.nixlore.dev>
+References: <211106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211133#issuecomment-1405136983
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211106#issuecomment-1405266518
+X-GitHub-Login: pzant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> What was the path and how did you set it?
 
-  7 packages built:
+/nix/store/_hash_-win-virtio-0.1.196-1
+> Only things that are (transitively) depended on by a path with a gc-root on it (such as things in your system closure) will be preserved by garbage collecion.
 
-- akkoma
-- elixir
-- elixir_ls
-- mix2nix
-- plausible
-- pleroma
-- sonic-pi
-
-Double checked. Seems good.
+The packages is in the systemPackages of config file, is this not enough?
+If install the package with nix-env -iA by user then the package is not erased.
