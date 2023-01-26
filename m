@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dicom-numpy: init at 0.6.3
-Date: Thu, 26 Jan 2023 16:23:19 +0000
-Message-ID: <209223.c1405262437@nixpkgs.nixlore.dev>
-In-Reply-To: <209223@nixpkgs.nixlore.dev>
-References: <209223@nixpkgs.nixlore.dev>
+Subject: Re: matterhorn unavailable due to brick-skylighting being broken
+Date: Thu, 26 Jan 2023 17:04:08 +0000
+Message-ID: <209170.closed.1674752648@nixpkgs.nixlore.dev>
+In-Reply-To: <209170@nixpkgs.nixlore.dev>
+References: <209170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209223#issuecomment-1405262437
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209170
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1755
+Closed.
