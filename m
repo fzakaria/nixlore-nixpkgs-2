@@ -1,39 +1,70 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Candy Cloud" <candyc1oud@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quantlib: init at 1.29
-Date: Thu, 26 Jan 2023 10:12:23 +0000
-Message-ID: <212755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quantlib: init at 1.29
+Date: Thu, 26 Jan 2023 10:12:24 +0000
+Message-ID: <212755.patch.5696ea6444bd@nixpkgs.nixlore.dev>
+In-Reply-To: <212755@nixpkgs.nixlore.dev>
+References: <212755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212755/commits/5696ea6444bdc737f6e8ff103c04257bbbfa4025
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212755
-base-commit: 3dd3562fa08e5a7cbe58c91b7f5b4aacd92d4012
+ .../libraries/quantlib/default.nix            | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/quantlib/default.nix
+
+diff --git a/pkgs/development/libraries/quantlib/default.nix b/pkgs/development/libraries/quantlib/default.nix
+new file mode 100644
+index 000000000000..d2cda30b5da7
+--- /dev/null
++++ b/pkgs/development/libraries/quantlib/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, boost
++}:
++
++stdenv.mkDerivation rec {
++  pname = "quantlib";
++  version = "1.29";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitHub {
++    owner = "lballabio";
++    repo = "QuantLib";
++    rev = "QuantLib-v${version}";
++    sha256 = "sha256-TpVn3zPru/GtdNqDH45YdOkm7fkJzv/qay9SY3J6Jiw=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ boost ];
++
++  meta = with lib; {
++    description = "A free/open-source library for quantitative finance";
++    homepage = "https://quantlib.org";
++    platforms = platforms.unix;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ candyc1oud ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81fff1fa58aa..80d0f4e3e149 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22686,6 +22686,8 @@ with pkgs;
+ 
+   quark-engine = callPackage ../tools/security/quark-engine { };
+ 
++  quantlib = callPackage ../development/libraries/quantlib { };
++
+   quesoglc = callPackage ../development/libraries/quesoglc { };
+ 
+   quickder = callPackage ../development/libraries/quickder {};
