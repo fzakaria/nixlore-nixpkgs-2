@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "driverkt" <driverkt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-redis: 2.11.0 -> 2.11.1
-Date: Thu, 26 Jan 2023 03:44:05 +0000
-Message-ID: <212703.patch.4fd648c373c5@nixpkgs.nixlore.dev>
-In-Reply-To: <212703@nixpkgs.nixlore.dev>
-References: <212703@nixpkgs.nixlore.dev>
+Subject: dumpasn1
+Date: Thu, 26 Jan 2023 04:05:29 +0000
+Message-ID: <212704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212703/commits/4fd648c373c5f815e18b0706a69032699503187c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212704
+X-GitHub-Login: driverkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/google-cloud-redis/default.nix b/pkgs/development/python-modules/google-cloud-redis/default.nix
-index 6c613b65eba3..248fcb7140b7 100644
---- a/pkgs/development/python-modules/google-cloud-redis/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-redis/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-redis";
--  version = "2.11.0";
-+  version = "2.11.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-dWpsiitG58iCw8z8Hd10eAXXfRRBlq90m0cs1YjeMqE=";
-+    hash = "sha256-dRavwtaU+dpRZkO49Q0Btmh2Mi/zUWbvZbImrfUkrAM=";
-   };
- 
-   propagatedBuildInputs = [
+Peter Gutmann's dumpasn1 is a CLI utility for decoding ASN.1 encoded data and dumping it to the command-line. 
+
+See: https://www.cs.auckland.ac.nz/~pgut001/dumpasn1.c
+See also: https://manpages.debian.org/testing/dumpasn1/dumpasn1.1.en.html
+
+**Metadata**
+
+* homepage URL: https://www.cs.auckland.ac.nz/~pgut001/
+* source URL: https://www.cs.auckland.ac.nz/~pgut001/dumpasn1.c
+* license: mit, bsd, gpl2+ , ...: Copyright Peter Gutmann 1997 - 2016. Last updated 22 October 2019.
+* platforms: unix, linux, darwin, ...: any
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212704
