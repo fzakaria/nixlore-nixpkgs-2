@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.6.1 -> 2.7.0
-Date: Wed, 25 Jan 2023 23:26:56 +0000
-Message-ID: <184796.c1404355371@nixpkgs.nixlore.dev>
-In-Reply-To: <184796@nixpkgs.nixlore.dev>
-References: <184796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.parcel: fix
+Date: Thu, 26 Jan 2023 00:02:39 +0000
+Message-ID: <184901.c1404377445@nixpkgs.nixlore.dev>
+In-Reply-To: <184901@nixpkgs.nixlore.dev>
+References: <184901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184796#issuecomment-1404355371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184901#issuecomment-1404377445
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libsForQt5.drumstick libsForQt5.drumstick.passthru.tests
+@ofborg build nodePackages.parcel
