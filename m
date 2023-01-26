@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lyra: 1.6 -> 1.6.1
-Date: Mon, 23 Jan 2023 05:07:47 +0000
-Message-ID: <200331.merged.1674450467@nixpkgs.nixlore.dev>
-In-Reply-To: <200331@nixpkgs.nixlore.dev>
-References: <200331@nixpkgs.nixlore.dev>
+Subject: Re: Ladybird: 2022-11-09
+Date: Thu, 26 Jan 2023 15:12:35 +0000
+Message-ID: <200495.c1405157669@nixpkgs.nixlore.dev>
+In-Reply-To: <200495@nixpkgs.nixlore.dev>
+References: <200495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200495#issuecomment-1405157669
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6666d296025b401dd6d8e0d0f50f43e31154fbb7.
+The package was updated so I'm closing. I opened #212792 to track the UCD/CLDR issue
