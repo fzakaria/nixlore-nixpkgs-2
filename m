@@ -1,32 +1,46 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] mariadb: make withNuma unrelated to withEmbedded
-Date: Thu, 26 Jan 2023 11:20:59 +0000
-Message-ID: <212763.patch.616d1877e39d@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] hwdata: 0.366 -> 0.367
+Date: Thu, 26 Jan 2023 11:21:00 +0000
+Message-ID: <212763.patch.d5f88d5d1cc6@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/616d1877e39d516d32a3379c197d67d712388072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/d5f88d5d1cc6c5fdcb892b2fe58b436facd6c78a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/os-specific/linux/hwdata/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 67abd89d1f9d..444940a7c3cd 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -179,8 +179,7 @@ let
-         ++ lib.optionals withStorageMroonga [ kytea libsodium msgpack zeromq ]
-         ++ lib.optionals (lib.versionAtLeast common.version "10.7") [ fmt_8 ];
+diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
+index d7a13faf4a0b..d9ae091f8f0f 100644
+--- a/pkgs/os-specific/linux/hwdata/default.nix
++++ b/pkgs/os-specific/linux/hwdata/default.nix
+@@ -2,13 +2,13 @@
  
--      propagatedBuildInputs = lib.optionals withEmbedded
--        (lib.optional withNuma numactl);
-+      propagatedBuildInputs = lib.optional withNuma numactl;
+ stdenv.mkDerivation rec {
+   pname = "hwdata";
+-  version = "0.366";
++  version = "0.367";
  
-       postPatch = ''
-         substituteInPlace scripts/galera_new_cluster.sh \
+   src = fetchFromGitHub {
+     owner = "vcrhonek";
+     repo = "hwdata";
+     rev = "v${version}";
+-    sha256 = "sha256-Qn5fx4EiE4bGmPaMcB3ne0wS5ZRRgZC+cYEH5HCRQ7g=";
++    sha256 = "sha256-cFusLjRH7E3TCEREQH4Y9fZLjB6b5IJV/NThdS7c19A=";
+   };
+ 
+   postPatch = ''
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/vcrhonek/hwdata";
+     description = "Hardware Database, including Monitors, pci.ids, usb.ids, and video cards";
+     license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ pedrohlc ];
+     platforms = lib.platforms.all;
+   };
+ }
