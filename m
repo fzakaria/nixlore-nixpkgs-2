@@ -1,41 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Thu, 26 Jan 2023 06:28:13 +0000
-Message-ID: <212719.patch.48b48bdd0080@nixpkgs.nixlore.dev>
-In-Reply-To: <212719@nixpkgs.nixlore.dev>
-References: <212719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages_8_17.paramcoq: init at 1.1.3+coq8.17
+Date: Thu, 26 Jan 2023 06:30:45 +0000
+Message-ID: <212720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212719/commits/48b48bdd0080d2971fcdbfa006db3d8377ca0f43
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212720
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/lab/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/lab/default.nix b/pkgs/applications/version-management/lab/default.nix
-index f79b59b56396..38531775b99e 100644
---- a/pkgs/applications/version-management/lab/default.nix
-+++ b/pkgs/applications/version-management/lab/default.nix
-@@ -22,16 +22,14 @@ buildGoModule rec {
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
-   postInstall = ''
--    # create shell completions before wrapProgram so that lab detects the right
--    # path for itself
-+    # create shell completions before wrapProgram so that lab detects the right path for itself
-     installShellCompletion --cmd lab \
-       --bash <($out/bin/lab completion bash) \
-       --fish <($out/bin/lab completion fish) \
-       --zsh <($out/bin/lab completion zsh)
-     # make xdg-open overrideable at runtime
-     wrapProgram $out/bin/lab \
--      --prefix PATH ":" "${lib.makeBinPath [ git ]}" \
--      --suffix PATH ":" "${lib.makeBinPath [ xdg-utils ]}"
-+      --suffix PATH ":" "${lib.makeBinPath [ git xdg-utils ]}"
-   '';
- 
-   meta = with lib; {
+Support for Coq 8.17.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212720
+base-commit: 124946330fcb3364422dc4f78f494e9af42ac3a0
