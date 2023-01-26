@@ -1,73 +1,54 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changie: 1.10.2 -> 1.11.0
-Date: Thu, 26 Jan 2023 18:25:41 +0000
-Message-ID: <212816.patch.b93349525290@nixpkgs.nixlore.dev>
-In-Reply-To: <212816@nixpkgs.nixlore.dev>
-References: <212816@nixpkgs.nixlore.dev>
+Subject: trash-cli || TypeError: '<' not supported between instances of 'NoneType' and 'datetime.datetime'
+Date: Thu, 26 Jan 2023 18:29:45 +0000
+Message-ID: <212817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212816/commits/b93349525290cd50f2043612194552c8621bd33c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212817
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/miniscruff/changie/compare/v1.10.2...v1.11.0
+### Describe the bug
+Running `trash-restore` yields
+```
+~ ❯ trash-restore
+Traceback (most recent call last):
+  File "/nix/store/r2y30jfi20krkf2dplf5cj1mvx7j2qbw-trash-cli-0.22.10.20/bin/.trash-restore-wrapped", line 6, in <module>
+    sys.exit(main())
+  File "/nix/store/r2y30jfi20krkf2dplf5cj1mvx7j2qbw-trash-cli-0.22.10.20/lib/python3.10/site-packages/trashcli/restore.py", line 117, in main
+    ).run(sys.argv)
+  File "/nix/store/r2y30jfi20krkf2dplf5cj1mvx7j2qbw-trash-cli-0.22.10.20/lib/python3.10/site-packages/trashcli/restore.py", line 307, in run
+    trashed_files = sorted(trashed_files,
+TypeError: '<' not supported between instances of 'NoneType' and 'datetime.datetime'
+```
+It used to work before, i don't know why it doesn't anymore.
 
-Changelog: https://github.com/miniscruff/changie/blob/v1.11.0/CHANGELOG.md
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `trash-cli`
+2. run `trash-restore`
+
+### Expected behavior
+Showing a list of the files in trash with index numbers for selecting them to be restored.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@rycee
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
 ---
- pkgs/development/tools/changie/default.nix           |  9 +++------
- pkgs/development/tools/changie/skip-flaky-test.patch | 10 ----------
- 2 files changed, 3 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/development/tools/changie/skip-flaky-test.patch
-
-diff --git a/pkgs/development/tools/changie/default.nix b/pkgs/development/tools/changie/default.nix
-index 0bf4f9be5920..d108422919f9 100644
---- a/pkgs/development/tools/changie/default.nix
-+++ b/pkgs/development/tools/changie/default.nix
-@@ -2,18 +2,16 @@
- 
- buildGoModule rec {
-   pname = "changie";
--  version = "1.10.2";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "miniscruff";
-     repo = pname;
--    sha256 = "sha256-1UUF82sYzZDzlhPD8R8QIfR/Vm/9uUAxHzai+A1FCaQ=";
-+    sha256 = "sha256-hnRK9pj5NruSRvo2oetyRMVwhO7T/wSEZjcbYHb7ZUY=";
-   };
- 
--  vendorSha256 = "sha256-oz327wlTrFCj8Hf1wPiND40Ew4kBB/k5doj1us8lhm4=";
--
--  patches = [ ./skip-flaky-test.patch ];
-+  vendorSha256 = "sha256-0/3Ou8z6yLWhc81hdN2gkaFLLlKQWUGcIdvRHVLTrjQ=";
- 
-   ldflags = [ "-s" "-w" "-X=main.version=${version}" ];
- 
-@@ -22,7 +20,6 @@ buildGoModule rec {
-     changelog = "https://github.com/miniscruff/changie/blob/v${version}/CHANGELOG.md";
-     description = "Automated changelog tool for preparing releases with lots of customization options";
-     license = licenses.mit;
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ figsoda matthiasbeyer ];
-   };
- }
-diff --git a/pkgs/development/tools/changie/skip-flaky-test.patch b/pkgs/development/tools/changie/skip-flaky-test.patch
-deleted file mode 100644
-index 48c038ecf624..000000000000
---- a/pkgs/development/tools/changie/skip-flaky-test.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
----- a/core/change_test.go
--+++ b/core/change_test.go
--@@ -353,6 +353,7 @@ var _ = Describe("Change ask prompts", func() {
-- 	})
-- 
-- 	It("gets error for invalid body", func() {
--+		Skip("")
-- 		var min int64 = 5
-- 		submitFailed := false
-- 		config := Config{
+GitHub: https://github.com/NixOS/nixpkgs/issues/212817
