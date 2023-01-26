@@ -1,53 +1,40 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] buildGo{Module,Package}: respect nix hardening flags when setting buildmode
-Date: Thu, 26 Jan 2023 11:20:27 +0000
-Message-ID: <212763.patch.421acf102254@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] isocodes: fix cross to non-Python platforms
+Date: Thu, 26 Jan 2023 11:20:28 +0000
+Message-ID: <212763.patch.ff58d2801cff@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/421acf1022541abcbc167c17a38b4cf2e9bd26e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/ff58d2801cff7bc6885559fda1de65cf6e267faf
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These were being patched for the host system's Python, which was
+incorrect, as they are not installed.  But the patching turns out not
+to be required at all any more, as the build system runs the scripts
+with the python3 command instead of directly.
 ---
- pkgs/build-support/go/module.nix  | 6 ++++++
- pkgs/build-support/go/package.nix | 6 ++++++
- 2 files changed, 12 insertions(+)
+ pkgs/development/libraries/iso-codes/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 448143f76908..469a8bd67295 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -188,6 +188,12 @@ let
-       ''}
-     '' + ''
+diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
+index c38c72ccd04c..55865a4a04d7 100644
+--- a/pkgs/development/libraries/iso-codes/default.nix
++++ b/pkgs/development/libraries/iso-codes/default.nix
+@@ -9,13 +9,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-QI95nfQTVGj6fKNetrBcQAS+pEPYHKWLibLkgkAagrs=";
+   };
  
-+      # currently pie is only enabled by default in pkgsMusl
-+      # this will respect the `hardening{Disable,Enable}` flags if set
-+      if [[ $NIX_HARDENING_ENABLE =~ "pie" ]]; then
-+        export GOFLAGS="-buildmode=pie $GOFLAGS"
-+      fi
-+
-       runHook postConfigure
-     '';
+-  patchPhase = ''
+-    for i in `find . -name \*.py`
+-    do
+-        sed -i -e "s|#!/usr/bin/env python|#!${python3}/bin/python|" $i
+-    done
+-  '';
+-
+   nativeBuildInputs = [ gettext python3 ];
  
-diff --git a/pkgs/build-support/go/package.nix b/pkgs/build-support/go/package.nix
-index ba1ab37a0c0e..9106bf9796eb 100644
---- a/pkgs/build-support/go/package.nix
-+++ b/pkgs/build-support/go/package.nix
-@@ -134,6 +134,12 @@ let
-       export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
-       export GOCACHE=$TMPDIR/go-cache
- 
-+      # currently pie is only enabled by default in pkgsMusl
-+      # this will respect the `hardening{Disable,Enable}` flags if set
-+      if [[ $NIX_HARDENING_ENABLE =~ "pie" ]]; then
-+        export GOFLAGS="-buildmode=pie $GOFLAGS"
-+      fi
-+
-       runHook postConfigure
-     '';
- 
+   meta = with lib; {
