@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] zstd: 1.5.2 -> 1.5.4
-Date: Thu, 26 Jan 2023 11:21:15 +0000
-Message-ID: <212763.patch.32693f33a2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge pull request #213544 from fabaff/watchdog-bump
+Date: Thu, 26 Jan 2023 11:21:16 +0000
+Message-ID: <212763.patch.806b928949a3@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/32693f33a2b0636985e09a7bc91680704f062007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/806b928949a3b6767532f2397baaca10147a4861
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/facebook/zstd/releases/tag/v1.5.4
----
- pkgs/tools/compression/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 6a489779cb02..ed3eb9288c5b 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zstd";
--  version = "1.5.2";
-+  version = "1.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "zstd";
-     rev = "v${version}";
--    sha256 = "sha256-yJvhcysxcbUGuDOqe/TQ3Y5xyM2AUw6r1THSHOqmUy0=";
-+    sha256 = "sha256-2blY4hY4eEcxY8K9bIhYPbfb//rt/+J2TmvxABPG78A=";
-   };
- 
-   nativeBuildInputs = [ cmake ]
+[nixlore: commit 806b928949a3b6767532f2397baaca10147a4861 is a merge and has no patch of its own.]
