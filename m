@@ -1,57 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.python-lsp-server: switch to pythonRelaxDepsHook
-Date: Thu, 26 Jan 2023 10:27:48 +0000
-Message-ID: <212756.patch.6919ac80f218@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.autopep8: add patch to ignore deprecation warnings
+Date: Thu, 26 Jan 2023 10:27:49 +0000
+Message-ID: <212756.patch.b42738b02822@nixpkgs.nixlore.dev>
 In-Reply-To: <212756@nixpkgs.nixlore.dev>
 References: <212756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212756/commits/6919ac80f21878505c070ba7e34d90bea6e56f13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212756/commits/b42738b02822f4ee7cebdc3641753b56cdecb78e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-lsp-server/default.nix              | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../python-modules/autopep8/default.nix       | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index f58b55669bfb..a026eb15fa27 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -18,6 +18,7 @@
- , pylint
- , pyqt5
+diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
+index 9eff8e2d29d4..f22d92d7bfb1 100644
+--- a/pkgs/development/python-modules/autopep8/default.nix
++++ b/pkgs/development/python-modules/autopep8/default.nix
+@@ -1,17 +1,20 @@
+ { lib
++, buildPythonPackage
+ , fetchFromGitHub
+ , fetchpatch
+-, buildPythonPackage
+-, pythonOlder
+-, pycodestyle
+ , glibcLocales
+-, tomli
++, pycodestyle
  , pytestCheckHook
-+, pythonRelaxDepsHook
- , python-lsp-jsonrpc
- , pythonOlder
- , rope
-@@ -49,15 +50,20 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace "--cov-report html --cov-report term --junitxml=pytest.xml" "" \
--      --replace "--cov pylsp --cov test" "" \
--      --replace "autopep8>=1.6.0,<1.7.1" "autopep8" \
--      --replace "flake8>=5.0.0,<7" "flake8" \
--      --replace "mccabe>=0.7.0,<0.8.0" "mccabe" \
--      --replace "pycodestyle>=2.9.0,<2.11.0" "pycodestyle" \
--      --replace "pyflakes>=2.5.0,<3.1.0" "pyflakes"
-+      --replace "--cov pylsp --cov test" ""
-   '';
++, pythonOlder
++, tomli
+ }:
  
-+  pythonRelaxDeps = [
-+    "autopep8"
-+    "flake8"
-+    "mccabe"
-+    "pycodestyle"
-+    "pydocstyle"
-+    "pyflakes"
+ buildPythonPackage rec {
+   pname = "autopep8";
+   version = "2.0.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "hhatto";
+@@ -20,6 +23,15 @@ buildPythonPackage rec {
+     hash = "sha256-YEPSsUzJG4MPiiloVAf9m/UiChkhkN0+lK6spycpSvo=";
+   };
+ 
++  patches = [
++    # Ignore DeprecationWarnings to fix tests on Python 3.11, https://github.com/hhatto/autopep8/pull/665
++    (fetchpatch {
++      name = "ignore-deprecation-warnings.patch";
++      url = "https://github.com/hhatto/autopep8/commit/75b444d7cf510307ef67dc2b757d384b8a241348.patch";
++      hash = "sha256-5hcJ2yAuscvGyI7zyo4Cl3NEFG/fZItQ8URstxhzwzE=";
++    })
 +  ];
 +
-   nativeBuildInputs = [
-+    pythonRelaxDepsHook
-     setuptools-scm
-   ];
- 
+   propagatedBuildInputs = [
+     pycodestyle
+   ] ++ lib.optionals (pythonOlder "3.11") [
