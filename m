@@ -1,27 +1,36 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom: enable meson build
-Date: Thu, 26 Jan 2023 20:07:07 +0000
-Message-ID: <212818.rc1088291069@nixpkgs.nixlore.dev>
-In-Reply-To: <212818.rc1088238531@nixpkgs.nixlore.dev>
-References: <212818@nixpkgs.nixlore.dev> <212818.rc1088238531@nixpkgs.nixlore.dev>
+Subject: Latte-dock clicking on items does nothing
+Date: Thu, 26 Jan 2023 20:08:34 +0000
+Message-ID: <212828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212818#discussion_r1088291069
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212828
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-> @@ -20,20 +23,36 @@ stdenv.mkDerivation rec {
-> [...]
-> -  makeFlags = [ "PREFIX=$(out)" "libinstall" ]
-> -    ++ lib.optional jlinkSupport "CONFIG_JLINK_SPI=yes";
-> +  # These options were reworked in the 1.3.0 release,
-> +  # we'd instead say something like:
-> +  #   let programmers = lib.concatStringsSep "," ([ "auto" ] ++ optional jlinkSupport [ "_jlink_" ];
-> +  #   in "-Dprogrammer=${programmers};"
-> +  mesonFlags = [
-> +    (lib.strings.mesonBool "-Dconfig_jlink_spi" jlinkSupport)
+### Describe the bug
+When I click on any program in latte-dock, nothing happens. If I run `latte-dock -d` in a terminal, I get these warnings:
+```
+[Warning : 1:31:04.614614] - "file:///nix/store/041wmy35j2h9rchm50lqrqfrbl28v792-latte-dock-unstable-2022-09-06/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/TaskMouseArea.qml:194: TypeError: Property 'canPresentWindows' of object Backend(0x213e3f0) is not a function"
+[Warning : 1:38:00.355355] - "file:///nix/store/041wmy35j2h9rchm50lqrqfrbl28v792-latte-dock-unstable-2022-09-06/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/TaskMouseArea.qml:194: TypeError: Type error"
+[Warning : 1:39:04.055055] - "file:///nix/store/041wmy35j2h9rchm50lqrqfrbl28v792-latte-dock-unstable-2022-09-06/share/plasma/plasmoids/org.kde.latte.plasmoid/contents/ui/task/SubWindows.qml:55: ReferenceError: LegacyWinIdList is not defined"
+```
 
-The Meson build system is not stable with 1.3.0 either.
+### Notify maintainers
+@ysndr @greydot 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.89, NixOS, 22.11 (Raccoon), 22.11.1777.cdead16a444`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212828
