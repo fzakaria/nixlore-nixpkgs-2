@@ -1,30 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Thu, 26 Jan 2023 15:34:05 +0000
-Message-ID: <158486.rc1088006940@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.patch.71a89291ee06@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.patch.71a89291ee06@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2023 15:35:06 +0000
+Message-ID: <158486.r1271280638@nixpkgs.nixlore.dev>
+In-Reply-To: <158486@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1088006940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#pullrequestreview-1271280638
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -0,0 +1,236 @@
-> [...]
-> +    squashfsTools # mksquashfs unsquashfs # Make / unpack squashfs image
-> +    squashfuse # squashfuse_ll squashfuse # Mount (without unpacking) a squashfs image without privileges
-> +  ]
-> +  ++ lib.optional enableNvidiaContainerCli nvidia-docker
-> +  ;
-> +
-> +  postPatch = ''
-> +    if ! [[ -e .git ]] || ! [[ -e VERSION ]]; then
+Approved.
 
-```suggestion
-    if [[ ! -e .git || ! -e VERSION ]]; then
-```
-nit
+last nits, other than LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
