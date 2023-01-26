@@ -1,15 +1,17 @@
-From: "ehllie" <ehllie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
-Date: Wed, 25 Jan 2023 20:57:49 +0000
-Message-ID: <190921.c1404214166@nixpkgs.nixlore.dev>
-In-Reply-To: <190921@nixpkgs.nixlore.dev>
-References: <190921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add `programs.ecryptfs` for mount wrappers
+Date: Thu, 26 Jan 2023 17:19:14 +0000
+Message-ID: <190944.c1405339487@nixpkgs.nixlore.dev>
+In-Reply-To: <190944@nixpkgs.nixlore.dev>
+References: <190944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1404214166
-X-GitHub-Login: ehllie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190944#issuecomment-1405339487
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm rerunning the update script right now and will force push afterwards. That should make it possible to merge again
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1756
