@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ripgrep doesn't build on aarch64-linux (binfmt)
-Date: Thu, 26 Jan 2023 23:13:06 +0000
-Message-ID: <212853.c1405797544@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2023 23:18:54 +0000
+Message-ID: <212853.c1405802546@nixpkgs.nixlore.dev>
 In-Reply-To: <212853@nixpkgs.nixlore.dev>
 References: <212853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212853#issuecomment-1405797544
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212853#issuecomment-1405802546
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/nix/store/kl99vn4qyzp53k2qrwhfz5vrfpcr04kz-ripgrep-13.0.0.drv`
+I have the problem on my machine and on GitHub actions. Both using QEMU.
 
-I tried this on two different aarch64-linux machines, builds fine on both.
+https://github.com/bbigras/nix-config/actions/runs/4018126001/jobs/6903357457#step:6:4574
