@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] maturin: 0.14.5 -> 0.14.12
-Date: Thu, 26 Jan 2023 11:20:03 +0000
-Message-ID: <212763.patch.d3edbcdb7af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] doxygen: depend on libiconv unconditionally
+Date: Thu, 26 Jan 2023 11:20:04 +0000
+Message-ID: <212763.patch.5445b924f87f@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/d3edbcdb7af2857ac7d268b21a32edd3a02b31bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/5445b924f87fd03f4840f4a9f9be4826c0d8eb40
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+libiconv is already defined per-platform.  The actual libiconv library
+won't be built on platforms like Linux where it doesn't need to be, so
+there's no need to maintain a separate platform list here.
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index 384030c903d9..10c9b0436d3d 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -11,16 +11,16 @@
+Required to build for FreeBSD.
+---
+ pkgs/development/tools/documentation/doxygen/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+index 8cdb533da8e0..856d9bc26bf9 100644
+--- a/pkgs/development/tools/documentation/doxygen/default.nix
++++ b/pkgs/development/tools/documentation/doxygen/default.nix
+@@ -18,10 +18,9 @@ stdenv.mkDerivation rec {
+     bison
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "0.14.5";
-+  version = "0.14.12";
+-  buildInputs =
+-       lib.optionals (qt5 != null) (with qt5; [ qtbase wrapQtAppsHook ])
+-    ++ lib.optional stdenv.isSunOS libiconv
+-    ++ lib.optionals stdenv.isDarwin [ CoreServices libiconv ];
++  buildInputs = [ libiconv ]
++    ++ lib.optionals (qt5 != null) (with qt5; [ qtbase wrapQtAppsHook ])
++    ++ lib.optionals stdenv.isDarwin [ CoreServices ];
  
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-3TEEmraQ9KGx29ok7IUdVzTW0ilaAci1dOZUlKvQYJE=";
-+    hash = "sha256-7/mYe0mPRu9o6NvHwm+ANGgO9xpBPc+lPMYxaOeIAKk=";
-   };
- 
--  cargoHash = "sha256-/biWBTNIysg6HDozyF8UdKoxlgkHl9tnyean8+333hI=";
-+  cargoHash = "sha256-3Wq6cIAMCL5L4YeohvdCd37N8zzz1sBY2jmMNATw/jU=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   cmakeFlags =
+     [ "-DICONV_INCLUDE_DIR=${libiconv}/include" ] ++
