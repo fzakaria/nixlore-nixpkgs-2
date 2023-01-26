@@ -1,49 +1,35 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: 2.1.8 -> 2.1.9
-Date: Thu, 26 Jan 2023 15:04:52 +0000
-Message-ID: <212791.patch.df1f65a1e049@nixpkgs.nixlore.dev>
-In-Reply-To: <212791@nixpkgs.nixlore.dev>
-References: <212791@nixpkgs.nixlore.dev>
+Subject: ladybird: add UCD and CLDR
+Date: Thu, 26 Jan 2023 15:11:25 +0000
+Message-ID: <212792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212791/commits/df1f65a1e0498c9769944813da69f4fcb54a820b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212792
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e80e2cde7d888a4650bc2d0b2b32ef8d11c223bb)
----
- pkgs/os-specific/linux/zfs/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+              This is  erroring out because the default.nix file is completely disabling the UCD and CLDR downloads, rather than providing a local copy of them from nixpkgs. Looks like we broke non-unicode DB downloads recently. 
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 04cc8e06d708..e450b56b830d 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -220,9 +220,9 @@ in {
-     latestCompatibleLinuxPackages = linuxPackages_6_1;
- 
-     # this package should point to the latest release.
--    version = "2.1.8";
-+    version = "2.1.9";
- 
--    sha256 = "sha256-/+23SEtywa7b1dgvQNmEGrfqXzM1mlk00TSpuiCkQOk=";
-+    sha256 = "RT2ijcXhdw5rbz1niDjrqg6G/uOjyrJiTlS4qijiWqc=";
-   };
- 
-   zfsUnstable = common {
-@@ -234,10 +234,10 @@ in {
-     # IMPORTANT: Always use a tagged release candidate or commits from the
-     # zfs-<version>-staging branch, because this is tested by the OpenZFS
-     # maintainers.
--    version = "2.1.9-staging-2023-01-19";
--    rev = "04b02785b67f9b976c43643dd52ce6cdbc22e11e";
-+    version = "2.1.10-staging-2023-01-24";
-+    rev = "92e0d9d183ce6752cd52f7277c8321d81df9ffee";
- 
--    sha256 = "sha256-/+23SEtywa7b1dgvQNmEGrfqXzM1mlk00TSpuiCkQOk=";
-+    sha256 = "RT2ijcXhdw5rbz1niDjrqg6G/uOjyrJiTlS4qijiWqc=";
- 
-     isUnstable = true;
-   };
+However, the browser is severely limited without those files, as any and all unicode and calendar and timezone support will just error out the JS engine.
+
+See https://github.com/NixOS/nixpkgs/pull/186484/files#diff-14f7abcc87051d753d55fcb19df574b2b603f37ac730a906a9f718f5026b6599R37-R59
+
+
+You can set the expected location of the extracted files with -DUCD_PATH, -DTZDB_PATH, -DCLDR_PATH and their respective UCD_ZIP_PATH, CLDR_ZIP_PATH, TZDB_ZIP_PATH cmake variables.
+
+Note that if the version of those packages (tzdata, unicode-character-database, cldr-annotations-json) and the dumped version.txt for each must match the expected versions in `serenity/Meta/CMake/{time_zone_data, unicode_data, locale_data}.cmake` or it will try to download them anyway.
+
+Note that the build also wants to download the "emoji-test.txt" file, which is not part of either unicode.org data set .zip file.:
+```
+set(EMOJI_TEST_URL "https://unicode.org/Public/emoji/${EMOJI_VERSION}/emoji-test.txt")
+set(EMOJI_TEST_PATH "${UCD_PATH}/emoji-test.txt")
+```
+
+As long as that file exists in the UCD_PATH before running cmake, it won't try to download it.
+
+_Originally posted by @ADKaster in https://github.com/NixOS/nixpkgs/issues/200495#issuecomment-1328118057_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212792
