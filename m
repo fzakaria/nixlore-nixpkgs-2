@@ -1,99 +1,114 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linuxPackages.ipu6-drivers: init at 2023-01-17
-Date: Thu, 26 Jan 2023 16:01:19 +0000
-Message-ID: <212799.patch.3c4862636fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ipu6-camera-bin: init at 2022-11-12
+Date: Thu, 26 Jan 2023 16:01:20 +0000
+Message-ID: <212799.patch.134e4a6473a0@nixpkgs.nixlore.dev>
 In-Reply-To: <212799@nixpkgs.nixlore.dev>
 References: <212799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/3c4862636fd6a29f69a7b43f82a3cf070a9c650d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/134e4a6473a032513c2bea03035342aacaf3f53d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Exposes both the ipu6 and ipu6ep firmware variants as top-level
+packages.
 ---
- .../linux/ipu6-drivers/default.nix            | 60 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ipu6-drivers/default.nix
+ .../firmware/ipu6-camera-bins/default.nix     | 69 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 ++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix
 
-diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+diff --git a/pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix b/pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix
 new file mode 100644
-index 000000000000..d9c291032d5b
+index 000000000000..b8c9d9d0d436
 --- /dev/null
-+++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, kernel
++
++# Pick one of
++# - ipu6 (Tiger Lake)
++# - ipu6ep (Alder Lake)
++, ipuVersion ? "ipu6"
 +}:
 +
-+let
-+  ivsc-driver = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "ivsc-driver";
-+    rev = "94ecb88b3ac238d9145ac16230d6e0779bb4fd32";
-+    hash = "sha256-Q7iyKw4WFSX42E4AtoW/zYRKpknWZSU66V5VPAx6AjA=";
-+  };
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "ipu6-drivers";
-+  version = "unstable-2023-01-17";
++stdenv.mkDerivation {
++  pname = "${ipuVersion}-camera-bin";
++  version = "unstable-2022-11-12";
 +
 +  src = fetchFromGitHub {
 +    owner = "intel";
-+    repo = pname;
-+    rev = "f83b0747b297cc42325668aaf69471d89253b88e";
-+    hash = "sha256-yl2ZtJUTh1/qmTA8USd+FBCUAY5qNdh4bSvFRPImQNI=";
++    repo = "ipu6-camera-bins";
++    rev = "4694ba7ee51652d29ef41e7fde846b83a2a1c53b";
++    hash = "sha256-XPT3dbV6Kl1/TEeiQESF4Q4s95hjtiv4VLlqlahQXqE=";
 +  };
 +
-+  postPatch = ''
-+    cp --no-preserve=mode --recursive --verbose \
-+      ${ivsc-driver}/backport-include \
-+      ${ivsc-driver}/drivers \
-+      ${ivsc-driver}/include \
-+      .
++  sourceRoot = "source/${ipuVersion}";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp --no-preserve=mode --recursive \
++      lib \
++      include \
++      $out/
++
++    install -D ../LICENSE $out/share/doc
++
++    runHook postInstall
 +  '';
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  makeFlags = kernel.makeFlags ++ [
-+    "KERNELRELEASE=${kernel.modDirVersion}"
-+    "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  preInstall = ''
-+    sed -i -e "s,INSTALL_MOD_DIR=,INSTALL_MOD_PATH=$out INSTALL_MOD_DIR=," Makefile
++  postFixup = ''
++    for pcfile in $out/lib/pkgconfig/*.pc; do
++      substituteInPlace $pcfile \
++        --replace 'exec_prefix=/usr' 'exec_prefix=''${prefix}' \
++        --replace 'prefix=/usr' "prefix=$out" \
++        --replace 'libdir=/usr/lib' 'libdir=''${prefix}/lib' \
++        --replace 'includedir=/usr/include' 'includedir=''${prefix}/include'
++    done
 +  '';
 +
-+  installTargets = [
-+    "modules_install"
-+  ];
++  passthru = {
++    inherit ipuVersion;
++  };
 +
-+  meta = {
-+    homepage = "https://github.com/intel/ipu6-drivers";
-+    description = "IPU6 kernel driver";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ hexa ];
++  meta = let
++    generation = {
++      ipu6 = "Tiger Lake";
++      ipu6ep = "Alder Lake";
++    }.${ipuVersion};
++  in with lib; {
++    description = "${generation} IPU firmware and proprietary image processing libraries";
++    homepage = "https://github.com/intel/ipu6-camera-bins";
++    license = licenses.issl;
++    sourceProvenance = with sourceTypes; [
++      binaryFirmware
++    ];
++    maintainers = with maintainers; [
++      hexa
++    ];
 +    platforms = [ "x86_64-linux" ];
-+    broken = kernel.kernelOlder "5.15";
 +  };
 +}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 56225b6d4241..d3d352cc7835 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -330,6 +330,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87f6a6d595df..3c184b74ddea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25865,6 +25865,12 @@ with pkgs;
  
-     intel-speed-select = if lib.versionAtLeast kernel.version "5.3" then callPackage ../os-specific/linux/intel-speed-select { } else null;
+   iproute2 = callPackage ../os-specific/linux/iproute { };
  
-+    ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
++  ipu6-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {};
 +
-     ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
++  ipu6ep-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {
++    ipuVersion = "ipu6ep";
++  };
++
+   iputils = hiPrio (callPackage ../os-specific/linux/iputils { });
+   # hiPrio for collisions with inetutils (ping)
  
-     it87 = callPackage ../os-specific/linux/it87 {};
