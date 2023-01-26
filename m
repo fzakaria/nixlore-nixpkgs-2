@@ -1,32 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] glib: use a better homepage
-Date: Thu, 26 Jan 2023 14:15:50 +0000
-Message-ID: <212785.patch.48d68a7d7011@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] glib: fix build for FreeBSD
+Date: Thu, 26 Jan 2023 14:15:51 +0000
+Message-ID: <212785.patch.5d5e77fa5bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <212785@nixpkgs.nixlore.dev>
 References: <212785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212785/commits/48d68a7d7011515b014c644c615973e1ddfec54f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212785/commits/5d5e77fa5bf28a67d57659e13018da6c498cf5fb
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous homepage barely mention Glib.
+These same options are disabled in FreeBSD Ports.
 ---
- pkgs/development/libraries/glib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/glib/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index 17de587ee11c..f930129222cd 100644
+index f930129222cd..ac7977d0f62f 100644
 --- a/pkgs/development/libraries/glib/default.nix
 +++ b/pkgs/development/libraries/glib/default.nix
-@@ -300,7 +300,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -188,6 +188,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Ddevbindir=${placeholder "dev"}/bin"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     "-Dman=true"                # broken on Darwin
++  ] ++ lib.optionals stdenv.isFreeBSD [
++    "-Db_lundef=false"
++    "-Dxattr=false"
+   ];
  
-   meta = with lib; {
-     description = "C library of programming buildings blocks";
--    homepage    = "https://www.gtk.org/";
-+    homepage    = "https://wiki.gnome.org/Projects/GLib";
-     license     = licenses.lgpl21Plus;
-     maintainers = teams.gnome.members ++ (with maintainers; [ lovek323 raskin ]);
-     platforms   = platforms.unix;
+   NIX_CFLAGS_COMPILE = toString [
