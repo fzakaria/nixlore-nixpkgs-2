@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.8.5 -> 2.10.0
-Date: Wed, 25 Jan 2023 12:33:35 +0000
-Message-ID: <180984.closed.1674650015@nixpkgs.nixlore.dev>
-In-Reply-To: <180984@nixpkgs.nixlore.dev>
-References: <180984@nixpkgs.nixlore.dev>
+Subject: Re: Slack crashes with NIXOS_OZONE_WL=1 enabled
+Date: Thu, 26 Jan 2023 03:23:23 +0000
+Message-ID: <180678.c1404521946@nixpkgs.nixlore.dev>
+In-Reply-To: <180678@nixpkgs.nixlore.dev>
+References: <180678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180984
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180678#issuecomment-1404521946
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've came across the issue yesterday and made a PR for it, also I can't reproduce the problem issue of this issue anymore so when merged I would like to going forward, closing this? :)
