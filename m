@@ -1,53 +1,52 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ralismark" <ralismark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] wine: 7.x -> 8.x
-Date: Thu, 26 Jan 2023 12:52:17 +0000
-Message-ID: <212645.c1404963019@nixpkgs.nixlore.dev>
-In-Reply-To: <212645@nixpkgs.nixlore.dev>
-References: <212645@nixpkgs.nixlore.dev>
+Subject: stage-2-init: error printed if /etc/machine-id is hardcoded in configuration.nix
+Date: Thu, 26 Jan 2023 12:52:57 +0000
+Message-ID: <212774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212645#issuecomment-1404963019
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212774
+X-GitHub-Login: ralismark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  35 packages built:
+If `environment.etc.machine-id` is used to set the machine id, following error is produced during boot:
+```
+/nix/store/a5ikk2k4js252mc3pm3lh1kds4d2lb4l-nixos-system-nixos-23.05.20221216.757b822/init: line 130: /etc/machine-id: Read-only file system
+```
+This doesn't affect the system in any other way, just this error is printed during boot.
 
-- airwave
-- exactaudiocopy
-- grapejuice
-- lutris
-- lutris-free
-- lutris-unwrapped
-- pipelight
-- playonlinux
-- q4wine
-- winbox
-- wine (winePackages.stableFull ,winePackages.unstableFull)
-- wine-staging (winePackages.stagingFull)
-- wine-wayland (winePackages.waylandFull)
-- wine64 (wine64Packages.stableFull ,wine64Packages.unstableFull)
-- wine64Packages.base (wine64Packages.stable ,wine64Packages.unstable)
-- winePackages.fonts (wine64Packages.fonts ,wineWowPackages.fonts)
-- wine64Packages.minimal
-- wine64Packages.staging
-- wine64Packages.stagingFull
-- wine64Packages.wayland
-- wine64Packages.waylandFull
-- winePackages.base (winePackages.stable ,winePackages.unstable)
-- winePackages.minimal
-- winePackages.staging
-- winePackages.wayland
-- wineWowPackages.base (wineWowPackages.stable ,wineWowPackages.unstable)
-- wineWowPackages.full (wineWowPackages.stableFull ,wineWowPackages.unstableFull)
-- wineWowPackages.minimal
-- wineWowPackages.staging
-- wineWowPackages.stagingFull
-- wineWowPackages.wayland
-- wineWowPackages.waylandFull
-- wineasio
-- yabridge
-- yabridgectl
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `environment.etc.machine-id.text = "b2bc8f4f00362ec4c1dbfb0663d275bd\n";` to configuration.nix
+2. `nixos-rebuild boot`
+3. reboot and watch the logs
+
+### Expected behavior
+No such error is produced.
+
+### Additional context
+I'm running NixOS with an ephemeral root on my machine (a la https://grahamc.com/blog/erase-your-darlings). To have the same machine-id across reboots, I've added `environment.etc.machine-id.text = "b2bc8f4f00362ec4c1dbfb0663d275bd\n";` to my `configuration.nix`.
+
+I'm guessing the issue is from this, but I'm not sure what's the best way of fixing it:
+https://github.com/NixOS/nixpkgs/blob/396d53eb1efedf16e231ff1282ab88444ccddbb6/nixos/modules/system/boot/stage-2-init.sh#L130
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.12, NixOS, 23.05 (Stoat), 23.05.20221225.fad51ab`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/wh4nnz2ga9lpxl406ia1cnsi891xaa4x-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212774
