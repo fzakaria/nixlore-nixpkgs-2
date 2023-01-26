@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] last: 1422 -> 1445
-Date: Thu, 26 Jan 2023 15:24:41 +0000
-Message-ID: <212793.c1405176154@nixpkgs.nixlore.dev>
-In-Reply-To: <212793@nixpkgs.nixlore.dev>
-References: <212793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paco: use buildGoModule
+Date: Thu, 26 Jan 2023 15:27:57 +0000
+Message-ID: <212591.rc1087998190@nixpkgs.nixlore.dev>
+In-Reply-To: <212591.rc1087223800@nixpkgs.nixlore.dev>
+References: <212591@nixpkgs.nixlore.dev> <212591.rc1087223800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212793#issuecomment-1405176154
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212591#discussion_r1087998190
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/compilers/paco/default.nix b/pkgs/development/compilers/paco/default.nix
+> @@ -1,18 +1,29 @@
+> [...]
+> -  goPackagePath = "github.com/pacolang/paco";
+> -  goDeps = ./deps.nix;
+> +  vendorHash = "sha256-J0TKp1df5IWq3Irlzf1lvhWlXnP//MsVqs9M8TtEraw=";
+> +
+> +  patches = [
+> +    # Set correct package path in go.mod
+> +    (fetchpatch {
+> +      url = "https://github.com/pacolang/paco/pull/1/commits/886f0407e94418d34c7e062c6857834aea3c99ac.patch";
 
-  2 packages built:
-
-- last
-- tebreak
+As long as we don't end up on https://patch-diff.githubusercontent.com/ via e.g. ``https://github.com/pacolang/paco/pull/1.patch`` it should be fine.
