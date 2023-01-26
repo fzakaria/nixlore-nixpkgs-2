@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phylactery: use buildGoModule
-Date: Thu, 26 Jan 2023 16:08:42 +0000
-Message-ID: <208980.r1271350398@nixpkgs.nixlore.dev>
-In-Reply-To: <208980@nixpkgs.nixlore.dev>
-References: <208980@nixpkgs.nixlore.dev>
+Subject: Re: fishPlugins.grc error regarding cat
+Date: Thu, 26 Jan 2023 18:33:09 +0000
+Message-ID: <208597.c1405430708@nixpkgs.nixlore.dev>
+In-Reply-To: <208597@nixpkgs.nixlore.dev>
+References: <208597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208980#pullrequestreview-1271350398
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208597#issuecomment-1405430708
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-squash merge please
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@onny any progress? 🙂
