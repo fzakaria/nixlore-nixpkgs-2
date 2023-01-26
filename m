@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libepoxy: fix build without x11 support
-Date: Thu, 26 Jan 2023 05:07:43 +0000
-Message-ID: <212465.c1404569875@nixpkgs.nixlore.dev>
-In-Reply-To: <212465@nixpkgs.nixlore.dev>
-References: <212465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stratisd: 3.4.4 -> 3.5.0
+Date: Thu, 26 Jan 2023 05:49:09 +0000
+Message-ID: <212512.merged.1674712149@nixpkgs.nixlore.dev>
+In-Reply-To: <212512@nixpkgs.nixlore.dev>
+References: <212512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212465#issuecomment-1404569875
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212512
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you rebase this on a commit that is common to both `staging` and `master`? That makes it easier to test, as I don't need to build the world.
-
-I could not rebased to commit 79a6066.
+Merged into master as 39b5d060cbf41736263dd526a4f020a65c5a9228.
