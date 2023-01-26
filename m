@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymedio: init at 0.2.13
-Date: Thu, 26 Jan 2023 16:23:18 +0000
-Message-ID: <209221.c1405262416@nixpkgs.nixlore.dev>
-In-Reply-To: <209221@nixpkgs.nixlore.dev>
-References: <209221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dicom-numpy: init at 0.6.3
+Date: Thu, 26 Jan 2023 16:23:19 +0000
+Message-ID: <209223.c1405262437@nixpkgs.nixlore.dev>
+In-Reply-To: <209223@nixpkgs.nixlore.dev>
+References: <209223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209221#issuecomment-1405262416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209223#issuecomment-1405262437
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
