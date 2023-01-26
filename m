@@ -1,15 +1,16 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.typing-booster: 2.19.10 -> 2.20.0
-Date: Thu, 26 Jan 2023 13:47:37 +0000
-Message-ID: <212419.merged.1674740857@nixpkgs.nixlore.dev>
-In-Reply-To: <212419@nixpkgs.nixlore.dev>
-References: <212419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
+Date: Thu, 26 Jan 2023 13:49:23 +0000
+Message-ID: <212282.c1405032211@nixpkgs.nixlore.dev>
+In-Reply-To: <212282@nixpkgs.nixlore.dev>
+References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212419
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#issuecomment-1405032211
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97e1255e311302c87128ae804cf07f20c4bc2a4d.
+If you want json, the file can be converted and loaded with some functions. The package set and the generated tests are useful components of the json solution as well.
+The tester can be extracted into a `pkgs.testers` tester if you're concerned about passthru `tests`. I've already removed the zlib example.
