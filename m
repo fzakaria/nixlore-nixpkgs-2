@@ -1,34 +1,31 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paper-note: do not depend on libadwaita 1.2.1
-Date: Thu, 26 Jan 2023 10:55:10 +0000
-Message-ID: <212759.patch.ae4fd442284c@nixpkgs.nixlore.dev>
-In-Reply-To: <212759@nixpkgs.nixlore.dev>
-References: <212759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exprtk: init at 2021-12-31
+Date: Thu, 26 Jan 2023 10:56:18 +0000
+Message-ID: <212655.rc1087685929@nixpkgs.nixlore.dev>
+In-Reply-To: <212655.patch.556a5f80714a@nixpkgs.nixlore.dev>
+References: <212655@nixpkgs.nixlore.dev> <212655.patch.556a5f80714a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212759/commits/ae4fd442284c2b047f6bf4e73e7f9cea60f63de4
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212655#discussion_r1087685929
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/paper-note/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/exprtk/default.nix b/pkgs/development/libraries/exprtk/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    hash = "sha256-5/k+y3gNJeggfwXmtAVqmaiV+BXX+WKtWwZWcQSrQDM=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/include
+> +    mv exprtk.hpp $out/include/exprtk.hpp
 
-diff --git a/pkgs/applications/office/paper-note/default.nix b/pkgs/applications/office/paper-note/default.nix
-index 1c49499e8034..e400c88df5dd 100644
---- a/pkgs/applications/office/paper-note/default.nix
-+++ b/pkgs/applications/office/paper-note/default.nix
-@@ -44,8 +44,9 @@ stdenv.mkDerivation rec {
-     gtksourceview5
-   ];
- 
--  patchPhase = ''
--    sed -i 's/1.2.0/1.2.1/g' src/meson.build
-+  postPatch = ''
-+    substituteInPlace src/meson.build \
-+      --replace "1.2.0" "${libadwaita.version}"
-   '';
- 
-   postInstall = ''
+```suggestion
+    runHook preInstall
+    install -Dm644 exprtk.hpp "$out/include/exprtk.hpp"
+    runHook postInstall
+```
