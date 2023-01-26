@@ -1,51 +1,36 @@
-From: "figsoda" <figsoda@pm.me>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] rustc: 1.67.0 -> 1.67.1
-Date: Thu, 26 Jan 2023 11:21:11 +0000
-Message-ID: <212763.patch.5bc96030b03c@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] libsecret: fix non-deterministic fail of test-collection
+Date: Thu, 26 Jan 2023 11:21:12 +0000
+Message-ID: <212763.patch.54a677092974@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/5bc96030b03cf1199899b07a04c2076dcd1d75ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/54a6770929746d4e836cd8ce3cd081bde45bd9da
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rust-lang/rust/compare/1.67.0...1.67.1
+Problem usually happens when all CPUs are busy.
 
-Changelog: https://blog.rust-lang.org/2023/02/09/Rust-1.67.1.html
+Upstream issue: https://gitlab.gnome.org/GNOME/libsecret/-/issues/80
+
+Logs: https://gist.github.com/superherointj/08d68a9674f695e73bbabcf8c9a1e535
 ---
- pkgs/development/compilers/rust/1_67.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/libsecret/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/1_67.nix b/pkgs/development/compilers/rust/1_67.nix
-index a0a43f31386d..2d22432798a4 100644
---- a/pkgs/development/compilers/rust/1_67.nix
-+++ b/pkgs/development/compilers/rust/1_67.nix
-@@ -21,8 +21,8 @@
- } @ args:
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index 364503b5b10c..4a2ad99af4d9 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
  
- import ./default.nix {
--  rustcVersion = "1.67.0";
--  rustcSha256 = "sha256-0CnxT85Foux6mmBdKgpAquRznLL9rinun3pukCWn/eQ=";
-+  rustcVersion = "1.67.1";
-+  rustcSha256 = "sha256-Rkg9Pl3oWjvUb456OuGDdJY5EGfb5xOiXTzwUbPZ/24=";
+     dbus-run-session \
+       --config-file=${dbus}/share/dbus-1/session.conf \
+-      meson test --print-errorlogs
++      meson test --print-errorlogs --timeout-multiplier 0
  
-   llvmSharedForBuild = pkgsBuildBuild.llvmPackages_15.libllvm.override { enableSharedLibraries = true; };
-   llvmSharedForHost = pkgsBuildHost.llvmPackages_15.libllvm.override { enableSharedLibraries = true; };
-@@ -59,14 +59,6 @@ import ./default.nix {
-   selectRustPackage = pkgs: pkgs.rust_1_67;
- 
-   rustcPatches = [
--    # fix thin archive reading
--    # https://github.com/rust-lang/rust/pull/107360
--    (fetchpatch {
--      name = "revert-back-to-llvmarchivebuilder-on-all-platforms.patch";
--      url = "https://github.com/rust-lang/rust/commit/de363d54c40a378717881240e719f5f7223ba376.patch";
--      hash = "sha256-3Xb803LZUZ1dldxGJ65Iw6gg1V1K827OB/0b32GqilU=";
--    })
--
-     # Fixes ICE.
-     # https://github.com/rust-lang/rust/pull/107688
-     (fetchpatch {
+     runHook postCheck
+   '';
