@@ -1,17 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: future dxvk `setup_dxvk.sh` script removal
-Date: Wed, 25 Jan 2023 21:48:20 +0000
-Message-ID: <202865.c1404269833@nixpkgs.nixlore.dev>
-In-Reply-To: <202865@nixpkgs.nixlore.dev>
-References: <202865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/sgtpuzzles: init
+Date: Thu, 26 Jan 2023 13:57:23 +0000
+Message-ID: <202995.rc1087887127@nixpkgs.nixlore.dev>
+In-Reply-To: <202995.patch.f86e1e9a7914@nixpkgs.nixlore.dev>
+References: <202995@nixpkgs.nixlore.dev> <202995.patch.f86e1e9a7914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202865#issuecomment-1404269833
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202995#discussion_r1087887127
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One approach I’m considering is splitting dxvk into dxvk_1_10 (for Darwin and hardware no longer supported by 2.0) and dxvk_2_x (or just dxvk_2, not sure). The plain DXVK derivation could continue to provide the script (most likely copied from before upstream removed it) while the versioned ones would be built for the native platform only (Linux and Windows).
+> diff --git a/nixos/tests/sgtpuzzles.nix b/nixos/tests/sgtpuzzles.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    start_all()
+> +    machine.wait_for_x()
+> +
+> +    machine.execute("mines >&2 &")
+> +
+> +    machine.wait_for_window("Mines")
+> +    machine.wait_for_text("Game Type Help")
+> +    machine.wait_for_text("Marked")
 
-Well, I guess if it builds on Darwin, I can set the platform to `unix` then mark it broken on Darwin. I doubt DXVK 2.0 will work on Darwin any time soon. There are a number of extensions DXVK needs that aren’t implemented yet in MoltenVK, and since DXVK is always adding and using new ones, it’s a moving target.
+We can avoid doing OCR two times by using a single wait_for_text call. `r"Game Type Help.*Marked"` should work
