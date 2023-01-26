@@ -1,41 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] strip-nondeterminism: 1.13.0 -> 1.13.1
-Date: Thu, 26 Jan 2023 11:21:07 +0000
-Message-ID: <212763.patch.92e6b205ed8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Merge staging-next into staging
+Date: Thu, 26 Jan 2023 11:21:08 +0000
+Message-ID: <212763.patch.8c32008a0285@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/92e6b205ed8b823e2d832cde5928239c4466e7f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/8c32008a028597514307f5685245ba8141d59048
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build.
----
- .../development/perl-modules/strip-nondeterminism/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-index d33362d4a170..806ad65b737b 100644
---- a/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-+++ b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPerlPackage rec {
-   pname = "strip-nondeterminism";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   outputs = [ "out" "dev" ]; # no "devdoc"
- 
-@@ -20,7 +20,7 @@ buildPerlPackage rec {
-     repo = "strip-nondeterminism";
-     domain = "salsa.debian.org";
-     rev = version;
--    sha256 = "sha256-KZQeoJYBPJzUvz4wlUZbiGODbpCp7/52dsg5OemKDkI=";
-+    sha256 = "czx9UhdgTsQSfDNo1mMOXCM/3/nuNe+cPZeyy2xdnKs=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 8c32008a028597514307f5685245ba8141d59048 is a merge and has no patch of its own.]
