@@ -1,23 +1,15 @@
-From: "dantefromhell" <dantefromhell@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs: GitHub login is broken
-Date: Tue, 24 Jan 2023 22:07:48 +0000
-Message-ID: <207855.c1402755666@nixpkgs.nixlore.dev>
-In-Reply-To: <207855@nixpkgs.nixlore.dev>
-References: <207855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.optint: 0.2.0 -> 0.3.0
+Date: Thu, 26 Jan 2023 02:36:11 +0000
+Message-ID: <207685.c1404495186@nixpkgs.nixlore.dev>
+In-Reply-To: <207685@nixpkgs.nixlore.dev>
+References: <207685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207855#issuecomment-1402755666
-X-GitHub-Login: dantefromhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207685#issuecomment-1404495186
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also see the issue happening with a range of commands executed from the VSCode integrated terminal running `bash`.
-
-Enabling `set -x` shows the issue is repeadetly triggered by
-```
-++++ /nix/store/9s2g6srlxnqzzclj017jf2hjcnay7dcy-vte-0.68.0/libexec/vte-urlencode-cwd
-*** stack smashing detected ***: terminated
-```
-
-The overall output is rather lenghty, the particular line can be found at line 32 of [this gist](https://gist.github.com/dantefromhell/256669eb96772f90946af00712e1167b#file-gistfile1-txt-L32)
+@ofborg build ligo ocamlPackages.carton ocamlPackages.carton-git ocamlPackages.carton-lwt ocamlPackages.checkseum ocamlPackages.decompress ocamlPackages.git ocamlPackages.git-mirage ocamlPackages.git-paf ocamlPackages.git-unix ocamlPackages.imagelib ocamlPackages.index ocamlPackages.irmin ocamlPackages.irmin-chunk ocamlPackages.irmin-containers ocamlPackages.irmin-fs ocamlPackages.irmin-git ocamlPackages.irmin-graphql ocamlPackages.irmin-http ocamlPackages.irmin-mirage ocamlPackages.irmin-mirage-git ocamlPackages.irmin-mirage-graphql ocamlPackages.irmin-pack ocamlPackages.irmin-test ocamlPackages.irmin-tezos ocamlPackages.optint ocamlPackages.plotkicadsch ocamlPackages.ppx_irmin ocamlPackages.ppx_repr ocamlPackages.progress ocamlPackages.repr
