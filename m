@@ -1,48 +1,45 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gsl: split output
-Date: Thu, 26 Jan 2023 14:48:17 +0000
-Message-ID: <212787.patch.092c2b3dead3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.cvxopt: use lib.getX
+Date: Thu, 26 Jan 2023 14:48:18 +0000
+Message-ID: <212787.patch.c0548dd6ab64@nixpkgs.nixlore.dev>
 In-Reply-To: <212787@nixpkgs.nixlore.dev>
 References: <212787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212787/commits/092c2b3dead3f7fcfd6cee084a4061312fbd7f63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212787/commits/c0548dd6ab64da818e56b4749a5ba4be4279d77a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-$ nix build ".#gsl" && nix path-info ".#gsl^*" --json | jq '.[] | .path, .narSize'
-
-"/nix/store/jlbk4k5wgb1p9yy501p4pymazslfnsc0-gsl-2.7.1"
-6103816 # 5.9M
-"/nix/store/vgxhxw9if83ffxj0alv4mpi982ypcsbb-gsl-2.7.1-dev"
-1272264 # 1.3M
 ---
- pkgs/development/libraries/gsl/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/cvxopt/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
-index 0d14630bda3b..590a4508c9b9 100644
---- a/pkgs/development/libraries/gsl/default.nix
-+++ b/pkgs/development/libraries/gsl/default.nix
-@@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
-   pname = "gsl";
-   version = "2.7.1";
+diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
+index 0bb4e8dbcbe6..3031e758ec12 100644
+--- a/pkgs/development/python-modules/cvxopt/default.nix
++++ b/pkgs/development/python-modules/cvxopt/default.nix
+@@ -39,16 +39,16 @@ buildPythonPackage rec {
+     export CVXOPT_SUITESPARSE_INC_DIR=${lib.getDev suitesparse}/include
+   '' + lib.optionalString withGsl ''
+     export CVXOPT_BUILD_GSL=1
+-    export CVXOPT_GSL_LIB_DIR=${gsl}/lib
+-    export CVXOPT_GSL_INC_DIR=${gsl}/include
++    export CVXOPT_GSL_LIB_DIR=${lib.getLib gsl}/lib
++    export CVXOPT_GSL_INC_DIR=${lib.getDev gsl}/include
+   '' + lib.optionalString withGlpk ''
+     export CVXOPT_BUILD_GLPK=1
+-    export CVXOPT_GLPK_LIB_DIR=${glpk}/lib
+-    export CVXOPT_GLPK_INC_DIR=${glpk}/include
++    export CVXOPT_GLPK_LIB_DIR=${lib.getLib glpk}/lib
++    export CVXOPT_GLPK_INC_DIR=${lib.getDev glpk}/include
+   '' + lib.optionalString withFftw ''
+     export CVXOPT_BUILD_FFTW=1
+-    export CVXOPT_FFTW_LIB_DIR=${fftw}/lib
+-    export CVXOPT_FFTW_INC_DIR=${fftw.dev}/include
++    export CVXOPT_FFTW_LIB_DIR=${lib.getLib fftw}/lib
++    export CVXOPT_FFTW_INC_DIR=${lib.getDev fftw}/include
+   '';
  
-+  outputs = [ "out" "dev" ];
-+
-   src = fetchurl {
-     url = "mirror://gnu/gsl/${pname}-${version}.tar.gz";
-     sha256 = "sha256-3LD71DBIgyt1f/mUJpGo3XACbV2g/4VgHlJof23us0s=";
-@@ -13,6 +15,10 @@ stdenv.mkDerivation rec {
-     MACOSX_DEPLOYMENT_TARGET=10.16
-   '' else null;
- 
-+  postInstall = ''
-+    moveToOutput bin/gsl-config "$dev"
-+  '';
-+
-   # do not let -march=skylake to enable FMA (https://lists.gnu.org/archive/html/bug-gsl/2011-11/msg00019.html)
-   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isx86_64 "-mno-fma";
- 
+   nativeCheckInputs = [ unittestCheckHook ];
