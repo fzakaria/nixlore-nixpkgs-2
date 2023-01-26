@@ -1,85 +1,28 @@
-From: "ocfox" <i@ocfox.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] showmethekey: 1.7.3 -> 1.8.0
-Date: Thu, 26 Jan 2023 09:38:03 +0000
-Message-ID: <212742.patch.04c2e4aaa67c@nixpkgs.nixlore.dev>
-In-Reply-To: <212742@nixpkgs.nixlore.dev>
-References: <212742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zha-quirks: 0.0.90 -> 0.0.92
+Date: Thu, 26 Jan 2023 09:39:12 +0000
+Message-ID: <212739.c1404753991@nixpkgs.nixlore.dev>
+In-Reply-To: <212739@nixpkgs.nixlore.dev>
+References: <212739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212742/commits/04c2e4aaa67cfbe53f0a0351521525efe89f9a04
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212739#issuecomment-1404753991
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/showmethekey/default.nix            | 28 ++++---------------
- 1 file changed, 6 insertions(+), 22 deletions(-)
+Result of `nixpkgs-review pr 212739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/showmethekey/default.nix b/pkgs/applications/video/showmethekey/default.nix
-index d50b7ababfa7..b02d6e6e31fc 100644
---- a/pkgs/applications/video/showmethekey/default.nix
-+++ b/pkgs/applications/video/showmethekey/default.nix
-@@ -1,56 +1,40 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
--, glib
- , meson
- , ninja
- , libevdev
- , json-glib
--, cairo
--, pango
- , libinput
- , gtk4
- , wrapGAppsHook4
- , libxkbcommon
- , pkg-config
- }:
--
- stdenv.mkDerivation rec {
-   pname = "showmethekey";
--  version = "1.7.3";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "AlynxZhou";
--    repo = "showmethekey";
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-hq4X4dG25YauMjsNXC6Flco9pEpVj3EM2JiFWbRrPaA=";
-+    hash = "sha256-iWZjOhugGD7GikcIKaJimfLrTDaGQeYgmp17N03Meb8=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "use-gtk4-update-icon-cache.patch";
--      url = "https://github.com/alynxzhou/showmethekey/commit/c73102dc2825d00cbaf323fcfc96736381dc67ae.patch";
--      sha256 = "sha256-6QDY5eQ9A8q3LZeD7v6WI/4vYXc/XXVY/WENA1nvIKo=";
--    })
--  ];
--
-   nativeBuildInputs = [
--    glib
-     meson
-     ninja
--    cairo
--    pango
-     json-glib
-     pkg-config
--    libevdev
--    libinput
--    libxkbcommon
-     wrapGAppsHook4
-   ];
- 
-   buildInputs = [
-     gtk4
-+    libevdev
-+    libinput
-+    libxkbcommon
-   ];
- 
-   meta = with lib; {
+  1 package marked as broken and skipped:
+
+- home-assistant-component-tests.homeassistant_hardware
+
+  6 packages built:
+
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.zha
+- python310Packages.zha-quirks
+- python311Packages.zha-quirks
