@@ -1,10 +1,12 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ddnet: 16.5 -> 16.7.2
-Date: Thu, 26 Jan 2023 09:10:26 +0000
-Message-ID: <212735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ddnet: 16.5 -> 16.7.2
+Date: Thu, 26 Jan 2023 09:10:27 +0000
+Message-ID: <212735.patch.e722b101f472@nixpkgs.nixlore.dev>
+In-Reply-To: <212735@nixpkgs.nixlore.dev>
+References: <212735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212735/commits/e722b101f47288f2a7c48a6a711f69536f5dbaa1
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,99 @@ Content-Transfer-Encoding: 8bit
 Adds a build dependency on Rust.
 
 Also enable the tests and add me as maintainer.
-
-Let's see if it's still broken on darwin. EDIT: if so, I'll try applying [ddnet/ddnet@`97b9349` (#5913)](https://github.com/ddnet/ddnet/pull/5913/commits/97b9349e9b3ecd7263ed3abd6f58fe52c9f9b05d)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212735
-base-commit: 16302ba83ca61c7cb50411420013674f011270a4
+ pkgs/games/ddnet/default.nix | 39 ++++++++++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+index 4a1cbf08c534..3a70213bf889 100644
+--- a/pkgs/games/ddnet/default.nix
++++ b/pkgs/games/ddnet/default.nix
+@@ -4,6 +4,7 @@
+ , cmake
+ , ninja
+ , pkg-config
++, rustPlatform
+ , curl
+ , freetype
+ , libGLU
+@@ -22,6 +23,7 @@
+ , vulkan-loader
+ , glslang
+ , spirv-tools
++, gtest
+ , Carbon
+ , Cocoa
+ , OpenGL
+@@ -30,16 +32,33 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "16.5";
++  version = "16.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ddnet";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-fHe72ew+qoSyOqXU9Hs9EyecrYDjEqTm+Ii9Zja9up4=";
++    hash = "sha256-dK46ubcq/sYSXLeZwAeomj9+jpSNpgHsTmXKdrllLTc=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ninja pkg-config ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    name = "${pname}-${version}";
++    inherit src;
++    hash = "sha256-jLR/XriiKXmpHGBHtPa1vpE5ms3Dw1wrNt/4KARyM74=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    rustPlatform.rust.rustc
++    rustPlatform.rust.cargo
++    rustPlatform.cargoSetupHook
++  ];
++
++  nativeCheckInputs = [
++    gtest
++  ];
+ 
+   buildInputs = [
+     curl
+@@ -62,15 +81,18 @@ stdenv.mkDerivation rec {
+     spirv-tools
+   ] ++ lib.optionals stdenv.isDarwin [ Carbon Cocoa OpenGL Security ];
+ 
+-  cmakeFlags = [
+-    "-DAUTOUPDATE=OFF"
+-  ];
+-
+   postPatch = ''
+     substituteInPlace src/engine/shared/storage.cpp \
+       --replace /usr/ $out/
+   '';
+ 
++  cmakeFlags = [
++    "-DAUTOUPDATE=OFF"
++  ];
++
++  doCheck = true;
++  checkTarget = "run_tests";
++
+   meta = with lib; {
+     description = "A Teeworlds modification with a unique cooperative gameplay.";
+     longDescription = ''
+@@ -82,9 +104,10 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://ddnet.org";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ sirseruju lom ];
++    maintainers = with maintainers; [ sirseruju lom ncfavier ];
+     mainProgram = "DDNet";
+     # error: use of undeclared identifier 'pthread_attr_set_qos_class_np'
++    # https://github.com/ddnet/ddnet/pull/5913
+     broken = stdenv.isDarwin;
+   };
+ }
