@@ -1,121 +1,93 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] ipu6-camera-hal: init at 2023-01-09
-Date: Thu, 26 Jan 2023 16:01:21 +0000
-Message-ID: <212799.patch.4269391e56b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] gst_all_1.icamerasrc: init at 202212109
+Date: Thu, 26 Jan 2023 16:01:22 +0000
+Message-ID: <212799.patch.c4c9f600e7a0@nixpkgs.nixlore.dev>
 In-Reply-To: <212799@nixpkgs.nixlore.dev>
 References: <212799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/4269391e56b015472b8f238c1ae52442e168348f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/c4c9f600e7a09bb0044fc10ea3ae62a3c65b76b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also exposes ipu6ep-camera-hal, an overriden version for the Alder Lake
-platform.
 ---
- .../libraries/ipu6-camera-hal/default.nix     | 72 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ++
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/libraries/ipu6-camera-hal/default.nix
+ .../libraries/gstreamer/default.nix           |  2 +
+ .../gstreamer/icamerasrc/default.nix          | 55 +++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/libraries/gstreamer/icamerasrc/default.nix
 
-diff --git a/pkgs/development/libraries/ipu6-camera-hal/default.nix b/pkgs/development/libraries/ipu6-camera-hal/default.nix
+diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+index 9b67dd49c82b..69ee36149776 100644
+--- a/pkgs/development/libraries/gstreamer/default.nix
++++ b/pkgs/development/libraries/gstreamer/default.nix
+@@ -25,5 +25,7 @@
+ 
+   gst-vaapi = callPackage ./vaapi { };
+ 
++  icamerasrc = callPackage ./icamerasrc { };
++
+   # note: gst-python is in ./python/default.nix - called under pythonPackages
+ }
+diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
 new file mode 100644
-index 000000000000..d8ac28f4ce6b
+index 000000000000..d67f646b2b62
 --- /dev/null
-+++ b/pkgs/development/libraries/ipu6-camera-hal/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+
-+# build
-+, cmake
++, autoreconfHook
 +, pkg-config
-+
-+# runtime
-+, expat
-+, ipu6-camera-bin
-+, libtool
 +, gst_all_1
++, ipu6-camera-hal
++, libdrm
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "ipu6-camera-hal";
-+  version = "unstable-2023-01-09";
++stdenv.mkDerivation rec {
++  pname = "icamerasrc";
++  version = "20221209";
 +
 +  src = fetchFromGitHub {
 +    owner = "intel";
-+    repo = "ipu6-camera-hal";
-+    rev = "37292891c73367d22ba1fc96ea9b6e4546903037";
-+    hash = "sha256-dJvTZt85rt5/v2JXOsfbSY933qffyXW74L0nWdIlqug=";
++    repo = "icamerasrc";
++    rev = "refs/tags/rpl_plat_${version}_pv";
++    hash = "sha256-qlV363l4tUjUAa1LiZQq55byKpz1tLESKAXEmgiYHVo=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
++    autoreconfHook
 +    pkg-config
 +  ];
 +
-+  cmakeFlags = [
-+    "-DIPU_VER=${ipu6-camera-bin.ipuVersion}"
-+    # missing libiacss
-+    "-DUSE_PG_LITE_PIPE=ON"
-+    # missing libipu4
-+    "-DENABLE_VIRTUAL_IPU_PIPE=OFF"
++  preConfigure = ''
++    # https://github.com/intel/ipu6-camera-hal/issues/1
++    export CHROME_SLIM_CAMHAL=ON
++    # https://github.com/intel/icamerasrc/issues/22
++    export STRIP_VIRTUAL_CHANNEL_CAMHAL=ON
++  '';
++
++  buildInputs = [
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++    ipu6-camera-hal
++    libdrm
 +  ];
 +
 +  NIX_CFLAGS_COMPILE = [
-+    "-I${lib.getDev ipu6-camera-bin}/include/ia_imaging"
-+    "-I${lib.getDev ipu6-camera-bin}/include/ia_camera"
++    # gstcameradeinterlace.cpp:55:10: fatal error: gst/video/video.h: No such file or directory
++    "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0"
 +  ];
 +
 +  enableParallelBuilding = true;
 +
-+  buildInputs = [
-+    expat
-+    ipu6-camera-bin
-+    libtool
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+  ];
-+
-+  preFixup = ''
-+    ls -lah $out/lib/pkgconfig/
-+    sed -Ei \
-+      -e "s,^prefix=.*,prefix=$out," \
-+      -e "s,^exec_prefix=.*,exec_prefix=''${prefix}," \
-+      -e "s,^libdir=.*,libdir=''${prefix}/lib," \
-+      -e "s,^includedir=.*,includedir=''${prefix}/include/libcamhal," \
-+      $out/lib/pkgconfig/libcamhal.pc
-+  '';
-+
 +  meta = with lib; {
-+    description = "HAL for processing of images in userspace";
-+    homepage = "https://github.com/intel/ipu6-camera-hal";
-+    license = licenses.asl20;
++    description = "GStreamer Plugin for MIPI camera support through the IPU6/IPU6EP/IPU6SE on Intel Tigerlake/Alderlake/Jasperlake platforms";
++    homepage = "https://github.com/intel/icamerasrc/tree/icamerasrc_slim_api";
++    license = licenses.lgpl21Plus;
 +    maintainers = with maintainers; [ hexa ];
 +    platforms = [ "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c184b74ddea..ed19a4cba4ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25867,10 +25867,16 @@ with pkgs;
- 
-   ipu6-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {};
- 
-+  ipu6-camera-hal = callPackage ../development/libraries/ipu6-camera-hal {};
-+
-   ipu6ep-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {
-     ipuVersion = "ipu6ep";
-   };
- 
-+  ipu6ep-camera-hal = callPackage ../development/libraries/ipu6-camera-hal {
-+    ipu6-camera-bin = ipu6ep-camera-bin;
-+  };
-+
-   iputils = hiPrio (callPackage ../os-specific/linux/iputils { });
-   # hiPrio for collisions with inetutils (ping)
- 
