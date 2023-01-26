@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-kernels: 6.1.6 -> 6.1.8
-Date: Thu, 26 Jan 2023 14:18:46 +0000
-Message-ID: <212741.merged.1674742726@nixpkgs.nixlore.dev>
-In-Reply-To: <212741@nixpkgs.nixlore.dev>
-References: <212741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: Fix build
+Date: Thu, 26 Jan 2023 14:26:52 +0000
+Message-ID: <212780.c1405081035@nixpkgs.nixlore.dev>
+In-Reply-To: <212780@nixpkgs.nixlore.dev>
+References: <212780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212741
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212780#issuecomment-1405081035
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28b7f1c26c083ab46032feef4d5db0da99cdd97a.
+@ofborg build pgadmin
