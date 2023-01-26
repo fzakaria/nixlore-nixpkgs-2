@@ -1,19 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Font rendering issue on Brave/Chromium on nixos unstable
-Date: Thu, 26 Jan 2023 17:01:49 +0000
-Message-ID: <207984.c1405314887@nixpkgs.nixlore.dev>
-In-Reply-To: <207984@nixpkgs.nixlore.dev>
-References: <207984@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_efficient-compression-tool:_0.9.1_=E2=86=92_0.9?= =?utf-8?q?.3?=
+Date: Thu, 26 Jan 2023 20:30:55 +0000
+Message-ID: <207833.closed.1674765055@nixpkgs.nixlore.dev>
+In-Reply-To: <207833@nixpkgs.nixlore.dev>
+References: <207833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1405314887
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207833
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks more like a DPI scaling issue than a font issue. Stuff besides fonts is looking rough in those screenshots. Looks like you're running 200% scaling.
-
-What's your display setup? One monitor or more?
-Are you running wayland or X11?
-What does firefox say its Window Protocol is in `about:support`?
+Closed without merging.
