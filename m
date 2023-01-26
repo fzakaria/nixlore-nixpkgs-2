@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 17.0.4 -> 17.1.0
-Date: Thu, 26 Jan 2023 03:07:28 +0000
-Message-ID: <212665.merged.1674702448@nixpkgs.nixlore.dev>
-In-Reply-To: <212665@nixpkgs.nixlore.dev>
-References: <212665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2023-01-26
+Date: Thu, 26 Jan 2023 03:16:48 +0000
+Message-ID: <212700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212665
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212700
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c7c02fc159298dcb9c1e2a759ed80fa1fe196a3.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/4011931668
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212700
+base-commit: 7b9a3310ac73d1e5fc7fd9829d34e92799d23bc0
