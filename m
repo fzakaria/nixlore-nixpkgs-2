@@ -1,15 +1,17 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] timescaledb: 2.9.1 -> 2.9.2
-Date: Thu, 26 Jan 2023 08:37:39 +0000
-Message-ID: <212467.merged.1674722259@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2023 08:38:35 +0000
+Message-ID: <212467.c1404694439@nixpkgs.nixlore.dev>
 In-Reply-To: <212467@nixpkgs.nixlore.dev>
 References: <212467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212467
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212467#issuecomment-1404694439
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d84e969372088c1434aadfec7364ee17b2cf12.
+> Oh, nothing more. I was just waiting for CI to pass and then closed the tab before I checked it again. :P
+
+Thank you!
