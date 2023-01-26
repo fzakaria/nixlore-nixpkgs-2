@@ -1,18 +1,15 @@
-From: "aquada" <aquada@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Room Arranger
-Date: Thu, 26 Jan 2023 07:50:49 +0000
-Message-ID: <209735.c1404654886@nixpkgs.nixlore.dev>
-In-Reply-To: <209735@nixpkgs.nixlore.dev>
-References: <209735@nixpkgs.nixlore.dev>
+Subject: Re: steamtinkerlaunch: doesn't do anything
+Date: Thu, 26 Jan 2023 09:03:26 +0000
+Message-ID: <210018.c1404716092@nixpkgs.nixlore.dev>
+In-Reply-To: <210018@nixpkgs.nixlore.dev>
+References: <210018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209735#issuecomment-1404654886
-X-GitHub-Login: aquada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210018#issuecomment-1404716092
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sgrue 
- Here is a temp link until the real one is working for you [https://use04.thegood.cloud/s/T8Yn4ETeMKcMGpP](https://use04.thegood.cloud/s/T8Yn4ETeMKcMGpP)
-
-password is Roomarranger@1
+@jakehamilton those things are in our wrapper which was what I symlinked.
