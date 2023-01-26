@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.limnoria: 2022.11.10 -> 2023.1.12
-Date: Mon, 23 Jan 2023 06:12:11 +0000
-Message-ID: <202056.merged.1674454331@nixpkgs.nixlore.dev>
-In-Reply-To: <202056@nixpkgs.nixlore.dev>
-References: <202056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] swww: init at 0.7.2
+Date: Thu, 26 Jan 2023 20:14:06 +0000
+Message-ID: <202280.c1405594894@nixpkgs.nixlore.dev>
+In-Reply-To: <202280@nixpkgs.nixlore.dev>
+References: <202280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202056
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280#issuecomment-1405594894
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ad1873637378ecf45a11a7ee62ed33344a3da70.
+Please merge this
