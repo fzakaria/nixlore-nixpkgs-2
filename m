@@ -1,112 +1,119 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ipu6-camera-bin: init at 2022-11-12
-Date: Thu, 26 Jan 2023 16:01:20 +0000
-Message-ID: <212799.patch.134e4a6473a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ipu6-camera-hal: init at 2023-01-09
+Date: Thu, 26 Jan 2023 16:01:21 +0000
+Message-ID: <212799.patch.4269391e56b0@nixpkgs.nixlore.dev>
 In-Reply-To: <212799@nixpkgs.nixlore.dev>
 References: <212799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/134e4a6473a032513c2bea03035342aacaf3f53d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/4269391e56b015472b8f238c1ae52442e168348f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exposes both the ipu6 and ipu6ep firmware variants as top-level
-packages.
+Also exposes ipu6ep-camera-hal, an overriden version for the Alder Lake
+platform.
 ---
- .../firmware/ipu6-camera-bins/default.nix     | 69 +++++++++++++++++++
+ .../libraries/ipu6-camera-hal/default.nix     | 72 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  6 ++
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/libraries/ipu6-camera-hal/default.nix
 
-diff --git a/pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix b/pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix
+diff --git a/pkgs/development/libraries/ipu6-camera-hal/default.nix b/pkgs/development/libraries/ipu6-camera-hal/default.nix
 new file mode 100644
-index 000000000000..b8c9d9d0d436
+index 000000000000..d8ac28f4ce6b
 --- /dev/null
-+++ b/pkgs/os-specific/linux/firmware/ipu6-camera-bins/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/libraries/ipu6-camera-hal/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +
-+# Pick one of
-+# - ipu6 (Tiger Lake)
-+# - ipu6ep (Alder Lake)
-+, ipuVersion ? "ipu6"
++# build
++, cmake
++, pkg-config
++
++# runtime
++, expat
++, ipu6-camera-bin
++, libtool
++, gst_all_1
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "${ipuVersion}-camera-bin";
-+  version = "unstable-2022-11-12";
++  pname = "ipu6-camera-hal";
++  version = "unstable-2023-01-09";
 +
 +  src = fetchFromGitHub {
 +    owner = "intel";
-+    repo = "ipu6-camera-bins";
-+    rev = "4694ba7ee51652d29ef41e7fde846b83a2a1c53b";
-+    hash = "sha256-XPT3dbV6Kl1/TEeiQESF4Q4s95hjtiv4VLlqlahQXqE=";
++    repo = "ipu6-camera-hal";
++    rev = "37292891c73367d22ba1fc96ea9b6e4546903037";
++    hash = "sha256-dJvTZt85rt5/v2JXOsfbSY933qffyXW74L0nWdIlqug=";
 +  };
 +
-+  sourceRoot = "source/${ipuVersion}";
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
++  cmakeFlags = [
++    "-DIPU_VER=${ipu6-camera-bin.ipuVersion}"
++    # missing libiacss
++    "-DUSE_PG_LITE_PIPE=ON"
++    # missing libipu4
++    "-DENABLE_VIRTUAL_IPU_PIPE=OFF"
++  ];
 +
-+    mkdir -p $out
-+    cp --no-preserve=mode --recursive \
-+      lib \
-+      include \
-+      $out/
++  NIX_CFLAGS_COMPILE = [
++    "-I${lib.getDev ipu6-camera-bin}/include/ia_imaging"
++    "-I${lib.getDev ipu6-camera-bin}/include/ia_camera"
++  ];
 +
-+    install -D ../LICENSE $out/share/doc
++  enableParallelBuilding = true;
 +
-+    runHook postInstall
++  buildInputs = [
++    expat
++    ipu6-camera-bin
++    libtool
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++  ];
++
++  preFixup = ''
++    ls -lah $out/lib/pkgconfig/
++    sed -Ei \
++      -e "s,^prefix=.*,prefix=$out," \
++      -e "s,^exec_prefix=.*,exec_prefix=''${prefix}," \
++      -e "s,^libdir=.*,libdir=''${prefix}/lib," \
++      -e "s,^includedir=.*,includedir=''${prefix}/include/libcamhal," \
++      $out/lib/pkgconfig/libcamhal.pc
 +  '';
 +
-+  postFixup = ''
-+    for pcfile in $out/lib/pkgconfig/*.pc; do
-+      substituteInPlace $pcfile \
-+        --replace 'exec_prefix=/usr' 'exec_prefix=''${prefix}' \
-+        --replace 'prefix=/usr' "prefix=$out" \
-+        --replace 'libdir=/usr/lib' 'libdir=''${prefix}/lib' \
-+        --replace 'includedir=/usr/include' 'includedir=''${prefix}/include'
-+    done
-+  '';
-+
-+  passthru = {
-+    inherit ipuVersion;
-+  };
-+
-+  meta = let
-+    generation = {
-+      ipu6 = "Tiger Lake";
-+      ipu6ep = "Alder Lake";
-+    }.${ipuVersion};
-+  in with lib; {
-+    description = "${generation} IPU firmware and proprietary image processing libraries";
-+    homepage = "https://github.com/intel/ipu6-camera-bins";
-+    license = licenses.issl;
-+    sourceProvenance = with sourceTypes; [
-+      binaryFirmware
-+    ];
-+    maintainers = with maintainers; [
-+      hexa
-+    ];
++  meta = with lib; {
++    description = "HAL for processing of images in userspace";
++    homepage = "https://github.com/intel/ipu6-camera-hal";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
 +    platforms = [ "x86_64-linux" ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87f6a6d595df..3c184b74ddea 100644
+index 3c184b74ddea..ed19a4cba4ef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25865,6 +25865,12 @@ with pkgs;
+@@ -25867,10 +25867,16 @@ with pkgs;
  
-   iproute2 = callPackage ../os-specific/linux/iproute { };
+   ipu6-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {};
  
-+  ipu6-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {};
++  ipu6-camera-hal = callPackage ../development/libraries/ipu6-camera-hal {};
 +
-+  ipu6ep-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {
-+    ipuVersion = "ipu6ep";
+   ipu6ep-camera-bin = callPackage ../os-specific/linux/firmware/ipu6-camera-bins {
+     ipuVersion = "ipu6ep";
+   };
+ 
++  ipu6ep-camera-hal = callPackage ../development/libraries/ipu6-camera-hal {
++    ipu6-camera-bin = ipu6ep-camera-bin;
 +  };
 +
    iputils = hiPrio (callPackage ../os-specific/linux/iputils { });
