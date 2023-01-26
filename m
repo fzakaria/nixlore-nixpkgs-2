@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-sim: init at 0.1.2
-Date: Thu, 26 Jan 2023 12:30:24 +0000
-Message-ID: <212680.rc1087800210@nixpkgs.nixlore.dev>
-In-Reply-To: <212680.patch.1a5d05dcc026@nixpkgs.nixlore.dev>
-References: <212680@nixpkgs.nixlore.dev> <212680.patch.1a5d05dcc026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttfb: init at 1.6.0
+Date: Thu, 26 Jan 2023 12:30:56 +0000
+Message-ID: <212636.r1270975093@nixpkgs.nixlore.dev>
+In-Reply-To: <212636@nixpkgs.nixlore.dev>
+References: <212636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212680#discussion_r1087800210
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212636#pullrequestreview-1270975093
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-sim/default.nix b/pkgs/applications/version-management/git-sim/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, python3
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "git-sim";
-> +  version = "0.1.2";
+Changes requested.
 
-Add format.
+Could you separate the 2 changes into 2 commits ?
+``maintainers: add phip1611``
+``ttfb: init at 1.6.0``
+Thanks :)
