@@ -1,30 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nss_esr: 3.79.3 -> 3.79.4
-Date: Thu, 26 Jan 2023 11:21:25 +0000
-Message-ID: <212763.patch.bc8cfa181b63@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge pull request #215678 from erikarvstedt/fix-flit-scm-src-2
+Date: Thu, 26 Jan 2023 11:21:26 +0000
+Message-ID: <212763.patch.016028bcaf73@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/bc8cfa181b63e2712c9e5d016e7b52007454c32f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/016028bcaf73b375ebf53025c8b2c01987e2a719
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_79_4.rst
----
- pkgs/development/libraries/nss/esr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index c3f04cf6b15b..d9103f75399a 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "3.79.3";
--  hash = "sha256-8fhrlMe832xWYTYVMnZE7MV20W8sMX+5hHDcAcWYSA4=";
-+  version = "3.79.4";
-+  hash = "sha256-Skcdv6Wzo7fsB4U8b8CijNBmn2mEEp4k9VQeLOFdcdU=";
- }
+[nixlore: commit 016028bcaf73b375ebf53025c8b2c01987e2a719 is a merge and has no patch of its own.]
