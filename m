@@ -1,43 +1,57 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3.pkgs.pygobject: remove obsolete gobject-introspection build input
-Date: Thu, 26 Jan 2023 11:19:50 +0000
-Message-ID: <212763.patch.309e4dc8b99f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] libbsd: 0.11.6 -> 0.11.7
+Date: Thu, 26 Jan 2023 11:19:51 +0000
+Message-ID: <212763.patch.8e09232439b7@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/309e4dc8b99f9648c125ffde1430578674602c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/8e09232439b7936706b753309a1e6592a83a024a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since b2f9cd34e75 ("gobject-introspection: use wrapper.nix for the
-native package too so we can propagate the dev output"),
-gobject-introspection doesn't need to be included in buildInputs when
-it's in nativeBuildInputs, as it's propagated from the setup hook.
-
-Removing the build input fixes evaluation in buildPackages when
-cross-compiling to platforms that gobject-introspection is unsupported
-on, like ghcjs.
-
-Tested building natively on x86_64-linux, in
-pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
+While at it added trivial updater.
 ---
- pkgs/development/python-modules/pygobject/3.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/libbsd/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 20c45462d9ed..893fd1e64564 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -42,8 +42,7 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/libraries/libbsd/default.nix b/pkgs/development/libraries/libbsd/default.nix
+index b8f6aac0b388..0c8040010e72 100644
+--- a/pkgs/development/libraries/libbsd/default.nix
++++ b/pkgs/development/libraries/libbsd/default.nix
+@@ -1,12 +1,18 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, libmd }:
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, libmd
++, gitUpdater
++}:
  
-   buildInputs = [
--    # # .so files link to these
--    gobject-introspection
-+    # # .so files link to this
-     glib
-   ] ++ lib.optionals stdenv.isDarwin [
-     ncurses
+ stdenv.mkDerivation rec {
+   pname = "libbsd";
+-  version = "0.11.6";
++  version = "0.11.7";
+ 
+   src = fetchurl {
+     url = "https://libbsd.freedesktop.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-GbOPMXLq9pPm4caHFGNhkMfkiFHkUiTXILO1vASZtd8=";
++    hash = "sha256-m6oYYFnrvyXAYwjp+ZH9ox9xg8DySTGCbYOqar2KAmE=";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
+@@ -18,6 +24,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./darwin.patch ];
+ 
++  passthru.updateScript = gitUpdater {
++    # No nicer place to find latest release.
++    url = "https://gitlab.freedesktop.org/libbsd/libbsd.git";
++  };
++
+   meta = with lib; {
+     description = "Common functions found on BSD systems";
+     homepage = "https://libbsd.freedesktop.org/";
