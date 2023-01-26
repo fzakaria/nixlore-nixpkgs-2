@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubiomes-viewer: 3.0.0 -> 3.0.1
-Date: Thu, 26 Jan 2023 00:59:10 +0000
-Message-ID: <212649.merged.1674694750@nixpkgs.nixlore.dev>
-In-Reply-To: <212649@nixpkgs.nixlore.dev>
-References: <212649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: fix auto-patchelf dependencies
+Date: Thu, 26 Jan 2023 01:05:24 +0000
+Message-ID: <212576.r1270346459@nixpkgs.nixlore.dev>
+In-Reply-To: <212576@nixpkgs.nixlore.dev>
+References: <212576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212649
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212576#pullrequestreview-1270346459
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7abeca8781cdb06b2b01bc1fc12d2c52e2a9853.
+Approved.
+
+diff LGTM, builds and runs, did not test further.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
