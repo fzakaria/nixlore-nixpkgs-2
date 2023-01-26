@@ -1,56 +1,122 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python310Packages.dnspython: add changelog to meta
-Date: Thu, 26 Jan 2023 11:21:17 +0000
-Message-ID: <212763.patch.1b48e26a61b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python310Packages.dnspython: 2.2.1 -> 2.3.0
+Date: Thu, 26 Jan 2023 11:21:18 +0000
+Message-ID: <212763.patch.240a2d51eff1@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/1b48e26a61b0df7e3e8d16d75d46909eaca4c49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/240a2d51eff17b9ea5b3ce342697ff47bdd6c84c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/rthalley/dnspython/blob/v2.3.0/doc/whatsnew.rst
 ---
- pkgs/development/python-modules/dnspython/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/dnspython/default.nix      | 59 +++++++++++++++----
+ 1 file changed, 48 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index fa77bc0d0cde..a480ab8556b7 100644
+index a480ab8556b7..30a220fd6da8 100644
 --- a/pkgs/development/python-modules/dnspython/default.nix
 +++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -10,13 +10,15 @@
+@@ -1,11 +1,21 @@
+ { lib
+ , stdenv
++, aioquic
+ , buildPythonPackage
++, cacert
++, cryptography
++, curio
+ , fetchPypi
++, h2
++, httpx
++, idna
++, pytestCheckHook
+ , pythonOlder
++, requests
++, requests-toolbelt
+ , setuptools-scm
+-, pytestCheckHook
+-, cacert
++, sniffio
++, trio
+ }:
  
  buildPythonPackage rec {
-   pname = "dnspython";
--  version = "2.2.1";
-+  version = "2.3.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.6";
+@@ -13,17 +23,49 @@ buildPythonPackage rec {
+   version = "2.3.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "tar.gz";
--    sha256 = "0gk00m8zxjghxnzafhars51k5ahd6wfhf123nrc1j5gzlsj6jx8g";
-+    hash = "sha256-Ik4ysD60a+cOEu9tZOC+Ejpk5iGrTAgi/21FDVKlQLk=";
+-    extension = "tar.gz";
+     hash = "sha256-Ik4ysD60a+cOEu9tZOC+Ejpk5iGrTAgi/21FDVKlQLk=";
    };
  
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  passthru.optional-dependencies = {
++    DOH = [
++      httpx
++      h2
++      requests
++      requests-toolbelt
++    ];
++    IDNA = [
++      idna
++    ];
++    DNSSEC = [
++      cryptography
++    ];
++    trio = [
++      trio
++    ];
++    curio = [
++      curio
++      sniffio
++    ];
++    DOQ = [
++      aioquic
++    ];
++  };
++
    nativeCheckInputs = [
-@@ -44,11 +46,14 @@ buildPythonPackage rec {
-     setuptools-scm
+     pytestCheckHook
+-  ] ++ lib.optionals stdenv.isDarwin [
++  ];
++
++  checkInputs = [
++  ] ++ passthru.optional-dependencies.DNSSEC
++  ++ lib.optionals stdenv.isDarwin [
+     cacert
    ];
  
--  pythonImportsCheck = [ "dns" ];
-+  pythonImportsCheck = [
-+    "dns"
-+  ];
+@@ -32,9 +74,8 @@ buildPythonPackage rec {
+     "test_misc_good_WKS_text"
+     # fails if IPv6 isn't available
+     "test_resolver_override"
+-
+-  # Tests that run inconsistently on darwin systems
+   ] ++ lib.optionals stdenv.isDarwin [
++    # Tests that run inconsistently on darwin systems
+     # 9 tests fail with: BlockingIOError: [Errno 35] Resource temporarily unavailable
+     "testQueryUDP"
+     # 6 tests fail with: dns.resolver.LifetimeTimeout: The resolution lifetime expired after ...
+@@ -42,10 +83,6 @@ buildPythonPackage rec {
+     "testResolveTCP"
+   ];
  
-   meta = with lib; {
-     description = "A DNS toolkit for Python";
-     homepage = "https://www.dnspython.org";
-+    changelog = "https://github.com/rthalley/dnspython/blob/v${version}/doc/whatsnew.rst";
-     license = with licenses; [ isc ];
-     maintainers = with maintainers; [ gador ];
-   };
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+-
+   pythonImportsCheck = [
+     "dns"
+   ];
