@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Thu, 26 Jan 2023 11:09:19 +0000
-Message-ID: <209870.closed.1674731359@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2023 11:09:27 +0000
+Message-ID: <209870.reopened.1674731367@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
