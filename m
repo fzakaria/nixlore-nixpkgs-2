@@ -1,17 +1,21 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atomicparsley: 20210715.151551.e7ad03a -> 20221229.172126.d813aa6
-Date: Thu, 26 Jan 2023 18:49:09 +0000
-Message-ID: <208385.r1271599709@nixpkgs.nixlore.dev>
-In-Reply-To: <208385@nixpkgs.nixlore.dev>
-References: <208385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craftos-pc: 2.6.6 -> 2.7.3
+Date: Thu, 26 Jan 2023 20:44:35 +0000
+Message-ID: <208549.c1405627290@nixpkgs.nixlore.dev>
+In-Reply-To: <208549@nixpkgs.nixlore.dev>
+References: <208549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208385#pullrequestreview-1271599709
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208549#issuecomment-1405627290
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also putting this out there: I'm going to try making CraftOS-PC plugins installable via Nix. We can do that by putting the files into `/usr/share/craftos/plugins`.
 
-Reviewed-by: pjones <pjones@users.noreply.github.com>
+Since there's only about 10-15 plugins in existence (including the ones in the [official repository](https://github.com/MCJack123/craftos2-plugins)), I think we should manage the `nix` files manually.
+
+How exactly do I get started with this?
+
+Edit: As far as versioning, I think we should just use the last updated date *a la* `vimPlugins` unless the (non-official) plugins have their own versioning scheme.
