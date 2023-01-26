@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml_4_00_1, ocaml_4_03: mark as insecure
-Date: Fri, 20 Jan 2023 22:36:49 +0000
-Message-ID: <120772.c1399034353@nixpkgs.nixlore.dev>
-In-Reply-To: <120772@nixpkgs.nixlore.dev>
-References: <120772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana: init at 1.5.19
+Date: Thu, 26 Jan 2023 00:25:26 +0000
+Message-ID: <121009.c1404397586@nixpkgs.nixlore.dev>
+In-Reply-To: <121009@nixpkgs.nixlore.dev>
+References: <121009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120772#issuecomment-1399034353
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121009#issuecomment-1404397586
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OCaml <= 4.04 should be OK to be marked as insecure now.
+superseded by later PRs.
