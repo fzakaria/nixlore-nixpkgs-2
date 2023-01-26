@@ -1,17 +1,17 @@
-From: "jdbaldry" <jdbaldry@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Thu, 26 Jan 2023 08:55:37 +0000
-Message-ID: <201562.c1404708711@nixpkgs.nixlore.dev>
-In-Reply-To: <201562@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywick: mark broken due to missing dependencies
+Date: Thu, 26 Jan 2023 16:23:15 +0000
+Message-ID: <201694.c1405262336@nixpkgs.nixlore.dev>
+In-Reply-To: <201694@nixpkgs.nixlore.dev>
+References: <201694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#issuecomment-1404708711
-X-GitHub-Login: jdbaldry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201694#issuecomment-1405262336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think some sloppy use of terminology on my part has sent this conversation in the wrong direction. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Instead of talking about system libraries, I think I should have been talking about system packages for dependencies during compilation. At the moment I use the submoduled vendored "library" code that the project itself uses but I understand it would be preferable for us to use Nixpkgs packages instead. Unfortunately, I can't see an obvious way to swap out the submoduled source code for things in Nixpkgs?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1755
