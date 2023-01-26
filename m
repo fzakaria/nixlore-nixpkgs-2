@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: use absolute path for `dlopen()` gtk libraries
-Date: Wed, 25 Jan 2023 22:56:29 +0000
-Message-ID: <132183.closed.1674687389@nixpkgs.nixlore.dev>
-In-Reply-To: <132183@nixpkgs.nixlore.dev>
-References: <132183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autosuspend: init at 3.1.3
+Date: Thu, 26 Jan 2023 00:35:15 +0000
+Message-ID: <132407.c1404407905@nixpkgs.nixlore.dev>
+In-Reply-To: <132407@nixpkgs.nixlore.dev>
+References: <132407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132183
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/132407#issuecomment-1404407905
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+modules is in https://github.com/NixOS/nixpkgs/pull/210666
