@@ -1,15 +1,15 @@
-From: "dlip" <dlip@users.noreply.github.com>
+From: "VanCoding" <VanCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo: init at 1.7.0
-Date: Tue, 24 Jan 2023 07:01:10 +0000
-Message-ID: <200788.c1401471312@nixpkgs.nixlore.dev>
-In-Reply-To: <200788@nixpkgs.nixlore.dev>
-References: <200788@nixpkgs.nixlore.dev>
+Subject: Re: AppImages can't get past `tauri-utils`' check
+Date: Thu, 26 Jan 2023 09:16:50 +0000
+Message-ID: <200955.c1404730511@nixpkgs.nixlore.dev>
+In-Reply-To: <200955@nixpkgs.nixlore.dev>
+References: <200955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788#issuecomment-1401471312
-X-GitHub-Login: dlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200955#issuecomment-1404730511
+X-GitHub-Login: VanCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to get 1.7.0 working with rustc v1.66! So were back to the latest version again.
+@SuperSamus I'm getting the same when trying to package Aptakube
