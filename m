@@ -1,82 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] linuxPackages.ivsc-driver: init at 2023-01-06
-Date: Thu, 26 Jan 2023 16:01:23 +0000
-Message-ID: <212799.patch.9b4f6d4d9278@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ivsc-firmware: init at 2022-11-02
+Date: Thu, 26 Jan 2023 16:01:24 +0000
+Message-ID: <212799.patch.6b3385723874@nixpkgs.nixlore.dev>
 In-Reply-To: <212799@nixpkgs.nixlore.dev>
 References: <212799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/9b4f6d4d9278632b1e6c28e83ed9764bd0387c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/6b3385723874fc580a854701292a9a0c7ede4482
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../os-specific/linux/ivsc-driver/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/linux-kernels.nix              |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ivsc-driver/default.nix
+ .../linux/firmware/ivsc-firmware/default.nix  | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/firmware/ivsc-firmware/default.nix
 
-diff --git a/pkgs/os-specific/linux/ivsc-driver/default.nix b/pkgs/os-specific/linux/ivsc-driver/default.nix
+diff --git a/pkgs/os-specific/linux/firmware/ivsc-firmware/default.nix b/pkgs/os-specific/linux/firmware/ivsc-firmware/default.nix
 new file mode 100644
-index 000000000000..fbcf61955350
+index 000000000000..fb2f940ddce6
 --- /dev/null
-+++ b/pkgs/os-specific/linux/ivsc-driver/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/os-specific/linux/firmware/ivsc-firmware/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, kernel
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "ivsc-drivers";
-+  version = "unstable-2023-01-06";
++stdenv.mkDerivation {
++  pname = "ivsc-firmware";
++  version = "unstable-2022-11-02";
 +
 +  src = fetchFromGitHub {
 +    owner = "intel";
-+    repo = "ivsc-driver";
-+    rev = "94ecb88b3ac238d9145ac16230d6e0779bb4fd32";
-+    hash = "sha256-Q7iyKw4WFSX42E4AtoW/zYRKpknWZSU66V5VPAx6AjA=";
++    repo = "ivsc-firmware";
++    rev = "29c5eff4cdaf83e90ef2dcd2035a9cdff6343430";
++    hash = "sha256-GuD1oTnDEs0HslJjXx26DkVQIe0eS+js4UoaTDa77ME=";
 +  };
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
++  dontBuild = true;
 +
-+  makeFlags = kernel.makeFlags ++ [
-+    "KERNELRELEASE=${kernel.modDirVersion}"
-+    "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  enableParallelBuilding = true;
++    mkdir -p $out/lib/firmware/vsc
++    cp --no-preserve=mode --recursive ./firmware/* $out/lib/firmware/vsc/
++    install -D ./LICENSE $out/share/doc
 +
-+  preInstall = ''
-+    sed -i -e "s,INSTALL_MOD_DIR=,INSTALL_MOD_PATH=$out INSTALL_MOD_DIR=," Makefile
++    runHook postInstall
 +  '';
 +
-+  installTargets = [
-+    "modules_install"
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/intel/ivsc-drivers";
-+    description = "Intel Vision Sensing Controller kernel driver";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ hexa ];
++  meta = with lib; {
++    description = "Firmware binaries for the Intel Vision Sensing Controller";
++    homepage = "https://github.com/intel/ivsc-firmware";
++    license = licenses.issl;
++    sourceProvenance = with sourceTypes; [
++      binaryFirmware
++    ];
++    maintainers = with maintainers; [
++      hexa
++    ];
 +    platforms = [ "x86_64-linux" ];
-+    broken = kernel.kernelOlder "5.15";
 +  };
 +}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index d3d352cc7835..239caa1756fe 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -332,6 +332,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed19a4cba4ef..d64a9d7604cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25877,6 +25877,8 @@ with pkgs;
+     ipu6-camera-bin = ipu6ep-camera-bin;
+   };
  
-     ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
- 
-+    ivsc-driver = callPackage ../os-specific/linux/ivsc-driver {};
++  ivsc-firmware = callPackage ../os-specific/linux/firmware/ivsc-firmware { };
 +
-     ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
+   iputils = hiPrio (callPackage ../os-specific/linux/iputils { });
+   # hiPrio for collisions with inetutils (ping)
  
-     it87 = callPackage ../os-specific/linux/it87 {};
