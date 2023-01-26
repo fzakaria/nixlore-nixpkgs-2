@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixVersions.nix_{2_3,2_10,2_11,2_12}: add monitorfdhup patch
-Date: Thu, 26 Jan 2023 21:29:34 +0000
-Message-ID: <211157.c1405679023@nixpkgs.nixlore.dev>
+Date: Thu, 26 Jan 2023 21:53:30 +0000
+Message-ID: <211157.merged.1674770010@nixpkgs.nixlore.dev>
 In-Reply-To: <211157@nixpkgs.nixlore.dev>
 References: <211157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211157#issuecomment-1405679023
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211157
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No.
+Merged into master as 88878eab124f4cc82cfc7fca73cf44a110e469fd.
