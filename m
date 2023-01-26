@@ -1,30 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: 16.5 -> 16.7.2
-Date: Thu, 26 Jan 2023 13:16:40 +0000
-Message-ID: <212735.c1404994430@nixpkgs.nixlore.dev>
-In-Reply-To: <212735@nixpkgs.nixlore.dev>
-References: <212735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiohttp: add missing build inputs: setuptools, wheel
+Date: Thu, 26 Jan 2023 13:32:48 +0000
+Message-ID: <212602.r1271060376@nixpkgs.nixlore.dev>
+In-Reply-To: <212602@nixpkgs.nixlore.dev>
+References: <212602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212735#issuecomment-1404994430
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212602#pullrequestreview-1271060376
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to do the following:
-```diff
---- a/src/base/system.cpp
-+++ b/src/base/system.cpp
-@@ -38,6 +38,9 @@
- #include <netdb.h>
- #include <netinet/in.h>
- #include <pthread.h>
-+#if defined(CONF_PLATFORM_MACOS)
-+#include <pthread/qos.h>
-+#endif
- #include <sys/ioctl.h>
- #include <sys/socket.h>
- 
-```
-But I don't think that should be necessary? Maybe there's something funny going on with our `<pthread.h>`.
+Changes requested.
+
+commit message should start with e.g. `python310Packages.`. Please target staging.
