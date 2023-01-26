@@ -1,29 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.notify-py: 0.3.39 -> 0.3.41
-Date: Thu, 26 Jan 2023 07:38:38 +0000
-Message-ID: <212701.c1404646945@nixpkgs.nixlore.dev>
-In-Reply-To: <212701@nixpkgs.nixlore.dev>
-References: <212701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] organicmaps: 2022.11.24-3 -> 2023.01.25-3
+Date: Thu, 26 Jan 2023 07:55:33 +0000
+Message-ID: <212729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212701#issuecomment-1404646945
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212729
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212701` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #212626.
 
-  2 packages failed to build:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python311Packages.notify-py
-- python311Packages.toggl-cli
-
-  4 packages built:
-
-- deltachat-cursed
-- mpdevil
-- python310Packages.notify-py
-- python310Packages.toggl-cli
-
-`loguru` is already broken.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212729
+base-commit: def9e420d27c951026d57dc96ce0218c3131f412
