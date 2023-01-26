@@ -1,19 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emberdart" <emberdart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parquet-tools: 0.2.9 -> 0.2.12
-Date: Thu, 26 Jan 2023 14:57:58 +0000
-Message-ID: <212773.c1405135320@nixpkgs.nixlore.dev>
-In-Reply-To: <212773@nixpkgs.nixlore.dev>
-References: <212773@nixpkgs.nixlore.dev>
+Subject: rpcemu
+Date: Thu, 26 Jan 2023 14:58:20 +0000
+Message-ID: <212790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212773#issuecomment-1405135320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212790
+X-GitHub-Login: emberdart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+RiscPC Emulator
 
-  1 package built:
+**Metadata**
 
-- parquet-tools
+* homepage URL: https://www.marutan.net/rpcemu/index.php
+* source URL: https://www.marutan.net/rpcemu/cgi/download.php?sFName=0.9.4/rpcemu-0.9.4.tar.gz
+* license: gpl2
+* platforms: linux, darwin
+
+This also includes ROM images which could also be downloaded, as ROOL maintains these on an open source licence. Not sure the best idea for these... /var/lib?
+
+Thanks very much for all your hard work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212790
