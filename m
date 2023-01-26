@@ -1,46 +1,63 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] hwdata: 0.366 -> 0.367
-Date: Thu, 26 Jan 2023 11:21:00 +0000
-Message-ID: <212763.patch.d5f88d5d1cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python310Packages.cryptography: 39.0.0 -> 39.0.1
+Date: Thu, 26 Jan 2023 11:21:01 +0000
+Message-ID: <212763.patch.1f6d0b6016de@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/d5f88d5d1cc6c5fdcb892b2fe58b436facd6c78a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/1f6d0b6016debe137e7648532c50d74fd3b4a33c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hwdata/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+fixes CVE-2023-23931
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index d7a13faf4a0b..d9ae091f8f0f 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
+Changelog: https://cryptography.io/en/latest/changelog/#v39-0-1
+---
+ pkgs/development/python-modules/cryptography/default.nix | 6 +++---
+ pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 4c671a169955..813cefe59b86 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -28,20 +28,20 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "39.0.0"; # Also update the hash in vectors.nix
++  version = "39.0.1"; # Also update the hash in vectors.nix
+   format = "setuptools";
+   disabled = pythonOlder "3.6";
  
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.366";
-+  version = "0.367";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    sha256 = "sha256-Qn5fx4EiE4bGmPaMcB3ne0wS5ZRRgZC+cYEH5HCRQ7g=";
-+    sha256 = "sha256-cFusLjRH7E3TCEREQH4Y9fZLjB6b5IJV/NThdS7c19A=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+WTH3PeALRM+jb0VZZFPoBlPnWg9gkEZiYiezXAeit8=";
++    hash = "sha256-0fYZjubZFIQF5JiHgDkH/olioj5sb4PqfZjxwN43VpU=";
    };
  
-   postPatch = ''
-@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/vcrhonek/hwdata";
-     description = "Hardware Database, including Monitors, pci.ids, usb.ids, and video cards";
-     license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ pedrohlc ];
-     platforms = lib.platforms.all;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "${pname}-${version}/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256-clorC0NtGukpE3DnZ84MSdGhJN+qC89DZPITZFuL01Q=";
++    hash = "sha256-0x+KIqJznDEyIUqVuYfIESKmHBWfzirPeX2R/cWlngc=";
    };
- }
+ 
+   cargoRoot = "src/rust";
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index bc50444e1fac..b054f89aa3a6 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "cryptography_vectors";
+     inherit version;
+-    hash = "sha256-UuWWcKCCC1u/qF9yS4rr1hOFeH64tmB/ZNUzlpEksqA=";
++    hash = "sha256-DLrrUL2388nXqTsmoEYu9ul8doynjZAoVP4EXDC2gMY=";
+   };
+ 
+   # No tests included
