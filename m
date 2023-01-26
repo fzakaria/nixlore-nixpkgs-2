@@ -1,45 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] rust-bindgen: 0.63.0 -> 0.64.0
-Date: Thu, 26 Jan 2023 11:21:21 +0000
-Message-ID: <212763.patch.d607d078e290@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.flit-scm: Fix src hash
+Date: Thu, 26 Jan 2023 11:21:22 +0000
+Message-ID: <212763.patch.400212a90295@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/d607d078e2909bba90f6eafb0795d8df1f5d06f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/400212a90295e9de7a349adc9a4b43c3320cf984
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog[1] and my testing suggests generated bindings aren't going
-to change much or at all.
-
-[1]: https://github.com/rust-lang/rust-bindgen/blob/ae6817256ac557981906e93a1f866349db85053e/CHANGELOG.md
+The fetcher params were changed in the previous commit (de08f0ba6dec),
+but the hash wasn't updated.
 ---
- pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/flit-scm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index f9e8038b6b32..7a99c448ba7d 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -7,15 +7,15 @@ let
-   rustfmt-nightly = rustfmt.override { asNightly = true; };
- in rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.63.0";
-+  version = "0.64.0";
- 
-   src = fetchCrate {
-     pname = "bindgen-cli";
-     inherit version;
--    sha256 = "sha256-qynsHbcljbJyi4wq9AxEE7KIclnDqNTMFAW366JhBSo=";
-+    sha256 = "JfR4NDrU86npU+zJ80YKhCn2+hNirzL+0mzLyDHJQjU=";
+diff --git a/pkgs/development/python-modules/flit-scm/default.nix b/pkgs/development/python-modules/flit-scm/default.nix
+index 2a209f2b7cd8..6b7c57100017 100644
+--- a/pkgs/development/python-modules/flit-scm/default.nix
++++ b/pkgs/development/python-modules/flit-scm/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "WillDaSilva";
+     repo = "flit_scm";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-K5sH+oHgX/ftvhkY+vIg6wUokAP96YxrTWds3tnEtyg=";
++    hash = "sha256-2nx9kWq/2TzauOW+c67g9a3JZ2dhBM4QzKyK/sqWOPo=";
    };
  
--  cargoSha256 = "sha256-nOPJo6vWMAcG9VG03uceYyLiJfomFERViDCZ0vFnenY=";
-+  cargoSha256 = "e1Dqv3lA8WeVF/bxBedntk2nCWk9pUs6LkgP3svNI0w=";
- 
-   buildInputs = [ clang.cc.lib ];
- 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
