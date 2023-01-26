@@ -1,15 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages using NIXOS_OZONE_WL need wayland dep.
-Date: Wed, 25 Jan 2023 22:26:23 +0000
-Message-ID: <206744.c1404308899@nixpkgs.nixlore.dev>
-In-Reply-To: <206744@nixpkgs.nixlore.dev>
-References: <206744@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
+Date: Thu, 26 Jan 2023 11:14:11 +0000
+Message-ID: <206907.c1404861590@nixpkgs.nixlore.dev>
+In-Reply-To: <206907@nixpkgs.nixlore.dev>
+References: <206907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/206744#issuecomment-1404308899
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907#issuecomment-1404861590
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The basic issue was solved with #206808 / #206978, is there something left, to close this issue? :)
+@ofborg build patchelf
