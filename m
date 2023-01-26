@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.47.171 -> 1.47.186
-Date: Thu, 26 Jan 2023 05:23:07 +0000
-Message-ID: <212708.merged.1674710587@nixpkgs.nixlore.dev>
-In-Reply-To: <212708@nixpkgs.nixlore.dev>
-References: <212708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xprop: 1.2.5 -> 1.2.6
+Date: Thu, 26 Jan 2023 05:26:07 +0000
+Message-ID: <212672.c1404578676@nixpkgs.nixlore.dev>
+In-Reply-To: <212672@nixpkgs.nixlore.dev>
+References: <212672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212672#issuecomment-1404578676
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b46a5ac9f285fc2edbe1878f0cb38fea0521a1a.
+@ofborg build surf bottles-unwrapped keepass gnomeExtensions.no-title-bar vscode-extensions.ms-vsliveshare.vsliveshare surf-display tdrop safeeyes alttab gamescope jumpapp python310Packages.dragonfly python311Packages.dragonfly xorg.xprop i3-resurrect bottles steamtinkerlaunch screenfetch gnomeExtensions.unite-shell stumpish xquartz gnomeExtensions.unite undistract-me ffcast
