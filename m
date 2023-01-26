@@ -1,45 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.cvxopt: use lib.getX
-Date: Thu, 26 Jan 2023 14:48:18 +0000
-Message-ID: <212787.patch.c0548dd6ab64@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] octopus: use lib.getX
+Date: Thu, 26 Jan 2023 14:48:19 +0000
+Message-ID: <212787.patch.37dede4296ed@nixpkgs.nixlore.dev>
 In-Reply-To: <212787@nixpkgs.nixlore.dev>
 References: <212787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212787/commits/c0548dd6ab64da818e56b4749a5ba4be4279d77a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212787/commits/37dede4296eded2800bc324c1110e8848ad78f9d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cvxopt/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/science/chemistry/octopus/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
-index 0bb4e8dbcbe6..3031e758ec12 100644
---- a/pkgs/development/python-modules/cvxopt/default.nix
-+++ b/pkgs/development/python-modules/cvxopt/default.nix
-@@ -39,16 +39,16 @@ buildPythonPackage rec {
-     export CVXOPT_SUITESPARSE_INC_DIR=${lib.getDev suitesparse}/include
-   '' + lib.optionalString withGsl ''
-     export CVXOPT_BUILD_GSL=1
--    export CVXOPT_GSL_LIB_DIR=${gsl}/lib
--    export CVXOPT_GSL_INC_DIR=${gsl}/include
-+    export CVXOPT_GSL_LIB_DIR=${lib.getLib gsl}/lib
-+    export CVXOPT_GSL_INC_DIR=${lib.getDev gsl}/include
-   '' + lib.optionalString withGlpk ''
-     export CVXOPT_BUILD_GLPK=1
--    export CVXOPT_GLPK_LIB_DIR=${glpk}/lib
--    export CVXOPT_GLPK_INC_DIR=${glpk}/include
-+    export CVXOPT_GLPK_LIB_DIR=${lib.getLib glpk}/lib
-+    export CVXOPT_GLPK_INC_DIR=${lib.getDev glpk}/include
-   '' + lib.optionalString withFftw ''
-     export CVXOPT_BUILD_FFTW=1
--    export CVXOPT_FFTW_LIB_DIR=${fftw}/lib
--    export CVXOPT_FFTW_INC_DIR=${fftw.dev}/include
-+    export CVXOPT_FFTW_LIB_DIR=${lib.getLib fftw}/lib
-+    export CVXOPT_FFTW_INC_DIR=${lib.getDev fftw}/include
-   '';
+diff --git a/pkgs/applications/science/chemistry/octopus/default.nix b/pkgs/applications/science/chemistry/octopus/default.nix
+index d0058c8650d8..cc145baef037 100644
+--- a/pkgs/applications/science/chemistry/octopus/default.nix
++++ b/pkgs/applications/science/chemistry/octopus/default.nix
+@@ -41,12 +41,12 @@ stdenv.mkDerivation rec {
+   ];
  
-   nativeCheckInputs = [ unittestCheckHook ];
+   configureFlags = with lib; [
+-    "--with-yaml-prefix=${libyaml}"
++    "--with-yaml-prefix=${lib.getDev libyaml}"
+     "--with-blas=-lblas"
+     "--with-lapack=-llapack"
+-    "--with-fftw-prefix=${fftw.dev}"
+-    "--with-gsl-prefix=${gsl}"
+-    "--with-libxc-prefix=${libxc}"
++    "--with-fftw-prefix=${lib.getDev fftw}"
++    "--with-gsl-prefix=${lib.getDev gsl}"
++    "--with-libxc-prefix=${lib.getDev libxc}"
+     "--enable-openmp"
+   ] ++ optional enableFma "--enable-fma3"
+     ++ optional enableFma4 "--enable-fma4"
