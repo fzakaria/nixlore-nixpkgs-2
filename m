@@ -1,93 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] gst_all_1.icamerasrc: init at 202212109
-Date: Thu, 26 Jan 2023 16:01:22 +0000
-Message-ID: <212799.patch.c4c9f600e7a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] linuxPackages.ivsc-driver: init at 2023-01-06
+Date: Thu, 26 Jan 2023 16:01:23 +0000
+Message-ID: <212799.patch.9b4f6d4d9278@nixpkgs.nixlore.dev>
 In-Reply-To: <212799@nixpkgs.nixlore.dev>
 References: <212799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/c4c9f600e7a09bb0044fc10ea3ae62a3c65b76b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212799/commits/9b4f6d4d9278632b1e6c28e83ed9764bd0387c43
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gstreamer/default.nix           |  2 +
- .../gstreamer/icamerasrc/default.nix          | 55 +++++++++++++++++++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/libraries/gstreamer/icamerasrc/default.nix
+ .../os-specific/linux/ivsc-driver/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ivsc-driver/default.nix
 
-diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-index 9b67dd49c82b..69ee36149776 100644
---- a/pkgs/development/libraries/gstreamer/default.nix
-+++ b/pkgs/development/libraries/gstreamer/default.nix
-@@ -25,5 +25,7 @@
- 
-   gst-vaapi = callPackage ./vaapi { };
- 
-+  icamerasrc = callPackage ./icamerasrc { };
-+
-   # note: gst-python is in ./python/default.nix - called under pythonPackages
- }
-diff --git a/pkgs/development/libraries/gstreamer/icamerasrc/default.nix b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
+diff --git a/pkgs/os-specific/linux/ivsc-driver/default.nix b/pkgs/os-specific/linux/ivsc-driver/default.nix
 new file mode 100644
-index 000000000000..d67f646b2b62
+index 000000000000..fbcf61955350
 --- /dev/null
-+++ b/pkgs/development/libraries/gstreamer/icamerasrc/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/os-specific/linux/ivsc-driver/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, autoreconfHook
-+, pkg-config
-+, gst_all_1
-+, ipu6-camera-hal
-+, libdrm
++, kernel
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "icamerasrc";
-+  version = "20221209";
++  pname = "ivsc-drivers";
++  version = "unstable-2023-01-06";
 +
 +  src = fetchFromGitHub {
 +    owner = "intel";
-+    repo = "icamerasrc";
-+    rev = "refs/tags/rpl_plat_${version}_pv";
-+    hash = "sha256-qlV363l4tUjUAa1LiZQq55byKpz1tLESKAXEmgiYHVo=";
++    repo = "ivsc-driver";
++    rev = "94ecb88b3ac238d9145ac16230d6e0779bb4fd32";
++    hash = "sha256-Q7iyKw4WFSX42E4AtoW/zYRKpknWZSU66V5VPAx6AjA=";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
++  nativeBuildInputs = kernel.moduleBuildDependencies;
 +
-+  preConfigure = ''
-+    # https://github.com/intel/ipu6-camera-hal/issues/1
-+    export CHROME_SLIM_CAMHAL=ON
-+    # https://github.com/intel/icamerasrc/issues/22
-+    export STRIP_VIRTUAL_CHANNEL_CAMHAL=ON
-+  '';
-+
-+  buildInputs = [
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    ipu6-camera-hal
-+    libdrm
-+  ];
-+
-+  NIX_CFLAGS_COMPILE = [
-+    # gstcameradeinterlace.cpp:55:10: fatal error: gst/video/video.h: No such file or directory
-+    "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0"
++  makeFlags = kernel.makeFlags ++ [
++    "KERNELRELEASE=${kernel.modDirVersion}"
++    "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
 +  ];
 +
 +  enableParallelBuilding = true;
 +
-+  meta = with lib; {
-+    description = "GStreamer Plugin for MIPI camera support through the IPU6/IPU6EP/IPU6SE on Intel Tigerlake/Alderlake/Jasperlake platforms";
-+    homepage = "https://github.com/intel/icamerasrc/tree/icamerasrc_slim_api";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ hexa ];
++  preInstall = ''
++    sed -i -e "s,INSTALL_MOD_DIR=,INSTALL_MOD_PATH=$out INSTALL_MOD_DIR=," Makefile
++  '';
++
++  installTargets = [
++    "modules_install"
++  ];
++
++  meta = {
++    homepage = "https://github.com/intel/ivsc-drivers";
++    description = "Intel Vision Sensing Controller kernel driver";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ hexa ];
 +    platforms = [ "x86_64-linux" ];
++    broken = kernel.kernelOlder "5.15";
 +  };
 +}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index d3d352cc7835..239caa1756fe 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -332,6 +332,8 @@ in {
+ 
+     ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
+ 
++    ivsc-driver = callPackage ../os-specific/linux/ivsc-driver {};
++
+     ixgbevf = callPackage ../os-specific/linux/ixgbevf {};
+ 
+     it87 = callPackage ../os-specific/linux/it87 {};
