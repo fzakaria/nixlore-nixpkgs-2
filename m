@@ -1,62 +1,39 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libptytty: fix musl and static
-Date: Thu, 26 Jan 2023 11:20:54 +0000
-Message-ID: <212763.patch.476d2bc651b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] portaudio: build with jack support
+Date: Thu, 26 Jan 2023 11:20:55 +0000
+Message-ID: <212763.patch.a83c427483fd@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/476d2bc651b7b565fd6cfe872159c300acbb2d03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/a83c427483fd701c49daac19dde9b2965ad60acd
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Fixes Cross Compilation, Musl Dynamic and Static.
-* Marks broken Musl Static.
 ---
- .../libraries/libptytty/default.nix            | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/development/libraries/portaudio/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libptytty/default.nix b/pkgs/development/libraries/libptytty/default.nix
-index 63f50de287c6..3ed0cf6a39d0 100644
---- a/pkgs/development/libraries/libptytty/default.nix
-+++ b/pkgs/development/libraries/libptytty/default.nix
-@@ -4,6 +4,12 @@
- , cmake
- }:
+diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+index 22ff1e450c19..d0e9935032ed 100644
+--- a/pkgs/development/libraries/portaudio/default.nix
++++ b/pkgs/development/libraries/portaudio/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchurl
+ , alsa-lib
++, libjack2
+ , pkg-config
+ , which
+ , AudioUnit
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
  
-+let
-+  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  isStatic = stdenv.hostPlatform.isStatic;
-+  isMusl = stdenv.hostPlatform.isMusl;
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "libptytty";
-   version = "2.0";
-@@ -15,12 +21,24 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+   nativeBuildInputs = [ pkg-config which ];
+-  buildInputs = lib.optional (!stdenv.isDarwin) alsa-lib;
++  buildInputs = [ libjack2 ] ++ lib.optionals (!stdenv.isDarwin) [ alsa-lib ];
  
-   nativeBuildInputs = [ cmake ];
+   configureFlags = [ "--disable-mac-universal" "--enable-cxx" ];
  
-+  cmakeFlags = lib.optional isStatic "-DBUILD_SHARED_LIBS=OFF"
-+    ++ lib.optional (isCross || isStatic) "-DTTY_GID_SUPPORT=OFF"
-+    # Musl lacks UTMP/WTMP built-in support
-+    ++ lib.optionals isMusl [
-+      "-DUTMP_SUPPORT=OFF"
-+      "-DWTMP_SUPPORT=OFF"
-+      "-DLASTLOG_SUPPORT=OFF"
-+    ];
-+
-   meta = with lib; {
-     description = "OS independent and secure pty/tty and utmp/wtmp/lastlog";
-     homepage = "http://dist.schmorp.de/libptytty";
-     maintainers = with maintainers; [ rnhmjoj ];
-     platforms = platforms.unix;
-     license = licenses.gpl2;
-+    # pkgsMusl.pkgsStatic errors as:
-+    #   ln: failed to create symbolic link './include': File exists
-+    broken = isStatic && isMusl;
-   };
- 
- }
