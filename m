@@ -1,49 +1,21 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luajit: fix cross build for 32 bit architectures
-Date: Thu, 26 Jan 2023 10:59:54 +0000
-Message-ID: <212760.patch.af2839518ef4@nixpkgs.nixlore.dev>
-In-Reply-To: <212760@nixpkgs.nixlore.dev>
-References: <212760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libkrunfw: 3.8.1 -> 3.9.0, libkrun: 1.4.8 -> 1.5.0
+Date: Thu, 26 Jan 2023 11:00:36 +0000
+Message-ID: <212723.c1404845228@nixpkgs.nixlore.dev>
+In-Reply-To: <212723@nixpkgs.nixlore.dev>
+References: <212723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212760/commits/af2839518ef448b37fd258d0158a8546f63c7246
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212723#issuecomment-1404845228
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 32bit compiler has to be used when building on 64bit system.
----
- pkgs/development/interpreters/luajit/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 212723` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-index 411220870e1a..8596e379e710 100644
---- a/pkgs/development/interpreters/luajit/default.nix
-+++ b/pkgs/development/interpreters/luajit/default.nix
-@@ -52,6 +52,15 @@ let
-     ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
-     ++ optional deterministicStringIds "-DLUAJIT_SECURITY_STRID=0"
-   ;
-+
-+  # LuaJIT requires build for 32bit architectures to be build on x86 not x86_64
-+  # TODO support also other build architectures. The ideal way would be to use
-+  # stdenv_32bit but that doesn't work due to host platform mismatch:
-+  # https://github.com/NixOS/nixpkgs/issues/212494
-+  buildStdenv = if buildPackages.stdenv.isx86_64 && stdenv.is32bit
-+    then buildPackages.pkgsi686Linux.buildPackages.stdenv
-+    else buildPackages.stdenv;
-+
- in
- stdenv.mkDerivation rec {
-   pname = "luajit";
-@@ -88,8 +97,7 @@ stdenv.mkDerivation rec {
-     "PREFIX=$(out)"
-     "DEFAULT_CC=cc"
-     "CROSS=${stdenv.cc.targetPrefix}"
--    # TODO: when pointer size differs, we would need e.g. -m32
--    "HOST_CC=${buildPackages.stdenv.cc}/bin/cc"
-+    "HOST_CC=${buildStdenv.cc}/bin/cc"
-   ] ++ lib.optional enableJITDebugModule "INSTALL_LJLIBD=$(INSTALL_LMOD)";
-   enableParallelBuilding = true;
-   NIX_CFLAGS_COMPILE = XCFLAGS;
+  3 packages built:
+
+- krunvm
+- libkrun
+- libkrunfw
