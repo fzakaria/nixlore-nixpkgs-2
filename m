@@ -1,15 +1,17 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.cryptography:_fix_invalid_platf?= =?utf-8?q?orm_for_Rust_on_cross-=E2=80=A6?=
-Date: Thu, 26 Jan 2023 15:41:01 +0000
-Message-ID: <208401.closed.1674747661@nixpkgs.nixlore.dev>
-In-Reply-To: <208401@nixpkgs.nixlore.dev>
-References: <208401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleitk: 2.1.1.2 -> 2.2.1
+Date: Thu, 26 Jan 2023 16:23:17 +0000
+Message-ID: <208068.c1405262399@nixpkgs.nixlore.dev>
+In-Reply-To: <208068@nixpkgs.nixlore.dev>
+References: <208068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208401
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208068#issuecomment-1405262399
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1755
