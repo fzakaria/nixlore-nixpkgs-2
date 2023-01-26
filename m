@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable NixOS installer for powerpc64le
-Date: Tue, 24 Jan 2023 00:20:11 +0000
-Message-ID: <192672.r1266629194@nixpkgs.nixlore.dev>
-In-Reply-To: <192672@nixpkgs.nixlore.dev>
-References: <192672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.edlib: init at 1.3.9
+Date: Thu, 26 Jan 2023 16:19:38 +0000
+Message-ID: <192695.c1405257266@nixpkgs.nixlore.dev>
+In-Reply-To: <192695@nixpkgs.nixlore.dev>
+References: <192695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192672#pullrequestreview-1266629194
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192695#issuecomment-1405257266
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/814
