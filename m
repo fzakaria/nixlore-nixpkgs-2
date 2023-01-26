@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python310Packages.eventlet: 0.33.1 -> 0.33.3
-Date: Thu, 26 Jan 2023 11:21:19 +0000
-Message-ID: <212763.patch.df6cdf026fa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge pull request #215284 from prusnak/portaudio-jack
+Date: Thu, 26 Jan 2023 11:21:20 +0000
+Message-ID: <212763.patch.43885865ac44@nixpkgs.nixlore.dev>
 In-Reply-To: <212763@nixpkgs.nixlore.dev>
 References: <212763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/df6cdf026fa15e5c648357d320cfdc5b7309819d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212763/commits/43885865ac4417788bfe1f05d69eef7e03538e96
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eventlet/eventlet/compare/v0.33.1...v0.33.3
----
- pkgs/development/python-modules/eventlet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index e653bda8caac..0a7c6fa01d22 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.33.1";
-+  version = "0.33.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "eventlet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8tIvvTTCcIG56VaPZMhdzAKnFRsYV3YC9xcf47nh838=";
-+    hash = "sha256-iSSEZgPkK7RrZfU11z7hUk+JbFsCPH/SD16e+/f6TFU=";
-   };
- 
-   propagatedBuildInputs = [
+[nixlore: commit 43885865ac4417788bfe1f05d69eef7e03538e96 is a merge and has no patch of its own.]
