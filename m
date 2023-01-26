@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: init at 0.1.10
-Date: Thu, 26 Jan 2023 12:43:38 +0000
-Message-ID: <208333.c1404953776@nixpkgs.nixlore.dev>
-In-Reply-To: <208333@nixpkgs.nixlore.dev>
-References: <208333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxfer: init at 1.1.7
+Date: Thu, 26 Jan 2023 12:43:39 +0000
+Message-ID: <208338.c1404953807@nixpkgs.nixlore.dev>
+In-Reply-To: <208338@nixpkgs.nixlore.dev>
+References: <208338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208333#issuecomment-1404953776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208338#issuecomment-1404953807
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
