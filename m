@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC: build with hadrian
-Date: Tue, 03 Jan 2023 23:54:34 +0000
-Message-ID: <137127.closed.1672790074@nixpkgs.nixlore.dev>
-In-Reply-To: <137127@nixpkgs.nixlore.dev>
-References: <137127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-misc: init at 0.1.4
+Date: Thu, 26 Jan 2023 00:37:57 +0000
+Message-ID: <137464.c1404410279@nixpkgs.nixlore.dev>
+In-Reply-To: <137464@nixpkgs.nixlore.dev>
+References: <137464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137127
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137464#issuecomment-1404410279
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+already in nixpkgs.
