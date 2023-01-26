@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.aio-georss-gdacs: add changelog to meta
-Date: Thu, 26 Jan 2023 20:16:00 +0000
-Message-ID: <212830.patch.5f9204ade066@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.aio-georss-client: add changelog to meta
+Date: Thu, 26 Jan 2023 20:16:01 +0000
+Message-ID: <212830.patch.a3caaff82b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <212830@nixpkgs.nixlore.dev>
 References: <212830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212830/commits/5f9204ade066c3e93adbd8d5f2d91326adf24600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212830/commits/a3caaff82b6f55d202b2ddd5666bd83c517142b9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aio-georss-gdacs/default.nix | 5 +++--
+ .../development/python-modules/aio-georss-client/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-georss-gdacs/default.nix b/pkgs/development/python-modules/aio-georss-gdacs/default.nix
-index 2abe7899499b..2c744628bf63 100644
---- a/pkgs/development/python-modules/aio-georss-gdacs/default.nix
-+++ b/pkgs/development/python-modules/aio-georss-gdacs/default.nix
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aio-georss-client/default.nix b/pkgs/development/python-modules/aio-georss-client/default.nix
+index 5ceaa8cb4391..2de46e740b5e 100644
+--- a/pkgs/development/python-modules/aio-georss-client/default.nix
++++ b/pkgs/development/python-modules/aio-georss-client/default.nix
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-georss-gdacs";
+     repo = "python-aio-georss-client";
 -    rev = "v${version}";
--    sha256 = "sha256-6z0l0PcFTQgOBj8cBgBMPJIqWG53u7h4WbYkBqU4FNE=";
+-    sha256 = "sha256-g/BlRRBImJihVlAfSMsPIPV0GJns0/pStF8TKSxpDI4=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-6z0l0PcFTQgOBj8cBgBMPJIqWG53u7h4WbYkBqU4FNE=";
++    hash = "sha256-g/BlRRBImJihVlAfSMsPIPV0GJns0/pStF8TKSxpDI4=";
    };
  
    propagatedBuildInputs = [
-@@ -41,6 +41,7 @@ buildPythonPackage rec {
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
    meta = with lib; {
      description = "Python library for accessing GeoRSS feeds";
-     homepage = "https://github.com/exxamalte/python-aio-georss-gdacs";
-+    changelog = "https://github.com/exxamalte/python-aio-georss-gdacs/releases/tag/v${version}";
+     homepage = "https://github.com/exxamalte/python-aio-georss-client";
++    changelog = "https://github.com/exxamalte/python-aio-georss-client/blob/v${version}/CHANGELOG.md";
      license = with licenses; [ asl20 ];
      maintainers = with maintainers; [ fab ];
    };
