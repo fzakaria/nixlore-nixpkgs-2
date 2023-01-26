@@ -1,39 +1,46 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2022.11.24-3 -> 2023.01.25-3
-Date: Thu, 26 Jan 2023 07:55:34 +0000
-Message-ID: <212729.patch.9cefaad4fa79@nixpkgs.nixlore.dev>
-In-Reply-To: <212729@nixpkgs.nixlore.dev>
-References: <212729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ax99100: fix build on newer kernels
+Date: Thu, 26 Jan 2023 08:03:17 +0000
+Message-ID: <212634.c1404663955@nixpkgs.nixlore.dev>
+In-Reply-To: <212634@nixpkgs.nixlore.dev>
+References: <212634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212729/commits/9cefaad4fa795f1c18affe311cc0c21643bbf605
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212634#issuecomment-1404663955
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b628e860c729a419c4ab12ea7193250024f8ea7)
----
- pkgs/applications/misc/organicmaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 212634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index 625f1cb26a9a..bbd8aaaa848b 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -19,13 +19,13 @@
- 
- mkDerivation rec {
-   pname = "organicmaps";
--  version = "2022.11.24-3";
-+  version = "2023.01.25-3";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     rev = "${version}-android";
--    sha256 = "sha256-4RW7/sCtOXxA8n0Jx4ksNGRg7r8ErujmyzbnA1pi6ng=";
-+    sha256 = "sha256-4nlD/GFOoBOCXVWtC7i6SUquEbob5++GyagZOTznygU=";
-     fetchSubmodules = true;
-   };
- 
+  8 packages marked as broken and skipped:
+
+- linuxKernel.packages.hardkernel_4_14.ax99100
+- linuxKernel.packages.linux_4_14.ax99100
+- linuxKernel.packages.linux_4_14_hardened.ax99100
+- linuxKernel.packages.linux_4_19.ax99100
+- linuxKernel.packages.linux_4_19_hardened.ax99100
+- linuxPackages_4_14_hardened.ax99100
+- linuxPackages_4_19_hardened.ax99100
+- linuxPackages_hardkernel_latest.ax99100
+
+  1 package failed to build:
+
+- linuxPackages_testing_bcachefs.ax99100 (linuxKernel.packages.linux_testing_bcachefs.ax99100)
+
+  13 packages built:
+
+- linuxKernel.packages.linux_5_10.ax99100
+- linuxPackages_5_10_hardened.ax99100 (linuxKernel.packages.linux_5_10_hardened.ax99100)
+- linuxPackages.ax99100 (linuxKernel.packages.linux_5_15.ax99100)
+- linuxPackages_hardened.ax99100 (linuxPackages_5_15_hardened.ax99100)
+- linuxKernel.packages.linux_5_4.ax99100
+- linuxPackages_latest.ax99100 (linuxKernel.packages.linux_6_1.ax99100)
+- linuxPackages_6_1_hardened.ax99100 (linuxKernel.packages.linux_6_1_hardened.ax99100)
+- linuxPackages_latest-libre.ax99100 (linuxKernel.packages.linux_latest_libre.ax99100)
+- linuxPackages-libre.ax99100 (linuxKernel.packages.linux_libre.ax99100)
+- linuxPackages_lqx.ax99100 (linuxKernel.packages.linux_lqx.ax99100)
+- linuxPackages_xanmod.ax99100 (linuxKernel.packages.linux_xanmod.ax99100)
+- linuxPackages_xanmod_latest.ax99100 (linuxKernel.packages.linux_xanmod_latest.ax99100 ,linuxPackages_xanmod_stable.ax99100)
+- linuxPackages_zen.ax99100 (linuxKernel.packages.linux_zen.ax99100)
