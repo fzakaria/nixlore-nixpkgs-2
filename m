@@ -1,15 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pythran: remove unused dependencies
-Date: Thu, 26 Jan 2023 20:29:28 +0000
-Message-ID: <212794.c1405612130@nixpkgs.nixlore.dev>
-In-Reply-To: <212794@nixpkgs.nixlore.dev>
-References: <212794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot: 1.56.7152 -> 1.70.8099
+Date: Thu, 26 Jan 2023 20:46:18 +0000
+Message-ID: <212802.r1271754552@nixpkgs.nixlore.dev>
+In-Reply-To: <212802@nixpkgs.nixlore.dev>
+References: <212802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212794#issuecomment-1405612130
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212802#pullrequestreview-1271754552
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please open a new PR so we can avoid mass-notifying everybody
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
