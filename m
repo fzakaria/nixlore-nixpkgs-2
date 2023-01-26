@@ -1,17 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation: add option for explicitly named network interfaces
-Date: Wed, 25 Jan 2023 16:34:06 +0000
-Message-ID: <178290.c1403896494@nixpkgs.nixlore.dev>
-In-Reply-To: <178290@nixpkgs.nixlore.dev>
-References: <178290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: switch to vtk_9
+Date: Thu, 26 Jan 2023 18:25:22 +0000
+Message-ID: <178367.c1405420968@nixpkgs.nixlore.dev>
+In-Reply-To: <178367@nixpkgs.nixlore.dev>
+References: <178367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178290#issuecomment-1403896494
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178367#issuecomment-1405420968
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you @RaitoBezarius !
+> Needs more work. Minimal option is to pin all the broken software to `vtk_8`.
 
-Thank YOU for your incredible patience. :)
+Done in #212455.
