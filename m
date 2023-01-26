@@ -1,43 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.screenlogicpy: 0.6.3 -> 0.6.4
-Date: Thu, 26 Jan 2023 09:17:04 +0000
-Message-ID: <212737.patch.32d538edb357@nixpkgs.nixlore.dev>
-In-Reply-To: <212737@nixpkgs.nixlore.dev>
-References: <212737@nixpkgs.nixlore.dev>
+Subject: Puddletag fails to run
+Date: Thu, 26 Jan 2023 09:17:47 +0000
+Message-ID: <212738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212737/commits/32d538edb357170d7033003d7adce879b618c06d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212738
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dieselrabbit/screenlogicpy/compare/refs/tags/v0.6.3...v0.6.4
+### Describe the bug
+Recently, we fixed `puddletag`: https://github.com/NixOS/nixpkgs/pull/201599. However, on `nixpkgs-unstable`, `puddletag` still fails to run on my machine throughing the dreaded:
 
-Changelog: https://github.com/dieselrabbit/screenlogicpy/releases/tag/v0.6.4
+```
+puddletag Version: 2.2.0
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Aborted (core dumped)
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix run nixpkgs#puddletag
+
+### Additional context
+The application seems to be correctly wrapped:
+
+```
+! /nix/store/pj1hnyxhcsw1krmhnbb9rjvqssbzliw8-bash-5.2-p15/bin/bash -e
+PATH=${PATH:+':'$PATH':'}
+PATH=${PATH/':''/nix/store/41yj61kv18cpx7rh4gbrzankxb0r1xd2-python3.10-PyQt5-5.15.7/bin'':'/':'}
+PATH='/nix/store/41yj61kv18cpx7rh4gbrzankxb0r1xd2-python3.10-PyQt5-5.15.7/bin'$PATH
+PATH=${PATH#':'}
+PATH=${PATH%':'}
+export PATH
+```
+but still, it does not work.
+
+### Notify maintainers
+@peterhoeg and myself.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.89, NixOS, 23.05 (Stoat), 23.05.20230124.e10dc5b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.1`
+ - nixpkgs: `/nix/store/6m80n2j1kc4px881n75sp3yx6gblsc56-source`
+```
+
 ---
- pkgs/development/python-modules/screenlogicpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
-index 329d74af5157..4e0513985a85 100644
---- a/pkgs/development/python-modules/screenlogicpy/default.nix
-+++ b/pkgs/development/python-modules/screenlogicpy/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "screenlogicpy";
--  version = "0.6.3";
-+  version = "0.6.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dieselrabbit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AWQiOTgYYqhsaJqYMwhCBoSWJ1ol6dJc6TArqptNu6Y=";
-+    hash = "sha256-3V63DnMzICLZUyzcyWNa7XI0fd1kOat15cL6GPos04E=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/212738
