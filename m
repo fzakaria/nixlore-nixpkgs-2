@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.optint: 0.2.0 -> 0.3.0
-Date: Thu, 26 Jan 2023 03:09:47 +0000
-Message-ID: <207685.merged.1674702587@nixpkgs.nixlore.dev>
-In-Reply-To: <207685@nixpkgs.nixlore.dev>
-References: <207685@nixpkgs.nixlore.dev>
+Subject: Re: Font rendering issue on Brave/Chromium on nixos unstable
+Date: Thu, 26 Jan 2023 17:01:49 +0000
+Message-ID: <207984.c1405314887@nixpkgs.nixlore.dev>
+In-Reply-To: <207984@nixpkgs.nixlore.dev>
+References: <207984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207685
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207984#issuecomment-1405314887
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b9a3310ac73d1e5fc7fd9829d34e92799d23bc0.
+This looks more like a DPI scaling issue than a font issue. Stuff besides fonts is looking rough in those screenshots. Looks like you're running 200% scaling.
+
+What's your display setup? One monitor or more?
+Are you running wayland or X11?
+What does firefox say its Window Protocol is in `about:support`?
