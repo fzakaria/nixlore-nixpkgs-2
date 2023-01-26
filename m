@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: fix config parameter name
-Date: Thu, 26 Jan 2023 14:27:10 +0000
-Message-ID: <212440.merged.1674743230@nixpkgs.nixlore.dev>
-In-Reply-To: <212440@nixpkgs.nixlore.dev>
-References: <212440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Thu, 26 Jan 2023 14:46:24 +0000
+Message-ID: <212328.rc1087944669@nixpkgs.nixlore.dev>
+In-Reply-To: <212328.rc1087608331@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev> <212328.rc1087608331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212440
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#discussion_r1087944669
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2182db406e9a66791a06143e15cb3e720b9c74c.
+> diff --git a/pkgs/development/libraries/flutter-engine/package.nix b/pkgs/development/libraries/flutter-engine/package.nix
+> @@ -0,0 +1,417 @@
+> [...]
+> +                --target-dir $runtimeMode \
+> +                --target-os ${targetOS} \
+> +                ${optionalString args'.enableFontconfig "--enable-fontconfig"} \
+> +                ${optionalString (targetOS != "wasm") "--${targetOS}-cpu ${targetCPU}"} \
+> +                ''${configureFlags[@]}
+> +            '';
+> +
+> +            buildPhase = ''
+
+Hmm yeah, that's very strange. Gonna look to see if this is a known issue.
