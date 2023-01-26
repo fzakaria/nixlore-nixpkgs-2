@@ -1,44 +1,86 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Setuptools rust hook for cross compilation
-Date: Thu, 26 Jan 2023 15:40:18 +0000
-Message-ID: <212795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] setuptools-rust: fix cross compilation
+Date: Thu, 26 Jan 2023 15:40:19 +0000
+Message-ID: <212795.patch.9d663f7fcd1f@nixpkgs.nixlore.dev>
+In-Reply-To: <212795@nixpkgs.nixlore.dev>
+References: <212795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795/commits/9d663f7fcd1fbae2c1895151d8a98234593a6d39
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Introduces setup hook for setuptools-rust that provides environment variables to really perform cross compilation of Rust code when using setuptools-rust.
+The setuptools-rust requires some environment variables to really
+perform cross build, otherwise it just builds for build platform.
 
-This is a followup of https://github.com/NixOS/nixpkgs/pull/208401 and https://github.com/NixOS/nixpkgs/issues/205807.
+This adds setup hook that introduces these environment variables.
 
-###### Things done
-
-Added setup hook. I also added `rustc` and `cargo` to the propagated dependencies and removed them from packages using `setuptools-rust`. This is for sure optional and thus can be dropped if you disagree with it.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+There are three variables.
+The PYO3_CROSS_LIB_DIR has to point to the target's Python library
+directory. This has to be directory for the target not for the build or
+host. We have to choose the correct target Python. I am unsure how to do
+that simply in nixpkgs and this this implementations just delays this
+and waits for the correct Python when package using this hook is build.
+The CARGO_BUILD_TARGET triggers cross compilation in setuptools-rust.
+This is simply the Rust target specification.
+The CARGO_TARGET_*_LINKER variable should not be essentially required
+but setuptools-rust probably mangles the Rust build environment somewhat
+and that results to the missing linker. By explicitly specifying it
+using the environment variable we force the correct linker.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212795
-base-commit: 717fa7145389201fed7b79c8056e9e364d0e0125
+ .../interpreters/python/hooks/default.nix      | 14 ++++++++++++++
+ .../python/hooks/setuptools-rust-hook.sh       | 18 ++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 001e477b9185..144cc9bb1853 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -160,6 +160,20 @@ in {
+       };
+     } ./setuptools-check-hook.sh) {};
+ 
++    setuptoolsRustBuildHook = callPackage ({ makePythonHook, setuptools-rust, rust }:
++      makePythonHook {
++        name = "setuptools-rust-setup-hook";
++        propagatedBuildInputs = [ setuptools-rust ];
++        substitutions = {
++          pyLibDir = "${python}/lib/${python.libPrefix}";
++          cargoBuildTarget = rust.toRustTargetSpec stdenv.hostPlatform;
++          cargoLinkerVar = lib.toUpper (
++              builtins.replaceStrings ["-"] ["_"] (
++                rust.toRustTarget stdenv.hostPlatform));
++          targetLinker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
++        };
++      } ./setuptools-rust-hook.sh) {};
++
+   unittestCheckHook = callPackage ({ makePythonHook }:
+     makePythonHook {
+       name = "unittest-check-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+new file mode 100644
+index 000000000000..917c19ef9b31
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+@@ -0,0 +1,18 @@
++echo "Sourcing setuptools-rust-hook"
++
++setuptoolsRustSetup() {
++    # This can work only if rustPlatform.cargoSetupHook is also included
++    if ! command -v cargoSetupPostPatchHook >/dev/null; then
++        echo "ERROR: setuptools-rust has to be used alongside with rustPlatform.cargoSetupHook!"
++        exit 1
++    fi
++
++    export PYO3_CROSS_LIB_DIR="@pyLibDir@"
++    export CARGO_BUILD_TARGET=@cargoBuildTarget@
++    # TODO theoretically setting linker should not be required because it is
++    # already set in pkgs/build-support/rust/hooks/default.nix but build fails
++    # on missing linker without this.
++    export CARGO_TARGET_@cargoLinkerVar@_LINKER=@targetLinker@
++}
++
++preConfigureHooks+=(setuptoolsRustSetup)
