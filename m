@@ -1,29 +1,29 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] nixos-render-docs: init, use for some manual rendering to docbook
-Date: Thu, 26 Jan 2023 19:42:46 +0000
-Message-ID: <212684.rc1088269152@nixpkgs.nixlore.dev>
-In-Reply-To: <212684.rc1088267575@nixpkgs.nixlore.dev>
-References: <212684@nixpkgs.nixlore.dev> <212684.rc1088267575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-retry: 0.9.9 -> 0.9.9.1
+Date: Thu, 26 Jan 2023 19:46:08 +0000
+Message-ID: <212750.c1405535736@nixpkgs.nixlore.dev>
+In-Reply-To: <212750@nixpkgs.nixlore.dev>
+References: <212750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684#discussion_r1088269152
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212750#issuecomment-1405535736
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
-> @@ -212,6 +215,51 @@ def dd_close(self, token: Token, tokens: Sequence[Token], i: int, options: Optio
-> [...]
-> +        pos -= 1
-> +    return found % 2 == 1
-> +
-> +_INLINE_ANCHOR_PATTERN = re.compile(r"\{\s*#([\w-]+)\s*\}")
-> +
-> +def _inline_anchor_plugin(md: markdown_it.MarkdownIt) -> None:
-> +    def inline_anchor(state: markdown_it.rules_inline.StateInline, silent: bool) -> bool:
-> +        if state.srcCharCode[state.pos] != 91: # [
+Result of `nixpkgs-review pr 212750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-we've followed the markdown-it style guide on this one. haven't benchmarked it, but presumably they do it for performance reasons (by avoiding a looking into the module dict)
+  3 packages failed to build:
 
-**edit** ran a very simple benchmark (`for i in range(1, many): if i == $const: print(1)`) with both variants, and inlining the constant is indeed *significantly* faster. 30% faster, which is going to get matter when every rule may be attempted for every span of the input
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.pyquil
+
+  5 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python310Packages.types-retry
+- python311Packages.types-retry
