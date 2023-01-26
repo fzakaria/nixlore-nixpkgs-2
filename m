@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots: backport patch for free() of ununitialized
-Date: Thu, 26 Jan 2023 12:47:56 +0000
-Message-ID: <212298.c1404958740@nixpkgs.nixlore.dev>
-In-Reply-To: <212298@nixpkgs.nixlore.dev>
-References: <212298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
+Date: Thu, 26 Jan 2023 13:27:00 +0000
+Message-ID: <212282.c1405006673@nixpkgs.nixlore.dev>
+In-Reply-To: <212282@nixpkgs.nixlore.dev>
+References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212298#issuecomment-1404958740
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#issuecomment-1405006673
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it a powerpc64le-linux-specific issue? Not seeing this on Hydra on aarch64-linux and x86_64-linux.
+Maybe we should take a step back and deliberate if a package set is the best option? In what situations do we actually need it?
 
-If you take a look at the code they are very obviously using an uninitialized variable.  And they admit so and fix it in the patch that is backported here.
-
-The only mystery is why gcc doesn't produce a warning on x86_64 or aarch64.  It should.
+If we have a lookup table lang2nix tools can use, that would work, too, *and* that generated expressions would be more overrideable. What bugs me right now that `cabal2nix` would with this solution generate an expression taking `defaultPkgConfigPackages` as an input for `zlib`. This is very annoying to override, not easy to introspect and assymetrical, since as soon as `pkg-config` would not be used  (instead, e.g. `extra-libraries`), `zlib` would appear in the argument list again.
