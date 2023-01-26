@@ -1,42 +1,29 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] linuxPackages.ax99100: fix build on newer kernels
-Date: Thu, 26 Jan 2023 16:10:42 +0000
-Message-ID: <212783.c1405244199@nixpkgs.nixlore.dev>
-In-Reply-To: <212783@nixpkgs.nixlore.dev>
-References: <212783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos-render-docs: init, use for some manual rendering to docbook
+Date: Thu, 26 Jan 2023 16:13:18 +0000
+Message-ID: <212684.rc1088057063@nixpkgs.nixlore.dev>
+In-Reply-To: <212684.rc1087634924@nixpkgs.nixlore.dev>
+References: <212684@nixpkgs.nixlore.dev> <212684.rc1087634924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212783#issuecomment-1405244199
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684#discussion_r1088057063
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 212783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/nix/nixos-render-docs/default.nix b/pkgs/tools/nix/nixos-render-docs/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  ];
+> +
+> +  pytestFlagsArray = [ "-vvrP" "tests/" ];
+> +
+> +  meta = with lib; {
+> +    description = "Renderer for NixOS manual and option docs";
+> +    license = licenses.mit;
+> +    maintainers = [ ];
 
-  8 packages marked as broken and skipped:
+kind of reluctant about that, to be honest? while it is A Bit Of Code, this should definitely be the kind of thing that exists in shared owner of all docs hackers. no good if someone feels they gotta ask permission to make changes first. just like with the installer tools, if that makes sense?
 
-- linuxKernel.packages.hardkernel_4_14.ax99100
-- linuxKernel.packages.linux_4_14.ax99100
-- linuxKernel.packages.linux_4_14_hardened.ax99100
-- linuxKernel.packages.linux_4_19.ax99100
-- linuxKernel.packages.linux_4_19_hardened.ax99100
-- linuxPackages_4_14_hardened.ax99100
-- linuxPackages_4_19_hardened.ax99100
-- linuxPackages_hardkernel_latest.ax99100
-
-  13 packages built:
-
-- linuxKernel.packages.linux_5_10.ax99100
-- linuxPackages_5_10_hardened.ax99100 (linuxKernel.packages.linux_5_10_hardened.ax99100)
-- linuxPackages.ax99100 (linuxKernel.packages.linux_5_15.ax99100)
-- linuxPackages_hardened.ax99100 (linuxPackages_5_15_hardened.ax99100)
-- linuxKernel.packages.linux_5_4.ax99100
-- linuxPackages_latest.ax99100 (linuxKernel.packages.linux_6_1.ax99100)
-- linuxPackages_6_1_hardened.ax99100 (linuxKernel.packages.linux_6_1_hardened.ax99100)
-- linuxPackages_latest-libre.ax99100 (linuxKernel.packages.linux_latest_libre.ax99100)
-- linuxPackages-libre.ax99100 (linuxKernel.packages.linux_libre.ax99100)
-- linuxPackages_lqx.ax99100 (linuxKernel.packages.linux_lqx.ax99100)
-- linuxPackages_xanmod.ax99100 (linuxKernel.packages.linux_xanmod.ax99100)
-- linuxPackages_xanmod_latest.ax99100 (linuxKernel.packages.linux_xanmod_latest.ax99100 ,linuxPackages_xanmod_stable.ax99100)
-- linuxPackages_zen.ax99100 (linuxKernel.packages.linux_zen.ax99100)
+(guess we could add the `docs` team here? but that's only @ryantm, which kind of defeats the point of our intent of not having explicit maintainers ...)
