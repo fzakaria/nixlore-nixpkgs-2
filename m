@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 22.5.4 -> 22.6.5
-Date: Tue, 24 Jan 2023 20:27:42 +0000
-Message-ID: <199817.merged.1674592062@nixpkgs.nixlore.dev>
-In-Reply-To: <199817@nixpkgs.nixlore.dev>
-References: <199817@nixpkgs.nixlore.dev>
+Subject: Re: Connman module does not work
+Date: Thu, 26 Jan 2023 03:43:14 +0000
+Message-ID: <199753.c1404531031@nixpkgs.nixlore.dev>
+In-Reply-To: <199753@nixpkgs.nixlore.dev>
+References: <199753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199817
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199753#issuecomment-1404531031
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb7aafebb3086b5e0e7b80fad277c02cd4d86d13.
+Remember me tomorrow. I am organizing some repos.
