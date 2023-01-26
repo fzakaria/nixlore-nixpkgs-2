@@ -1,64 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "augyg" <augyg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-resolver: 5.5.3 -> 5.6.0
-Date: Thu, 26 Jan 2023 17:22:11 +0000
-Message-ID: <212808.patch.d027021c717b@nixpkgs.nixlore.dev>
-In-Reply-To: <212808@nixpkgs.nixlore.dev>
-References: <212808@nixpkgs.nixlore.dev>
+Subject: No clear route on how to set time properly
+Date: Thu, 26 Jan 2023 17:24:26 +0000
+Message-ID: <212809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212808/commits/d027021c717b8ec2cdd451337b8fcb97c41c9707
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212809
+X-GitHub-Login: augyg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-resolver/-/tags/v5.6.0
-There's a security fix, though I don't consider it severe.
----
- pkgs/servers/dns/knot-resolver/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Problem
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index 929c76e7e2ca..aee57689308f 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -3,7 +3,7 @@
- , runCommand, pkg-config, meson, ninja, makeWrapper
- # build+runtime deps.
- , knot-dns, luajitPackages, libuv, gnutls, lmdb
--, systemd, libcap_ng, dns-root-data, nghttp2 # optionals, in principle
-+, jemalloc, systemd, libcap_ng, dns-root-data, nghttp2 # optionals, in principle
- # test-only deps.
- , cmocka, which, cacert
- , extraFeatures ? false /* catch-all if defaults aren't enough */
-@@ -17,11 +17,11 @@ lua = luajitPackages;
- 
- unwrapped = stdenv.mkDerivation rec {
-   pname = "knot-resolver";
--  version = "5.5.3";
-+  version = "5.6.0";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
--    sha256 = "a38f57c68b7d237d662784d8406e6098aad66a148f44dcf498d1e9664c5fed2d";
-+    sha256 = "0c82ae937b685dc477fb3176098e3dc106c898b7cd83553e5bc54dccb83c80d7";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -63,7 +63,7 @@ unwrapped = stdenv.mkDerivation rec {
-   # http://knot-resolver.readthedocs.io/en/latest/build.html#requirements
-   buildInputs = [ knot-dns lua.lua libuv gnutls lmdb ]
-     ++ optionals stdenv.isLinux [ /*lib*/systemd libcap_ng ]
--    ++ [ nghttp2 ]
-+    ++ [ jemalloc nghttp2 ]
-     ## optional dependencies; TODO: dnstap
-     ;
- 
-@@ -71,6 +71,7 @@ unwrapped = stdenv.mkDerivation rec {
-     "-Dkeyfile_default=${dns-root-data}/root.ds"
-     "-Droot_hints=${dns-root-data}/root.hints"
-     "-Dinstall_kresd_conf=disabled" # not really useful; examples are inside share/doc/
-+    "-Dmalloc=jemalloc"
-     "--default-library=static" # not used by anyone
-   ]
-   ++ optional doInstallCheck "-Dunit_tests=enabled"
+I'm on NixOS and when I search for how to set my timezone in NixOS, nothing comes up that gives a clear answer.
+
+I knew I wanted to use time.timeZone = " my timezone "
+
+But had no clear direction on what the string should be, in my case it's America/Toronto which I found out by getting help on discord.
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+The docs should mention that you can set the string to one of the timezones found here:
+
+https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212809
