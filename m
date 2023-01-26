@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: 0.3.5 -> 0.3.6
-Date: Thu, 26 Jan 2023 02:50:26 +0000
-Message-ID: <212631.c1404502519@nixpkgs.nixlore.dev>
-In-Reply-To: <212631@nixpkgs.nixlore.dev>
-References: <212631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.233 -> 0.0.235
+Date: Thu, 26 Jan 2023 02:51:58 +0000
+Message-ID: <212686.r1270417547@nixpkgs.nixlore.dev>
+In-Reply-To: <212686@nixpkgs.nixlore.dev>
+References: <212686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212631#issuecomment-1404502519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212686#pullrequestreview-1270417547
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build probe-run
+Approved.
+
+A new version in two hours, ruff is really doing agile development
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
