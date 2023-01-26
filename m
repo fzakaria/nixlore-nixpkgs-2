@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lab: fix zsh completion, suffix all programs to be consistent
+Subject: Re: [PATCH 0/1] pgadmin: Fix build
 Date: Thu, 26 Jan 2023 14:37:13 +0000
-Message-ID: <212719.c1405100426@nixpkgs.nixlore.dev>
-In-Reply-To: <212719@nixpkgs.nixlore.dev>
-References: <212719@nixpkgs.nixlore.dev>
+Message-ID: <212780.merged.1674743833@nixpkgs.nixlore.dev>
+In-Reply-To: <212780@nixpkgs.nixlore.dev>
+References: <212780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212719#issuecomment-1405100426
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212780
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks ! that's more elegant than my local substitute of the wrapper xD
+Merged into master as cb3fb49bf53d7e2f9eb1c9af8ff5b15ca15ed517.
