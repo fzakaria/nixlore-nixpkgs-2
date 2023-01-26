@@ -1,114 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.diagrams: 0.23.1 -> 0.23.3
-Date: Thu, 26 Jan 2023 14:48:14 +0000
-Message-ID: <212786.patch.31d0250b47cf@nixpkgs.nixlore.dev>
-In-Reply-To: <212786@nixpkgs.nixlore.dev>
-References: <212786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gsl,tbb: split output
+Date: Thu, 26 Jan 2023 14:48:15 +0000
+Message-ID: <212787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212786/commits/31d0250b47cf78aa86c26e8ec7a551d2235bfa15
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212787
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mingrammer/diagrams/releases/tag/v0.23.3
----
- .../python-modules/diagrams/default.nix       | 21 +++++++++++++------
- .../diagrams/remove-black-requirement.patch   | 21 +++++++++++++------
- 2 files changed, 30 insertions(+), 12 deletions(-)
+found with
+`nix path-info -r /run/current-system | xargs -i fd --type d --full-path 'include/' {}  | rg -v "\-dev" | xargs du -shc --apparent-size | sort -hk1`
 
-diff --git a/pkgs/development/python-modules/diagrams/default.nix b/pkgs/development/python-modules/diagrams/default.nix
-index 400a92543fcf..f7dda6214ac8 100644
---- a/pkgs/development/python-modules/diagrams/default.nix
-+++ b/pkgs/development/python-modules/diagrams/default.nix
-@@ -9,20 +9,21 @@
- , inkscape
- , imagemagick
- , pytestCheckHook
-+, typed-ast
- }:
- 
- buildPythonPackage rec {
-   pname = "diagrams";
--  version = "0.23.1";
-+  version = "0.23.3";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "mingrammer";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gVUlP3offTgHUBTTIzTBf7b2NpBjGlAHYQQxe6ks0v8=";
-+    hash = "sha256-4b+jmR56y2VV0XxD6FCmNpDB0UKH9+FqcTQuU2jRCXo=";
-   };
- 
-   postPatch = ''
-@@ -41,14 +42,22 @@ buildPythonPackage rec {
-     ./remove-black-requirement.patch
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
--
-   # Despite living in 'tool.poetry.dependencies',
-   # these are only used at build time to process the image resource files
--  nativeBuildInputs = [ inkscape imagemagick jinja2 poetry-core round ];
-+  nativeBuildInputs = [
-+    inkscape imagemagick
-+    jinja2
-+    poetry-core
-+    round
-+  ];
- 
-   propagatedBuildInputs = [
-     graphviz
-+    typed-ast
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [
-diff --git a/pkgs/development/python-modules/diagrams/remove-black-requirement.patch b/pkgs/development/python-modules/diagrams/remove-black-requirement.patch
-index dcf9b4d2ad11..d6c9b4227091 100644
---- a/pkgs/development/python-modules/diagrams/remove-black-requirement.patch
-+++ b/pkgs/development/python-modules/diagrams/remove-black-requirement.patch
-@@ -1,8 +1,17 @@
-+From bf081e60a7f604d2e71cf5c315dd90c48dd96808 Mon Sep 17 00:00:00 2001
-+From: Fabian Affolter <mail@fabian-affolter.ch>
-+Date: Thu, 26 Jan 2023 15:35:47 +0100
-+Subject: [PATCH] Update autogen.sh
-+
-+---
-+ autogen.sh | 9 ---------
-+ 1 file changed, 9 deletions(-)
-+
- diff --git a/autogen.sh b/autogen.sh
--index acbcacb..1f60b83 100755
-+index f5e065b35..b6cef5bf9 100755
- --- a/autogen.sh
- +++ b/autogen.sh
--@@ -21,11 +21,6 @@
-+@@ -37,11 +37,6 @@ if ! [ -x "$(command -v convert)" ]; then
-    exit 1
-  fi
-  
-@@ -14,10 +23,10 @@ index acbcacb..1f60b83 100755
-  # preprocess the resources
-  for pvd in "${providers[@]}"; do
-    # convert the svg to png for azure provider
--@@ -55,7 +50,3 @@
-- # Generate doc for custom module
-- echo "generating the docs for custom"
-- python -m scripts.generate "custom"
-+@@ -75,7 +70,3 @@ python -m scripts.generate "custom"
-+ # copy icons across to website
-+ echo "copying icons to website static folder"
-+ cp -r resources website/static/img/
- -
- -# run black
- -echo "linting the all the diagram modules"
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212787
+base-commit: 645af55243a863c174aa78fdf329930021aebb3d
