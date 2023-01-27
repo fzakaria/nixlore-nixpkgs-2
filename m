@@ -1,27 +1,15 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Setuptools rust hook for cross compilation
-Date: Fri, 27 Jan 2023 16:33:58 +0000
-Message-ID: <212795.rc1089178043@nixpkgs.nixlore.dev>
-In-Reply-To: <212795.rc1088913528@nixpkgs.nixlore.dev>
-References: <212795@nixpkgs.nixlore.dev> <212795.rc1088913528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pw-volume: init at 0.4.0
+Date: Fri, 27 Jan 2023 17:01:05 +0000
+Message-ID: <212646.merged.1674838865@nixpkgs.nixlore.dev>
+In-Reply-To: <212646@nixpkgs.nixlore.dev>
+References: <212646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#discussion_r1089178043
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212646
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/setuptools-rust/setuptools-rust-hook.sh b/pkgs/development/python-modules/setuptools-rust/setuptools-rust-hook.sh
-> @@ -0,0 +1,27 @@
-> [...]
-> +    # building setuptools-rust. It is the same version as the one we use to
-> +    # build setuptools-rust for but possibly for a different target platform.
-> +    # The easiest way is to use Python as provided in the package that uses this
-> +    # hook.
-> +    local pypath
-> +    pypath="$(command -v python)"
-> +    pypath="${pypath%/bin/python}"
-> +    export PYO3_CROSS_LIB_DIR="$pypath/lib/@pyLibPrefix@"
-
-Actually by using hook that has correct python available solves the primary issue here.
+Merged into master as f20d4f7010fc5a2c67a7e81ae0b14e2da53dc5de.
