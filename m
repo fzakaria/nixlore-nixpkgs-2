@@ -1,22 +1,15 @@
-From: "fehrenbach" <fehrenbach@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Fri, 27 Jan 2023 13:36:51 +0000
-Message-ID: <212801.rc1088969451@nixpkgs.nixlore.dev>
-In-Reply-To: <212801.rc1088527348@nixpkgs.nixlore.dev>
-References: <212801@nixpkgs.nixlore.dev> <212801.rc1088527348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: forward prePatch, postPatch and postBuild to vendoring
+Date: Fri, 27 Jan 2023 13:37:35 +0000
+Message-ID: <212800.c1406521239@nixpkgs.nixlore.dev>
+In-Reply-To: <212800@nixpkgs.nixlore.dev>
+References: <212800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1088969451
-X-GitHub-Login: fehrenbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212800#issuecomment-1406521239
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/frink/default.nix b/pkgs/development/tools/frink/default.nix
-> @@ -0,0 +1,35 @@
-> +{ pkgs }:
-> +with pkgs;
-> +let
-> +  jar = fetchurl {
-
-I wanted to also get the units file and functions file for rlwrap to provide tab completion but I haven't gotten around to it, yet. I'm not sure I ever will and I don't otherwise have strong opinions on it, so sure, if you prefer.
+What is FOD? @zowoq I am not sure if you are on matrix or not, but we now have `#golang:nixos.org` :D
