@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-dataproc: 5.2.0 -> 5.3.0
-Date: Fri, 27 Jan 2023 22:46:46 +0000
-Message-ID: <213000.merged.1674859606@nixpkgs.nixlore.dev>
-In-Reply-To: <213000@nixpkgs.nixlore.dev>
-References: <213000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitsign: 0.4.1 -> 0.6.0
+Date: Fri, 27 Jan 2023 22:48:25 +0000
+Message-ID: <213028.c1407162823@nixpkgs.nixlore.dev>
+In-Reply-To: <213028@nixpkgs.nixlore.dev>
+References: <213028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213028#issuecomment-1407162823
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91706d179862f3311fa5d27474ffb477a6070f44.
+Tests completed on x86-64_darwin on ofBorg. Funky.
