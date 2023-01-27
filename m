@@ -1,58 +1,32 @@
-From: "Sam Rose" <sam@floxdev.com>
+From: "samrose" <samuel.rose@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pysimdjson: alejandra formatting
-Date: Fri, 27 Jan 2023 02:37:59 +0000
-Message-ID: <212882.patch.a9bac44f96e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Update pkgs/top-level/python-packages.nix
+Date: Fri, 27 Jan 2023 02:38:00 +0000
+Message-ID: <212882.patch.fa692d3b9e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <212882@nixpkgs.nixlore.dev>
 References: <212882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212882/commits/a9bac44f96e9270e0843833977126fac551d8555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212882/commits/fa692d3b9e8a1983db422b1801a6fde65942ff63
 X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
- .../python-modules/pysimdjson/default.nix      | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pysimdjson/default.nix b/pkgs/development/python-modules/pysimdjson/default.nix
-index 42a1fa015491..6dfbda2a435e 100644
---- a/pkgs/development/python-modules/pysimdjson/default.nix
-+++ b/pkgs/development/python-modules/pysimdjson/default.nix
-@@ -1,5 +1,10 @@
--{ lib, stdenv, python3Packages, fetchFromGitHub, simdjson }:
--
-+{
-+  lib,
-+  stdenv,
-+  python3Packages,
-+  fetchFromGitHub,
-+  simdjson,
-+}:
- python3Packages.buildPythonPackage rec {
-   pname = "pysimdjson";
-   version = "5.0.2";
-@@ -12,17 +17,16 @@ python3Packages.buildPythonPackage rec {
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 914c3a07fb44..7922019e7462 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8769,7 +8769,7 @@ self: super: with self; {
+   pysigset = callPackage ../development/python-modules/pysigset { };
  
-   buildInputs = [
--      simdjson
-+    simdjson
-   ];
- 
-   doCheck = false;
+   pysimdjson = callPackage ../development/python-modules/pysimdjson { };
 -  
-+
-   meta = with lib; {
-     description = "pysimdjson";
-     homepage = "https://pysimdjson.tkte.ch/";
--    maintainers = with maintainers; [ samrose ];
-+    maintainers = with maintainers; [samrose];
-     license = licenses.mit;
-     platforms = platforms.linux;
-   };
--
--}
-\ No newline at end of file
-+}
++ 
+   pysimplegui = callPackage ../development/python-modules/pysimplegui { };
+ 
+   pysingleton = callPackage ../development/python-modules/pysingleton { };
