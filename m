@@ -1,43 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] python310Packages.dvc-task: 0.1.11 -> 0.2.0
-Date: Fri, 27 Jan 2023 22:43:12 +0000
-Message-ID: <213038.patch.8501dae21614@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] python310Packages.scmrepo: remove postPatch section
+Date: Fri, 27 Jan 2023 22:43:13 +0000
+Message-ID: <213038.patch.7cab652fe75f@nixpkgs.nixlore.dev>
 In-Reply-To: <213038@nixpkgs.nixlore.dev>
 References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/8501dae21614a24a165a3376d9786cde1ff87a31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/7cab652fe75f6b2b5bbc224023e5066cc66fb848
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc-task/compare/refs/tags/0.1.11...0.2.0
-
-Changelog: https://github.com/iterative/dvc-task/releases/tag/0.2.0
 ---
- pkgs/development/python-modules/dvc-task/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/scmrepo/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
-index 21e079492fea..e79f34a6fde2 100644
---- a/pkgs/development/python-modules/dvc-task/default.nix
-+++ b/pkgs/development/python-modules/dvc-task/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
+index e57a9dbfa12d..8cd0e5a2fcb4 100644
+--- a/pkgs/development/python-modules/scmrepo/default.nix
++++ b/pkgs/development/python-modules/scmrepo/default.nix
+@@ -11,6 +11,7 @@
+ , pygtrie
+ , pythonOlder
+ , setuptools
++, setuptools-scm
+ , shortuuid
+ }:
  
- buildPythonPackage rec {
-   pname = "dvc-task";
--  version = "0.1.11";
-+  version = "0.2.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-0KfH0/rghq+03sFLaR8lsIi4TJuwwca/YhQgILCdHq8=";
-+    hash = "sha256-lxK4bo2BYLTEvPIyvjIdFS/36Oh4x1ECagPw9DbYgEg=";
+@@ -28,14 +29,11 @@ buildPythonPackage rec {
+     hash = "sha256-MREY8i6FIeRyjcCKvS8gthsVql81x4Ab7gA7yFgwNoQ=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "asyncssh>=2.7.1,<2.9" "asyncssh>=2.7.1" \
+-      --replace "pathspec>=0.9.0,<0.10.0" "pathspec"
+-  '';
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+     setuptools
++    setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
