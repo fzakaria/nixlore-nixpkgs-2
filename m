@@ -1,41 +1,63 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.objsize: init at 0.6.1
-Date: Fri, 27 Jan 2023 04:08:01 +0000
-Message-ID: <212892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.objsize: init at 0.6.1
+Date: Fri, 27 Jan 2023 04:08:02 +0000
+Message-ID: <212892.patch.22ad974ea97a@nixpkgs.nixlore.dev>
+In-Reply-To: <212892@nixpkgs.nixlore.dev>
+References: <212892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212892/commits/22ad974ea97a4459bb526189d2a33ec21a7cde74
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add this package to fix `python3Packages.apache-beam` build.
-#212691
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212892
-base-commit: ac7a109da40bd843a4c5e5d2ba6f69d6b8e145f7
+ .../python-modules/objsize/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/objsize/default.nix
+
+diff --git a/pkgs/development/python-modules/objsize/default.nix b/pkgs/development/python-modules/objsize/default.nix
+new file mode 100644
+index 000000000000..18efa2b3494a
+--- /dev/null
++++ b/pkgs/development/python-modules/objsize/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, python
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "objsize";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "liran-funaro";
++    repo = pname;
++    rev = version;
++    hash = "sha256-FgRB7EENwNOlC7ynIRxcwucoywNjko494s75kOp5O+w=";
++  };
++
++  meta = with lib; {
++    description = "Traversal over objects subtree and calculate the total size";
++    homepage = "https://github.com/liran-funaro/objsize";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ocfox ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8ce5080662a8..b75004ac6228 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6516,6 +6516,8 @@ self: super: with self; {
+ 
+   objax = callPackage ../development/python-modules/objax { };
+ 
++  objsize = callPackage ../development/python-modules/objsize { };
++
+   objgraph = callPackage ../development/python-modules/objgraph {
+     # requires both the graphviz package and python package
+     graphvizPkgs = pkgs.graphviz;
