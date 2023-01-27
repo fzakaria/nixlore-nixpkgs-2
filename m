@@ -1,52 +1,82 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udev: point to systemdMinimal all the time
-Date: Fri, 27 Jan 2023 15:21:31 +0000
-Message-ID: <212975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udev: point to systemdMinimal all the time
+Date: Fri, 27 Jan 2023 15:21:32 +0000
+Message-ID: <212975.patch.b1fe31a90f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <212975@nixpkgs.nixlore.dev>
+References: <212975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212975/commits/b1fe31a90f7e7786c3744bd9526924dde23bbc1b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-resolve TODO
-```
-    # TODO: remove once `udev` is `systemdMinimal` everywhere.
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This resolved the following TODO in code:
+TODO: remove once `udev` is `systemdMinimal` everywhere.
 ---
+ pkgs/top-level/all-packages.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/212975
-base-commit: b1bb9570f58522d95e2614ebd6599d3ba38ba667
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aa80ffa2aff8..f85603e86b28 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21060,8 +21060,6 @@ with pkgs;
+ 
+   hidapi = callPackage ../development/libraries/hidapi {
+     inherit (darwin.apple_sdk.frameworks) Cocoa IOKit;
+-    # TODO: remove once `udev` is `systemdMinimal` everywhere.
+-    udev = systemdMinimal;
+   };
+ 
+   highfive = callPackage ../development/libraries/highfive { };
+@@ -21743,9 +21741,7 @@ with pkgs;
+ 
+   libfakekey = callPackage ../development/libraries/libfakekey { };
+ 
+-  libfido2 = callPackage ../development/libraries/libfido2 {
+-    udev = systemdMinimal;
+-  };
++  libfido2 = callPackage ../development/libraries/libfido2 { };
+ 
+   libfilezilla = callPackage ../development/libraries/libfilezilla {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+@@ -22607,8 +22603,6 @@ with pkgs;
+   libusb1 = callPackage ../development/libraries/libusb1 {
+     inherit (darwin) libobjc;
+     inherit (darwin.apple_sdk.frameworks) IOKit Security;
+-    # TODO: remove once `udev` is `systemdMinimal` everywhere.
+-    udev = systemdMinimal;
+   };
+ 
+   libusbgx = callPackage ../development/libraries/libusbgx { };
+@@ -27157,10 +27151,6 @@ with pkgs;
+   lsscsi = callPackage ../os-specific/linux/lsscsi { };
+ 
+   lvm2 = callPackage ../os-specific/linux/lvm2/2_03.nix {
+-    # udev is the same package as systemd which depends on cryptsetup
+-    # which depends on lvm2 again.  But we only need the libudev part
+-    # which does not depend on cryptsetup.
+-    udev = systemdMinimal;
+     # break the cyclic dependency:
+     # util-linux (non-minimal) depends (optionally, but on by default) on systemd,
+     # systemd (optionally, but on by default) on cryptsetup and cryptsetup depends on lvm2
+@@ -27678,7 +27668,7 @@ with pkgs;
+ 
+   udev =
+     if (with stdenv.hostPlatform; isLinux && isStatic) then libudev-zero
+-    else systemd; # TODO: change to systemdMinimal
++    else systemdMinimal;
+ 
+   systemd-wait = callPackage ../os-specific/linux/systemd-wait { };
+ 
+@@ -40493,8 +40483,6 @@ with pkgs;
+   btcdeb = callPackage ../applications/blockchains/btcdeb { };
+ 
+   jami = qt6Packages.callPackage ../applications/networking/instant-messengers/jami {
+-    # TODO: remove once `udev` is `systemdMinimal` everywhere.
+-    udev = systemdMinimal;
+     jack = libjack2;
+   };
+ 
