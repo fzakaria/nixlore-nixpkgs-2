@@ -1,34 +1,17 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spin: Add iSpin GUI
-Date: Fri, 27 Jan 2023 07:43:02 +0000
-Message-ID: <212914.patch.3d81dfd99077@nixpkgs.nixlore.dev>
-In-Reply-To: <212914@nixpkgs.nixlore.dev>
-References: <212914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2023.01.16 -> 2023.01.20
+Date: Fri, 27 Jan 2023 07:46:14 +0000
+Message-ID: <212878.r1272232388@nixpkgs.nixlore.dev>
+In-Reply-To: <212878@nixpkgs.nixlore.dev>
+References: <212878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212914/commits/3d81dfd990774f36cd79ae5400a72e0bbb756feb
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212878#pullrequestreview-1272232388
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/spin/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/tools/analysis/spin/default.nix b/pkgs/development/tools/analysis/spin/default.nix
-index 62026d527810..6cf84434cdec 100644
---- a/pkgs/development/tools/analysis/spin/default.nix
-+++ b/pkgs/development/tools/analysis/spin/default.nix
-@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/spin --prefix PATH : ${binPath}
-+
-+    mkdir -p $out/share/spin
-+    cp $src/optional_gui/ispin.tcl $out/share/spin
-+    makeWrapper $out/share/spin/ispin.tcl $out/bin/ispin \
-+      --prefix PATH : $out/bin:${binPath}
-   '';
- 
-   meta = with lib; {
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
