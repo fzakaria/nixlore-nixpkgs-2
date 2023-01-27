@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.16 -> 4.18
-Date: Thu, 26 Jan 2023 19:46:07 +0000
-Message-ID: <194538.closed.1674762367@nixpkgs.nixlore.dev>
-In-Reply-To: <194538@nixpkgs.nixlore.dev>
-References: <194538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: enable AOT native-comp for emacs lisp
+Date: Fri, 27 Jan 2023 09:04:53 +0000
+Message-ID: <194281.c1406206307@nixpkgs.nixlore.dev>
+In-Reply-To: <194281@nixpkgs.nixlore.dev>
+References: <194281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194538
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281#issuecomment-1406206307
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+In principle that makes sense, but is there really a usecase for emacs
+without the natively compiles files?
