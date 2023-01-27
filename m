@@ -1,27 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deepin(artwork): init at 20.8
-Date: Fri, 27 Jan 2023 10:09:21 +0000
-Message-ID: <212905.rc1088785543@nixpkgs.nixlore.dev>
-In-Reply-To: <212905.patch.a9156a9c2192@nixpkgs.nixlore.dev>
-References: <212905@nixpkgs.nixlore.dev> <212905.patch.a9156a9c2192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.scooby: 0.7.0 -> 0.7.1
+Date: Fri, 27 Jan 2023 10:09:49 +0000
+Message-ID: <212822.c1406288071@nixpkgs.nixlore.dev>
+In-Reply-To: <212822@nixpkgs.nixlore.dev>
+References: <212822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212905#discussion_r1088785543
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212822#issuecomment-1406288071
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/artwork/dde-account-faces/default.nix b/pkgs/desktops/deepin/artwork/dde-account-faces/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  # It should be installed to /var，but this can't be done directly on nixos, so move to $out/share
-> +  # we need patch dde-control-center / dde-daemon also
-> +  installPhase = ''
-> +    runHook preInstall
-> +    make install DESTDIR="$out/share" PREFIX="/"
-> +    runHook postInstall
-> +  '';
+> `mpi4py` is broken.
 
-replace with `installFlags` or just `makeFlags`
+And it's an x86_64-linux-specific issue...
