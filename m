@@ -1,27 +1,17 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwl: 0.3.1 -> 0.4
-Date: Fri, 27 Jan 2023 12:47:42 +0000
-Message-ID: <212600.rc1088924244@nixpkgs.nixlore.dev>
-In-Reply-To: <212600.rc1088916828@nixpkgs.nixlore.dev>
-References: <212600@nixpkgs.nixlore.dev> <212600.rc1088916828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wireless: fix failure on missing config file
+Date: Fri, 27 Jan 2023 12:56:15 +0000
+Message-ID: <212685.c1406475089@nixpkgs.nixlore.dev>
+In-Reply-To: <212685@nixpkgs.nixlore.dev>
+References: <212685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1088924244
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212685#issuecomment-1406475089
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-> @@ -40,18 +47,16 @@ stdenv.mkDerivation rec {
-> [...]
-> +  outputs = [ "out" "man" ];
->  
-> -  # Last line of config.mk enables XWayland
-> -  prePatch = lib.optionalString enable-xwayland ''
-> -    sed -i -e '$ s|^#||' config.mk
-> -  '';
-> +  # Allow users to set their own list of patches
-> +  patches = extraPatches ++ [];
+> It's exactly what the connman test does.
 
-Ah. Can we have a comment for that?
+Ok, but that's in the context of connman. The logic is in wpa supplicant. While this change benefits connman, it's not limited to the use with connman.
