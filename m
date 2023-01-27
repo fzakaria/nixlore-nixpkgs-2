@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dxvk: 2.0 -> 2.1
-Date: Fri, 27 Jan 2023 23:26:39 +0000
-Message-ID: <213026.c1407187935@nixpkgs.nixlore.dev>
-In-Reply-To: <213026@nixpkgs.nixlore.dev>
-References: <213026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.requests-aws4auth: 1.2.0 -> 1.2.1
+Date: Fri, 27 Jan 2023 23:27:42 +0000
+Message-ID: <213001.merged.1674862062@nixpkgs.nixlore.dev>
+In-Reply-To: <213001@nixpkgs.nixlore.dev>
+References: <213001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213026#issuecomment-1407187935
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213001
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a fix for the DXVK 1.10.3 build. The script modification is only needed for DXVK 2.1. ~~Unfortunately, it looks like there is a problem with the MingwW64 cross compiler now on Darwin.~~
-
-Update: The failure was due to sandboxing blocking something needed by GCC. That’s … odd.
+Merged into master as bc0d351b572c9dd800adbad52cb2492847ce3ce5.
