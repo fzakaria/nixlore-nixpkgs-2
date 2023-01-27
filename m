@@ -1,15 +1,22 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deterministic-uname: init
-Date: Thu, 26 Jan 2023 20:16:52 +0000
-Message-ID: <210102.c1405597871@nixpkgs.nixlore.dev>
-In-Reply-To: <210102@nixpkgs.nixlore.dev>
-References: <210102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elastix: 5.0.1 -> 5.1.0
+Date: Fri, 27 Jan 2023 00:22:13 +0000
+Message-ID: <210392.rc1088469833@nixpkgs.nixlore.dev>
+In-Reply-To: <210392.patch.6a04042b5c9c@nixpkgs.nixlore.dev>
+References: <210392@nixpkgs.nixlore.dev> <210392.patch.6a04042b5c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210102#issuecomment-1405597871
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210392#discussion_r1088469833
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be awesome if this could be used in low-level packages (perl for example, adding `deterministic-uname` to `nativeBuildInputs` triggers infinite recursion) to build NixOS for armv7l-linux on aarch64 machines without [patching the kernel](https://github.com/nix-community/aarch64-build-box/pull/133).
+> diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
+> @@ -1,26 +1,18 @@
+> -{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, itk_5_2, python3, Cocoa }:
+> +{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, itk, Cocoa }:
+
+```suggestion
+{ lib, stdenv, fetchFromGitHub, cmake, itk, Cocoa }:
+```
