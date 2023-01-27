@@ -1,39 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_goffice:_0.10.53_=E2=86=92_0.10.54?=
-Date: Fri, 27 Jan 2023 14:36:35 +0000
-Message-ID: <212968.patch.63317d61b999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_gnumeric:_1.12.53_=E2=86=92_1.12.54?=
+Date: Fri, 27 Jan 2023 14:36:36 +0000
+Message-ID: <212968.patch.edd316f2eac3@nixpkgs.nixlore.dev>
 In-Reply-To: <212968@nixpkgs.nixlore.dev>
 References: <212968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212968/commits/63317d61b9993e3979439ae313018859dcfb4733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212968/commits/edd316f2eac32ca76f0c665a1c70510960cc67e1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/goffice/-/compare/GOFFICE_0_10_53...GOFFICE_0_10_54
+https://gitlab.gnome.org/GNOME/gnumeric/-/compare/GNUMERIC_1_12_53...GNUMERIC_1_12_54
 ---
- pkgs/development/libraries/goffice/default.nix | 4 ++--
+ pkgs/applications/office/gnumeric/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/goffice/default.nix b/pkgs/development/libraries/goffice/default.nix
-index 9e2585d7ee03..1bd0d69ea6d7 100644
---- a/pkgs/development/libraries/goffice/default.nix
-+++ b/pkgs/development/libraries/goffice/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "goffice";
--  version = "0.10.53";
-+  version = "0.10.54";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
+index e93be60741bb..1fbb9b7cbd97 100644
+--- a/pkgs/applications/office/gnumeric/default.nix
++++ b/pkgs/applications/office/gnumeric/default.nix
+@@ -7,11 +7,11 @@ let
+   inherit (python3Packages) python pygobject3;
+ in stdenv.mkDerivation rec {
+   pname = "gnumeric";
+-  version = "1.12.53";
++  version = "1.12.54";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "J/1YeW+qHNTMASDDTqhTFaCJHscfVbxnk8FOzxaKP1c=";
-+    sha256 = "WDXNnVPmT3UmLAOZZu/fTYj0Vvyx8IeM5NEIgqUK1aA=";
+-    sha256 = "VWjkyNzqu5Ao8TYdEEVSL5Xwpx2qWelzy90tObrdTwI=";
++    sha256 = "RpBAYv0cSkyTWW0mv2eTLNcvwPjSxaZ8F5GFJ/7oK3Q=";
    };
  
-   nativeBuildInputs = [ pkg-config intltool ];
+   configureFlags = [ "--disable-component" ];
