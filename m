@@ -1,55 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] dvc: 2.49.0 -> 2.56.0
-Date: Fri, 27 Jan 2023 22:43:23 +0000
-Message-ID: <213038.patch.7792267495e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] python310Packages.dvclive: 2.1.0 -> 2.8.1
+Date: Fri, 27 Jan 2023 22:43:24 +0000
+Message-ID: <213038.patch.b4899e503675@nixpkgs.nixlore.dev>
 In-Reply-To: <213038@nixpkgs.nixlore.dev>
 References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/7792267495e7b7ee2d2eedf30c3eb5d6e41dc7ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/b4899e503675249fde87af010cc3650bf34a4a96
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/dvc/releases/tag/2.56.0
+Changelog: https://github.com/iterative/dvclive/releases/tag/2.8.1
 ---
- pkgs/applications/version-management/dvc/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../python-modules/dvclive/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
-index 902effdb722f..d491737c843a 100644
---- a/pkgs/applications/version-management/dvc/default.nix
-+++ b/pkgs/applications/version-management/dvc/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
+index a13e5c092a4e..ff88e758f6ca 100644
+--- a/pkgs/development/python-modules/dvclive/default.nix
++++ b/pkgs/development/python-modules/dvclive/default.nix
+@@ -1,17 +1,20 @@
+ { lib
+ , buildPythonPackage
+-, dvc-render
++, dvc
++, dvc-studio-client
+ , fetchFromGitHub
++, funcy
+ , pytestCheckHook
+ , pythonOlder
+ , ruamel-yaml
++, scmrepo
+ , setuptools-scm
+ , tabulate
+ }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "dvc";
--  version = "2.49.0";
-+  version = "2.56.0";
+ buildPythonPackage rec {
+   pname = "dvclive";
+-  version = "2.1.0";
++  version = "2.8.1";
    format = "pyproject";
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -20,7 +23,7 @@ buildPythonPackage rec {
      owner = "iterative";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-rDwFOqltj/iR41kQdOOPmcG5jrf4IeHJoBvzZrMFSAE=";
-+    hash = "sha256-IpdlNwOuUNWgfphRH2UTQ/IvBHo39PafCqyioju8miI=";
+-    hash = "sha256-n3JjZrh2ImpjW1MUTwag716qaVjSChrYqNJuNp6K1s8=";
++    hash = "sha256-Wb0347y+oDFOctKjJUYPtqIFdsRm2wt16ZlQWDgjr7g=";
    };
  
-   pythonRelaxDeps = [
-@@ -46,7 +46,6 @@ python3.pkgs.buildPythonApplication rec {
-     dvc-render
-     dvc-studio-client
-     dvc-task
--    dvclive
-     flatten-dict
-     flufl_lock
-     funcy
-@@ -96,6 +95,5 @@ python3.pkgs.buildPythonApplication rec {
-     changelog = "https://github.com/iterative/dvc/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ cmcdragonkai fab ];
--    broken = true; # requires new python package: dvc-studio-client
-   };
- }
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -30,9 +33,12 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    dvc-render
++    dvc
++    dvc-studio-client
++    funcy
+     ruamel-yaml
+-  ] ++ dvc-render.optional-dependencies.table;
++    scmrepo
++  ];
+ 
+   # Circular dependency with dvc
+   doCheck = false;
