@@ -1,71 +1,41 @@
-From: "JBetz" <JBetz@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: portaudio build fails when cross-compiling with MinGW-w64 for Windows
-Date: Fri, 27 Jan 2023 00:48:07 +0000
-Message-ID: <212870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ecwolf: better code style for meta.broken, fix GTK game selector
+Date: Fri, 27 Jan 2023 00:54:46 +0000
+Message-ID: <212871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212870
-X-GitHub-Login: JBetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212871
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-compilation fails when nix tries to build `alsa-lib` when it tries including the Linux system file `<sys/ioctl.h>`.
+###### Description of changes
 
-I'll try to fix but will need some direction. I looked through portaudio audio documentation but wasn't able to find any configuration flags for disabling `alsa`. I'm not sure that's even the right approach. It seems like `portaudio`'s build script isn't even aware that it's supposed to be compiling for Windows.
-```make[1]: Entering directory '/build/alsa-lib-1.2.7.2/src'
-Making all in control
-make[2]: Entering directory '/build/alsa-lib-1.2.7.2/src/control'
-  CC       cards.lo
-  CC       tlv.lo
-checking for sys/timerfd.h... yes
-cards.c:34:10: fatal error: sys/ioctl.h: No such file or directory
-   34 | #include <sys/ioctl.h>
-      |          ^~~~~~~~~~~~~
-compilation terminated.
-checking for sys/timers.h... no
-make[2]: *** [Makefile:419: cards.lo] Error 1
-make[2]: *** Waiting for unfinished jobs....
-In file included from control_local.h:22,
-                 from tlv.c:36:
-../../include/local.h:47:2: error: #error Header defining endianness not defined
-   47 | #error Header defining endianness not defined
-      |  ^~~~~
-In file included from control_local.h:22,
-                 from tlv.c:36:
-../../include/local.h:50:10: fatal error: poll.h: No such file or directory
-   50 | #include <poll.h>
-      |          ^~~~~~~~
-compilation terminated.
-make[2]: *** [Makefile:419: tlv.lo] Error 1
-make[2]: Leaving directory '/build/alsa-lib-1.2.7.2/src/control'
-make[1]: *** [Makefile:555: all-recursive] Error 1
-make[1]: Leaving directory '/build/alsa-lib-1.2.7.2/src'
-make: *** [Makefile:405: all-recursive] Error 1
-error: builder for '/nix/store/4f4ggwqw2ljk35a8qvvdapk0x695l51q-alsa-lib-x86_64-w64-mingw32-1.2.7.2.drv' failed with exit code 2;
-       last 10 log lines:
-       >                  from tlv.c:36:
-       > ../../include/local.h:50:10: fatal error: poll.h: No such file or directory
-       >    50 | #include <poll.h>
-       >       |          ^~~~~~~~
-       > compilation terminated.
-       > make[2]: *** [Makefile:419: tlv.lo] Error 1
-       > make[2]: Leaving directory '/build/alsa-lib-1.2.7.2/src/control'
-       > make[1]: *** [Makefile:555: all-recursive] Error 1
-       > make[1]: Leaving directory '/build/alsa-lib-1.2.7.2/src'
-       > make: *** [Makefile:405: all-recursive] Error 1
-       For full logs, run 'nix log /nix/store/4f4ggwqw2ljk35a8qvvdapk0x695l51q-alsa-lib-x86_64-w64-mingw32-1.2.7.2.drv'.
-error: 1 dependencies of derivation '/nix/store/7ph94hbfxa9i4pxhg75dv9fp53zs0alb-portaudio-x86_64-w64-mingw32-190700_20210406.drv' failed to build
-```
-Full log output here: https://github.com/JBetz/ensemble/actions/runs/4020299462/jobs/6908064582
+After #211602 was merged, [two](https://github.com/NixOS/nixpkgs/pull/211602#discussion_r1085436433) [flaws](https://github.com/NixOS/nixpkgs/pull/211602#discussion_r1086152074) were noticed. This PR fixes those flaws.
 
-Metadata:
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-1031-azure, Ubuntu, 22.04.1 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - nixpkgs: `/nix/store/1rzpd7z7b6wn4m261z6nzh3qvhjrip3b-source`
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/212870
+GitHub: https://github.com/NixOS/nixpkgs/pull/212871
+base-commit: 379895e3c3028aad1b361dae3f546ea382f503de
