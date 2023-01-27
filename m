@@ -1,41 +1,97 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] esphome: 2022.12.4 -> 2022.12.6
-Date: Fri, 27 Jan 2023 01:45:55 +0000
-Message-ID: <212874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] esphome: Use proper dashboard version in update script
+Date: Fri, 27 Jan 2023 01:45:56 +0000
+Message-ID: <212874.patch.b15f2af95e3f@nixpkgs.nixlore.dev>
+In-Reply-To: <212874@nixpkgs.nixlore.dev>
+References: <212874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212874/commits/b15f2af95e3f41b4a62da674f8e0ebc0fa459789
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Implementing matching dashboard version retrieval.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also reduce faulty with scoping and use proper callPackage.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212874
-base-commit: 7e146ca3e520a857c164d4fbf84b80e8631b6d4e
+ pkgs/tools/misc/esphome/default.nix |  9 +++++----
+ pkgs/tools/misc/esphome/update.nix  | 17 ++++++++++++++---
+ 2 files changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 6b891dcf3750..32494bbfa46b 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, callPackage
+ , python3
+ , fetchFromGitHub
+ , platformio
+@@ -13,7 +14,7 @@ let
+     };
+   };
+ in
+-with python.pkgs; buildPythonApplication rec {
++python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+   version = "2022.12.4";
+   format = "setuptools";
+@@ -42,7 +43,7 @@ with python.pkgs; buildPythonApplication rec {
+   # They have validation functions like:
+   # - validate_cryptography_installed
+   # - validate_pillow_installed
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python.pkgs; [
+     aioesphomeapi
+     click
+     colorama
+@@ -71,7 +72,7 @@ with python.pkgs; buildPythonApplication rec {
+     "--set ESPHOME_USE_SUBPROCESS ''"
+   ];
+ 
+-  nativeCheckInputs = [
++  nativeCheckInputs = with python.pkgs; [
+     hypothesis
+     mock
+     pytest-asyncio
+@@ -92,7 +93,7 @@ with python.pkgs; buildPythonApplication rec {
+   '';
+ 
+   passthru = {
+-    dashboard = esphome-dashboard;
++    dashboard = python.pkgs.esphome-dashboard;
+     updateScript = callPackage ./update.nix {};
+   };
+ 
+diff --git a/pkgs/tools/misc/esphome/update.nix b/pkgs/tools/misc/esphome/update.nix
+index ea4137662054..6b05162f3955 100644
+--- a/pkgs/tools/misc/esphome/update.nix
++++ b/pkgs/tools/misc/esphome/update.nix
+@@ -1,12 +1,23 @@
+ { writeShellScript
+ , lib
++, curl
++, jq
+ , git
++, gnugrep
++, gnused
+ , nix-update
+ }:
+ 
+ writeShellScript "update-esphome" ''
+-  PATH=${lib.makeBinPath [ git nix-update ]}
++  PATH=${lib.makeBinPath [ curl gnugrep gnused jq git nix-update ]}
+ 
+-  nix-update esphome.dashboard
+-  nix-update esphome
++  LATEST=$(curl https://api.github.com/repos/esphome/esphome/releases/latest | jq -r '.name')
++  echo "Latest version: $LATEST"
++
++  DASHBOARD_VERSION=$(curl https://raw.githubusercontent.com/esphome/esphome/$LATEST/requirements.txt | \
++    grep "esphome-dashboard==" | sed "s/.*=//")
++  echo "Dashboard version: $DASHBOARD_VERSION"
++
++  nix-update esphome.dashboard --version $DASHBOARD_VERSION
++  nix-update esphome --version $LATEST
+ ''
