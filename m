@@ -1,15 +1,34 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: don't mask self/super in nested override
-Date: Fri, 27 Jan 2023 18:07:19 +0000
-Message-ID: <212988.c1406899490@nixpkgs.nixlore.dev>
-In-Reply-To: <212988@nixpkgs.nixlore.dev>
-References: <212988@nixpkgs.nixlore.dev>
+Subject: Outdated package: jetbrains.idea-ultimate
+Date: Fri, 27 Jan 2023 18:14:16 +0000
+Message-ID: <212996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212988#issuecomment-1406899490
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212996
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckiee thanks, working.
+###### Checklist
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `legacyPackages.x86_64-linux.jetbrains.idea-ultimate`
+current version: `2022.3.1`
+desired version: `2022.3.2`
+
+###### Notify maintainers
+maintainers:
+@edwtjo
+@gytis-ivaskevicius
+@steinybot
+@AnatolyPopov
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/212996
