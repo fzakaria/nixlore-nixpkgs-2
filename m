@@ -1,15 +1,20 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.13.7 -> 0.13.9
-Date: Fri, 27 Jan 2023 21:26:59 +0000
-Message-ID: <212848.c1407090817@nixpkgs.nixlore.dev>
-In-Reply-To: <212848@nixpkgs.nixlore.dev>
-References: <212848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.26.2 -> 0.26.4
+Date: Fri, 27 Jan 2023 21:29:27 +0000
+Message-ID: <213020.c1407092727@nixpkgs.nixlore.dev>
+In-Reply-To: <213020@nixpkgs.nixlore.dev>
+References: <213020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212848#issuecomment-1407090817
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213020#issuecomment-1407092727
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for upgrading and fixing @mattmelling!
+Result of `nixpkgs-review pr 213020` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- openai (python310Packages.openai)
+- python311Packages.openai
