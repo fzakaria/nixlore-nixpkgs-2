@@ -1,40 +1,64 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <lhongxu@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deepin.gio-qt: enable build docs
-Date: Fri, 27 Jan 2023 15:46:14 +0000
-Message-ID: <212979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deepin.gio-qt: enable build docs
+Date: Fri, 27 Jan 2023 15:46:15 +0000
+Message-ID: <212979.patch.903afe066d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <212979@nixpkgs.nixlore.dev>
+References: <212979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212979/commits/903afe066d7f9c37a6cdb30bdd6dd8e537308eaa
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/linuxdeepin/dde-nixos
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212979
-base-commit: 13645205311aa81dbc7c5adeee0382e38e52ee7c
+ .../deepin/library/gio-qt/default.nix         | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/deepin/library/gio-qt/default.nix b/pkgs/desktops/deepin/library/gio-qt/default.nix
+index a38e89bfc5bd..5c27afe7e4c0 100644
+--- a/pkgs/desktops/deepin/library/gio-qt/default.nix
++++ b/pkgs/desktops/deepin/library/gio-qt/default.nix
+@@ -6,7 +6,9 @@
+ , wrapQtAppsHook
+ , glibmm
+ , doxygen
+-, buildDocs ? false
++, qttools
++, qtbase
++, buildDocs ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -20,18 +22,25 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-dlY1CTlXywgGZUonBBe3cDwx8h2xXrPY6Ft/D59nlug=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapQtAppsHook
++  ] ++ lib.optional buildDocs [ doxygen qttools.dev ];
+ 
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DPROJECT_VERSION=${version}"
+-  ]
+-  ++ lib.optional (!buildDocs) [ "-DBUILD_DOCS=OFF" ];
+-
+-  buildInputs = lib.optional buildDocs doxygen;
++  ] ++ lib.optional (!buildDocs) [ "-DBUILD_DOCS=OFF" ];
+ 
+   propagatedBuildInputs = [ glibmm ];
+ 
++  preConfigure = ''
++    # qt.qpa.plugin: Could not find the Qt platform plugin "minimal"
++    # A workaround is to set QT_PLUGIN_PATH explicitly
++    export QT_PLUGIN_PATH=${qtbase.bin}/${qtbase.qtPluginPrefix}
++  '';
++
+   meta = with lib; {
+     description = "Gio wrapper for Qt applications";
+     homepage = "https://github.com/linuxdeepin/gio-qt";
