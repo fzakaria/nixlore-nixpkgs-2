@@ -1,41 +1,103 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshift: 4.11 -> 4.12
-Date: Fri, 27 Jan 2023 00:36:08 +0000
-Message-ID: <212868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openshift: 4.11 -> 4.12
+Date: Fri, 27 Jan 2023 00:36:09 +0000
+Message-ID: <212868.patch.d7a2b461131a@nixpkgs.nixlore.dev>
+In-Reply-To: <212868@nixpkgs.nixlore.dev>
+References: <212868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212868/commits/d7a2b461131aa04e94d17acdbe8ccdb1115442c8
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update from source branch from `4.11` to `4.12`. I also changed the build from invoking `make` to standard `buildGoModule` steps.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212868
-base-commit: 45f76581d4db490de597cd2f9cf4a94c02e43460
+ .../networking/cluster/openshift/default.nix  | 53 +++++++++----------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index 9933e8056670..705b10753ca4 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -1,55 +1,52 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
+-, libkrb5
+-, git
++, gpgme
+ , installShellFiles
+ , testers
+ , openshift
+ }:
+-
+ buildGoModule rec {
+   pname = "openshift";
+-  version = "4.11.0";
+-  gitCommit = "20dd77d5";
++  version = "4.12.0";
++  gitCommit = "854f807";
+ 
+   src = fetchFromGitHub {
+     owner = "openshift";
+     repo = "oc";
+-    rev = "20dd77d5c889f86b05e2bdd182853ae702852c63";
+-    sha256 = "wqLo/CKGzeMDJUoI9PUEjJER5hSPu+FmUCJLPZ9PJuw=";
++    rev = "854f807d8a84dde710c062a5281bca5bc07cb562";
++    hash = "sha256-GH3LjAeMIHmFbJoKGoeeNteP4Ma2+kIC5rAxObdziKg=";
+   };
+ 
+-  vendorSha256 = null;
++  vendorHash = null;
+ 
+-  buildInputs = [ libkrb5 ];
++  buildInputs = [ gpgme ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  patchPhase = ''
+-    patchShebangs ./hack
+-  '';
+-
+-  buildPhase = ''
+-    # Openshift build require this variables to be set
+-    # unless there is a .git folder which is not the case with fetchFromGitHub
+-    export SOURCE_GIT_COMMIT=${gitCommit}
+-    export SOURCE_GIT_TAG=v${version}
+-    export SOURCE_GIT_TREE_STATE=clean
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/openshift/oc/pkg/version.commitFromGit=${gitCommit}"
++    "-X github.com/openshift/oc/pkg/version.versionFromGit=v${version}"
++  ];
+ 
+-    make all
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp oc $out/bin
++  doCheck = false;
+ 
++  postInstall = ''
++    # Install man pages.
+     mkdir -p man
+-    ./genman man oc
++    $out/bin/genman man oc
+     installManPage man/*.1
+ 
+-    installShellCompletion --bash contrib/completions/bash/*
+-    installShellCompletion --zsh contrib/completions/zsh/*
++    # Remove unwanted tooling.
++    rm $out/bin/clicheck $out/bin/gendocs $out/bin/genman
++
++    # Install shell completions.
++    installShellCompletion --cmd oc \
++      --bash <($out/bin/oc completion bash) \
++      --fish <($out/bin/oc completion fish) \
++      --zsh <($out/bin/oc completion zsh)
+   '';
+ 
+   passthru.tests.version = testers.testVersion {
