@@ -1,51 +1,54 @@
 From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] python3Packages.dvc-studio-client: init at 0.3.0
-Date: Fri, 27 Jan 2023 22:43:04 +0000
-Message-ID: <213038.patch.31caa6a85039@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] python3Packages.iterative-telemetry: init at 0.0.7
+Date: Fri, 27 Jan 2023 22:43:05 +0000
+Message-ID: <213038.patch.4360f88a6407@nixpkgs.nixlore.dev>
 In-Reply-To: <213038@nixpkgs.nixlore.dev>
 References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/31caa6a850398dcc253298ea840b81457aefbb72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/4360f88a64075b9a784d8f35f5cfc9704833a3a1
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dvc-studio-client/default.nix             | 51 +++++++++++++++++++
+ .../iterative-telemetry/default.nix           | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/dvc-studio-client/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iterative-telemetry/default.nix
 
-diff --git a/pkgs/development/python-modules/dvc-studio-client/default.nix b/pkgs/development/python-modules/dvc-studio-client/default.nix
+diff --git a/pkgs/development/python-modules/iterative-telemetry/default.nix b/pkgs/development/python-modules/iterative-telemetry/default.nix
 new file mode 100644
-index 000000000000..933f2db6bda9
+index 000000000000..c6e211539103
 --- /dev/null
-+++ b/pkgs/development/python-modules/dvc-studio-client/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/iterative-telemetry/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
++, appdirs
 +, buildPythonPackage
++, distro
 +, fetchFromGitHub
-+, gitpython
++, filelock
++, pytestCheckHook
++, pytest-mock
 +, pythonOlder
 +, requests
 +, setuptools-scm
-+, voluptuous
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dvc-studio-client";
-+  version = "0.3.0";
++  pname = "iterative-telemtry";
++  version = "0.0.7";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "iterative";
-+    repo = pname;
++    repo = "telemetry-python";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-LSehY7dIi7UEZim60X0660WzaZp1VuALcxxNCP7Quuk=";
++    hash = "sha256-n67nc9a/Qrz2v1EYbHZb+pGhuMDqofUMpgfD/0BwqLM=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -55,36 +58,39 @@ index 000000000000..933f2db6bda9
 +  ];
 +
 +  propagatedBuildInputs = [
-+    voluptuous
 +    requests
-+    gitpython
++    appdirs
++    filelock
++    distro
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dvc_studio_client"
++    "iterative_telemetry"
 +  ];
 +
-+  # Tests try to access network
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "Library to post data from DVC/DVCLive to Iterative Studio";
-+    homepage = "https://github.com/iterative/dvc-studio-client";
-+    changelog = "https://github.com/iterative/dvc-studio-client/releases/tag/${version}";
++    description = "Common library to send usage telemetry";
++    homepage = "https://github.com/iterative/iterative-telemetry";
++    changelog = "https://github.com/iterative/iterative-telemetry/releases/tag/${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ melling ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb52dba25471..d3e701f887fb 100644
+index d3e701f887fb..7079b2867e89 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3005,6 +3005,8 @@ self: super: with self; {
+@@ -4953,6 +4953,8 @@ self: super: with self; {
  
-   dvc-render = callPackage ../development/python-modules/dvc-render {  };
+   iteration-utilities = callPackage ../development/python-modules/iteration-utilities { };
  
-+  dvc-studio-client = callPackage ../development/python-modules/dvc-studio-client {  };
++  iterative-telemetry = callPackage ../development/python-modules/iterative-telemetry { };
 +
-   dvc-task = callPackage ../development/python-modules/dvc-task {  };
+   iterm2 = callPackage ../development/python-modules/iterm2 { };
  
-   dvclive = callPackage ../development/python-modules/dvclive {  };
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
