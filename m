@@ -1,83 +1,107 @@
 From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] python3Packages.dvc-ssh: init at 2.21.0
-Date: Fri, 27 Jan 2023 22:43:10 +0000
-Message-ID: <213038.patch.973accd6b44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] dvc: 2.17.0 -> 2.43.1
+Date: Fri, 27 Jan 2023 22:43:11 +0000
+Message-ID: <213038.patch.4b4fa338024c@nixpkgs.nixlore.dev>
 In-Reply-To: <213038@nixpkgs.nixlore.dev>
 References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/973accd6b44c93e551801a1d049a23a9c52ef97b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/4b4fa338024c29b94dfe4e8c65d45249a7c44350
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dvc-ssh/default.nix        | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/dvc-ssh/default.nix
+ .../version-management/dvc/default.nix        | 32 ++++++++-----------
+ 1 file changed, 13 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-ssh/default.nix b/pkgs/development/python-modules/dvc-ssh/default.nix
-new file mode 100644
-index 000000000000..2e21c4e8697c
---- /dev/null
-+++ b/pkgs/development/python-modules/dvc-ssh/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, bcrypt
-+, buildPythonPackage
-+, fetchPypi
-+, pythonRelaxDepsHook
-+, setuptools-scm
-+, sshfs
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dvc-ssh";
-+  version = "2.21.0";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-iew/+/Ww6Uvz6Ctvswd8l5YFa3zihYxo1jvTe0ZTW9M=";
-+  };
-+
-+  # Prevent circular dependency
-+  pythonRemoveDeps = [ "dvc" ];
-+
-+  nativeBuildInputs = [ setuptools-scm pythonRelaxDepsHook ];
-+
-+  propagatedBuildInputs = [ bcrypt sshfs ];
-+
-+  # bcrypt is enabled for sshfs in nixpkgs
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "sshfs[bcrypt]" "sshfs"
-+  '';
-+
-+  # Network access is needed for tests
-+  doCheck = false;
-+
-+  pythonCheckImports = [ "dvc_ssh" ];
-+
-+  meta = with lib; {
-+    description = "ssh plugin for dvc";
-+    homepage = "https://pypi.org/project/dvc-ssh/${version}";
-+    changelog = "https://github.com/iterative/dvc-ssh/releases/tag/${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ melling ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bad81a34efbd..253d1f45df19 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3011,6 +3011,8 @@ self: super: with self; {
+diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
+index 1d77307aa9af..8ce779c66b97 100644
+--- a/pkgs/applications/version-management/dvc/default.nix
++++ b/pkgs/applications/version-management/dvc/default.nix
+@@ -10,21 +10,21 @@
  
-   dvc-s3 = callPackage ../development/python-modules/dvc-s3 { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dvc";
+-  version = "2.17.0";
+-  format = "setuptools";
++  version = "2.43.1";
++  format = "pyproject";
  
-+  dvc-ssh = callPackage ../development/python-modules/dvc-ssh { };
-+
-   dvc-studio-client = callPackage ../development/python-modules/dvc-studio-client {  };
+   src = fetchFromGitHub {
+     owner = "iterative";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-P0J+3TNHGqMw3krfs1uLnf8nEiIBK6UrrB37mY+fBA0=";
++    hash = "sha256-FwJErwAVWFZ95wzBalGi9o+8BTtcGvnC9uQE1qTUaBs=";
+   };
  
-   dvc-task = callPackage ../development/python-modules/dvc-task {  };
+   postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "grandalf==0.6" "grandalf" \
+-      --replace "scmrepo==0.0.25" "scmrepo" \
+-      --replace "pathspec>=0.9.0,<0.10.0" "pathspec"
++    substituteInPlace pyproject.toml \
++      --replace "scmrepo==0.1.6" "scmrepo" \
++      --replace "iterative-telemetry==0.0.6" "iterative-telemetry" \
++      --replace "dvc-data==0.35.1" "dvc-data"
+     substituteInPlace dvc/daemon.py \
+       --subst-var-by dvc "$out/bin/dcv"
+   '';
+@@ -34,32 +34,29 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+-    aiohttp-retry
+     appdirs
+     colorama
+     configobj
+-    dictdiffer
+-    diskcache
+     distro
+     dpath
+     dvclive
+     dvc-data
+     dvc-render
++    dvc-studio-client
+     dvc-task
+     flatten-dict
+     flufl_lock
+     funcy
+     grandalf
+-    nanotime
++    hydra-core
++    iterative-telemetry
+     networkx
+     packaging
+     pathspec
+-    ply
+     psutil
+     pydot
+     pygtrie
+     pyparsing
+-    python-benedict
+     requests
+     rich
+     ruamel-yaml
+@@ -73,16 +70,13 @@ python3.pkgs.buildPythonApplication rec {
+     voluptuous
+     zc_lockfile
+   ] ++ lib.optionals enableGoogle [
+-    gcsfs
+-    google-cloud-storage
++    dvc-gs
+   ] ++ lib.optionals enableAWS [
+-    aiobotocore
+-    boto3
+-    s3fs
++    dvc-s3
+   ] ++ lib.optionals enableAzure [
+     dvc-azure
+   ] ++ lib.optionals enableSSH [
+-    bcrypt
++    dvc-ssh
+   ] ++ lib.optionals (pythonOlder "3.8") [
+     importlib-metadata
+   ] ++ lib.optionals (pythonOlder "3.9") [
