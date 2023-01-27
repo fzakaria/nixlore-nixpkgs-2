@@ -1,34 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support/cc-wrapper:_pass_in_non-existent_?= =?utf-8?q?--sysroot=3D_to_untangle=E2=80=A6?=
-Date: Fri, 27 Jan 2023 19:34:44 +0000
-Message-ID: <210004.c1406985704@nixpkgs.nixlore.dev>
-In-Reply-To: <210004@nixpkgs.nixlore.dev>
-References: <210004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aaxtomp3: use resholve not PATH
+Date: Fri, 27 Jan 2023 20:31:58 +0000
+Message-ID: <209620.merged.1674851518@nixpkgs.nixlore.dev>
+In-Reply-To: <209620@nixpkgs.nixlore.dev>
+References: <209620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210004#issuecomment-1406985704
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209620
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`usbmuxd2` exposed the fact that our `gcc`'s `lib` lacks `libstdc++fs.la`:
-```
-$ find $(nix-build --no-link -A stdenv.cc.cc.lib) | fgrep libstdc | unnix
-
-/<<NIX>>/gcc-11.3.0-lib/lib/libstdc++fs.la
-
-/<<NIX>>/gcc-11.3.0-lib/lib/libstdc++.la
-/<<NIX>>/gcc-11.3.0-lib/lib/libstdc++.so.6.0.29
-/<<NIX>>/gcc-11.3.0-lib/lib/libstdc++.so
-/<<NIX>>/gcc-11.3.0-lib/lib/libstdc++.so.6
-```
-Note: `libstdc++fs.la` is alone here.
-
-It was forgotten in non-lib output:
-```
-$ find $(nix-build --no-link -A stdenv.cc.cc) | fgrep libstdc | unnix
-/<<NIX>>/gcc-11.3.0/lib/libstdc++.a
-/<<NIX>>/gcc-11.3.0/lib/libstdc++fs.a
-```
-I'll think of a local `clangStdenv` workaround (or a fix). Only 20 packages seem to use it, might not be too large to rebuild.
+Merged into master as 6270862c808bfd6691ee1e13f853fdc7a6ec9c47.
