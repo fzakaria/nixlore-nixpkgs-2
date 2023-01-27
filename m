@@ -1,37 +1,43 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chex: fix build
-Date: Fri, 27 Jan 2023 08:40:47 +0000
-Message-ID: <212920.c1406183426@nixpkgs.nixlore.dev>
-In-Reply-To: <212920@nixpkgs.nixlore.dev>
-References: <212920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kinfocenter: add required tools
+Date: Fri, 27 Jan 2023 08:41:29 +0000
+Message-ID: <212921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212920#issuecomment-1406183426
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212921
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-optax is now building, there are some dependency issues for tensorflow which is breaking dalle-mini
+###### Description of changes
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+kinfocenter can give us quite a bit of information, but it requires a number of tools available. This PR pulls in those tools.
 
-  2 packages marked as broken and skipped:
+Fixes: #212549
 
-- python310Packages.distrax
-- python310Packages.rlax
+###### Things done
 
-  5 packages failed to build:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.dalle-mini
-- python310Packages.elegy
-- python310Packages.flax
-- python310Packages.treex
-- python310Packages.vqgan-jax
-
-  4 packages built:
-
-- python310Packages.chex
-- python310Packages.optax
-- python311Packages.chex
-- python311Packages.optax
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212921
+base-commit: ebf6fc346e63699f455c871cd8993db6d93cdd0a
