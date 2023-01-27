@@ -1,17 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Puddletag fails to run
-Date: Fri, 27 Jan 2023 02:54:12 +0000
-Message-ID: <212738.c1405954425@nixpkgs.nixlore.dev>
-In-Reply-To: <212738@nixpkgs.nixlore.dev>
-References: <212738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rvvm: init at 0.5-20230125.4de27d7
+Date: Fri, 27 Jan 2023 03:06:12 +0000
+Message-ID: <212710.rc1088548221@nixpkgs.nixlore.dev>
+In-Reply-To: <212710.patch.b67ea20d4ca3@nixpkgs.nixlore.dev>
+References: <212710@nixpkgs.nixlore.dev> <212710.patch.b67ea20d4ca3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212738#issuecomment-1405954425
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212710#discussion_r1088548221
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There’s definitely an impurity somewhere - it’s working perfectly fine here.
+> diff --git a/pkgs/applications/virtualization/rvvm/default.nix b/pkgs/applications/virtualization/rvvm/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, stdenv, fetchFromGitHub, SDL_compat }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "rvvm";
+> +  version = "0.5-20230125.${builtins.substring 0 7 src.rev}";
 
-I hadn’t used it in a while, but it runs with `nix run nixpkgs#puddletag' as well as from my slightly outdated `nixos-unstable` currently on this machine.
+The nixpkgs naming convention for unstable packages is `unstable-YYYY-MM-DD`
