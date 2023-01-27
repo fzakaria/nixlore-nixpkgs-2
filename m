@@ -1,60 +1,45 @@
 From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glom crashes when making new file
-Date: Fri, 27 Jan 2023 17:50:40 +0000
-Message-ID: <212991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glom: switch to postgresql_11
+Date: Fri, 27 Jan 2023 17:54:25 +0000
+Message-ID: <212992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212992
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```debug: bool Glom::Frame_Glom::connection_request_password_and_choose_new_database_name(): unused database name successfully found: glom_untitled
-SUGGEST META UPDATE Returned FALSE: column c.consrc does not exist
-LINE 1: ...S "constraint_type", CASE c.contype WHEN 'c' THEN c.consrc E...
-                                                             ^
-HINT:  Perhaps you meant to reference the column "c.conkey" or the column "c.conbin".
-SUGGEST META UPDATE Returned FALSE: column c.consrc does not exist
-LINE 1: ...S "constraint_type", CASE c.contype WHEN 'c' THEN c.consrc E...
-                                                             ^
-HINT:  Perhaps you meant to reference the column "c.conkey" or the column "c.conbin".
-SUGGEST META UPDATE Returned FALSE: column c.consrc does not exist
-LINE 1: ...S "constraint_type", CASE c.contype WHEN 'c' THEN c.consrc E...
-                                                             ^
-HINT:  Perhaps you meant to reference the column "c.conkey" or the column "c.conbin".
-bool Glom::DbUtils::update_gda_metastore_for_table(const Glib::ustring&): update_meta_store_table() failed: column c.consrc does not exist
-LINE 1: ...S "constraint_type", CASE c.contype WHEN 'c' THEN c.consrc E...
-                                                             ^
-HINT:  Perhaps you meant to reference the column "c.conkey" or the column "c.conbin".
-bool Glom::DbUtils::add_standard_tables(const std::shared_ptr<const Glom::Document>&): add_standard_tables(): create_table(prefs) failed.
-bool Glom::DbUtils::create_database(const std::shared_ptr<Glom::Document>&, const Glib::ustring&, const Glib::ustring&, const std::function<void()>&): add_standard_tables() failed.
-void Glom::Utils::get_glade_widget_with_warning(const string&, const Glib::ustring&, T_Widget*&) [with T_Widget = Gtk::Dialog; std::string = std::__cxx11::basic_string<char>]: The resource at “/org/gnome/glom/data/ui/glom_developer.glade” does not exist
-```
-### Steps To Reproduce
-1. Open glom
-2. Make new file
+###### Description of changes
 
-### Additional context
-Glom doesn't support above postgres11 according to this upstream bug report: https://gitlab.gnome.org/GNOME/glom/-/issues/9
+Switch from postgresql_14 to postgresql_11.
 
-On nixpkgs master@42bee50625c
+Glom doesn't support versions above postgres11: https://gitlab.gnome.org/GNOME/glom/-/issues/9
 
-### Notify maintainers
+Fixes #212991. Tested that a new file can be created without crashing now on NixOS x86_64-linux.
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.228, NixOS, 22.11 (Raccoon), 22.11.20230121.339fc3d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `""`
- - channels(r): `""`
- - nixpkgs: `/home/user/src/nixpkgs`
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/212991
+GitHub: https://github.com/NixOS/nixpkgs/pull/212992
+base-commit: ace2a9abd6653bb4566a345fb14ec3b7c679283a
