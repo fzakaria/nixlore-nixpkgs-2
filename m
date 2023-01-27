@@ -1,35 +1,21 @@
-From: "boeyms" <boeyms@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.dtrace: Fix failing build
-Date: Fri, 27 Jan 2023 01:16:36 +0000
-Message-ID: <212096.rc1088495623@nixpkgs.nixlore.dev>
-In-Reply-To: <212096.rc1088297542@nixpkgs.nixlore.dev>
-References: <212096@nixpkgs.nixlore.dev> <212096.rc1088297542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse,mautrix-facebook: fix runtime inclusion of python3 systemd
+Date: Fri, 27 Jan 2023 02:16:06 +0000
+Message-ID: <212391.c1405934898@nixpkgs.nixlore.dev>
+In-Reply-To: <212391@nixpkgs.nixlore.dev>
+References: <212391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212096#discussion_r1088495623
-X-GitHub-Login: boeyms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212391#issuecomment-1405934898
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix b/pkgs/os-specific/darwin/apple-source-releases/dtrace/default.nix
-> @@ -1,9 +1,11 @@
-> [...]
-> +, CoreSymbolication     # Reverse-engineered private framework headers
-> +, CoreSymbolicationStub # Dylib symbol stub
->  , xnu, bison, flex, darling, stdenv, fixDarwinDylibNames }:
->  
->  appleDerivation {
->    nativeBuildInputs = [ xcbuildHook flex bison fixDarwinDylibNames ];
-> -  buildInputs = [ CoreSymbolication darling xnu ];
-> +  buildInputs = [ CoreSymbolication CoreSymbolicationStub darling xnu ];
+This was my fault, I screwed up.  Thank you for cleaning up the mess.
 
-Oh.  I thought that there must have been something in addition to the expression language's laziness at play, because otherwise I figured that there would just be
-```
-{ pkgs }:
+> I am wondering myself why this easy to spot mistake was not caught in review.
 
-# optional, to enable `packageFoo` instead of `pkgs.packageFoo`
-with pkgs;
-...
-```
-all over the place, but issue comments and the code itself suggested to me that that's frowned upon.
+Because it's not easy to spot.  The `systemd` there comes from a `with python3.pkgs`.  Dynamic scoping (`with`) is fundamentally error prone.  The `with` construct should be avoided when possible, and applied to small subexpressions (not entire derivations) elsewhere.
+
+But crapping on reviewers here is not cool.
