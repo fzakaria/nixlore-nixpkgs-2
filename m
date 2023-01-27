@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayrbar: Init at 0.3.4
-Date: Fri, 27 Jan 2023 03:26:35 +0000
-Message-ID: <212877.r1272083240@nixpkgs.nixlore.dev>
-In-Reply-To: <212877@nixpkgs.nixlore.dev>
-References: <212877@nixpkgs.nixlore.dev>
+Subject: Re: ripgrep doesn't build on aarch64-linux (binfmt)
+Date: Fri, 27 Jan 2023 03:26:53 +0000
+Message-ID: <212853.c1405971960@nixpkgs.nixlore.dev>
+In-Reply-To: <212853@nixpkgs.nixlore.dev>
+References: <212853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212877#pullrequestreview-1272083240
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212853#issuecomment-1405971960
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I can confirm binfmt fails and native succeeds.
