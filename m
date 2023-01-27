@@ -1,30 +1,15 @@
-From: "Ben Orchard" <thefirstmuffinman@gmail.com>
+From: "raehik" <raehik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.bytepatch: unmark broken
-Date: Fri, 27 Jan 2023 14:33:44 +0000
-Message-ID: <212967.patch.4cf2e4c26ee3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.bytepatch: unmark broken
+Date: Fri, 27 Jan 2023 14:35:11 +0000
+Message-ID: <212967.c1406587531@nixpkgs.nixlore.dev>
 In-Reply-To: <212967@nixpkgs.nixlore.dev>
 References: <212967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212967/commits/4cf2e4c26ee3f9ede0421aaa6b2dd7660674b5f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212967#issuecomment-1406587531
 X-GitHub-Login: raehik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index e1ee3b669e66..3659468d9b49 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -511,7 +511,6 @@ broken-packages:
-   - byline
-   - by-other-names
-   - bytearray-parsing
--  - bytepatch
-   - bytestring-aeson-orphans
-   - bytestring-arbitrary
-   - bytestring-class
+Do I add the regenerated `hackage-packages.nix` here? I suppose the CI should fail without it. *Edit: I've snuck a temporary commit bumping the Hackage set in so we can watch lights go green together. (For next time, what's the regular procedure here?)*
