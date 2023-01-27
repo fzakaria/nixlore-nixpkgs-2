@@ -1,17 +1,15 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add libreoffice-still-qt
-Date: Fri, 27 Jan 2023 19:27:46 +0000
-Message-ID: <213005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aenum: switch to pytestCheckHook
+Date: Fri, 27 Jan 2023 19:30:39 +0000
+Message-ID: <212933.merged.1674847839@nixpkgs.nixlore.dev>
+In-Reply-To: <212933@nixpkgs.nixlore.dev>
+References: <212933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213005
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212933
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-It would be nice to have libreoffice-still-qt, to have a stable version of libreoffice (still) with kde integration (qt). In my undestranding, so far we only have libreoffice-qt which is the fresh version cf. https://github.com/NixOS/nixpkgs/issues/57846
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/213005
+Merged into master as 226fcccc9a1d9d5f4e74f3c5ce4ec7c9abcc8c2a.
