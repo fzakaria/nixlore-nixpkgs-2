@@ -1,23 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal_tables: 1.2.0 -> git-3ce22da
-Date: Fri, 27 Jan 2023 10:37:48 +0000
-Message-ID: <209072.rc1088811492@nixpkgs.nixlore.dev>
-In-Reply-To: <209072.patch.70c759ae2bcf@nixpkgs.nixlore.dev>
-References: <209072@nixpkgs.nixlore.dev> <209072.patch.70c759ae2bcf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add llvm packages 15
+Date: Fri, 27 Jan 2023 11:13:40 +0000
+Message-ID: <209536.c1406355475@nixpkgs.nixlore.dev>
+In-Reply-To: <209536@nixpkgs.nixlore.dev>
+References: <209536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209072#discussion_r1088811492
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#issuecomment-1406355475
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/temporal_tables.nix b/pkgs/servers/sql/postgresql/ext/temporal_tables.nix
-> @@ -2,15 +2,15 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "temporal_tables";
-> -  version = "1.2.0";
-> +  version = "git-3ce22da";
+> Oh, forgot to say [#194634 (review)](https://github.com/NixOS/nixpkgs/pull/194634#pullrequestreview-1269617412) also for this PR.
 
-The convention is to name it `unstable-YYYY-MM-DD`
+It is already on master. Do you want I rebase ?
