@@ -1,15 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libreoffice Base crashes at start
-Date: Fri, 27 Jan 2023 06:11:33 +0000
-Message-ID: <212659.c1406065567@nixpkgs.nixlore.dev>
-In-Reply-To: <212659@nixpkgs.nixlore.dev>
-References: <212659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poke: 2.4 -> 3.0
+Date: Fri, 27 Jan 2023 07:33:20 +0000
+Message-ID: <212675.c1406124318@nixpkgs.nixlore.dev>
+In-Reply-To: <212675@nixpkgs.nixlore.dev>
+References: <212675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212659#issuecomment-1406065567
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212675#issuecomment-1406124318
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you try with the qt version? I did just that on unstable and it was fine.
+> The build seems to fail on aarch64-darwin.
+
+Yeah, due to `staging` target it times out building `llvm`: `error: building of '/nix/store/q2cwsidw0a2041pgxp6ir9dxz2z8mfbn-llvm-11.1.0.drv!lib,out' from .drv file timed out after 3600 seconds`.
+
+Switched to `draft` for now.
