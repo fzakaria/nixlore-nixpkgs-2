@@ -1,41 +1,53 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kicad: 6.0.10 -> 6.0.11
-Date: Fri, 27 Jan 2023 06:32:05 +0000
-Message-ID: <212908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad: 6.0.10 -> 6.0.11
+Date: Fri, 27 Jan 2023 06:32:06 +0000
+Message-ID: <212908.patch.b0c281fe068d@nixpkgs.nixlore.dev>
+In-Reply-To: <212908@nixpkgs.nixlore.dev>
+References: <212908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212908/commits/b0c281fe068de4de8ee096ed63ac4c8c09179761
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.kicad.org/blog/2023/01/KiCad-6.0.11-Release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212908
-base-commit: 3875a3e3e1ca2fa7e17fc45a1dbf92551f1b9db7
+ .../science/electronics/kicad/versions.nix       | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
+index 811a40585363..cc567ae7114d 100644
+--- a/pkgs/applications/science/electronics/kicad/versions.nix
++++ b/pkgs/applications/science/electronics/kicad/versions.nix
+@@ -3,22 +3,22 @@
+ {
+   "kicad" = {
+     kicadVersion = {
+-      version =			"6.0.10";
++      version =			"6.0.11";
+       src = {
+-        rev =			"86aedd382b4ece39e27bef209e81792915103704";
+-        sha256 =		"0pz8d96imc0q3nh7npr5zf0jkzi94wchvw57spcrgqfac9yrld3q";
++        rev =			"2627ca5db025d40933329af642df28c4a2193dbf";
++        sha256 =		"1bhzmgs921wv1pc0mpyigmpp630086kmpifc3a91cbkv4xf0akkq";
+       };
+     };
+     libVersion = {
+-      version =			"6.0.10";
++      version =			"6.0.11";
+       libSources = {
+-        symbols.rev =		"3ec40517b37d78faf7ff5504c81362420c4b601f";
++        symbols.rev =		"c2277d1e39c5e9ba5e04ca5ef3eb252a74291375";
+         symbols.sha256 =	"1fwnr8x345jbifk71rhyd4b88c4ijp2rcw3pmivnwfb444hbr1lp";
+-        templates.rev =		"ae2b46f8756d79379b90fec01d4fdde1ccfd73c1";
++        templates.rev =		"049baf307d2fdf5e6138ebab40a8be720b4ae62e";
+         templates.sha256 =	"08zxh83fbygh1x2jhca8nrp3f9kihf7kmg65qmyp95wvps4p5h8v";
+-        footprints.rev =	"24671f7754c74dfa528e6b62ebef33b161aa4ab6";
++        footprints.rev =	"72fb90dda096bd59295ccc2c8c0881ee02a1221c";
+         footprints.sha256 =	"1rs05n1wjb2w3x7xqkkijbdxyw3fj0fph8znvnsxp9bgwaaipd4h";
+-        packages3d.rev =	"417c4ea884a0d1501061f511730604890bbb0a35";
++        packages3d.rev =	"3fc9daed3ca80a1b6f3bbb1ef505f0dc79972d44";
+         packages3d.sha256 =	"0nmvfchp25i4bkx6yf7fz1rwy7w6whj2w7mlp02ag3w5v4f137vz";
+       };
+     };
