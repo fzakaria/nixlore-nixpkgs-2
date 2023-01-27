@@ -1,49 +1,64 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oil: 0.12.9 -> 0.14.0
-Date: Fri, 27 Jan 2023 03:59:08 +0000
-Message-ID: <212891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oil: 0.12.9 -> 0.14.0
+Date: Fri, 27 Jan 2023 03:59:09 +0000
+Message-ID: <212891.patch.5eb7be85665f@nixpkgs.nixlore.dev>
+In-Reply-To: <212891@nixpkgs.nixlore.dev>
+References: <212891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212891/commits/5eb7be85665f4d0f051510a92c1d6d03b0487063
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- https://www.oilshell.org/release/0.13.0/changelog.html
-- https://www.oilshell.org/release/0.13.1/changelog.html
-- https://www.oilshell.org/release/0.14.0/changelog.html
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- oil
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212891
-base-commit: ac7a109da40bd843a4c5e5d2ba6f69d6b8e145f7
+ pkgs/shells/oil/default.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+index bff43f683fae..ec2909109188 100644
+--- a/pkgs/shells/oil/default.nix
++++ b/pkgs/shells/oil/default.nix
+@@ -1,16 +1,24 @@
+-{ stdenv, lib, fetchurl, withReadline ? true, readline }:
++{ stdenv, lib, fetchurl, symlinkJoin, withReadline ? true, readline }:
+ 
++let
++  readline-all = symlinkJoin {
++    name = "readline-all"; paths = [ readline readline.dev ];
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "oil";
+-  version = "0.12.9";
++  version = "0.14.0";
+ 
+   src = fetchurl {
+     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    hash = "sha256-HY/SZiVOfOrA69gGxEp+qdRnuTJ72XveAk9Xp45zcf8=";
++    hash = "sha256-ZrT2vHfbc0S9Q9e9lDiyptfSC3CIiQs8Co9FODil7oY=";
+   };
+ 
+   postPatch = ''
+     patchShebangs build
++    # TODO: workaround for https://github.com/oilshell/oil/issues/1467
++    #       check for removability on updates :)
++    substituteInPlace configure --replace "echo '#define HAVE_READLINE 1'" "echo '#define HAVE_READLINE 1' && return 0"
+   '';
+ 
+   preInstall = ''
+@@ -19,7 +27,12 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+   buildInputs = lib.optional withReadline readline;
+-  configureFlags = lib.optional withReadline "--with-readline";
++  configureFlags = [
++    "--datarootdir=${placeholder "out"}"
++  ] ++ lib.optionals withReadline [
++    "--with-readline"
++    "--readline=${readline-all}"
++  ];
+ 
+   # Stripping breaks the bundles by removing the zip file from the end.
+   dontStrip = true;
