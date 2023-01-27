@@ -1,41 +1,104 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.tensorly: 0.7.0 -> 0.8.0
-Date: Fri, 27 Jan 2023 17:54:53 +0000
-Message-ID: <212993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.tensorly: 0.7.0 -> 0.8.0
+Date: Fri, 27 Jan 2023 17:54:54 +0000
+Message-ID: <212993.patch.e07bc3dc0d38@nixpkgs.nixlore.dev>
+In-Reply-To: <212993@nixpkgs.nixlore.dev>
+References: <212993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212993/commits/e07bc3dc0d387e154326bf7aae120bdeebb06a0a
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212993
-base-commit: 0ca4180e7c8f2bd102501641d43888eb9bdfa1ec
+ .../python-modules/tensorly/default.nix       | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorly/default.nix b/pkgs/development/python-modules/tensorly/default.nix
+index 52b3be102a20..0de6a2ff9eed 100644
+--- a/pkgs/development/python-modules/tensorly/default.nix
++++ b/pkgs/development/python-modules/tensorly/default.nix
+@@ -1,16 +1,16 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+ , fetchFromGitHub
+ , numpy
+ , pytestCheckHook
+ , pythonOlder
+ , scipy
+-, sparse
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tensorly";
+-  version = "0.7.0";
++  version = "0.8.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -18,29 +18,35 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-VcX3pCczZQUYZaD7xrrkOcj0QPJt28cYTwpZm5D/X3c=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-6iZvUgsoYf8fDGEuAODgfr4jCkiJwaJXlQUAsaOF9JU=";
+   };
+ 
+   propagatedBuildInputs = [
+     numpy
+     scipy
+-    sparse
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    # nose is not actually required for anything
+-    # (including testing with the minimal dependencies)
+-    substituteInPlace setup.py \
+-      --replace ", 'nose'" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "tensorly"
++    "tensorly.base"
++    "tensorly.cp_tensor"
++    "tensorly.tucker_tensor"
++    "tensorly.tt_tensor"
++    "tensorly.tt_matrix"
++    "tensorly.parafac2_tensor"
++    "tensorly.tenalg"
++    "tensorly.decomposition"
++    "tensorly.regression"
++    "tensorly.metrics"
++    "tensorly.random"
++    "tensorly.datasets"
++    "tensorly.plugins"
++    "tensorly.contrib"
+   ];
+ 
+   pytestFlagsArray = [
+@@ -48,6 +54,8 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
++    # tries to download data:
++    "test_kinetic"
+     # AssertionError: Partial_SVD took too long, maybe full_matrices set wrongly
+     "test_svd_time"
+   ];
+@@ -57,5 +65,6 @@ buildPythonPackage rec {
+     homepage = "https://tensorly.org/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bcdarwin ];
++    broken = stdenv.isLinux && stdenv.isAarch64;  # test failures: test_TTOI and test_validate_tucker_rank
+   };
+ }
