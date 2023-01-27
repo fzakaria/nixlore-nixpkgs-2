@@ -1,29 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracut: init at 059
-Date: Fri, 27 Jan 2023 02:54:17 +0000
-Message-ID: <210075.rc1088543793@nixpkgs.nixlore.dev>
-In-Reply-To: <210075.rc1088543271@nixpkgs.nixlore.dev>
-References: <210075@nixpkgs.nixlore.dev> <210075.rc1088543271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm-session-manager: Build from source; 1.2.331.0 -> 1.2.398.0
+Date: Fri, 27 Jan 2023 04:18:09 +0000
+Message-ID: <210082.rc1088571647@nixpkgs.nixlore.dev>
+In-Reply-To: <210082.rc1088487438@nixpkgs.nixlore.dev>
+References: <210082@nixpkgs.nixlore.dev> <210082.rc1088487438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1088543793
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210082#discussion_r1088571647
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dracut/default.nix b/pkgs/os-specific/linux/dracut/default.nix
-> @@ -0,0 +1,128 @@
+> diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+> @@ -1,51 +1,37 @@
 > [...]
-> +, findutils
-> +, glibc
-> +, gnugrep
-> +, gnused
-> +, gnutar
-> +, gzip
-> +, kbd
-> +, lvm2
+>    installPhase = ''
+> -    runHook preInstall
+> -
+> -    install -m755 -D ${archivePath}/bin/session-manager-plugin $out/bin/session-manager-plugin
+> -
+> -    runHook postInstall
+> +    mkdir -p $out/bin
+> +    cp "$NIX_BUILD_TOP/go/bin/sessionmanagerplugin-main" $out/bin/session-manager-plugin
 
-Technically you don't just remove optional dependencies. It makes sense for nix to have multiple entrypoints, so you can have a base package with just the minimum, then have flags that enable various features, then provide entrypoints that enable those flags as alternative entrypoints.
-
-See things like vim, which as a `vimHugeX` variant.
+Hi! Thanks for the review. Not sure why I had it at all, must have copied it from somewhere. It’s not needed though, so I’ve removed it as well as rebased on master and verified build and basic usage again.
