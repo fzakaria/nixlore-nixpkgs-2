@@ -1,23 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvq: init at 1.17.11
-Date: Fri, 27 Jan 2023 02:41:45 +0000
-Message-ID: <212722.rc1088539217@nixpkgs.nixlore.dev>
-In-Reply-To: <212722.rc1088257173@nixpkgs.nixlore.dev>
-References: <212722@nixpkgs.nixlore.dev> <212722.rc1088257173@nixpkgs.nixlore.dev>
+Subject: Re: Puddletag fails to run
+Date: Fri, 27 Jan 2023 02:54:12 +0000
+Message-ID: <212738.c1405954425@nixpkgs.nixlore.dev>
+In-Reply-To: <212738@nixpkgs.nixlore.dev>
+References: <212738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212722#discussion_r1088539217
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212738#issuecomment-1405954425
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/csvq/default.nix b/pkgs/development/tools/csvq/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildGoModule, fetchFromGitHub, lib }:
-> +
-> +buildGoModule rec {
-> +  pname = "csvq";
-> +  version = "1.17.1";
+There’s definitely an impurity somewhere - it’s working perfectly fine here.
 
-@pinn3 fixed in the latest push.
+I hadn’t used it in a while, but it runs with `nix run nixpkgs#puddletag' as well as from my slightly outdated `nixos-unstable` currently on this machine.
