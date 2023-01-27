@@ -1,20 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Fri, 27 Jan 2023 19:05:45 +0000
-Message-ID: <212801.rc1089321867@nixpkgs.nixlore.dev>
-In-Reply-To: <212801.rc1088505054@nixpkgs.nixlore.dev>
-References: <212801@nixpkgs.nixlore.dev> <212801.rc1088505054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
+Date: Fri, 27 Jan 2023 19:08:05 +0000
+Message-ID: <212803.rc1089324175@nixpkgs.nixlore.dev>
+In-Reply-To: <212803.rc1088503301@nixpkgs.nixlore.dev>
+References: <212803@nixpkgs.nixlore.dev> <212803.rc1088503301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1089321867
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1089324175
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/frink/default.nix b/pkgs/development/tools/frink/default.nix
-> @@ -0,0 +1,35 @@
-> +{ pkgs }:
-> +with pkgs;
+> diff --git a/pkgs/tools/text/papeer/default.nix b/pkgs/tools/text/papeer/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  vendorHash = "sha256-M9fe0hHC/u4b36V7Ux/Z/hBgZjYS0Ve50ftPLT4CiAg=";
+> +
+> +  doCheck = false; # uses network
+> +
+> +  meta = src.meta // {
+> +    description = "Convert websites into ebooks and markdown";
+> +    license = lib.licenses.free;
 
-P.S.: not my default lang.
+The punishment for a non-lawyer doing a lawyer's work in the US can be assumed to be worse than the outcomes of acting in ignorance.
