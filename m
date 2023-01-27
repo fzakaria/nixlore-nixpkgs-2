@@ -1,13 +1,13 @@
-From: "LaszloGombos" <LaszloGombos@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dracut: init at 059
-Date: Fri, 27 Jan 2023 02:52:45 +0000
-Message-ID: <210075.rc1088543271@nixpkgs.nixlore.dev>
-In-Reply-To: <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
-References: <210075@nixpkgs.nixlore.dev> <210075.patch.6d8b8438fdbb@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jan 2023 02:54:17 +0000
+Message-ID: <210075.rc1088543793@nixpkgs.nixlore.dev>
+In-Reply-To: <210075.rc1088543271@nixpkgs.nixlore.dev>
+References: <210075@nixpkgs.nixlore.dev> <210075.rc1088543271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1088543271
-X-GitHub-Login: LaszloGombos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210075#discussion_r1088543793
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +, kbd
 > +, lvm2
 
-Some of these are optional dependencies.
+Technically you don't just remove optional dependencies. It makes sense for nix to have multiple entrypoints, so you can have a base package with just the minimum, then have flags that enable various features, then provide entrypoints that enable those flags as alternative entrypoints.
 
-Sorry for the drive by comment. I work on dracut upstream.
-
-As an example lvm2 is only needed by dracut if the host system is actually booting from lvm2 manage storage as an example.
-
-If there is interest (and someone helps me with .nix files), I can help discuss and remove some of these dependencies. 
-
-Even systemd is an optional dependency.
+See things like vim, which as a `vimHugeX` variant.
