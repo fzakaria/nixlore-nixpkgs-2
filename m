@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wireless: fix failure on missing config file
-Date: Fri, 27 Jan 2023 01:48:58 +0000
-Message-ID: <212685.c1405916301@nixpkgs.nixlore.dev>
-In-Reply-To: <212685@nixpkgs.nixlore.dev>
-References: <212685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
+Date: Fri, 27 Jan 2023 02:09:49 +0000
+Message-ID: <212801.rc1088527348@nixpkgs.nixlore.dev>
+In-Reply-To: <212801.patch.cd59cd029950@nixpkgs.nixlore.dev>
+References: <212801@nixpkgs.nixlore.dev> <212801.patch.cd59cd029950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212685#issuecomment-1405916301
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1088527348
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should there be a test added for the wpa supplicant change? One to test that wpa supplicant starts without a config may be useful.
+> diff --git a/pkgs/development/tools/frink/default.nix b/pkgs/development/tools/frink/default.nix
+> @@ -0,0 +1,35 @@
+> +{ pkgs }:
+> +with pkgs;
+> +let
+> +  jar = fetchurl {
+
+Why?
+
+Just put this as `src`.
