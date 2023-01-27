@@ -1,107 +1,43 @@
-From: "Matt Melling" <mattmelling@fastmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] dvc: 2.17.0 -> 2.43.1
-Date: Fri, 27 Jan 2023 22:43:11 +0000
-Message-ID: <213038.patch.4b4fa338024c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] python310Packages.dvc-task: 0.1.11 -> 0.2.0
+Date: Fri, 27 Jan 2023 22:43:12 +0000
+Message-ID: <213038.patch.8501dae21614@nixpkgs.nixlore.dev>
 In-Reply-To: <213038@nixpkgs.nixlore.dev>
 References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/4b4fa338024c29b94dfe4e8c65d45249a7c44350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/8501dae21614a24a165a3376d9786cde1ff87a31
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/dvc/default.nix        | 32 ++++++++-----------
- 1 file changed, 13 insertions(+), 19 deletions(-)
+Diff: https://github.com/iterative/dvc-task/compare/refs/tags/0.1.11...0.2.0
 
-diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
-index 1d77307aa9af..8ce779c66b97 100644
---- a/pkgs/applications/version-management/dvc/default.nix
-+++ b/pkgs/applications/version-management/dvc/default.nix
-@@ -10,21 +10,21 @@
+Changelog: https://github.com/iterative/dvc-task/releases/tag/0.2.0
+---
+ pkgs/development/python-modules/dvc-task/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
+index 21e079492fea..e79f34a6fde2 100644
+--- a/pkgs/development/python-modules/dvc-task/default.nix
++++ b/pkgs/development/python-modules/dvc-task/default.nix
+@@ -15,7 +15,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "dvc";
--  version = "2.17.0";
--  format = "setuptools";
-+  version = "2.43.1";
-+  format = "pyproject";
+ buildPythonPackage rec {
+   pname = "dvc-task";
+-  version = "0.1.11";
++  version = "0.2.0";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
      owner = "iterative";
      repo = pname;
-     rev = version;
--    hash = "sha256-P0J+3TNHGqMw3krfs1uLnf8nEiIBK6UrrB37mY+fBA0=";
-+    hash = "sha256-FwJErwAVWFZ95wzBalGi9o+8BTtcGvnC9uQE1qTUaBs=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0KfH0/rghq+03sFLaR8lsIi4TJuwwca/YhQgILCdHq8=";
++    hash = "sha256-lxK4bo2BYLTEvPIyvjIdFS/36Oh4x1ECagPw9DbYgEg=";
    };
  
-   postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "grandalf==0.6" "grandalf" \
--      --replace "scmrepo==0.0.25" "scmrepo" \
--      --replace "pathspec>=0.9.0,<0.10.0" "pathspec"
-+    substituteInPlace pyproject.toml \
-+      --replace "scmrepo==0.1.6" "scmrepo" \
-+      --replace "iterative-telemetry==0.0.6" "iterative-telemetry" \
-+      --replace "dvc-data==0.35.1" "dvc-data"
-     substituteInPlace dvc/daemon.py \
-       --subst-var-by dvc "$out/bin/dcv"
-   '';
-@@ -34,32 +34,29 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    aiohttp-retry
-     appdirs
-     colorama
-     configobj
--    dictdiffer
--    diskcache
-     distro
-     dpath
-     dvclive
-     dvc-data
-     dvc-render
-+    dvc-studio-client
-     dvc-task
-     flatten-dict
-     flufl_lock
-     funcy
-     grandalf
--    nanotime
-+    hydra-core
-+    iterative-telemetry
-     networkx
-     packaging
-     pathspec
--    ply
-     psutil
-     pydot
-     pygtrie
-     pyparsing
--    python-benedict
-     requests
-     rich
-     ruamel-yaml
-@@ -73,16 +70,13 @@ python3.pkgs.buildPythonApplication rec {
-     voluptuous
-     zc_lockfile
-   ] ++ lib.optionals enableGoogle [
--    gcsfs
--    google-cloud-storage
-+    dvc-gs
-   ] ++ lib.optionals enableAWS [
--    aiobotocore
--    boto3
--    s3fs
-+    dvc-s3
-   ] ++ lib.optionals enableAzure [
-     dvc-azure
-   ] ++ lib.optionals enableSSH [
--    bcrypt
-+    dvc-ssh
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ] ++ lib.optionals (pythonOlder "3.9") [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
