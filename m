@@ -1,41 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.warpinator: 1.4.3 -> 1.4.4
-Date: Fri, 27 Jan 2023 05:43:51 +0000
-Message-ID: <212904.patch.52c228365d11@nixpkgs.nixlore.dev>
-In-Reply-To: <212904@nixpkgs.nixlore.dev>
-References: <212904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracut: fix homepage
+Date: Fri, 27 Jan 2023 05:50:26 +0000
+Message-ID: <212895.merged.1674798626@nixpkgs.nixlore.dev>
+In-Reply-To: <212895@nixpkgs.nixlore.dev>
+References: <212895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212904/commits/52c228365d112f87e4243376ef563f2f82fa42a5
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212895
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/warpinator/compare/1.4.3...1.4.4
----
- pkgs/desktops/cinnamon/warpinator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
-index 8398df6b7c12..7bdfb469c346 100644
---- a/pkgs/desktops/cinnamon/warpinator/default.nix
-+++ b/pkgs/desktops/cinnamon/warpinator/default.nix
-@@ -15,7 +15,7 @@
- 
- python3.pkgs.buildPythonApplication rec  {
-   pname = "warpinator";
--  version = "1.4.3";
-+  version = "1.4.4";
- 
-   format = "other";
- 
-@@ -23,7 +23,7 @@ python3.pkgs.buildPythonApplication rec  {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-blsDOAdfu0N6I+6ZvycL+BIIsZPIjwYm+sJnbZtHJE8=";
-+    hash = "sha256-oHJOwdCvHnPalTHb5E3mNDYBaR9ZvlV1F6ux7nejBlc=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 3875a3e3e1ca2fa7e17fc45a1dbf92551f1b9db7.
