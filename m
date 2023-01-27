@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spotipy: 2.22.0 -> 2.22.1
-Date: Fri, 27 Jan 2023 01:14:19 +0000
-Message-ID: <212845.merged.1674782059@nixpkgs.nixlore.dev>
-In-Reply-To: <212845@nixpkgs.nixlore.dev>
-References: <212845@nixpkgs.nixlore.dev>
+Subject: Re: ripgrep doesn't build on aarch64-linux (binfmt)
+Date: Fri, 27 Jan 2023 01:14:23 +0000
+Message-ID: <212853.c1405888757@nixpkgs.nixlore.dev>
+In-Reply-To: <212853@nixpkgs.nixlore.dev>
+References: <212853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212845
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212853#issuecomment-1405888757
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c759725131ead4d76e2f0ee845f6c3b5650e6afc.
+Also fine on my aarch64-linux machine. I guess it's a ~cross-compilation~ binfmt issue?
