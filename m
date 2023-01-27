@@ -1,41 +1,34 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spin: Add iSpin GUI
-Date: Fri, 27 Jan 2023 07:43:01 +0000
-Message-ID: <212914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spin: Add iSpin GUI
+Date: Fri, 27 Jan 2023 07:43:02 +0000
+Message-ID: <212914.patch.3d81dfd99077@nixpkgs.nixlore.dev>
+In-Reply-To: <212914@nixpkgs.nixlore.dev>
+References: <212914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212914/commits/3d81dfd990774f36cd79ae5400a72e0bbb756feb
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds the iSpin GUI.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212914
-base-commit: 3875a3e3e1ca2fa7e17fc45a1dbf92551f1b9db7
+ pkgs/development/tools/analysis/spin/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/analysis/spin/default.nix b/pkgs/development/tools/analysis/spin/default.nix
+index 62026d527810..6cf84434cdec 100644
+--- a/pkgs/development/tools/analysis/spin/default.nix
++++ b/pkgs/development/tools/analysis/spin/default.nix
+@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     wrapProgram $out/bin/spin --prefix PATH : ${binPath}
++
++    mkdir -p $out/share/spin
++    cp $src/optional_gui/ispin.tcl $out/share/spin
++    makeWrapper $out/share/spin/ispin.tcl $out/bin/ispin \
++      --prefix PATH : $out/bin:${binPath}
+   '';
+ 
+   meta = with lib; {
