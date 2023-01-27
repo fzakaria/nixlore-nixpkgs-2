@@ -1,44 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libfabric: revert to 1.15.1
-Date: Fri, 27 Jan 2023 13:52:36 +0000
-Message-ID: <212961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "libfabric: resort inputs"
+Date: Fri, 27 Jan 2023 13:52:37 +0000
+Message-ID: <212961.patch.1bf7beff0120@nixpkgs.nixlore.dev>
+In-Reply-To: <212961@nixpkgs.nixlore.dev>
+References: <212961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212961/commits/1bf7beff012075c0ae78efa35f05f0915eaa7d24
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Libfabric seems to introduce subtle errors, which are picked up by the test phase of `python3Packges.mpi4py`.
-This may, however, also affect other packages, but is not detected during the build (i.e. any test).
-Since there is no patch or solution at moment, I suggest reverting to the latest known working version until a fix is available.
-
-Closes https://github.com/NixOS/nixpkgs/issues/212220
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 0ac476fae0ecd642d9a2d8180b9a601cf0d0b077.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212961
-base-commit: 1d597d744dc014631c0c84b65998d151293f329e
+ pkgs/development/libraries/libfabric/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfabric/default.nix b/pkgs/development/libraries/libfabric/default.nix
+index 35ad72f8c7e9..05946c277aea 100644
+--- a/pkgs/development/libraries/libfabric/default.nix
++++ b/pkgs/development/libraries/libfabric/default.nix
+@@ -3,11 +3,11 @@
+ , fetchFromGitHub
+ , pkg-config
+ , autoreconfHook
+-, enablePsm2 ? (stdenv.isx86_64 && stdenv.isLinux)
+ , libpsm2
+-, enableOpx ? (stdenv.isx86_64 && stdenv.isLinux)
+ , libuuid
+ , numactl
++, enablePsm2 ? (stdenv.isx86_64 && stdenv.isLinux)
++, enableOpx ? (stdenv.isx86_64 && stdenv.isLinux)
+ }:
+ 
+ stdenv.mkDerivation rec {
