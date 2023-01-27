@@ -1,168 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/pipewire: sync with 0.3.65/master
-Date: Fri, 27 Jan 2023 15:02:56 +0000
-Message-ID: <212974.patch.ff947450debd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pipewire: build with readline 8.1
+Date: Fri, 27 Jan 2023 15:02:57 +0000
+Message-ID: <212974.patch.bfd0aaaa6b93@nixpkgs.nixlore.dev>
 In-Reply-To: <212974@nixpkgs.nixlore.dev>
 References: <212974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212974/commits/ff947450debd86fa902e126c77994328437723e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212974/commits/bfd0aaaa6b93ab3e4d6b3892bb9e77b0aed64d16
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pipewire/daemon/client-rt.conf.json       | 17 ++++++++-
- .../desktops/pipewire/daemon/jack.conf.json   | 37 +++++++++++++++++++
- .../pipewire/daemon/pipewire-pulse.conf.json  | 15 +++++---
- .../pipewire/daemon/pipewire.conf.json        |  8 ++++
- .../desktops/pipewire/wireplumber.nix         |  4 ++
- 5 files changed, 74 insertions(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json b/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
-index 9aa51b61431d..c204606193af 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
-@@ -35,5 +35,20 @@
-     }
-   ],
-   "filter.properties": {},
--  "stream.properties": {}
-+  "stream.properties": {},
-+  "alsa.properties": {},
-+  "alsa.rules": [
-+    {
-+      "matches": [
-+        {
-+          "application.process.binary": "resolve"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "alsa.buffer-bytes": 131072
-+        }
-+      }
-+    }
-+  ]
- }
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json b/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
-index 128178bfa027..f2e396dd28d7 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
-@@ -33,6 +33,43 @@
-       "actions": {
-         "update-props": {}
-       }
-+    },
-+    {
-+      "matches": [
-+        {
-+          "application.process.binary": "jack_bufsize"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "jack.global-buffer-size": true
-+        }
-+      }
-+    },
-+    {
-+      "matches": [
-+        {
-+          "application.process.binary": "qsynth"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "node.pause-on-idle": false,
-+          "node.passive": true
-+        }
-+      }
-+    },
-+    {
-+      "matches": [
-+        {
-+          "client.name": "Mixxx"
-+        }
-+      ],
-+      "actions": {
-+        "update-props": {
-+          "jack.merge-monitor": false
-+        }
-+      }
-     }
-   ]
- }
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
-index 114afbfb0ea4..b1a864853325 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/pipewire-pulse.conf.json
-@@ -32,10 +32,12 @@
-       "args": {}
-     }
-   ],
--  "context.exec": [
-+  "context.exec": [],
-+  "pulse.cmd": [
-     {
--      "path": "pactl",
--      "args": "load-module module-always-sink"
-+      "cmd": "load-module",
-+      "args": "module-always-sink",
-+      "flags": []
-     }
-   ],
-   "stream.properties": {},
-@@ -89,13 +91,14 @@
-     {
-       "matches": [
-         {
--          "application.name": "~speech-dispatcher*"
-+          "application.name": "~speech-dispatcher.*"
-         }
-       ],
-       "actions": {
-         "update-props": {
--          "pulse.min.req": "1024/48000",
--          "pulse.min.quantum": "1024/48000"
-+          "pulse.min.req": "512/48000",
-+          "pulse.min.quantum": "512/48000",
-+          "pulse.idle.timeout": 5
-         }
-       }
-     }
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
-index bf3b2d660827..53fc103d2214 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/pipewire.conf.json
-@@ -70,6 +70,14 @@
-     },
-     {
-       "name": "libpipewire-module-session-manager"
-+    },
-+    {
-+      "name": "libpipewire-module-x11-bell",
-+      "args": {},
-+      "flags": [
-+        "ifexists",
-+        "nofail"
-+      ]
-     }
-   ],
-   "context.objects": [
-diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-index 32490773b5e9..4b36b99aa7c1 100644
---- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
-+++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-@@ -32,6 +32,10 @@ in
-         assertion = !config.services.pipewire.media-session.enable;
-         message = "WirePlumber and pipewire-media-session can't be enabled at the same time.";
-       }
-+      {
-+        assertion = !config.hardware.bluetooth.hsphfpd.enable;
-+        message = "Using Wireplumber conflicts with hsphfpd, as it provides the same functionality. `hardware.bluetooth.hsphfpd.enable` needs be set to false";
-+      }
-     ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 761424d53b54..abc423b1321d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15954,6 +15954,10 @@ with pkgs;
+         pipewireSupport = false;
+       };
+     };
++
++    # the default readline is too old to be found by pkg-config,
++    # and thus meson, and thus pipewire
++    readline = readline81;
+   };
  
-     environment.systemPackages = [ cfg.package ];
+   pipewire-media-session = callPackage ../development/libraries/pipewire/media-session.nix {};
