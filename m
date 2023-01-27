@@ -1,41 +1,44 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ecwolf: better code style for meta.broken, fix GTK game selector
-Date: Fri, 27 Jan 2023 00:54:46 +0000
-Message-ID: <212871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ecwolf: better code style for meta.broken
+Date: Fri, 27 Jan 2023 00:54:47 +0000
+Message-ID: <212871.patch.8e657571279e@nixpkgs.nixlore.dev>
+In-Reply-To: <212871@nixpkgs.nixlore.dev>
+References: <212871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212871/commits/8e657571279e951ea2c67028318defbb0f83bbd6
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+After #211602 was merged, @SuperSandro2000 suggested some code style
+changes for meta.broken. The suggestions were “broken usually goes last
+in meta. That it was first was a mistake from a treewide change. Also a
+short comment why is usually very helpful for people on that platform.”
+[1]. This commit implements those suggestions.
 
-After #211602 was merged, [two](https://github.com/NixOS/nixpkgs/pull/211602#discussion_r1085436433) [flaws](https://github.com/NixOS/nixpkgs/pull/211602#discussion_r1086152074) were noticed. This PR fixes those flaws.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: <https://github.com/NixOS/nixpkgs/pull/211602#discussion_r1085436433>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212871
-base-commit: 379895e3c3028aad1b361dae3f546ea382f503de
+ pkgs/games/ecwolf/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+index 505c76f38f94..eb5863ca9df6 100644
+--- a/pkgs/games/ecwolf/default.nix
++++ b/pkgs/games/ecwolf/default.nix
+@@ -61,11 +61,13 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Enhanched SDL-based port of Wolfenstein 3D for various platforms";
+     homepage = "https://maniacsvault.net/ecwolf/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ sander ];
+     platforms = platforms.all;
++
++    # On Darwin, the linker fails to find a bunch of symbols.
++    broken = stdenv.isDarwin;
+   };
+ }
