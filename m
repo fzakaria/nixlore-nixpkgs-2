@@ -1,46 +1,165 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.switchboard-plug-about: 6.1.0 -> 6.2.0
-Date: Fri, 27 Jan 2023 04:40:10 +0000
-Message-ID: <212896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.switchboard-plug-about: 6.1.0 -> 6.2.0
+Date: Fri, 27 Jan 2023 04:40:11 +0000
+Message-ID: <212896.patch.0e2f5ada7f19@nixpkgs.nixlore.dev>
+In-Reply-To: <212896@nixpkgs.nixlore.dev>
+References: <212896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212896/commits/0e2f5ada7f19380d11cac63ea2da924ce13b4ffe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/170361
-
-- [x] [`Handle Ryzen CPU and AMD GPU vendor string and break on first regex match (#250)`](https://github.com/elementary/switchboard-plug-about/commit/bd38ffcd2f4a6eb1f3c931b6665fe11330c7105c)
-- [x] [`Better memory and storage info (#251)`](https://github.com/elementary/switchboard-plug-about/commit/fc4cdcf205d8c49601bcd5dea16007fd07bffa5a)
-  - Files: `meson.build`
-  - Keywords: `dependency`
-- [x] [`Reboot to Firmware Setup (#253)`](https://github.com/elementary/switchboard-plug-about/commit/45f9360a51c328877c0654d715fc94e94a349ee5)
-- [x] [`FirmwareView: Add missing ellipsis`](https://github.com/elementary/switchboard-plug-about/commit/d7f1640c5d3c8cb80fc1e8f0754452dd70f3a236)
-- [x] [`actions/checkout@v3 (#256)`](https://github.com/elementary/switchboard-plug-about/commit/0c23f6eefa01199f6087a55f6f3594e78b9e796d)
-- [x] [`Update io.elementary.switchboard.about.appdata.xml.in`](https://github.com/elementary/switchboard-plug-about/commit/524104676019393d28e35d47d075c379228547d2)
-- [x] [`Add meson option for overlaying logo on wallpaper (#236)`](https://github.com/elementary/switchboard-plug-about/commit/bf5152a7edb58f087160c7e808baa950807bc4e1)
-  - Files: `meson.build` `meson_options.txt`
-- [x] [`HardwareView: Fix deprecation warnings`](https://github.com/elementary/switchboard-plug-about/commit/79f0700b131b65377d05a4bbf6103c6f9486b314)
-- [x] [`Use /usr/lib/upstream-os-release instead of /etc/upstream-release/lsb-release (#259)`](https://github.com/elementary/switchboard-plug-about/commit/e0b8763777a6ea2e026343d482c13381c7fb346d)
-  - Keywords: `usr`
-- [x] [`Custom layperson-friendly format size (#252)`](https://github.com/elementary/switchboard-plug-about/commit/aa359cd964bff23d5625069f1acbeafacf32e785)
-- [x] [`Release 6.2.0 (#257)`](https://github.com/elementary/switchboard-plug-about/commit/b8608874d764551207bc11e266b2b27a47a802e6)
-  - Tags: `6.2.0`
-  - Files: `meson.build`
-
-----
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212896
-base-commit: c2c67fd2e69239618d9d8fee0795d8c3de860c48
+ .../about/add-wallpaper-option.patch          | 82 -------------------
+ .../apps/switchboard-plugs/about/default.nix  | 17 ++--
+ 2 files changed, 7 insertions(+), 92 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/about/add-wallpaper-option.patch
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/add-wallpaper-option.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/add-wallpaper-option.patch
+deleted file mode 100644
+index 657ea7a260c9..000000000000
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/add-wallpaper-option.patch
++++ /dev/null
+@@ -1,82 +0,0 @@
+-From cc47fa33893e6840463ef8d59f9f4de4b7563726 Mon Sep 17 00:00:00 2001
+-From: Bobby Rong <rjl931189261@126.com>
+-Date: Sat, 4 Dec 2021 22:00:38 +0800
+-Subject: [PATCH] Add meson option for overlaying logo on wallpaper
+-
+----
+- meson.build                        | 8 ++++++++
+- meson_options.txt                  | 1 +
+- src/Views/OperatingSystemView.vala | 8 ++++++++
+- 3 files changed, 17 insertions(+)
+- create mode 100644 meson_options.txt
+-
+-diff --git a/meson.build b/meson.build
+-index 2125de6e..cbe3cadd 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -20,6 +20,14 @@ add_project_arguments(
+- vapi_dir = join_paths(meson.current_source_dir(), 'vapi')
+- add_project_arguments(['--vapidir', vapi_dir], language: 'vala')
+- 
+-+vala_flags = []
+-+
+-+if get_option('wallpaper')
+-+    vala_flags += ['--define', 'WALLPAPER']
+-+endif
+-+
+-+add_project_arguments(vala_flags, language: 'vala')
+-+
+- subdir('data')
+- subdir('src')
+- subdir('po')
+-diff --git a/meson_options.txt b/meson_options.txt
+-new file mode 100644
+-index 00000000..8cef0bb3
+---- /dev/null
+-+++ b/meson_options.txt
+-@@ -0,0 +1 @@
+-+option('wallpaper', type : 'boolean', value : true, description : 'Overlay logo on default wallpaper')
+-diff --git a/src/Views/OperatingSystemView.vala b/src/Views/OperatingSystemView.vala
+-index fdb92e7e..6110d1aa 100644
+---- a/src/Views/OperatingSystemView.vala
+-+++ b/src/Views/OperatingSystemView.vala
+-@@ -39,6 +39,7 @@ public class About.OperatingSystemView : Gtk.Grid {
+-             logo_icon_name = "distributor-logo";
+-         }
+- 
+-+#if WALLPAPER
+-         var logo = new Hdy.Avatar (128, "", false) {
+-             // In case the wallpaper can't be loaded, we don't want an icon or text
+-             icon_name = "invalid-icon-name",
+-@@ -53,6 +54,7 @@ public class About.OperatingSystemView : Gtk.Grid {
+-             }
+-         });
+-         logo.get_style_context ().add_provider (style_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+-+#endif
+- 
+-         var icon = new Gtk.Image () {
+-             icon_name = logo_icon_name + "-symbolic",
+-@@ -64,9 +66,11 @@ public class About.OperatingSystemView : Gtk.Grid {
+-         icon_style_context.add_class ("logo");
+-         icon_style_context.add_provider (style_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
+- 
+-+#if WALLPAPER
+-         var logo_overlay = new Gtk.Overlay ();
+-         logo_overlay.add (logo);
+-         logo_overlay.add_overlay (icon);
+-+#endif
+- 
+-         // Intentionally not using GLib.OsInfoKey.PRETTY_NAME here because we
+-         // want more granular control over text formatting
+-@@ -145,7 +149,11 @@ public class About.OperatingSystemView : Gtk.Grid {
+-             valign = Gtk.Align.CENTER,
+-             vexpand = true
+-         };
+-+#if WALLPAPER
+-         software_grid.attach (logo_overlay, 0, 0, 1, 4);
+-+#else
+-+        software_grid.attach (icon, 0, 0, 1, 4);
+-+#endif
+-         software_grid.attach (title, 1, 0, 3);
+- 
+-         software_grid.attach (kernel_version_label, 1, 2, 3);
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+index 786539d567b1..3c9fc107a978 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
+@@ -8,32 +8,27 @@
+ , vala
+ , libgee
+ , libgtop
++, libgudev
+ , libhandy
+ , granite
+ , gtk3
+ , switchboard
++, udisks2
+ , fwupd
+ , appstream
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-about";
+-  version = "6.1.0";
++  version = "6.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-/8K3xSbzlagOT0zHdXNwEERJP88C+H2I6qJHXwdlTS4=";
++    sha256 = "sha256-MJybc2yAchU6qMqkoRz45QdhR7bj/UFk2nyxcBivsHI=";
+   };
+ 
+-  patches = [
+-    # Introduces a wallpaper meson flag.
+-    # The wallpapaper path does not exist on NixOS, let's just remove the wallpaper.
+-    # https://github.com/elementary/switchboard-plug-about/pull/236
+-    ./add-wallpaper-option.patch
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -48,12 +43,14 @@ stdenv.mkDerivation rec {
+     gtk3
+     libgee
+     libgtop
++    libgudev
+     libhandy
+     switchboard
++    udisks2
+   ];
+ 
+   mesonFlags = [
+-    # This option is introduced in add-wallpaper-option.patch
++    # Does not play nice with the nix-snowflake logo
+     "-Dwallpaper=false"
+   ];
+ 
