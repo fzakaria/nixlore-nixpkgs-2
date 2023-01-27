@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaxtomp3: use resholve not PATH
-Date: Fri, 27 Jan 2023 20:31:58 +0000
-Message-ID: <209620.merged.1674851518@nixpkgs.nixlore.dev>
-In-Reply-To: <209620@nixpkgs.nixlore.dev>
-References: <209620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support/cc-wrapper:_pass_in_non-existent_?= =?utf-8?q?--sysroot=3D_to_untangle=E2=80=A6?=
+Date: Fri, 27 Jan 2023 21:37:51 +0000
+Message-ID: <210004.c1407099283@nixpkgs.nixlore.dev>
+In-Reply-To: <210004@nixpkgs.nixlore.dev>
+References: <210004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210004#issuecomment-1407099283
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6270862c808bfd6691ee1e13f853fdc7a6ec9c47.
+Proposed `usbmuxd2` fix as:
+- [x] : https://github.com/NixOS/nixpkgs/pull/213021
+
+Looking at `godot`.
