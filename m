@@ -1,61 +1,46 @@
 From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] python3Packages.dvc-azure: init at 2.21.0
-Date: Fri, 27 Jan 2023 22:43:09 +0000
-Message-ID: <213038.patch.6cbbb21b6b11@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] python3Packages.dvc-ssh: init at 2.21.0
+Date: Fri, 27 Jan 2023 22:43:10 +0000
+Message-ID: <213038.patch.973accd6b44c@nixpkgs.nixlore.dev>
 In-Reply-To: <213038@nixpkgs.nixlore.dev>
 References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/6cbbb21b6b11168754a6f73ebc35773e42cfdb10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038/commits/973accd6b44c93e551801a1d049a23a9c52ef97b
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/dvc/default.nix        |  3 +-
- .../python-modules/dvc-azure/default.nix      | 41 +++++++++++++++++++
+ .../python-modules/dvc-ssh/default.nix        | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 44 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/dvc-azure/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dvc-ssh/default.nix
 
-diff --git a/pkgs/applications/version-management/dvc/default.nix b/pkgs/applications/version-management/dvc/default.nix
-index 47cd6eb099c6..1d77307aa9af 100644
---- a/pkgs/applications/version-management/dvc/default.nix
-+++ b/pkgs/applications/version-management/dvc/default.nix
-@@ -80,8 +80,7 @@ python3.pkgs.buildPythonApplication rec {
-     boto3
-     s3fs
-   ] ++ lib.optionals enableAzure [
--    azure-identity
--    knack
-+    dvc-azure
-   ] ++ lib.optionals enableSSH [
-     bcrypt
-   ] ++ lib.optionals (pythonOlder "3.8") [
-diff --git a/pkgs/development/python-modules/dvc-azure/default.nix b/pkgs/development/python-modules/dvc-azure/default.nix
+diff --git a/pkgs/development/python-modules/dvc-ssh/default.nix b/pkgs/development/python-modules/dvc-ssh/default.nix
 new file mode 100644
-index 000000000000..40f7a0638927
+index 000000000000..2e21c4e8697c
 --- /dev/null
-+++ b/pkgs/development/python-modules/dvc-azure/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/dvc-ssh/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
-+, adlfs
-+, azure-identity
++, bcrypt
 +, buildPythonPackage
 +, fetchPypi
-+, knack
 +, pythonRelaxDepsHook
-+, setuptools-scm }:
++, setuptools-scm
++, sshfs
++}:
 +
 +buildPythonPackage rec {
-+  pname = "dvc-azure";
++  pname = "dvc-ssh";
 +  version = "2.21.0";
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-VN3QSGb4cLhxX8JV1Pg4/449SJOWv9Tu3kcDGbDwAYw=";
++    hash = "sha256-iew/+/Ww6Uvz6Ctvswd8l5YFa3zihYxo1jvTe0ZTW9M=";
 +  };
 +
 +  # Prevent circular dependency
@@ -63,33 +48,36 @@ index 000000000000..40f7a0638927
 +
 +  nativeBuildInputs = [ setuptools-scm pythonRelaxDepsHook ];
 +
-+  propagatedBuildInputs = [
-+    adlfs azure-identity knack
-+  ];
++  propagatedBuildInputs = [ bcrypt sshfs ];
++
++  # bcrypt is enabled for sshfs in nixpkgs
++  postPatch = ''
++    substituteInPlace setup.cfg --replace "sshfs[bcrypt]" "sshfs"
++  '';
 +
 +  # Network access is needed for tests
 +  doCheck = false;
 +
-+  pythonCheckImports = [ "dvc_azure" ];
++  pythonCheckImports = [ "dvc_ssh" ];
 +
 +  meta = with lib; {
-+    description = "azure plugin for dvc";
-+    homepage = "https://pypi.org/project/dvc-azure/${version}";
-+    changelog = "https://github.com/iterative/dvc-azure/releases/tag/${version}";
++    description = "ssh plugin for dvc";
++    homepage = "https://pypi.org/project/dvc-ssh/${version}";
++    changelog = "https://github.com/iterative/dvc-ssh/releases/tag/${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ melling ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 73170d31f736..bad81a34efbd 100644
+index bad81a34efbd..253d1f45df19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2997,6 +2997,8 @@ self: super: with self; {
+@@ -3011,6 +3011,8 @@ self: super: with self; {
  
-   durus = callPackage ../development/python-modules/durus {  };
+   dvc-s3 = callPackage ../development/python-modules/dvc-s3 { };
  
-+  dvc-azure = callPackage ../development/python-modules/dvc-azure {  };
++  dvc-ssh = callPackage ../development/python-modules/dvc-ssh { };
 +
-   dvc-data = callPackage ../development/python-modules/dvc-data {  };
+   dvc-studio-client = callPackage ../development/python-modules/dvc-studio-client {  };
  
-   dvc-gs = callPackage ../development/python-modules/dvc-gs { };
+   dvc-task = callPackage ../development/python-modules/dvc-task {  };
