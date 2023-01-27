@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ladybird: 2022-11-09
-Date: Thu, 26 Jan 2023 15:12:36 +0000
-Message-ID: <200495.closed.1674745956@nixpkgs.nixlore.dev>
-In-Reply-To: <200495@nixpkgs.nixlore.dev>
-References: <200495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-open-on-gh: 2.2.0 -> 2.3.0
+Date: Fri, 27 Jan 2023 10:42:32 +0000
+Message-ID: <200161.r1272453892@nixpkgs.nixlore.dev>
+In-Reply-To: <200161@nixpkgs.nixlore.dev>
+References: <200161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200495
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200161#pullrequestreview-1272453892
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+diff LGTM
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
