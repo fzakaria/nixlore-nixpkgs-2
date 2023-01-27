@@ -1,17 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl: run `make install` with -j$NIX_BUILD_CORES
-Date: Fri, 27 Jan 2023 08:00:54 +0000
-Message-ID: <212917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl: run `make install` with -j$NIX_BUILD_CORES
+Date: Fri, 27 Jan 2023 08:00:55 +0000
+Message-ID: <212917.patch.f154193b2434@nixpkgs.nixlore.dev>
+In-Reply-To: <212917@nixpkgs.nixlore.dev>
+References: <212917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212917/commits/f154193b2434d63777c9f60a177580063ef10d28
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dammit.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212917
-base-commit: 637a1f98b5589b41533783a54dcfb8142608d32d
+ pkgs/development/libraries/openssl/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 4c322997963a..341e58b30679 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -154,6 +154,12 @@ let
+ 
+     enableParallelBuilding = true;
+ 
++    # openssl3 runs `pod2man` as part of `make install`, which means that the
++    # installPhase takes longer than the buildPhase without this:
++    preInstall = ''
++      installFlagsArray+=("-j$NIX_BUILD_CORES")
++    '';
++
+     postInstall =
+     (if static then ''
+       # OPENSSLDIR has a reference to self
