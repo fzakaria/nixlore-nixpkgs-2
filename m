@@ -1,45 +1,63 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: fix NIX_* environment propagations to scons
-Date: Fri, 27 Jan 2023 22:04:00 +0000
-Message-ID: <213030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: fix NIX_* environment propagations to scons
+Date: Fri, 27 Jan 2023 22:04:01 +0000
+Message-ID: <213030.patch.abcad620c630@nixpkgs.nixlore.dev>
+In-Reply-To: <213030@nixpkgs.nixlore.dev>
+References: <213030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213030/commits/abcad620c630605e3f6a7978085b6c94aaacd2be
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scons build system does not work by default in nixpkgs envoironment as it filters system environment and throws away NIX_* flags:
+scons build system does not work by default in nixpkgs envoironment as
+it filters system environment and throws away NIX_* flags:
 
     https://scons.org/doc/2.1.0/HTML/scons-user/x1750.html
 
 Fix build system to always propagate os.environment.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213030
-base-commit: 33a54c23be28bea931901c5b468d195d6bb99892
+ .../godot/3/dont_clobber_environment.patch    | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/3/dont_clobber_environment.patch b/pkgs/development/tools/godot/3/dont_clobber_environment.patch
+index 74e1241513ba..cfd3113a6aae 100644
+--- a/pkgs/development/tools/godot/3/dont_clobber_environment.patch
++++ b/pkgs/development/tools/godot/3/dont_clobber_environment.patch
+@@ -1,19 +1,23 @@
+-diff --git a/SConstruct b/SConstruct
+-index d138c7b250..c925bf908e 100644
++scons does not use os environment by default:
++  https://scons.org/doc/2.1.0/HTML/scons-user/x1750.html
++
++nixpkgs' cc-wrapper on the other hand relies on various NIX_* variables
++to be passed through like NIX_CFLAGS_COMPILE_BEFORE.
+ --- a/SConstruct
+ +++ b/SConstruct
+-@@ -65,10 +65,10 @@ elif platform_arg == "javascript":
+- # want to have to pull in manually.
+- # Then we prepend PATH to make it take precedence, while preserving SCons' own entries.
+- env_base = Environment(tools=custom_tools)
++@@ -67,14 +67,7 @@ elif platform_arg == "javascript":
++ elif os.name == "nt" and methods.get_cmdline_bool("use_mingw", False):
++     custom_tools = ["mingw"]
++ 
++-# We let SCons build its default ENV as it includes OS-specific things which we don't
++-# want to have to pull in manually.
++-# Then we prepend PATH to make it take precedence, while preserving SCons' own entries.
++-env_base = Environment(tools=custom_tools)
+ -env_base.PrependENVPath("PATH", os.getenv("PATH"))
+ -env_base.PrependENVPath("PKG_CONFIG_PATH", os.getenv("PKG_CONFIG_PATH"))
+ -if "TERM" in os.environ:  # Used for colored output.
+ -    env_base["ENV"]["TERM"] = os.environ["TERM"]
+-+for k in ("TERM", "PATH", "PKG_CONFIG_PATH"):
+-+    if (k in os.environ):
+-+        env_base["ENV"][k] = os.environ[k]
+-+
+-
+++env_base = Environment(ENV = os.environ, tools=custom_tools)
++ 
+  env_base.disabled_modules = []
+  env_base.use_ptrcall = False
