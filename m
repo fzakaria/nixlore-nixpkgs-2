@@ -1,12 +1,12 @@
 From: "fehrenbach" <fehrenbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Fri, 27 Jan 2023 13:38:08 +0000
-Message-ID: <212801.rc1088970838@nixpkgs.nixlore.dev>
-In-Reply-To: <212801.rc1088505054@nixpkgs.nixlore.dev>
-References: <212801@nixpkgs.nixlore.dev> <212801.rc1088505054@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jan 2023 13:39:36 +0000
+Message-ID: <212801.rc1088972157@nixpkgs.nixlore.dev>
+In-Reply-To: <212801.rc1088527787@nixpkgs.nixlore.dev>
+References: <212801@nixpkgs.nixlore.dev> <212801.rc1088527787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1088970838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1088972157
 X-GitHub-Login: fehrenbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,9 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,35 @@
 > +{ pkgs }:
 > +with pkgs;
+> +let
+> +  jar = fetchurl {
+> +    url = "https://frinklang.org/frinkjar/frink.jar";
 
-I suspect you mean "lazy" rather than "sluggish".
-
-I don't quite understand what you mean by "detail your inputs", though. Can you please elaborate?
+Nope, not that I could find :(
+I will contact the author to ask if there are maybe undocumented versioned jars around somewhere.
