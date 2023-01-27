@@ -1,16 +1,21 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "sorpaas" <sorpaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] craftos-pc: 2.6.6 -> 2.7.3
-Date: Fri, 27 Jan 2023 00:43:43 +0000
-Message-ID: <208549.c1405867216@nixpkgs.nixlore.dev>
-In-Reply-To: <208549@nixpkgs.nixlore.dev>
-References: <208549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python-updates - major updates - 2022-12-29
+Date: Fri, 27 Jan 2023 03:36:33 +0000
+Message-ID: <208232.c1405976304@nixpkgs.nixlore.dev>
+In-Reply-To: <208232@nixpkgs.nixlore.dev>
+References: <208232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208549#issuecomment-1405867216
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232#issuecomment-1405976304
+X-GitHub-Login: sorpaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[v2.7.3 has just been released](https://github.com/MCJack123/craftos2/releases/tag/v2.7.3), I'm just going to update existing commits to bump directly from 2.6.6 to 2.7.3
-.
+I *think* this PR broke mailman-web according to [Hydra](https://hydra.nixos.org/build/205412309):
+
+```
+Could not find a version that satisfies the requirement SQLAlchemy>=1.4.18 (from flask-sqlalchemy) (from versions: none)
+```
+
+But haven't done proper bisect so not yet sure.
