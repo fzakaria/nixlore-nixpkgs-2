@@ -1,20 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.26.2 -> 0.26.4
-Date: Fri, 27 Jan 2023 21:29:27 +0000
-Message-ID: <213020.c1407092727@nixpkgs.nixlore.dev>
-In-Reply-To: <213020@nixpkgs.nixlore.dev>
-References: <213020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmlint: fix NIX_* environment propagations to scons
+Date: Fri, 27 Jan 2023 21:29:34 +0000
+Message-ID: <213003.merged.1674854974@nixpkgs.nixlore.dev>
+In-Reply-To: <213003@nixpkgs.nixlore.dev>
+References: <213003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213020#issuecomment-1407092727
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213003
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213020` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- openai (python310Packages.openai)
-- python311Packages.openai
+Merged into staging-next as 33a54c23be28bea931901c5b468d195d6bb99892.
