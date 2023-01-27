@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zigpy: 0.53.0 -> 0.53.1
-Date: Fri, 27 Jan 2023 01:41:22 +0000
-Message-ID: <210518.merged.1674783682@nixpkgs.nixlore.dev>
-In-Reply-To: <210518@nixpkgs.nixlore.dev>
-References: <210518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] deepin(library): init at 20.8
+Date: Fri, 27 Jan 2023 12:07:31 +0000
+Message-ID: <210477.rc1088886891@nixpkgs.nixlore.dev>
+In-Reply-To: <210477.patch.056add9b3f1d@nixpkgs.nixlore.dev>
+References: <210477@nixpkgs.nixlore.dev> <210477.patch.056add9b3f1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210518
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210477#discussion_r1088886891
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4fd5553ff21e46381744dd0de2e27bfa246e1a4.
+> diff --git a/pkgs/desktops/deepin/library/dtkgui/default.nix b/pkgs/desktops/deepin/library/dtkgui/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    dtkcore
+> +    librsvg
+> +    qtimageformats
+> +    freeimage
+> +  ];
+
+Do we really need to do this?
