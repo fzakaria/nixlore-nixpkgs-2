@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yfinance: 0.2.4 -> 0.2.9
-Date: Fri, 27 Jan 2023 08:04:08 +0000
-Message-ID: <212893.merged.1674806648@nixpkgs.nixlore.dev>
-In-Reply-To: <212893@nixpkgs.nixlore.dev>
-References: <212893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: run `make install` with -j$NIX_BUILD_CORES
+Date: Fri, 27 Jan 2023 08:04:22 +0000
+Message-ID: <212918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212893
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212918
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8c7a1312b9e95c645c624b3818a0d97b49f22ed.
+###### Description of changes
+
+The kernel building derivation does the same thing.
+
+Maybe it's time for `setup.sh` to learn `enableParallelInstall=true`?
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] powerpc64le-linux
+  - [ ] aarch64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212918
+base-commit: 637a1f98b5589b41533783a54dcfb8142608d32d
