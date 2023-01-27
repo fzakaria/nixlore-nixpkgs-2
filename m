@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.scooby: 0.7.0 -> 0.7.1
-Date: Fri, 27 Jan 2023 10:38:31 +0000
-Message-ID: <212822.c1406319195@nixpkgs.nixlore.dev>
-In-Reply-To: <212822@nixpkgs.nixlore.dev>
-References: <212822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-gstreamer: 0.3.5 -> 0.4.0; obs-vaapi: init at 0.1.0
+Date: Fri, 27 Jan 2023 10:47:11 +0000
+Message-ID: <212836.c1406328134@nixpkgs.nixlore.dev>
+In-Reply-To: <212836@nixpkgs.nixlore.dev>
+References: <212836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212822#issuecomment-1406319195
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212836#issuecomment-1406328134
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No new failure. `mpi4py` was already broken for [a while](https://hydra.nixos.org/build/206958078) now.
+> Ideally OBS plugins should be in their own directory.
+
+Even though I agree with you, I don't think I should be the one to start the new trend in this PR. It's out-of-scope.
+— What I can+will do, is change the new one since it's introduced in this PR.
