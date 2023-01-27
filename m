@@ -1,17 +1,15 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trash-cli || TypeError: '<' not supported between instances of 'NoneType' and 'datetime.datetime'
-Date: Fri, 27 Jan 2023 04:26:31 +0000
-Message-ID: <212817.c1406004508@nixpkgs.nixlore.dev>
-In-Reply-To: <212817@nixpkgs.nixlore.dev>
-References: <212817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmfocus: 1.3.0 -> 1.4.0
+Date: Fri, 27 Jan 2023 04:29:41 +0000
+Message-ID: <212857.merged.1674793781@nixpkgs.nixlore.dev>
+In-Reply-To: <212857@nixpkgs.nixlore.dev>
+References: <212857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212817#issuecomment-1406004508
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212857
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reporting the issue. I didn't know that it wasn't a problem with the nix package, sorry.
-
-Running `trash-restore --sort none` works so it seems that you are right in your bug report that `trash-cli` can't handle some files in my trash bin.
+Merged into master as c2c67fd2e69239618d9d8fee0795d8c3de860c48.
