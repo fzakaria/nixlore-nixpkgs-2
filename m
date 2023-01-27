@@ -1,15 +1,22 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: 1.5.1 -> 1.6.1
-Date: Fri, 27 Jan 2023 12:41:39 +0000
-Message-ID: <212306.c1406457026@nixpkgs.nixlore.dev>
-In-Reply-To: <212306@nixpkgs.nixlore.dev>
-References: <212306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add qtbase
+Date: Fri, 27 Jan 2023 13:17:33 +0000
+Message-ID: <212460.rc1088951902@nixpkgs.nixlore.dev>
+In-Reply-To: <212460.patch.db509ab8becb@nixpkgs.nixlore.dev>
+References: <212460@nixpkgs.nixlore.dev> <212460.patch.db509ab8becb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212306#issuecomment-1406457026
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212460#discussion_r1088951902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem here is that svt-av1 is a dependency of handbrake, not ffmpeg. So setting svt-av1 to `null` would result in a failing build on aarch64. I haven't been able to figure out if there is a way to build handbrake 1.6.1 without svt-av1.
+> diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+> @@ -59,6 +59,9 @@ with lib;
+>        pinentry = super.pinentry.override { enabledFlavors = [ "curses" "tty" "emacs" ]; withLibsecret = false; };
+>        qemu = super.qemu.override { gtkSupport = false; spiceSupport = false; sdlSupport = false; };
+>        qrencode = super.qrencode.overrideAttrs (_: { doCheck = false; });
+> +      qt5 = super.qt5.overrideScope' (self: super: {
+
+We should name nested self and super something different like self'/super' to not shadow the outer variables.
