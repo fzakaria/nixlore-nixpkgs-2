@@ -1,28 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `isStatic` has no non-function representation, but `nix-env --meta` assumes one exists
-Date: Fri, 27 Jan 2023 09:37:48 +0000
-Message-ID: <212925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailman: 3.3.5 -> 3.3.8
+Date: Fri, 27 Jan 2023 09:38:39 +0000
+Message-ID: <212926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212925
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212926
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am working on this bug.  First reported [here](https://github.com/NixOS/nixpkgs/pull/192197#issuecomment-1406185236).
+###### Description of changes
 
-The root cause of the problem is that there is no "pattern" (see `lib/system/inspect.nix`) representation for `isStatic`.  It is special, unlike all the other platform predicates.  It is this way because `pkgsStatic` exists, and because
+recent version of mailman supports 1.4+ sqlalchemy https://gitlab.com/mailman/mailman/-/merge_requests/1035
 
-```
-stdenv.hostPlatform.config == pkgsStatic.stdenv.hostPlatform.config
-```
+I am not familiar enough with mailman to test it, but at least it builds, and hopefully a starting point for someone who finds this
 
-... in other words, "static-ness" is not represented in the `gnu-config` triple for a platform.
+###### Things done
 
-Right now we try to pretend that you can reconstruct all the pattern-representable aspects of a `hostPlatform` from its `config`.  That isn't really true, because of `isStatic` and `useLLVM`, and it's getting more untrue as time goes on.  The long-term solution is to stop pretending.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I have a possible short-term fix that I'm testing.
+fixes https://github.com/NixOS/nixpkgs/issues/213150 cc @mdorman
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/212925
+GitHub: https://github.com/NixOS/nixpkgs/pull/212926
+base-commit: 5b23d0e51c440e717bec8cdf5fe695b03a12fe43
