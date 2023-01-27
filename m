@@ -1,41 +1,91 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pipewire: 0.3.64 -> 0.3.65
-Date: Fri, 27 Jan 2023 14:52:35 +0000
-Message-ID: <212972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pipewire: 0.3.64 -> 0.3.65
+Date: Fri, 27 Jan 2023 14:52:36 +0000
+Message-ID: <212972.patch.de6e502f5e9e@nixpkgs.nixlore.dev>
+In-Reply-To: <212972@nixpkgs.nixlore.dev>
+References: <212972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212972/commits/de6e502f5e9e0ae9cb827ca44c1ec344aa97d68b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.freedesktop.org/pipewire/pipewire/-/tags/0.3.65
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/212972
-base-commit: a0c2a8bc4436f7fbc9ba58a2bad5c0c9f83c46f4
+ .../pipewire/daemon/client-rt.conf.json         | 17 ++++++++++++++++-
+ .../desktops/pipewire/daemon/jack.conf.json     | 12 ++++++++++++
+ pkgs/development/libraries/pipewire/default.nix |  4 ++--
+ 3 files changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json b/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
+index 9aa51b61431d..c204606193af 100644
+--- a/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
++++ b/nixos/modules/services/desktops/pipewire/daemon/client-rt.conf.json
+@@ -35,5 +35,20 @@
+     }
+   ],
+   "filter.properties": {},
+-  "stream.properties": {}
++  "stream.properties": {},
++  "alsa.properties": {},
++  "alsa.rules": [
++    {
++      "matches": [
++        {
++          "application.process.binary": "resolve"
++        }
++      ],
++      "actions": {
++        "update-props": {
++          "alsa.buffer-bytes": 131072
++        }
++      }
++    }
++  ]
+ }
+diff --git a/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json b/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
+index 4a173f732297..f2e396dd28d7 100644
+--- a/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
++++ b/nixos/modules/services/desktops/pipewire/daemon/jack.conf.json
+@@ -58,6 +58,18 @@
+           "node.passive": true
+         }
+       }
++    },
++    {
++      "matches": [
++        {
++          "client.name": "Mixxx"
++        }
++      ],
++      "actions": {
++        "update-props": {
++          "jack.merge-monitor": false
++        }
++      }
+     }
+   ]
+ }
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 7dbb72d9833b..fe1f4004c2e5 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -67,7 +67,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.64";
++    version = "0.3.65";
+ 
+     outputs = [
+       "out"
+@@ -85,7 +85,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-wIvdciLBWIQjENEipzbVID0eliOcEwqS567pLxVVOsc=";
++      sha256 = "sha256-O5nu58QFlOPTaN4qNi50Wp9acxM6dWNy63BD+AnVl5w=";
+     };
+ 
+     patches = [
