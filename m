@@ -1,27 +1,33 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paco: use buildGoModule
-Date: Fri, 27 Jan 2023 14:20:43 +0000
-Message-ID: <212591.rc1089014855@nixpkgs.nixlore.dev>
-In-Reply-To: <212591.rc1087223800@nixpkgs.nixlore.dev>
-References: <212591@nixpkgs.nixlore.dev> <212591.rc1087223800@nixpkgs.nixlore.dev>
+Subject: Re: zfs: Fail on boot due to `zfs` mount point being non-empty
+Date: Fri, 27 Jan 2023 14:29:14 +0000
+Message-ID: <212762.c1406580566@nixpkgs.nixlore.dev>
+In-Reply-To: <212762@nixpkgs.nixlore.dev>
+References: <212762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212591#discussion_r1089014855
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212762#issuecomment-1406580566
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/paco/default.nix b/pkgs/development/compilers/paco/default.nix
-> @@ -1,18 +1,29 @@
-> [...]
-> -  goPackagePath = "github.com/pacolang/paco";
-> -  goDeps = ./deps.nix;
-> +  vendorHash = "sha256-J0TKp1df5IWq3Irlzf1lvhWlXnP//MsVqs9M8TtEraw=";
-> +
-> +  patches = [
-> +    # Set correct package path in go.mod
-> +    (fetchpatch {
-> +      url = "https://github.com/pacolang/paco/pull/1/commits/886f0407e94418d34c7e062c6857834aea3c99ac.patch";
+> I did this during my debugging, the issue is an empty user directory in /home. E.g. /home/nialov. 
 
-Yep, that's the one! Thank you! :D
+> But the directory is created again during a new reboot.
+
+I think this issue that you mentioned is known: https://github.com/NixOS/nixpkgs/issues/6481
+
+However, judging from the following systemd message from your log, this should not be preventing `/home` from being mounted by systemd:
+
+```
+Jan 14 09:37:46 nixos-desktop systemd[1]: home.mount: Directory /home to mount over is not empty, mounting anyway.
+```
+
+The failure seems to come from the `zfs-mount.service` unit, which indicates that it's ZFS's auto-mount functionality which is failing.
+
+I think changing the `mountpoint` property to `legacy` would work around this problem, by preventing ZFS from racing with systemd in mounting ZFS filesystems during boot.
+
+Alternatively (i.e. if you prefer ZFS to mount the filesystem instead of systemd), you could try removing `/home` from `fileSystems` in the NixOS configuration instead of setting `mountpoint` to `legacy`.
+
+However, generally speaking I recommend using systemd to mount ZFS filesystems due to systemd being aware of non-ZFS filesystems and thus being able to mount all filesystems in their proper order.
