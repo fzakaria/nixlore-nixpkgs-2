@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
-Date: Fri, 27 Jan 2023 08:19:14 +0000
-Message-ID: <212803.rc1088686801@nixpkgs.nixlore.dev>
-In-Reply-To: <212803.rc1088503301@nixpkgs.nixlore.dev>
-References: <212803@nixpkgs.nixlore.dev> <212803.rc1088503301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-pytz: 2022.7.0.0 -> 2022.7.1.0
+Date: Fri, 27 Jan 2023 08:19:26 +0000
+Message-ID: <212749.merged.1674807566@nixpkgs.nixlore.dev>
+In-Reply-To: <212749@nixpkgs.nixlore.dev>
+References: <212749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1088686801
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/papeer/default.nix b/pkgs/tools/text/papeer/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  vendorHash = "sha256-M9fe0hHC/u4b36V7Ux/Z/hBgZjYS0Ve50ftPLT4CiAg=";
-> +
-> +  doCheck = false; # uses network
-> +
-> +  meta = src.meta // {
-> +    description = "Convert websites into ebooks and markdown";
-> +    license = lib.licenses.free;
-
-Unspecified.
+Merged into master as f80ac848e3d6f0c12c52758c0f25c10c97ca3b62.
