@@ -1,15 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump boot partition size on EFI tests
-Date: Fri, 27 Jan 2023 11:01:18 +0000
-Message-ID: <200004.closed.1674817278@nixpkgs.nixlore.dev>
-In-Reply-To: <200004@nixpkgs.nixlore.dev>
-References: <200004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snekim: init at 1.2.0
+Date: Fri, 27 Jan 2023 16:00:43 +0000
+Message-ID: <199681.rc1089130143@nixpkgs.nixlore.dev>
+In-Reply-To: <199681.rc1054785576@nixpkgs.nixlore.dev>
+References: <199681@nixpkgs.nixlore.dev> <199681.rc1054785576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200004
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199681#discussion_r1089130143
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/games/snekim/default.nix b/pkgs/games/snekim/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    domain = "codeberg.org";
+> +    owner = "annaaurora";
+> +    repo = "snekim";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Qgvq4CkGvNppYFpITCCifOHtVQYRQJPEK3rTJXQkTvI=";
+> +  };
+> +
+> +  buildInputs = [
+
+@ehmry
