@@ -1,20 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.26.2 -> 0.26.4
-Date: Fri, 27 Jan 2023 21:41:49 +0000
-Message-ID: <213020.c1407102718@nixpkgs.nixlore.dev>
-In-Reply-To: <213020@nixpkgs.nixlore.dev>
-References: <213020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.26.0.post1 -> 1.26.58
+Date: Fri, 27 Jan 2023 21:46:41 +0000
+Message-ID: <212965.merged.1674856001@nixpkgs.nixlore.dev>
+In-Reply-To: <212965@nixpkgs.nixlore.dev>
+References: <212965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213020#issuecomment-1407102718
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213020` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- openai (python310Packages.openai)
-- python311Packages.openai
+Merged into master as 1db06ff3546e04e165be2e92facef0b200ee2aa0.
