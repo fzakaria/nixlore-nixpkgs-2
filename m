@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxopt: use openblas for darwin
-Date: Fri, 27 Jan 2023 23:35:47 +0000
-Message-ID: <212983.c1407192028@nixpkgs.nixlore.dev>
-In-Reply-To: <212983@nixpkgs.nixlore.dev>
-References: <212983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dxvk: 2.0 -> 2.1
+Date: Fri, 27 Jan 2023 23:36:58 +0000
+Message-ID: <213026.c1407192502@nixpkgs.nixlore.dev>
+In-Reply-To: <213026@nixpkgs.nixlore.dev>
+References: <213026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212983#issuecomment-1407192028
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213026#issuecomment-1407192502
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You add a missing package because of darwin breakage and yet you indicate only building it on x86_64-linux.
+Result of `nixpkgs-review pr 213026` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-cvxopt-x86_64-darwin> ld: warning: directory not found for option '-L/nix/store/fck3pp9p2l13xjxsj4gdj6llcm8mydx0-tzdata-2022g/lib'
-cvxopt-x86_64-darwin> ld: library not found for -lblas
-cvxopt-x86_64-darwin> clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-cvxopt-x86_64-darwin> error: command '/nix/store/ahk80g4lqv6qh2jk2p0ggzq9rv4bn225-clang-wrapper-11.1.0/bin/clang' failed with exit code 1
-```
+  1 package built:
 
-```
-cvxopt-aarch64-darwin> ld: library not found for -lblas
-cvxopt-aarch64-darwin> clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
-cvxopt-aarch64-darwin> error: command '/nix/store/bwscr98440mhhlg556fqhp5ll2fxnfic-clang-wrapper-11.1.0/bin/clang' failed with exit code 1
+- dxvk
