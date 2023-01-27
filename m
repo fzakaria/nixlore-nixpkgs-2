@@ -1,15 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: fix #195090
-Date: Fri, 27 Jan 2023 12:40:57 +0000
-Message-ID: <208676.closed.1674823257@nixpkgs.nixlore.dev>
-In-Reply-To: <208676@nixpkgs.nixlore.dev>
-References: <208676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eiciel: 0.10.0-rc2 -> 0.10.0
+Date: Fri, 27 Jan 2023 17:10:33 +0000
+Message-ID: <208777.merged.1674839433@nixpkgs.nixlore.dev>
+In-Reply-To: <208777@nixpkgs.nixlore.dev>
+References: <208777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208676
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208777
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 42bee50625c60896c62fc90805421a8b5d66a25b.
