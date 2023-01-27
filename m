@@ -1,37 +1,45 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: run `make install` with -j$NIX_BUILD_CORES
-Date: Fri, 27 Jan 2023 08:04:23 +0000
-Message-ID: <212918.patch.2268e0dc5782@nixpkgs.nixlore.dev>
-In-Reply-To: <212918@nixpkgs.nixlore.dev>
-References: <212918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootTools: fix build by fixing -idirafter ordering
+Date: Fri, 27 Jan 2023 08:07:48 +0000
+Message-ID: <212919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212918/commits/2268e0dc5782cf687a4c3ab64352222a617ce527
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212919
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openssl3 runs `pod2man` as part of `make install`, which means that
-the installPhase takes longer than the buildPhase without this.
----
- pkgs/development/libraries/openssl/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+`ubootTools` build broke after https://github.com/NixOS/nixpkgs/pull/210004 where we started dropping default libc include path and switched to `-idirafter` way of specifying libc headers.
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 4c322997963a..341e58b30679 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -154,6 +154,12 @@ let
- 
-     enableParallelBuilding = true;
- 
-+    # openssl3 runs `pod2man` as part of `make install`, which means that the
-+    # installPhase takes longer than the buildPhase without this:
-+    preInstall = ''
-+      installFlagsArray+=("-j$NIX_BUILD_CORES")
-+    '';
-+
-     postInstall =
-     (if static then ''
-       # OPENSSLDIR has a reference to self
+Unfortunately the way it's implemented it injects -idirafter after user's flags, not before. That allows users to inject their paths before libc include paths, not after (as it would notmally happen).
+
+The change works it around for u-boot by pulling -idirafter libc flags before user's flags.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212919
+base-commit: 2a8fae3ee59a38a31dfe388bd873772f47e00a5b
