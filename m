@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libayatana-indicator: 0.9.2 -> 0.9.3
-Date: Fri, 27 Jan 2023 03:00:20 +0000
-Message-ID: <212885.patch.f896f93c3033@nixpkgs.nixlore.dev>
-In-Reply-To: <212885@nixpkgs.nixlore.dev>
-References: <212885@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_efficient-compression-tool:_0.9.1_=E2=86=92_0.9?= =?utf-8?q?.4?=
+Date: Fri, 27 Jan 2023 03:02:24 +0000
+Message-ID: <212833.rc1088546941@nixpkgs.nixlore.dev>
+In-Reply-To: <212833.patch.570548e3fb29@nixpkgs.nixlore.dev>
+References: <212833@nixpkgs.nixlore.dev> <212833.patch.570548e3fb29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212885/commits/f896f93c30337a770f228746695a766fc305f223
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212833#discussion_r1088546941
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libayatana-indicator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/compression/efficient-compression-tool/use-nixpkgs-libpng.patch b/pkgs/tools/compression/efficient-compression-tool/use-nixpkgs-libpng.patch
+> @@ -37,28 +37,29 @@ index cc24367..7aa9f0a 100755
+> [...]
+>   
+>   #make sure that we are using custom zlib and custom libpng options
+>  -set(PNG_BUILD_ZLIB ON CACHE BOOL "use custom zlib within libpng" FORCE)
+>   set(ZLIB_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../zlib/ CACHE FILEPATH "custom zlib directory" FORCE)
+>   if(NOT WIN32)
+>   	add_compile_options(-Wno-macro-redefined)
+> +@@ -28,9 +27,8 @@ if(NOT MSVC)
+> + 	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-null-pointer-subtraction")
 
-diff --git a/pkgs/development/libraries/libayatana-indicator/default.nix b/pkgs/development/libraries/libayatana-indicator/default.nix
-index f58b0b273fb9..39a6305c6de0 100644
---- a/pkgs/development/libraries/libayatana-indicator/default.nix
-+++ b/pkgs/development/libraries/libayatana-indicator/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libayatana-indicator";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "AyatanaIndicators";
-     repo = "libayatana-indicator";
-     rev = version;
--    sha256 = "sha256-Bi+whbODdJMSQ6iiIrHAwht1Efi83icerT7ubQvE5n0=";
-+    sha256 = "sha256-tOZcrcuZowqDg/LRYTY6PCxKnpEd67k4xAHrIKupunI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake ];
+Can this be defined in default.nix?
