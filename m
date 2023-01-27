@@ -1,15 +1,15 @@
-From: "VanCoding" <VanCoding@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AppImages can't get past `tauri-utils`' check
-Date: Thu, 26 Jan 2023 09:16:50 +0000
-Message-ID: <200955.c1404730511@nixpkgs.nixlore.dev>
-In-Reply-To: <200955@nixpkgs.nixlore.dev>
-References: <200955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headphones: 0.6.0-beta.5 -> 0.6.0
+Date: Fri, 27 Jan 2023 17:01:16 +0000
+Message-ID: <200987.c1406789450@nixpkgs.nixlore.dev>
+In-Reply-To: <200987@nixpkgs.nixlore.dev>
+References: <200987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200955#issuecomment-1404730511
-X-GitHub-Login: VanCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200987#issuecomment-1406789450
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSamus I'm getting the same when trying to package Aptakube
+merging because rembo10 said its not a regression
