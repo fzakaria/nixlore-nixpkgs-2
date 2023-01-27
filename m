@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.prefixed: 0.6.0 -> 0.7.0
-Date: Fri, 27 Jan 2023 23:45:42 +0000
-Message-ID: <213043.patch.5620f47c9b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <213043@nixpkgs.nixlore.dev>
-References: <213043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kinfocenter: add required tools
+Date: Fri, 27 Jan 2023 23:46:43 +0000
+Message-ID: <212921.rc1089551095@nixpkgs.nixlore.dev>
+In-Reply-To: <212921.patch.4a745ec066c3@nixpkgs.nixlore.dev>
+References: <212921@nixpkgs.nixlore.dev> <212921.patch.4a745ec066c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213043/commits/5620f47c9b7dce0b3c0e2ec9f7ed9a957a9bd934
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212921#discussion_r1089551095
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prefixed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/plasma-5/kinfocenter/default.nix b/pkgs/desktops/plasma-5/kinfocenter/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +, kwidgetsaddons
+> +, kxmlgui
+> +, solid
+> +, systemsettings
+> +, dmidecode
+> +, fwupd
+> +, libraw1394
+> +, libusb
 
-diff --git a/pkgs/development/python-modules/prefixed/default.nix b/pkgs/development/python-modules/prefixed/default.nix
-index 373a5d090d0e..9b0efcad461e 100644
---- a/pkgs/development/python-modules/prefixed/default.nix
-+++ b/pkgs/development/python-modules/prefixed/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "prefixed";
--  version = "0.6.0";
-+  version = "0.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s5+/rHJhj6HutbP9ntE0HxDdkN91SZy0w4psPvR83ZQ=";
-+    hash = "sha256-C1TRXmAuuK9Kwxsdsho36pXOWJDgdBuw3Z3tSTzvu+k=";
-   };
- 
-   nativeCheckInputs = [
+```
+error: Function called without required argument "libusb" at /home/shawn/.cache/nixpkgs-review/pr-212921/nixpkgs/pkgs/desktops/plasma-5/kinfocenter/default.nix:28, did you mean "librsb", "libusb1" or "ibus"?
+```
+
+I am receiving this error when building with nixkpgs-review. I assume that its should be `libusb1`? if i change it this way it at least builds fine
