@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pw-volume: init at 0.4.0
-Date: Fri, 27 Jan 2023 14:44:20 +0000
-Message-ID: <212646.rc1089041405@nixpkgs.nixlore.dev>
-In-Reply-To: <212646.rc1088531235@nixpkgs.nixlore.dev>
-References: <212646@nixpkgs.nixlore.dev> <212646.rc1088531235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: forward prePatch, postPatch and postBuild to vendoring
+Date: Fri, 27 Jan 2023 14:45:06 +0000
+Message-ID: <212800.c1406600974@nixpkgs.nixlore.dev>
+In-Reply-To: <212800@nixpkgs.nixlore.dev>
+References: <212800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212646#discussion_r1089041405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212800#issuecomment-1406600974
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/pw-volume/default.nix b/pkgs/tools/audio/pw-volume/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "smasher164";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-u7Ct9Kfwld/h3b6hUZdfHNuDGE4NA3MwrmgUj4g64lw=";
-> +  };
-> +
-> +  cargoPatches = [ (fetchurl {
-
-force pushing a nixpkgs-fmt, well see if it succeeds
+Fixed output derivation and here vendorHash or vendorSha256
