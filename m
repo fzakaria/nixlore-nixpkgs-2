@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libindicator-gtk2,libindicator-gtk3: fix cross
-Date: Fri, 27 Jan 2023 19:22:14 +0000
-Message-ID: <212564.merged.1674847334@nixpkgs.nixlore.dev>
-In-Reply-To: <212564@nixpkgs.nixlore.dev>
-References: <212564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
+Date: Fri, 27 Jan 2023 19:34:50 +0000
+Message-ID: <212803.rc1089354647@nixpkgs.nixlore.dev>
+In-Reply-To: <212803.rc1088503301@nixpkgs.nixlore.dev>
+References: <212803@nixpkgs.nixlore.dev> <212803.rc1088503301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212564
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1089354647
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f1db6c274ff74571b262e6c4192095a9d49043a.
+> diff --git a/pkgs/tools/text/papeer/default.nix b/pkgs/tools/text/papeer/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  vendorHash = "sha256-M9fe0hHC/u4b36V7Ux/Z/hBgZjYS0Ve50ftPLT4CiAg=";
+> +
+> +  doCheck = false; # uses network
+> +
+> +  meta = src.meta // {
+> +    description = "Convert websites into ebooks and markdown";
+> +    license = lib.licenses.free;
+
+Are you a lawyer?
