@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] papeer: init at 0.7.0
-Date: Fri, 27 Jan 2023 01:29:24 +0000
-Message-ID: <212803.rc1088502032@nixpkgs.nixlore.dev>
+Date: Fri, 27 Jan 2023 01:30:49 +0000
+Message-ID: <212803.rc1088502611@nixpkgs.nixlore.dev>
 In-Reply-To: <212803.patch.326d46904974@nixpkgs.nixlore.dev>
 References: <212803@nixpkgs.nixlore.dev> <212803.patch.326d46904974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1088502032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212803#discussion_r1088502611
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/text/papeer/default.nix b/pkgs/tools/text/papeer/default.nix
 > @@ -0,0 +1,23 @@
 > [...]
-> +    hash = "sha256-N0ZOVP64+2iyR04GSgwIGQZ5VSgpwGrsN7+quyob9iA=";
 > +  };
 > +
 > +  vendorHash = "sha256-M9fe0hHC/u4b36V7Ux/Z/hBgZjYS0Ve50ftPLT4CiAg=";
@@ -23,7 +22,9 @@ Content-Transfer-Encoding: 8bit
 > +  doCheck = false; # uses network
 > +
 > +  meta = src.meta // {
+> +    description = "Convert websites into ebooks and markdown";
 
 ```suggestion
-  meta = {
+    homepage = "https://github.com/lapwat/papeer";
+    description = "Convert websites into ebooks and markdown";
 ```
