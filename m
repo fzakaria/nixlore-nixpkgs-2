@@ -1,20 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Fri, 27 Jan 2023 01:37:09 +0000
-Message-ID: <212801.rc1088505054@nixpkgs.nixlore.dev>
-In-Reply-To: <212801.patch.cd59cd029950@nixpkgs.nixlore.dev>
-References: <212801@nixpkgs.nixlore.dev> <212801.patch.cd59cd029950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2022.12.4 -> 2022.12.6
+Date: Fri, 27 Jan 2023 01:46:24 +0000
+Message-ID: <212652.c1405912787@nixpkgs.nixlore.dev>
+In-Reply-To: <212652@nixpkgs.nixlore.dev>
+References: <212652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1088505054
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212652#issuecomment-1405912787
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/frink/default.nix b/pkgs/development/tools/frink/default.nix
-> @@ -0,0 +1,35 @@
-> +{ pkgs }:
-> +with pkgs;
-
-Don't be so lazy. Please detail explicitly the input set.
+Superseded by #212652.
