@@ -1,24 +1,17 @@
-From: "fehrenbach" <fehrenbach@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Fri, 27 Jan 2023 13:39:36 +0000
-Message-ID: <212801.rc1088972157@nixpkgs.nixlore.dev>
-In-Reply-To: <212801.rc1088527787@nixpkgs.nixlore.dev>
-References: <212801@nixpkgs.nixlore.dev> <212801.rc1088527787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/wireless: fix failure on missing config file
+Date: Fri, 27 Jan 2023 13:41:21 +0000
+Message-ID: <212685.c1406525297@nixpkgs.nixlore.dev>
+In-Reply-To: <212685@nixpkgs.nixlore.dev>
+References: <212685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1088972157
-X-GitHub-Login: fehrenbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212685#issuecomment-1406525297
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/frink/default.nix b/pkgs/development/tools/frink/default.nix
-> @@ -0,0 +1,35 @@
-> +{ pkgs }:
-> +with pkgs;
-> +let
-> +  jar = fetchurl {
-> +    url = "https://frinklang.org/frinkjar/frink.jar";
+> While this change benefits connman, it's not limited to the use with connman.
 
-Nope, not that I could find :(
-I will contact the author to ask if there are maybe undocumented versioned jars around somewhere.
+It pretty much is: without a configuration file you can only control wpa_supplicant from dbus, so essentially only connman and maybe NetworkManager. I could just test that the daemon is running without connman.
