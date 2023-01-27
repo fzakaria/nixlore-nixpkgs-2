@@ -1,32 +1,43 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udev: point to systemdMinimal all the time
-Date: Fri, 27 Jan 2023 15:34:19 +0000
-Message-ID: <212975.rc1089099206@nixpkgs.nixlore.dev>
-In-Reply-To: <212975.patch.b1fe31a90f7e@nixpkgs.nixlore.dev>
-References: <212975@nixpkgs.nixlore.dev> <212975.patch.b1fe31a90f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-about: 0.5.2 -> 0.5.3
+Date: Fri, 27 Jan 2023 15:41:06 +0000
+Message-ID: <212977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212975#discussion_r1089099206
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212977
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -38709,11 +38697,7 @@ with pkgs;
-> [...]
->    btcdeb = callPackage ../applications/blockchains/btcdeb { };
->  
-> -  jami = callPackages ../applications/networking/instant-messengers/jami {
-> -    # TODO: remove once `udev` is `systemdMinimal` everywhere.
-> -    udev = systemdMinimal;
-> -    jack = libjack2;
-> -  };
-> +  jami = callPackages ../applications/networking/instant-messengers/jami { };
+Diff: https://github.com/EmbarkStudios/cargo-about/compare/0.5.2...0.5.3
 
-```suggestion
-  jami = callPackages ../applications/networking/instant-messengers/jami {
-    jack = libjack2;
-  };
-```
-i assume that was removed by accident.
+Changelog: https://github.com/EmbarkStudios/cargo-about/blob/0.5.3/CHANGELOG.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212977
+base-commit: 6173948c03942a3eaff2e18c7375f4f79c3b1739
