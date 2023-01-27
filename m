@@ -1,25 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luajit: fix cross build for 32 bit architectures
-Date: Fri, 27 Jan 2023 09:51:07 +0000
-Message-ID: <212760.rc1088768489@nixpkgs.nixlore.dev>
-In-Reply-To: <212760.patch.af2839518ef4@nixpkgs.nixlore.dev>
-References: <212760@nixpkgs.nixlore.dev> <212760.patch.af2839518ef4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttfb: init at 1.6.0
+Date: Fri, 27 Jan 2023 09:52:24 +0000
+Message-ID: <212636.c1406268922@nixpkgs.nixlore.dev>
+In-Reply-To: <212636@nixpkgs.nixlore.dev>
+References: <212636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212760#discussion_r1088768489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212636#issuecomment-1406268922
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
-> @@ -52,6 +52,11 @@ let
->      ++ optional enableVMAssertions "-DLUAJIT_USE_ASSERT"
->      ++ optional deterministicStringIds "-DLUAJIT_SECURITY_STRID=0"
->    ;
-> +
-> +  buildStdenv = if buildPackages.stdenv.isx86_64 && stdenv.is32bit
-> +    then buildPackages.pkgsi686Linux.buildPackages.stdenv
-> +    else buildPackages.stdenv;
-
-While this looks good, I wonder if there is a more universal solution that works on other crosses.
+@SuperSandro2000 this is ready for another review round. Let's hope the darwin build works now.
