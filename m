@@ -1,64 +1,46 @@
-From: "figsoda" <figsoda@pm.me>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inferno: 0.11.7 -> 0.11.14
-Date: Fri, 27 Jan 2023 22:22:59 +0000
-Message-ID: <213034.patch.fa7786d7c14a@nixpkgs.nixlore.dev>
-In-Reply-To: <213034@nixpkgs.nixlore.dev>
-References: <213034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitsign: 0.4.1 -> 0.6.0
+Date: Fri, 27 Jan 2023 22:24:58 +0000
+Message-ID: <213028.c1407137226@nixpkgs.nixlore.dev>
+In-Reply-To: <213028@nixpkgs.nixlore.dev>
+References: <213028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213034/commits/fa7786d7c14ae18fe20e1ed3e8895b5e61ccb701
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213028#issuecomment-1407137226
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jonhoo/inferno/compare/v0.11.7...v0.11.14
+Builds on aarch64-linux.
 
-Changelog: https://github.com/jonhoo/inferno/blob/v0.11.14/CHANGELOG.md
----
- pkgs/development/tools/inferno/default.nix | 27 ++++++++++------------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+Failing test on aarch64-darwin:
+```
+gitsign-aarch64-darwin> running tests
+gitsign-aarch64-darwin> ok      github.com/sigstore/gitsign/internal/attest     0.327s
+gitsign-aarch64-darwin> ok      github.com/sigstore/gitsign/internal/cache      0.233s
+gitsign-aarch64-darwin> ?       github.com/sigstore/gitsign/internal/commands/attest    [no test files]
+gitsign-aarch64-darwin> ok      github.com/sigstore/gitsign/internal/commands/show      0.160s
+gitsign-aarch64-darwin> ok      github.com/sigstore/gitsign/internal/config     0.147s
+gitsign-aarch64-darwin> --- FAIL: TestVerifyChain (0.02s)
+gitsign-aarch64-darwin>     verify_test.go:171: expected x509.UnknownAuthorityError, got x509: OSStatus -26276
+gitsign-aarch64-darwin> FAIL
+gitsign-aarch64-darwin> FAIL    github.com/sigstore/gitsign/internal/fork/ietf-cms      0.816s
+gitsign-aarch64-darwin> FAIL
+```
 
-diff --git a/pkgs/development/tools/inferno/default.nix b/pkgs/development/tools/inferno/default.nix
-index 834a32d65b5b..bbc7fbde5541 100644
---- a/pkgs/development/tools/inferno/default.nix
-+++ b/pkgs/development/tools/inferno/default.nix
-@@ -1,26 +1,23 @@
--{ fetchCrate, lib, rustPlatform }:
-+{ lib, rustPlatform, fetchFromGitHub }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "inferno";
--  version = "0.11.7";
-+  version = "0.11.14";
- 
--  # github version doesn't have a Cargo.lock
--  src = fetchCrate {
--    inherit pname version;
--    sha256 = "sha256-HZBCLgWC9yEo3lY7If18SILKZV3rwHv7FBVdumiTbJg=";
-+  src = fetchFromGitHub {
-+    owner = "jonhoo";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-0H+h4BM4x3vlI6EMeXNzcCQpW2S4czJR2GaviZ0nhEM=";
-+    fetchSubmodules = true;
-   };
- 
--  cargoSha256 = "sha256-upO+G9569NXFuc2vpxR6E4nxJqCjg+RMlxV7oKb7v1E=";
-+  cargoHash = "sha256-5VQNgZUgakQUczKs7T+c305c3I1DDSaVMO3tFXqIdIc=";
- 
--  # these tests depend on a patched version of flamegraph which is included in
--  # the github repository as a submodule, but absent from the crates version
-+  # skip flaky tests
-   checkFlags = [
--    "--skip=collapse::dtrace::tests::test_collapse_multi_dtrace"
--    "--skip=collapse::dtrace::tests::test_collapse_multi_dtrace_simple"
--    "--skip=collapse::perf::tests::test_collapse_multi_perf"
--    "--skip=collapse::perf::tests::test_collapse_multi_perf_simple"
--    "--skip=collapse::perf::tests::test_multiple_skip_after"
--    "--skip=collapse::perf::tests::test_one_skip_after"
-+    "--skip=flamegraph_base_symbol"
-+    "--skip=flamegraph_multiple_base_symbol"
-   ];
- 
-   meta = with lib; {
+Same test failure on x86_64-darwin:
+
+````
+gitsign-x86_64-darwin> running tests
+gitsign-x86_64-darwin> ok      github.com/sigstore/gitsign/internal/attest     1.508s
+gitsign-x86_64-darwin> ok      github.com/sigstore/gitsign/internal/cache      0.697s
+gitsign-x86_64-darwin> ?       github.com/sigstore/gitsign/internal/commands/attest    [no test files]
+gitsign-x86_64-darwin> ok      github.com/sigstore/gitsign/internal/commands/show      0.621s
+gitsign-x86_64-darwin> ok      github.com/sigstore/gitsign/internal/config     0.495s
+gitsign-x86_64-darwin> --- FAIL: TestVerifyChain (0.03s)
+gitsign-x86_64-darwin>     verify_test.go:171: expected x509.UnknownAuthorityError, got x509: OSStatus -26276
+gitsign-x86_64-darwin> FAIL
+gitsign-x86_64-darwin> FAIL    github.com/sigstore/gitsign/internal/fork/ietf-cms      1.255s
+gitsign-x86_64-darwin> FAIL
+````
