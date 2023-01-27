@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 6.0.10 -> 6.0.11
-Date: Fri, 27 Jan 2023 10:19:06 +0000
-Message-ID: <212908.merged.1674814746@nixpkgs.nixlore.dev>
-In-Reply-To: <212908@nixpkgs.nixlore.dev>
-References: <212908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.influxdb-client: 1.35.0 -> 1.36.0
+Date: Fri, 27 Jan 2023 10:20:25 +0000
+Message-ID: <212887.merged.1674814825@nixpkgs.nixlore.dev>
+In-Reply-To: <212887@nixpkgs.nixlore.dev>
+References: <212887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212908
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212887
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61d7c3ec544a347a00876e0bf7b5858b7f524d4e.
+Merged into master as 9524780518e4193a1b4ba58555cff92e462c493a.
