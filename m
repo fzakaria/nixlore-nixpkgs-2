@@ -1,29 +1,19 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanovna-saver: 0.5.3 -> 0.5.4
-Date: Fri, 27 Jan 2023 13:10:13 +0000
-Message-ID: <212628.rc1088945022@nixpkgs.nixlore.dev>
-In-Reply-To: <212628.patch.fc4eb8d40ac2@nixpkgs.nixlore.dev>
-References: <212628@nixpkgs.nixlore.dev> <212628.patch.fc4eb8d40ac2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Setuptools rust hook for cross compilation
+Date: Fri, 27 Jan 2023 13:19:36 +0000
+Message-ID: <212795.r1272680789@nixpkgs.nixlore.dev>
+In-Reply-To: <212795@nixpkgs.nixlore.dev>
+References: <212795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212628#discussion_r1088945022
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212795#pullrequestreview-1272680789
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-> @@ -2,19 +2,28 @@
-> [...]
->    pname = "nanovna-saver";
-> -  version = "0.5.3";
-> +  version = "0.5.4";
->  
->    src = fetchFromGitHub {
->      owner = "NanoVNA-Saver";
->      repo = pname;
->      rev = "refs/tags/v${version}";
+Changes requested.
 
-```suggestion
-    rev = "v${version}";
-```
+rustc and cargo were on purpose not propagated by the cargo setup hook so that the hook also functions with different rustc cargo versions. Thus this needs to be undone.
+
+The setup hooks are also defined separately from the package. This is for a similar reason; users should be able to use the package without having the hook running.
