@@ -1,98 +1,43 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking Issue for `llvmPackages_15` changes
-Date: Fri, 27 Jan 2023 22:22:44 +0000
-Message-ID: <213033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inferno: 0.11.7 -> 0.11.14
+Date: Fri, 27 Jan 2023 22:22:58 +0000
+Message-ID: <213034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213033
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213034
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the work left over from #194634.
+Diff: https://github.com/jonhoo/inferno/compare/v0.11.7...v0.11.14
 
-### Fixes/missed patches for LLVM 15
-  - [x] missing attrs: #213497 (thanks @Et7f3!)
-  - [x] should be applied to LLVM 15: #207863
-  - [x] need to apply #193636 after all; see [here](https://github.com/NixOS/nixpkgs/issues/191152#issuecomment-1429029003)
-     + #217825
-  - [x] #214524 (#216273)
-  - [x] fix the license change: #217906
-  - [x] #218657
-  - [x] apply #212498: #218676
-  - [x] #217042
-  - [x] drop the `compiler-rt` sigtool codesigning patch: #218800
+Changelog: https://github.com/jonhoo/inferno/blob/v0.11.14/CHANGELOG.md
 
-##### In-flight
- - [ ] #220520
- - [ ] #220595
- - [ ] #207325
- - [ ] #196006
+###### Description of changes
 
-### Unifying `llvmPackages_git` with `llvmPackages_15`
-  - [x] #211225
-  - [x] #217824
-  - [x]  `compiler-rt` fixes: #217844
-  - [x] use ninja: #218620
-  - [x] #218657
-  - [x] #218671
-  - [x] #218799
-  - [x] enable polly: #218806
-  - [x] #218865
-  - [x] `libcxx` stdenv change: #220527
-  - [x] #218640
-  - [x] enable `llvm` tests on darwin: #222220
-  - [x] disable iOS simulator targets in `compiler-rt`: #223256
-  - [x] misc `libcxx` changes: #223255
-  - [x] #222901
-  - [x] apply #205355: #222902
-  - [x] openmp apply #197674: #222903
-  - [x] apply #207863
-  - [x] bump to LLVM 15: #222894
+###### Things done
 
-Tracking the current state of `llvmPackages_git` (i.e. all the PRs listed above applied) here: [`rrbutani/tracking/llvm-git-parity`](https://github.com/NixOS/nixpkgs/compare/master...rrbutani:nixpkgs:tracking/llvm-git-parity?expand=1)
-
-### LLVM Package Set Updates
-  - [ ] bump `llvmPackages_latest` (#213202)
-  - [x] backport `llvmPackages_15` (#213092, #213093)
-
-----
-
-### Tests and additional coverage:
-  - [ ] libcxx tests
-    + [ ] `x86_64-darwin` (@Et7f3)
-    + [ ] other platforms
-  - [ ] [cc-wrapper tests for sanitizers](https://github.com/NixOS/nixpkgs/blob/86a387351acf96b7137f5f385d978bf3681c7239/pkgs/test/cc-wrapper/default.nix#L4-L8)
-  - [ ] extra cc-wrapper tests for PGO, perhaps?
-  - [ ] [stdenv tests](https://github.com/NixOS/nixpkgs/blob/3a2e5671843bd21ec71a8a29262a96b03bde2239/pkgs/top-level/release.nix#L218-L220) on other platforms
-  - [ ] fix these: [1](https://github.com/NixOS/nixpkgs/blob/3a2e5671843bd21ec71a8a29262a96b03bde2239/pkgs/top-level/release.nix#L79-L86), [2](https://github.com/NixOS/nixpkgs/blob/3a2e5671843bd21ec71a8a29262a96b03bde2239/pkgs/top-level/release.nix#L114-L131), [3](https://github.com/NixOS/nixpkgs/blob/3a2e5671843bd21ec71a8a29262a96b03bde2239/pkgs/top-level/release.nix#L149) (either remove or decide that these *should* gate channel advancement)
-
-### Issues/bugs:
-  - [ ] fix use as a cross-compiler targeting FreeBSD (`libcxx` currently fails to build)
-  - [ ] fix `pkgsStatic.llvmPackages_15`
-  - [ ] follow up on the `armv7l` build (didn't finish building before #194634 was merged)
-  - [ ] the [three failing `x86_64-darwin` LLVM tests](https://github.com/NixOS/nixpkgs/pull/194634/commits/eafb8fbd3215f0fe6b1d4a0360a9c4f761677179)
-    + [ ] [one](https://github.com/NixOS/nixpkgs/pull/194634/commits/eafb8fbd3215f0fe6b1d4a0360a9c4f761677179#diff-e92a428f0a6f1217859727cec3f31212bd0bb5dbac461b87c30f52ebc513a8d6R157-R169): `roundevenf` isn't present on `x86_64-darwin`; unclear if this is expected or not
-    + [ ] [two](https://github.com/NixOS/nixpkgs/pull/194634/commits/eafb8fbd3215f0fe6b1d4a0360a9c4f761677179#diff-e92a428f0a6f1217859727cec3f31212bd0bb5dbac461b87c30f52ebc513a8d6R171-R200): `sw_vers` on `aarch64-darwin` links against frameworks (`CoreFoundation`) outside the sandbox
-    + [ ] [three](https://github.com/NixOS/nixpkgs/pull/194634/commits/eafb8fbd3215f0fe6b1d4a0360a9c4f761677179#diff-e92a428f0a6f1217859727cec3f31212bd0bb5dbac461b87c30f52ebc513a8d6R202-R204): crash in a `dsymutil` test
-
-### Future Work/Wishlist
-
-(not tracked by this issue; will point to issues here as we begin working on these things)
-
-  - common LLVM function across the package sets
-  - LLVM 16
-  - updating `llvmPackages_git` to tip-of-tree
-  - bumping `llvmPackages` to newer LLVM
-  - MLIR
-  - BOLT
-  - auto updater
-  - splitting `useLLVM`
-  - expanding test coverage (i.e. enabling `doCheck` on more packages/platforms)
-  - adding regression tests for the stdenv(s)
-  - building LTO/PGO/bolt optimized binaries in the `llvmPackages` sets
-  - reducing closure size of LLVM by splitting out the `.a` files in `lib` outputs? (but in a way that doesn't break users of LLVM static libs..)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/213033
+GitHub: https://github.com/NixOS/nixpkgs/pull/213034
+base-commit: 6cc003a4c9ffa9b3a7ecdb48a4a2fc7ebb28b548
