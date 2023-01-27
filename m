@@ -1,51 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multiple windows of nemo closing together, turns out to be crashed
-Date: Fri, 27 Jan 2023 10:31:08 +0000
-Message-ID: <212740.c1406311334@nixpkgs.nixlore.dev>
-In-Reply-To: <212740@nixpkgs.nixlore.dev>
-References: <212740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paco: use buildGoModule
+Date: Fri, 27 Jan 2023 12:16:16 +0000
+Message-ID: <212591.rc1088897460@nixpkgs.nixlore.dev>
+In-Reply-To: <212591.rc1087223800@nixpkgs.nixlore.dev>
+References: <212591@nixpkgs.nixlore.dev> <212591.rc1087223800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212740#issuecomment-1406311334
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212591#discussion_r1088897460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was not able to properly test this right now (sorry :bowing_woman:), but here are some random things you can try:
->
-> - See if you can reproduce this with nautilus, thunar, also some old version of nemo, some old nixpkgs checkouts, ... If you find it previously working, a bisect point will be appreciated.
-> - Install debug symbols and reproduce the crash, not tested but should be something like:
->
->   ```nix
->   { pkgs }:
->   {
->     environment.systemPackages = with pkgs; [
->       gdb
->       glib
->       cinnamon.nemo
->     ];
->   
->     environment.enableDebugInfo = true;
->   
->     nixpkgs.overlays = [
->       (final: prev: {
->         cinnamon = prev.cinnamon.overrideScope' (cfinal: cprev: {
->           nemo = cprev.nemo.overrideAttrs (attrs: {
->             separateDebugInfo = true;
->           });
->         });
->       })
->     ];
->   }
->   ```
->
->   Then get list of crashes with `coredumpctl`, run `coredumpctl gdb <pid>` and enter `bt full`.
->
-> - Based on the above step, try to patch away (remove) some of the lines in [`nemo_window_slot_dispose`](https://github.com/linuxmint/nemo/blob/5.6.3/src/nemo-window-slot.c#L376-L442) according to your stack trace and try reproduce the issue, you can also e.g. try swapping the order they distroy widgets to see if it matters.
->
-> Sorry I have no idea how killactive "closes" a window, is that the only way to trigger the crash? Did you spot the crash when closing nemo normally, i.e. clicking 文件 (File) -> 关闭全部窗口 (Close All Windows) and/or 文件 (File) -> 关闭 (Close)?
+> diff --git a/pkgs/development/compilers/paco/default.nix b/pkgs/development/compilers/paco/default.nix
+> @@ -1,18 +1,29 @@
+> [...]
+> -  goPackagePath = "github.com/pacolang/paco";
+> -  goDeps = ./deps.nix;
+> +  vendorHash = "sha256-J0TKp1df5IWq3Irlzf1lvhWlXnP//MsVqs9M8TtEraw=";
+> +
+> +  patches = [
+> +    # Set correct package path in go.mod
+> +    (fetchpatch {
+> +      url = "https://github.com/pacolang/paco/pull/1/commits/886f0407e94418d34c7e062c6857834aea3c99ac.patch";
 
-Sorry I haven't got time to debug it, but I've tested with "close all windows" or "close" several times, they didn't crash and "close" works correctly.
+We are fetching commits from pull requests all the time especially when we just upstreamed a fix. As long as you don't append patch to ``pull/X`` and end up on patch-diff.githubusercontent.com which changes when the PR is updated, that is totally fine to do.
 
-Thunar don't (since it doesn't share the same pid across windows?), and nautilus refuses to open a second window when one exists.
+We sometimes maintain a fork and replace the original package with it. Especially for ecosystems which break over time this is necessary to unbreak the package and reduce required maintenance. 
+
+We don't necessarily need to move package of buildGoPackage right now. Not sure if there is an issue for that but I didn't search for one.
