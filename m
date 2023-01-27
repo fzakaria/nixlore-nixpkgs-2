@@ -1,47 +1,41 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimix-gtk-themes: 2022-10-30 -> 2023-01-25
-Date: Fri, 27 Jan 2023 01:41:17 +0000
-Message-ID: <212873.patch.0c4c59f876ed@nixpkgs.nixlore.dev>
-In-Reply-To: <212873@nixpkgs.nixlore.dev>
-References: <212873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] esphome: 2022.12.4 -> 2022.12.6
+Date: Fri, 27 Jan 2023 01:45:55 +0000
+Message-ID: <212874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212873/commits/0c4c59f876ed85c0d32cc099f58546b8a30b5272
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212874
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/vimix/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Implementing matching dashboard version retrieval.
 
-diff --git a/pkgs/data/themes/vimix/default.nix b/pkgs/data/themes/vimix/default.nix
-index 85dc0788bfba..f9dbf73b3a99 100644
---- a/pkgs/data/themes/vimix/default.nix
-+++ b/pkgs/data/themes/vimix/default.nix
-@@ -17,20 +17,20 @@ let
-   pname = "vimix-gtk-themes";
- 
- in
--lib.checkListOfEnum "${pname}: theme variants" [ "doder" "beryl" "ruby" "amethyst" "grey" ] themeVariants
-+lib.checkListOfEnum "${pname}: theme variants" [ "doder" "beryl" "ruby" "amethyst" "jade" "grey" "all" ] themeVariants
- lib.checkListOfEnum "${pname}: color variants" [ "standard" "light" "dark" ] colorVariants
--lib.checkListOfEnum "${pname}: size variants" [ "standard" "compact" ] sizeVariants
-+lib.checkListOfEnum "${pname}: size variants" [ "standard" "compact" "all" ] sizeVariants
- lib.checkListOfEnum "${pname}: tweaks" [ "flat" "grey" "mix" "translucent" ] tweaks
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2022-10-30";
-+  version = "2023-01-25";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "QGKh2Md25VNVqy58w/LBzNnEM+g4gBMUjj0W0IuVZ1U=";
-+    sha256 = "4IJMLSUsZvtPfuMS+NYkKo8K3laec2YJk20d5tL0vKI=";
-   };
- 
-   nativeBuildInputs = [
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/212874
+base-commit: 7e146ca3e520a857c164d4fbf84b80e8631b6d4e
