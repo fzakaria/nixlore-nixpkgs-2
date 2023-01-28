@@ -1,39 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_gnome.gedit:_43.2_=E2=86=92_44.2?=
-Date: Sat, 28 Jan 2023 08:12:21 +0000
-Message-ID: <213107.patch.73edcd48e0bf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_gnome-latex:_3.42.0_=E2=86=92_3.44.0?=
+Date: Sat, 28 Jan 2023 08:12:22 +0000
+Message-ID: <213107.patch.6d2c2c92dc5f@nixpkgs.nixlore.dev>
 In-Reply-To: <213107@nixpkgs.nixlore.dev>
 References: <213107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213107/commits/73edcd48e0bfbb8e567534704eca46eb1661fbed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213107/commits/6d2c2c92dc5f9f2bd607703eb0257d8d5a307c0e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gedit/-/compare/43.2...44.2
+https://gitlab.gnome.org/swilmet/gnome-latex/-/compare/3.42.0...3.44.0
 ---
- pkgs/desktops/gnome/apps/gedit/default.nix | 4 ++--
+ pkgs/applications/editors/gnome-latex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gedit/default.nix b/pkgs/desktops/gnome/apps/gedit/default.nix
-index d7895df784b6..3d79656d2582 100644
---- a/pkgs/desktops/gnome/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome/apps/gedit/default.nix
-@@ -28,13 +28,13 @@
+diff --git a/pkgs/applications/editors/gnome-latex/default.nix b/pkgs/applications/editors/gnome-latex/default.nix
+index 156e8eaac7e7..573b8cdfee9e 100644
+--- a/pkgs/applications/editors/gnome-latex/default.nix
++++ b/pkgs/applications/editors/gnome-latex/default.nix
+@@ -21,12 +21,12 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "43.2";
-+  version = "44.2";
- 
-   outputs = [ "out" "devdoc" ];
+-  version = "3.42.0";
++  version = "3.44.0";
+   pname = "gnome-latex";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${lib.versions.major version}/gedit-${version}.tar.xz";
--    sha256 = "+VDS01xZS7bI28n1RAytd4jKCoaI4rB4Rvg96aTj/CU=";
-+    sha256 = "O7sbN3XUwnfa9UqqtEsOuDpOsfCfA5GAAEHJ5WiT7BE=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "ASMecEE3WNGu1pYNqhoigfqRNaYFkQuodM7VMn3LhUM=";
++    sha256 = "iL1TQL0ox+0Bx5ZqOgBzK72QJ3PfWsZZvmrRGAap50Q=";
    };
  
-   patches = [
+   nativeBuildInputs = [
