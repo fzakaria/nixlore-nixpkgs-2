@@ -1,42 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.libapreq2: 2.16 -> 2.17
-Date: Sat, 28 Jan 2023 17:49:08 +0000
-Message-ID: <213196.patch.a1208eba7762@nixpkgs.nixlore.dev>
-In-Reply-To: <213196@nixpkgs.nixlore.dev>
-References: <213196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: 3.10.5.0 -> 3.10.5.1
+Date: Sat, 28 Jan 2023 17:53:33 +0000
+Message-ID: <213183.r1273979991@nixpkgs.nixlore.dev>
+In-Reply-To: <213183@nixpkgs.nixlore.dev>
+References: <213183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213196/commits/a1208eba7762e31515f5ad42220723d2b7fb859c
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213183#pullrequestreview-1273979991
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-22728.
+Approved.
 
-https://httpd.apache.org/apreq/docs/libapreq2/apreq_changes.html
----
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a25ff5f986de..525d737b8260 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12911,12 +12911,12 @@ let
-     };
-   };
- 
--  libapreq2 = buildPerlPackage {
-+  libapreq2 = buildPerlPackage rec {
-     pname = "libapreq2";
--    version = "2.16";
-+    version = "2.17";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHAY/libapreq2-2.16.tar.gz";
--      hash = "sha256-4EyFWj6gcLiGNWn7rgL+go9TSsiHVbI+JNOGPMlZg0k=";
-+      url = "mirror://apache/httpd/libapreq/${pname}-${version}.tar.gz";
-+      hash = "sha256-BGSH8ITBL6HIIq/8X33lbv7ZtIkFpCbmMaa5ScEU2Gw=";
-     };
-     outputs = [ "out" ];
-     buildInputs = [ pkgs.apacheHttpd pkgs.apr pkgs.aprutil ApacheTest ExtUtilsXSBuilder ];
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
