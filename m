@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 5.6.2867.58 -> 5.6.2867.62
-Date: Sat, 28 Jan 2023 03:13:55 +0000
-Message-ID: <212907.merged.1674875635@nixpkgs.nixlore.dev>
-In-Reply-To: <212907@nixpkgs.nixlore.dev>
-References: <212907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deepin(artwork): init at 20.8
+Date: Sat, 28 Jan 2023 03:14:35 +0000
+Message-ID: <212905.rc1089608102@nixpkgs.nixlore.dev>
+In-Reply-To: <212905.rc1088968043@nixpkgs.nixlore.dev>
+References: <212905@nixpkgs.nixlore.dev> <212905.rc1088968043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212907
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212905#discussion_r1089608102
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c320e86712fbc61731efcfe800df80e478b97c0.
+> diff --git a/pkgs/desktops/deepin/artwork/dde-account-faces/default.nix b/pkgs/desktops/deepin/artwork/dde-account-faces/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  # It should be installed to /var，but this can't be done directly on nixos, so move to $out/share
+> +  # we need patch dde-control-center / dde-daemon also
+> +  makeFlags = [
+> +    "DESTDIR=$(out)/share"
+> +    "PREFIX=/"
+> +  ];
+
+if I map `/var/lib/AccountsService/icons/`, this directory is not writable，Users cannot configure custom avatars
