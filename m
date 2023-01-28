@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using the `llmvPkgs_15.stdenv` toolchain
-Date: Sat, 28 Jan 2023 17:02:34 +0000
-Message-ID: <213144.c1407440752@nixpkgs.nixlore.dev>
-In-Reply-To: <213144@nixpkgs.nixlore.dev>
-References: <213144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wiimms-iso-tools: 3.02a -> 3.05a
+Date: Sat, 28 Jan 2023 17:04:03 +0000
+Message-ID: <213188.c1407441020@nixpkgs.nixlore.dev>
+In-Reply-To: <213188@nixpkgs.nixlore.dev>
+References: <213188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213144#issuecomment-1407440752
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213188#issuecomment-1407441020
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also don't add unwrapped toolchain parts in buildInputs this can only break stuff. The nix way is to provide a modified stdenv, but adding stuff on top of stdenv does not work.
+This fixes https://github.com/NixOS/nixpkgs/issues/213181. Thank you! @winterqt
