@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-mono: 0.046 -> 0.047
-Date: Sat, 28 Jan 2023 07:15:46 +0000
-Message-ID: <213085.merged.1674890146@nixpkgs.nixlore.dev>
-In-Reply-To: <213085@nixpkgs.nixlore.dev>
-References: <213085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert 17 fonts to stdenvNoCC.mkDerivation
+Date: Sat, 28 Jan 2023 07:19:35 +0000
+Message-ID: <213088.merged.1674890375@nixpkgs.nixlore.dev>
+In-Reply-To: <213088@nixpkgs.nixlore.dev>
+References: <213088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213085
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213088
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f66d83d39ffff4ed5c5d2c54215e1cbcb2c81107.
+Merged into master as 4fe4a0e8abadd05d9e81923c13531ab1476d6fd3.
