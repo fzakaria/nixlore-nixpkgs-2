@@ -1,19 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhvoice: fix NIX_* environment propagations to scons
-Date: Sat, 28 Jan 2023 14:02:37 +0000
-Message-ID: <213117.c1407405678@nixpkgs.nixlore.dev>
-In-Reply-To: <213117@nixpkgs.nixlore.dev>
-References: <213117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Mesa spring cleaning
+Date: Sat, 28 Jan 2023 14:05:39 +0000
+Message-ID: <213158.c1407406221@nixpkgs.nixlore.dev>
+In-Reply-To: <213158@nixpkgs.nixlore.dev>
+References: <213158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213117#issuecomment-1407405678
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158#issuecomment-1407406221
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- rhvoice
+aarch64-linux:
+```
+FAILED: src/intel/isl/libisl_tiled_memcpy.a.p/isl_tiled_memcpy_normal.c.o 
+gcc -Isrc/intel/isl/libisl_tiled_memcpy.a.p -Isrc/intel/isl -I../src/intel/isl -Iinclude -I../include -Isrc -I../src -Isrc/mesa -I../src/mesa -I../src/gallium/include -Isrc/intel -I../src/intel -Isrc/util -I../src/util -I/n>
+gcc: error: unrecognized command line option '-msse2'
+```
