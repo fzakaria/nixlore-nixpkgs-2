@@ -1,45 +1,47 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] make-derivation.nix: allow equality-test of meta-check-failing derivations
-Date: Sat, 28 Jan 2023 07:30:24 +0000
-Message-ID: <213096.patch.08e058a2ccfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] exendDerivation: perform conditionDrv upon coercion to string
+Date: Sat, 28 Jan 2023 07:30:25 +0000
+Message-ID: <213096.patch.9f98be5621d2@nixpkgs.nixlore.dev>
 In-Reply-To: <213096@nixpkgs.nixlore.dev>
 References: <213096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096/commits/08e058a2ccfecd7c9c73f6f9b2b07b87449b0cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096/commits/9f98be5621d2c00c0f558d722998af147ecf3f10
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows checking the equality of derivations whose meta-checks
-fail.
-
-A `throw` still occurs if you try to instantiate or build a
-meta-check-failing derivation, or a derivation which uses such a
-derivation as an `inputDrv`.
 ---
- pkgs/stdenv/generic/make-derivation.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ lib/customisation.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 517cfc03aea5..27fdc582cde8 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -504,8 +504,14 @@ else let
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 03021e428f23..09f575ba5bb2 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -199,7 +199,7 @@ rec {
  
- in
+   /* Add attributes to each output of a derivation without changing
+      the derivation itself and check a given condition when evaluating. */
+-  extendDerivation' = { conditionDrvPath, conditionOutPath }: passthru: drv:
++  extendDerivation' = { conditionDrvPath, conditionOutPath, ... }@args: passthru: drv:
+     let
+       outputs = drv.outputs or [ "out" ];
  
--lib.extendDerivation
--  validity.handled
-+lib.customisation.extendDerivation'
-+  {
-+    # setting `conditionOutPath` to be trivially satisfied lets us
-+    # compare meta-check-failing derivations for equality against
-+    # each other without a `throw` occurring.
-+    conditionOutPath = true;
-+    conditionDrvPath = validity.handled;
-+  }
-   ({
-      # A derivation that always builds successfully and whose runtime
-      # dependencies are the original derivations build time dependencies
+@@ -213,6 +213,7 @@ rec {
+             outputSpecified = true;
+             drvPath = assert conditionDrvPath; drv.${outputName}.drvPath;
+             outPath = assert conditionOutPath; drv.${outputName}.outPath;
++            __toString = _: assert args.conditionDrvPath; drv.${drv.outputName}.outPath;
+           };
+         };
+ 
+@@ -220,6 +221,7 @@ rec {
+     in commonAttrs // {
+       drvPath = assert conditionDrvPath; drv.drvPath;
+       outPath = assert conditionOutPath; drv.outPath;
++      __toString = _: assert args.conditionDrvPath; drv.outPath;
+     };
+ 
+   /* extendDerivation' with the same condition for both outPath and drvPath */
