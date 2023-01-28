@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Mesa spring cleaning
-Date: Sat, 28 Jan 2023 15:56:24 +0000
-Message-ID: <213158.c1407427418@nixpkgs.nixlore.dev>
-In-Reply-To: <213158@nixpkgs.nixlore.dev>
-References: <213158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckscript: 0.8.16 -> 0.8.17
+Date: Sat, 28 Jan 2023 15:57:16 +0000
+Message-ID: <213137.r1273954154@nixpkgs.nixlore.dev>
+In-Reply-To: <213137@nixpkgs.nixlore.dev>
+References: <213137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158#issuecomment-1407427418
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213137#pullrequestreview-1273954154
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same for aarch64-linux: +39, +89.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
