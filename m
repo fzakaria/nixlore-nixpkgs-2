@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal: include database schemas
-Date: Fri, 27 Jan 2023 16:52:31 +0000
-Message-ID: <160984.c1406777329@nixpkgs.nixlore.dev>
-In-Reply-To: <160984@nixpkgs.nixlore.dev>
-References: <160984@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 111: libde265-1.0.8: 5 advisories [7.8]
+Date: Sat, 28 Jan 2023 00:39:35 +0000
+Message-ID: <160667.c1407225124@nixpkgs.nixlore.dev>
+In-Reply-To: <160667@nixpkgs.nixlore.dev>
+References: <160667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160984#issuecomment-1406777329
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/160667#issuecomment-1407225124
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase if still relevant
+See #197196
