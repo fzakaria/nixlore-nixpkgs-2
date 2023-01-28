@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.regional: disable failing tests
-Date: Sat, 28 Jan 2023 14:42:51 +0000
-Message-ID: <213166.c1407412831@nixpkgs.nixlore.dev>
-In-Reply-To: <213166@nixpkgs.nixlore.dev>
-References: <213166@nixpkgs.nixlore.dev>
+Subject: Re: Using the `llmvPkgs_15.stdenv` toolchain
+Date: Sat, 28 Jan 2023 14:50:15 +0000
+Message-ID: <213144.c1407414047@nixpkgs.nixlore.dev>
+In-Reply-To: <213144@nixpkgs.nixlore.dev>
+References: <213144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213166#issuecomment-1407412831
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213144#issuecomment-1407414047
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.regional
-- python311Packages.regional
+Note that mkShell uses the default stdenv, which comes with a gcc toolchain. Use llvmPackages_15.stdenv.mkDerivation instead. About lld, I think you may have a look at pkgsLLVM (but maybe this has to do with libc++ vs libstdc++, I'm not sure).
