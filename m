@@ -1,31 +1,29 @@
 From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oil: 0.12.9 -> 0.14.0
-Date: Sat, 28 Jan 2023 13:16:17 +0000
-Message-ID: <212891.r1273917662@nixpkgs.nixlore.dev>
-In-Reply-To: <212891@nixpkgs.nixlore.dev>
-References: <212891@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jan 2023 13:19:14 +0000
+Message-ID: <212891.rc1089731294@nixpkgs.nixlore.dev>
+In-Reply-To: <212891.patch.5eb7be85665f@nixpkgs.nixlore.dev>
+References: <212891@nixpkgs.nixlore.dev> <212891.patch.5eb7be85665f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212891#pullrequestreview-1273917662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212891#discussion_r1089731294
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+> @@ -1,16 +1,24 @@
+> [...]
+> -    hash = "sha256-HY/SZiVOfOrA69gGxEp+qdRnuTJ72XveAk9Xp45zcf8=";
+> +    hash = "sha256-ZrT2vHfbc0S9Q9e9lDiyptfSC3CIiQs8Co9FODil7oY=";
+>    };
+>  
+>    postPatch = ''
+>      patchShebangs build
+> +    # TODO: workaround for https://github.com/oilshell/oil/issues/1467
+> +    #       check for removability on updates :)
 
-```console
-╭─pedrohlc at desktop in /tmp/pr-212891
-╰─λ ./results/oil/bin/osh --version
-Oil version 0.14.0
-Release Date: 2023-01-22 03:38:54+00:00
-Arch: x86_64
-OS: Linux
-Platform: #1-NixOS ZEN SMP PREEMPT_DYNAMIC Tue Jan  1 00:00:00 UTC 1980
-Compiler: GCC 11.3.0
-Interpreter: OVM
-Interpreter version: 2.7.13
-Bytecode: bytecode-opy.zip
-```
+Feels weird to have comments inside the multi-line strings, besides, it affects the derivation hash. Wouldn't it be good to move them before `postPatch`?
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+(non-blocking code-styling-related comment)
