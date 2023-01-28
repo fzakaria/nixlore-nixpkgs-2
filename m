@@ -1,33 +1,63 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/65] haskellPackages.ghcWithPackages: fix whitespace alignment
-Date: Sat, 28 Jan 2023 06:30:23 +0000
-Message-ID: <213089.patch.5318038186d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/65] haskell.compiler.ghc924Binary: tag bindists built using hadrian
+Date: Sat, 28 Jan 2023 06:30:24 +0000
+Message-ID: <213089.patch.902701c0cfe4@nixpkgs.nixlore.dev>
 In-Reply-To: <213089@nixpkgs.nixlore.dev>
 References: <213089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/5318038186d0a83371d66ecfcc5732b109d2f2c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/902701c0cfe4727dd21a457cbece7dfd7f859a48
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`ghc ? hadrian` can be used to check if a GHC was built using hadrian.
+This is often relevant since hadrian changed the ghc libdir location, so
+we need to install libs to a different location as well.
 ---
- pkgs/development/haskell-modules/with-packages-wrapper.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/9.2.4-binary.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-index e09e9825f555..34eb2b71d759 100644
---- a/pkgs/development/haskell-modules/with-packages-wrapper.nix
-+++ b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-@@ -49,8 +49,8 @@ let
-   isHaLVM       = ghc.isHaLVM or false;
-   ghc761OrLater = isGhcjs || isHaLVM || lib.versionOlder "7.6.1" ghc.version;
-   packageDBFlag = if ghc761OrLater then "--global-package-db" else "--global-conf";
--  ghcCommand'    = if isGhcjs then "ghcjs" else "ghc";
--  ghcCommand = "${ghc.targetPrefix}${ghcCommand'}";
-+  ghcCommand'   = if isGhcjs then "ghcjs" else "ghc";
-+  ghcCommand    = "${ghc.targetPrefix}${ghcCommand'}";
-   ghcCommandCaps= lib.toUpper ghcCommand';
-   libDir        = if isHaLVM then "$out/lib/HaLVM-${ghc.version}"
-                   else "$out/lib/${ghc.targetPrefix}${ghc.haskellCompilerName}"
+diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+index 57e0db560a98..79b006ce5537 100644
+--- a/pkgs/development/compilers/ghc/9.2.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+@@ -94,6 +94,7 @@ let
+           { nixPackage = ncurses6; fileToCheckFor = null; }
+           { nixPackage = libiconv; fileToCheckFor = null; }
+         ];
++        isHadrian = true;
+       };
+       aarch64-darwin = {
+         variantSuffix = "";
+@@ -107,6 +108,7 @@ let
+           { nixPackage = ncurses6; fileToCheckFor = null; }
+           { nixPackage = libiconv; fileToCheckFor = null; }
+         ];
++        isHadrian = true;
+       };
+     };
+     # Binary distributions for the musl libc for the respective system.
+@@ -118,6 +120,7 @@ let
+           sha256 = "026348947d30a156b84de5d6afeaa48fdcb2795b47954cd8341db00d3263a481";
+         };
+         isStatic = true;
++        isHadrian = true;
+         # We can't check the RPATH for statically linked executable
+         exePathForLibraryCheck = null;
+         archSpecificLibraries = [
+@@ -400,6 +403,13 @@ stdenv.mkDerivation rec {
+ 
+     # Our Cabal compiler name
+     haskellCompilerName = "ghc-${version}";
++  } // lib.optionalAttrs (binDistUsed.isHadrian or false) {
++    # Normal GHC derivations expose the hadrian derivation used to build them
++    # here. In the case of bindists we just make sure that the attribute exists,
++    # as it is used for checking if a GHC derivation has been built with hadrian.
++    # The isHadrian mechanism will become obsolete with GHCs that use hadrian
++    # exclusively, i.e. 9.6 (and 9.4?).
++    hadrian = null;
+   };
+ 
+   meta = rec {
