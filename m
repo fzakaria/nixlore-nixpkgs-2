@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.ismartgate: 4.0.4 -> 5.0.0
-Date: Sat, 28 Jan 2023 09:05:27 +0000
-Message-ID: <213111.c1407346059@nixpkgs.nixlore.dev>
-In-Reply-To: <213111@nixpkgs.nixlore.dev>
-References: <213111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.monty: disable failing tests
+Date: Sat, 28 Jan 2023 09:09:50 +0000
+Message-ID: <213123.c1407347207@nixpkgs.nixlore.dev>
+In-Reply-To: <213123@nixpkgs.nixlore.dev>
+References: <213123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213111#issuecomment-1407346059
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213123#issuecomment-1407347207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some additional cleanups in https://github.com/NixOS/nixpkgs/pull/213074/commits/061cfea5f632baba534a02e52bddf3788cde449d. See https://github.com/NixOS/nixpkgs/pull/213074
+Result of `nixpkgs-review pr 213123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python310Packages.pymatgen-lammps
+- python311Packages.pymatgen-lammps
+
+  10 packages built:
+
+- python310Packages.atomman
+- python310Packages.castepxbin
+- python310Packages.monty
+- python310Packages.pymatgen
+- python310Packages.sumo
+- python311Packages.atomman
+- python311Packages.castepxbin
+- python311Packages.monty
+- python311Packages.pymatgen
+- python311Packages.sumo
