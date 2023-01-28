@@ -1,102 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.branca: enable tests
-Date: Sat, 28 Jan 2023 12:53:27 +0000
-Message-ID: <213152.patch.be5f70b7ff5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.osmnx: add changelog to meta
+Date: Sat, 28 Jan 2023 12:53:28 +0000
+Message-ID: <213152.patch.2b9581da296b@nixpkgs.nixlore.dev>
 In-Reply-To: <213152@nixpkgs.nixlore.dev>
 References: <213152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213152/commits/be5f70b7ff5a30fcb45e1ff0215e340354327508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213152/commits/2b9581da296b9d6ae98e27d65ff104718c97dbf1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/branca/default.nix         | 61 +++++++++++++++----
- 1 file changed, 48 insertions(+), 13 deletions(-)
+ .../python-modules/osmnx/default.nix          | 54 +++++++++++++++----
+ 1 file changed, 45 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/branca/default.nix b/pkgs/development/python-modules/branca/default.nix
-index c0e19fc48682..65b80267c1d4 100644
---- a/pkgs/development/python-modules/branca/default.nix
-+++ b/pkgs/development/python-modules/branca/default.nix
-@@ -1,31 +1,66 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, pytest
+diff --git a/pkgs/development/python-modules/osmnx/default.nix b/pkgs/development/python-modules/osmnx/default.nix
+index 9f26c06eaf3a..5a9adc7a449c 100755
+--- a/pkgs/development/python-modules/osmnx/default.nix
++++ b/pkgs/development/python-modules/osmnx/default.nix
+@@ -1,27 +1,63 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, geopandas, matplotlib, networkx, numpy
+-, pandas, requests, Rtree, shapely, folium, scikit-learn, scipy, gdal, rasterio}:
++{ lib
++, buildPythonPackage
 +, fetchFromGitHub
- , jinja2
-+, pytestCheckHook
++, folium
++, gdal
++, geopandas
++, matplotlib
++, networkx
++, numpy
++, pandas
 +, pythonOlder
-+, setuptools-scm
- , selenium
--, six
--, setuptools
- }:
++, rasterio
++, requests
++, Rtree
++, scikit-learn
++, scipy
++, shapely
++}:
  
  buildPythonPackage rec {
-   pname = "branca";
-   version = "0.6.0";
+   pname = "osmnx";
+   version = "1.2.2";
 +  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-VZSYVSFFBMdYO3G5oDqE3OLpaoQCdhO7U7QtBIRM4k4=";
-+  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "python-visualization";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+-    owner  = "gboeing";
+-    repo   = pname;
+-    rev    = "v${version}";
+-    sha256 = "sha256-+dUv1QrUmCIOCyUyjYX1kJtZrPuSp3t9xz/sRV7ppgA=";
++    owner = "gboeing";
 +    repo = pname;
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-bcqr+vGKBga4rR4XFRWbjtw5xL+pWkIt+ihtKlKF6Y8=";
++    hash = "sha256-+dUv1QrUmCIOCyUyjYX1kJtZrPuSp3t9xz/sRV7ppgA=";
    };
  
--  nativeCheckInputs = [ pytest selenium ];
--  propagatedBuildInputs = [ jinja2 six setuptools ];
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  postPatch = ''
-+    # We don't want flake8
-+    rm setup.cfg
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
-+
+-  propagatedBuildInputs = [ geopandas matplotlib networkx numpy pandas requests Rtree shapely folium scikit-learn scipy gdal rasterio ];
 +  propagatedBuildInputs = [
-+    jinja2
++    geopandas
++    matplotlib
++    networkx
++    numpy
++    pandas
++    requests
++    Rtree
++    shapely
++    folium
++    scikit-learn
++    scipy
++    gdal
++    rasterio
 +  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    selenium
-+  ];
+ 
+-  # requires network
++  # Tests require network
+   doCheck = false;
+-  pythonImportsCheck = [ "osmnx" ];
 +
 +  pythonImportsCheck = [
-+    "branca"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Some tests require a browser
-+    "tests/test_utilities.py"
++    "osmnx"
 +  ];
  
--  # Seems to require a browser
--  doCheck = false;
-+  disabledTests = [
-+    "test_rendering_utf8_iframe"
-+    "test_rendering_figure_notebook"
-+  ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Generate complex HTML+JS pages with Python";
-     homepage = "https://github.com/python-visualization/branca";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/python-visualization/branca/blob/v${version}/CHANGES.txt";
-+    license = with licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ ];
+   meta = with lib; {
+     description = "A package to easily download, construct, project, visualize, and analyze complex street networks from OpenStreetMap with NetworkX.";
+     homepage = "https://github.com/gboeing/osmnx";
++    changelog = "https://github.com/gboeing/osmnx/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ psyanticy ];
    };
- }
