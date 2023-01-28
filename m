@@ -1,47 +1,20 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] exendDerivation: perform conditionDrv upon coercion to string
-Date: Sat, 28 Jan 2023 07:30:25 +0000
-Message-ID: <213096.patch.9f98be5621d2@nixpkgs.nixlore.dev>
-In-Reply-To: <213096@nixpkgs.nixlore.dev>
-References: <213096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] licensor: fix tests, this time in a longterm way
+Date: Sat, 28 Jan 2023 07:32:03 +0000
+Message-ID: <213098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096/commits/9f98be5621d2c00c0f558d722998af147ecf3f10
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #211625.
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 03021e428f23..09f575ba5bb2 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -199,7 +199,7 @@ rec {
- 
-   /* Add attributes to each output of a derivation without changing
-      the derivation itself and check a given condition when evaluating. */
--  extendDerivation' = { conditionDrvPath, conditionOutPath }: passthru: drv:
-+  extendDerivation' = { conditionDrvPath, conditionOutPath, ... }@args: passthru: drv:
-     let
-       outputs = drv.outputs or [ "out" ];
- 
-@@ -213,6 +213,7 @@ rec {
-             outputSpecified = true;
-             drvPath = assert conditionDrvPath; drv.${outputName}.drvPath;
-             outPath = assert conditionOutPath; drv.${outputName}.outPath;
-+            __toString = _: assert args.conditionDrvPath; drv.${drv.outputName}.outPath;
-           };
-         };
- 
-@@ -220,6 +221,7 @@ rec {
-     in commonAttrs // {
-       drvPath = assert conditionDrvPath; drv.drvPath;
-       outPath = assert conditionOutPath; drv.outPath;
-+      __toString = _: assert args.conditionDrvPath; drv.outPath;
-     };
- 
-   /* extendDerivation' with the same condition for both outPath and drvPath */
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213098
+base-commit: ce20e9ebe1903ea2ba1ab006ec63093020c761cb
