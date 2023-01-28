@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] giflib: patch to fix CVE-2022-28506
-Date: Sat, 28 Jan 2023 13:04:22 +0000
-Message-ID: <211921.merged.1674911062@nixpkgs.nixlore.dev>
-In-Reply-To: <211921@nixpkgs.nixlore.dev>
-References: <211921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't include drvs in disallowedRefs as build-time deps.
+Date: Sat, 28 Jan 2023 13:25:29 +0000
+Message-ID: <211783.r1273918462@nixpkgs.nixlore.dev>
+In-Reply-To: <211783@nixpkgs.nixlore.dev>
+References: <211783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211921
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211783#pullrequestreview-1273918462
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as fa46427e6913a4dfa10a837ec1bc2c0003d02d02.
+built sway
