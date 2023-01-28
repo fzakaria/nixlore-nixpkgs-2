@@ -1,29 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph: 0.10.3 -> 0.10.4
-Date: Sat, 28 Jan 2023 19:19:37 +0000
-Message-ID: <212824.rc1089797835@nixpkgs.nixlore.dev>
-In-Reply-To: <212824.patch.0578fc09f9ce@nixpkgs.nixlore.dev>
-References: <212824@nixpkgs.nixlore.dev> <212824.patch.0578fc09f9ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.12.9 -> 0.14.0
+Date: Sat, 28 Jan 2023 19:22:33 +0000
+Message-ID: <212891.r1274000580@nixpkgs.nixlore.dev>
+In-Reply-To: <212891@nixpkgs.nixlore.dev>
+References: <212891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212824#discussion_r1089797835
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212891#pullrequestreview-1274000580
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
-> @@ -10,15 +10,15 @@
-> [...]
-> +  version = "0.10.4";
->  
->    disabled = pythonOlder "3.7";
->  
->    src = fetchFromGitHub {
->      owner = "igraph";
->      repo = "python-igraph";
->      rev = version;
+Approved.
 
-```suggestion
-    rev = "refs/tags/${version}";
-```
+Changes looks good and nixpkgs-review is happy on x86_64.
+
+Result of `nixpkgs-review pr 212891` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- oil
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
