@@ -1,97 +1,74 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] llvmPackages_*.libclc: fix build on macOS
-Date: Sat, 28 Jan 2023 18:42:07 +0000
-Message-ID: <213202.patch.0ecb762176df@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] swift: fix build with LLVM 15
+Date: Sat, 28 Jan 2023 18:42:08 +0000
+Message-ID: <213202.patch.fc726d5f730d@nixpkgs.nixlore.dev>
 In-Reply-To: <213202@nixpkgs.nixlore.dev>
 References: <213202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202/commits/0ecb762176df580d4199f77d43fea29df16d3309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202/commits/fc726d5f730dc4852cf165d02872d18bd8ef0b03
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See here for context: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1438975968
 ---
- .../compilers/llvm/15/libclc/default.nix          | 15 +++++++++++----
- .../compilers/llvm/git/libclc/default.nix         | 15 +++++++++++----
- 2 files changed, 22 insertions(+), 8 deletions(-)
+ .../compilers/swift/compiler/default.nix           | 11 +++++++++++
+ .../compilers/swift/libdispatch/default.nix        | 14 +++++++++++++-
+ 2 files changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/15/libclc/default.nix b/pkgs/development/compilers/llvm/15/libclc/default.nix
-index a589b1336ed2..a15ab985c8a0 100644
---- a/pkgs/development/compilers/llvm/15/libclc/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libclc/default.nix
-@@ -25,11 +25,8 @@ stdenv.mkDerivation rec {
-   inherit version;
+diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+index 0c0083c334aa..bfe166253656 100644
+--- a/pkgs/development/compilers/swift/compiler/default.nix
++++ b/pkgs/development/compilers/swift/compiler/default.nix
+@@ -307,6 +307,17 @@ in stdenv.mkDerivation {
+       sha256 = "1rma1al0rbm3s3ql6bnvbcighp74lri1lcrwbyacgdqp80fgw1b6";
+     }}
  
-   src = runCommand "${pname}-src-${version}" {} ''
--    mkdir -p "$out"
--    cp -r ${monorepoSrc}/cmake "$out"
-     cp -r ${monorepoSrc}/${pname} "$out"
-   '';
--  sourceRoot = "${src.name}/${pname}";
++    ${lib.optionalString (!stdenv.isDarwin) ''
++    # Needed to build with clang 15+ without disabling warnings; can drop this
++    # once we update to 5.8.x.
++    patch -p1 -d swift-corelibs-libdispatch -i ${fetchpatch {
++      name = "swift-corelibs-libdispatch-fix-unused-but-set-warning";
++      url = "https://github.com/apple/swift-corelibs-libdispatch/commit/915f25141a7c57b6a2a3bc8697572644af181ec5.patch";
++      sha256 = "sha256-gxhMwSlE/y4LkOvmCaDMPjd7EcoX6xaacK4MLa3mOUM=";
++      includes = ["src/shims/yield.c"];
++    }}
++    ''}
++
+     ${lib.optionalString stdenv.isLinux ''
+     substituteInPlace llvm-project/clang/lib/Driver/ToolChains/Linux.cpp \
+       --replace 'SysRoot + "/lib' '"${glibc}/lib" "' \
+diff --git a/pkgs/development/compilers/swift/libdispatch/default.nix b/pkgs/development/compilers/swift/libdispatch/default.nix
+index 4a0616ded5ac..007cd98c1131 100644
+--- a/pkgs/development/compilers/swift/libdispatch/default.nix
++++ b/pkgs/development/compilers/swift/libdispatch/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , callPackage
++, fetchpatch
+ , cmake
+ , ninja
+ , useSwift ? true, swift
+@@ -19,7 +20,18 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [ cmake ]
+     ++ lib.optionals useSwift [ ninja swift ];
  
-   # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
-   postPatch = ''
-@@ -45,11 +42,21 @@ stdenv.mkDerivation rec {
-   strictDeps = true;
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    # the libclc build uses the `clang` we pass in to build OpenCL C files but
-+    # we don't want it to use this `clang` for building C/C++ files
-+    #
-+    # usually the `cmake` setup hook passes in `-DCMAKE_CXX_COMPILER=$CXX` where
-+    # `$CXX` is the name of the compiler (i.e. `g++`, `clang++`, etc); in cases
-+    # where the stdenv is `clang` based this causes `cmake` to search `$PATH`
-+    # for `clang++` and to find our unwrapped `clang` instead of the stdenv's
-+    #
-+    # so, we explicitly tell CMake to use the C/C++ compiler from the stdenv:
-+    "-DCMAKE_C_COMPILER=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
-+    "-DCMAKE_CXX_COMPILER=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++"
-   ];
+-  patches = [ ./disable-swift-overlay.patch ];
++  patches = [
++    ./disable-swift-overlay.patch
++
++    # Needed to build with clang 15+ without disabling warnings; can drop this
++    # once we update to 5.8.x.
++    (fetchpatch {
++      name = "swift-corelibs-libdispatch-fix-unused-but-set-warning";
++      url = "https://github.com/apple/swift-corelibs-libdispatch/commit/915f25141a7c57b6a2a3bc8697572644af181ec5.patch";
++      sha256 = "sha256-gxhMwSlE/y4LkOvmCaDMPjd7EcoX6xaacK4MLa3mOUM=";
++      includes = ["src/shims/yield.c"];
++    })
++  ];
  
-   meta = llvm_meta // {
-     homepage = "http://libclc.llvm.org/";
-     description = "Implementation of the library requirements of the OpenCL C programming language";
--    broken = stdenv.isDarwin;
-   };
- }
-diff --git a/pkgs/development/compilers/llvm/git/libclc/default.nix b/pkgs/development/compilers/llvm/git/libclc/default.nix
-index a589b1336ed2..a15ab985c8a0 100644
---- a/pkgs/development/compilers/llvm/git/libclc/default.nix
-+++ b/pkgs/development/compilers/llvm/git/libclc/default.nix
-@@ -25,11 +25,8 @@ stdenv.mkDerivation rec {
-   inherit version;
+   cmakeFlags = lib.optional useSwift "-DENABLE_SWIFT=ON";
  
-   src = runCommand "${pname}-src-${version}" {} ''
--    mkdir -p "$out"
--    cp -r ${monorepoSrc}/cmake "$out"
-     cp -r ${monorepoSrc}/${pname} "$out"
-   '';
--  sourceRoot = "${src.name}/${pname}";
- 
-   # cmake expects all required binaries to be in the same place, so it will not be able to find clang without the patch
-   postPatch = ''
-@@ -45,11 +42,21 @@ stdenv.mkDerivation rec {
-   strictDeps = true;
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    # the libclc build uses the `clang` we pass in to build OpenCL C files but
-+    # we don't want it to use this `clang` for building C/C++ files
-+    #
-+    # usually the `cmake` setup hook passes in `-DCMAKE_CXX_COMPILER=$CXX` where
-+    # `$CXX` is the name of the compiler (i.e. `g++`, `clang++`, etc); in cases
-+    # where the stdenv is `clang` based this causes `cmake` to search `$PATH`
-+    # for `clang++` and to find our unwrapped `clang` instead of the stdenv's
-+    #
-+    # so, we explicitly tell CMake to use the C/C++ compiler from the stdenv:
-+    "-DCMAKE_C_COMPILER=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
-+    "-DCMAKE_CXX_COMPILER=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++"
-   ];
- 
-   meta = llvm_meta // {
-     homepage = "http://libclc.llvm.org/";
-     description = "Implementation of the library requirements of the OpenCL C programming language";
--    broken = stdenv.isDarwin;
-   };
- }
