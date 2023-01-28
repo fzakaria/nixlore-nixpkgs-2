@@ -1,23 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/cc-wrapper: add libstdc++fs into default library path for clang
-Date: Sat, 28 Jan 2023 06:46:26 +0000
-Message-ID: <213021.r1273751015@nixpkgs.nixlore.dev>
-In-Reply-To: <213021@nixpkgs.nixlore.dev>
-References: <213021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfabric: revert to 1.15.1
+Date: Sat, 28 Jan 2023 07:11:19 +0000
+Message-ID: <212961.r1273834530@nixpkgs.nixlore.dev>
+In-Reply-To: <212961@nixpkgs.nixlore.dev>
+References: <212961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213021#pullrequestreview-1273751015
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212961#pullrequestreview-1273834530
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM but could you mention in the commit message (maybe even in the title) that the extra flags are added only for clang?
-
-Rebuilt full workstation on:
-- [x] `x86_64-linux` (except chromium+firefox, still building)
-- [x] `powerpc64le-linux` (except ghc, chromium+firefox, still building)
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+MPI generally uses specific networking interfaces and may need some tuning at runtime. It frequently fails if the runtime options are not adapted to the code and the hardware configuration. So, I think that the failure should be analyzed upstream before trying to downgrade the libfabric that should normally not be used on a testing host that does not have low latency networking interfaces . I made some suggestions in the #212220 issue
