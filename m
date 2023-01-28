@@ -1,24 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cwl-utils: 0.21 -> 0.22
-Date: Sat, 28 Jan 2023 08:42:00 +0000
-Message-ID: <213113.c1407341964@nixpkgs.nixlore.dev>
-In-Reply-To: <213113@nixpkgs.nixlore.dev>
-References: <213113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: 0.10.0 -> 0.10.2
+Date: Sat, 28 Jan 2023 08:43:07 +0000
+Message-ID: <213099.r1273860760@nixpkgs.nixlore.dev>
+In-Reply-To: <213099@nixpkgs.nixlore.dev>
+References: <213099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213113#issuecomment-1407341964
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213099#pullrequestreview-1273860760
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213113` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Changelog: https://invent.kde.org/multimedia/haruna/-/compare/v0.10.0...v0.10.2?from_project_id=7802&straight=false
 
-- python311Packages.cwl-utils
-
-  2 packages built:
-
-- cwltool
-- python310Packages.cwl-utils
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
