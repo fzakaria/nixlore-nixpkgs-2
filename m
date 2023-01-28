@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xq: 0.2.40 -> 0.2.42
-Date: Sat, 28 Jan 2023 18:23:34 +0000
-Message-ID: <213193.merged.1674930214@nixpkgs.nixlore.dev>
-In-Reply-To: <213193@nixpkgs.nixlore.dev>
-References: <213193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.34 -> 9.2.35
+Date: Sat, 28 Jan 2023 18:23:40 +0000
+Message-ID: <213164.merged.1674930220@nixpkgs.nixlore.dev>
+In-Reply-To: <213164@nixpkgs.nixlore.dev>
+References: <213164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213193
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213164
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f171c8defa4469cd88815fe1b50d8137bf9361.
+Merged into master as 1c18091308a907fc04481b83700870d059483dc1.
