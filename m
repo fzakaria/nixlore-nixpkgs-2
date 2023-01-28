@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] [Backport release-22.11] llvmPackages_15: init at `15.0.7`
-Date: Sat, 28 Jan 2023 08:00:29 +0000
-Message-ID: <213092.c1407325108@nixpkgs.nixlore.dev>
-In-Reply-To: <213092@nixpkgs.nixlore.dev>
-References: <213092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clinfo: 3.0.21.02.21 -> 3.0.23.01.25
+Date: Sat, 28 Jan 2023 08:03:30 +0000
+Message-ID: <213067.r1273845054@nixpkgs.nixlore.dev>
+In-Reply-To: <213067@nixpkgs.nixlore.dev>
+References: <213067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213092#issuecomment-1407325108
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213067#pullrequestreview-1273845054
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: athas <athas@users.noreply.github.com>
