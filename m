@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
-Date: Sat, 28 Jan 2023 16:20:46 +0000
-Message-ID: <208594.c1407431833@nixpkgs.nixlore.dev>
-In-Reply-To: <208594@nixpkgs.nixlore.dev>
-References: <208594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaufkauflist: init at 1.0.0
+Date: Sat, 28 Jan 2023 16:31:43 +0000
+Message-ID: <208964.r1273969536@nixpkgs.nixlore.dev>
+In-Reply-To: <208964@nixpkgs.nixlore.dev>
+References: <208964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#issuecomment-1407431833
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208964#pullrequestreview-1273969536
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke the cycle at `hypothesis` since there seems to be precedent for this.
+Approved.
+
+Thanks.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
