@@ -1,17 +1,17 @@
-From: "LAK132" <LAK132@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: add option to configure bulk upload
-Date: Sat, 28 Jan 2023 08:51:20 +0000
-Message-ID: <209001.c1407343491@nixpkgs.nixlore.dev>
-In-Reply-To: <209001@nixpkgs.nixlore.dev>
-References: <209001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add service to propagate status of activationScripts
+Date: Sat, 28 Jan 2023 09:14:24 +0000
+Message-ID: <208942.c1407349746@nixpkgs.nixlore.dev>
+In-Reply-To: <208942@nixpkgs.nixlore.dev>
+References: <208942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209001#issuecomment-1407343491
-X-GitHub-Login: LAK132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208942#issuecomment-1407349746
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This doesn't work: nothing has appeared in `/var/lib/nextcloud/config/override.config.php`
+Ping?
 
-It appeared in `config/config.php` for me
+If nobody has anything more to say, I plan to merge in one week.
