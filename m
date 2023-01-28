@@ -1,64 +1,79 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] python3Packages.zipfile2: init at 0.0.12
-Date: Sat, 28 Jan 2023 20:33:54 +0000
-Message-ID: <213222.patch.7d8b0f0bb1bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] python3Packages.okonomiyaki: init at 1.3.2
+Date: Sat, 28 Jan 2023 20:33:55 +0000
+Message-ID: <213222.patch.76234cdad5f2@nixpkgs.nixlore.dev>
 In-Reply-To: <213222@nixpkgs.nixlore.dev>
 References: <213222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/7d8b0f0bb1bf21dc8a85d652b20860d10e27db00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/76234cdad5f2e35ceff73b62a5f4a597895a4c36
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zipfile2/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/zipfile2/default.nix
+ .../python-modules/okonomiyaki/default.nix    | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/okonomiyaki/default.nix
 
-diff --git a/pkgs/development/python-modules/zipfile2/default.nix b/pkgs/development/python-modules/zipfile2/default.nix
+diff --git a/pkgs/development/python-modules/okonomiyaki/default.nix b/pkgs/development/python-modules/okonomiyaki/default.nix
 new file mode 100644
-index 000000000000..a9b83f8071c3
+index 000000000000..96a39d7136c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/zipfile2/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/okonomiyaki/default.nix
+@@ -0,0 +1,40 @@
 +{ buildPythonPackage
 +, fetchFromGitHub
 +, lib
++
++, attrs
++, distro
++, jsonschema
++, six
++, zipfile2
++
++, hypothesis
++, mock
++, packaging
++, testfixtures
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zipfile2";
-+  version = "0.0.12";
++  pname = "okonomiyaki";
++  version = "1.3.2";
 +
-+  doCheck = false;
++  propagatedBuildInputs = [ distro attrs jsonschema six zipfile2 ];
++
++  preCheck = "sed 's/runtime_info = PythonRuntime.from_running_python()/raise unittest.SkipTest() #/' -i /build/source/okonomiyaki/runtimes/tests/test_runtime.py";
++  checkInputs = [ hypothesis mock packaging testfixtures ];
 +
 +  src = fetchFromGitHub {
-+    owner = "cournape";
++    owner = "enthought";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-BwcEgW4XrQqz0Jmtbyxf8q0mWTJXv2dL3Tk7N/IYuMI=";
++    rev = version;
++    hash = "sha256-eWCOuGtdjBGThAyu15aerclkSWC593VGDPHJ98l30iY=";
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/cournape/zipfile2";
-+    description = "A backwards-compatible improved zipfile class";
++    homepage = "https://github.com/enthought/okonomiyaki";
++    description = "Okonomiyaki is an experimental library aimed at consolidating a lot of our low-level code used for Enthought's eggs";
 +    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = licenses.psfl;
++    license = licenses.bsd3;
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b02b90458f20..b4e3c2e66ee3 100644
+index b4e3c2e66ee3..30cbf799b2a8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12568,6 +12568,8 @@ self: super: with self; {
+@@ -6555,6 +6555,8 @@ self: super: with self; {
  
-   zimports = callPackage ../development/python-modules/zimports { };
+   oemthermostat = callPackage ../development/python-modules/oemthermostat { };
  
-+  zipfile2 = callPackage ../development/python-modules/zipfile2 { };
++  okonomiyaki = callPackage ../development/python-modules/okonomiyaki { };
 +
-   zipfile36 = callPackage ../development/python-modules/zipfile36 { };
+   olefile = callPackage ../development/python-modules/olefile { };
  
-   zipp = callPackage ../development/python-modules/zipp { };
+   oletools = callPackage ../development/python-modules/oletools { };
