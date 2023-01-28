@@ -1,33 +1,45 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/65] haskellPackages.hopenssl: link against openssl 3.0
-Date: Sat, 28 Jan 2023 06:29:59 +0000
-Message-ID: <213089.patch.7a70efc3e57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/65] haskellPackages.FailT: remove broken flag
+Date: Sat, 28 Jan 2023 06:30:00 +0000
+Message-ID: <213089.patch.3ecdb69dd654@nixpkgs.nixlore.dev>
 In-Reply-To: <213089@nixpkgs.nixlore.dev>
 References: <213089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/7a70efc3e57bc7d5cf6609b7aca127f2c4cf1b08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/3ecdb69dd654f587b21154190ded65e507c0d197
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/peti/hopenssl/issues/5#issuecomment-1383686682
+https://github.com/lehins/FailT/issues/1#issuecomment-1380597329
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2a31fd4d5063..7b6f44cd33ec 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2035,9 +2035,6 @@ self: super: {
-   # https://github.com/kuribas/mfsolve/issues/8
-   mfsolve = dontCheck super.mfsolve;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index c7ed9c13db0d..1ce98a73aa6a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1443,7 +1443,6 @@ broken-packages:
+   - fadno-braids
+   - fadno-xml
+   - failable-list
+-  - FailT
+   - failure-detector
+   - fake
+   - fake-type
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index df6f3890a734..c5c45f200699 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -6008,8 +6008,6 @@ self: {
+        ];
+        description = "A 'FailT' monad transformer that plays well with 'MonadFail'";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
--  # https://github.com/peti/hopenssl/issues/5
--  hopenssl = super.hopenssl.override { openssl = pkgs.openssl_1_1; };
--
-   # Fixes compilation with GHC 9.0 and above
-   # https://hub.darcs.net/shelarcy/regex-compat-tdfa/issue/3
-   regex-compat-tdfa = appendPatches [
+   "FailureT" = callPackage
