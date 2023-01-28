@@ -1,16 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libde265: 1.0.9 -> 1.0.10
-Date: Sat, 28 Jan 2023 00:38:19 +0000
-Message-ID: <213046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libde265: 1.0.9 -> 1.0.10
+Date: Sat, 28 Jan 2023 00:38:20 +0000
+Message-ID: <213046.patch.2ba48bd164a5@nixpkgs.nixlore.dev>
+In-Reply-To: <213046@nixpkgs.nixlore.dev>
+References: <213046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213046/commits/2ba48bd164a569c31b051eb7fed531d41f3bafe4
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Fixes:
 * CVE-2020-21594
@@ -45,33 +45,47 @@ Fixes:
 * CVE-2022-47655
 
 https://github.com/strukturag/libde265/releases/tag/v1.0.10
-
-`libheif` now uses [cmake as recommended by the project](https://github.com/strukturag/libheif/blob/v1.14.2/README.md?plain=1#L122), building with the autotools breaks with libde265.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I built `libde265.passthru.tests` with those changes on top of master.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213046
-base-commit: fc975d653b8ee9cb3877ad1f7bcf7fa46575bfeb
+ pkgs/development/libraries/libde265/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
+index d054e223cf0d..c26e17a107a6 100644
+--- a/pkgs/development/libraries/libde265/default.nix
++++ b/pkgs/development/libraries/libde265/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , autoreconfHook
+ , pkg-config
+ 
+@@ -13,16 +14,25 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.0.9";
++  version = "1.0.10";
+   pname = "libde265";
+ 
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     rev = "v${version}";
+-    sha256 = "sha256-OpiQapppuKCR27tIG5OW+KiNMP9ysv7CaobiBOW6VUI=";
++    sha256 = "sha256-d2TJKPvOAqLe+ZO1+Rd/yRIn3W1u1q62ZH20/9N2Shw=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "revert-cmake-change-pkg-config.patch";
++      url = "https://github.com/strukturag/libde265/commit/388b61459c2abe2b949114ab54e83fb4dbfa8ba0.patch";
++      sha256 = "sha256-b6wwSvZpK7lIu0uD1SqK2zGBUjb/25+JW1Pf1fvHc0I=";
++      revert = true;
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   enableParallelBuilding = true;
