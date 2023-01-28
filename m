@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsz: 4.1.0 -> 4.2.1
-Date: Sat, 28 Jan 2023 19:38:48 +0000
-Message-ID: <205508.closed.1674934728@nixpkgs.nixlore.dev>
-In-Reply-To: <205508@nixpkgs.nixlore.dev>
-References: <205508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: 1.49.0 -> 1.51.0
+Date: Sat, 28 Jan 2023 21:19:49 +0000
+Message-ID: <205395.c1407490556@nixpkgs.nixlore.dev>
+In-Reply-To: <205395@nixpkgs.nixlore.dev>
+References: <205395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205508
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205395#issuecomment-1407490556
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vcunat I've addressed this in #211971 (which needs review)
