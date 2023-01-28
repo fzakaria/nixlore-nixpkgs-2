@@ -1,15 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes with NIXOS_OZONE_WL=1 enabled
-Date: Thu, 26 Jan 2023 03:23:23 +0000
-Message-ID: <180678.c1404521946@nixpkgs.nixlore.dev>
-In-Reply-To: <180678@nixpkgs.nixlore.dev>
-References: <180678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaffeine: enable v4l support
+Date: Sat, 28 Jan 2023 09:27:24 +0000
+Message-ID: <180963.r1273878815@nixpkgs.nixlore.dev>
+In-Reply-To: <180963@nixpkgs.nixlore.dev>
+References: <180963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180678#issuecomment-1404521946
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180963#pullrequestreview-1273878815
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've came across the issue yesterday and made a PR for it, also I can't reproduce the problem issue of this issue anymore so when merged I would like to going forward, closing this? :)
+Changes requested.
+
+`kaffeine: libv4l dependency added` -> `kaffeine: enable v4l support`
