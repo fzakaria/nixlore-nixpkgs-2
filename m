@@ -1,85 +1,100 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/65] haskell.packages.ghc92.weeder: pin to supported 2.4.* versions
-Date: Sat, 28 Jan 2023 06:30:05 +0000
-Message-ID: <213089.patch.a0b05699ae31@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/65] haskell-language-server: fix
+Date: Sat, 28 Jan 2023 06:30:06 +0000
+Message-ID: <213089.patch.77d65a56a9ad@nixpkgs.nixlore.dev>
 In-Reply-To: <213089@nixpkgs.nixlore.dev>
 References: <213089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/a0b05699ae315a04de4db09f8087b5b083357300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/77d65a56a9ad9ba9e4b22faa7f44ff1a86fd5e86
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-weeder 2.5.* requires GHC 9.4
 ---
- .../configuration-ghc-9.2.x.nix               |  3 +++
+ .../haskell-modules/configuration-common.nix  |  2 +-
  .../configuration-hackage2nix/main.yaml       |  1 +
- .../haskell-modules/hackage-packages.nix      | 27 +++++++++++++++++++
- 3 files changed, 31 insertions(+)
+ .../haskell-modules/hackage-packages.nix      | 37 ++++++++++++++++++-
+ 3 files changed, 38 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-index 54994347dd93..8e3f63ec83d6 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
-@@ -61,6 +61,9 @@ self: super: {
-     process = self.process_1_6_16_0;
-   });
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8fd3d31c304b..ef462c56bffc 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1385,7 +1385,7 @@ self: super: {
+   hls-hlint-plugin = super.hls-hlint-plugin.override {
+     # For "ghc-lib" flag see https://github.com/haskell/haskell-language-server/issues/3185#issuecomment-1250264515
+     hlint = enableCabalFlag "ghc-lib" super.hlint;
+-    apply-refact = self.apply-refact_0_12_0_0;
++    apply-refact = self.apply-refact_0_11_0_0;
+   };
  
-+  # weeder == 2.5.* requires GHC 9.4
-+  weeder = doDistribute self.weeder_2_4_1;
-+
-   # Jailbreaks & Version Updates
-   hashable-time = doJailbreak super.hashable-time;
- 
+   # For -f-auto see cabal.project in haskell-language-server.
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index e7f1671af514..6d308dd2e696 100644
+index 6d308dd2e696..8d2e1b71f5b7 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -157,6 +157,7 @@ extra-packages:
-   - vty == 5.35.1                       # 2022-07-08: needed for glirc-2.39.0.1
-   - weeder == 2.2.*                     # 2022-02-21: preserve for GHC 8.10.7
-   - weeder == 2.3.*                     # 2022-05-31: preserve for GHC 9.0.2
-+  - weeder == 2.4.*                     # 2023-02-02: preserve for GHC 9.2.*
-   - commonmark-extensions < 0.2.3.3     # 2022-12-17: required by emanote 1.0.0.0 (to avoid a bug in 0.2.3.3)
-   - ShellCheck == 0.8.0                 # 2022-12-28: required by haskell-ci 0.14.3
-   - retrie < 1.2.0.0                    # 2022-12-30: required for hls on ghc < 9.2
+@@ -96,6 +96,7 @@ extra-packages:
+   - Diff < 0.4                          # required by liquidhaskell-0.8.10.2: https://github.com/ucsd-progsys/liquidhaskell/issues/1729
+   - aeson < 2                           # required by pantry-0.5.2
+   - apply-refact == 0.9.*               # 2022-12-12: needed for GHC < 9.2
++  - apply-refact == 0.11.*              # 2023-02-02: needed for hls-hlint-plugin on GHC 9.2
+   - attoparsec == 0.13.*                # 2022-02-23: Needed to compile elm for now
+   - base16-bytestring < 1               # required for cabal-install etc.
+   - basement < 0.0.15                   # 2022-08-30: last version to support GHC < 8.10
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c5c45f200699..f32c35b20255 100644
+index f32c35b20255..0eb7dfc8900d 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -308542,6 +308542,33 @@ self: {
-        maintainers = [ lib.maintainers.maralorn ];
+@@ -33567,6 +33567,41 @@ self: {
+        mainProgram = "refactor";
       }) {};
  
-+  "weeder_2_4_1" = callPackage
-+    ({ mkDerivation, algebraic-graphs, base, bytestring, containers
-+     , dhall, directory, filepath, generic-lens, ghc, lens, mtl
-+     , optparse-applicative, regex-tdfa, text, transformers
++  "apply-refact_0_11_0_0" = callPackage
++    ({ mkDerivation, base, containers, directory, extra, filemanip
++     , filepath, ghc, ghc-boot-th, ghc-exactprint, ghc-paths
++     , optparse-applicative, process, refact, silently, syb, tasty
++     , tasty-expected-failure, tasty-golden, transformers, uniplate
++     , unix-compat
 +     }:
 +     mkDerivation {
-+       pname = "weeder";
-+       version = "2.4.1";
-+       sha256 = "1z17w8q0s1pgqrxx7f1zijy1j4fwl8x2f5r9y11i0vcsqlx12pi9";
++       pname = "apply-refact";
++       version = "0.11.0.0";
++       sha256 = "1bmm9s8h5grqp1c8m1x9icbhznfc565za8w3sqfpiylid7c7fz72";
 +       isLibrary = true;
 +       isExecutable = true;
 +       libraryHaskellDepends = [
-+         algebraic-graphs base bytestring containers dhall directory
-+         filepath generic-lens ghc lens mtl optparse-applicative regex-tdfa
-+         text transformers
++         base containers directory extra filemanip ghc ghc-boot-th
++         ghc-exactprint ghc-paths process refact syb transformers uniplate
++         unix-compat
 +       ];
 +       executableHaskellDepends = [
-+         base bytestring containers directory filepath ghc
-+         optparse-applicative transformers
++         base containers directory extra filemanip filepath ghc ghc-boot-th
++         ghc-exactprint ghc-paths optparse-applicative process refact syb
++         transformers uniplate unix-compat
 +       ];
-+       description = "Detect dead code";
++       testHaskellDepends = [
++         base containers directory extra filemanip filepath ghc ghc-boot-th
++         ghc-exactprint ghc-paths optparse-applicative process refact
++         silently syb tasty tasty-expected-failure tasty-golden transformers
++         uniplate unix-compat
++       ];
++       description = "Perform refactorings specified by the refact library";
 +       license = lib.licenses.bsd3;
 +       hydraPlatforms = lib.platforms.none;
-+       mainProgram = "weeder";
-+       maintainers = [ lib.maintainers.maralorn ];
++       mainProgram = "refactor";
 +     }) {};
 +
-   "weeder" = callPackage
-     ({ mkDerivation, algebraic-graphs, base, bytestring, containers
-      , dhall, directory, filepath, generic-lens, ghc, lens, mtl
+   "apply-refact_0_12_0_0" = callPackage
+     ({ mkDerivation, base, containers, directory, extra, filemanip
+      , filepath, ghc, ghc-boot-th, ghc-exactprint, ghc-paths
+@@ -283203,7 +283238,7 @@ self: {
+        license = lib.licenses.asl20;
+        hydraPlatforms = lib.platforms.none;
+        broken = true;
+-     }) {libtensorflow = null;};
++     }) {inherit (pkgs) libtensorflow;};
+ 
+   "tensorflow-core-ops" = callPackage
+     ({ mkDerivation, base, bytestring, Cabal, directory, filepath
