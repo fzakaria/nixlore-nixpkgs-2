@@ -1,28 +1,41 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: box64 with dynarec fails to run almost anything and without dynarec not much more
-Date: Sat, 28 Jan 2023 21:16:26 +0000
-Message-ID: <213197.c1407490034@nixpkgs.nixlore.dev>
-In-Reply-To: <213197@nixpkgs.nixlore.dev>
-References: <213197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpv: 0.35.0 -> 0.35.1
+Date: Sat, 28 Jan 2023 21:19:22 +0000
+Message-ID: <213229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213197#issuecomment-1407490034
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213229
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 22.11, `box64` works well enough for me to play graphical games.
+Changes: https://github.com/mpv-player/mpv/releases/tag/v0.35.1
 
-![image](https://user-images.githubusercontent.com/23431373/215291547-42a06f73-d800-4d1c-8ea1-c0a2ac773fd4.png)
+###### Description of changes
 
-I think the problem might just be that you're running into limitations of `box64` itself. Some applications I wanted to run were just crashing on startup until the latest release.
+###### Things done
 
-> doesn't print "Hello"
-> It seems I can't run hello with any combinations.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I think this is a problem with how `box64` and `hello` do their text output. Try the following instead:
-```sh
-BOX64_NOBANNER=0 BOX64_LOG=1 box64 <hello-x86_64>/bin/hello --version
-```
-This should output some of `box64`'s logs to show that it's running, plus `hello`'s version information.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213229
+base-commit: b83e952fa4ea5fc4d0f7c0646028ac75cdbeb361
