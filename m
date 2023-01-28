@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cwl-utils: 0.21 -> 0.22
-Date: Sat, 28 Jan 2023 22:01:22 +0000
-Message-ID: <213113.merged.1674943282@nixpkgs.nixlore.dev>
-In-Reply-To: <213113@nixpkgs.nixlore.dev>
-References: <213113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.24.4 -> 1.24.5
+Date: Sat, 28 Jan 2023 22:02:44 +0000
+Message-ID: <213225.merged.1674943364@nixpkgs.nixlore.dev>
+In-Reply-To: <213225@nixpkgs.nixlore.dev>
+References: <213225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213225
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7d3ca7f55496b70f324ba6fb9003ca2ea49cd9d.
+Merged into master as 2d85735ad02b7877843f44429d55444b711dbd56.
