@@ -1,37 +1,19 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuradio: 3.10.5.0 -> 3.10.5.1
-Date: Sat, 28 Jan 2023 16:19:05 +0000
-Message-ID: <213183.patch.207094ef8410@nixpkgs.nixlore.dev>
-In-Reply-To: <213183@nixpkgs.nixlore.dev>
-References: <213183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chisel: 1.7.7 -> 1.8.1
+Date: Sat, 28 Jan 2023 16:19:43 +0000
+Message-ID: <213179.c1407431654@nixpkgs.nixlore.dev>
+In-Reply-To: <213179@nixpkgs.nixlore.dev>
+References: <213179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213183/commits/207094ef84109f1e72515b577e1807e5dc2631c1
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213179#issuecomment-1407431654
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gnuradio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 213179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index 6ca669a8fe94..e06e3437281c 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -49,12 +49,12 @@
- , versionAttr ? {
-   major = "3.10";
-   minor = "5";
--  patch = "0";
-+  patch = "1";
- }
- }:
- 
- let
--  sourceSha256 = "sha256-NP7OH4kRulWpWxyHudIzCJPfjiiilgnhBlixmwOj70I=";
-+  sourceSha256 = "sha256-D5Bsj70IHFOLPZQbaxkGdx7Lz94bXhCfnNfhZb3dDp4=";
-   featuresInfo = {
-     # Needed always
-     basic = {
+  1 package built:
+
+- chisel
