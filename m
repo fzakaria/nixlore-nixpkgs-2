@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: convert 9 fonts to stdenvNoCC.mkDerivation
-Date: Sat, 28 Jan 2023 09:23:25 +0000
-Message-ID: <213105.merged.1674897805@nixpkgs.nixlore.dev>
-In-Reply-To: <213105@nixpkgs.nixlore.dev>
-References: <213105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.qcs-api-client: 0.21.2 -> 0.21.3
+Date: Sat, 28 Jan 2023 09:28:16 +0000
+Message-ID: <213124.c1407353599@nixpkgs.nixlore.dev>
+In-Reply-To: <213124@nixpkgs.nixlore.dev>
+References: <213124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213105
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213124#issuecomment-1407353599
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec62b8dfb735abf1d9a67725851098808801046.
+Result of `nixpkgs-review pr 213124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages failed to build:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.pyquil
+- python311Packages.qcs-api-client
+
+  1 package built:
+
+- python310Packages.qcs-api-client
