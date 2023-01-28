@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.notify-py: 0.3.39 -> 0.3.42
-Date: Sat, 28 Jan 2023 08:51:10 +0000
-Message-ID: <213094.merged.1674895870@nixpkgs.nixlore.dev>
-In-Reply-To: <213094@nixpkgs.nixlore.dev>
-References: <213094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clinfo: 3.0.21.02.21 -> 3.0.23.01.25
+Date: Sat, 28 Jan 2023 09:07:18 +0000
+Message-ID: <213067.r1273865633@nixpkgs.nixlore.dev>
+In-Reply-To: <213067@nixpkgs.nixlore.dev>
+References: <213067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213094
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213067#pullrequestreview-1273865633
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45e5242a5c98882c09b410458cce5f3b9bd0623a.
+Approved.
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
