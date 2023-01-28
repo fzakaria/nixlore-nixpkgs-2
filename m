@@ -1,17 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.mpi4py` fails tests with segfault on unstable
-Date: Sat, 28 Jan 2023 07:05:50 +0000
-Message-ID: <212220.c1407314644@nixpkgs.nixlore.dev>
-In-Reply-To: <212220@nixpkgs.nixlore.dev>
-References: <212220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
+Date: Sat, 28 Jan 2023 07:14:00 +0000
+Message-ID: <212282.c1407315997@nixpkgs.nixlore.dev>
+In-Reply-To: <212282@nixpkgs.nixlore.dev>
+References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212220#issuecomment-1407314644
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#issuecomment-1407315997
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, there's a bunch of ways to start openmpi, with many many options and some combinations may lead to such segfault. I see that before the backtrace, there's an UCX error about the tcp interface not found. Then, the OFI BTL seems to be used. But OFI (open fabric interface) is meant to be used on computing nodes hosting a specific network interface. I suggest trying to force the mpi4py test to use the "VADER" or "SELF" interface:
-`--mca btl vader,self` or `export OMPI_MCA_btl="vader,self"`
-You may also try `--mca pml ob1 --mca btl tcp,vader,self` or `--mca pml ob1 --mca btl vader,self`
+> If you want json, the file can be converted and loaded with some functions
+
+I think that would be a good change. Having it as a `.nix` function restricts usage unnecessarily. Examples:
+  - lang2nix pipelines aren't necessarily implemented in pure nix. They might need to access the data from another language, which is hard, if the data can only be accessed by evaluating .nix code.
+  - Overridability: Hiding information behind functions seems to be a cause of anit-patterns like `override`, `overrideAttrs`. If the information is a simple mapping, let's expose it as such. This can only make it more flexible and doesn't cost us much.
