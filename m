@@ -1,43 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mat2: 0.13.1 -> 0.13.2
-Date: Sat, 28 Jan 2023 18:48:35 +0000
-Message-ID: <213204.patch.cda2faeb238f@nixpkgs.nixlore.dev>
-In-Reply-To: <213204@nixpkgs.nixlore.dev>
-References: <213204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.volvooncall: add patch to remove asynctest
+Date: Sat, 28 Jan 2023 18:50:37 +0000
+Message-ID: <213198.rc1089792005@nixpkgs.nixlore.dev>
+In-Reply-To: <213198.patch.a78ac90bfe2c@nixpkgs.nixlore.dev>
+References: <213198@nixpkgs.nixlore.dev> <213198.patch.a78ac90bfe2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213204/commits/cda2faeb238f2fb942f3176314621fd5f3e98307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213198#discussion_r1089792005
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://0xacab.org/jvoisin/mat2/-/compare/0.13.1...0.13.2
+> diff --git a/pkgs/development/python-modules/volvooncall/default.nix b/pkgs/development/python-modules/volvooncall/default.nix
+> @@ -1,34 +1,43 @@
+> [...]
+> +    rev = "refs/tags/v${version}";
+>      hash = "sha256-udYvgKj7Rlc/hA86bbeBfnoVRjKkXT4TwpceWz226cU=";
+>    };
+>  
+> +  patches = [
+> +    # Remove async, https://github.com/molobrakos/volvooncall/pull/92
+> +    (fetchpatch {
+> +      name = "remove-asnyc.patch";
 
-Changelog: https://0xacab.org/jvoisin/mat2/-/blob/0.13.2/CHANGELOG.md
----
- pkgs/development/python-modules/mat2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
-index fb44a1281c54..e467023a8793 100644
---- a/pkgs/development/python-modules/mat2/default.nix
-+++ b/pkgs/development/python-modules/mat2/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "mat2";
--  version = "0.13.1";
-+  version = "0.13.2";
- 
-   disabled = pythonOlder "3.5";
- 
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "jvoisin";
-     repo = "mat2";
-     rev = version;
--    hash = "sha256-/HcWVXguZf9cCGY0xlC7uMnLkSAqZ0DIAC6JUw2KKDs=";
-+    hash = "sha256-gZl2VH7qCmjrM/UrXPief8hCQKkBHdjG8w0MQvkZ7wk=";
-   };
- 
-   patches = [
+```suggestion
+    # Remove asynctest, https://github.com/molobrakos/volvooncall/pull/92
+    (fetchpatch {
+      name = "remove-asnyctest.patch";
+```
