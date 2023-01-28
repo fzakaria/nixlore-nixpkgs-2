@@ -1,40 +1,104 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyPackages.git: 1.12.0 -> 1.13.1
-Date: Sat, 28 Jan 2023 12:30:05 +0000
-Message-ID: <213149.patch.95f653a2c43c@nixpkgs.nixlore.dev>
-In-Reply-To: <213149@nixpkgs.nixlore.dev>
-References: <213149@nixpkgs.nixlore.dev>
+Subject: mailmanPackages.web does not build
+Date: Sat, 28 Jan 2023 12:37:45 +0000
+Message-ID: <213150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213149/commits/95f653a2c43c2ad5b9f39e8259ec60841e838158
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213150
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-46648 and CVE-2022-47318.
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-Changelogs:
-https://github.com/ruby-git/ruby-git/releases/tag/v1.13.1
-https://github.com/ruby-git/ruby-git/releases/tag/v1.13.0
+$ nix build --verbose .#pkgs.mailmanPackages.web
+
+### Build log
+```
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pip-build-hook
+Using pipBuildPhase
+Using pipShellHook
+Sourcing pip-install-hook
+Using pipInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing pytest-check-hook
+Using pytestCheckPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/835inbwwlclg8x7jdyiwbchlprajz737-Flask-SQLAlchemy-3.0.2.tar.gz
+source root is Flask-SQLAlchemy-3.0.2
+setting SOURCE_DATE_EPOCH to timestamp 1665755730 of file Flask-SQLAlchemy-3.0.2/PKG-INFO
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Executing pipBuildPhase
+Creating a wheel...
+[33mWARNING: The directory '/homeless-shelter/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.[0m[33m
+[0mProcessing /build/Flask-SQLAlchemy-3.0.2
+  Running command Preparing metadata (pyproject.toml)
+  Preparing metadata (pyproject.toml) ... [?25l[?25hdone
+Building wheels for collected packages: Flask-SQLAlchemy
+  Running command Building wheel for Flask-SQLAlchemy (pyproject.toml)
+   - Adding flask_sqlalchemy/__init__.py
+   - Adding flask_sqlalchemy/cli.py
+   - Adding flask_sqlalchemy/extension.py
+   - Adding flask_sqlalchemy/model.py
+   - Adding flask_sqlalchemy/pagination.py
+   - Adding flask_sqlalchemy/py.typed
+   - Adding flask_sqlalchemy/query.py
+   - Adding flask_sqlalchemy/record_queries.py
+   - Adding flask_sqlalchemy/session.py
+   - Adding flask_sqlalchemy/track_modifications.py
+   - Adding Flask_SQLAlchemy-3.0.2.dist-info/METADATA
+   - Adding Flask_SQLAlchemy-3.0.2.dist-info/WHEEL
+   - Adding Flask_SQLAlchemy-3.0.2.dist-info/licenses/LICENSE.rst
+  Building wheel for Flask-SQLAlchemy (pyproject.toml) ... [?25l[?25hdone
+  Created wheel for Flask-SQLAlchemy: filename=Flask_SQLAlchemy-3.0.2-py3-none-any.whl size=24117 sha256=feaeef0777d7e1fdb6f34e8165c1a897d17c6750c6f6f45b6342f9c04f4f166f
+  Stored in directory: /build/pip-ephem-wheel-cache-vhi_3egq/wheels/da/2e/57/f238ab748c85edefea606763c7148d31e673a221139c63b03f
+Successfully built Flask-SQLAlchemy
+Finished creating a wheel...
+Finished executing pipBuildPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+Executing pipInstallPhase
+/build/Flask-SQLAlchemy-3.0.2/dist /build/Flask-SQLAlchemy-3.0.2
+Processing ./Flask_SQLAlchemy-3.0.2-py3-none-any.whl
+[31mERROR: Could not find a version that satisfies the requirement SQLAlchemy>=1.4.18 (from flask-sqlalchemy) (from versions: none)[0m[31m
+[0m[31mERROR: No matching distribution found for SQLAlchemy>=1.4.18[0m[31m
+[0m
+```
+
+### Additional context
+The interesting thing is that I can build the flask-sqlalchemy package just fine:
+
+```
+nix build --verbose .#pkgs.python310Packages.flask-sqlalchemy 
+~/src/nixpkgs $ 
+```
+
+### Notify maintainers
+@qyliss @m1cr0man
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.8, NixOS, 23.05 (Stoat), 23.05.20230128.de8562b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- pkgs/top-level/ruby-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 4ae1a50eb757..d1bf5cf7b69e 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1013,10 +1013,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1l6mvn60qa215rjy0zjymvjb0vcgnbi4vj9d80v4qq1n6b9ld9xy";
-+      sha256 = "sha256-bkSvvD2SClHJ5FyERpyqZaWp0im7NNhn+wplbmnZD84=";
-       type = "gem";
-     };
--    version = "1.12.0";
-+    version = "1.13.1";
-   };
-   github-pages = {
-     dependencies = ["github-pages-health-check" "jekyll" "jekyll-avatar" "jekyll-coffeescript" "jekyll-commonmark-ghpages" "jekyll-default-layout" "jekyll-feed" "jekyll-gist" "jekyll-github-metadata" "jekyll-include-cache" "jekyll-mentions" "jekyll-optional-front-matter" "jekyll-paginate" "jekyll-readme-index" "jekyll-redirect-from" "jekyll-relative-links" "jekyll-remote-theme" "jekyll-sass-converter" "jekyll-seo-tag" "jekyll-sitemap" "jekyll-swiss" "jekyll-theme-architect" "jekyll-theme-cayman" "jekyll-theme-dinky" "jekyll-theme-hacker" "jekyll-theme-leap-day" "jekyll-theme-merlot" "jekyll-theme-midnight" "jekyll-theme-minimal" "jekyll-theme-modernist" "jekyll-theme-primer" "jekyll-theme-slate" "jekyll-theme-tactile" "jekyll-theme-time-machine" "jekyll-titles-from-headings" "jemoji" "kramdown" "kramdown-parser-gfm" "liquid" "mercenary" "minima" "nokogiri" "rouge" "terminal-table"];
+GitHub: https://github.com/NixOS/nixpkgs/issues/213150
