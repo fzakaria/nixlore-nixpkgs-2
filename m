@@ -1,41 +1,61 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.bdftopcf: 1.1 -> 1.1.1
-Date: Sat, 28 Jan 2023 19:14:02 +0000
-Message-ID: <213210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.bdftopcf: 1.1 -> 1.1.1
+Date: Sat, 28 Jan 2023 19:14:03 +0000
+Message-ID: <213210.patch.119726d93a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <213210@nixpkgs.nixlore.dev>
+References: <213210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213210/commits/119726d93a5f1a0bee3c45baad5d484a696750a6
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://www.spinics.net/lists/xorg/msg60690.html
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213210
-base-commit: 4da94024e8f37886feb8f515fbcc63548f8291ac
+ pkgs/servers/x11/xorg/default.nix   | 10 +++++-----
+ pkgs/servers/x11/xorg/tarballs.list |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 53ec9e9865ef..56a632f6916b 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -22,18 +22,18 @@ self: with self; {
+   }) {};
+ 
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  bdftopcf = callPackage ({ stdenv, pkg-config, fetchurl }: stdenv.mkDerivation {
++  bdftopcf = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto }: stdenv.mkDerivation {
+     pname = "bdftopcf";
+-    version = "1.1";
++    version = "1.1.1";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/app/bdftopcf-1.1.tar.bz2";
+-      sha256 = "18hiscgljrz10zjcws25bis32nyrg3hzgmiq6scrh7izqmgz0kab";
++      url = "https://xorg.freedesktop.org/archive/individual/util/bdftopcf-1.1.1.tar.xz";
++      sha256 = "026rzs92h9jsc7r0kvvyvwhm22q0805gp38rs14x6ghg7kam7j8i";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+     nativeBuildInputs = [ pkg-config ];
+-    buildInputs = [ ];
++    buildInputs = [ xorgproto ];
+     meta.platforms = lib.platforms.unix;
+   }) {};
+ 
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 07f98eef9f1a..43c89382454d 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -8,7 +8,7 @@ https://xcb.freedesktop.org/dist/xcb-util-keysyms-0.4.0.tar.bz2
+ https://xcb.freedesktop.org/dist/xcb-util-renderutil-0.3.9.tar.bz2
+ https://xcb.freedesktop.org/dist/xcb-util-wm-0.4.1.tar.bz2
+ mirror://xorg/individual/app/appres-1.0.5.tar.bz2
+-mirror://xorg/individual/app/bdftopcf-1.1.tar.bz2
++https://xorg.freedesktop.org/archive/individual/util/bdftopcf-1.1.1.tar.xz
+ mirror://xorg/individual/app/bitmap-1.0.9.tar.gz
+ mirror://xorg/individual/app/editres-1.0.7.tar.bz2
+ mirror://xorg/individual/app/fonttosfnt-1.2.2.tar.bz2
