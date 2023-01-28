@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cvss: 2.5 -> 2.6
-Date: Sat, 28 Jan 2023 08:19:55 +0000
-Message-ID: <213114.patch.d06b2a5f3596@nixpkgs.nixlore.dev>
-In-Reply-To: <213114@nixpkgs.nixlore.dev>
-References: <213114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.whois: 0.9.24 -> 0.9.25
+Date: Sat, 28 Jan 2023 08:21:54 +0000
+Message-ID: <213115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213114/commits/d06b2a5f359632c4d0cf77e6fcc6653552054776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213115
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/RedHatProductSecurity/cvss/compare/refs/tags/v2.5...v2.6
+Diff: https://github.com/DannyCork/python-whois/compare/refs/tags/0.9.24...0.9.25
 
-Changelog: https://github.com/RedHatProductSecurity/cvss/releases/tag/v2.6
+Changelog: https://github.com/DannyCork/python-whois/releases/tag/0.9.25
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/cvss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cvss/default.nix b/pkgs/development/python-modules/cvss/default.nix
-index e9d42e4535f5..9f4979c53265 100644
---- a/pkgs/development/python-modules/cvss/default.nix
-+++ b/pkgs/development/python-modules/cvss/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "cvss";
--  version = "2.5";
-+  version = "2.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "RedHatProductSecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-6S646cvm+UwdpRGOtCuNijWcUxhZD6IG407hNBz+NA4=";
-+    sha256 = "sha256-gD9MreJQPaxziy02Wt3BGFiIoQ/+pW3KqiNfNlTijJY=";
-   };
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/213115
+base-commit: c71193894e15cace4a47a1affb8fafe9fff909c8
