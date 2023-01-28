@@ -1,15 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.notify-py: 0.3.39 -> 0.3.42
-Date: Sat, 28 Jan 2023 07:36:02 +0000
-Message-ID: <213094.c1407320070@nixpkgs.nixlore.dev>
-In-Reply-To: <213094@nixpkgs.nixlore.dev>
-References: <213094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ov: 0.14.0 -> 0.14.1
+Date: Sat, 28 Jan 2023 07:41:44 +0000
+Message-ID: <213079.r1273841392@nixpkgs.nixlore.dev>
+In-Reply-To: <213079@nixpkgs.nixlore.dev>
+References: <213079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213094#issuecomment-1407320070
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213079#pullrequestreview-1273841392
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same packages fail on master.
+Approved.
+
+Reviewed-by: farcaller <farcaller@users.noreply.github.com>
