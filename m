@@ -1,41 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] Mesa spring cleaning
-Date: Sat, 28 Jan 2023 13:24:34 +0000
-Message-ID: <213158@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] libclc: 14.0.6 -> 15.0.7
+Date: Sat, 28 Jan 2023 13:24:35 +0000
+Message-ID: <213158.patch.eb799f365b3a@nixpkgs.nixlore.dev>
+In-Reply-To: <213158@nixpkgs.nixlore.dev>
+References: <213158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158/commits/eb799f365b3a42ad35f3347d2a7194fa826a2039
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-*pokes head out of rabbit hole*
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213158
-base-commit: edb59645f2eeb77b489105984937085dc48b5482
+ pkgs/development/libraries/libclc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libclc/default.nix b/pkgs/development/libraries/libclc/default.nix
+index 14a20a957967..647079ae2fb4 100644
+--- a/pkgs/development/libraries/libclc/default.nix
++++ b/pkgs/development/libraries/libclc/default.nix
+@@ -7,13 +7,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "libclc";
+-  version = "14.0.6";
++  version = "15.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "llvm";
+     repo = "llvm-project";
+     rev = "llvmorg-${version}";
+-    sha256 = "sha256-vffu4HilvYwtzwgq+NlS26m65DGbp6OSSne2aje1yJE=";
++    sha256 = "sha256-wjuZQyXQ/jsmvy6y1aksCcEDXGBjuhpgngF3XQJ/T4s=";
+   };
+   sourceRoot = "source/libclc";
+ 
