@@ -1,45 +1,31 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/65] haskellPackages.FailT: remove broken flag
-Date: Sat, 28 Jan 2023 06:30:00 +0000
-Message-ID: <213089.patch.3ecdb69dd654@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/65] git-annex: update sha256 for 10.20230126
+Date: Sat, 28 Jan 2023 06:30:01 +0000
+Message-ID: <213089.patch.a16864e2bfd4@nixpkgs.nixlore.dev>
 In-Reply-To: <213089@nixpkgs.nixlore.dev>
 References: <213089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/3ecdb69dd654f587b21154190ded65e507c0d197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089/commits/a16864e2bfd4c89677e539ff17a325d5785f98cc
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lehins/FailT/issues/1#issuecomment-1380597329
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index c7ed9c13db0d..1ce98a73aa6a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1443,7 +1443,6 @@ broken-packages:
-   - fadno-braids
-   - fadno-xml
-   - failable-list
--  - FailT
-   - failure-detector
-   - fake
-   - fake-type
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index df6f3890a734..c5c45f200699 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -6008,8 +6008,6 @@ self: {
-        ];
-        description = "A 'FailT' monad transformer that plays well with 'MonadFail'";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "FailureT" = callPackage
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7b6f44cd33ec..8fd3d31c304b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -80,7 +80,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "052ld021yvjbnx1sbj1ryflsyn0v1y1ygx1zv0ql6fk3cysw5lxf";
++      sha256 = "0f2nnszfiqwdgfky3190prkhcndp0mva3jk7a6cl461w8kp1jspa";
+       # delete android and Android directories which cause issues on
+       # darwin (case insensitive directory). Since we don't need them
+       # during the build process, we can delete it to prevent a hash
