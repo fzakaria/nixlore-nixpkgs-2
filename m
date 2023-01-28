@@ -1,38 +1,59 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] spirv-llvm-translator: fix `llvm-spirv` binary on macOS
-Date: Sat, 28 Jan 2023 18:42:05 +0000
-Message-ID: <213202.patch.c99f1c842c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] spirv-llvm-translator: add a version test for `llvm-spirv`
+Date: Sat, 28 Jan 2023 18:42:06 +0000
+Message-ID: <213202.patch.96de86130a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <213202@nixpkgs.nixlore.dev>
 References: <213202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202/commits/c99f1c842c12fff2f07a4abe1e11d23b38c900d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202/commits/96de86130a5c9fb33d255ff0f7a033528ab232da
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hopefully this will catch issues like the macOS rpath problem
 ---
- .../compilers/spirv-llvm-translator/default.nix          | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../compilers/spirv-llvm-translator/default.nix       | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-index 8320f49792af..893fd3d373e6 100644
+index 893fd3d373e6..236749fb1aab 100644
 --- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
 +++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-@@ -66,6 +66,15 @@ stdenv.mkDerivation {
-     install -D tools/llvm-spirv/llvm-spirv $out/bin/llvm-spirv
+@@ -6,6 +6,7 @@
+ , llvm
+ , spirv-headers
+ , spirv-tools
++, testers
+ }:
+ 
+ let
+@@ -30,7 +31,7 @@ let
+       hash = "sha256-NoIoa20+2sH41rEnr8lsMhtfesrtdPINiXtUnxYVm8s=";
+     } else throw "Incompatible LLVM version.";
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "SPIRV-LLVM-Translator";
+   inherit (branch) version;
+ 
+@@ -75,11 +76,17 @@ stdenv.mkDerivation {
+     done
    '';
  
-+  # On macOS the produced binaries' rpath references the build dir and is *not*
-+  # rewritten to the install dir by cmake during installation (when
-+  # `CMAKE_SKIP_BUILD_RPATH` is set to `Off`). So, we set rpath ourselves.
-+  preFixup = lib.optional stdenv.hostPlatform.isDarwin ''
-+    for exe in "$out/bin/"* ; do
-+      ${stdenv.cc.targetPrefix}install_name_tool -add_rpath "$out/lib" "$exe"
-+    done
-+  '';
++  passthru.tests.version = with finalAttrs; testers.testVersion {
++    package = finalPackage;
++    version = llvm.version;
++  };
 +
    meta = with lib; {
      homepage    = "https://github.com/KhronosGroup/SPIRV-LLVM-Translator";
      description = "A tool and a library for bi-directional translation between SPIR-V and LLVM IR";
+     license     = licenses.ncsa;
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ gloaming ];
++    mainProgram = "llvm-spirv";
+   };
+-}
++})
