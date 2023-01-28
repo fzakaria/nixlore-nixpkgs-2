@@ -1,70 +1,64 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] python3Packages.ipyxact: init at 0.3.2
-Date: Sat, 28 Jan 2023 20:33:53 +0000
-Message-ID: <213222.patch.27e9f603eded@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] python3Packages.zipfile2: init at 0.0.12
+Date: Sat, 28 Jan 2023 20:33:54 +0000
+Message-ID: <213222.patch.7d8b0f0bb1bf@nixpkgs.nixlore.dev>
 In-Reply-To: <213222@nixpkgs.nixlore.dev>
 References: <213222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/27e9f603ededb34c8f848b2ecf86ced302ff3465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/7d8b0f0bb1bf21dc8a85d652b20860d10e27db00
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipyxact/default.nix        | 31 +++++++++++++++++++
+ .../python-modules/zipfile2/default.nix       | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipyxact/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zipfile2/default.nix
 
-diff --git a/pkgs/development/python-modules/ipyxact/default.nix b/pkgs/development/python-modules/ipyxact/default.nix
+diff --git a/pkgs/development/python-modules/zipfile2/default.nix b/pkgs/development/python-modules/zipfile2/default.nix
 new file mode 100644
-index 000000000000..55c91dc02ecd
+index 000000000000..a9b83f8071c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipyxact/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/zipfile2/default.nix
+@@ -0,0 +1,25 @@
 +{ buildPythonPackage
 +, fetchFromGitHub
 +, lib
-+
-+, pyyaml
-+
-+, six
-+, lxml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipyxact";
-+  version = "0.3.2";
++  pname = "zipfile2";
++  version = "0.0.12";
 +
-+  propagatedBuildInputs = [ pyyaml ];
-+  checkInputs = [ six lxml ];
++  doCheck = false;
 +
 +  src = fetchFromGitHub {
-+    owner = "olofk";
++    owner = "cournape";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-myD+NnqcxxaSAV7qZa8xqeciaiFqFePqIzd7sb/2GXA=";
++    hash = "sha256-BwcEgW4XrQqz0Jmtbyxf8q0mWTJXv2dL3Tk7N/IYuMI=";
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/olofk/ipyxact";
-+    description = "IP-XACT parser";
++    homepage = "https://github.com/cournape/zipfile2";
++    description = "A backwards-compatible improved zipfile class";
 +    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = licenses.mit;
++    license = licenses.psfl;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f47ec5808a32..b02b90458f20 100644
+index b02b90458f20..b4e3c2e66ee3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4713,6 +4713,8 @@ self: super: with self; {
+@@ -12568,6 +12568,8 @@ self: super: with self; {
  
-   ipywidgets = callPackage ../development/python-modules/ipywidgets { };
+   zimports = callPackage ../development/python-modules/zimports { };
  
-+  ipyxact = callPackage ../development/python-modules/ipyxact { };
++  zipfile2 = callPackage ../development/python-modules/zipfile2 { };
 +
-   irc = callPackage ../development/python-modules/irc { };
+   zipfile36 = callPackage ../development/python-modules/zipfile36 { };
  
-   ircrobots = callPackage ../development/python-modules/ircrobots { };
+   zipp = callPackage ../development/python-modules/zipp { };
