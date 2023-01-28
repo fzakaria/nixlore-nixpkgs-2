@@ -1,29 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuv: fix musl libc dlerror test expectation
-Date: Fri, 27 Jan 2023 22:21:41 +0000
-Message-ID: <208275.r1273567138@nixpkgs.nixlore.dev>
-In-Reply-To: <208275@nixpkgs.nixlore.dev>
-References: <208275@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: remove overuses of `with lib;`
+Date: Sat, 28 Jan 2023 11:03:19 +0000
+Message-ID: <208242.c1407374550@nixpkgs.nixlore.dev>
+In-Reply-To: <208242@nixpkgs.nixlore.dev>
+References: <208242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208275#pullrequestreview-1273567138
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-1407374550
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi! 
+i am also removing a ton of global `with lib;` from `pkgs` the initial pr was https://github.com/NixOS/nixpkgs/pull/211241 and i am currently splitting it down and most changes already have been merged.
 
-Just successfully built `libuv`, `pkgsMusl.libuv`, `pkgsStatic.libuv`.
-Also tested some downstream dependencies, such as: `nodejs`, `mosquitto`, `cjdns`.
-As it is staging, I haven't done a full downstream build.
-So far, `linux-x86_64` looks good to me
+~~On my current pattern i add a `with lib;` in the `meta` attr in case that there is not yet any other usage inside `meta` (if so i do the same), i am now a bit wondering if i should continue on that pattern for `meta` or switch to something else?~~
 
-Hydra is failing to build darwin. @toonn Would you mind having a look? [Also asked for help at Matrix Nix on macOS. Hope someone answers.] My fear is it breaks nodejs for darwin!
-
-`nixpkgs-review` errors as: (unrelated)
-* `error: Function called without required argument "python" at /nixpkgs/pkgs/servers/nosql/cassandra/generic.nix:4, did you mean "jython", "python2" or "python3"?`
-  - Made a PR fixing it at: #213140
-    - Update: PR is merged to master, but this PR is staging. So, `nixpkgs-review` is still failing.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+edit: i should read Sandros comment more carefully as it already asks that question.
