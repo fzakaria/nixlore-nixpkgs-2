@@ -1,19 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] make-derivation.nix: allow equality-test of meta-check-failing derivations
-Date: Sat, 28 Jan 2023 13:07:14 +0000
-Message-ID: <213096.c1407395294@nixpkgs.nixlore.dev>
-In-Reply-To: <213096@nixpkgs.nixlore.dev>
-References: <213096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] ungoogled-chromium: 109.0.5414.87 -> 109.0.5414.120
+Date: Sat, 28 Jan 2023 13:15:45 +0000
+Message-ID: <213154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096#issuecomment-1407395294
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213154
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some investigation of how many packages would have their evaluation fixed when cross-compiling:
+Bot-based backport to `release-22.11`, triggered by a label in #212911.
 
-This fixes evaluation of 3066 packages when cross-compiling from `{ system = "x86_64-linux"; }` to `{ system = "x86_64-freebsd"; useLLVM = true; }`.  Mine only fixes eval of 254.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-For a cross case that's more typical of most Nixpkgs users, `{ system = "x86_64-linux"; }` to `{ system = "aarch64-linux"; }`, there are still 941 packages that can now be evaluated as a result of this change.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213154
+base-commit: 548896f4d9f7db2f7205d82727d6c03c86d2f896
