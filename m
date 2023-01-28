@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xtl: 7.0.2 -> 7.0.5
-Date: Sat, 28 Jan 2023 19:08:13 +0000
-Message-ID: <212100.closed.1674932893@nixpkgs.nixlore.dev>
-In-Reply-To: <212100@nixpkgs.nixlore.dev>
-References: <212100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn_24: remove
+Date: Sat, 28 Jan 2023 19:23:02 +0000
+Message-ID: <212184.r1274000619@nixpkgs.nixlore.dev>
+In-Reply-To: <212184@nixpkgs.nixlore.dev>
+References: <212184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212100
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212184#pullrequestreview-1274000619
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
