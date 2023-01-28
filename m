@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noto-fonts: 20201206-phase3 -> 23.4.1
-Date: Sat, 28 Jan 2023 22:13:56 +0000
-Message-ID: <211672.c1407499207@nixpkgs.nixlore.dev>
-In-Reply-To: <211672@nixpkgs.nixlore.dev>
-References: <211672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: 0.64.1 -> 1.0.0
+Date: Sat, 28 Jan 2023 22:49:09 +0000
+Message-ID: <211864.merged.1674946149@nixpkgs.nixlore.dev>
+In-Reply-To: <211864@nixpkgs.nixlore.dev>
+References: <211864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211672#issuecomment-1407499207
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211864
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1764
+Merged into staging as 3a6a33481bce24390dca91c7cb76bea70690acff.
