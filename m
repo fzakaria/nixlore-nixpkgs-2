@@ -1,39 +1,67 @@
-From: "rodrgz" <rodrgz@users.noreply.github.com>
+From: "Erik Rodriguez" <erik@rodgz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river: 0.2.1 -> 0.2.3
-Date: Sat, 28 Jan 2023 14:50:28 +0000
-Message-ID: <213167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river: 0.2.1 -> 0.2.3
+Date: Sat, 28 Jan 2023 14:50:29 +0000
+Message-ID: <213167.patch.8f4e5568e7e3@nixpkgs.nixlore.dev>
+In-Reply-To: <213167@nixpkgs.nixlore.dev>
+References: <213167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213167/commits/8f4e5568e7e3558be18f2b92414e07912a7fe05f
 X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213167
-base-commit: 13dcfc6d85cb38de0a4a96de62ed776358de9453
+ pkgs/applications/window-managers/river/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
+index 7a10bf4cfaef..e86af9dad573 100644
+--- a/pkgs/applications/window-managers/river/default.nix
++++ b/pkgs/applications/window-managers/river/default.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "river";
+-  version = "0.2.1";
++  version = "0.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "riverwm";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-eIW8NNhacAM/7gZCUHCmiySANLenfcaCRTUkoJUZRPQ=";
++    hash = "sha256-noZ2vo4J0cG3PN2k+2LzMc5WMtj0FEmMttE9obFH/tM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -65,10 +65,11 @@ stdenv.mkDerivation rec {
+   passthru.providedSessions = ["river"];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/ifreund/river/releases/tag/v${version}";
+     homepage = "https://github.com/ifreund/river";
+     description = "A dynamic tiling wayland compositor";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ fortuneteller2k adamcstephens ];
++    maintainers = with maintainers; [ fortuneteller2k adamcstephens rodrgz ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c56245676b56..fc87216e250c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5406,9 +5406,7 @@ with pkgs;
+ 
+   rex = callPackage ../tools/system/rex { };
+ 
+-  river = callPackage ../applications/window-managers/river {
+-    zig = zig_0_9;
+-  };
++  river = callPackage ../applications/window-managers/river { };
+ 
+   rivercarro = callPackage ../applications/misc/rivercarro {
+     zig = zig_0_9;
