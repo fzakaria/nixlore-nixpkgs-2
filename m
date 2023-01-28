@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pulumi-aws: 5.27.0 -> 5.28.0
-Date: Sat, 28 Jan 2023 15:57:05 +0000
-Message-ID: <212797.merged.1674921425@nixpkgs.nixlore.dev>
-In-Reply-To: <212797@nixpkgs.nixlore.dev>
-References: <212797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
+Date: Sat, 28 Jan 2023 16:43:06 +0000
+Message-ID: <212801.c1407437119@nixpkgs.nixlore.dev>
+In-Reply-To: <212801@nixpkgs.nixlore.dev>
+References: <212801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212797
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#issuecomment-1407437119
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce4b7f0d64c58f42f10cfb15e0c18435cf635e99.
+@fehrenbach, How the author announces new releases?
+
+If the author merely overwrites the file, you can use the Web Archive trick: save the JAR link on https://web.archive.org/save/ and use the generated link as the source.
+
+Indeed I have done this right now:
+
+https://web.archive.org/web/20230128164131/https://frinklang.org/frinkjar/frink.jar
