@@ -1,34 +1,22 @@
-From: "kilianar" <mail@kilianar.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vscode-extensions.jdinhlife.gruvbox: 1.5.1 -> 1.8.0
-Date: Sat, 28 Jan 2023 13:42:17 +0000
-Message-ID: <213162.patch.604b54a0a90d@nixpkgs.nixlore.dev>
-In-Reply-To: <213162@nixpkgs.nixlore.dev>
-References: <213162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Mesa spring cleaning
+Date: Sat, 28 Jan 2023 13:42:22 +0000
+Message-ID: <213158.rc1089736329@nixpkgs.nixlore.dev>
+In-Reply-To: <213158.rc1089733139@nixpkgs.nixlore.dev>
+References: <213158@nixpkgs.nixlore.dev> <213158.rc1089733139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213162/commits/604b54a0a90d5c02fcde2ed2fe4bc3e6342c3952
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158#discussion_r1089736329
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jdinhify/vscode-theme-gruvbox/releases/tag/v1.8.0
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -149,6 +150,7 @@ self = stdenv.mkDerivation {
+>      libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+>      libffi libvdpau libelf libXvMC
+>      libpthreadstubs openssl /*or another sha1 provider*/
+> +    zstd
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3c3a824591e4..3648a1cb0841 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1520,8 +1520,8 @@ let
-         mktplcRef = {
-           name = "gruvbox";
-           publisher = "jdinhlife";
--          version = "1.5.1";
--          sha256 = "sha256-0ghB0E+Wa9W2bNFFiH2Q3pUJ9HV5+JfKohX4cRyevC8=";
-+          version = "1.8.0";
-+          sha256 = "sha256-P4FbbcRcKWbnC86TSnzQaGn2gHWkDM9I4hj4GiHNPS4=";
-         };
-         meta = with lib; {
-           description = "Gruvbox Theme";
+Thanks, an explanation in the commit message was what I was after.
