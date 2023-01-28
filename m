@@ -1,16 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2021.12 -> 2022.12.7
-Date: Sat, 28 Jan 2023 19:13:23 +0000
-Message-ID: <210155.c1407466884@nixpkgs.nixlore.dev>
-In-Reply-To: <210155@nixpkgs.nixlore.dev>
-References: <210155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] leptonica: 1.82.0 -> 1.83.0
+Date: Sat, 28 Jan 2023 22:46:37 +0000
+Message-ID: <210409.c1407504506@nixpkgs.nixlore.dev>
+In-Reply-To: <210409@nixpkgs.nixlore.dev>
+References: <210409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210155#issuecomment-1407466884
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210409#issuecomment-1407504506
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennofs I see your thumbs up, but I'm unsure if you actually reviewed the PR or not?
-(Also, I did do a force push since then for a version bump)
+Think I've got everything now. `nixpkgs-review` reveals no new build failures on macos 10.15 or nixos x86_64.
