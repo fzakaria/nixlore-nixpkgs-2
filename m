@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stayrtr: 0.3.0 -> 0.4.0
-Date: Sat, 28 Jan 2023 19:50:05 +0000
-Message-ID: <213078.merged.1674935405@nixpkgs.nixlore.dev>
-In-Reply-To: <213078@nixpkgs.nixlore.dev>
-References: <213078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbimager: 1.0.8 -> 1.0.9
+Date: Sat, 28 Jan 2023 22:33:08 +0000
+Message-ID: <213068.merged.1674945188@nixpkgs.nixlore.dev>
+In-Reply-To: <213068@nixpkgs.nixlore.dev>
+References: <213068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213068
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b9cb581576fa89327983458eaa2b5ea7a568c14.
+Merged into master as 08911d56f32eb1fd2c184d415cde0e9ed9dd36e2.
