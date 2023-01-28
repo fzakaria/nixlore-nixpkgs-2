@@ -1,79 +1,86 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] python3Packages.okonomiyaki: init at 1.3.2
-Date: Sat, 28 Jan 2023 20:33:55 +0000
-Message-ID: <213222.patch.76234cdad5f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] python3Packages.simplesat: init at 0.8.2
+Date: Sat, 28 Jan 2023 20:33:56 +0000
+Message-ID: <213222.patch.002982fbc90e@nixpkgs.nixlore.dev>
 In-Reply-To: <213222@nixpkgs.nixlore.dev>
 References: <213222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/76234cdad5f2e35ceff73b62a5f4a597895a4c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/002982fbc90e06ae37cf247b4e11bdfad458e0ac
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/okonomiyaki/default.nix    | 40 +++++++++++++++++++
+ .../python-modules/simplesat/default.nix      | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/okonomiyaki/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simplesat/default.nix
 
-diff --git a/pkgs/development/python-modules/okonomiyaki/default.nix b/pkgs/development/python-modules/okonomiyaki/default.nix
+diff --git a/pkgs/development/python-modules/simplesat/default.nix b/pkgs/development/python-modules/simplesat/default.nix
 new file mode 100644
-index 000000000000..96a39d7136c2
+index 000000000000..c5c995e59bbb
 --- /dev/null
-+++ b/pkgs/development/python-modules/okonomiyaki/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/simplesat/default.nix
+@@ -0,0 +1,47 @@
 +{ buildPythonPackage
 +, fetchFromGitHub
++, writeText
 +, lib
 +
 +, attrs
-+, distro
-+, jsonschema
 +, six
-+, zipfile2
-+
-+, hypothesis
-+, mock
-+, packaging
-+, testfixtures
++, okonomiyaki
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "okonomiyaki";
-+  version = "1.3.2";
++let
 +
-+  propagatedBuildInputs = [ distro attrs jsonschema six zipfile2 ];
++  versionFile = writeText "simplesat_ver" ''
++    # THIS FILE IS GENERATED FROM SETUP_EXT
++    version = '0.8.2'
++    full_version = '0.8.2'
++    git_revision = '4ce881644c872e629358e31f37bc8d099ce42591'
++    is_released = True
 +
-+  preCheck = "sed 's/runtime_info = PythonRuntime.from_running_python()/raise unittest.SkipTest() #/' -i /build/source/okonomiyaki/runtimes/tests/test_runtime.py";
-+  checkInputs = [ hypothesis mock packaging testfixtures ];
++    msi_version = '0.8.2.843'
++
++    version_info = (0, 8, 2, 'final', 0)
++  '';
++
++in buildPythonPackage rec {
++  pname = "simplesat";
++  version = "0.8.2";
++
++  propagatedBuildInputs = [ attrs six okonomiyaki ];
 +
 +  src = fetchFromGitHub {
 +    owner = "enthought";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-eWCOuGtdjBGThAyu15aerclkSWC593VGDPHJ98l30iY=";
++    repo = "sat-solver";
++    rev = "v${version}";
++    hash = "sha256-6BQn1W2JGrMmNqgxi+sXx06XzNMcvwqYGMkpD0SSpT8=";
 +  };
 +
++  preConfigure = "cp ${versionFile} simplesat/_version.py";
++  setuptoolsCheckPhase = "true";
++
 +  meta = with lib; {
-+    homepage = "https://github.com/enthought/okonomiyaki";
-+    description = "Okonomiyaki is an experimental library aimed at consolidating a lot of our low-level code used for Enthought's eggs";
++    homepage = "https://github.com/enthought/sat-solver";
++    description = "Prototype for SAT-based dependency handling";
 +    maintainers = with maintainers; [ genericnerdyusername ];
 +    license = licenses.bsd3;
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b4e3c2e66ee3..30cbf799b2a8 100644
+index 30cbf799b2a8..cb8059a3487c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6555,6 +6555,8 @@ self: super: with self; {
+@@ -10493,6 +10493,8 @@ self: super: with self; {
  
-   oemthermostat = callPackage ../development/python-modules/oemthermostat { };
+   simplenote = callPackage ../development/python-modules/simplenote { };
  
-+  okonomiyaki = callPackage ../development/python-modules/okonomiyaki { };
++  simplesat = callPackage ../development/python-modules/simplesat { };
 +
-   olefile = callPackage ../development/python-modules/olefile { };
+   simple-di = callPackage ../development/python-modules/simple-di { };
  
-   oletools = callPackage ../development/python-modules/oletools { };
+   simple-rest-client = callPackage ../development/python-modules/simple-rest-client { };
