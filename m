@@ -1,34 +1,34 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] vscode-extensions.marp-team.marp-vscode: 1.5.0 -> 2.4.1
-Date: Sat, 28 Jan 2023 13:42:13 +0000
-Message-ID: <213162.patch.cc6a12e6ecb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] vscode-extensions.bierner.markdown-mermaid: 1.14.2 -> 1.17.4
+Date: Sat, 28 Jan 2023 13:42:14 +0000
+Message-ID: <213162.patch.82103fb6746e@nixpkgs.nixlore.dev>
 In-Reply-To: <213162@nixpkgs.nixlore.dev>
 References: <213162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213162/commits/cc6a12e6ecb168064d96982f8b732864bc506508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213162/commits/82103fb6746ef7f66295ddbce17f4676621716ec
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/marp-team/marp-vscode/releases/tag/v2.4.1
+https://github.com/mjbvz/vscode-markdown-mermaid/releases/tag/1.17.4
 ---
  pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6ba779276a6c..88eabea0ff2c 100644
+index 88eabea0ff2c..e3dad3b928cd 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1790,8 +1790,8 @@ let
+@@ -546,8 +546,8 @@ let
          mktplcRef = {
-           name = "marp-vscode";
-           publisher = "marp-team";
--          version = "1.5.0";
--          sha256 = "0wqsj8rp58vl3nafkjvyw394h5j4jd7d24ra6hkvfpnlzrgv4yhs";
-+          version = "2.4.1";
-+          sha256 = "sha256-h59OmFreja9IdFzH2zZaXXh+pnODirL2fPkUmvAgDyA=";
+           name = "markdown-mermaid";
+           publisher = "bierner";
+-          version = "1.14.2";
+-          sha256 = "RZyAY2d3imnLhm1mLur+wTx/quxrNWYR9PCjC+co1FE=";
++          version = "1.17.4";
++          sha256 = "sha256-jJnALJJc8G4/0L7WMmKSZ7I+7Usmyj+WhufBdSzcEK0=";
          };
-         meta = {
-           license = lib.licenses.mit;
+         meta = with lib; {
+           license = licenses.mit;
