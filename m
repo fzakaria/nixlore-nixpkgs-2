@@ -1,22 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qv2ray: mark as broken on darwin
-Date: Sat, 28 Jan 2023 05:46:31 +0000
-Message-ID: <213081.rc1089650827@nixpkgs.nixlore.dev>
-In-Reply-To: <213081.patch.57037b3ca5ac@nixpkgs.nixlore.dev>
-References: <213081@nixpkgs.nixlore.dev> <213081.patch.57037b3ca5ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert 26 fonts to stdenvNoCC.mkDerivation
+Date: Sat, 28 Jan 2023 05:46:37 +0000
+Message-ID: <213076.c1407301145@nixpkgs.nixlore.dev>
+In-Reply-To: <213076@nixpkgs.nixlore.dev>
+References: <213076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213081#discussion_r1089650827
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213076#issuecomment-1407301145
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/qv2ray/default.nix b/pkgs/applications/networking/qv2ray/default.nix
-> @@ -74,9 +74,11 @@ mkDerivation rec {
->  
->    meta = with lib; {
->      description = "An GUI frontend to v2ray";
-> -    homepage = "https://qv2ray.net";
-
-The official website is no longer accessible. qv2ray has almost stopped maintaining
+@ofborg build fraunces galatia-sil gentium gentium-book-basic hack-font hasklig hyperscrypt-font ibm-plex inter ipaexfont ipafont jost kawkab-mono-font lato lmmath mno16 mononoki nanum-gothic-coding national-park-typeface norwester-font oldstandard open-dyslexic overpass paratype-pt-mono paratype-pt-sans paratype-pt-serif
