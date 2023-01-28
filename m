@@ -1,34 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/filesystems/wiimms-iso-tools/default.nix
-Date: Sat, 28 Jan 2023 16:50:59 +0000
-Message-ID: <213188.patch.9e71ccc3b36b@nixpkgs.nixlore.dev>
-In-Reply-To: <213188@nixpkgs.nixlore.dev>
-References: <213188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.10 -> 9.18.11
+Date: Sat, 28 Jan 2023 16:57:16 +0000
+Message-ID: <213187.merged.1674925036@nixpkgs.nixlore.dev>
+In-Reply-To: <213187@nixpkgs.nixlore.dev>
+References: <213187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213188/commits/9e71ccc3b36b931af2a7406e4c607f51780e74d4
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213187
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/filesystems/wiimms-iso-tools/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/wiimms-iso-tools/default.nix b/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
-index 4886794c9760..4519ee9d42a6 100644
---- a/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
-+++ b/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
-@@ -25,9 +25,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postPatch = ''
--    patchShebangs setup.sh
--    patchShebangs gen-template.sh
--    patchShebangs gen-text-file.sh
-+    patchShebangs setup.sh gen-template.sh gen-text-file.sh
-     substituteInPlace setup.sh --replace gcc "$CC"
-     substituteInPlace Makefile --replace gcc "$CC"
-   '';
+Merged into master as c43da01be50cee33fa5c8c1d201e6ce97d959db4.
