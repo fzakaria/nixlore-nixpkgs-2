@@ -1,81 +1,93 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] mesa: use LLVM 15, remove global spirv-translator override
-Date: Sat, 28 Jan 2023 13:24:37 +0000
-Message-ID: <213158.patch.ea8fb54acb30@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] mesa: simplify opencl patch
+Date: Sat, 28 Jan 2023 13:24:38 +0000
+Message-ID: <213158.patch.f416128e90ac@nixpkgs.nixlore.dev>
 In-Reply-To: <213158@nixpkgs.nixlore.dev>
 References: <213158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158/commits/ea8fb54acb304c501d3f164c40c808651f927113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158/commits/f416128e90ac75bec060e8b9435fe9c38423c036
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 10 ++++++++--
- pkgs/top-level/all-packages.nix             |  4 +---
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/mesa/opencl.patch | 51 ++++----------------
+ 1 file changed, 10 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index a84f8ab25484..b875f8252370 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -22,7 +22,7 @@
- , cmake
- , rustc
- , rust-bindgen
--, spirv-llvm-translator_14
-+, spirv-llvm-translator
- }:
- 
- /** Packaging design:
-@@ -44,11 +44,17 @@ let
- 
-   withLibdrm = lib.meta.availableOn stdenv.hostPlatform libdrm;
- 
-+  # Align all the Mesa versions used. Required to prevent explosions when
-+  # two different LLVMs are loaded in the same process.
-+  # FIXME: these should really go into some sort of versioned LLVM package set
-   rust-bindgen' = rust-bindgen.override {
-     rust-bindgen-unwrapped = rust-bindgen.unwrapped.override {
-       clang = llvmPackages.clang;
-     };
-   };
-+  spirv-llvm-translator' = spirv-llvm-translator.override {
-+    inherit (llvmPackages) llvm;
-+  };
- 
- self = stdenv.mkDerivation {
-   pname = "mesa";
-@@ -146,7 +152,7 @@ self = stdenv.mkDerivation {
-   ] ++ lib.optionals (lib.elem "wayland" eglPlatforms) [ wayland wayland-protocols ]
-     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal ]
-     ++ lib.optionals stdenv.isDarwin [ libunwind ]
--    ++ lib.optionals enableOpenCL [ libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator_14 ]
-+    ++ lib.optionals enableOpenCL [ libclc llvmPackages.clang llvmPackages.clang-unwrapped rustc rust-bindgen' spirv-llvm-translator' ]
-     ++ lib.optional withValgrind valgrind-light
-     # Mesa will not build zink when gallium-drivers=auto
-     ++ lib.optional (lib.elem "zink" galliumDrivers) vulkan-loader;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63a91e4aa0f3..6576523942f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15913,8 +15913,6 @@ with pkgs;
- 
-   spirv-llvm-translator = callPackage ../development/compilers/spirv-llvm-translator { };
- 
--  spirv-llvm-translator_14 = callPackage ../development/compilers/spirv-llvm-translator { llvm = llvm_14; };
--
-   sqldeveloper = callPackage ../development/tools/database/sqldeveloper {
-     jdk = oraclejdk;
-   };
-@@ -22035,7 +22033,7 @@ with pkgs;
-   libGLU = mesa_glu;
- 
-   mesa = callPackage ../development/libraries/mesa {
--    llvmPackages = llvmPackages_latest;
-+    llvmPackages = llvmPackages_15;
-     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-     inherit (darwin.apple_sdk_11_0.frameworks) OpenGL;
-     inherit (darwin.apple_sdk_11_0.libs) Xplugin;
+diff --git a/pkgs/development/libraries/mesa/opencl.patch b/pkgs/development/libraries/mesa/opencl.patch
+index 02558aaa825d..fb4da5cf7a0a 100644
+--- a/pkgs/development/libraries/mesa/opencl.patch
++++ b/pkgs/development/libraries/mesa/opencl.patch
+@@ -1,8 +1,8 @@
+ diff --git a/meson.build b/meson.build
+-index e32338b3f9a..fae804fd41e 100644
++index 172c64a7c70..05961e56926 100644
+ --- a/meson.build
+ +++ b/meson.build
+-@@ -1894,7 +1894,7 @@ endif
++@@ -1900,7 +1900,7 @@ endif
+  
+  dep_clang = null_dep
+  if with_clc
+@@ -29,51 +29,20 @@ index 6f307018815..ab84eb1006c 100644
+    'platforms',
+    type : 'array',
+ diff --git a/src/gallium/targets/opencl/meson.build b/src/gallium/targets/opencl/meson.build
+-index 7af210b5693..ff6ac8c61ca 100644
++index db3586bd7fb..4d914206d21 100644
+ --- a/src/gallium/targets/opencl/meson.build
+ +++ b/src/gallium/targets/opencl/meson.build
+-@@ -30,6 +30,7 @@ if with_ld_version_script
++@@ -39,7 +39,8 @@ if dep_llvm.version().version_compare('>=10.0.0')
++   polly_isl_dep = cpp.find_library('PollyISL', dirs : llvm_libdir, required : false)
+  endif
+  
+- llvm_libdir = dep_llvm.get_variable(cmake : 'LLVM_LIBRARY_DIR', configtool: 'libdir')
++-dep_clang = cpp.find_library('clang-cpp', dirs : llvm_libdir, required : false)
+ +clang_libdir = get_option('clang-libdir')
+- opencl_libname = with_opencl_icd ? 'MesaOpenCL' : 'OpenCL'
+++dep_clang = cpp.find_library('clang-cpp', dirs : clang_libdir, required : false)
+  
+- polly_dep = null_dep
+-@@ -60,19 +61,19 @@ else
+- endif
+- if not _shared_llvm or not (dep_clang.found() and dep_clang_usable)
+-   dep_clang = [
+--    cpp.find_library('clangCodeGen', dirs : llvm_libdir),
+--    cpp.find_library('clangFrontendTool', dirs : llvm_libdir),
+--    cpp.find_library('clangFrontend', dirs : llvm_libdir),
+--    cpp.find_library('clangDriver', dirs : llvm_libdir),
+--    cpp.find_library('clangSerialization', dirs : llvm_libdir),
+--    cpp.find_library('clangParse', dirs : llvm_libdir),
+--    cpp.find_library('clangSema', dirs : llvm_libdir),
+--    cpp.find_library('clangAnalysis', dirs : llvm_libdir),
+--    cpp.find_library('clangAST', dirs : llvm_libdir),
+--    cpp.find_library('clangASTMatchers', dirs : llvm_libdir),
+--    cpp.find_library('clangEdit', dirs : llvm_libdir),
+--    cpp.find_library('clangLex', dirs : llvm_libdir),
+--    cpp.find_library('clangBasic', dirs : llvm_libdir),
+-+    cpp.find_library('clangCodeGen', dirs : clang_libdir),
+-+    cpp.find_library('clangFrontendTool', dirs : clang_libdir),
+-+    cpp.find_library('clangFrontend', dirs : clang_libdir),
+-+    cpp.find_library('clangDriver', dirs : clang_libdir),
+-+    cpp.find_library('clangSerialization', dirs : clang_libdir),
+-+    cpp.find_library('clangParse', dirs : clang_libdir),
+-+    cpp.find_library('clangSema', dirs : clang_libdir),
+-+    cpp.find_library('clangAnalysis', dirs : clang_libdir),
+-+    cpp.find_library('clangAST', dirs : clang_libdir),
+-+    cpp.find_library('clangASTMatchers', dirs : clang_libdir),
+-+    cpp.find_library('clangEdit', dirs : clang_libdir),
+-+    cpp.find_library('clangLex', dirs : clang_libdir),
+-+    cpp.find_library('clangBasic', dirs : clang_libdir),
+-     polly_dep, polly_isl_dep,
+-   ]
+-   # check clang once more
+-@@ -119,7 +120,7 @@ if with_opencl_icd
++ # meson will return clang-cpp from system dirs if it's not found in llvm_libdir
++ linker_rpath_arg = '-Wl,--rpath=@0@'.format(llvm_libdir)
++@@ -123,7 +124,7 @@ if with_opencl_icd
+      configuration : _config,
+      input : 'mesa.icd.in',
+      output : 'mesa.icd',
