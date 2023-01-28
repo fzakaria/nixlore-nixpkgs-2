@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
-Date: Fri, 27 Jan 2023 16:35:47 +0000
-Message-ID: <205299.c1406746019@nixpkgs.nixlore.dev>
-In-Reply-To: <205299@nixpkgs.nixlore.dev>
-References: <205299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsz: 4.1.0 -> 4.2.1
+Date: Sat, 28 Jan 2023 19:38:48 +0000
+Message-ID: <205508.c1407471164@nixpkgs.nixlore.dev>
+In-Reply-To: <205508@nixpkgs.nixlore.dev>
+References: <205508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#issuecomment-1406746019
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205508#issuecomment-1407471164
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: hash mismatch in fixed-output derivation '/nix/store/n2fqmfcisyaa1dbfdv41is8vs8gs9mm0-jabref-deps-5.9.drv':
-         specified: sha256-0kB9tass78987hK2lEG9cnEVdLUZqvSVt5WtltHdYyI=
-            got:    sha256-2lVNdc+qdTmSCPLYQHwZM6zTKzzob980XtYIEux6Tnk=
+Done in #208232.
