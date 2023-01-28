@@ -1,92 +1,70 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] python3Packages.riscv-isac: init at 0.16.1
-Date: Sat, 28 Jan 2023 20:33:52 +0000
-Message-ID: <213222.patch.4230e35164a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] python3Packages.ipyxact: init at 0.3.2
+Date: Sat, 28 Jan 2023 20:33:53 +0000
+Message-ID: <213222.patch.27e9f603eded@nixpkgs.nixlore.dev>
 In-Reply-To: <213222@nixpkgs.nixlore.dev>
 References: <213222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/4230e35164a8d17f6f3338d108bd4cd12cf7ecb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/27e9f603ededb34c8f848b2ecf86ced302ff3465
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/riscv-isac/default.nix     | 33 +++++++++++++++++++
- .../riscv-isac/pyelftools-version.patch       | 12 +++++++
+ .../python-modules/ipyxact/default.nix        | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/riscv-isac/default.nix
- create mode 100644 pkgs/development/python-modules/riscv-isac/pyelftools-version.patch
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipyxact/default.nix
 
-diff --git a/pkgs/development/python-modules/riscv-isac/default.nix b/pkgs/development/python-modules/riscv-isac/default.nix
+diff --git a/pkgs/development/python-modules/ipyxact/default.nix b/pkgs/development/python-modules/ipyxact/default.nix
 new file mode 100644
-index 000000000000..8318c5a17cb4
+index 000000000000..55c91dc02ecd
 --- /dev/null
-+++ b/pkgs/development/python-modules/riscv-isac/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/ipyxact/default.nix
+@@ -0,0 +1,31 @@
 +{ buildPythonPackage
-+, click
-+, colorlog
-+, gitpython
-+, pyelftools
-+, pytablewriter
-+, pytest
-+, pyyaml
-+, ruamel-yaml
-+
 +, fetchFromGitHub
 +, lib
++
++, pyyaml
++
++, six
++, lxml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "riscv-isac";
-+  version = "0.16.1";
++  pname = "ipyxact";
++  version = "0.3.2";
++
++  propagatedBuildInputs = [ pyyaml ];
++  checkInputs = [ six lxml ];
++
 +  src = fetchFromGitHub {
-+    owner = "riscv-software-src";
++    owner = "olofk";
 +    repo = pname;
-+    rev = version;
-+    hash = "sha256-Krjr9bvpoOeNfMbYj/QbJ+Y+AVLjwrzj8KKMUXCfnMA=";
++    rev = "v${version}";
++    hash = "sha256-myD+NnqcxxaSAV7qZa8xqeciaiFqFePqIzd7sb/2GXA=";
 +  };
-+  patches = [ ./pyelftools-version.patch ];
-+  propagatedBuildInputs = [ click colorlog gitpython pyelftools pytablewriter pytest pyyaml ruamel-yaml ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/riscv/riscv-isac";
-+    description = "riscv-isac is an ISA coverage extraction tool";
++    homepage = "https://github.com/olofk/ipyxact";
++    description = "IP-XACT parser";
 +    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = licenses.bsd3;
++    license = licenses.mit;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/riscv-isac/pyelftools-version.patch b/pkgs/development/python-modules/riscv-isac/pyelftools-version.patch
-new file mode 100644
-index 000000000000..9f5bf2636469
---- /dev/null
-+++ b/pkgs/development/python-modules/riscv-isac/pyelftools-version.patch
-@@ -0,0 +1,12 @@
-+diff --git a/riscv_isac/requirements.txt b/riscv_isac/requirements.txt
-+--- a/riscv_isac/requirements.txt
-++++ b/riscv_isac/requirements.txt
-+@@ -2,7 +2,7 @@ click
-+ gitpython
-+ ruamel.yaml>=0.16.0
-+ pyyaml
-+-pyelftools==0.26
-++pyelftools
-+ colorlog
-+ pytest
-+ pytablewriter
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c6ac243589b..f47ec5808a32 100644
+index f47ec5808a32..b02b90458f20 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9996,6 +9996,8 @@ self: super: with self; {
+@@ -4713,6 +4713,8 @@ self: super: with self; {
  
-   ripser = callPackage ../development/python-modules/ripser { };
+   ipywidgets = callPackage ../development/python-modules/ipywidgets { };
  
-+  riscv-isac = callPackage ../development/python-modules/riscv-isac { };
++  ipyxact = callPackage ../development/python-modules/ipyxact { };
 +
-   rising = callPackage ../development/python-modules/rising { };
+   irc = callPackage ../development/python-modules/irc { };
  
-   ritassist = callPackage ../development/python-modules/ritassist { };
+   ircrobots = callPackage ../development/python-modules/ircrobots { };
