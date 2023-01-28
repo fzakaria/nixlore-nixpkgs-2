@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Sat, 28 Jan 2023 16:44:26 +0000
-Message-ID: <212801.rc1089774443@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jan 2023 16:46:00 +0000
+Message-ID: <212801.rc1089774632@nixpkgs.nixlore.dev>
 In-Reply-To: <212801.patch.cd59cd029950@nixpkgs.nixlore.dev>
 References: <212801@nixpkgs.nixlore.dev> <212801.patch.cd59cd029950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1089774443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#discussion_r1089774632
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,10 @@ Content-Transfer-Encoding: 8bit
 > +{ fetchurl, jdk, lib, rlwrap, stdenv }:
 > +stdenv.mkDerivation rec {
 > +  name = "frink";
-> +  src = fetchurl {
-> +    url = "https://frinklang.org/frinkjar/frink.jar";
 
 ```suggestion
-    # Upstream does not provide versioned download links
-    url = "https://web.archive.org/web/20230128164131/https://frinklang.org/frinkjar/frink.jar
-";
+  pname = "frink";
+  version = "unstable-2023-01-28";
 ```
+
+This is the date provided by Web Archive, from the `/web/20230128164131/` substring.
