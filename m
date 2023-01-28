@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sat, 28 Jan 2023 12:39:52 +0000
-Message-ID: <209192.rc1089727070@nixpkgs.nixlore.dev>
-In-Reply-To: <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev> <209192.patch.f772d2e69b45@nixpkgs.nixlore.dev>
+Date: Sat, 28 Jan 2023 12:40:17 +0000
+Message-ID: <209192.rc1089727148@nixpkgs.nixlore.dev>
+In-Reply-To: <209192.rc1089727070@nixpkgs.nixlore.dev>
+References: <209192@nixpkgs.nixlore.dev> <209192.rc1089727070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1089727070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#discussion_r1089727148
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    glib
 > +    glib.dev
 
-```suggestion
-    (lib.getDev glib)
-```
+BTW, depending on both `glib` and `glib.dev` is highly suspicious. Can you try to build it with just one OR another?
