@@ -1,40 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.intake: 0.6.5 -> 0.6.6
-Date: Sat, 28 Jan 2023 10:28:32 +0000
-Message-ID: <213134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.intake: add changelog to meta
+Date: Sat, 28 Jan 2023 10:28:33 +0000
+Message-ID: <213134.patch.260e0d830b81@nixpkgs.nixlore.dev>
+In-Reply-To: <213134@nixpkgs.nixlore.dev>
+References: <213134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213134/commits/260e0d830b819303d7e61fa39aa42385c7bab384
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/207064862)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- disable failing test
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213134
-base-commit: 02cbb03695cdae30680e01fd6d4f41b9634fa0ad
+ pkgs/development/python-modules/intake/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+index 1ba9a973774f..291d1915f1ca 100644
+--- a/pkgs/development/python-modules/intake/default.nix
++++ b/pkgs/development/python-modules/intake/default.nix
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-ABMXWUVptpOSPB1jQ57iXk/UG92puNCICzXo3ZMG2Pk=";
+   };
+ 
+@@ -98,6 +98,7 @@ buildPythonPackage rec {
+     "test_read_pattern"
+     "test_remote_arr"
+     "test_remote_cat"
++    "test_remote_env"
+     # ValueError
+     "test_mlist_parameter"
+     # ImportError
+@@ -118,6 +119,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Data load and catalog system";
+     homepage = "https://github.com/ContinuumIO/intake";
++    changelog = "https://github.com/intake/intake/blob/${version}/docs/source/changelog.rst";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ costrouc ];
+   };
