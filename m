@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdin-cli: 3.9.3 -> 3.10.0
-Date: Sat, 28 Jan 2023 20:18:05 +0000
-Message-ID: <213192.merged.1674937085@nixpkgs.nixlore.dev>
-In-Reply-To: <213192@nixpkgs.nixlore.dev>
-References: <213192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] jnetmap: 0.5.4 -> 0.5.5
+Date: Sat, 28 Jan 2023 20:19:11 +0000
+Message-ID: <213217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213192
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213217
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d059185235b2c1a06aae08463b1304cc1bc60fb5.
+Bot-based backport to `release-22.11`, triggered by a label in #213173.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213217
+base-commit: 1035e58494c2aa89deab5dce4824cf820be3ec3d
