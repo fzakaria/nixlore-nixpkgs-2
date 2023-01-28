@@ -1,67 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dacite: 1.7.0 -> 1.8.0
-Date: Sat, 28 Jan 2023 08:43:19 +0000
-Message-ID: <213119.patch.0447aa0a0ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <213119@nixpkgs.nixlore.dev>
-References: <213119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libraw: 0.20.2.p2 -> 0.21.1
+Date: Sat, 28 Jan 2023 08:46:29 +0000
+Message-ID: <213120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213119/commits/0447aa0a0ca66afefc200862852e747d73b4d714
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213120
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/konradhalas/dacite/compare/refs/tags/v1.7.0...v1.8.0
+###### Description of changes
 
-Changelog: https://github.com/konradhalas/dacite/blob/v1.8.0/CHANGELOG.md
+https://www.libraw.org/download#changelog
+libraw_unstable (for freeimage) should be possible to delete after this update
+
+Some api has changed and may break some downstream application，but it should be resolved, in the case that Arch Linux has been upgraded
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/dacite/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dacite/default.nix b/pkgs/development/python-modules/dacite/default.nix
-index f2e0a4b2d96c..a33a26d5224d 100644
---- a/pkgs/development/python-modules/dacite/default.nix
-+++ b/pkgs/development/python-modules/dacite/default.nix
-@@ -2,13 +2,12 @@
- , fetchFromGitHub
- , buildPythonPackage
- , pythonOlder
--, pythonAtLeast
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "dacite";
--  version = "1.7.0";
-+  version = "1.8.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -17,9 +16,14 @@ buildPythonPackage rec {
-     owner = "konradhalas";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+yWvlJcOmqDkHl3JZfPnIV3C4ieSo4FiBvoUZ0+J4N0=";
-+    hash = "sha256-aQwQHFWaXwTaA6GQgDcWT6ivE9YtWtHCTOtxDi503+M=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "--benchmark-autosave --benchmark-json=benchmark.json" ""
-+  '';
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
-@@ -28,6 +32,10 @@ buildPythonPackage rec {
-     "dacite"
-   ];
- 
-+  disabledTestPaths = [
-+    "tests/performance"
-+  ];
-+
-   meta = with lib; {
-     description = "Python helper to create data classes from dictionaries";
-     homepage = "https://github.com/konradhalas/dacite";
+GitHub: https://github.com/NixOS/nixpkgs/pull/213120
+base-commit: 90a1948a946341fa9bdd44fbbff9760a61482be9
