@@ -1,26 +1,44 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mcwitt" <mcwitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.gio-qt: enable build docs
-Date: Sat, 28 Jan 2023 01:42:57 +0000
-Message-ID: <212979.rc1089586180@nixpkgs.nixlore.dev>
-In-Reply-To: <212979.rc1089524194@nixpkgs.nixlore.dev>
-References: <212979@nixpkgs.nixlore.dev> <212979.rc1089524194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.redshift-connector: init at 2.0.910
+Date: Sat, 28 Jan 2023 01:46:00 +0000
+Message-ID: <213053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212979#discussion_r1089586180
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213053
+X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/library/gio-qt/default.nix b/pkgs/desktops/deepin/library/gio-qt/default.nix
-> @@ -20,15 +22,23 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-dlY1CTlXywgGZUonBBe3cDwx8h2xXrPY6Ft/D59nlug=";
->    };
->  
-> -  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
-> +  patchPhase = ''
-> +    # qt.qpa.plugin: Could not find the Qt platform plugin "minimal"
-> +    # A workaround is to set QT_PLUGIN_PATH explicitly
-> +    export QT_PLUGIN_PATH=${qtbase.bin}/${qtbase.qtPluginPrefix}
+###### Description of changes
 
-Should I use preConfigure ?
+Adds AWS Redshift Python driver
+
+- https://github.com/aws/amazon-redshift-python-driver
+- https://pypi.org/project/redshift-connector/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213053
+base-commit: 3199e60c55ae38b79cac1fda114f5d386b05aeb6
