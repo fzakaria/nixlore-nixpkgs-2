@@ -1,44 +1,101 @@
-From: "mcwitt" <mcwitt@users.noreply.github.com>
+From: "Matt Wittmann" <mcwitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.redshift-connector: init at 2.0.910
-Date: Sat, 28 Jan 2023 01:46:00 +0000
-Message-ID: <213053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.redshift-connector: init at 2.0.910
+Date: Sat, 28 Jan 2023 01:46:01 +0000
+Message-ID: <213053.patch.577fa81532e6@nixpkgs.nixlore.dev>
+In-Reply-To: <213053@nixpkgs.nixlore.dev>
+References: <213053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213053/commits/577fa81532e6e50c98e821bf7be52d4776b50bf3
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Adds AWS Redshift Python driver
-
-- https://github.com/aws/amazon-redshift-python-driver
-- https://pypi.org/project/redshift-connector/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213053
-base-commit: 3199e60c55ae38b79cac1fda114f5d386b05aeb6
+ .../redshift-connector/default.nix            | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/redshift-connector/default.nix
+
+diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
+new file mode 100644
+index 000000000000..467d5e1340b4
+--- /dev/null
++++ b/pkgs/development/python-modules/redshift-connector/default.nix
+@@ -0,0 +1,62 @@
++{ beautifulsoup4
++, boto3
++, buildPythonPackage
++, fetchFromGitHub
++, lib
++, lxml
++, packaging
++, pytest-mock
++, pytestCheckHook
++, pythonOlder
++, pytz
++, requests
++, scramp
++}:
++
++buildPythonPackage rec {
++  pname = "redshift-connector";
++  version = "2.0.910";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "aws";
++    repo = "amazon-redshift-python-driver";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-24yI6pXSHxhT30N3rJXAMtpCOhhGsBuDrwx9jMO1FW0=";
++  };
++
++  # disable test coverage
++  postPatch = ''
++    sed -i "/--cov/d" setup.cfg
++  '';
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    boto3
++    lxml
++    packaging
++    pytz
++    requests
++    scramp
++  ];
++
++  nativeCheckInputs = [
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  # integration tests require a Redshift cluster
++  pytestFlagsArray = [ "test/unit" ];
++
++  __darwinAllowLocalNetworking = true; # required for tests
++
++  meta = {
++    description = "Redshift interface library";
++    homepage = "https://github.com/aws/amazon-redshift-python-driver";
++    changelog = "https://github.com/aws/amazon-redshift-python-driver/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ mcwitt ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dac63cf3b790..362c7b9909cf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9848,6 +9848,8 @@ self: super: with self; {
+ 
+   rednose = callPackage ../development/python-modules/rednose { };
+ 
++  redshift-connector = callPackage ../development/python-modules/redshift-connector { };
++
+   reedsolo = callPackage ../development/python-modules/reedsolo { };
+ 
+   reflink = callPackage ../development/python-modules/reflink { };
