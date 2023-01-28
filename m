@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.textual: 0.10.0 -> 0.10.1
-Date: Sat, 28 Jan 2023 13:03:12 +0000
-Message-ID: <213153.patch.6b7b97a22b56@nixpkgs.nixlore.dev>
-In-Reply-To: <213153@nixpkgs.nixlore.dev>
-References: <213153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-derivation.nix: allow equality-test of meta-check-failing derivations
+Date: Sat, 28 Jan 2023 13:07:14 +0000
+Message-ID: <213096.c1407395294@nixpkgs.nixlore.dev>
+In-Reply-To: <213096@nixpkgs.nixlore.dev>
+References: <213096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213153/commits/6b7b97a22b561de9016010eae710d48d42cb2fd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213096#issuecomment-1407395294
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/textual/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I did some investigation of how many packages would have their evaluation fixed when cross-compiling:
 
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index e075700c1181..5decea07774d 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "0.10.0";
-+  version = "0.10.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-T71Jmgj/hgLOcSHu5QyqdZ7dYpLjhTQqDBdQgiaGXA8=";
-+    sha256 = "sha256-DPE8brf8y6DJDPfDNUBk09ngthSWN59UYw6yPfI4+Qw=";
-   };
- 
-   nativeBuildInputs = [
+This fixes evaluation of 3066 packages when cross-compiling from `{ system = "x86_64-linux"; }` to `{ system = "x86_64-freebsd"; useLLVM = true; }`.  Mine only fixes eval of 254.
+
+For a cross case that's more typical of most Nixpkgs users, `{ system = "x86_64-linux"; }` to `{ system = "aarch64-linux"; }`, there are still 941 packages that can now be evaluated as a result of this change.
