@@ -1,66 +1,34 @@
-From: "Winter" <winter@winter.cafe>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wiimms-iso-tools: 3.02a -> 3.05a
-Date: Sat, 28 Jan 2023 16:50:58 +0000
-Message-ID: <213188.patch.c6ef27d489d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/tools/filesystems/wiimms-iso-tools/default.nix
+Date: Sat, 28 Jan 2023 16:50:59 +0000
+Message-ID: <213188.patch.9e71ccc3b36b@nixpkgs.nixlore.dev>
 In-Reply-To: <213188@nixpkgs.nixlore.dev>
 References: <213188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213188/commits/c6ef27d489d4c945980d428dc24e5ca2b7675506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213188/commits/9e71ccc3b36b931af2a7406e4c607f51780e74d4
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://wit.wiimm.de/changelog.html#r8245
-https://wit.wiimm.de/changelog.html#r8427
-https://wit.wiimm.de/changelog.html#r8638
-
-This also adds Clang (and, by extension, macOS) support.
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../tools/filesystems/wiimms-iso-tools/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/tools/filesystems/wiimms-iso-tools/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/wiimms-iso-tools/default.nix b/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
-index b9eefb0b02c2..4886794c9760 100644
+index 4886794c9760..4519ee9d42a6 100644
 --- a/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
 +++ b/pkgs/tools/filesystems/wiimms-iso-tools/default.nix
-@@ -1,12 +1,12 @@
--{lib, stdenv, fetchurl, fetchpatch, zlib, ncurses, fuse}:
-+{ lib, stdenv, fetchurl, fetchpatch, zlib, ncurses, fuse }:
+@@ -25,9 +25,7 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "wiimms-iso-tools";
--  version = "3.02a";
-+  version = "3.05a";
- 
-   src = fetchurl {
--    url = "https://download.wiimm.de/source/wiimms-iso-tools/wiimms-iso-tools.source-${version}.tar.bz2";
--    sha256 = "074cvcaqz23xyihslc6n64wwxwcnl6xp7l0750yb9pc0wrqxmj69";
-+    url = "https://download.wiimm.de/source/wiimms-iso-tools/wiimms-iso-tools.source-${version}.txz";
-+    hash = "sha256-5aikiPJkZf9OwD8QmQ7ijhBOtFQpkIErvb6gOvEu2L0=";
-   };
- 
-   buildInputs = [ zlib ncurses fuse ];
-@@ -28,10 +28,10 @@ stdenv.mkDerivation rec {
-     patchShebangs setup.sh
-     patchShebangs gen-template.sh
-     patchShebangs gen-text-file.sh
-+    substituteInPlace setup.sh --replace gcc "$CC"
-+    substituteInPlace Makefile --replace gcc "$CC"
+   postPatch = ''
+-    patchShebangs setup.sh
+-    patchShebangs gen-template.sh
+-    patchShebangs gen-text-file.sh
++    patchShebangs setup.sh gen-template.sh gen-text-file.sh
+     substituteInPlace setup.sh --replace gcc "$CC"
+     substituteInPlace Makefile --replace gcc "$CC"
    '';
- 
--  # Workaround build failure on -fno-common toolchains like upstream gcc-10.
--  NIX_CFLAGS_COMPILE = "-Wno-error=format-security -fcommon";
-   INSTALL_PATH = "$out";
- 
-   installPhase = ''
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://wit.wiimm.de";
-     description = "A set of command line tools to manipulate Wii and GameCube ISO images and WBFS containers";
-     license = licenses.gpl2;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ nilp0inter ];
-   };
- }
