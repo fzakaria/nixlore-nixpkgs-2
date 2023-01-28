@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [22.11] openimageio: deprecate 1.x
-Date: Sat, 28 Jan 2023 00:04:59 +0000
-Message-ID: <210711.merged.1674864299@nixpkgs.nixlore.dev>
-In-Reply-To: <210711@nixpkgs.nixlore.dev>
-References: <210711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wordpress: plugins and themes as attrs
+Date: Sat, 28 Jan 2023 10:07:47 +0000
+Message-ID: <210686.c1407364920@nixpkgs.nixlore.dev>
+In-Reply-To: <210686@nixpkgs.nixlore.dev>
+References: <210686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210711
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210686#issuecomment-1407364920
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as ddb884c2f8acc305591ca06fe73acf84ec9b3472.
+Works great now, thank you! Improves the plugin experience in Wordpress a lot! Going to update the Wiki page on this
