@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.redshift-connector: init at 2.0.910
-Date: Sat, 28 Jan 2023 19:48:08 +0000
-Message-ID: <213053.rc1089801043@nixpkgs.nixlore.dev>
-In-Reply-To: <213053.rc1089797241@nixpkgs.nixlore.dev>
-References: <213053@nixpkgs.nixlore.dev> <213053.rc1089797241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambootracker: 0.5.3 -> 0.6.0
+Date: Sat, 28 Jan 2023 19:52:58 +0000
+Message-ID: <213023.merged.1674935578@nixpkgs.nixlore.dev>
+In-Reply-To: <213023@nixpkgs.nixlore.dev>
+References: <213023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213053#discussion_r1089801043
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213023
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  checkInputs = [
-> +    pytest
-> +    pytest-cov
-> +    pytest-mock
-> +  ];
-
-No, your first assumption is correct. The reason I think this is the correct order is that `nativeBuildInputs` are available in `patchPhase`.
+Merged into master as 3199e60c55ae38b79cac1fda114f5d386b05aeb6.
