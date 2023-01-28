@@ -1,29 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Mesa spring cleaning
-Date: Sat, 28 Jan 2023 13:43:40 +0000
-Message-ID: <213158.rc1089736449@nixpkgs.nixlore.dev>
-In-Reply-To: <213158.rc1089733901@nixpkgs.nixlore.dev>
-References: <213158@nixpkgs.nixlore.dev> <213158.rc1089733901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmd: set --sysroot=/ to avoid cc-wrapper value
+Date: Sat, 28 Jan 2023 13:51:17 +0000
+Message-ID: <213141.c1407403409@nixpkgs.nixlore.dev>
+In-Reply-To: <213141@nixpkgs.nixlore.dev>
+References: <213141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158#discussion_r1089736449
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213141#issuecomment-1407403409
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -6,9 +6,52 @@
-> [...]
-> +      "lima" # ARM Mali 4xx
-> +      "panfrost" # ARM Mali Midgard and up (T/G series)
-> +      "tegra" # Nvidia Tegra SoCs
-> +      "v3d" # Broadcom VC5 (Raspberry Pi 4)
-> +      "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
-> +    ] ++ lib.optionals stdenv.isx86_64 [
-> +      "crocus" # Intel legacy, x86_64 only
-> +    ]
+Result of `nixpkgs-review pr 213141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Why `else [ "auto" ]` doesn't cover those well?
+  1 package built:
 
-Not sure whether you mean "doesn't it currently …?", or "why doesn't it …?" but in case of the former, it doesn't, because the else only applies to non-Linux.
+- dmd
