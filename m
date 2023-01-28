@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dinghy: 1.0.0 -> 1.1.0
-Date: Sat, 28 Jan 2023 13:26:49 +0000
-Message-ID: <213159.patch.fde013e1a55c@nixpkgs.nixlore.dev>
-In-Reply-To: <213159@nixpkgs.nixlore.dev>
-References: <213159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Mesa spring cleaning
+Date: Sat, 28 Jan 2023 13:27:05 +0000
+Message-ID: <213158.rc1089733139@nixpkgs.nixlore.dev>
+In-Reply-To: <213158.patch.c304f2646c98@nixpkgs.nixlore.dev>
+References: <213158@nixpkgs.nixlore.dev> <213158.patch.c304f2646c98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213159/commits/fde013e1a55c4c6bdde7f585904c585aba600282
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158#discussion_r1089733139
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dinghy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -149,6 +150,7 @@ self = stdenv.mkDerivation {
+>      libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+>      libffi libvdpau libelf libXvMC
+>      libpthreadstubs openssl /*or another sha1 provider*/
+> +    zstd
 
-diff --git a/pkgs/development/python-modules/dinghy/default.nix b/pkgs/development/python-modules/dinghy/default.nix
-index a6f2d3dc0972..124fb1b690a6 100644
---- a/pkgs/development/python-modules/dinghy/default.nix
-+++ b/pkgs/development/python-modules/dinghy/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "dinghy";
--  version = "1.0.0";
-+  version = "1.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "nedbat";
-     repo = pname;
-     rev = version;
--    hash = "sha256-hrRs4hBRckUMsDGix+6GMr5VwyhXl/ib3jon7VNca1Y=";
-+    hash = "sha256-3qj3CU0A7oyPcUMEoqe4lUK5Jl1tlnCaqXMtDnn9+bw=";
-   };
- 
-   propagatedBuildInputs = [
+Why? (Since a previous commit already says it fixed the build.)
