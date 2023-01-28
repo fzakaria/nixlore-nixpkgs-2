@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dpath: 2.1.3 -> 2.1.4
-Date: Fri, 27 Jan 2023 23:31:54 +0000
-Message-ID: <211112.merged.1674862314@nixpkgs.nixlore.dev>
-In-Reply-To: <211112@nixpkgs.nixlore.dev>
-References: <211112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: mark some broken packages as not broken
+Date: Sat, 28 Jan 2023 03:48:46 +0000
+Message-ID: <211517.c1407277777@nixpkgs.nixlore.dev>
+In-Reply-To: <211517@nixpkgs.nixlore.dev>
+References: <211517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211517#issuecomment-1407277777
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c934359d69667c2684c1d9de45b94351d75bbcdf.
+
+> I suspect that this PR will need to be merged after this file is regenerated in the next few weeks and picks up the newly-released packages above.
+
+[Are we there yet](https://www.youtube.com/watch?v=-ijT7C1b3y4)? :-D
+Should we change this to draft?
