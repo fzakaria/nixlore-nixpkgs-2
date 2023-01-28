@@ -1,27 +1,25 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uasm: 2.55 -> 2.56.2
-Date: Sat, 28 Jan 2023 17:56:53 +0000
-Message-ID: <209479.c1407451846@nixpkgs.nixlore.dev>
-In-Reply-To: <209479@nixpkgs.nixlore.dev>
-References: <209479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noseyparker: init at 0.12.0
+Date: Sat, 28 Jan 2023 18:40:57 +0000
+Message-ID: <209466.r1273992418@nixpkgs.nixlore.dev>
+In-Reply-To: <209466@nixpkgs.nixlore.dev>
+References: <209466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209479#issuecomment-1407451846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209466#pullrequestreview-1273992418
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this breaks the `_7zz` build now:
-```
-Fatal error A1106: Cannot open file: "b/g_x64/LzmaDecOpt.o" [ENOENT]
-```
-Result of `nixpkgs-review pr 209479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Builds and works.
 
-- _7zz
+Result of `nixpkgs-review pr 209466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- uasm
+- noseyparker
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
