@@ -1,74 +1,57 @@
-From: "Rahul Butani" <rrbutani@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] swift: fix build with LLVM 15
-Date: Sat, 28 Jan 2023 18:42:08 +0000
-Message-ID: <213202.patch.fc726d5f730d@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] swift: pin to llvmPackages_14
+Date: Sat, 28 Jan 2023 18:42:09 +0000
+Message-ID: <213202.patch.693a1b5d6726@nixpkgs.nixlore.dev>
 In-Reply-To: <213202@nixpkgs.nixlore.dev>
 References: <213202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202/commits/fc726d5f730dc4852cf165d02872d18bd8ef0b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202/commits/693a1b5d6726896f6c12e9f182ace9c61446c5cc
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See here for context: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1438975968
----
- .../compilers/swift/compiler/default.nix           | 11 +++++++++++
- .../compilers/swift/libdispatch/default.nix        | 14 +++++++++++++-
- 2 files changed, 24 insertions(+), 1 deletion(-)
+Some swiftPackages cannot be built with LLVM15 on aarch64-darwin for
+now:
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 0c0083c334aa..bfe166253656 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -307,6 +307,17 @@ in stdenv.mkDerivation {
-       sha256 = "1rma1al0rbm3s3ql6bnvbcighp74lri1lcrwbyacgdqp80fgw1b6";
-     }}
+> Latest run: https://hydra.nixos.org/eval/1792520?compare=1792488#tabs-now-fail
+
+> It looks like all of the remaining (38) failures can be traced back to:
+
+> swiftPackages.XCTest on aarch64-darwin (seems to have timed out but there's no log output..)
+> edit: when building locally this (or swift anyways) does fail to build
+> swiftPackages.swift-unwrapped on x86_64-darwin: log here, missing intrinsics for __builtin_elementwise_add_sat/__builtin_elementwise_sub_sat
+---
+ pkgs/development/compilers/swift/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+index e8eb4d738ca9..253cf5d18a20 100644
+--- a/pkgs/development/compilers/swift/default.nix
++++ b/pkgs/development/compilers/swift/default.nix
+@@ -2,7 +2,8 @@
+ , pkgs
+ , newScope
+ , darwin
+-, llvmPackages_latest
++# See: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1483644798
++, llvmPackages_14
+ , overrideCC
+ }:
  
-+    ${lib.optionalString (!stdenv.isDarwin) ''
-+    # Needed to build with clang 15+ without disabling warnings; can drop this
-+    # once we update to 5.8.x.
-+    patch -p1 -d swift-corelibs-libdispatch -i ${fetchpatch {
-+      name = "swift-corelibs-libdispatch-fix-unused-but-set-warning";
-+      url = "https://github.com/apple/swift-corelibs-libdispatch/commit/915f25141a7c57b6a2a3bc8697572644af181ec5.patch";
-+      sha256 = "sha256-gxhMwSlE/y4LkOvmCaDMPjd7EcoX6xaacK4MLa3mOUM=";
-+      includes = ["src/shims/yield.c"];
-+    }}
-+    ''}
-+
-     ${lib.optionalString stdenv.isLinux ''
-     substituteInPlace llvm-project/clang/lib/Driver/ToolChains/Linux.cpp \
-       --replace 'SysRoot + "/lib' '"${glibc}/lib" "' \
-diff --git a/pkgs/development/compilers/swift/libdispatch/default.nix b/pkgs/development/compilers/swift/libdispatch/default.nix
-index 4a0616ded5ac..007cd98c1131 100644
---- a/pkgs/development/compilers/swift/libdispatch/default.nix
-+++ b/pkgs/development/compilers/swift/libdispatch/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , callPackage
-+, fetchpatch
- , cmake
- , ninja
- , useSwift ? true, swift
-@@ -19,7 +20,18 @@ in stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake ]
-     ++ lib.optionals useSwift [ ninja swift ];
+@@ -23,12 +24,12 @@ let
+     # currently closest to the official Swift builds.
+     clang = if pkgs.stdenv.isDarwin
+       then
+-        llvmPackages_latest.clang.override rec {
++        llvmPackages_14.clang.override rec {
+           libc = apple_sdk.Libsystem;
+           bintools = pkgs.bintools.override { inherit libc; };
+         }
+       else
+-        llvmPackages_latest.clang;
++        llvmPackages_14.clang;
  
--  patches = [ ./disable-swift-overlay.patch ];
-+  patches = [
-+    ./disable-swift-overlay.patch
-+
-+    # Needed to build with clang 15+ without disabling warnings; can drop this
-+    # once we update to 5.8.x.
-+    (fetchpatch {
-+      name = "swift-corelibs-libdispatch-fix-unused-but-set-warning";
-+      url = "https://github.com/apple/swift-corelibs-libdispatch/commit/915f25141a7c57b6a2a3bc8697572644af181ec5.patch";
-+      sha256 = "sha256-gxhMwSlE/y4LkOvmCaDMPjd7EcoX6xaacK4MLa3mOUM=";
-+      includes = ["src/shims/yield.c"];
-+    })
-+  ];
- 
-   cmakeFlags = lib.optional useSwift "-DENABLE_SWIFT=ON";
- 
+     # Overrides that create a useful environment for swift packages, allowing
+     # packaging with `swiftPackages.callPackage`. These are similar to
