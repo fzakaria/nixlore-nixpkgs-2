@@ -1,67 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.qcs-api-client: disable tests on Python 3.11
-Date: Sat, 28 Jan 2023 09:21:13 +0000
-Message-ID: <213124.patch.37e48418ac79@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.pyquil: 3.3.2 -> 3.3.3
+Date: Sat, 28 Jan 2023 09:21:14 +0000
+Message-ID: <213124.patch.996f448a1bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <213124@nixpkgs.nixlore.dev>
 References: <213124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213124/commits/37e48418ac791959659ce98196b8db09adc8b0cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213124/commits/996f448a1bf40948485bc451a6976036902a065c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qcs-api-client/default.nix | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v3.3.2...v3.3.3
 
-diff --git a/pkgs/development/python-modules/qcs-api-client/default.nix b/pkgs/development/python-modules/qcs-api-client/default.nix
-index f8886e344c57..48b0e0ac7e04 100644
---- a/pkgs/development/python-modules/qcs-api-client/default.nix
-+++ b/pkgs/development/python-modules/qcs-api-client/default.nix
-@@ -10,9 +10,10 @@
- , pyjwt
- , pytest-asyncio
+Changelog: https://github.com/rigetti/pyquil/blob/v3.3.3/CHANGELOG.md
+---
+ .../python-modules/pyquil/default.nix         | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
+index 207a19918c47..72ba19f8a2e8 100644
+--- a/pkgs/development/python-modules/pyquil/default.nix
++++ b/pkgs/development/python-modules/pyquil/default.nix
+@@ -12,7 +12,9 @@
+ , pytest-httpx
+ , pytest-mock
  , pytestCheckHook
--, pythonRelaxDepsHook
- , python-dateutil
 +, pythonAtLeast
  , pythonOlder
 +, pythonRelaxDepsHook
+ , qcs-api-client
  , respx
- , retrying
- , rfc3339
-@@ -33,6 +34,15 @@ buildPythonPackage rec {
-     hash = "sha256-GEsCyqawLX6fTICjAOOREsO5FsmV6U/5+sDOW1v+VKE=";
+ , retry
+@@ -24,7 +26,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyquil";
+-  version = "3.3.2";
++  version = "3.3.3";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -33,11 +35,16 @@ buildPythonPackage rec {
+     owner = "rigetti";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Ur7dRxmnaAWXHk7c6NC3lBw59RRgh9vwAHFW00fViD4=";
++    hash = "sha256-jA6nYQSfdxd9FCTMQlYTe/EbV39vV0h9F9Fgf1M0+SY=";
    };
  
-+  patches = [
-+    # Switch to poetry-core, https://github.com/rigetti/qcs-api-client-python/pull/2
-+    (fetchpatch {
-+      name = "switch-to-poetry-core.patch";
-+      url = "https://github.com/rigetti/qcs-api-client-python/commit/32f0b3c7070a65f4edf5b2552648d88435469e44.patch";
-+      hash = "sha256-mOc+Q/5cmwPziojtxeEMWWHSDvqvzZlNRbPtOSeTinQ=";
-+    })
++  pythonRelaxDeps = [
++    "lark"
 +  ];
 +
-   pythonRelaxDeps = [
-     "attrs"
-     "httpx"
-@@ -61,14 +71,8 @@ buildPythonPackage rec {
-     respx
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
    ];
  
--  patches = [
--    # Switch to poetry-core, https://github.com/rigetti/qcs-api-client-python/pull/2
--    (fetchpatch {
--      name = "switch-to-poetry-core.patch";
--      url = "https://github.com/rigetti/qcs-api-client-python/commit/32f0b3c7070a65f4edf5b2552648d88435469e44.patch";
--      hash = "sha256-mOc+Q/5cmwPziojtxeEMWWHSDvqvzZlNRbPtOSeTinQ=";
--    })
--  ];
-+  # Tests are failing on Python 3.11, Fatal Python error: Aborted
-+  doCheck = !(pythonAtLeast "3.11");
+   propagatedBuildInputs = [
+@@ -55,21 +62,18 @@ buildPythonPackage rec {
+   ];
  
-   pythonImportsCheck = [
-     "qcs_api_client"
+   nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
+     pytest-asyncio
+     pytest-freezegun
+     pytest-httpx
+     pytest-mock
+-    pytestCheckHook
+     respx
+     ipython
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'lark = "^0.11.1"' 'lark = "*"' \
+-      --replace 'qcs-api-client = ">=0.8.1,<0.21.0"' 'qcs-api-client = "*"'
+-  '';
+-
+   disabledTestPaths = [
+     # Tests require network access
+     "test/e2e/"
+@@ -85,6 +89,8 @@ buildPythonPackage rec {
+     "test/unit/test_reference_wavefunction.py"
+     # Out-dated
+     "test/unit/test_qpu_client.py"
++    "test/unit/test_qvm_client.py"
++    "test/unit/test_reference_density.py"
+   ];
+ 
+   disabledTests = [
