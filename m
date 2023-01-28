@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-update: 0.14.0 -> 0.15.0
-Date: Sat, 28 Jan 2023 18:52:29 +0000
-Message-ID: <213205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-update: 0.14.0 -> 0.15.0
+Date: Sat, 28 Jan 2023 18:52:30 +0000
+Message-ID: <213205.patch.2be40c5713bc@nixpkgs.nixlore.dev>
+In-Reply-To: <213205@nixpkgs.nixlore.dev>
+References: <213205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213205/commits/2be40c5713bc11f163ca49593bbd07ec9bb93416
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Mic92/nix-update/compare/0.14.0...0.15.0
 
 Changelog: https://github.com/Mic92/nix-update/releases/tag/0.15.0
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213205
-base-commit: 2287bee5ab2c7dfd2d7a1e789454c83182fb792f
+ pkgs/tools/package-management/nix-update/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-update/default.nix b/pkgs/tools/package-management/nix-update/default.nix
+index 2e20f1ad3dc2..a24fd43bc6fa 100644
+--- a/pkgs/tools/package-management/nix-update/default.nix
++++ b/pkgs/tools/package-management/nix-update/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "nix-update";
+-  version = "0.14.0";
++  version = "0.15.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-7HZ5LEQAhA1TXQZVfeUGOruwgqJBkSFtmDLR8PLSiOw=";
++    sha256 = "sha256-Q3yExefODBrrziRnCYETrJgSn42BOR7ZsL8pu3q5D/w=";
+   };
+ 
+   makeWrapperArgs = [
