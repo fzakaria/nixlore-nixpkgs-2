@@ -1,39 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] mesa: add libzstd
-Date: Sat, 28 Jan 2023 13:24:39 +0000
-Message-ID: <213158.patch.678bcd522a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] mesa: build intel-nullhw Vulkan layer
+Date: Sat, 28 Jan 2023 13:24:40 +0000
+Message-ID: <213158.patch.5074173a5391@nixpkgs.nixlore.dev>
 In-Reply-To: <213158@nixpkgs.nixlore.dev>
 References: <213158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158/commits/678bcd522a8efefe0ebfb69e768e15c9841f7e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213158/commits/5074173a5391bf67bdee59ac675eb38d4bfedeec
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be used for shader caches, should make loading them slightly faster.
+Useful for debugging
 ---
- pkgs/development/libraries/mesa/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/mesa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index b875f8252370..b18a380f6fad 100644
+index b18a380f6fad..1030bafdd037 100644
 --- a/pkgs/development/libraries/mesa/default.nix
 +++ b/pkgs/development/libraries/mesa/default.nix
-@@ -23,6 +23,7 @@
- , rustc
- , rust-bindgen
- , spirv-llvm-translator
-+, zstd
- }:
- 
- /** Packaging design:
-@@ -149,6 +150,7 @@ self = stdenv.mkDerivation {
-     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
-     libffi libvdpau libelf libXvMC
-     libpthreadstubs openssl /*or another sha1 provider*/
-+    zstd
-   ] ++ lib.optionals (lib.elem "wayland" eglPlatforms) [ wayland wayland-protocols ]
-     ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal ]
-     ++ lib.optionals stdenv.isDarwin [ libunwind ]
+@@ -10,7 +10,7 @@
+ # upstream Mesa defaults to only enabling swrast (aka lavapipe) on aarch64 for some reason, so force building the others
+ , vulkanDrivers ? if (stdenv.isLinux && stdenv.isAarch64) then [ "swrast" "broadcom" "freedreno" "panfrost" ] else [ "auto" ]
+ , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
+-, vulkanLayers ? lib.optionals (!stdenv.isDarwin) [ "device-select" "overlay" ] # No Vulkan support on Darwin
++, vulkanLayers ? lib.optionals (!stdenv.isDarwin) [ "device-select" "overlay" "intel-nullhw" ] # No Vulkan support on Darwin
+ , OpenGL, Xplugin
+ , withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken, valgrind-light
+ , enableGalliumNine ? stdenv.isLinux
