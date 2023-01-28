@@ -1,40 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python310Packages.folium: remove patch
-Date: Sat, 28 Jan 2023 12:53:26 +0000
-Message-ID: <213152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.branca: enable tests
+Date: Sat, 28 Jan 2023 12:53:27 +0000
+Message-ID: <213152.patch.be5f70b7ff5a@nixpkgs.nixlore.dev>
+In-Reply-To: <213152@nixpkgs.nixlore.dev>
+References: <213152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213152/commits/be5f70b7ff5a30fcb45e1ff0215e340354327508
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix builds (https://hydra.nixos.org/build/206764423, https://hydra.nixos.org/build/207065447)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213152
-base-commit: eddd0503a64d6484331110812f2a3d4d50ac4708
+ .../python-modules/branca/default.nix         | 61 +++++++++++++++----
+ 1 file changed, 48 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/branca/default.nix b/pkgs/development/python-modules/branca/default.nix
+index c0e19fc48682..65b80267c1d4 100644
+--- a/pkgs/development/python-modules/branca/default.nix
++++ b/pkgs/development/python-modules/branca/default.nix
+@@ -1,31 +1,66 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, pytest
++, fetchFromGitHub
+ , jinja2
++, pytestCheckHook
++, pythonOlder
++, setuptools-scm
+ , selenium
+-, six
+-, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "branca";
+   version = "0.6.0";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-VZSYVSFFBMdYO3G5oDqE3OLpaoQCdhO7U7QtBIRM4k4=";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "python-visualization";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-bcqr+vGKBga4rR4XFRWbjtw5xL+pWkIt+ihtKlKF6Y8=";
+   };
+ 
+-  nativeCheckInputs = [ pytest selenium ];
+-  propagatedBuildInputs = [ jinja2 six setuptools ];
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  postPatch = ''
++    # We don't want flake8
++    rm setup.cfg
++  '';
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    jinja2
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    selenium
++  ];
++
++  pythonImportsCheck = [
++    "branca"
++  ];
++
++  disabledTestPaths = [
++    # Some tests require a browser
++    "tests/test_utilities.py"
++  ];
+ 
+-  # Seems to require a browser
+-  doCheck = false;
++  disabledTests = [
++    "test_rendering_utf8_iframe"
++    "test_rendering_figure_notebook"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Generate complex HTML+JS pages with Python";
+     homepage = "https://github.com/python-visualization/branca";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/python-visualization/branca/blob/v${version}/CHANGES.txt";
++    license = with licenses; [ mit ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }
