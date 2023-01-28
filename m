@@ -1,17 +1,21 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] nextcloud26: init at 26.0.0beta1
-Date: Sat, 28 Jan 2023 10:02:08 +0000
-Message-ID: <213133.r1273890544@nixpkgs.nixlore.dev>
-In-Reply-To: <213133@nixpkgs.nixlore.dev>
-References: <213133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.27.3 -> 0.27.4
+Date: Sat, 28 Jan 2023 10:04:23 +0000
+Message-ID: <213132.c1407364241@nixpkgs.nixlore.dev>
+In-Reply-To: <213132@nixpkgs.nixlore.dev>
+References: <213132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213133#pullrequestreview-1273890544
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213132#issuecomment-1407364241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 213132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+  3 packages built:
+
+- home-assistant-component-tests.plugwise
+- python310Packages.plugwise
+- python311Packages.plugwise
