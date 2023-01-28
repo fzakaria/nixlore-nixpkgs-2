@@ -1,15 +1,20 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] [Backport release-22.11] llvmPackages_15: init at `15.0.7`
-Date: Sat, 28 Jan 2023 18:58:39 +0000
-Message-ID: <213092.merged.1674932319@nixpkgs.nixlore.dev>
-In-Reply-To: <213092@nixpkgs.nixlore.dev>
-References: <213092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-watch: fix darwin build
+Date: Sat, 28 Jan 2023 19:36:07 +0000
+Message-ID: <213072.c1407470700@nixpkgs.nixlore.dev>
+In-Reply-To: <213072@nixpkgs.nixlore.dev>
+References: <213072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213072#issuecomment-1407470700
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 1035e58494c2aa89deab5dce4824cf820be3ec3d.
+Then we can apply #209065 (or the well-aged #180931) to get this build on x86_64-darwin.
+
+```bash
+$ nix-build -A cargo-watch --argstr system x86_64-darwin
+/nix/store/amkzm5iqgdybgygn4isvsf49hkxcq1h8-cargo-watch-8.3.0
+```
