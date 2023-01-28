@@ -1,31 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.volvooncall: add patch to remove asynctest
-Date: Sat, 28 Jan 2023 18:50:37 +0000
-Message-ID: <213198.rc1089792005@nixpkgs.nixlore.dev>
-In-Reply-To: <213198.patch.a78ac90bfe2c@nixpkgs.nixlore.dev>
-References: <213198@nixpkgs.nixlore.dev> <213198.patch.a78ac90bfe2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.libapreq2: 2.16 -> 2.17
+Date: Sat, 28 Jan 2023 18:52:23 +0000
+Message-ID: <213196.c1407462814@nixpkgs.nixlore.dev>
+In-Reply-To: <213196@nixpkgs.nixlore.dev>
+References: <213196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213198#discussion_r1089792005
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213196#issuecomment-1407462814
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/volvooncall/default.nix b/pkgs/development/python-modules/volvooncall/default.nix
-> @@ -1,34 +1,43 @@
-> [...]
-> +    rev = "refs/tags/v${version}";
->      hash = "sha256-udYvgKj7Rlc/hA86bbeBfnoVRjKkXT4TwpceWz226cU=";
->    };
->  
-> +  patches = [
-> +    # Remove async, https://github.com/molobrakos/volvooncall/pull/92
-> +    (fetchpatch {
-> +      name = "remove-asnyc.patch";
-
-```suggestion
-    # Remove asynctest, https://github.com/molobrakos/volvooncall/pull/92
-    (fetchpatch {
-      name = "remove-asnyctest.patch";
-```
+@GrahamcOfBorg build perlPackages.libapreq2
