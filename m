@@ -1,120 +1,113 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python310Packages.rasterio: add changelog to meta
-Date: Sat, 28 Jan 2023 12:53:29 +0000
-Message-ID: <213152.patch.b58ed75dcdcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.folium: remove patch
+Date: Sat, 28 Jan 2023 12:53:30 +0000
+Message-ID: <213152.patch.9fe4560f258f@nixpkgs.nixlore.dev>
 In-Reply-To: <213152@nixpkgs.nixlore.dev>
 References: <213152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213152/commits/b58ed75dcdcd493be2c2116ca460ebf28114ec57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213152/commits/9fe4560f258f33e17ba2d68279a9fd9f30e3d2d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- adjust inputs
+- disable failing tests
 ---
- .../python-modules/rasterio/default.nix       | 44 +++++++++----------
- 1 file changed, 20 insertions(+), 24 deletions(-)
+ .../python-modules/folium/default.nix         | 38 ++++++++++---------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index 48fda6557a4f..ce4c65ddbb0c 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -1,44 +1,38 @@
+diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
+index 30a2bcf77312..09c2137872d2 100644
+--- a/pkgs/development/python-modules/folium/default.nix
++++ b/pkgs/development/python-modules/folium/default.nix
+@@ -1,42 +1,36 @@
  { lib
- , stdenv
--, buildPythonPackage
--, fetchFromGitHub
++, branca
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
 -, pythonOlder
--
--# build time
--, cython
--, gdal
--
--# runtime
- , affine
- , attrs
- , boto3
-+, buildPythonPackage
- , click
- , click-plugins
- , cligj
-+, cython
-+, fetchFromGitHub
-+, gdal
-+, hypothesis
- , matplotlib
+-, pytestCheckHook
+-, branca
++, geopandas
+ , jinja2
+ , nbconvert
  , numpy
--, snuggs
--, setuptools
--
--# tests
--, hypothesis
- , packaging
- , pytest-randomly
- , pytestCheckHook
+ , pandas
+ , pillow
++, pytestCheckHook
 +, pythonOlder
-+, setuptools
- , shapely
-+, snuggs
+ , requests
+ , selenium
+ , setuptools-scm
++, xyzservices
  }:
  
  buildPythonPackage rec {
-   pname = "rasterio";
--  version = "4"; # not x.y[ab]z, those are alpha/beta versions
-+  version = "4"; 
-   format = "pyproject";
-+
-   disabled = pythonOlder "3.6";
+   pname = "folium";
+   version = "0.14.0";
++  format = "setuptools";
  
--  # Pypi doesn't ship the tests, so we fetch directly from GitHub
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.7";
+ 
    src = fetchFromGitHub {
-     owner = "rasterio";
-     repo = "rasterio";
--    rev = "refs/tags/release-test-${version}";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-YO0FnmIEt+88f6k2mdXDSQg7UKq1Swr8wqVUGdRyQR4=";
+     owner = "python-visualization";
+     repo = "folium";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-zxLFj5AeTVAxE0En7ZlbBdJEm3WrcPv23MgOhyfNi14=";
++    hash = "sha256-zxLFj5AeTVAxE0En7ZlbBdJEm3WrcPv23MgOhyfNi14=";
    };
  
-@@ -60,18 +54,18 @@ buildPythonPackage rec {
-     setuptools # needs pkg_resources at runtime
-   ];
- 
--  preCheck = ''
--    rm -rf rasterio
--  '';
+-  patches = [
+-    # Fix test failures with latest branca
+-    (fetchpatch {
+-      url = "https://github.com/python-visualization/folium/commit/b410ab21cc46ec6756c2f755e5e81dcdca029c53.patch";
+-      hash = "sha256-SVN4wKEep+VnAKnkJTf59rhnzHnbk6dV9XL5ntv4bog=";
+-    })
+-  ];
 -
+-  SETUPTOOLS_SCM_PRETEND_VERSION = "v${version}";
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+     setuptools-scm
+@@ -50,24 +44,34 @@ buildPythonPackage rec {
+   ];
+ 
    nativeCheckInputs = [
-+    hypothesis
-+    packaging
-     pytest-randomly
-     pytestCheckHook
--    packaging
--    hypothesis
-     shapely
++    geopandas
+     nbconvert
+-    pytestCheckHook
+     pandas
+     pillow
++    pytestCheckHook
+     selenium
++    xyzservices
    ];
  
-+  preCheck = ''
-+    rm -rf rasterio
-+  '';
+   disabledTests = [
+-    # requires internet connection
++    # Tests require internet connection
++    "test__repr_png_is_bytes"
+     "test_geojson"
+     "test_heat_map_with_weights"
+     "test_json_request"
+     "test_notebook"
++    "test_valid_png_size"
++    "test_valid_png"
++  ];
 +
-   pytestFlagsArray = [
-     "-m 'not network'"
-   ];
-@@ -85,13 +79,15 @@ buildPythonPackage rec {
++  pythonImportsCheck = [
++    "folium"
    ];
  
-   doInstallCheck = true;
-+
-   installCheckPhase = ''
-     $out/bin/rio --version | grep ${version} > /dev/null
-   '';
- 
-   meta = with lib; {
-     description = "Python package to read and write geospatial raster data";
--    homepage = "https://rasterio.readthedocs.io/en/latest/";
-+    homepage = "https://rasterio.readthedocs.io/";
-+    changelog = "https://github.com/rasterio/rasterio/blob/1.3.5/CHANGES.txt";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ mredaelli ];
+   meta = {
+     description = "Make beautiful maps with Leaflet.js & Python";
+     homepage = "https://github.com/python-visualization/folium";
++    changelog = "https://github.com/python-visualization/folium/blob/v${version}/CHANGES.txt";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fridh ];
    };
