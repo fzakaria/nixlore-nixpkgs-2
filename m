@@ -1,38 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.scikit-learn: 1.2.0 -> 1.2.1
-Date: Sat, 28 Jan 2023 22:39:26 +0000
-Message-ID: <213242.patch.a46b82e666a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.umap-learn: Fix sklearn 1.2.0 compat
+Date: Sat, 28 Jan 2023 22:39:27 +0000
+Message-ID: <213242.patch.ba610e8aea88@nixpkgs.nixlore.dev>
 In-Reply-To: <213242@nixpkgs.nixlore.dev>
 References: <213242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213242/commits/a46b82e666a75e350d4db894596304370b31bed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213242/commits/ba610e8aea88265f5dbb7495dab30c795769b57b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://scikit-learn.org/stable/whats_new/v1.2.html#version-1-2-1
 ---
- pkgs/development/python-modules/scikit-learn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/umap-learn/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index dbe2d10b780a..7499eb6e9de9 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-learn";
--  version = "1.2.0";
-+  version = "1.2.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-aAtls8ruRpVBOF0spbA/9wQI9sYYxYOUgxLw0hJd9oA=";
-+    sha256 = "sha256-+/ilyJPJtLmbzH7Y+z6FAJV6ET9BAYYDhtBmNVIPfPs=";
+diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
+index 79d7e40bbc94..001a5f1b4208 100644
+--- a/pkgs/development/python-modules/umap-learn/default.nix
++++ b/pkgs/development/python-modules/umap-learn/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , keras
+ , numba
+ , numpy
+@@ -27,6 +28,22 @@ buildPythonPackage rec {
+     hash = "sha256-S2+k7Ec4AxsN6d0GUGnU81oLnBgmlZp8OmUFCNaUJYw=";
    };
  
-   buildInputs = [
++  patches = [
++    # Fix tests with sklearn>=1.2.0
++    (fetchpatch {
++      url = "https://github.com/lmcinnes/umap/commit/a714b59bd9e2ca2e63312bc3491b2b037a42f2f2.patch";
++      hash = "sha256-WOSWNN5ewVTV7IEBEA7ZzgZYMZxctF1jAWs9ylKTyLs=";
++    })
++    (fetchpatch {
++      url = "https://github.com/lmcinnes/umap/commit/c7d05683325589ad432a55e109cacb9d631cfaa9.patch";
++      hash = "sha256-hE2Svxf7Uja+DbCmTDCnd7mZynjNbC5GUjfqg4ZRO9Y=";
++    })
++    (fetchpatch {
++      url = "https://github.com/lmcinnes/umap/commit/949abd082524fce8c45dfb147bcd8e8ef49eade3.patch";
++      hash = "sha256-8/1k8iYeF77FIaUApNtY07auPJkrt3vNRR/HTYRvq+0=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     numba
+     numpy
