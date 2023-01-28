@@ -1,67 +1,70 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] python3Packages.mbstrdecoder: init at 1.1.1
-Date: Sat, 28 Jan 2023 20:33:46 +0000
-Message-ID: <213222.patch.1eedee1e4dd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] python3Packages.typepy: init at 1.3.0
+Date: Sat, 28 Jan 2023 20:33:47 +0000
+Message-ID: <213222.patch.353ba7921edf@nixpkgs.nixlore.dev>
 In-Reply-To: <213222@nixpkgs.nixlore.dev>
 References: <213222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/1eedee1e4dd354b6d283dfc3d8d45aa8d3b7e642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213222/commits/353ba7921edf9e4185d1873c6bbf1856ffa809b4
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mbstrdecoder/default.nix   | 28 +++++++++++++++++++
+ .../python-modules/typepy/default.nix         | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/mbstrdecoder/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typepy/default.nix
 
-diff --git a/pkgs/development/python-modules/mbstrdecoder/default.nix b/pkgs/development/python-modules/mbstrdecoder/default.nix
+diff --git a/pkgs/development/python-modules/typepy/default.nix b/pkgs/development/python-modules/typepy/default.nix
 new file mode 100644
-index 000000000000..dbd0e2d52081
+index 000000000000..258c0a8d6866
 --- /dev/null
-+++ b/pkgs/development/python-modules/mbstrdecoder/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/typepy/default.nix
+@@ -0,0 +1,31 @@
 +{ buildPythonPackage
-+, chardet
++, mbstrdecoder
++, python-dateutil
++, pytz
++, packaging
 +
 +, fetchFromGitHub
 +, lib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mbstrdecoder";
-+  version = "1.1.1";
++  pname = "typepy";
++  version = "1.3.0";
 +
-+  propagatedBuildInputs = [ chardet ];
++  propagatedBuildInputs = [ mbstrdecoder python-dateutil pytz packaging ];
 +  doCheck = false;
 +
 +  src = fetchFromGitHub {
 +    owner = "thombashi";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-U8F+mWKDulIRvvhswmdGnxKjM2qONQybViQ5TLZbLDY=";
++    hash = "sha256-J6SgVd2m0wOVr2ZV/pryRcJrn+BYTGstAUQO349c2lE=";
 +  };
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/thombashi/mbstrdecoder";
-+    description = "mbstrdecoder is a Python library for multi-byte character string decoder";
++    homepage = "https://github.com/thombashi/typepy";
++    description = "typepy is a Python library for variable type checker/validator/converter at a run time";
 +    maintainers = with maintainers; [ genericnerdyusername ];
 +    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43a5fd410bd1..8b7d4d622b6a 100644
+index 8b7d4d622b6a..d28170244892 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5734,6 +5734,8 @@ self: super: with self; {
+@@ -11677,6 +11677,8 @@ self: super: with self; {
  
-   mbddns = callPackage ../development/python-modules/mbddns { };
+   typeguard = callPackage ../development/python-modules/typeguard { };
  
-+  mbstrdecoder = callPackage ../development/python-modules/mbstrdecoder { };
++  typepy = callPackage ../development/python-modules/typepy { };
 +
-   mccabe = callPackage ../development/python-modules/mccabe { };
+   typer = callPackage ../development/python-modules/typer { };
  
-   mcstatus = callPackage ../development/python-modules/mcstatus { };
+   types-colorama = callPackage ../development/python-modules/types-colorama { };
