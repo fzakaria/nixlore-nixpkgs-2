@@ -1,29 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.12.9 -> 0.14.0
-Date: Sat, 28 Jan 2023 13:19:14 +0000
-Message-ID: <212891.rc1089731294@nixpkgs.nixlore.dev>
-In-Reply-To: <212891.patch.5eb7be85665f@nixpkgs.nixlore.dev>
-References: <212891@nixpkgs.nixlore.dev> <212891.patch.5eb7be85665f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dxvk: 2.0 -> 2.1
+Date: Sat, 28 Jan 2023 13:57:02 +0000
+Message-ID: <213026.rc1089738822@nixpkgs.nixlore.dev>
+In-Reply-To: <213026.rc1089678657@nixpkgs.nixlore.dev>
+References: <213026@nixpkgs.nixlore.dev> <213026.rc1089678657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212891#discussion_r1089731294
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213026#discussion_r1089738822
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-> @@ -1,16 +1,24 @@
+> diff --git a/pkgs/misc/dxvk/setup_dxvk.sh b/pkgs/misc/dxvk/setup_dxvk.sh
+> @@ -0,0 +1,265 @@
 > [...]
-> -    hash = "sha256-HY/SZiVOfOrA69gGxEp+qdRnuTJ72XveAk9Xp45zcf8=";
-> +    hash = "sha256-ZrT2vHfbc0S9Q9e9lDiyptfSC3CIiQs8Co9FODil7oY=";
->    };
->  
->    postPatch = ''
->      patchShebangs build
-> +    # TODO: workaround for https://github.com/oilshell/oil/issues/1467
-> +    #       check for removability on updates :)
+> +
+> +## Get information on the Wine environment
+> +
+> +export WINEPREFIX
+> +
+> +# check wine prefix before invoking wine, so that we
+> +# don't accidentally create one if the user screws up
+> +if ! $do_makeprefix && [ -n "$WINEPREFIX" ] && ! [ -f "$WINEPREFIX/system.reg" ]; then
 
-Feels weird to have comments inside the multi-line strings, besides, it affects the derivation hash. Wouldn't it be good to move them before `postPatch`?
-
-(non-blocking code-styling-related comment)
+Thanks. It’s failing because of the undefined variable. I’ve fixed that. I’m also going to add some tests for these things.
