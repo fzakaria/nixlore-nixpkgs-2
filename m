@@ -1,15 +1,15 @@
-From: "prsteele" <prsteele@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: mark some broken packages as not broken
-Date: Sat, 28 Jan 2023 21:20:20 +0000
-Message-ID: <211517.c1407490646@nixpkgs.nixlore.dev>
-In-Reply-To: <211517@nixpkgs.nixlore.dev>
-References: <211517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensorflow: 2.10.0 -> 2.11.0
+Date: Sat, 28 Jan 2023 22:26:53 +0000
+Message-ID: <211173.c1407501296@nixpkgs.nixlore.dev>
+In-Reply-To: <211173@nixpkgs.nixlore.dev>
+References: <211173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211517#issuecomment-1407490646
-X-GitHub-Login: prsteele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211173#issuecomment-1407501296
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout I've added `0.5.1` versions of each package to Hackage with relaxed bounds on `hspec`, and I'm able to build each of the packages against this commit. I manually patched `hackage-packages.nix`, and left that as a standalone commit unless it's better to just regenerate the whole file.
+Merging to fix tensorflow cpu usage. Please test cuda support etc. and then we can work on potential issues that are still relevant.
