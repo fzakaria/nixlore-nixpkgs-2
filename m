@@ -1,41 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/grafana/provision: fix test
-Date: Sun, 29 Jan 2023 16:06:25 +0000
-Message-ID: <213392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/grafana/provision: fix test
+Date: Sun, 29 Jan 2023 16:06:26 +0000
+Message-ID: <213392.patch.859f4aa1722c@nixpkgs.nixlore.dev>
+In-Reply-To: <213392@nixpkgs.nixlore.dev>
+References: <213392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213392/commits/859f4aa1722ce688f320586d0c90ce76d0bd2158
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-Not sure why the tmpfile rule fails now, but I wanted to ensure that there's no breaking change that might bite us, so I quick-fixed it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Not sure why the tmpfile rule fails now, so let's quick-fix it with an
+activation script.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213392
-base-commit: 50739b3c0de0c0ac6bb3f02942b2bd101a0c3b3c
+ nixos/tests/grafana/provision/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/grafana/provision/default.nix b/nixos/tests/grafana/provision/default.nix
+index 1eb927632eb7..96378452ade3 100644
+--- a/nixos/tests/grafana/provision/default.nix
++++ b/nixos/tests/grafana/provision/default.nix
+@@ -22,9 +22,15 @@ let
+       };
+     };
+ 
+-    systemd.tmpfiles.rules = [
+-      "L /var/lib/grafana/dashboards/test.json 0700 grafana grafana - ${pkgs.writeText "test.json" (builtins.readFile ./test_dashboard.json)}"
+-    ];
++    system.activationScripts.setup-grafana = {
++      deps = [ "users" ];
++      text = ''
++        mkdir -p /var/lib/grafana/dashboards
++        chown -R grafana:grafana /var/lib/grafana
++        chmod 0700 -R /var/lib/grafana/dashboards
++        cp ${pkgs.writeText "test.json" (builtins.readFile ./test_dashboard.json)} /var/lib/grafana/dashboards/
++      '';
++    };
+   };
+ 
+   extraNodeConfs = {
