@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fira-code: revert #213056
-Date: Sun, 29 Jan 2023 04:14:45 +0000
-Message-ID: <213283.closed.1674965685@nixpkgs.nixlore.dev>
-In-Reply-To: <213283@nixpkgs.nixlore.dev>
-References: <213283@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `fc5ac40f`
+Date: Sun, 29 Jan 2023 04:15:15 +0000
+Message-ID: <213264.c1407557191@nixpkgs.nixlore.dev>
+In-Reply-To: <213264@nixpkgs.nixlore.dev>
+References: <213264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213283
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213264#issuecomment-1407557191
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Dup of https://github.com/NixOS/nixpkgs/issues/212691. The duplication bug has been fixed already, but the fix resulted in changing the hashes.
