@@ -1,27 +1,25 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micromamba: 1.0.0 -> 1.2.0
-Date: Sun, 29 Jan 2023 17:14:11 +0000
-Message-ID: <213379.rc1090015746@nixpkgs.nixlore.dev>
-In-Reply-To: <213379.patch.ee303854a073@nixpkgs.nixlore.dev>
-References: <213379@nixpkgs.nixlore.dev> <213379.patch.ee303854a073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prosody: add cloud_notify_encrypted module
+Date: Sun, 29 Jan 2023 17:14:33 +0000
+Message-ID: <213320.rc1090015852@nixpkgs.nixlore.dev>
+In-Reply-To: <213320.rc1089950759@nixpkgs.nixlore.dev>
+References: <213320@nixpkgs.nixlore.dev> <213320.rc1089950759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213379#discussion_r1090015746
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213320#discussion_r1090015852
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/micromamba/default.nix b/pkgs/tools/package-management/micromamba/default.nix
-> @@ -34,28 +36,34 @@ let
-> [...]
-> -    # https://github.com/gabime/spdlog/pull/1241 (current solution)
-> -    # https://github.com/gabime/spdlog/issues/1897 (previous solution)
-> -    cmakeFlags = oldAttrs.cmakeFlags ++ [
-> -      "-DSPDLOG_FMT_EXTERNAL=OFF"
-> -    ];
-> +    # Use as header-only library.
-> +    #
-> +    # Spdlog 1.11 requires fmt version 8 while mircormamba requires
+> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+> @@ -92,6 +92,24 @@ let
+>        description = lib.mdDoc "Push notifications to inform users of new messages or other pertinent information even when they have no XMPP clients online";
+>      };
+>  
+> +    cloud_notify_encrypted = mkOption {
+> +      type = types.bool;
+> +      default = true;
+> +      description = lib.mdDoc "Include encrypted text within cloud notifications for message preview with Siskin IM: https://xeps.tigase.net/docs/push-notifications/encrypt/";
 
-typo: mircormamba -> micromamba
+Thanks, applied x3!
