@@ -1,15 +1,15 @@
-From: "GlancingMind" <GlancingMind@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] swww: init at 0.7.2
-Date: Sun, 29 Jan 2023 15:29:11 +0000
-Message-ID: <202280.c1407693605@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jan 2023 19:00:08 +0000
+Message-ID: <202280.c1407743499@nixpkgs.nixlore.dev>
 In-Reply-To: <202280@nixpkgs.nixlore.dev>
 References: <202280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280#issuecomment-1407693605
-X-GitHub-Login: GlancingMind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280#issuecomment-1407743499
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Swww just got a new release. https://github.com/Horus645/swww/releases/tag/v0.7.0
+Alright I have bumped it to v0.7.0
