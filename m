@@ -1,82 +1,59 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] radare2.plugins.r2ghidra: init at 5.8.2
-Date: Sun, 29 Jan 2023 15:38:21 +0000
-Message-ID: <213388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] radare2.withPlugins: init
+Date: Sun, 29 Jan 2023 15:38:22 +0000
+Message-ID: <213388.patch.f555453848e9@nixpkgs.nixlore.dev>
+In-Reply-To: <213388@nixpkgs.nixlore.dev>
+References: <213388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213388/commits/f555453848e91d770dbbe81bf7151cb1809e18e7
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-add ghidra plugin for radare2
-
-fix #86448
-
-###### TODO
-
-- [ ] radare2.withPlugins probably should accept a list of packages, not a list of strings
-- [x] make it work with `iaito`
-- [ ] make it work with `rizin`
-- [ ] make it work with `cutter`
-- [ ] add more radare2 plugins from https://github.com/radareorg/radare2-pm
-
-###### Testing
-```sh
-# build
-nix-build -E 'with import ./. {}; (radare2.withPlugins ["r2ghidra"])'
-
-# shell
-nix-shell -E 'with import ./. {}; mkShell { buildInputs = [ (radare2.withPlugins ["r2ghidra"]) hello ]; }'
-r2 $(which hello)
-# aa
-# s main
-# pdg
-```
-result
-```c
-void entry0(ulong noname_0, ulong noname_1, ulong arg3)
-
-{
-    ulong unaff_retaddr;
-    uchar auStack8 [8];
-    
-    (*_reloc.__libc_start_main)
-              (main, unaff_retaddr, &stack0x00000008, sym.__libc_csu_init, sym.__libc_csu_fini, arg3, auStack8);
-    do {
-    // WARNING: Do nothing block with infinite loop
-    } while( true );
-}
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### maintainers
-
-radare2 maintainers @raskin @makefu @mic92 @arkivm
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213388
-base-commit: 1e80cf4ae776328e1c8dcdbbc0e0b478ecf112c1
+ .../tools/analysis/radare2/default.nix        | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index 905e78fd7655..824d04dbbfab 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -1,4 +1,8 @@
+ { lib
++, callPackage
++, symlinkJoin
++, pkgs
++, makeWrapper
+ , stdenv
+ , fetchFromGitHub
+ , buildPackages
+@@ -116,4 +120,27 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ raskin makefu mic92 arkivm ];
+     platforms = platforms.unix;
+   };
++
++  # TODO better?
++  passthru = {
++    plugins = {
++    };
++    # nix-build -E "with import ./. {}; pkgs.radare2.withPlugins [\"r2ghidra\"]"
++    # TODO better?
++    # load plugins from multiple paths https://github.com/radareorg/radare2/issues/21300
++    withPlugins = pluginNames: symlinkJoin {
++      name = "radare2-with-plugins";
++      paths = [ pkgs.radare2 ] ++ (map (name: pkgs.radare2.plugins.${name}) pluginNames);
++      # TODO future: use ABI-compatible plugin-dir 5.7.x https://github.com/radareorg/radare2/pull/20545
++      buildInputs = [
++        makeWrapper
++      ];
++      postBuild = ''
++        (set -x
++        wrapProgram $out/bin/r2 \
++          --set R2_LIBR_PLUGINS $out/lib/radare2/${pkgs.radare2.version}
++        )
++      '';
++    };
++  };
+ }
