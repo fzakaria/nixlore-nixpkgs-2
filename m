@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlr-randr: 0.2.0 -> 0.3.0
-Date: Sun, 29 Jan 2023 16:09:05 +0000
-Message-ID: <213394.patch.77e8cd1ac695@nixpkgs.nixlore.dev>
-In-Reply-To: <213394@nixpkgs.nixlore.dev>
-References: <213394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiobookshelf: init at 2.2.15
+Date: Sun, 29 Jan 2023 16:16:15 +0000
+Message-ID: <213265.rc1090000988@nixpkgs.nixlore.dev>
+In-Reply-To: <213265.patch.c37e12ca1ac8@nixpkgs.nixlore.dev>
+References: <213265@nixpkgs.nixlore.dev> <213265.patch.c37e12ca1ac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213394/commits/77e8cd1ac695276ba1c7c7c11715b85f25dd16c6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213265#discussion_r1090000988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 193ef2e3a0ded1b74b701209189c9dd50ee1bfbe)
----
- pkgs/tools/wayland/wlr-randr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/audiobookshelf/default.nix b/pkgs/servers/audiobookshelf/default.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +    echo "  exec ${nodejs}/bin/node $out/opt/index.js" >> $out/bin/${pname}
+> +    chmod +x $out/bin/${pname}
+> +  '';
+> +
+> +  passthru.updateScript = ./generate.sh;
+> +
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/tools/wayland/wlr-randr/default.nix b/pkgs/tools/wayland/wlr-randr/default.nix
-index 4551f3d5f4ab..637876e0a3dd 100644
---- a/pkgs/tools/wayland/wlr-randr/default.nix
-+++ b/pkgs/tools/wayland/wlr-randr/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wlr-randr";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~emersion";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JeSxFXSFxcTwJz9EaLb18wtD4ZIT+ATeYM5OyDTJhDQ=";
-+    sha256 = "sha256-iJSHCQbom+V0TrtEYrjMrMkdc6PoZrjhtcgebZYjQjI=";
-   };
- 
-   strictDeps = true;
+```suggestion
+
+  meta = with lib; {
+```
