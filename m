@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.11] pkg-config: prepend added flags
-Date: Sun, 29 Jan 2023 08:18:26 +0000
-Message-ID: <212326.closed.1674980306@nixpkgs.nixlore.dev>
-In-Reply-To: <212326@nixpkgs.nixlore.dev>
-References: <212326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
+Date: Sun, 29 Jan 2023 08:34:30 +0000
+Message-ID: <212282.rc1089899232@nixpkgs.nixlore.dev>
+In-Reply-To: <212282.rc1086742240@nixpkgs.nixlore.dev>
+References: <212282@nixpkgs.nixlore.dev> <212282.rc1086742240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212326
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282#discussion_r1089899232
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -125,6 +126,14 @@ stdenv.mkDerivation rec {
+>      "SHARED_MODE=1"
+>    ];
+>  
+> +  passthru = {
+> +    tests = {
+> +      # NB: this may test a different variant of zlib than the package that
+> +      #     carries this `tests` attribute, due to overriding.
+> +      pkg-configPackages = tests.pkg-configPackages.zlib;
+
+I've factored out the tester into a properly tested and documented tester.
