@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkPythonDerivation: validate propagatedBuildInputs and buildInputs use a matching python
-Date: Thu, 01 Dec 2022 19:46:26 +0000
-Message-ID: <120220.c1334301247@nixpkgs.nixlore.dev>
-In-Reply-To: <120220@nixpkgs.nixlore.dev>
-References: <120220@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 101: postgresql-10.16: 1 advisory [4.3]
+Date: Sun, 29 Jan 2023 21:04:35 +0000
+Message-ID: <120407.c1407769210@nixpkgs.nixlore.dev>
+In-Reply-To: <120407@nixpkgs.nixlore.dev>
+References: <120407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120220#issuecomment-1334301247
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120407#issuecomment-1407769210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I do something to help get this merged?
+The oldest version we have is postgresql 11 in both stable and unstable.
