@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20230109-1 -> 20230128-1
-Date: Sun, 29 Jan 2023 18:48:19 +0000
-Message-ID: <213418.c1407741000@nixpkgs.nixlore.dev>
-In-Reply-To: <213418@nixpkgs.nixlore.dev>
-References: <213418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] modsecurity_standalone: 2.9.6 -> 2.9.7
+Date: Sun, 29 Jan 2023 18:48:49 +0000
+Message-ID: <213395.c1407741089@nixpkgs.nixlore.dev>
+In-Reply-To: <213395@nixpkgs.nixlore.dev>
+References: <213395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213418#issuecomment-1407741000
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213395#issuecomment-1407741089
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213418` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- signalbackup-tools
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
