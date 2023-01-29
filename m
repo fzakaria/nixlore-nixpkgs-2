@@ -1,47 +1,58 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] synth: apply patch to fix on rust 1.65
-Date: Sun, 29 Jan 2023 03:07:01 +0000
-Message-ID: <213287.patch.141cc37c5643@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] sqlx-cli: fix for rust 1.65
+Date: Sun, 29 Jan 2023 03:07:02 +0000
+Message-ID: <213287.patch.266b53a1460c@nixpkgs.nixlore.dev>
 In-Reply-To: <213287@nixpkgs.nixlore.dev>
 References: <213287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287/commits/141cc37c5643b73b82d8623de800f4ae261291a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287/commits/266b53a1460cf8d7c5b67d7391300b9c4805f4c9
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a30aa05f56052bb84d448426dc8e23ab1ccd7102)
+(cherry picked from commit 248d82d48e5b99650c0aa357260de83b5290dc6f)
 ---
- pkgs/tools/misc/synth/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../tools/rust/sqlx-cli/default.nix           | 24 ++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/synth/default.nix b/pkgs/tools/misc/synth/default.nix
-index 8be135c59d28..a0d0d509f6bb 100644
---- a/pkgs/tools/misc/synth/default.nix
-+++ b/pkgs/tools/misc/synth/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
+diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+index df451e863481..7883e8841b0a 100644
+--- a/pkgs/development/tools/rust/sqlx-cli/default.nix
++++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
+@@ -1,4 +1,17 @@
+-{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, SystemConfiguration, CoreFoundation, Security, libiconv, testers, sqlx-cli }:
++{ stdenv
++, lib
++, rustPlatform
++, fetchFromGitHub
 +, fetchpatch
- , stdenv
- , AppKit
- , Security
-@@ -19,6 +20,15 @@ rustPlatform.buildRustPackage rec {
++, pkg-config
++, openssl
++, SystemConfiguration
++, CoreFoundation
++, Security
++, libiconv
++, testers
++, sqlx-cli
++}:
  
-   cargoSha256 = "sha256-COy8szsYKEzjtRBH8063ug5BkMv3qpc3i2RNb+n4I04=";
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlx-cli";
+@@ -11,6 +24,15 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-pQlrKjhOJfjNEmLxqnFmmBY1naheZUsaq2tGdLKGxjg=";
+   };
  
 +  patches = [
-+    # https://github.com/shuttle-hq/synth/pull/391
++    # https://github.com/launchbadge/sqlx/pull/2228
 +    (fetchpatch {
-+      name = "fix-for-rust-1.65.patch";
-+      url = "https://github.com/shuttle-hq/synth/commit/c69b9b5c72441a51d09fc977de16b09a60eeecd3.patch";
-+      hash = "sha256-uRCf+rEYTRgYPyrAbcXNEwpB92tzN8oYgv+/TyJaoHo=";
++      name = "fix-rust-1.65-compile.patch";
++      url = "https://github.com/launchbadge/sqlx/commit/2fdf85b212332647dc4ac47e087df946151feedf.patch";
++      hash = "sha256-5BCuIwmECe9qQrdYll7T+UOGwuTBolWEhKNE7GcZqJw=";
 +    })
 +  ];
 +
-   buildInputs = lib.optionals stdenv.isDarwin [
-     AppKit
-     Security
+   cargoSha256 = "sha256-AbA8L7rkyZfKW0vvjyrcW5eU6jGD+zAqIcEUOJmeqJs=";
+ 
+   doCheck = false;
