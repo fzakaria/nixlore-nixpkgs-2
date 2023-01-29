@@ -1,25 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prosody: add cloud_notify_encrypted module
-Date: Sun, 29 Jan 2023 17:14:33 +0000
-Message-ID: <213320.rc1090015852@nixpkgs.nixlore.dev>
-In-Reply-To: <213320.rc1089950759@nixpkgs.nixlore.dev>
-References: <213320@nixpkgs.nixlore.dev> <213320.rc1089950759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] perlPackages.libapreq2: 2.16 -> 2.17
+Date: Sun, 29 Jan 2023 17:18:07 +0000
+Message-ID: <213364.c1407720743@nixpkgs.nixlore.dev>
+In-Reply-To: <213364@nixpkgs.nixlore.dev>
+References: <213364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213320#discussion_r1090015852
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213364#issuecomment-1407720743
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-> @@ -92,6 +92,24 @@ let
->        description = lib.mdDoc "Push notifications to inform users of new messages or other pertinent information even when they have no XMPP clients online";
->      };
->  
-> +    cloud_notify_encrypted = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = lib.mdDoc "Include encrypted text within cloud notifications for message preview with Siskin IM: https://xeps.tigase.net/docs/push-notifications/encrypt/";
-
-Thanks, applied x3!
+@ofborg build build perlPackages.libapreq2
