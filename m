@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiobookshelf: init at 2.2.15
-Date: Sun, 29 Jan 2023 13:52:21 +0000
-Message-ID: <213265.c1407669344@nixpkgs.nixlore.dev>
-In-Reply-To: <213265@nixpkgs.nixlore.dev>
-References: <213265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.197 -> 1.2.198
+Date: Sun, 29 Jan 2023 13:52:25 +0000
+Message-ID: <213163.c1407669368@nixpkgs.nixlore.dev>
+In-Reply-To: <213163@nixpkgs.nixlore.dev>
+References: <213163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213265#issuecomment-1407669344
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213163#issuecomment-1407669368
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/access-to-absolute-path-is-forbidden-in-restricted-mode/25058/1
+Handled in #213374
