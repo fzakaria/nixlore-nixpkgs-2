@@ -1,520 +1,78 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] buildFHSEnvBubblewrap: allow deeper introspection via passthru
-Date: Sun, 29 Jan 2023 14:08:02 +0000
-Message-ID: <213378.patch.192c3ecd4bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/steam: always apply extraLibraries and make them additive
+Date: Sun, 29 Jan 2023 14:08:03 +0000
+Message-ID: <213378.patch.473159871236@nixpkgs.nixlore.dev>
 In-Reply-To: <213378@nixpkgs.nixlore.dev>
 References: <213378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378/commits/192c3ecd4bcc317c3d8868d3c944a75de0dee32e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378/commits/473159871236e584af08386ed408aef30102395c
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../buildFHSEnv.nix                           | 223 ++++++++++++++++++
- .../build-fhs-userenv-bubblewrap/default.nix  |  11 +-
- .../build-fhs-userenv-bubblewrap/env.nix      | 219 -----------------
- 3 files changed, 229 insertions(+), 224 deletions(-)
- create mode 100644 pkgs/build-support/build-fhs-userenv-bubblewrap/buildFHSEnv.nix
- delete mode 100644 pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
+Before, setting {option}`programs.steam.package` would result in a steam without
+the {option}`hardware.opengl.package`, {option}`hardware.opengl.extraPackages`
+etc. You had to manually add them yourself.
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/buildFHSEnv.nix
-new file mode 100644
-index 000000000000..0d98c0a2bc64
---- /dev/null
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/buildFHSEnv.nix
-@@ -0,0 +1,223 @@
-+{ stdenv, lib, buildEnv, writeText, writeShellScriptBin, pkgs, pkgsi686Linux }:
-+
-+args@{ name, profile ? ""
-+, targetPkgs ? pkgs: [], multiPkgs ? pkgs: []
-+, extraBuildCommands ? "", extraBuildCommandsMulti ? ""
-+, extraOutputsToInstall ? []
-+}:
-+
-+# HOWTO:
-+# All packages (most likely programs) returned from targetPkgs will only be
-+# installed once--matching the host's architecture (64bit on x86_64 and 32bit on
-+# x86).
-+#
-+# Packages (most likely libraries) returned from multiPkgs are installed
-+# once on x86 systems and twice on x86_64 systems.
-+# On x86 they are merged with packages from targetPkgs.
-+# On x86_64 they are added to targetPkgs and in addition their 32bit
-+# versions are also installed. The final directory structure looks as
-+# follows:
-+# /lib32 will include 32bit libraries from multiPkgs
-+# /lib64 will include 64bit libraries from multiPkgs and targetPkgs
-+# /lib will link to /lib32
-+
-+let
-+  inherit (stdenv) is64bit;
-+
-+  # use of glibc_multi is only supported on x86_64-linux
-+  isMultiBuild  = multiPkgs != null && stdenv.isx86_64 && stdenv.isLinux;
-+  isTargetBuild = !isMultiBuild;
-+
-+  # list of packages (usually programs) which are only be installed for the
-+  # host's architecture
-+  targetPaths = targetPkgs pkgs ++ (if multiPkgs == null then [] else multiPkgs pkgs);
-+
-+  # list of packages which are installed for both x86 and x86_64 on x86_64
-+  # systems
-+  multiPaths = multiPkgs pkgsi686Linux;
-+
-+  # base packages of the chroot
-+  # these match the host's architecture, glibc_multi is used for multilib
-+  # builds. glibcLocales must be before glibc or glibc_multi as otherwiese
-+  # the wrong LOCALE_ARCHIVE will be used where only C.UTF-8 is available.
-+  basePkgs = with pkgs;
-+    [ glibcLocales
-+      (if isMultiBuild then glibc_multi else glibc)
-+      (toString gcc.cc.lib) bashInteractiveFHS coreutils less shadow su
-+      gawk diffutils findutils gnused gnugrep
-+      gnutar gzip bzip2 xz
-+    ];
-+  baseMultiPkgs = with pkgsi686Linux;
-+    [ (toString gcc.cc.lib)
-+    ];
-+
-+  ldconfig = writeShellScriptBin "ldconfig" ''
-+    # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we're using 32-bit ldconfig
-+    exec ${pkgsi686Linux.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
-+  '';
-+  etcProfile = writeText "profile" ''
-+    export PS1='${name}-chrootenv:\u@\h:\w\$ '
-+    export LOCALE_ARCHIVE='/usr/lib/locale/locale-archive'
-+    export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
-+    export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
-+    export TZDIR='/etc/zoneinfo'
-+
-+    # XDG_DATA_DIRS is used by pressure-vessel (steam proton) and vulkan loaders to find the corresponding icd
-+    export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
-+
-+    # Force compilers and other tools to look in default search paths
-+    unset NIX_ENFORCE_PURITY
-+    export NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
-+    export NIX_CFLAGS_COMPILE='-idirafter /usr/include'
-+    export NIX_CFLAGS_LINK='-L/usr/lib -L/usr/lib32'
-+    export NIX_LDFLAGS='-L/usr/lib -L/usr/lib32'
-+    export PKG_CONFIG_PATH=/usr/lib/pkgconfig
-+    export ACLOCAL_PATH=/usr/share/aclocal
-+
-+    ${profile}
-+  '';
-+
-+  # Compose /etc for the chroot environment
-+  etcPkg = stdenv.mkDerivation {
-+    name         = "${name}-chrootenv-etc";
-+    buildCommand = ''
-+      mkdir -p $out/etc
-+      cd $out/etc
-+
-+      # environment variables
-+      ln -s ${etcProfile} profile
-+
-+      # symlink /etc/mtab -> /proc/mounts (compat for old userspace progs)
-+      ln -s /proc/mounts mtab
-+    '';
-+  };
-+
-+  # Composes a /usr-like directory structure
-+  staticUsrProfileTarget = buildEnv {
-+    name = "${name}-usr-target";
-+    # ldconfig wrapper must come first so it overrides the original ldconfig
-+    paths = [ etcPkg ldconfig ] ++ basePkgs ++ targetPaths;
-+    extraOutputsToInstall = [ "out" "lib" "bin" ] ++ extraOutputsToInstall;
-+    ignoreCollisions = true;
-+    postBuild = ''
-+      if [[ -d  $out/share/gsettings-schemas/ ]]; then
-+          # Recreate the standard schemas directory if its a symlink to make it writable
-+          if [[ -L $out/share/glib-2.0 ]]; then
-+              target=$(readlink $out/share/glib-2.0)
-+              rm $out/share/glib-2.0
-+              mkdir $out/share/glib-2.0
-+              ln -fs $target/* $out/share/glib-2.0
-+          fi
-+
-+          if [[ -L $out/share/glib-2.0/schemas ]]; then
-+              target=$(readlink $out/share/glib-2.0/schemas)
-+              rm $out/share/glib-2.0/schemas
-+              mkdir $out/share/glib-2.0/schemas
-+              ln -fs $target/* $out/share/glib-2.0/schemas
-+          fi
-+
-+          mkdir -p $out/share/glib-2.0/schemas
-+
-+          for d in $out/share/gsettings-schemas/*; do
-+              # Force symlink, in case there are duplicates
-+              ln -fs $d/glib-2.0/schemas/*.xml $out/share/glib-2.0/schemas
-+              ln -fs $d/glib-2.0/schemas/*.gschema.override $out/share/glib-2.0/schemas
-+          done
-+
-+          # and compile them
-+          ${pkgs.glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
-+      fi
-+    '';
-+  };
-+
-+  staticUsrProfileMulti = buildEnv {
-+    name = "${name}-usr-multi";
-+    paths = baseMultiPkgs ++ multiPaths;
-+    extraOutputsToInstall = [ "out" "lib" ] ++ extraOutputsToInstall;
-+    ignoreCollisions = true;
-+  };
-+
-+  # setup library paths only for the targeted architecture
-+  setupLibDirsTarget = ''
-+    # link content of targetPaths
-+    cp -rsHf ${staticUsrProfileTarget}/lib lib
-+    ln -s lib lib${if is64bit then "64" else "32"}
-+  '';
-+
-+  # setup /lib, /lib32 and /lib64
-+  setupLibDirsMulti = ''
-+    mkdir -m0755 lib32
-+    mkdir -m0755 lib64
-+    ln -s lib64 lib
-+
-+    # copy glibc stuff
-+    cp -rsHf ${staticUsrProfileTarget}/lib/32/* lib32/ && chmod u+w -R lib32/
-+
-+    # copy content of multiPaths (32bit libs)
-+    [ -d ${staticUsrProfileMulti}/lib ] && cp -rsHf ${staticUsrProfileMulti}/lib/* lib32/ && chmod u+w -R lib32/
-+
-+    # copy content of targetPaths (64bit libs)
-+    cp -rsHf ${staticUsrProfileTarget}/lib/* lib64/ && chmod u+w -R lib64/
-+
-+    # symlink 32-bit ld-linux.so
-+    ln -Ls ${staticUsrProfileTarget}/lib/32/ld-linux.so.2 lib/
-+  '';
-+
-+  setupLibDirs = if isTargetBuild then setupLibDirsTarget
-+                                  else setupLibDirsMulti;
-+
-+  # the target profile is the actual profile that will be used for the chroot
-+  setupTargetProfile = ''
-+    mkdir -m0755 usr
-+    cd usr
-+    ${setupLibDirs}
-+    ${lib.optionalString isMultiBuild ''
-+    if [ -d "${staticUsrProfileMulti}/share" ]; then
-+      cp -rLf ${staticUsrProfileMulti}/share share
-+    fi
-+    ''}
-+    if [ -d "${staticUsrProfileTarget}/share" ]; then
-+      if [ -d share ]; then
-+        chmod -R 755 share
-+        cp -rLTf ${staticUsrProfileTarget}/share share
-+      else
-+        cp -rsHf ${staticUsrProfileTarget}/share share
-+      fi
-+    fi
-+    for i in bin sbin include; do
-+      if [ -d "${staticUsrProfileTarget}/$i" ]; then
-+        cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
-+      fi
-+    done
-+    cd ..
-+
-+    for i in var etc opt; do
-+      if [ -d "${staticUsrProfileTarget}/$i" ]; then
-+        cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
-+      fi
-+    done
-+    for i in usr/{bin,sbin,lib,lib32,lib64}; do
-+      if [ -d "$i" ]; then
-+        ln -s "$i"
-+      fi
-+    done
-+  '';
-+
-+in stdenv.mkDerivation {
-+  name         = "${name}-fhs";
-+  buildCommand = ''
-+    mkdir -p $out
-+    cd $out
-+    ${setupTargetProfile}
-+    cd $out
-+    ${extraBuildCommands}
-+    cd $out
-+    ${lib.optionalString isMultiBuild extraBuildCommandsMulti}
-+  '';
-+  preferLocalBuild = true;
-+  allowSubstitutes = false;
-+
-+  passthru = {
-+    inherit args multiPaths targetPaths;
-+  };
-+}
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-index 76e68573faa8..290ad35c0640 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-@@ -19,9 +19,9 @@ args @ {
+Additionally, overlaying `steam = prev.steam.override { extraLibraries = [ ... ]; }`
+resulted in those extra libraries not actually being put into the fhsenv because
+they'd be fully overridden by the option's default.
+
+Now, the user can supply a custom steam to {option}`programs.steam.package` with
+its own list of extraLibraries which will not be overridden and overlays work as
+expected too.
+---
+ nixos/modules/programs/steam.nix | 34 ++++++++++++++++++++------------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index 98269f6250db..6935ac93bf74 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -9,23 +9,31 @@ in {
+     enable = mkEnableOption (lib.mdDoc "steam");
  
- with builtins;
- let
--  buildFHSEnv = callPackage ./env.nix { };
-+  buildFHSEnv = callPackage ./buildFHSEnv.nix { };
+     package = mkOption {
+-      type        = types.package;
+-      default     = pkgs.steam.override {
+-        extraLibraries = pkgs: with config.hardware.opengl;
+-          if pkgs.stdenv.hostPlatform.is64bit
+-          then [ package ] ++ extraPackages
+-          else [ package32 ] ++ extraPackages32;
+-      };
+-      defaultText = literalExpression ''
+-        pkgs.steam.override {
+-          extraLibraries = pkgs: with config.hardware.opengl;
++      type = types.package;
++      default = pkgs.steam;
++      defaultText = literalExpression "pkgs.steam";
++      example = literalExpression ''
++        pkgs.steam-small.override {
++          extraLibraries = with pkgs; [
++            atk
++          ];
++        }
++      '';
++      apply = steam: steam.override (prev: {
++        extraLibraries = pkgs: let
++          prevLibs = if prev ? extraLibraries then prev.extraLibraries pkgs else [ ];
++          additionalLibs = with config.hardware.opengl;
+             if pkgs.stdenv.hostPlatform.is64bit
+             then [ package ] ++ extraPackages
+             else [ package32 ] ++ extraPackages32;
+-        }
+-      '';
++        in prevLibs ++ additionalLibs;
++      });
+       description = lib.mdDoc ''
+-        steam package to use.
++        The Steam package to use. Additional libraries are added from the system
++        configuration to ensure graphics work properly.
++
++        Use this option to customise the Steam package rather than adding your
++        custom Steam to {option}`environment.systemPackages` yourself.
+       '';
+     };
  
--  env = buildFHSEnv (removeAttrs args [
-+  fhsenv = buildFHSEnv (removeAttrs args [
-     "runScript" "extraInstallCommands" "meta" "passthru" "extraBwrapArgs" "dieWithParent"
-     "unshareUser" "unshareCgroup" "unshareUts" "unshareNet" "unsharePid" "unshareIpc"
-   ]);
-@@ -102,7 +102,7 @@ let
-     ro_mounts=()
-     symlinks=()
-     etc_ignored=()
--    for i in ${env}/*; do
-+    for i in ${fhsenv}/*; do
-       path="/''${i##*/}"
-       if [[ $path == '/etc' ]]; then
-         :
-@@ -115,8 +115,8 @@ let
-       fi
-     done
- 
--    if [[ -d ${env}/etc ]]; then
--      for i in ${env}/etc/*; do
-+    if [[ -d ${fhsenv}/etc ]]; then
-+      for i in ${fhsenv}/etc/*; do
-         path="/''${i##*/}"
-         # NOTE: we're binding /etc/fonts and /etc/ssl/certs from the host so we
-         # don't want to override it with a path from the FHS environment.
-@@ -215,6 +215,7 @@ in runCommandLocal name {
-       echo >&2 ""
-       exit 1
-     '';
-+    inherit args fhsenv;
-   };
- } ''
-   mkdir -p $out/bin
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-deleted file mode 100644
-index c4d967a11c69..000000000000
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/env.nix
-+++ /dev/null
-@@ -1,219 +0,0 @@
--{ stdenv, lib, buildEnv, writeText, writeShellScriptBin, pkgs, pkgsi686Linux }:
--
--{ name, profile ? ""
--, targetPkgs ? pkgs: [], multiPkgs ? pkgs: []
--, extraBuildCommands ? "", extraBuildCommandsMulti ? ""
--, extraOutputsToInstall ? []
--}:
--
--# HOWTO:
--# All packages (most likely programs) returned from targetPkgs will only be
--# installed once--matching the host's architecture (64bit on x86_64 and 32bit on
--# x86).
--#
--# Packages (most likely libraries) returned from multiPkgs are installed
--# once on x86 systems and twice on x86_64 systems.
--# On x86 they are merged with packages from targetPkgs.
--# On x86_64 they are added to targetPkgs and in addition their 32bit
--# versions are also installed. The final directory structure looks as
--# follows:
--# /lib32 will include 32bit libraries from multiPkgs
--# /lib64 will include 64bit libraries from multiPkgs and targetPkgs
--# /lib will link to /lib32
--
--let
--  inherit (stdenv) is64bit;
--
--  # use of glibc_multi is only supported on x86_64-linux
--  isMultiBuild  = multiPkgs != null && stdenv.isx86_64 && stdenv.isLinux;
--  isTargetBuild = !isMultiBuild;
--
--  # list of packages (usually programs) which are only be installed for the
--  # host's architecture
--  targetPaths = targetPkgs pkgs ++ (if multiPkgs == null then [] else multiPkgs pkgs);
--
--  # list of packages which are installed for both x86 and x86_64 on x86_64
--  # systems
--  multiPaths = multiPkgs pkgsi686Linux;
--
--  # base packages of the chroot
--  # these match the host's architecture, glibc_multi is used for multilib
--  # builds. glibcLocales must be before glibc or glibc_multi as otherwiese
--  # the wrong LOCALE_ARCHIVE will be used where only C.UTF-8 is available.
--  basePkgs = with pkgs;
--    [ glibcLocales
--      (if isMultiBuild then glibc_multi else glibc)
--      (toString gcc.cc.lib) bashInteractiveFHS coreutils less shadow su
--      gawk diffutils findutils gnused gnugrep
--      gnutar gzip bzip2 xz
--    ];
--  baseMultiPkgs = with pkgsi686Linux;
--    [ (toString gcc.cc.lib)
--    ];
--
--  ldconfig = writeShellScriptBin "ldconfig" ''
--    # due to a glibc bug, 64-bit ldconfig complains about patchelf'd 32-bit libraries, so we're using 32-bit ldconfig
--    exec ${pkgsi686Linux.glibc.bin}/bin/ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache "$@"
--  '';
--  etcProfile = writeText "profile" ''
--    export PS1='${name}-chrootenv:\u@\h:\w\$ '
--    export LOCALE_ARCHIVE='/usr/lib/locale/locale-archive'
--    export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib:/usr/lib:/usr/lib32''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
--    export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
--    export TZDIR='/etc/zoneinfo'
--
--    # XDG_DATA_DIRS is used by pressure-vessel (steam proton) and vulkan loaders to find the corresponding icd
--    export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}/run/opengl-driver/share:/run/opengl-driver-32/share
--
--    # Force compilers and other tools to look in default search paths
--    unset NIX_ENFORCE_PURITY
--    export NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
--    export NIX_CFLAGS_COMPILE='-idirafter /usr/include'
--    export NIX_CFLAGS_LINK='-L/usr/lib -L/usr/lib32'
--    export NIX_LDFLAGS='-L/usr/lib -L/usr/lib32'
--    export PKG_CONFIG_PATH=/usr/lib/pkgconfig
--    export ACLOCAL_PATH=/usr/share/aclocal
--
--    ${profile}
--  '';
--
--  # Compose /etc for the chroot environment
--  etcPkg = stdenv.mkDerivation {
--    name         = "${name}-chrootenv-etc";
--    buildCommand = ''
--      mkdir -p $out/etc
--      cd $out/etc
--
--      # environment variables
--      ln -s ${etcProfile} profile
--
--      # symlink /etc/mtab -> /proc/mounts (compat for old userspace progs)
--      ln -s /proc/mounts mtab
--    '';
--  };
--
--  # Composes a /usr-like directory structure
--  staticUsrProfileTarget = buildEnv {
--    name = "${name}-usr-target";
--    # ldconfig wrapper must come first so it overrides the original ldconfig
--    paths = [ etcPkg ldconfig ] ++ basePkgs ++ targetPaths;
--    extraOutputsToInstall = [ "out" "lib" "bin" ] ++ extraOutputsToInstall;
--    ignoreCollisions = true;
--    postBuild = ''
--      if [[ -d  $out/share/gsettings-schemas/ ]]; then
--          # Recreate the standard schemas directory if its a symlink to make it writable
--          if [[ -L $out/share/glib-2.0 ]]; then
--              target=$(readlink $out/share/glib-2.0)
--              rm $out/share/glib-2.0
--              mkdir $out/share/glib-2.0
--              ln -fs $target/* $out/share/glib-2.0
--          fi
--
--          if [[ -L $out/share/glib-2.0/schemas ]]; then
--              target=$(readlink $out/share/glib-2.0/schemas)
--              rm $out/share/glib-2.0/schemas
--              mkdir $out/share/glib-2.0/schemas
--              ln -fs $target/* $out/share/glib-2.0/schemas
--          fi
--
--          mkdir -p $out/share/glib-2.0/schemas
--
--          for d in $out/share/gsettings-schemas/*; do
--              # Force symlink, in case there are duplicates
--              ln -fs $d/glib-2.0/schemas/*.xml $out/share/glib-2.0/schemas
--              ln -fs $d/glib-2.0/schemas/*.gschema.override $out/share/glib-2.0/schemas
--          done
--
--          # and compile them
--          ${pkgs.glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
--      fi
--    '';
--  };
--
--  staticUsrProfileMulti = buildEnv {
--    name = "${name}-usr-multi";
--    paths = baseMultiPkgs ++ multiPaths;
--    extraOutputsToInstall = [ "out" "lib" ] ++ extraOutputsToInstall;
--    ignoreCollisions = true;
--  };
--
--  # setup library paths only for the targeted architecture
--  setupLibDirsTarget = ''
--    # link content of targetPaths
--    cp -rsHf ${staticUsrProfileTarget}/lib lib
--    ln -s lib lib${if is64bit then "64" else "32"}
--  '';
--
--  # setup /lib, /lib32 and /lib64
--  setupLibDirsMulti = ''
--    mkdir -m0755 lib32
--    mkdir -m0755 lib64
--    ln -s lib64 lib
--
--    # copy glibc stuff
--    cp -rsHf ${staticUsrProfileTarget}/lib/32/* lib32/ && chmod u+w -R lib32/
--
--    # copy content of multiPaths (32bit libs)
--    [ -d ${staticUsrProfileMulti}/lib ] && cp -rsHf ${staticUsrProfileMulti}/lib/* lib32/ && chmod u+w -R lib32/
--
--    # copy content of targetPaths (64bit libs)
--    cp -rsHf ${staticUsrProfileTarget}/lib/* lib64/ && chmod u+w -R lib64/
--
--    # symlink 32-bit ld-linux.so
--    ln -Ls ${staticUsrProfileTarget}/lib/32/ld-linux.so.2 lib/
--  '';
--
--  setupLibDirs = if isTargetBuild then setupLibDirsTarget
--                                  else setupLibDirsMulti;
--
--  # the target profile is the actual profile that will be used for the chroot
--  setupTargetProfile = ''
--    mkdir -m0755 usr
--    cd usr
--    ${setupLibDirs}
--    ${lib.optionalString isMultiBuild ''
--    if [ -d "${staticUsrProfileMulti}/share" ]; then
--      cp -rLf ${staticUsrProfileMulti}/share share
--    fi
--    ''}
--    if [ -d "${staticUsrProfileTarget}/share" ]; then
--      if [ -d share ]; then
--        chmod -R 755 share
--        cp -rLTf ${staticUsrProfileTarget}/share share
--      else
--        cp -rsHf ${staticUsrProfileTarget}/share share
--      fi
--    fi
--    for i in bin sbin include; do
--      if [ -d "${staticUsrProfileTarget}/$i" ]; then
--        cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
--      fi
--    done
--    cd ..
--
--    for i in var etc opt; do
--      if [ -d "${staticUsrProfileTarget}/$i" ]; then
--        cp -rsHf "${staticUsrProfileTarget}/$i" "$i"
--      fi
--    done
--    for i in usr/{bin,sbin,lib,lib32,lib64}; do
--      if [ -d "$i" ]; then
--        ln -s "$i"
--      fi
--    done
--  '';
--
--in stdenv.mkDerivation {
--  name         = "${name}-fhs";
--  buildCommand = ''
--    mkdir -p $out
--    cd $out
--    ${setupTargetProfile}
--    cd $out
--    ${extraBuildCommands}
--    cd $out
--    ${lib.optionalString isMultiBuild extraBuildCommandsMulti}
--  '';
--  preferLocalBuild = true;
--  allowSubstitutes = false;
--}
