@@ -1,51 +1,31 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.graphite-web: add patches for CVE-2022-4730, CVE-2022-4729 & CVE-2022-4728
-Date: Sun, 29 Jan 2023 12:29:07 +0000
-Message-ID: <213357.patch.79777713f991@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.graphite-web: unmark as broken on aarch64 and darwin
+Date: Sun, 29 Jan 2023 12:29:08 +0000
+Message-ID: <213357.patch.06080a8ca8f9@nixpkgs.nixlore.dev>
 In-Reply-To: <213357@nixpkgs.nixlore.dev>
 References: <213357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213357/commits/79777713f991b361f2a648666585981cd142efc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213357/commits/06080a8ca8f9e0ec055a1980cd1854ec80fc554d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 670f603a2d6601a76af1ab6317bf73449171a7ed)
+(cherry picked from commit 890bf782f3c059bf9305f12b00507d56fb3e134b)
 ---
- .../python-modules/graphite-web/default.nix        | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/python-modules/graphite-web/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
-index f5a59c6a4cd9..babecf674f26 100644
+index babecf674f26..e602287fc9de 100644
 --- a/pkgs/development/python-modules/graphite-web/default.nix
 +++ b/pkgs/development/python-modules/graphite-web/default.nix
-@@ -5,6 +5,7 @@
- , django
- , django_tagging
- , fetchFromGitHub
-+, fetchpatch
- , gunicorn
- , pyparsing
- , python-memcached
-@@ -31,6 +32,19 @@ buildPythonPackage rec {
-     hash = "sha256-2HgCBKwLfxJLKMopoIdsEW5k/j3kNAiifWDnJ98a7Qo=";
-   };
+@@ -80,7 +80,6 @@ buildPythonPackage rec {
+   ];
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2022-4730.CVE-2022-4729.CVE-2022-4728.part-1.patch";
-+      url = "https://github.com/graphite-project/graphite-web/commit/9c626006eea36a9fd785e8f811359aebc9774970.patch";
-+      sha256 = "sha256-JMmdhLqsaRhUG2FsH+yPNl+cR7O2YLfKFliL2GU0aAk=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2022-4730.CVE-2022-4729.CVE-2022-4728.part-2.patch";
-+      url = "https://github.com/graphite-project/graphite-web/commit/2f178f490e10efc03cd1d27c72f64ecab224eb23.patch";
-+      sha256 = "sha256-NL7K5uekf3NlLa58aFFRPJT9ktjqBeNlWC4Htd0fRQ0=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     cairocffi
-     django
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+     description = "Enterprise scalable realtime graphing";
+     homepage = "http://graphiteapp.org/";
+     license = licenses.asl20;
