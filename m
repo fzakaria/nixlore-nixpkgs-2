@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.safe-pysha3: init at 1.0.3
-Date: Sun, 29 Jan 2023 21:46:34 +0000
-Message-ID: <213427.rc1090057078@nixpkgs.nixlore.dev>
-In-Reply-To: <213427.rc1090054211@nixpkgs.nixlore.dev>
-References: <213427@nixpkgs.nixlore.dev> <213427.rc1090054211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 252.4 -> 252.5
+Date: Sun, 29 Jan 2023 21:54:46 +0000
+Message-ID: <213442.r1274304897@nixpkgs.nixlore.dev>
+In-Reply-To: <213442@nixpkgs.nixlore.dev>
+References: <213442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213427#discussion_r1090057078
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213442#pullrequestreview-1274304897
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/safe-pysha3/default.nix b/pkgs/development/python-modules/safe-pysha3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-Kd+lb9t5ney50BvdfbwPKAb0Ro0sKW+DtuN9hlMZF8I=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptoolsCheckHook
-> +  ];
+Approved.
 
-Running `tests.py` explicitly now in checkPhase.
+LGTM, but didn't have a chance to test yet.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
