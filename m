@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Improve error from `stdenv` when `srcs` is used with colliding directories
-Date: Sun, 29 Jan 2023 12:04:53 +0000
-Message-ID: <211910.c1407644520@nixpkgs.nixlore.dev>
-In-Reply-To: <211910@nixpkgs.nixlore.dev>
-References: <211910@nixpkgs.nixlore.dev>
+Subject: Re: rich-cli: --pager does not work
+Date: Sun, 29 Jan 2023 12:47:44 +0000
+Message-ID: <211987.c1407654563@nixpkgs.nixlore.dev>
+In-Reply-To: <211987@nixpkgs.nixlore.dev>
+References: <211987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211910#issuecomment-1407644520
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211987#issuecomment-1407654563
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulled. Thank you!
+Ah, interesting. Maybe we should remove `rich-cli`?
