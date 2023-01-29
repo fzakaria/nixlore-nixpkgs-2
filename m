@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] netdata: 1.36.1 -> 1.37.1
-Date: Sun, 29 Jan 2023 08:34:41 +0000
-Message-ID: <207270.c1407598948@nixpkgs.nixlore.dev>
-In-Reply-To: <207270@nixpkgs.nixlore.dev>
-References: <207270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typer: improve build reliability
+Date: Sun, 29 Jan 2023 13:07:28 +0000
+Message-ID: <207067.rc1089954771@nixpkgs.nixlore.dev>
+In-Reply-To: <207067.rc1083315769@nixpkgs.nixlore.dev>
+References: <207067@nixpkgs.nixlore.dev> <207067.rc1083315769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207270#issuecomment-1407598948
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207067#discussion_r1089954771
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's clear from the comments that an _automated_ backport won't work, so I'm closing it. I'm not opposed to a manual backport that adds a package instead of bumping the version.
+> diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+> @@ -53,12 +53,12 @@ buildPythonPackage rec {
+>    preCheck = ''
+>      export HOME=$(mktemp -d);
+>    '';
+> -  disabledTests = lib.optionals stdenv.isDarwin [
+> +
+> +  disabledTests = [
+> +    "test_install_completion"
+
+Added a comment.
