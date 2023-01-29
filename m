@@ -1,17 +1,21 @@
-From: "0x1a8510f2" <0x1a8510f2@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sun, 29 Jan 2023 05:55:49 +0000
-Message-ID: <209192.c1407570449@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jan 2023 11:32:51 +0000
+Message-ID: <209192.c1407638004@nixpkgs.nixlore.dev>
 In-Reply-To: <209192@nixpkgs.nixlore.dev>
 References: <209192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#issuecomment-1407570449
-X-GitHub-Login: 0x1a8510f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#issuecomment-1407638004
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested your latest version and it seems to be working well. Thanks for working on this!
+> I've tested your latest version and it seems to be working well. Thanks for working on this!
+> 
+> By the way, what would the proper way be to get support for managing virtual machines? Would that require a separate package to be made?
 
-By the way, what would the proper way be to get support for managing virtual machines? Would that require a separate package to be made?
+This is implemented by a third party plug-in [1]. I added the line that allows cockpit to find external plug-ins so implementing this is a matter of packaging that plug-in too and add it to `environment.systemPackages`.
+
+[1] https://github.com/cockpit-project/cockpit-machines
