@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: add debug info
-Date: Sun, 29 Jan 2023 10:47:02 +0000
-Message-ID: <212256.merged.1674989222@nixpkgs.nixlore.dev>
-In-Reply-To: <212256@nixpkgs.nixlore.dev>
-References: <212256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: add musl test
+Date: Sun, 29 Jan 2023 11:35:37 +0000
+Message-ID: <212173.r1274161798@nixpkgs.nixlore.dev>
+In-Reply-To: <212173@nixpkgs.nixlore.dev>
+References: <212173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212256
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212173#pullrequestreview-1274161798
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c9a88f969dfca9a6d0fa5581be55a6c29ef677c5.
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
