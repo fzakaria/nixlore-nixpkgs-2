@@ -1,39 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pycryptodome: 3.16.0 -> 3.17.0
-Date: Sun, 29 Jan 2023 19:58:23 +0000
-Message-ID: <213434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pycryptodome: 3.16.0 -> 3.17.0
+Date: Sun, 29 Jan 2023 19:58:24 +0000
+Message-ID: <213434.patch.c9ecfe7edac6@nixpkgs.nixlore.dev>
+In-Reply-To: <213434@nixpkgs.nixlore.dev>
+References: <213434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213434/commits/c9ecfe7edac67bf1989d3b86c0a3bf65628fe6ac
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213434
-base-commit: ff5d09638cee48d503ce4d8829a9c7d1fbcafea3
+ .../python-modules/pycryptodome/default.nix          | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
+index f2b546cac802..f07c8062c108 100644
+--- a/pkgs/development/python-modules/pycryptodome/default.nix
++++ b/pkgs/development/python-modules/pycryptodome/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , callPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , gmp
+ }:
+ 
+@@ -11,23 +10,16 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pycryptodome";
+-  version = "3.16.0";
++  version = "3.17.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "Legrandin";
+     repo = "pycryptodome";
+     rev = "v${version}";
+-    hash = "sha256-8EAgeAU3HQiPrMKOtoVQQLbgq47cbveU2eQYp15XS/U=";
++    hash = "sha256-xsfd+dbaNOPuD0ulvpLPBPtcFgmJqX1VuunwNMcqh+Q=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/Legrandin/pycryptodome/commit/1c043abb089ddbc2fc43d1c169672688ccc64c64.patch";
+-      sha256 = "sha256-QklwOlFpQNAH0CpR06fWSZqx8C97RV8BRsKbp2j8js8=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace lib/Crypto/Math/_IntegerGMP.py \
+       --replace 'load_lib("gmp"' 'load_lib("${gmp}/lib/libgmp.so.10"'
