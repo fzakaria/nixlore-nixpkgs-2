@@ -1,15 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] dvc: 2.17.0 -> 2.43.1
-Date: Sun, 29 Jan 2023 10:20:38 +0000
-Message-ID: <213038.c1407622492@nixpkgs.nixlore.dev>
-In-Reply-To: <213038@nixpkgs.nixlore.dev>
-References: <213038@nixpkgs.nixlore.dev>
+Subject: Re: Outdated package: jetbrains.idea-ultimate
+Date: Sun, 29 Jan 2023 13:29:42 +0000
+Message-ID: <212996.closed.1674998982@nixpkgs.nixlore.dev>
+In-Reply-To: <212996@nixpkgs.nixlore.dev>
+References: <212996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038#issuecomment-1407622492
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212996
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @ryanswrt, I will test your PR on my fork
+Closed.
