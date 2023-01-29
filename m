@@ -1,74 +1,43 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages_8_16.coq-lsp: init at 0.1.6.1+8.16
-Date: Sun, 29 Jan 2023 16:31:09 +0000
-Message-ID: <213397.patch.ca97b34a972a@nixpkgs.nixlore.dev>
-In-Reply-To: <213397@nixpkgs.nixlore.dev>
-References: <213397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.systems.inspect.patterns.isEfi: remove "aarch64"
+Date: Sun, 29 Jan 2023 16:31:22 +0000
+Message-ID: <213398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397/commits/ca97b34a972ae8a5c1a255202f3db478d5b6858c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213398
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/coq-lsp/default.nix           | 36 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/coq-modules/coq-lsp/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
-new file mode 100644
-index 000000000000..e75171a94384
---- /dev/null
-+++ b/pkgs/development/coq-modules/coq-lsp/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, mkCoqDerivation, coq, serapi, makeWrapper, version ? null }:
-+
-+mkCoqDerivation rec {
-+  pname = "coq-lsp";
-+  owner = "ejgallego";
-+  namePrefix = [ ];
-+
-+  useDune = true;
-+
-+  release."0.1.6.1+8.16".sha256 = "sha256-aX8/pN4fVYaF7ZEPYfvYpEZLiQM++ZG1fAhiLftQ9Aw=";
-+
-+  inherit version;
-+  defaultVersion = with lib.versions; lib.switch coq.coq-version [
-+    { case = isEq "8.16"; out = "0.1.6.1+8.16"; }
-+  ] null;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    dune install ${pname} --prefix=$out
-+    wrapProgram $out/bin/coq-lsp --prefix OCAMLPATH : $OCAMLPATH
-+    runHook postInstall
-+  '';
-+
-+  propagatedBuildInputs = [ serapi ]
-+    ++ (with coq.ocamlPackages; [ camlp-streams dune-build-info menhir uri yojson ]);
-+
-+  meta = with lib; {
-+    description = "Language Server Protocol and VS Code Extension for Coq";
-+    homepage = "https://github.com/ejgallego/coq-lsp";
-+    changelog = "https://github.com/ejgallego/coq-lsp/blob/${defaultVersion}/CHANGES.md";
-+    maintainers = with maintainers; [ marsam ];
-+    license = licenses.lgpl21Only;
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 261bfb09f410..64121de7ca40 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -34,6 +34,7 @@ let
-       coq-elpi = callPackage ../development/coq-modules/coq-elpi {};
-       coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
-       coq-haskell = callPackage ../development/coq-modules/coq-haskell { };
-+      coq-lsp = callPackage ../development/coq-modules/coq-lsp {};
-       coq-record-update = callPackage ../development/coq-modules/coq-record-update { };
-       coqeal = callPackage ../development/coq-modules/coqeal {};
-       coqhammer = callPackage ../development/coq-modules/coqhammer {};
+There is no "aarch64" CPU family — it counts as "arm", as can be seen from the definition of isAarch64 above.
+
+Checked that stdenv.hostPlatform.isEfi is still true on aarch64-linux.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213398
+base-commit: c79da65a02caefa3650ad050f8c225af907f2ab3
