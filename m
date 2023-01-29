@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: add gou4shi1
-Date: Sun, 29 Jan 2023 13:12:57 +0000
-Message-ID: <213361.rc1089956226@nixpkgs.nixlore.dev>
-In-Reply-To: <213361.patch.b9118738bcbe@nixpkgs.nixlore.dev>
-References: <213361@nixpkgs.nixlore.dev> <213361.patch.b9118738bcbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.libapreq2: 2.16 -> 2.17
+Date: Sun, 29 Jan 2023 13:14:22 +0000
+Message-ID: <213196.merged.1674998062@nixpkgs.nixlore.dev>
+In-Reply-To: <213196@nixpkgs.nixlore.dev>
+References: <213196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213361#discussion_r1089956226
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213196
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16424,4 +16424,10 @@
->      github = "srounce";
->      githubId = 60792;
->    };
-> +  gou4shi1 = {
-
-Please add the entry in alphabetical (as stated in the file header) order to the list. The entries at the end of the file usually sneaked in when time is an issue.
+Merged into master as 8002b414e6ac32599c4629180feab059a15d524b.
