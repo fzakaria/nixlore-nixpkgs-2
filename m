@@ -1,31 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tts: init
-Date: Sun, 29 Jan 2023 09:40:18 +0000
-Message-ID: <213232.rc1089915217@nixpkgs.nixlore.dev>
-In-Reply-To: <213232.patch.198713cf8229@nixpkgs.nixlore.dev>
-References: <213232@nixpkgs.nixlore.dev> <213232.patch.198713cf8229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.govee-ble: 0.21.1 -> 0.22.0
+Date: Sun, 29 Jan 2023 09:42:12 +0000
+Message-ID: <213331.c1407613763@nixpkgs.nixlore.dev>
+In-Reply-To: <213331@nixpkgs.nixlore.dev>
+References: <213331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213232#discussion_r1089915217
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213331#issuecomment-1407613763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/tts.nix b/nixos/modules/services/audio/tts.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +        wantedBy = [
-> +          "multi-user.target"
-> +        ];
-> +        path = with pkgs; [
-> +          espeak-ng
-> +        ];
-> +        environment.HOME = "/var/lib/tts";
-> +        serviceConfig = {
+Result of `nixpkgs-review pr 213331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think for cuda support you might also need to support device pahts similar to what you have to support when using docker:
+  4 packages built:
 
-```
- $ sudo docker run -ti --device /dev/nvidia0:/dev/nvidia0 --device /dev/nvidiactl:/dev/nvidiactl --device /dev/nvidia-uvm:/dev/nvidia-uvm tleyden5iwx/ubuntu-cuda /bin/bash
-```
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.tilt_ble
+- python310Packages.govee-ble
+- python311Packages.govee-ble
