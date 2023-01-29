@@ -1,41 +1,110 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fira-code: revert #213056
-Date: Sun, 29 Jan 2023 02:43:16 +0000
-Message-ID: <213283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fira-code: revert #213056
+Date: Sun, 29 Jan 2023 02:43:17 +0000
+Message-ID: <213283.patch.128f22f9d8c1@nixpkgs.nixlore.dev>
+In-Reply-To: <213283@nixpkgs.nixlore.dev>
+References: <213283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213283/commits/128f22f9d8c1c1482839bd107f40006c53787e9c
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Revert #213056 on fira-code. Caused some runtime breakage.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213283
-base-commit: a0feb36dc510bfa8f8809980a8230617fb9eb618
+ pkgs/data/fonts/fira-code/default.nix | 32 ++++++++++++---------------
+ pkgs/data/fonts/fira-code/symbols.nix | 28 ++++++++++-------------
+ 2 files changed, 26 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
+index 1ba15dadb112..f1eb2184266f 100644
+--- a/pkgs/data/fonts/fira-code/default.nix
++++ b/pkgs/data/fonts/fira-code/default.nix
+@@ -1,24 +1,14 @@
+-{ lib, stdenvNoCC, fetchzip }:
++# when changing this expression convert it from 'fetchzip' to 'stdenvNoCC.mkDerivation'
++{ lib, fetchzip }:
+ 
+-stdenvNoCC.mkDerivation rec {
+-  pname = "fira-code";
++let
+   version = "6.2";
++in (fetchzip {
++  name = "fira-code-${version}";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/tonsky/FiraCode/releases/download/${version}/Fira_Code_v${version}.zip";
+-    stripRoot = false;
+-    hash = "sha256-UHOwZL9WpCHk6vZaqI/XfkZogKgycs5lWg1p0XdQt0A=";
+-  };
++  url = "https://github.com/tonsky/FiraCode/releases/download/${version}/Fira_Code_v${version}.zip";
+ 
+-  # only extract the variable font because everything else is a duplicate
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts
+-    cp variable_ttf/*-VF.ttf $out/share/fonts/truetype
+-
+-    runHook postInstall
+-  '';
++  sha256 = "0l02ivxz3jbk0rhgaq83cqarqxr07xgp7n27l0fh8fbgxwi52djl";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/tonsky/FiraCode";
+@@ -32,4 +22,10 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ maintainers.rycee ];
+     platforms = platforms.all;
+   };
+-}
++}).overrideAttrs (_: {
++  # only extract the variable font because everything else is a duplicate
++  postFetch = ''
++    mkdir -p $out/share/fonts
++    unzip -j $downloadedFile '*-VF.ttf' -d $out/share/fonts/truetype
++  '';
++})
+diff --git a/pkgs/data/fonts/fira-code/symbols.nix b/pkgs/data/fonts/fira-code/symbols.nix
+index 35d51bb340c9..3d8c5bf3428f 100644
+--- a/pkgs/data/fonts/fira-code/symbols.nix
++++ b/pkgs/data/fonts/fira-code/symbols.nix
+@@ -1,21 +1,12 @@
+-{ lib, stdenvNoCC, fetchzip }:
++# when changing this expression convert it from 'fetchzip' to 'stdenvNoCC.mkDerivation'
++{ lib, fetchzip }:
+ 
+-stdenvNoCC.mkDerivation {
+-  pname = "fira-code-symbols";
+-  version = "20160811";
++(fetchzip {
++  name = "fira-code-symbols-20160811";
+ 
+-  src = fetchzip {
+-    url = "https://github.com/tonsky/FiraCode/files/412440/FiraCode-Regular-Symbol.zip";
+-    hash = "sha256-7y51blEn0Osf8azytK08zJgtfVX/CIWQkiOoRzYKIa4=";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
++  url = "https://github.com/tonsky/FiraCode/files/412440/FiraCode-Regular-Symbol.zip";
+ 
+-    install -Dm644 *.otf -t $out/share/fonts/opentype
+-
+-    runHook postInstall
+-  '';
++  sha256 = "19krsp22rin74ix0i19v4bh1c965g18xkmz1n55h6n6qimisnbkm";
+ 
+   meta = with lib; {
+     description = "FiraCode unicode ligature glyphs in private use area";
+@@ -28,4 +19,9 @@ stdenvNoCC.mkDerivation {
+     maintainers = [ maintainers.Profpatsch ];
+     homepage = "https://github.com/tonsky/FiraCode/issues/211#issuecomment-239058632";
+   };
+-}
++}).overrideAttrs (_: {
++  postFetch = ''
++    mkdir -p $out/share/fonts
++    unzip -j $downloadedFile -d $out/share/fonts/opentype
++  '';
++})
