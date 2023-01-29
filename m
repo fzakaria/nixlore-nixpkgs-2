@@ -1,43 +1,71 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxgw-neoxihei: init at 1.005
-Date: Sun, 29 Jan 2023 08:55:35 +0000
-Message-ID: <213327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxgw-neoxihei: init at 1.005
+Date: Sun, 29 Jan 2023 08:55:36 +0000
+Message-ID: <213327.patch.388b6fa516c7@nixpkgs.nixlore.dev>
+In-Reply-To: <213327@nixpkgs.nixlore.dev>
+References: <213327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213327/commits/388b6fa516c7549aa731864323cd25dacddcf83b
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A Chinese sans-serif font derived from IPAex Gothic.
-
-https://github.com/lxgw/LxgwNeoXiHei
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213327
-base-commit: 6224e5c235b22661b36ee9884405b9f441da9b66
+ pkgs/data/fonts/lxgw-neoxihei/default.nix | 32 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/data/fonts/lxgw-neoxihei/default.nix
+
+diff --git a/pkgs/data/fonts/lxgw-neoxihei/default.nix b/pkgs/data/fonts/lxgw-neoxihei/default.nix
+new file mode 100644
+index 000000000000..9d05689657e0
+--- /dev/null
++++ b/pkgs/data/fonts/lxgw-neoxihei/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, fetchurl
++, stdenvNoCC
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "lxgw-neoxihei";
++  version = "1.005";
++
++  src = fetchurl {
++    url = "https://github.com/lxgw/LxgwNeoXiHei/releases/download/v${version}/LXGWNeoXiHei.ttf";
++    hash = "sha256-IvbbeBjpFz9zHt3mHu5vY8sLETKnvOMv7eHjANQ2GlA=";
++  };
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 $src $out/share/fonts/truetype/LXGWNeoXiHei.ttf
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Simplified Chinese sans-serif font derived from IPAex Gothic";
++    homepage = "https://github.com/lxgw/LxgwNeoXiHei";
++    license = licenses.ipa;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e80b17093aeb..30d9f61fc864 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27236,6 +27236,8 @@ with pkgs;
+     inherit (plasma5Packages) breeze-icons;
+   };
+ 
++  lxgw-neoxihei = callPackage ../data/fonts/lxgw-neoxihei { };
++
+   lxgw-wenkai = callPackage ../data/fonts/lxgw-wenkai { };
+ 
+   maia-icon-theme = libsForQt5.callPackage ../data/icons/maia-icon-theme { };
