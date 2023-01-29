@@ -1,21 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cockpit: init at 284
-Date: Sun, 29 Jan 2023 11:32:51 +0000
-Message-ID: <209192.c1407638004@nixpkgs.nixlore.dev>
-In-Reply-To: <209192@nixpkgs.nixlore.dev>
-References: <209192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: Add `allowDHCP` option
+Date: Sun, 29 Jan 2023 17:39:20 +0000
+Message-ID: <209068.c1407725334@nixpkgs.nixlore.dev>
+In-Reply-To: <209068@nixpkgs.nixlore.dev>
+References: <209068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209192#issuecomment-1407638004
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209068#issuecomment-1407725334
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've tested your latest version and it seems to be working well. Thanks for working on this!
-> 
-> By the way, what would the proper way be to get support for managing virtual machines? Would that require a separate package to be made?
-
-This is implemented by a third party plug-in [1]. I added the line that allows cockpit to find external plug-ins so implementing this is a matter of packaging that plug-in too and add it to `environment.systemPackages`.
-
-[1] https://github.com/cockpit-project/cockpit-machines
+An alternative approach would have been to simply add the capability to the unit definition. Is that preferable as an alternative? I think having the minimal set of capabilities in place (as with this PR) is preferable.
