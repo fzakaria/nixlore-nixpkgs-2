@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.safe-pysha3: init at 1.0.3
-Date: Sun, 29 Jan 2023 21:42:24 +0000
-Message-ID: <213427.rc1090056339@nixpkgs.nixlore.dev>
-In-Reply-To: <213427.rc1090054211@nixpkgs.nixlore.dev>
-References: <213427@nixpkgs.nixlore.dev> <213427.rc1090054211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] cmark-gfm: 0.29.0.gfm.6 -> 0.29.0.gfm.8
+Date: Sun, 29 Jan 2023 21:42:48 +0000
+Message-ID: <213452.c1407777386@nixpkgs.nixlore.dev>
+In-Reply-To: <213452@nixpkgs.nixlore.dev>
+References: <213452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213427#discussion_r1090056339
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213452#issuecomment-1407777386
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/safe-pysha3/default.nix b/pkgs/development/python-modules/safe-pysha3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-Kd+lb9t5ney50BvdfbwPKAb0Ro0sKW+DtuN9hlMZF8I=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptoolsCheckHook
-> +  ];
-
-Looks like they're really using the setuptools test thingy. I guess explicitly going with `setuptoolsCheckHook` is better and doing it implicitly.
+https://nvd.nist.gov/vuln/detail/CVE-2023-22484
+https://nvd.nist.gov/vuln/detail/CVE-2023-22483
+https://nvd.nist.gov/vuln/detail/CVE-2023-22485
