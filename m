@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Octoprint: flask limiter fix
-Date: Sun, 29 Jan 2023 00:10:05 +0000
-Message-ID: <213145.rc1089834473@nixpkgs.nixlore.dev>
-In-Reply-To: <213145.patch.63f5159ec3e1@nixpkgs.nixlore.dev>
-References: <213145@nixpkgs.nixlore.dev> <213145.patch.63f5159ec3e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sn0int: 0.24.3 -> 0.25.0
+Date: Sun, 29 Jan 2023 00:13:31 +0000
+Message-ID: <213255.rc1089836884@nixpkgs.nixlore.dev>
+In-Reply-To: <213255.patch.11a67206eca9@nixpkgs.nixlore.dev>
+References: <213255@nixpkgs.nixlore.dev> <213255.patch.11a67206eca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213145#discussion_r1089834473
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213255#discussion_r1089836884
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-> @@ -14,6 +14,20 @@ let
+> diff --git a/pkgs/tools/security/sn0int/default.nix b/pkgs/tools/security/sn0int/default.nix
+> @@ -9,16 +9,16 @@
 > [...]
-> +              version = "2.6.2";
-> +              src = fetchFromGitHub {
-> +                owner = "alisaifee";
-> +                repo = "flask-limiter";
-> +                rev = version;
-> +                sha256 = "sha256-eWOdJ7m3cY08ASN/X+7ILJK99iLJJwCY8294fwJiDew=";
-> +              };
-> +              doCheck = false;
+> +  version = "0.25.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "kpcyrd";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-KREYWM5WOdPzLbOlrATiCCfFwE951KEo03yWNfyG8Bw=";
+> +    rev = "refs/tags/v${version}";
 
-Please add a comment about why the checks are disabled.
+Why is the full `refs/tags/` part required?
