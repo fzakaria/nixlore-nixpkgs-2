@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmark-gfm: 0.29.0.gfm.6 -> 0.29.0.gfm.8
-Date: Sun, 29 Jan 2023 21:42:18 +0000
-Message-ID: <212865.c1407777266@nixpkgs.nixlore.dev>
-In-Reply-To: <212865@nixpkgs.nixlore.dev>
-References: <212865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] dvc: 2.17.0 -> 2.43.1
+Date: Sun, 29 Jan 2023 22:14:13 +0000
+Message-ID: <213038.c1407784149@nixpkgs.nixlore.dev>
+In-Reply-To: <213038@nixpkgs.nixlore.dev>
+References: <213038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212865#issuecomment-1407777266
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038#issuecomment-1407784149
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2023-22484
-https://nvd.nist.gov/vuln/detail/CVE-2023-22483
-https://nvd.nist.gov/vuln/detail/CVE-2023-22485
+Added in @ryanswrt 's changes as well as additional packages for other cloud providers. Now waiting for the upgrade to `fsspec` requested in #208736
