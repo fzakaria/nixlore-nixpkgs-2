@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvterm-neovim: 0.3 -> 0.3.1
-Date: Sun, 29 Jan 2023 23:21:27 +0000
-Message-ID: <213470.patch.a6441df4d885@nixpkgs.nixlore.dev>
-In-Reply-To: <213470@nixpkgs.nixlore.dev>
-References: <213470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.2.4 -> 1.2.5
+Date: Sun, 29 Jan 2023 23:22:51 +0000
+Message-ID: <213369.merged.1675034571@nixpkgs.nixlore.dev>
+In-Reply-To: <213369@nixpkgs.nixlore.dev>
+References: <213369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213470/commits/a6441df4d885f302b5b310d7b41cad56eabbfbd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213369
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libvterm-neovim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libvterm-neovim/default.nix b/pkgs/development/libraries/libvterm-neovim/default.nix
-index ca16063cca6b..bbbceab3ab78 100644
---- a/pkgs/development/libraries/libvterm-neovim/default.nix
-+++ b/pkgs/development/libraries/libvterm-neovim/default.nix
-@@ -8,11 +8,11 @@
- stdenv.mkDerivation rec {
-   pname = "libvterm-neovim";
-   # Releases are not tagged, look at commit history to find latest release
--  version = "0.3";
-+  version = "0.3.1";
- 
-   src = fetchurl {
-     url = "https://www.leonerd.org.uk/code/libvterm/libvterm-${version}.tar.gz";
--    sha256 = "sha256-YesNZijFK98CkA39RGiqhqGnElIourimcyiYGIdIM1g=";
-+    sha256 = "sha256-JaitnBVIU2jf0Kip3KGuyP6lwn2j+nTsUY1dN4fww5c=";
-   };
- 
-   nativeBuildInputs = [ perl libtool ];
+Merged into master as 53c2eadd9ab46bf5396dc08e67a0498ffab28833.
