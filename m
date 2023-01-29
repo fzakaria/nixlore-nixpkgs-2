@@ -1,61 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] redis: 7.0.5 -> 7.0.7
-Date: Sun, 29 Jan 2023 17:08:16 +0000
-Message-ID: <213404.patch.db7d053500a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] redis: 7.0.7 -> 7.0.8
+Date: Sun, 29 Jan 2023 17:08:17 +0000
+Message-ID: <213404.patch.a0331f98a16a@nixpkgs.nixlore.dev>
 In-Reply-To: <213404@nixpkgs.nixlore.dev>
 References: <213404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213404/commits/db7d053500a3b4f5fc8e54645ee644e14f9d7e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213404/commits/a0331f98a16aebe17e1e1fb03ab1355f128a29f6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/redis/redis/releases/tag/7.0.6
-https://github.com/redis/redis/releases/tag/7.0.7
-
-Patch to fix CVE-2022-3647 can be dropped as it now available in the
-released versions.
-
-(cherry picked from commit b84a4ccb9f93bfd06c0aead31a7bc9fa0f0bcb6b)
+https://github.com/redis/redis/releases/tag/7.0.8
+(cherry picked from commit 53dbec2944c1ce0dd834269d0788cb460d8417fd)
 ---
- pkgs/servers/nosql/redis/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index f99935449cb0..b34c18a08bc6 100644
+index b34c18a08bc6..52b0bd7c760b 100644
 --- a/pkgs/servers/nosql/redis/default.nix
 +++ b/pkgs/servers/nosql/redis/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, lua, pkg-config, nixosTests
--, tcl, which, ps, getconf, fetchpatch
-+, tcl, which, ps, getconf
- , withSystemd ? stdenv.isLinux && !stdenv.hostPlatform.isStatic, systemd
- # dependency ordering is broken at the moment when building with openssl
- , tlsSupport ? !stdenv.hostPlatform.isStatic, openssl
-@@ -7,22 +7,13 @@
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
    pname = "redis";
--  version = "7.0.5";
-+  version = "7.0.7";
+-  version = "7.0.7";
++  version = "7.0.8";
  
    src = fetchurl {
      url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
--    hash = "sha256-ZwVMw3tYwSXfk714AAJh7A70Q2omtA84Jix4DlYxXMM=";
-+    hash = "sha256-jTJ9foh9G7MI/Deq9xegv3n1gSnjc5Bpqu6uiJVaxYY=";
+-    hash = "sha256-jTJ9foh9G7MI/Deq9xegv3n1gSnjc5Bpqu6uiJVaxYY=";
++    hash = "sha256-BqM55JEwZ4Pc9VuX8VpdvL3AHMvebcIwJ8R1yrc16RQ=";
    };
  
--  patches = [
--    # https://nvd.nist.gov/vuln/detail/CVE-2022-3647
--    (fetchpatch {
--      name = "CVE-2022-3647.patch";
--      url = "https://github.com/redis/redis/commit/0bf90d944313919eb8e63d3588bf63a367f020a3.patch";
--      sha256 = "sha256-R5Tj/bHFTRnvWXiOYvRulqePzU5zvKbGfpO87TLfLWk=";
--    })
--  ];
--
    nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ lua ]
