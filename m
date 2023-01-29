@@ -1,19 +1,24 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Sun, 29 Jan 2023 13:03:51 +0000
-Message-ID: <213256.c1407658155@nixpkgs.nixlore.dev>
-In-Reply-To: <213256@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev>
+Subject: Package request: WolfstoneExtract
+Date: Sun, 29 Jan 2023 13:04:07 +0000
+Message-ID: <213363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#issuecomment-1407658155
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213363
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not just stick to DocBook for man pages?
+**Project description**
+Buried inside the game files for [Wolfenstein II: The New Colossus](https://bethesda.net/en/games/product/WO5CSTPCBG01) and [Wolfenstein: Youngblood](https://bethesda.net/en/games/product/WOYCD1PCBG01BASE) is game data for two new [Wolfenstein 3D](https://bethesda.net/en/games/product/WO1CSTPCBG01)-engine games, [Wolfstone 3D and Elite Hans: Die Neue Ordnung](https://wolfenstein.fandom.com/wiki/Wolfstone_3D). WolfstoneExtract allows you to convert the embedded Wolfstone 3D and Elite Hans: Die Neue Ordnung game data into a format that’s usable by [ECWolf](https://maniacsvault.net/ecwolf/).
 
-guess we can do that too if that's the preferred way, as long as we move away from docbook for `configuration.nix(5)` :shrug: the mdoc-native manpages are a lot nicer though than what docbook produces (with more semantic markup for things, less unexpected line break points, and literals that don't look entirely like inline text).
+**Metadata**
 
-also note that python can totally read `mandoc -Thtml` output, so there's no reason why we shouldn't be able to run mandoc as part of the html manual build process, have it produce html, and natively integrate that into the html manual with full crossref support.
+* homepage URL: <https://bitbucket.org/ecwolf/wolfstoneextract>
+* source URL: <https://bitbucket.org/ecwolf/wolfstoneextract>
+* license: GPLv3 and various permissive free licenses
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213363
