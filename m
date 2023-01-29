@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "akkesm" <akkesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] webkitgtk: 2.38.2 -> 2.38.3
-Date: Sun, 29 Jan 2023 05:41:04 +0000
-Message-ID: <207956.merged.1674970864@nixpkgs.nixlore.dev>
-In-Reply-To: <207956@nixpkgs.nixlore.dev>
-References: <207956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passky-desktop: 7.1.0 -> 8.1.1
+Date: Sun, 29 Jan 2023 14:04:28 +0000
+Message-ID: <207730.c1407672818@nixpkgs.nixlore.dev>
+In-Reply-To: <207730@nixpkgs.nixlore.dev>
+References: <207730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207956
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207730#issuecomment-1407672818
+X-GitHub-Login: akkesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as da223390402191a70fde9a720a0f1762013ba762.
+Changed to the latest release 8.0.1 -> 8.1.1
