@@ -1,12 +1,12 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive.combine: split static $TEXMFDIST into a separate derivation
-Date: Sun, 29 Jan 2023 23:43:04 +0000
-Message-ID: <119362.rc1090078786@nixpkgs.nixlore.dev>
-In-Reply-To: <119362.rc1090058250@nixpkgs.nixlore.dev>
-References: <119362@nixpkgs.nixlore.dev> <119362.rc1090058250@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jan 2023 23:43:33 +0000
+Message-ID: <119362.rc1090078873@nixpkgs.nixlore.dev>
+In-Reply-To: <119362.rc1090058564@nixpkgs.nixlore.dev>
+References: <119362@nixpkgs.nixlore.dev> <119362.rc1090058564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#discussion_r1090078786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119362#discussion_r1090078873
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
 > @@ -57,54 +78,40 @@ in (buildEnv {
 > [...]
-> -    export TEXMFCNF="$out/share/texmf/web2c"
-> +    TEXMFDIST="${texmf}/share/texmf"
-> +    export PATH="$out/bin:$TEXMFDIST/share/texmf/scripts/texlive:$PATH"
-> +    export PERL5LIB="$TEXMFDIST/share/texmf/scripts/texlive:${bin.core.out}/share/texmf-dist/scripts/texlive"
->      TEXMFSYSCONFIG="$out/share/texmf-config"
->      TEXMFSYSVAR="$out/share/texmf-var"
-> -    export PERL5LIB="$out/share/texmf/scripts/texlive:${bin.core.out}/share/texmf-dist/scripts/texlive"
-> +    export TEXMFCNF="$TEXMFSYSVAR/web2c"
+>      # patch texmf-local -> $out/share/texmf-local
+> +    # patch texmf.cnf   -> $TEXMFSYSVAR/web2c/texmf.cnf
+>      # TODO: perhaps do lua actions?
+>      # tried inspiration from install-tl, sub do_texmf_cnf
+>    ''
+> -    if [ -e "$TEXMFCNF/texmfcnf.lua" ]; then
+> +    mkdir -p "$TEXMFCNF"
+> +    if [ -e "$TEXMFDIST/web2c/texmfcnf.lua" ]; then
 
-I am fairly sure it's ok. Kpathsea will read all `texmf.cnf` files it can find, but apply the settings in order of priority, with `TEXMFCNF` coming first. So the parts we change will apply, and if we forget to copy some file, it will still be read from `TEXMFDIST`.
-
-(To be sure, I checked the documentation right now: https://www.tug.org/texinfohtml/kpathsea.html#Config-files)
+As above, if we don't copy something over, the original will still be read from `TEXMFDIST`.
