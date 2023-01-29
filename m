@@ -1,19 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Sun, 29 Jan 2023 10:28:25 +0000
-Message-ID: <213256.c1407624141@nixpkgs.nixlore.dev>
-In-Reply-To: <213256@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tts: 0.9.0 -> 0.10.2
+Date: Sun, 29 Jan 2023 10:33:16 +0000
+Message-ID: <213270.merged.1674988396@nixpkgs.nixlore.dev>
+In-Reply-To: <213270@nixpkgs.nixlore.dev>
+References: <213270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#issuecomment-1407624141
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213270
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm lukewarm on this. Going from DocBook to mdoc seems like a step *backwards* if the goal is to make documentation easier to write (which I think it is, rather than just to get rid of DocBook).
-
-> since we haven't had html manpages for any of these in many years that seems unlikely to happen.
-
-That would be nice actually. I wanted to link to a nixos-version flag the other day and couldn't.
+Merged into master as d677fcb10f2b9dadaf5d92bc9ce42e752f9b7ce5.
