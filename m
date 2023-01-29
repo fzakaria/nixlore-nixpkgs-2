@@ -1,78 +1,44 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "cbourjau" <cbourjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] steam: add extraEnv option
-Date: Sun, 29 Jan 2023 14:08:04 +0000
-Message-ID: <213378.patch.1f27e0b77a63@nixpkgs.nixlore.dev>
-In-Reply-To: <213378@nixpkgs.nixlore.dev>
-References: <213378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micromamba: 1.0.0 -> 1.2.0
+Date: Sun, 29 Jan 2023 14:08:30 +0000
+Message-ID: <213379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378/commits/1f27e0b77a63fd243ab40dfce22edf106424faea
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213379
+X-GitHub-Login: cbourjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/steam.nix | 7 ++++++-
- pkgs/games/steam/fhsenv.nix      | 9 +++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index 6935ac93bf74..fc63f0f187e8 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -14,7 +14,12 @@ in {
-       defaultText = literalExpression "pkgs.steam";
-       example = literalExpression ''
-         pkgs.steam-small.override {
--          extraLibraries = with pkgs; [
-+          extraEnv = {
-+            MANGOHUD = true;
-+            OBS_VKCAPTURE = true;
-+            RADV_TEX_ANISO = 16;
-+          };
-+          extraLibraries = p: with p; [
-             atk
-           ];
-         }
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 246f59cb24b5..8d461104eaac 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -4,6 +4,7 @@
- , extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
- , extraProfile ? "" # string to append to profile
- , extraArgs ? "" # arguments to always pass to steam
-+, extraEnv ? { } # Environment variables to pass to Steam
- , withGameSpecificLibraries ? true # exclude game specific libraries
- }:
- 
-@@ -52,6 +53,8 @@ let
-     fi
-   '';
- 
-+  envScript = lib.toShellVars extraEnv;
-+
- in buildFHSUserEnv rec {
-   name = "steam";
- 
-@@ -248,6 +251,9 @@ in buildFHSUserEnv rec {
- 
-     ${exportLDPath}
-     ${fixBootstrap}
-+
-+    set -o allexport # Export the following env vars
-+    ${envScript}
-     exec steam ${extraArgs} "$@"
-   '';
- 
-@@ -281,6 +287,9 @@ in buildFHSUserEnv rec {
- 
-       ${exportLDPath}
-       ${fixBootstrap}
-+
-+      set -o allexport # Export the following env vars
-+      ${envScript}
-       exec -- "$run" "$@"
-     '';
- 
+###### Description of changes
+
+Update micromamba from 1.0.0 to 1.2.0.
+
+###### Things done
+
+Spdlog is used as a header-only library with its own vendored version of fmt_8 while micromamba depends explicitly on fmt_9. Suggestions are welcome on how to best express this for nixpkgs!
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213379
+base-commit: 663c41affd45f58c45363fbb440705cadc258ff4
