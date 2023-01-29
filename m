@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgda: apply patch for CVE-2021-39359
-Date: Sat, 28 Jan 2023 22:22:20 +0000
-Message-ID: <210887.c1407500629@nixpkgs.nixlore.dev>
-In-Reply-To: <210887@nixpkgs.nixlore.dev>
-References: <210887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] denaro: init at 2023.1.1
+Date: Sun, 29 Jan 2023 02:42:18 +0000
+Message-ID: <210776.r1274062055@nixpkgs.nixlore.dev>
+In-Reply-To: <210776@nixpkgs.nixlore.dev>
+References: <210776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210887#issuecomment-1407500629
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210776#pullrequestreview-1274062055
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #213236
+Changes requested.
+
+Missing icon:
+![](https://user-images.githubusercontent.com/6806011/215301447-58ed70a5-49c5-4424-be09-cb234e67bc6c.png)
