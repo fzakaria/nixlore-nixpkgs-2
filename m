@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] perlPackages.libapreq2: 2.16 -> 2.17
-Date: Sun, 29 Jan 2023 14:14:51 +0000
-Message-ID: <213364.c1407675501@nixpkgs.nixlore.dev>
-In-Reply-To: <213364@nixpkgs.nixlore.dev>
-References: <213364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.197 -> 1.2.198
+Date: Sun, 29 Jan 2023 14:15:32 +0000
+Message-ID: <213374.c1407675651@nixpkgs.nixlore.dev>
+In-Reply-To: <213374@nixpkgs.nixlore.dev>
+References: <213374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213364#issuecomment-1407675501
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213374#issuecomment-1407675651
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.apache.org/thread/xj1dmd6r6shzm9957y2tfq26mglnhow8
+Result of `nixpkgs-review pr 213374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> 2.17 is a dud.  What’s in trunk works fine though.
+  1 package built:
 
-Think we should wait a bit longer before applying this to the stable branch. This thread suggests 2.17 doesn't include the fix.
+- werf
