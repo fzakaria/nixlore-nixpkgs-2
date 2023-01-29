@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 20.10.21 -> 20.10.23
-Date: Sun, 29 Jan 2023 03:03:17 +0000
-Message-ID: <212357.c1407546337@nixpkgs.nixlore.dev>
-In-Reply-To: <212357@nixpkgs.nixlore.dev>
-References: <212357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin: 2.14.10 -> 2.14.12
+Date: Sun, 29 Jan 2023 04:44:29 +0000
+Message-ID: <212056.c1407560578@nixpkgs.nixlore.dev>
+In-Reply-To: <212056@nixpkgs.nixlore.dev>
+References: <212056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212357#issuecomment-1407546337
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212056#issuecomment-1407560578
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1765
+@ofborg build chatty pidgin pidgin-carbons pidgin-indicator pidgin-latex pidgin-mra pidgin-msn-pecan pidgin-opensteamworks pidgin-osd pidgin-otr pidgin-sipe pidgin-skypeweb pidgin-window-merge pidgin-xmpp-receipts purple-discord purple-facebook purple-googlechat purple-hangouts purple-lurch purple-matrix purple-mm-sms purple-plugin-pack purple-signald purple-slack purple-vk-plugin purple-xmpp-http-upload telepathy-haze
