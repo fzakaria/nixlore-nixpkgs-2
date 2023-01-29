@@ -1,34 +1,19 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update seafile-client
-Date: Sun, 29 Jan 2023 22:44:03 +0000
-Message-ID: <213463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.12.0 -> 2.12.1
+Date: Sun, 29 Jan 2023 22:44:17 +0000
+Message-ID: <213439.c1407790628@nixpkgs.nixlore.dev>
+In-Reply-To: <213439@nixpkgs.nixlore.dev>
+References: <213439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213463
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213439#issuecomment-1407790628
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 213439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  1 package built:
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: legacyPackages.x86_64-linux.seafile-client
-
-current version: 8.0.7
-desired version: 8.0.10
-
-###### Notify maintainers
-
-maintainers: @schmittlauch @greizgh
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/213463
+- codeql
