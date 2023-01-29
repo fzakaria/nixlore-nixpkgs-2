@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: add musl test
-Date: Sun, 29 Jan 2023 13:24:54 +0000
-Message-ID: <212173.merged.1674998694@nixpkgs.nixlore.dev>
-In-Reply-To: <212173@nixpkgs.nixlore.dev>
-References: <212173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] python3Packages.ipython: 8.4.0 -> 8.8.0
+Date: Sun, 29 Jan 2023 13:25:46 +0000
+Message-ID: <212441.r1274191264@nixpkgs.nixlore.dev>
+In-Reply-To: <212441@nixpkgs.nixlore.dev>
+References: <212441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212173
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212441#pullrequestreview-1274191264
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3539dd698870c8054eb487bff62e4cfa8fd41bcf.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
