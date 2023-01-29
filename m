@@ -1,27 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csvq: init at 1.17.11
-Date: Sun, 29 Jan 2023 00:40:01 +0000
-Message-ID: <212722.rc1089839415@nixpkgs.nixlore.dev>
-In-Reply-To: <212722.rc1089837821@nixpkgs.nixlore.dev>
-References: <212722@nixpkgs.nixlore.dev> <212722.rc1089837821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-docutils: 0.19.1.1 -> 0.19.1.2
+Date: Sun, 29 Jan 2023 04:16:25 +0000
+Message-ID: <212748.r1274073535@nixpkgs.nixlore.dev>
+In-Reply-To: <212748@nixpkgs.nixlore.dev>
+References: <212748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212722#discussion_r1089839415
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212748#pullrequestreview-1274073535
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/csvq/default.nix b/pkgs/development/tools/csvq/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  pname = "csvq";
-> +  version = "1.17.11";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mithrandie";
-> +    repo = "csvq";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-cH4uUi/QhOxf9aXh3wRozSKPTd13PnxydKFoG32MIxM=";
+Approved.
 
-Bumped both the regular and vendored SHAs.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
