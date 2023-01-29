@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Octoprint vcgencmd patch
-Date: Sun, 29 Jan 2023 04:51:59 +0000
-Message-ID: <213201.rc1089866242@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jan 2023 04:52:45 +0000
+Message-ID: <213201.rc1089866312@nixpkgs.nixlore.dev>
 In-Reply-To: <213201.rc1089866172@nixpkgs.nixlore.dev>
 References: <213201@nixpkgs.nixlore.dev> <213201.rc1089866172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213201#discussion_r1089866242
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213201#discussion_r1089866312
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              })
 > +            ];
 
-It should theoretically work like that, too. Shall I change it?
+That would be cleaner to read and easier to maintain.
