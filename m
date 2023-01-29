@@ -1,15 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pytautulli: 21.11.0 -> 23.1.0
-Date: Sun, 29 Jan 2023 10:49:37 +0000
-Message-ID: <213334.merged.1674989377@nixpkgs.nixlore.dev>
-In-Reply-To: <213334@nixpkgs.nixlore.dev>
-References: <213334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.qcs-api-client: 0.21.2 -> 0.21.3
+Date: Sun, 29 Jan 2023 10:49:47 +0000
+Message-ID: <213124.c1407628394@nixpkgs.nixlore.dev>
+In-Reply-To: <213124@nixpkgs.nixlore.dev>
+References: <213124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213124#issuecomment-1407628394
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c65bfdac31a935ee9a7a8b5bf23338adea927627.
+Result of `nixpkgs-review pr 213124` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+
+  6 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python310Packages.qcs-api-client
+- python311Packages.pyquil
+- python311Packages.qcs-api-client
