@@ -1,41 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind-light: fix build for ELFv2 PowerPC BE
-Date: Sun, 29 Jan 2023 10:53:48 +0000
-Message-ID: <213341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind-light: fix build for ELFv2 PowerPC BE
+Date: Sun, 29 Jan 2023 10:53:49 +0000
+Message-ID: <213341.patch.1fe5d5cf62eb@nixpkgs.nixlore.dev>
+In-Reply-To: <213341@nixpkgs.nixlore.dev>
+References: <213341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213341/commits/1fe5d5cf62eb1699a11acb6dd25a317952dce0ff
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Void has an up to date version of the patch from the bug report. Might also fix valgrind (non-light) — I didn't test.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Void has an up to date version of the patch from the bug report.
+Might also fix valgrind (non-light) — I didn't test.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213341
-base-commit: c9a88f969dfca9a6d0fa5581be55a6c29ef677c5
+ pkgs/development/tools/analysis/valgrind/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index 3bec558803b4..9949ec7ec7c7 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = [
++    # Fix build on ELFv2 powerpc64
++    # https://bugs.kde.org/show_bug.cgi?id=398883
++    (fetchurl {
++      url = "https://github.com/void-linux/void-packages/raw/3e16b4606235885463fc9ab45b4c120f1a51aa28/srcpkgs/valgrind/patches/elfv2-ppc64-be.patch";
++      sha256 = "NV/F+5aqFZz7+OF5oN5MUTpThv4H5PEY9sBgnnWohQY=";
++    })
+     # Fix checks on Musl.
+     # https://bugs.kde.org/show_bug.cgi?id=453929
+     (fetchpatch {
