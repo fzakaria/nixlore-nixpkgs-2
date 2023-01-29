@@ -1,43 +1,96 @@
-From: "yellowsink" <yellowsink@users.noreply.github.com>
+From: "yellowsink" <yellowsink@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reggie: init at 1.0.1
-Date: Sun, 29 Jan 2023 21:42:14 +0000
-Message-ID: <213451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reggie: init at 1.0.1
+Date: Sun, 29 Jan 2023 21:42:15 +0000
+Message-ID: <213451.patch.e187ebb37852@nixpkgs.nixlore.dev>
+In-Reply-To: <213451@nixpkgs.nixlore.dev>
+References: <213451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213451/commits/e187ebb37852c90513bb1ef4ab42e6156caee9ad
 X-GitHub-Login: yellowsink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Reggie is a regular expression based CLI replace tool, like sed.
-
-https://github.com/yellowsink/reggie
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213451
-base-commit: ff7cb26327c201050325ef015a7cfb1ec1e0a035
+ maintainers/maintainer-list.nix    |  6 ++++++
+ pkgs/tools/text/reggie/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/tools/text/reggie/deps.nix    |  5 +++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 4 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/text/reggie/default.nix
+ create mode 100644 pkgs/tools/text/reggie/deps.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdf93d4e6d29..431ae1514952 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16016,6 +16016,12 @@
+     githubId = 4113027;
+     name = "Jesper Geertsen Jonsson";
+   };
++  yellowsink = {
++    email = "yellowsink@riseup.net";
++    github = "yellowsink";
++    githubId = 19270622;
++    name = "Cain Atkinson";
++  };
+   yinfeng = {
+     email = "lin.yinfeng@outlook.com";
+     github = "linyinfeng";
+diff --git a/pkgs/tools/text/reggie/default.nix b/pkgs/tools/text/reggie/default.nix
+new file mode 100644
+index 000000000000..dbc72822f180
+--- /dev/null
++++ b/pkgs/tools/text/reggie/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchFromGitHub, buildDotnetModule, dotnetCorePackages }:
++
++buildDotnetModule rec {
++  pname = "reggie";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "yellowsink";
++    repo = "reggie";
++    rev = "v${version}";
++    sha256 = "SYFOgOUFdCGaKMMt5mjV/EfQVn7TvxtcCHqoWq9Psus=";
++  };
++
++  projectFile = "Reggie.sln";
++  nugetDeps = ./deps.nix;
++
++  dotnetFlags = "-p:PublishSingleFile=false -p:PublishTrimmed=false -p:AssemblyName=reggie";
++
++  meta = with lib; {
++    description = "Painless regex from the CLI, as an alternative to sed";
++    homepage = "https://github.com/yellowsink/reggie";
++    license = licenses.bsd3;
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
++    maintainers = [ maintainers.yellowsink ];
++  };
++}
+diff --git a/pkgs/tools/text/reggie/deps.nix b/pkgs/tools/text/reggie/deps.nix
+new file mode 100644
+index 000000000000..f3a17967e25c
+--- /dev/null
++++ b/pkgs/tools/text/reggie/deps.nix
+@@ -0,0 +1,5 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 522d94c60319..5d9767e60687 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11358,6 +11358,8 @@ with pkgs;
+ 
+   renderdoc = libsForQt5.callPackage ../development/tools/renderdoc { };
+ 
++  reggie = callPackage ../tools/text/reggie { };
++
+   replace = callPackage ../tools/text/replace { };
+ 
+   resvg = callPackage ../tools/graphics/resvg { };
