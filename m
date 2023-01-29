@@ -1,46 +1,15 @@
-From: "guangqing.chen" <guangqing.chen@weride.ai>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alphabetical
-Date: Sun, 29 Jan 2023 12:49:37 +0000
-Message-ID: <213361.patch.b9118738bcbe@nixpkgs.nixlore.dev>
-In-Reply-To: <213361@nixpkgs.nixlore.dev>
-References: <213361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
+Date: Sun, 29 Jan 2023 12:51:19 +0000
+Message-ID: <213256.c1407655285@nixpkgs.nixlore.dev>
+In-Reply-To: <213256@nixpkgs.nixlore.dev>
+References: <213256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213361/commits/b9118738bcbe1af1ea182d7edc6480244d055e48
-X-GitHub-Login: gou4shi1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#issuecomment-1407655285
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4e08944fe309..e239f57cb9f8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5316,6 +5316,12 @@
-     githubId = 105204;
-     name = "Godefroid Chapelle";
-   };
-+  gou4shi1 = {
-+    name = "Guangqing Chen";
-+    email = "hi@goushi.me";
-+    github = "gou4shi1";
-+    githubId = 16915589;
-+  };
-   govanify = {
-     name = "Gauvain 'GovanifY' Roussel-Tarbouriech";
-     email = "gauvain@govanify.com";
-@@ -16424,10 +16430,4 @@
-     github = "srounce";
-     githubId = 60792;
-   };
--  gou4shi1 = {
--    name = "Guangqing Chen";
--    email = "hi@goushi.me";
--    github = "gou4shi1";
--    githubId = 16915589;
--  };
- }
+Why not just stick to DocBook for man pages? Clearly generating nice HTML pages is possible since [this](https://www.mankier.com/8/nixos-version) exists, but I don't know how they do it.
