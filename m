@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeolus: 0.9.9 -> 0.10.4
-Date: Sun, 22 Jan 2023 14:33:06 +0000
-Message-ID: <174352.merged.1674397986@nixpkgs.nixlore.dev>
-In-Reply-To: <174352@nixpkgs.nixlore.dev>
-References: <174352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] larynx: Init at 1.1.0 (WIP)
+Date: Sun, 29 Jan 2023 13:03:22 +0000
+Message-ID: <174131.c1407658043@nixpkgs.nixlore.dev>
+In-Reply-To: <174131@nixpkgs.nixlore.dev>
+References: <174131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174352
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174131#issuecomment-1407658043
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c3b86f7ad29ce028cc5edabbe466b94b5dbb90.
+And we have larynx2 since https://github.com/NixOS/nixpkgs/pull/210303. Was much easier to package and is written in C++.
