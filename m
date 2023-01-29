@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gallia: 1.0.3 -> 1.1.4
-Date: Sat, 28 Jan 2023 23:43:13 +0000
-Message-ID: <206209.r1274039846@nixpkgs.nixlore.dev>
-In-Reply-To: <206209@nixpkgs.nixlore.dev>
-References: <206209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] quickemu: 4.4 -> 4.5
+Date: Sun, 29 Jan 2023 05:47:35 +0000
+Message-ID: <206137.closed.1674971255@nixpkgs.nixlore.dev>
+In-Reply-To: <206137@nixpkgs.nixlore.dev>
+References: <206137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206209#pullrequestreview-1274039846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206137
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
