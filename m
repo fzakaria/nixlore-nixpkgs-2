@@ -1,36 +1,45 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prosody: add cloud_notify_encrypted module
-Date: Sun, 29 Jan 2023 07:51:22 +0000
-Message-ID: <213320.patch.9513399dc758@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prosody: also enable cloud_notify_priority_tag/cloud_notify_filters
+Date: Sun, 29 Jan 2023 07:51:23 +0000
+Message-ID: <213320.patch.8403387352a9@nixpkgs.nixlore.dev>
 In-Reply-To: <213320@nixpkgs.nixlore.dev>
 References: <213320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213320/commits/9513399dc7584fb4e158d071942dabf6b4d3266d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213320/commits/8403387352a94cc8889ab3b9555af6ceb4d3390b
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/prosody.nix | 9 +++++++++
- pkgs/servers/xmpp/prosody/default.nix         | 2 ++
- 2 files changed, 11 insertions(+)
+ nixos/modules/services/networking/prosody.nix | 18 ++++++++++++++++++
+ pkgs/servers/xmpp/prosody/default.nix         |  2 ++
+ 2 files changed, 20 insertions(+)
 
 diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index f4d9172bab3f..008d325081aa 100644
+index 008d325081aa..87e8d8f12bf6 100644
 --- a/nixos/modules/services/networking/prosody.nix
 +++ b/nixos/modules/services/networking/prosody.nix
-@@ -99,6 +99,15 @@ let
-       description = "Push notifications to inform users of new messages or other pertinent information even when they have no XMPP clients online";
+@@ -108,6 +108,24 @@ let
+       '';
      };
  
-+    cloud_notify_encrypted = mkOption {
++    cloud_notify_priority_tag = mkOption {
 +      type = types.bool;
 +      default = false;
 +      description = ''
-+        Include encrypted text within cloud notifications for message preview with Siskin IM.
-+        See <https://xeps.tigase.net/docs/push-notifications/encrypt/> for details.
++        Include a priority tag within cloud notifications for e.g. calls with Sisikin IM.
++        See <https://xeps.tigase.net/docs/push-notifications/priority/> for details.
++      '';
++    };
++
++    cloud_notify_filters = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Allow filtering cloud notifications so e.g. unknown senders will not trigger a cloud message on Siskin IM.
++        See <https://xeps.tigase.net/docs/push-notifications/filters/unknown-senders/> for details.
 +      '';
 +    };
 +
@@ -38,22 +47,15 @@ index f4d9172bab3f..008d325081aa 100644
        type = types.bool;
        default = true;
 diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index 997716a8928f..e62967041d4e 100644
+index e62967041d4e..b44c5b268354 100644
 --- a/pkgs/servers/xmpp/prosody/default.nix
 +++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -30,6 +30,7 @@ let
-       luabitop
-       luadbi-sqlite3
-       luaunbound
-+      luaossl
-     ]
-     ++ lib.optional withDBI p.luadbi
-     ++ withExtraLuaPackages p
-@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
-   # default setup.
+@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
    nixosModuleDeps = [
      "cloud_notify"
-+    "cloud_notify_encrypted"
+     "cloud_notify_encrypted"
++    "cloud_notify_priority_tag"
++    "cloud_notify_filters"
      "vcard_muc"
      "http_upload"
    ];
