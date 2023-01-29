@@ -1,31 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] asmjit: fix pname
-Date: Sun, 29 Jan 2023 01:43:36 +0000
-Message-ID: <213269.patch.c1872396f770@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] readstat: fix pname
+Date: Sun, 29 Jan 2023 01:43:37 +0000
+Message-ID: <213269.patch.b75f89de9430@nixpkgs.nixlore.dev>
 In-Reply-To: <213269@nixpkgs.nixlore.dev>
 References: <213269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213269/commits/c1872396f770c72c78a8766a564d4a00e4d64490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213269/commits/b75f89de9430f096038bb14dfb9b49531dc19da2
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/asmjit/default.nix | 2 +-
+ pkgs/applications/science/math/readstat/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/asmjit/default.nix b/pkgs/development/libraries/asmjit/default.nix
-index 9f4bd193b82c..5335363c9ba3 100644
---- a/pkgs/development/libraries/asmjit/default.nix
-+++ b/pkgs/development/libraries/asmjit/default.nix
-@@ -6,7 +6,7 @@
- }:
+diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
+index e58674f34497..efbf80ba16ed 100644
+--- a/pkgs/applications/science/math/readstat/default.nix
++++ b/pkgs/applications/science/math/readstat/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libiconv }:
  
- stdenv.mkDerivation {
--  name = "asmjit";
-+  pname = "asmjit";
-   version = "unstable-2022-11-10";
+ stdenv.mkDerivation rec {
+-  name = "readstat";
++  pname = "readstat";
+   version = "1.1.9";
  
    src = fetchFromGitHub {
