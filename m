@@ -1,35 +1,49 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] zerotierone: add -lgcc to NIX_LDFLAGS
-Date: Sun, 29 Jan 2023 03:07:13 +0000
-Message-ID: <213287.patch.20977237389c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] rpm-ostree: fix on aarch64-linux by using GCC 11 and passing `-lgcc`
+Date: Sun, 29 Jan 2023 03:07:14 +0000
+Message-ID: <213287.patch.d1d283ea9e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <213287@nixpkgs.nixlore.dev>
 References: <213287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287/commits/20977237389c9ca9834228a250ffe50e0e7b26a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287/commits/d1d283ea9e5f474aebb6cc30ed675b506fb7a4fb
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required to workaround #201254
-
-(cherry picked from commit ba3db3e4733416b9d1a3b08ebfd31bdfc693e7c9)
+See https://github.com/NixOS/nixpkgs/pull/209113 for context. This has to
+be done manually because rpm-ostree doesn't use the Cargo setup hooks (which
+automatically set this flag).
 ---
- pkgs/tools/networking/zerotierone/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/tools/misc/rpm-ostree/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix        | 2 ++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
-index 10dc8a2a266f..8c81e39b1426 100644
---- a/pkgs/tools/networking/zerotierone/default.nix
-+++ b/pkgs/tools/networking/zerotierone/default.nix
-@@ -79,6 +79,9 @@ replace-with = "vendored-sources"' >> ./zeroidc/.cargo/config.toml
- 
-   outputs = [ "out" "man" ];
+diff --git a/pkgs/tools/misc/rpm-ostree/default.nix b/pkgs/tools/misc/rpm-ostree/default.nix
+index 7b9b362d7935..95bcd8294d03 100644
+--- a/pkgs/tools/misc/rpm-ostree/default.nix
++++ b/pkgs/tools/misc/rpm-ostree/default.nix
+@@ -114,6 +114,9 @@ stdenv.mkDerivation rec {
+     env NOCONFIGURE=1 ./autogen.sh
+   '';
  
 +  # https://github.com/NixOS/nixpkgs/issues/201254
 +  NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
 +
    meta = with lib; {
-     description = "Create flat virtual Ethernet networks of almost unlimited size";
-     homepage = "https://www.zerotier.com";
+     description = "A hybrid image/package system. It uses OSTree as an image format, and uses RPM as a component model";
+     homepage = "https://coreos.github.io/rpm-ostree/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b0908628da5..160641ceff69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11106,6 +11106,8 @@ with pkgs;
+ 
+   rpm-ostree = callPackage ../tools/misc/rpm-ostree {
+     gperf = gperf_3_0;
++    # https://github.com/NixOS/nixpkgs/issues/201254
++    stdenv = if stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU then gcc11Stdenv else stdenv;
+   };
+ 
+   rpm2targz = callPackage ../tools/archivers/rpm2targz { };
