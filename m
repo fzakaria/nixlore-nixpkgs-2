@@ -1,21 +1,19 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: mangohud stopped working with soldier runtime beta
-Date: Sun, 29 Jan 2023 16:45:25 +0000
-Message-ID: <213366.c1407712777@nixpkgs.nixlore.dev>
-In-Reply-To: <213366@nixpkgs.nixlore.dev>
-References: <213366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add gou4shi1
+Date: Sun, 29 Jan 2023 16:46:16 +0000
+Message-ID: <213361.c1407713061@nixpkgs.nixlore.dev>
+In-Reply-To: <213361@nixpkgs.nixlore.dev>
+References: <213361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213366#issuecomment-1407712777
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213361#issuecomment-1407713061
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Soldier-release-notes#soldier-depot-02023012389-steampipe-build-id-10384434 is new in the last couple of weeks.
+Hi, glad to have you onboard!
+I am trying to help to help on some structural topics:
+Likely it would have been enough if you integrate this commit to the other PR, but as first commit in the chain. Now you have the situation that your first PR does depend on the other and no one can merge the other until this is done and the first pr was rebased (to not have un-evaluatable commits in the history). 
 
-Please report this to https://github.com/ValveSoftware/steam-runtime/ with full details, including the requested logs, and I'll look at it when I'm at work. I can't debug issues without logs.
-
-If this is a regression between the default and client_beta branches of soldier, it would be great if you could provide a log for each branch so they can be compared. Please make it obvious which one is which!
-
-Alternatively, this might be a regression triggered by a change in your packaged MangoHUD version (particularly if it has gained new dependencies since the version that worked as expected).
+Beside that you can likely squash commits together (on both PRs), the commit history should not contain the walk to the final change, but the change itself (possibly splitted in multiple commits, if multiple things that can stand alone without the other changes are done in a PR). The contribution guidelines (linked in the PR template) is possibly something you want to cross check including the part of the nixpkgs manual about submitting changes (linked there aswell).
