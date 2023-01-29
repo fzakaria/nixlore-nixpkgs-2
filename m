@@ -1,17 +1,24 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Zahrun" <Zahrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind-light: fix build for ELFv2 PowerPC BE
-Date: Sun, 29 Jan 2023 22:08:32 +0000
-Message-ID: <213341.r1274306873@nixpkgs.nixlore.dev>
-In-Reply-To: <213341@nixpkgs.nixlore.dev>
-References: <213341@nixpkgs.nixlore.dev>
+Subject: Add rhythmbox-plugins-open-containing-folder
+Date: Sun, 29 Jan 2023 22:08:57 +0000
+Message-ID: <213456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213341#pullrequestreview-1274306873
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213456
+X-GitHub-Login: Zahrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+ A Rhythmbox plugin that adds an option to open the folder containing the selected track(s) to the right click context menu. 
 
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/donaghhorgan/rhythmbox-plugins-open-containing-folder
+* source URL: https://github.com/donaghhorgan/rhythmbox-plugins-open-containing-folder
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213456
