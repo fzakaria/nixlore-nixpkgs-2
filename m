@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] borgmatic: expose backup frequency interval
-Date: Sun, 29 Jan 2023 14:10:50 +0000
-Message-ID: <208841.c1407674536@nixpkgs.nixlore.dev>
-In-Reply-To: <208841@nixpkgs.nixlore.dev>
-References: <208841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sofia_sip: 1.13.10 -> 1.13.12
+Date: Sun, 29 Jan 2023 14:45:38 +0000
+Message-ID: <208571.c1407682942@nixpkgs.nixlore.dev>
+In-Reply-To: <208571@nixpkgs.nixlore.dev>
+References: <208571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208841#issuecomment-1407674536
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208571#issuecomment-1407682942
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are two additional directives in the upstream timer unit that worth handling: `Persistent=true` and `RandomizedDelaySec=3h`. They are both useful for backups, persistent allows the timer to be run immediately on next boot if you happen to miss it. While random delay avoids the thundering herd effect of a whole cluster backing up at the same time, stressing the backing storage.
+https://nvd.nist.gov/vuln/detail/CVE-2023-22741
