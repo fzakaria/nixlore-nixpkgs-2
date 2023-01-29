@@ -1,35 +1,35 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] firefox: fixup build on aarch64-linux
-Date: Sun, 29 Jan 2023 03:07:12 +0000
-Message-ID: <213287.patch.e5e8f1d707d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] zerotierone: add -lgcc to NIX_LDFLAGS
+Date: Sun, 29 Jan 2023 03:07:13 +0000
+Message-ID: <213287.patch.20977237389c@nixpkgs.nixlore.dev>
 In-Reply-To: <213287@nixpkgs.nixlore.dev>
 References: <213287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287/commits/e5e8f1d707d3490b1c5a4ae35550a5afe556205a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213287/commits/20977237389c9ca9834228a250ffe50e0e7b26a8
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's the issue with old libgcc_s propagated via our glibc package; e.g.
-https://github.com/NixOS/nixpkgs/pull/209113
+This is required to workaround #201254
 
-(cherry picked from commit cdf02835ebf93dae3d38f665ce3530106f59b7db)
+(cherry picked from commit ba3db3e4733416b9d1a3b08ebfd31bdfc693e7c9)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/networking/zerotierone/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 341c1c198903..89af3d397bec 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -474,6 +474,8 @@ buildStdenv.mkDerivation ({
-   separateDebugInfo = enableDebugSymbols;
-   enableParallelBuilding = true;
+diff --git a/pkgs/tools/networking/zerotierone/default.nix b/pkgs/tools/networking/zerotierone/default.nix
+index 10dc8a2a266f..8c81e39b1426 100644
+--- a/pkgs/tools/networking/zerotierone/default.nix
++++ b/pkgs/tools/networking/zerotierone/default.nix
+@@ -79,6 +79,9 @@ replace-with = "vendored-sources"' >> ./zeroidc/.cargo/config.toml
  
-+  NIX_LDFLAGS = if (with stdenv; isAarch64 && isLinux) then [ "-lgcc" ] else null;
+   outputs = [ "out" "man" ];
+ 
++  # https://github.com/NixOS/nixpkgs/issues/201254
++  NIX_LDFLAGS = lib.optionalString (stdenv.isLinux && stdenv.isAarch64 && stdenv.cc.isGNU) "-lgcc";
 +
-   # tests were disabled in configureFlags
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "Create flat virtual Ethernet networks of almost unlimited size";
+     homepage = "https://www.zerotier.com";
