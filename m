@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 111.0.5545.6 -> 111.0.5562.0
-Date: Sun, 29 Jan 2023 20:09:55 +0000
-Message-ID: <213157.merged.1675022995@nixpkgs.nixlore.dev>
-In-Reply-To: <213157@nixpkgs.nixlore.dev>
-References: <213157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiobookshelf: init at 2.2.15
+Date: Sun, 29 Jan 2023 20:10:05 +0000
+Message-ID: <213265.rc1090044599@nixpkgs.nixlore.dev>
+In-Reply-To: <213265.rc1090003108@nixpkgs.nixlore.dev>
+References: <213265@nixpkgs.nixlore.dev> <213265.rc1090003108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213157
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213265#discussion_r1090044599
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709ee6618b76b9ad694bf377807c7a979b4dc1b8.
+> diff --git a/pkgs/servers/audiobookshelf/default.nix b/pkgs/servers/audiobookshelf/default.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +    npmBuildScript = "generate";
+> +    npmDepsHash = "sha256-UFmdTWxkOGO73g45NzB51/d1oGOhfNZtOlKSfbTsxPY=";
+> +  };
+> +
+> +  nodeDeps = (import ./node-composition.nix {
+> +    inherit pkgs nodejs;
+> +    inherit (stdenv.hostPlatform) system;
+> +  }).nodeDependencies;
+
+Looks like it does
