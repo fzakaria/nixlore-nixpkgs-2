@@ -1,15 +1,16 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marp-cli: init at 0.18.1
-Date: Wed, 04 Jan 2023 16:01:42 +0000
-Message-ID: <90241.c1371113637@nixpkgs.nixlore.dev>
-In-Reply-To: <90241@nixpkgs.nixlore.dev>
-References: <90241@nixpkgs.nixlore.dev>
+Subject: Re: mail (GNU Mailutils) can't send messages from systemd service via Postfix as local MTA
+Date: Sun, 29 Jan 2023 17:00:25 +0000
+Message-ID: <90248.c1407716040@nixpkgs.nixlore.dev>
+In-Reply-To: <90248@nixpkgs.nixlore.dev>
+References: <90248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90241#issuecomment-1371113637
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90248#issuecomment-1407716040
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status on this?
+Have you tried `readWritePaths` settings? I had the same problem.
+in my case it was: `ReadWritePaths = ["/var/lib/postfix/queue/maildrop/"];`
