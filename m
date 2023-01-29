@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monitor: 0.15.0 -> 0.15.1
-Date: Sun, 29 Jan 2023 07:38:36 +0000
-Message-ID: <213280.merged.1674977916@nixpkgs.nixlore.dev>
-In-Reply-To: <213280@nixpkgs.nixlore.dev>
-References: <213280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bgpq4: 1.7 -> 1.8
+Date: Sun, 29 Jan 2023 07:43:51 +0000
+Message-ID: <213303.r1274105387@nixpkgs.nixlore.dev>
+In-Reply-To: <213303@nixpkgs.nixlore.dev>
+References: <213303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213280
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213303#pullrequestreview-1274105387
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aba2aded0e9bd399da538b493bec8c05d91540fd.
+Approved.
+
+Reviewed-by: vincentbernat <vincentbernat@users.noreply.github.com>
