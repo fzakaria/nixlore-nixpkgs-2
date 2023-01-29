@@ -1,46 +1,55 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] throttled: fix after recent update
-Date: Sun, 29 Jan 2023 07:32:23 +0000
-Message-ID: <213317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] throttled: fix after recent update
+Date: Sun, 29 Jan 2023 07:32:24 +0000
+Message-ID: <213317.patch.8542aa185d82@nixpkgs.nixlore.dev>
+In-Reply-To: <213317@nixpkgs.nixlore.dev>
+References: <213317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213317/commits/8542aa185d825b9a567b5f6910d280852a4933eb
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix throttled after https://github.com/NixOS/nixpkgs/pull/206257
-
-- lenovo_fix service was renamed to throttled
-- throttled now uses `setpci` which is not in PATH of service
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @matklad @michaelpj @SuperSandro2000
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213317
-base-commit: afc0a0b55d45f9b7763ae8f7c74b31e5b53a7de5
+ nixos/modules/services/hardware/throttled.nix | 2 +-
+ pkgs/tools/system/throttled/default.nix       | 8 ++++++--
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/throttled.nix b/nixos/modules/services/hardware/throttled.nix
+index 2d801a7e838f..afca24d976e1 100644
+--- a/nixos/modules/services/hardware/throttled.nix
++++ b/nixos/modules/services/hardware/throttled.nix
+@@ -20,7 +20,7 @@ in {
+   config = mkIf cfg.enable {
+     systemd.packages = [ pkgs.throttled ];
+     # The upstream package has this in Install, but that's not enough, see the NixOS manual
+-    systemd.services.lenovo_fix.wantedBy = [ "multi-user.target" ];
++    systemd.services.throttled.wantedBy = [ "multi-user.target" ];
+ 
+     environment.etc."throttled.conf".source =
+       if cfg.extraConfig != ""
+diff --git a/pkgs/tools/system/throttled/default.nix b/pkgs/tools/system/throttled/default.nix
+index efbc9ed3dd3f..f09c0480865f 100644
+--- a/pkgs/tools/system/throttled/default.nix
++++ b/pkgs/tools/system/throttled/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, python3Packages }:
++{ lib, stdenv, fetchFromGitHub, python3Packages, pciutils }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "throttled";
+@@ -20,7 +20,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # The upstream unit both assumes the install location, and tries to run in a virtualenv
+-  postPatch = ''sed -e 's|ExecStart=.*|ExecStart=${placeholder "out"}/bin/throttled.py|' -i systemd/throttled.service'';
++  postPatch = ''
++    sed -e 's|ExecStart=.*|ExecStart=${placeholder "out"}/bin/throttled.py|' -i systemd/throttled.service
++
++    substituteInPlace throttled.py --replace "'setpci'" "'${pciutils}/bin/setpci'"
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
