@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireplumber: assert hsphfpd to be disabled
-Date: Sat, 28 Jan 2023 09:18:23 +0000
-Message-ID: <206042.c1407350667@nixpkgs.nixlore.dev>
-In-Reply-To: <206042@nixpkgs.nixlore.dev>
-References: <206042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] python3Packages.tensorflow: fix on x86_64-darwin
+Date: Sun, 29 Jan 2023 05:54:26 +0000
+Message-ID: <205862.c1407570213@nixpkgs.nixlore.dev>
+In-Reply-To: <205862@nixpkgs.nixlore.dev>
+References: <205862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206042#issuecomment-1407350667
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205862#issuecomment-1407570213
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, from my understanding, there's only one thing that can be connected to the socket at the same time.
-
-I'm on the pipewire setup and getting battery status reporting, and some next/prev key presses are also being processed.
+@ofborg build python3Packages.tensorflow
