@@ -1,24 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hblock
-Date: Sun, 29 Jan 2023 03:37:40 +0000
-Message-ID: <213292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 1.2.3 -> 1.2.4
+Date: Sun, 29 Jan 2023 03:42:38 +0000
+Message-ID: <213284.r1274069783@nixpkgs.nixlore.dev>
+In-Reply-To: <213284@nixpkgs.nixlore.dev>
+References: <213284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213292
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213284#pullrequestreview-1274069783
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-hBlock is a POSIX-compliant shell script that gets a list of domains that serve ads, tracking scripts and malware from [multiple sources](https://github.com/hectorm/hblock/blob/master/SOURCES.md) and creates a [hosts file](https://en.wikipedia.org/wiki/Hosts_(file)), [among other formats](https://github.com/hectorm/hblock/blob/master/resources/alt-formats), that prevents one's system from connecting to them.
+Approved.
 
-**Metadata**
+reviewed upstream changes.
 
-* homepage URL: https://github.com/hectorm/hblock
-* source URL: https://github.com/hectorm/hblock
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/213292
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
