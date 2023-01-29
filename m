@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnats-c: 3.5.0 -> 3.6.0
-Date: Sun, 29 Jan 2023 16:24:46 +0000
-Message-ID: <213373.merged.1675009486@nixpkgs.nixlore.dev>
-In-Reply-To: <213373@nixpkgs.nixlore.dev>
-References: <213373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiobookshelf: init at 2.2.15
+Date: Sun, 29 Jan 2023 16:26:51 +0000
+Message-ID: <213265.rc1090002760@nixpkgs.nixlore.dev>
+In-Reply-To: <213265@nixpkgs.nixlore.dev>
+References: <213265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213373
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213265#discussion_r1090002760
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f0b3e4ffdb8b093cd0038d35b694bab6e7a3e64.
+> diff --git a/pkgs/servers/audiobookshelf/generate.sh b/pkgs/servers/audiobookshelf/generate.sh
+> @@ -0,0 +1,17 @@
+> [...]
+> +#! nix-shell -i bash -p nodePackages.node2nix -p prefetch-npm-deps
+> +
+> +src="$(nix-build . -A audiobookshelf.src --no-out-link)"
+> +
+> +cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+> +
+> +hash=$(prefetch-npm-deps "$src/client/package-lock.json")
+> +echo "npmDepsHash = \"$hash\";" > test.txt
+
+Is that file even used?
