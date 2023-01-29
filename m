@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] belle-sip: 5.1.55 -> 5.2.16
-Date: Sun, 29 Jan 2023 04:54:06 +0000
-Message-ID: <213070.merged.1674968046@nixpkgs.nixlore.dev>
-In-Reply-To: <213070@nixpkgs.nixlore.dev>
-References: <213070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bravado-core: 5.17.0 -> 5.17.1
+Date: Sun, 29 Jan 2023 07:20:05 +0000
+Message-ID: <213062.merged.1674976805@nixpkgs.nixlore.dev>
+In-Reply-To: <213062@nixpkgs.nixlore.dev>
+References: <213062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213070
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213062
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 289167bcf44be66007519c7eefbd5c789f4ff572.
+Merged into master as afc0a0b55d45f9b7763ae8f7c74b31e5b53a7de5.
