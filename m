@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugdom: 1.3.2 -> 1.3.3
-Date: Sun, 29 Jan 2023 07:11:18 +0000
-Message-ID: <213273.closed.1674976278@nixpkgs.nixlore.dev>
-In-Reply-To: <213273@nixpkgs.nixlore.dev>
-References: <213273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] gnupg: fix smartcards (yubikeys) on Darwin
+Date: Sun, 29 Jan 2023 07:15:08 +0000
+Message-ID: <213302.merged.1674976508@nixpkgs.nixlore.dev>
+In-Reply-To: <213302@nixpkgs.nixlore.dev>
+References: <213302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213302
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-22.11 as 65d56d9a82ed0cfa2b8660ff4cf97a8cba62ec6b.
