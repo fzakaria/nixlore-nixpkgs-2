@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newt: 0.52.21 -> 0.52.23
-Date: Sun, 29 Jan 2023 12:13:29 +0000
-Message-ID: <210602.merged.1674994409@nixpkgs.nixlore.dev>
-In-Reply-To: <210602@nixpkgs.nixlore.dev>
-References: <210602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: pull OOMPolicy patches for sessions
+Date: Sun, 29 Jan 2023 21:41:56 +0000
+Message-ID: <210687.c1407777200@nixpkgs.nixlore.dev>
+In-Reply-To: <210687@nixpkgs.nixlore.dev>
+References: <210687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210602
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210687#issuecomment-1407777200
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 223666be26344def2413378b558f773ddd653e63.
+closing in favor of #213442
