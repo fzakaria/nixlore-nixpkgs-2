@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modsecurity_standalone: 2.9.6 -> 2.9.7
-Date: Sun, 29 Jan 2023 16:21:34 +0000
-Message-ID: <209807.c1407707373@nixpkgs.nixlore.dev>
-In-Reply-To: <209807@nixpkgs.nixlore.dev>
-References: <209807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Sun, 29 Jan 2023 19:47:26 +0000
+Message-ID: <209870.r1274288690@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209807#issuecomment-1407707373
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#pullrequestreview-1274288690
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2023-24021
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
