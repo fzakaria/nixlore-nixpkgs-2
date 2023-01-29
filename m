@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.servefile: 0.5.3 -> 0.5.4
-Date: Sun, 29 Jan 2023 03:37:28 +0000
-Message-ID: <213231.merged.1674963448@nixpkgs.nixlore.dev>
-In-Reply-To: <213231@nixpkgs.nixlore.dev>
-References: <213231@nixpkgs.nixlore.dev>
+Subject: Package request: hblock
+Date: Sun, 29 Jan 2023 03:37:40 +0000
+Message-ID: <213292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213231
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213292
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 475cbbfdc29cafbc14ad0439b84d02f4f386ff63.
+**Project description**
+hBlock is a POSIX-compliant shell script that gets a list of domains that serve ads, tracking scripts and malware from [multiple sources](https://github.com/hectorm/hblock/blob/master/SOURCES.md) and creates a [hosts file](https://en.wikipedia.org/wiki/Hosts_(file)), [among other formats](https://github.com/hectorm/hblock/blob/master/resources/alt-formats), that prevents one's system from connecting to them.
+
+**Metadata**
+
+* homepage URL: https://github.com/hectorm/hblock
+* source URL: https://github.com/hectorm/hblock
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213292
