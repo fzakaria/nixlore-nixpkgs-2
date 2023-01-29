@@ -1,32 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] electron_19: mark insecure
-Date: Sun, 29 Jan 2023 05:13:08 +0000
-Message-ID: <213299.patch.55046981cc33@nixpkgs.nixlore.dev>
-In-Reply-To: <213299@nixpkgs.nixlore.dev>
-References: <213299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfilt: init at 0.2.1
+Date: Sun, 29 Jan 2023 05:25:26 +0000
+Message-ID: <213293.r1274080673@nixpkgs.nixlore.dev>
+In-Reply-To: <213293@nixpkgs.nixlore.dev>
+References: <213293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213299/commits/55046981cc33a2f9a72e421ab3f2e3cfbd27bc14
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213293#pullrequestreview-1274080673
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its support ended on November 30, 2022.
----
- pkgs/development/tools/electron/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
-index 76f2bc427590..eee953862890 100644
---- a/pkgs/development/tools/electron/generic.nix
-+++ b/pkgs/development/tools/electron/generic.nix
-@@ -32,7 +32,7 @@ let
-       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ]
-       ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    knownVulnerabilities = optional (versionOlder version "18.0.0") "Electron version ${version} is EOL";
-+    knownVulnerabilities = optional (versionOlder version "20.0.0") "Electron version ${version} is EOL";
-   };
- 
-   fetcher = vers: tag: hash: fetchurl {
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
