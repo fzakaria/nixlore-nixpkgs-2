@@ -1,38 +1,31 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] muscle: fix pname
-Date: Sun, 29 Jan 2023 01:43:39 +0000
-Message-ID: <213269.patch.e5c51680fdc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] cloudlog: fix pname
+Date: Sun, 29 Jan 2023 01:43:40 +0000
+Message-ID: <213269.patch.d4f0fe781124@nixpkgs.nixlore.dev>
 In-Reply-To: <213269@nixpkgs.nixlore.dev>
 References: <213269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213269/commits/e5c51680fdc2d9f877089b5c226ff158c4e5a77d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213269/commits/d4f0fe781124efb4b4d1ee91c06d765732ca7e2a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/muscle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/radio/cloudlog/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/biology/muscle/default.nix b/pkgs/applications/science/biology/muscle/default.nix
-index 99d13d1ab895..86219f35f95a 100644
---- a/pkgs/applications/science/biology/muscle/default.nix
-+++ b/pkgs/applications/science/biology/muscle/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub }:
+diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
+index 641bda8fb861..76c18839bff7 100644
+--- a/pkgs/applications/radio/cloudlog/default.nix
++++ b/pkgs/applications/radio/cloudlog/default.nix
+@@ -6,7 +6,7 @@
+ , php}:
  
- stdenv.mkDerivation rec {
--  name   = "muscle";
-+  pname   = "muscle";
-   version = "5.1.0";
- 
+ stdenvNoCC.mkDerivation rec {
+-  name = "cloudlog";
++  pname = "cloudlog";
+   version = "2.4";
  
    src = fetchFromGitHub {
-     owner = "rcedgar";
--    repo = "${name}";
-+    repo = pname;
-     rev = "${version}";
-     hash = "sha256-NpnJziZXga/T5OavUt3nQ5np8kJ9CFcSmwyg4m6IJsk=";
-   };
