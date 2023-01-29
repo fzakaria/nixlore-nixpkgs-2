@@ -1,61 +1,46 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prosody: also enable cloud_notify_priority_tag/cloud_notify_filters
-Date: Sun, 29 Jan 2023 07:51:23 +0000
-Message-ID: <213320.patch.8403387352a9@nixpkgs.nixlore.dev>
-In-Reply-To: <213320@nixpkgs.nixlore.dev>
-References: <213320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-gamesdk: init at 3.2.1
+Date: Sun, 29 Jan 2023 07:53:58 +0000
+Message-ID: <213321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213320/commits/8403387352a94cc8889ab3b9555af6ceb4d3390b
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213321
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/prosody.nix | 18 ++++++++++++++++++
- pkgs/servers/xmpp/prosody/default.nix         |  2 ++
- 2 files changed, 20 insertions(+)
+###### Description of changes
+A library that allows programs to interface with Discord.
 
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index 008d325081aa..87e8d8f12bf6 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -108,6 +108,24 @@ let
-       '';
-     };
- 
-+    cloud_notify_priority_tag = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Include a priority tag within cloud notifications for e.g. calls with Sisikin IM.
-+        See <https://xeps.tigase.net/docs/push-notifications/priority/> for details.
-+      '';
-+    };
-+
-+    cloud_notify_filters = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Allow filtering cloud notifications so e.g. unknown senders will not trigger a cloud message on Siskin IM.
-+        See <https://xeps.tigase.net/docs/push-notifications/filters/unknown-senders/> for details.
-+      '';
-+    };
-+
-     pep = mkOption {
-       type = types.bool;
-       default = true;
-diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
-index e62967041d4e..b44c5b268354 100644
---- a/pkgs/servers/xmpp/prosody/default.nix
-+++ b/pkgs/servers/xmpp/prosody/default.nix
-@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
-   nixosModuleDeps = [
-     "cloud_notify"
-     "cloud_notify_encrypted"
-+    "cloud_notify_priority_tag"
-+    "cloud_notify_filters"
-     "vcard_muc"
-     "http_upload"
-   ];
+Note: Some games or applications might have this library vendored; I'm not sure how to discover those, just something to be aware of.
+
+(I'm not aware of a better homepage URL; if there's a better one, please link me to it!)
+
+This is a duplicate of #213233, as I was not careful with a shallow clone.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] ~~aarch64-linux~~ Not applicable
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213321
+base-commit: f75928f743771a45af270cee7848a07a2635f5b6
