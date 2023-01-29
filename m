@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pytautulli: 21.11.0 -> 23.1.0
-Date: Sun, 29 Jan 2023 09:53:18 +0000
-Message-ID: <213334.c1407615843@nixpkgs.nixlore.dev>
-In-Reply-To: <213334@nixpkgs.nixlore.dev>
-References: <213334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ca-certs-nss:_3.77_=E2=86=92_3.86?=
+Date: Sun, 29 Jan 2023 09:53:53 +0000
+Message-ID: <213309.merged.1674986033@nixpkgs.nixlore.dev>
+In-Reply-To: <213309@nixpkgs.nixlore.dev>
+References: <213309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213334#issuecomment-1407615843
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213309
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.tautulli
-- python310Packages.pytautulli
-- python311Packages.pytautulli
+Merged into master as feac9563b403d17bd08d869baaf91c6764cb902a.
