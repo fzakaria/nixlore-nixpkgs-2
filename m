@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] raft-canonical: 0.16.0 -> 0.17.1
-Date: Sun, 29 Jan 2023 17:19:04 +0000
-Message-ID: <213406.patch.b24f64bef4c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] raft-canonical: add lxd as reverse dependency to passthru.tests
+Date: Sun, 29 Jan 2023 17:19:05 +0000
+Message-ID: <213406.patch.524a512848a1@nixpkgs.nixlore.dev>
 In-Reply-To: <213406@nixpkgs.nixlore.dev>
 References: <213406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213406/commits/b24f64bef4c8cc814316f711fbb7f66477574c34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213406/commits/524a512848a15e49c0e071d78d15ac8913ccf039
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/raft-canonical/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/raft-canonical/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
-index 0fc885033e64..9649d3d17ff2 100644
+index 9649d3d17ff2..e2dd81b13877 100644
 --- a/pkgs/development/libraries/raft-canonical/default.nix
 +++ b/pkgs/development/libraries/raft-canonical/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, file, libuv, lz4 }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, file, libuv, lz4, lxd }:
  
  stdenv.mkDerivation rec {
    pname = "raft-canonical";
--  version = "0.16.0";
-+  version = "0.17.1";
+@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "raft";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qDLAEhknY+BB83OC6tfi7w/ZY/K492J5ZglLNUoBwbc=";
-+    hash = "sha256-P6IYl6xcsqXw1ilt6HYw757FL2syy1XePBVGbPAlz6Q=";
-   };
+   outputs = [ "dev" "out" ];
  
-   nativeBuildInputs = [ autoreconfHook file pkg-config ];
++  passthru.tests = {
++    inherit lxd;
++  };
++
+   meta = with lib; {
+     description = ''
+       Fully asynchronous C implementation of the Raft consensus protocol
