@@ -1,38 +1,40 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dqlite: 1.13.0 -> 1.14.0
-Date: Sun, 29 Jan 2023 17:19:06 +0000
-Message-ID: <213406.patch.2b449a128bf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dqlite: add lxd as reverse dependency to passthru.tests
+Date: Sun, 29 Jan 2023 17:19:07 +0000
+Message-ID: <213406.patch.9a8dd44914aa@nixpkgs.nixlore.dev>
 In-Reply-To: <213406@nixpkgs.nixlore.dev>
 References: <213406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213406/commits/2b449a128bf982e1f29d5623b3a75d815c3ac13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213406/commits/9a8dd44914aa7837776d66ddff3f7d8cb8f94cb7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/dqlite/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
-index 331fe93e90de..4a40d5359561 100644
+index 4a40d5359561..cb7b7466d053 100644
 --- a/pkgs/development/libraries/dqlite/default.nix
 +++ b/pkgs/development/libraries/dqlite/default.nix
-@@ -3,13 +3,13 @@
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, file, libuv
+-, raft-canonical, sqlite }:
++, raft-canonical, sqlite, lxd }:
  
  stdenv.mkDerivation rec {
    pname = "dqlite";
--  version = "1.13.0";
-+  version = "1.14.0";
+@@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KVQa11gw/8h3Be+52V44W2M+fd7sB35emrS/aUEUGl0=";
-+    hash = "sha256-x76f9Sw3BMgWSY7DLIqDjbggp/qVu8mJBtf4znTz9hA=";
-   };
+   outputs = [ "dev" "out" ];
  
-   nativeBuildInputs = [ autoreconfHook file pkg-config ];
++  passthru.tests = {
++    inherit lxd;
++  };
++
+   meta = with lib; {
+     description = ''
+       Expose a SQLite database over the network and replicate it across a
