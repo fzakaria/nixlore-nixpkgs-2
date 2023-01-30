@@ -1,35 +1,64 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/61] talon: patch required ssl version
-Date: Mon, 30 Jan 2023 10:02:38 +0000
-Message-ID: <213532.patch.607a8e1bbf33@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/61] python3Packages.attr: init at 0.3.2
+Date: Mon, 30 Jan 2023 10:02:39 +0000
+Message-ID: <213532.patch.9fa8662ec836@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/607a8e1bbf330a9f6dc98621acbd17fb82ba4deb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/9fa8662ec83629f43038949bd2bbfda1a97b12e0
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/accessibility/talon/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/attr/default.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/attr/default.nix
 
-diff --git a/pkgs/applications/accessibility/talon/default.nix b/pkgs/applications/accessibility/talon/default.nix
-index 6bbf2ed1f7cf..bf9bbb47eb1a 100644
---- a/pkgs/applications/accessibility/talon/default.nix
-+++ b/pkgs/applications/accessibility/talon/default.nix
-@@ -201,6 +201,12 @@ stdenv.mkDerivation rec {
-     ${if useBinarySkiaSharp then "cp lib/libSkiaSharp.so $out/lib" else ""}
-     ${if useBinaryWav2letter then "cp lib/libw2l-o.so $out/lib" else ""}
- 
-+    # openssl.out provides: libcrypto.so  libcrypto.so.3  libssl.so  libssl.so.3
-+    # but talon requires: libssl.so.1.1  libcrypto.so.1.1
-+    patchelf $out/bin/talon \
-+      --replace-needed libssl.so.1.1 libssl.so \
-+      --replace-needed libcrypto.so.1.1 libcrypto.so
+diff --git a/pkgs/development/python-modules/attr/default.nix b/pkgs/development/python-modules/attr/default.nix
+new file mode 100644
+index 000000000000..973fbb7f0445
+--- /dev/null
++++ b/pkgs/development/python-modules/attr/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
 +
-     # TODO copy some? dont copy all python
-     rm -rf resources/python
-     cp -r resources $out/opt/talon/resources
++buildPythonPackage rec {
++  pname = "attr";
++  version = "0.3.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-HO68p2gYHNzOmCdhGx1yjlkr5dKTkRU56j0LC/oRRvQ=";
++  };
++
++  pythonImportsCheck = [
++    "attr"
++  ];
++
++  meta = with lib; {
++    description = "Simple decorator to set attributes of target function or class in a DRY way";
++    homepage = "https://github.com/denis-ryzhkov/attr";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c6af3091cf24..103b4656e129 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -740,6 +740,8 @@ self: super: with self; {
+ 
+   attrdict = callPackage ../development/python-modules/attrdict { };
+ 
++  attr = callPackage ../development/python-modules/attr { };
++
+   attrs = callPackage ../development/python-modules/attrs { };
+ 
+   aubio = callPackage ../development/python-modules/aubio { };
