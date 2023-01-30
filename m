@@ -1,19 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: mangohud stopped working with soldier runtime beta
-Date: Mon, 30 Jan 2023 12:59:38 +0000
-Message-ID: <213366.c1408590970@nixpkgs.nixlore.dev>
-In-Reply-To: <213366@nixpkgs.nixlore.dev>
-References: <213366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraw_unstable: remove
+Date: Mon, 30 Jan 2023 13:07:44 +0000
+Message-ID: <213518.r1275131423@nixpkgs.nixlore.dev>
+In-Reply-To: <213518@nixpkgs.nixlore.dev>
+References: <213518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213366#issuecomment-1408590970
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213518#pullrequestreview-1275131423
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what you are talking about. I can change Proton version, controllers and launch options, etc. without a restart.
+Approved.
 
-I understand what you mean with prefix now, you mean the WINE/Proton prefixes Steam creates. Changing something about a prefix might require to shut down the game running in said prefix but not Steam.
+Changes look straight forward to me.
 
-Anyhow, I've restarted Steam countless of times while debugging this.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
