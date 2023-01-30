@@ -1,51 +1,95 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yaml-cpp*: Refactor, rename, adopt
-Date: Mon, 30 Jan 2023 02:15:46 +0000
-Message-ID: <213490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libyamlcpp: Refactor
+Date: Mon, 30 Jan 2023 02:15:47 +0000
+Message-ID: <213490.patch.bc4ed466562d@nixpkgs.nixlore.dev>
+In-Reply-To: <213490@nixpkgs.nixlore.dev>
+References: <213490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213490/commits/bc4ed466562d2941d7726b1f713536633aa4fe9b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Refactored `libyamlcpp` and `libyamlcpp_0_3` abit
-  - Enabled tests
-    - Checked that they pass on x86_64-linux
-    - Checked that they're not being built/run under cross-compilation
-  - Enabled on more platforms
-    - Tested with `pkgsCross.mingwW64.libyamlcpp`, `pkgsCross.mingwW64.libyamlcpp_0_3`
-- Renamed the packages so the names match upstream's project name & [the name in other package repos](https://repology.org/project/yaml-cpp/versions)
-  - `libyamlcpp` -> `yaml-cpp`
-  - `libyamlcpp_0_3` -> `yaml-cpp_0_3`
-- Adopted these packages
-  - It'll be needed for some Lomiri stuff :)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213490
-base-commit: 96d4702261d2b6238348d93e35d24373842cef59
+ .../libraries/libyaml-cpp/default.nix         | 43 ++++++++++++++-----
+ 1 file changed, 32 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libyaml-cpp/default.nix b/pkgs/development/libraries/libyaml-cpp/default.nix
+index 9b30ce19b1d8..c9468b10b99b 100644
+--- a/pkgs/development/libraries/libyaml-cpp/default.nix
++++ b/pkgs/development/libraries/libyaml-cpp/default.nix
+@@ -1,40 +1,61 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, fetchpatch }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, gitUpdater
++, cmake
++, fetchpatch
++}:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "libyaml-cpp";
++  pname = "yaml-cpp";
+   version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jbeder";
+     repo = "yaml-cpp";
+     rev = "yaml-cpp-${version}";
+-    sha256 = "sha256-2tFWccifn0c2lU/U1WNg2FHrBohjx8CXMllPJCevaNk=";
++    hash = "sha256-2tFWccifn0c2lU/U1WNg2FHrBohjx8CXMllPJCevaNk=";
+   };
+ 
+   patches = [
+     # https://github.com/jbeder/yaml-cpp/issues/774
+     # https://github.com/jbeder/yaml-cpp/pull/1037
+     (fetchpatch {
++      name = "yaml-cpp-Fix-generated-cmake-config.patch";
+       url = "https://github.com/jbeder/yaml-cpp/commit/4f48727b365962e31451cd91027bd797bc7d2ee7.patch";
+-      sha256 = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
++      hash = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
+     })
+     # TODO: Remove with the next release, when https://github.com/jbeder/yaml-cpp/pull/1058 is available
+     (fetchpatch {
+-      name = "libyaml-cpp-Fix-pc-paths-for-absolute-GNUInstallDirs.patchj";
++      name = "yaml-cpp-Fix-pc-paths-for-absolute-GNUInstallDirs.patch";
+       url = "https://github.com/jbeder/yaml-cpp/commit/328d2d85e833be7cb5a0ab246cc3f5d7e16fc67a.patch";
+-      sha256 = "12g5h7lxzd5v16ykay03zww5g28j3k69k228yr3v8fnmyv2spkfl";
++      hash = "sha256-1M2rxfbVOrRH9kiImcwcEolXOP8DeDW9Cbu03+mB5Yk=";
+     })
+   ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  strictDeps = true;
+ 
+-  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DYAML_CPP_BUILD_TESTS=OFF" ];
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    "-DYAML_CPP_BUILD_TOOLS=false"
++    "-DYAML_BUILD_SHARED_LIBS=${lib.boolToString (!stdenv.hostPlatform.isStatic)}"
++    "-DINSTALL_GTEST=false"
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "yaml-cpp-";
++  };
+ 
+   meta = with lib; {
+-    inherit (src.meta) homepage;
+     description = "A YAML parser and emitter for C++";
++    homepage = "https://github.com/jbeder/yaml-cpp";
+     license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ ];
++    platforms = platforms.all;
++    maintainers = with maintainers; [ OPNA2608 ];
+   };
+ }
