@@ -1,10 +1,12 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tidal-hifi: 4.3.1 -> 4.4.0
-Date: Mon, 30 Jan 2023 17:48:01 +0000
-Message-ID: <213613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tidal-hifi: 4.3.1 -> 4.4.0
+Date: Mon, 30 Jan 2023 17:48:02 +0000
+Message-ID: <213613.patch.27a9f28f54ca@nixpkgs.nixlore.dev>
+In-Reply-To: <213613@nixpkgs.nixlore.dev>
+References: <213613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213613/commits/27a9f28f54cac9e65ab7f9d2ca957133428965b2
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,50 @@ Content-Transfer-Encoding: 8bit
 - Replace alternateved as maintainer as discussed in https://github.com/NixOS/nixpkgs/pull/213190
 
 Closes #213190
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213613
-base-commit: 2c257a212e26cb9d81d70640aed733afc716aee6
+ pkgs/applications/audio/tidal-hifi/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
+index 8905351da533..93b8d3203534 100644
+--- a/pkgs/applications/audio/tidal-hifi/default.nix
++++ b/pkgs/applications/audio/tidal-hifi/default.nix
+@@ -37,11 +37,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tidal-hifi";
+-  version = "4.3.1";
++  version = "4.4.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${version}/tidal-hifi_${version}_amd64.deb";
+-    sha256 = "sha256-Q+K8oF1VEsuhmhPH6K3as1+71vCfaKCdzRzCIxtiXvE=";
++    sha256 = "sha256-6KlcxBV/zHN+ZnvIu1PcKNeS0u7LqhDqAjbXawT5Vv8=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
+@@ -109,13 +109,12 @@ stdenv.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}" \
+       "''${gappsWrapperArgs[@]}"
+     substituteInPlace $out/share/applications/tidal-hifi.desktop \
+-      --replace "/opt/tidal-hifi/tidal-hifi" "tidal-hifi" \
+-      --replace "/usr/share/icons/hicolor/0x0/apps/tidal-hifi.png" "tidal-hifi.png"
++      --replace "/opt/tidal-hifi/tidal-hifi" "tidal-hifi"
+ 
+     for size in 48 64 128 256 512; do
+       mkdir -p $out/share/icons/hicolor/''${size}x''${size}/apps/
+       convert $out/share/icons/hicolor/0x0/apps/tidal-hifi.png \
+-        -resize ''${size}x''${size} $out/share/icons/hicolor/''${size}x''${size}/apps/tidal-hifi.png
++        -resize ''${size}x''${size} $out/share/icons/hicolor/''${size}x''${size}/apps/icon.png
+     done
+   '';
+ 
+@@ -124,7 +123,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Mastermindzh/tidal-hifi";
+     changelog = "https://github.com/Mastermindzh/tidal-hifi/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ alternateved ];
++    maintainers = with maintainers; [ qbit ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
