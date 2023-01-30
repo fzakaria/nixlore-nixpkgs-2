@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: update recommended gzip settings
-Date: Mon, 30 Jan 2023 19:47:50 +0000
-Message-ID: <187994.rc1091072199@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 19:47:59 +0000
+Message-ID: <187994.rc1091072368@nixpkgs.nixlore.dev>
 In-Reply-To: <187994.rc1066926785@nixpkgs.nixlore.dev>
 References: <187994@nixpkgs.nixlore.dev> <187994.rc1066926785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187994#discussion_r1091072199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187994#discussion_r1091072368
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +        gzip_types ${lib.concatStringsSep " " compressMimeTypes};
 > +        gzip_buffers 32 8k;
 
-I doubt that this improves things and it could actually make things worse. The setting is depending on the page size of the OS and that will have memory alignment reasons. I tried to find a resource which explains why changing this would be a good idea and only found guides which just changed the setting with no explanation. 
-
-Since all the other settings make sense to me and are so recommended in nginx docs, I am just going to drop this and then merge it.
+```suggestion
+```
