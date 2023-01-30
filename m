@@ -1,15 +1,24 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.findlib: Allow built-in libraries to clash
-Date: Mon, 30 Jan 2023 19:18:55 +0000
-Message-ID: <213577.c1409203468@nixpkgs.nixlore.dev>
-In-Reply-To: <213577@nixpkgs.nixlore.dev>
-References: <213577@nixpkgs.nixlore.dev>
+Subject: add UsTaxes
+Date: Mon, 30 Jan 2023 19:21:16 +0000
+Message-ID: <213629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213577#issuecomment-1409203468
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213629
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien i think that's because you only have the musl compiler. We saw it in our OCaml overlays when compiling to arm64.
+**Project description**
+UsTaxes is a free, open-source tax filing application that can be used to file the Federal 1040 form. It is available in both [web](https://ustaxes.org/) and [desktop](https://github.com/ustaxes/UsTaxes/releases/) versions. It is provided free of charge and requires no sharing of personal data.
+
+**Metadata**
+
+* homepage URL:https://ustaxes.org/
+* source URL:https://github.com/ustaxes/UsTaxes
+* license: AGPL-3.0
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213629
