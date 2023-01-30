@@ -1,27 +1,37 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: unstable-2022-09-06 -> unstable-2023-03-31
-Date: Mon, 30 Jan 2023 22:17:04 +0000
-Message-ID: <213619.rc1091227093@nixpkgs.nixlore.dev>
-In-Reply-To: <213619.patch.5df6db9577b1@nixpkgs.nixlore.dev>
-References: <213619@nixpkgs.nixlore.dev> <213619.patch.5df6db9577b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vulkan-sdk: 1.3.236.0 -> 1.3.239.0
+Date: Mon, 30 Jan 2023 22:17:09 +0000
+Message-ID: <213631.c1409435825@nixpkgs.nixlore.dev>
+In-Reply-To: <213631@nixpkgs.nixlore.dev>
+References: <213631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213619#discussion_r1091227093
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213631#issuecomment-1409435825
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
-> @@ -1,30 +1,32 @@
-> [...]
-> -    rev = "cd36798a61a37652eb549d7dfcdf06d2028eddc4";
-> -    sha256 = "sha256-X2PzI2XJje4DpPh7gTtYnMIwerR1IDY53HImvEtFmF4=";
-> +    rev = "159496edc0609c953a813a41844bbb4f0ee22db4";
-> +    sha256 = "sha256-WqAlnwD/Q7+OUf2MuJfsFkruYQnlYahRCm1p+1zu8eA=";
->    };
->  
-> -  buildInputs = [ plasma-framework plasma-wayland-protocols qtwayland xorg.libpthreadstubs xorg.libXdmcp xorg.libSM wayland ];
-> +  buildInputs = [ plasma-framework plasma-wayland-protocols qtwayland xorg.libpthreadstubs xorg.libXdmcp xorg.libSM wayland kde-cli-tools ];
+Reverting that commit fixes the build failure. There might be a better way to detect the Darwin linker (use the `PLATFORM_ID`?), but I’ll leave that for someone familiar with CMake.
 
-Do you need kde-cli-tools in buildInputs? If the build process doesn't use them (and the only way they're used is the `lib.makeBinPath` below) then this is not needed.
+```diff
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index 32a3dfff9d4..e018e1ad2ee 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/KhronosGroup/glslang/commit/7627bd89583c5aafb8b38c81c15494019271fabf.patch";
+       hash = "sha256-1Dwhn78PG4gAGgEwTXpC+mkZRyvy8sTIsEvihXFeNaQ=";
+     })
++    # Upstream tries to detect the Darwin linker by checking for AppleClang, but it’s just Clang in nixpkgs.
++    # Revert the commit to allow the build to work on Darwin with the nixpkg Darwin Clang toolchain.
++    (fetchpatch {
++      name = "Fix-Darwin-linker-error.patch";
++      url = "https://github.com/KhronosGroup/glslang/commit/586baa35a47b3aa6ad3fa829a27f0f4206400668.patch";
++      hash = "sha256-paAl4E8GzogcxDEzn/XuhNH6XObp+i7WfArqAiuH4Mk=";
++      revert = true;
++    })
+   ];
+ 
+   postPatch = ''
+```
