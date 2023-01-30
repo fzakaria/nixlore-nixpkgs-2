@@ -1,39 +1,210 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ppsspp: refactor
-Date: Mon, 30 Jan 2023 10:03:27 +0000
-Message-ID: <213533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ppsspp: refactor
+Date: Mon, 30 Jan 2023 10:03:28 +0000
+Message-ID: <213533.patch.7c4e72f20572@nixpkgs.nixlore.dev>
+In-Reply-To: <213533@nixpkgs.nixlore.dev>
+References: <213533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213533/commits/7c4e72f205729ded6ad2a8a7242685b5e92dbb89
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213533
-base-commit: d803b5acd4de323d4ec2823053bb42fd92da5ffe
+ .../applications/emulators/ppsspp/default.nix | 135 +++++++++---------
+ pkgs/top-level/all-packages.nix               |   1 +
+ 2 files changed, 71 insertions(+), 65 deletions(-)
+
+diff --git a/pkgs/applications/emulators/ppsspp/default.nix b/pkgs/applications/emulators/ppsspp/default.nix
+index b300dc08268a..e730131ed6ff 100644
+--- a/pkgs/applications/emulators/ppsspp/default.nix
++++ b/pkgs/applications/emulators/ppsspp/default.nix
+@@ -12,89 +12,92 @@
+ , makeWrapper
+ , pkg-config
+ , python3
+-, qtbase ? null
+-, qtmultimedia ? null
++, qtbase
++, qtmultimedia
+ , snappy
+ , vulkan-loader
+ , wayland
+-, wrapQtAppsHook ? null
++, wrapQtAppsHook
+ , zlib
++, enableQt ? false
+ , enableVulkan ? true
+ , forceWayland ? false
+ }:
+ 
+ let
+-  enableQt = (qtbase != null);
+-  frontend = if enableQt then "Qt" else "SDL and headless";
+-  vulkanPath = lib.makeLibraryPath [ vulkan-loader ];
+-
+   # experimental, see https://github.com/hrydgard/ppsspp/issues/13845
+   vulkanWayland = enableVulkan && forceWayland;
+ in
+-  # Only SDL front end needs to specify whether to use Wayland
+-  assert forceWayland -> !enableQt;
+-  stdenv.mkDerivation (finalAttrs: {
+-    pname = "ppsspp"
+-      + lib.optionalString enableQt "-qt"
+-      + lib.optionalString (!enableQt) "-sdl"
+-      + lib.optionalString forceWayland "-wayland";
+-    version = "1.14.4";
++# Only SDL frontend needs to specify whether to use Wayland
++assert forceWayland -> !enableQt;
++stdenv.mkDerivation (self: {
++  pname = "ppsspp"
++          + lib.optionalString enableQt "-qt"
++          + lib.optionalString (!enableQt) "-sdl"
++          + lib.optionalString forceWayland "-wayland";
++  version = "1.14.4";
+ 
+-    src = fetchFromGitHub {
+-      owner = "hrydgard";
+-      repo = "ppsspp";
+-      rev = "v${finalAttrs.version}";
+-      fetchSubmodules = true;
+-      sha256 = "sha256-7xzhN8JIQD4LZg8sQ8rLNYZrW0nCNBfZFgzoKdoWbKc=";
+-    };
++  src = fetchFromGitHub {
++    owner = "hrydgard";
++    repo = "ppsspp";
++    rev = "v${self.version}";
++    fetchSubmodules = true;
++    sha256 = "sha256-7xzhN8JIQD4LZg8sQ8rLNYZrW0nCNBfZFgzoKdoWbKc=";
++  };
+ 
+-    postPatch = ''
+-      substituteInPlace git-version.cmake --replace unknown ${finalAttrs.src.rev}
+-      substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
+-    '';
++  postPatch = ''
++    substituteInPlace git-version.cmake --replace unknown ${self.src.rev}
++    substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
++  '';
+ 
+-    nativeBuildInputs = [
+-      cmake
+-      copyDesktopItems
+-      makeWrapper
+-      pkg-config
+-      python3
+-      wrapQtAppsHook
+-    ];
++  nativeBuildInputs = [
++    cmake
++    copyDesktopItems
++    makeWrapper
++    pkg-config
++    python3
++  ] ++ lib.optional enableQt wrapQtAppsHook;
+ 
+-    buildInputs = [
+-      SDL2
+-      ffmpeg
+-      (glew.override { enableEGL = forceWayland; })
+-      libzip
+-      qtbase
+-      qtmultimedia
+-      snappy
+-      zlib
+-    ] ++ lib.optional enableVulkan vulkan-loader
+-      ++ lib.optionals vulkanWayland [ wayland libffi ];
++  buildInputs = [
++    SDL2
++    ffmpeg
++    (glew.override { enableEGL = forceWayland; })
++    libzip
++    snappy
++    zlib
++  ] ++ lib.optionals enableQt [
++    qtbase
++    qtmultimedia
++  ] ++ lib.optional enableVulkan vulkan-loader
++  ++ lib.optionals vulkanWayland [ wayland libffi ];
+ 
+-    cmakeFlags = [
+-      "-DHEADLESS=${if enableQt then "OFF" else "ON"}"
+-      "-DOpenGL_GL_PREFERENCE=GLVND"
+-      "-DUSE_SYSTEM_FFMPEG=ON"
+-      "-DUSE_SYSTEM_LIBZIP=ON"
+-      "-DUSE_SYSTEM_SNAPPY=ON"
+-      "-DUSE_WAYLAND_WSI=${if vulkanWayland then "ON" else "OFF"}"
+-      "-DUSING_QT_UI=${if enableQt then "ON" else "OFF"}"
+-    ];
++  cmakeFlags = [
++    "-DHEADLESS=${if enableQt then "OFF" else "ON"}"
++    "-DOpenGL_GL_PREFERENCE=GLVND"
++    "-DUSE_SYSTEM_FFMPEG=ON"
++    "-DUSE_SYSTEM_LIBZIP=ON"
++    "-DUSE_SYSTEM_SNAPPY=ON"
++    "-DUSE_WAYLAND_WSI=${if vulkanWayland then "ON" else "OFF"}"
++    "-DUSING_QT_UI=${if enableQt then "ON" else "OFF"}"
++  ];
+ 
+-    desktopItems = [(makeDesktopItem {
++  desktopItems = [
++    (makeDesktopItem {
+       desktopName = "PPSSPP";
+       name = "ppsspp";
+       exec = "ppsspp";
+       icon = "ppsspp";
+       comment = "Play PSP games on your computer";
+       categories = [ "Game" "Emulator" ];
+-    })];
++    })
++  ];
+ 
+-    installPhase = ''
++  installPhase = let
++    vulkanPath = lib.makeLibraryPath [ vulkan-loader ];
++  in
++    ''
+       runHook preInstall
++
+       mkdir -p $out/share/{applications,ppsspp}
+     '' + (if enableQt then ''
+       install -Dm555 PPSSPPQt $out/bin/ppsspp
+@@ -108,14 +111,16 @@ in
+         --prefix LD_LIBRARY_PATH : ${vulkanPath} \
+     '' + "\n" + ''
+       mv assets $out/share/ppsspp
++
+       runHook postInstall
+     '';
+ 
+-    meta = with lib; {
+-      homepage = "https://www.ppsspp.org/";
+-      description = "A HLE Playstation Portable emulator, written in C++ (${frontend})";
+-      license = licenses.gpl2Plus;
+-      maintainers = with maintainers; [ AndersonTorres ];
+-      platforms = platforms.linux;
+-    };
+-  })
++  meta = with lib; {
++    homepage = "https://www.ppsspp.org/";
++    description = "A HLE Playstation Portable emulator, written in C++ ("
++                  ++ (if enableQt then "Qt" else "SDL + headless") ++ ")";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c859120680aa..74221e7ce549 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2149,6 +2149,7 @@ with pkgs;
+ 
+   ppsspp-qt = ppsspp.override {
+     inherit (libsForQt5) qtbase qtmultimedia wrapQtAppsHook;
++    enableQt = true;
+     enableVulkan = false; # https://github.com/hrydgard/ppsspp/issues/11628
+   };
+ 
