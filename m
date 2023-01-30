@@ -1,31 +1,27 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/docker: add "local" as valid logDriver option
-Date: Mon, 30 Jan 2023 16:04:50 +0000
-Message-ID: <213604.patch.30081adcd56e@nixpkgs.nixlore.dev>
-In-Reply-To: <213604@nixpkgs.nixlore.dev>
-References: <213604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: init at 0.10.0
+Date: Mon, 30 Jan 2023 16:06:03 +0000
+Message-ID: <213596.rc1090830191@nixpkgs.nixlore.dev>
+In-Reply-To: <213596.rc1090817492@nixpkgs.nixlore.dev>
+References: <213596@nixpkgs.nixlore.dev> <213596.rc1090817492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213604/commits/30081adcd56e046701a7209fd58f1695a442d660
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213596#discussion_r1090830191
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/docker.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/audio/spotify-player/default.nix b/pkgs/applications/audio/spotify-player/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  cargoSha256 = "sha256-QeQ3PYI5RmbJ+VQ9hLSTXgQXVVoID5zbRqSTrbWzVy8=";
+> +
+> +  nativeBuildInputs = [ pkg-config cmake ];
+> +  buildInputs = [ openssl alsa-lib dbus fontconfig ];
+> +
+> +  buildNoDefaultFeatures = true;
+> +  buildFeatures = [ "rodio-backend" "media-control" "image" "lyric-finder" ];
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index d9bd10ba1fc8..84fd6405e46d 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -100,7 +100,7 @@ in
- 
-     logDriver =
-       mkOption {
--        type = types.enum ["none" "json-file" "syslog" "journald" "gelf" "fluentd" "awslogs" "splunk" "etwlogs" "gcplogs"];
-+        type = types.enum ["none" "json-file" "syslog" "journald" "gelf" "fluentd" "awslogs" "splunk" "etwlogs" "gcplogs" "local"];
-         default = "journald";
-         description =
-           lib.mdDoc ''
+Sure. Done.
