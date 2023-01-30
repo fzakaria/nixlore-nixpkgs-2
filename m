@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.evdev: 1.6.0 -> 1.6.1
-Date: Mon, 30 Jan 2023 20:36:32 +0000
-Message-ID: <213551.merged.1675110992@nixpkgs.nixlore.dev>
-In-Reply-To: <213551@nixpkgs.nixlore.dev>
-References: <213551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/coredump: fix kernel.core_pattern truncation
+Date: Mon, 30 Jan 2023 20:40:09 +0000
+Message-ID: <213445.c1409302860@nixpkgs.nixlore.dev>
+In-Reply-To: <213445@nixpkgs.nixlore.dev>
+References: <213445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213551
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213445#issuecomment-1409302860
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52b7c0e7248799e0ab9906a4157ba783995b02d1.
+I opened a PR at https://github.com/systemd/systemd/issues/26261 - it would be nice if systemd would show a warning if sysctl.conf contains something that'll get truncated.
