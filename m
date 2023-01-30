@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydaikin: 2.8.0 -> 2.9.0
-Date: Mon, 30 Jan 2023 20:50:50 +0000
-Message-ID: <213541.c1409313437@nixpkgs.nixlore.dev>
-In-Reply-To: <213541@nixpkgs.nixlore.dev>
-References: <213541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcbor: 0.10.0 -> unstable-2023-01-29
+Date: Mon, 30 Jan 2023 21:10:16 +0000
+Message-ID: <213267.rc1091159696@nixpkgs.nixlore.dev>
+In-Reply-To: <213267.rc1091126919@nixpkgs.nixlore.dev>
+References: <213267@nixpkgs.nixlore.dev> <213267.rc1091126919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213541#issuecomment-1409313437
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213267#discussion_r1091159696
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant-component-tests.daikin python310Packages.pydaikin python311Packages.pydaikin
+> diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
+> @@ -13,28 +13,28 @@
+> [...]
+> -  ] ++ lib.optional finalAttrs.doCheck "-DWITH_TESTS=ON";
+> -
+> -  # 2 tests are not 32-bit clean: overflow size_t:
+> -  #   https://github.com/PJK/libcbor/issues/263
+> -  doCheck =
+> -    !stdenv.hostPlatform.is32bit
+> -    && (!stdenv.hostPlatform.isStatic)
+> +    "-DCMAKE_BUILD_TYPE=Release"
+
+Indeed! Also removed `DCMAKE_INSTALL_LIBDIR`.
