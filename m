@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.eventlet: 0.33.1 -> 0.33.3
-Date: Mon, 30 Jan 2023 13:15:09 +0000
-Message-ID: <213580.patch.df6cdf026fa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.dnspython: 2.2.1 -> 2.3.0
+Date: Mon, 30 Jan 2023 13:22:08 +0000
+Message-ID: <213580.c1408623607@nixpkgs.nixlore.dev>
 In-Reply-To: <213580@nixpkgs.nixlore.dev>
 References: <213580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213580/commits/df6cdf026fa15e5c648357d320cfdc5b7309819d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213580#issuecomment-1408623607
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eventlet/eventlet/compare/v0.33.1...v0.33.3
----
- pkgs/development/python-modules/eventlet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index e653bda8caac..0a7c6fa01d22 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.33.1";
-+  version = "0.33.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "eventlet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8tIvvTTCcIG56VaPZMhdzAKnFRsYV3YC9xcf47nh838=";
-+    hash = "sha256-iSSEZgPkK7RrZfU11z7hUk+JbFsCPH/SD16e+/f6TFU=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg build python310Packages.dnspython python311Packages.dnspython gnome-boxes faraday-cli virt-manager
