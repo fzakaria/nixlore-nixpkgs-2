@@ -1,55 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] kicad.base: expose binaries on darwin
-Date: Mon, 30 Jan 2023 10:54:06 +0000
-Message-ID: <213552.patch.47b039de9a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] rssguard: 4.2.7 -> 4.3.1
+Date: Mon, 30 Jan 2023 10:54:07 +0000
+Message-ID: <213552.patch.736fee745b97@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/47b039de9a83649195ab60c9c6222ab80bb78af7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/736fee745b97f2b31c403b7d3916b13f3d92cf46
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/kicad/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/feedreaders/rssguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index dcc13cf99cc6..9765d2fcc1e4 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -15,7 +15,7 @@
- , pname ? "kicad"
- , stable ? true
- , withOCC ? true
--, withNgspice ? true
-+, withNgspice ? !stdenv.isDarwin
- , libngspice
- , withScripting ? true
- , python3
-@@ -170,6 +170,7 @@ stdenv.mkDerivation rec {
-   # $out and $program_PYTHONPATH don't exist when makeWrapperArgs gets set?
-   installPhase =
-     let
-+      bin = if stdenv.isDarwin then "*.app/Contents/MacOS" else "bin";
-       tools = [ "kicad" "pcbnew" "eeschema" "gerbview" "pcb_calculator" "pl_editor" "bitmap2component" ];
-       utils = [ "dxf2idf" "idf2vrml" "idfcyl" "idfrect" "kicad2step" ];
-     in
-@@ -181,13 +182,13 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+index a5debadc8005..f1225f87eefb 100644
+--- a/pkgs/applications/networking/feedreaders/rssguard/default.nix
++++ b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+@@ -2,13 +2,13 @@
  
-         # wrap each of the directly usable tools
-         (map
--          (tool: "makeWrapper ${base}/bin/${tool} $out/bin/${tool} $makeWrapperArgs"
-+          (tool: "makeWrapper ${base}/${bin}/${tool} $out/bin/${tool} $makeWrapperArgs"
-             + optionalString (withScripting) " --set PYTHONPATH \"$program_PYTHONPATH\""
-           )
-           tools)
+ stdenv.mkDerivation rec {
+   pname = "rssguard";
+-  version = "4.2.7";
++  version = "4.3.1";
  
-         # link in the CLI utils
--        (map (util: "ln -s ${base}/bin/${util} $out/bin/${util}") utils)
-+        (map (util: "ln -s ${base}/${bin}/${util} $out/bin/${util}") utils)
+   src = fetchFromGitHub {
+     owner = "martinrotter";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-X5hZspl9IekhC8XXpZS285cmVZek2oxIV3tYOz/ZBec=";
++    sha256 = "sha256-hfUtxPGPhPC2VgGLLIaYHlEMpXHAPZ5fkLL0glhyQcY=";
+   };
  
-         "runHook postInstall"
-       ])
+   buildInputs =  [ qtwebengine qttools ];
