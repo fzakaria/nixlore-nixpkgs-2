@@ -1,27 +1,38 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] vulkan-sdk: 1.3.236.0 -> 1.3.239.0
-Date: Mon, 30 Jan 2023 19:24:49 +0000
-Message-ID: <213631@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] glslang: 1.3.236.0 -> 1.3.239.0
+Date: Mon, 30 Jan 2023 19:24:50 +0000
+Message-ID: <213631.patch.1c7f726a653a@nixpkgs.nixlore.dev>
+In-Reply-To: <213631@nixpkgs.nixlore.dev>
+References: <213631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213631/commits/1c7f726a653ae006f6b747e5e42f7f308baf8936
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Bumps to latest tags, check changelog: https://vulkan.lunarg.com/doc/sdk/1.3.239.0/linux/release_notes.html
-
-- Rebased current patches
-
-- Bumps vk-bootstrap to use Vulkan 1.1+ compatible headers.
-
-###### Things done
-
-Tested building `vulkan-tools`, which built `vulkan-headers`, `vulkan-loader`, and `glslang`. Building `vulkan-tools-lunarg` builds `vulkan-validation-layers`, that builds the spirv stack. I've built `vulkan-extension-layer` and `spirv-cross` and that closed the testing. All of this in `x86-64-linux`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213631
-base-commit: f482bbe2081cb3e993490762bacbba04d18aa54a
+ pkgs/development/compilers/glslang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index f5f46ff9f4f7..32a3dfff9d49 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -10,13 +10,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "glslang";
+-  version = "1.3.236.0";
++  version = "1.3.239.0";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+     rev = "sdk-${version}";
+-    hash = "sha256-iVcx1j7OMJEU4cPydNwQSFufTUiqq7GKp69Y6pEt7Wc=";
++    hash = "sha256-P2HG/oJXdB5nvU3zVnj2vSLJGQuDcZiQBfBBvuR66Kk=";
+   };
+ 
+   # These get set at all-packages, keep onto them for child drvs
