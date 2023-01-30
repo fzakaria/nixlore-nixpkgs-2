@@ -1,20 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyaftership: 21.11.0 -> 23.1.0
-Date: Mon, 30 Jan 2023 10:24:24 +0000
-Message-ID: <213539.c1408359323@nixpkgs.nixlore.dev>
-In-Reply-To: <213539@nixpkgs.nixlore.dev>
-References: <213539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] craftos-pc: 2.6.6 -> 2.7.3
+Date: Mon, 30 Jan 2023 10:25:09 +0000
+Message-ID: <213540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213539#issuecomment-1408359323
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213540
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #208549.
 
-  2 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- python310Packages.pyaftership
-- python311Packages.pyaftership
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213540
+base-commit: e6836e8294e199f89cfcccb032420283ac5223e9
