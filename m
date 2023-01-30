@@ -1,36 +1,50 @@
-From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestro: 1.21.2 -> 1.21.3
-Date: Mon, 30 Jan 2023 13:36:24 +0000
-Message-ID: <213584.patch.c9620640e873@nixpkgs.nixlore.dev>
-In-Reply-To: <213584@nixpkgs.nixlore.dev>
-References: <213584@nixpkgs.nixlore.dev>
+Subject: cmake: fixCmakeFiles string-replace is too greedy for /opt and /usr
+Date: Mon, 30 Jan 2023 13:37:04 +0000
+Message-ID: <213585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213584/commits/c9620640e8730535d5e401e09abdcff36a7028d7
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213585
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/maestro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+the string-replace in fixCmakeFiles is too greedy
 
-diff --git a/pkgs/development/mobile/maestro/default.nix b/pkgs/development/mobile/maestro/default.nix
-index f1a7c049d832..0df241ad3787 100644
---- a/pkgs/development/mobile/maestro/default.nix
-+++ b/pkgs/development/mobile/maestro/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "maestro";
--  version = "1.21.2";
-+  version = "1.21.3";
- 
-   src = fetchurl {
-     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${version}/maestro.zip";
--    sha256 = "1pd38izpwr19929pmqqqw9cvyf1sqzcmrywr7cyn9q8saxs97z8z";
-+    sha256 = "1sphkzknz4lidj3vxzvq31x6k6si32smn2yylibccv4p4hjwvn68";
-   };
- 
-   dontUnpack = true;
+https://github.com/NixOS/nixpkgs/blob/33d98d1407908781e55aef0674f8d0bad3bcd779/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L5-L13
+
+this breaks cmake files like [this](https://github.com/flashlight/flashlight/blob/a97cf69db1a2d8a10b61dbf7f900ed3804525e77/flashlight/fl/tensor/backend/jit/CMakeLists.txt#L7)
+
+```cmake
+include(${CMAKE_CURRENT_LIST_DIR}/opt/CMakeLists.txt)  # opt
+```
+
+where `/opt` is replaced by `/var/empty`, so the include fails
+
+```
+CMake Error at flashlight/fl/tensor/backend/jit/CMakeLists.txt:14 (include):
+  include could not find requested file:
+
+    /build/source/flashlight/fl/tensor/backend/jit/var/empty/CMakeLists.txt
+```
+
+workaround: override fixCmakeFiles
+
+```nix
+{
+  # workaround: dont patch cmake files
+  preConfigure = ''
+    fixCmakeFiles() { return; }
+  '';
+}
+```
+
+simple fix: remove `fixCmakeFiles`
+
+hard fix: patch (or sandbox) cmake to block access to `/usr` and `/opt`
+
+git blame: @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213585
