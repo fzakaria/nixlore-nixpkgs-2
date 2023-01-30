@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] infra: 0.20.0 -> 0.21.0
-Date: Mon, 30 Jan 2023 10:55:27 +0000
-Message-ID: <213552.patch.854eba8fabfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] nixos/tests/networking: fix evaluation
+Date: Mon, 30 Jan 2023 10:55:28 +0000
+Message-ID: <213552.patch.0a07951a6fe5@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/854eba8fabfa2798019fede3d3cdf13ec0f69b01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/0a07951a6fe5ad0840c7b429e80edee80897db87
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes commands such as `nix-build -A nixosTests.networking.scripted`.
+Currently this fails: "error: The option `nodes' is used but not
+defined."
 ---
- pkgs/tools/admin/infra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/networking.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/admin/infra/default.nix b/pkgs/tools/admin/infra/default.nix
-index 7c852ac35ec2..be2c8401efc2 100644
---- a/pkgs/tools/admin/infra/default.nix
-+++ b/pkgs/tools/admin/infra/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "infra";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "infrahq";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4sExRKq4J94cQYqjxaXCKa2aEeptCG+TTvrDOrJfBUg=";
-+    sha256 = "sha256-uz4wimhOfeHSL949m+biIhjfDwwEGnTiJWaz/r3Rsko=";
-   };
- 
--  vendorSha256 = "sha256-afbQQsluZjgliNxSOGcTS1DJwj7en5NpxtuzCDAyv98=";
-+  vendorHash = "sha256-qbmaebQcD3cN+tbmzzJbry0AXz2LZFMoqbcBwGGrRo4=";
- 
-   subPackages = [ "." ];
- 
+diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
+index 5d6f204ee839..c720c8068c87 100644
+--- a/nixos/tests/networking.nix
++++ b/nixos/tests/networking.nix
+@@ -952,6 +952,7 @@ let
+       '';
+     } else {
+       name = "RenameInterface";
++      nodes = { };
+       testScript = "";
+     };
+     # even with disabled networkd, systemd.network.links should work
