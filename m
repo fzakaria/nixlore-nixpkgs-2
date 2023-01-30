@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-dbfs: 2.0.5 -> 2.0.6
-Date: Mon, 30 Jan 2023 12:29:15 +0000
-Message-ID: <213564.c1408532919@nixpkgs.nixlore.dev>
-In-Reply-To: <213564@nixpkgs.nixlore.dev>
-References: <213564@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-fresh 7.4.2.3 fails to build on nixos-unstable.
+Date: Mon, 30 Jan 2023 12:34:40 +0000
+Message-ID: <213563.c1408539386@nixpkgs.nixlore.dev>
+In-Reply-To: <213563@nixpkgs.nixlore.dev>
+References: <213563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213564#issuecomment-1408532919
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213563#issuecomment-1408539386
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.aliyun-python-sdk-dbfs
-- python311Packages.aliyun-python-sdk-dbfs
+Duplicate of #212556, #212937, #212985, and #213502.
