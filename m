@@ -1,15 +1,15 @@
-From: "mirrexagon" <mirrexagon@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Kakoune plugin updates
-Date: Fri, 27 Jan 2023 22:31:54 +0000
-Message-ID: <169140.c1407144775@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 00:00:07 +0000
+Message-ID: <169140.merged.1675036807@nixpkgs.nixlore.dev>
 In-Reply-To: <169140@nixpkgs.nixlore.dev>
 References: <169140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169140#issuecomment-1407144775
-X-GitHub-Login: mirrexagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169140
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops yes - I've pushed updates to rebase on master and fix all the formatting issues (after missing bits of it several times...).
+Merged into master as 50438b6b475a7c7fa82f19369f5496190e81362e.
