@@ -1,24 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers: update 2023-01-30
-Date: Mon, 30 Jan 2023 03:09:10 +0000
-Message-ID: <213498@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_terraform-providers.minio:_1.10.0_=E2=86=92_1.11.0?=
+Date: Mon, 30 Jan 2023 03:09:11 +0000
+Message-ID: <213498.patch.2a9aa64806d5@nixpkgs.nixlore.dev>
+In-Reply-To: <213498@nixpkgs.nixlore.dev>
+References: <213498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213498/commits/2a9aa64806d58aef9c6286ab5e78ab4fe7282526
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/4040163382
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213498
-base-commit: 969e200bbe06a1a66022eea3b776dd6690e07b6b
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 08846a4ffe89..bee8591e4ae5 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -734,13 +734,13 @@
+     "vendorHash": "sha256-QxbZv6YMa5/I4bTeQBNdmG3EKtLEmstnH7HMiZzFJrI="
+   },
+   "minio": {
+-    "hash": "sha256-QMaK/c4Rv7rChiVVGY8JizqTfLY98HwONyu5qU/LPGQ=",
++    "hash": "sha256-dfbmjl5gqffSE1sg5QEwzzbMXoL4bEKSFxU1bEdSMPs=",
+     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
+     "owner": "aminueza",
+     "repo": "terraform-provider-minio",
+-    "rev": "v1.10.0",
++    "rev": "v1.11.0",
+     "spdx": "Apache-2.0",
+-    "vendorHash": "sha256-w/1eNrXK4Zpt80J1FidnhMAD0lhSskHMt/hrdrgfSYw="
++    "vendorHash": "sha256-M2MlZNS4o1/GhQYiI72JVuhgfbNwa5ERFJjhB3nTpmE="
+   },
+   "mongodbatlas": {
+     "hash": "sha256-OR9bvtg3DoJ4hFP/iqzQ1cFwWZYrUrzykN6sycd0Z6o=",
