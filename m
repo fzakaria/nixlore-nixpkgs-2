@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-logging: 3.4.0 -> 3.5.0
-Date: Mon, 30 Jan 2023 06:56:23 +0000
-Message-ID: <213499.merged.1675061783@nixpkgs.nixlore.dev>
-In-Reply-To: <213499@nixpkgs.nixlore.dev>
-References: <213499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.decompress:_1.5.1_=E2=86=92_1.5.2?=
+Date: Mon, 30 Jan 2023 06:57:56 +0000
+Message-ID: <213512.c1408085964@nixpkgs.nixlore.dev>
+In-Reply-To: <213512@nixpkgs.nixlore.dev>
+References: <213512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213512#issuecomment-1408085964
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5e6d953737bae9e6c91bbda8cb7cd2500528a13.
+Result of `nixpkgs-review pr 213512` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- liquidsoap
+
+  3 packages built:
+
+- comby
+- jackline
+- ligo
