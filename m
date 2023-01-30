@@ -1,48 +1,50 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.graphite-web: switch to github source
-Date: Mon, 30 Jan 2023 10:54:25 +0000
-Message-ID: <213552.patch.917f3cefb748@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.graphite-web: add patches for CVE-2022-4730, CVE-2022-4729 & CVE-2022-4728
+Date: Mon, 30 Jan 2023 10:54:26 +0000
+Message-ID: <213552.patch.d8793600c420@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/917f3cefb74828cae17a79ccdd106d38d75e820b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/d8793600c420298b3dcb9c495f144d3b5bb9de3d
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this includes the tests which will be useful when we enable them
-and also makes patches apply better
 ---
- .../python-modules/graphite-web/default.nix            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/graphite-web/default.nix        | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
-index 91def6f2886b..f5a59c6a4cd9 100644
+index f5a59c6a4cd9..babecf674f26 100644
 --- a/pkgs/development/python-modules/graphite-web/default.nix
 +++ b/pkgs/development/python-modules/graphite-web/default.nix
-@@ -4,7 +4,7 @@
- , cairocffi
+@@ -5,6 +5,7 @@
  , django
  , django_tagging
--, fetchPypi
-+, fetchFromGitHub
+ , fetchFromGitHub
++, fetchpatch
  , gunicorn
  , pyparsing
  , python-memcached
-@@ -24,9 +24,11 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Pxho1QWo2jJZYAMJx999bbELDVMr7Wp7wsssYPkc01o=";
-+  src = fetchFromGitHub {
-+    owner = "graphite-project";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-2HgCBKwLfxJLKMopoIdsEW5k/j3kNAiifWDnJ98a7Qo=";
+@@ -31,6 +32,19 @@ buildPythonPackage rec {
+     hash = "sha256-2HgCBKwLfxJLKMopoIdsEW5k/j3kNAiifWDnJ98a7Qo=";
    };
  
++  patches = [
++    (fetchpatch {
++      name = "CVE-2022-4730.CVE-2022-4729.CVE-2022-4728.part-1.patch";
++      url = "https://github.com/graphite-project/graphite-web/commit/9c626006eea36a9fd785e8f811359aebc9774970.patch";
++      sha256 = "sha256-JMmdhLqsaRhUG2FsH+yPNl+cR7O2YLfKFliL2GU0aAk=";
++    })
++    (fetchpatch {
++      name = "CVE-2022-4730.CVE-2022-4729.CVE-2022-4728.part-2.patch";
++      url = "https://github.com/graphite-project/graphite-web/commit/2f178f490e10efc03cd1d27c72f64ecab224eb23.patch";
++      sha256 = "sha256-NL7K5uekf3NlLa58aFFRPJT9ktjqBeNlWC4Htd0fRQ0=";
++    })
++  ];
++
    propagatedBuildInputs = [
+     cairocffi
+     django
