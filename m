@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediastreamer: 5.1.20 -> 5.1.55
-Date: Mon, 30 Jan 2023 01:02:02 +0000
-Message-ID: <186995.closed.1675040522@nixpkgs.nixlore.dev>
-In-Reply-To: <186995@nixpkgs.nixlore.dev>
-References: <186995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windmill: init at 1.60.0
+Date: Mon, 30 Jan 2023 21:52:05 +0000
+Message-ID: <186810.c1409406518@nixpkgs.nixlore.dev>
+In-Reply-To: <186810@nixpkgs.nixlore.dev>
+References: <186810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186995
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186810#issuecomment-1409406518
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Added the specific version of `librusty_v8` from `Cargo.toml`. Will add an automatic update scritpt later.
