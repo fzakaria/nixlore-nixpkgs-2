@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.findlib: Allow built-in libraries to clash
-Date: Mon, 30 Jan 2023 19:38:05 +0000
-Message-ID: <213577.c1409226561@nixpkgs.nixlore.dev>
-In-Reply-To: <213577@nixpkgs.nixlore.dev>
-References: <213577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vulkan-sdk: 1.3.236.0 -> 1.3.239.0
+Date: Mon, 30 Jan 2023 19:40:41 +0000
+Message-ID: <213631.c1409229464@nixpkgs.nixlore.dev>
+In-Reply-To: <213631@nixpkgs.nixlore.dev>
+References: <213631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213577#issuecomment-1409226561
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213631#issuecomment-1409229464
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool!
-
-However it would be nice to provide a way to reproduce the issue on vanilla nixpkgs so that I can review.
+@reckenrode can you bump https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.2.2 to accompany this PR? (I've bumped spirv-cross)
