@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ginkgo: 2.7.0 -> 2.7.1
-Date: Mon, 30 Jan 2023 19:55:14 +0000
-Message-ID: <213622.merged.1675108514@nixpkgs.nixlore.dev>
-In-Reply-To: <213622@nixpkgs.nixlore.dev>
-References: <213622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.126.0 -> 0.127.0
+Date: Mon, 30 Jan 2023 19:55:28 +0000
+Message-ID: <213614.r1275905384@nixpkgs.nixlore.dev>
+In-Reply-To: <213614@nixpkgs.nixlore.dev>
+References: <213614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213622
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213614#pullrequestreview-1275905384
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2a548a869b7ad6bf90d16756c5a9a884e46204b.
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
