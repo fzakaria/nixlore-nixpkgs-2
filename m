@@ -1,17 +1,25 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] burpsuite: 2021.12 -> 2022.12.7 and add desktop item
-Date: Mon, 30 Jan 2023 21:54:17 +0000
-Message-ID: <213559.c1409410008@nixpkgs.nixlore.dev>
-In-Reply-To: <213559@nixpkgs.nixlore.dev>
-References: <213559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.22.14 -> 3.22.15
+Date: Mon, 30 Jan 2023 21:54:57 +0000
+Message-ID: <213606.c1409410754@nixpkgs.nixlore.dev>
+In-Reply-To: <213606@nixpkgs.nixlore.dev>
+References: <213606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213559#issuecomment-1409410008
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213606#issuecomment-1409410754
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason my version omitted `${version}` in the derivation name, is that now the command to run burpsuite is
-`burpsuite-2022.12.7`
-:\
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-213606-to-release-22.11 origin/release-22.11
+cd .worktree/backport-213606-to-release-22.11
+git checkout -b backport-213606-to-release-22.11
+ancref=$(git merge-base d88425e91ca77d6041fd0c1801012bcbe0fae56b 92929e2cfeb4326f2765b40c00bc1e913d1199a8)
+git cherry-pick -x $ancref..92929e2cfeb4326f2765b40c00bc1e913d1199a8
+```
