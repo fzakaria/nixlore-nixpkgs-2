@@ -1,100 +1,79 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] go-lib: init at 5.8.27
-Date: Mon, 30 Jan 2023 07:48:50 +0000
-Message-ID: <213522.patch.732cfc79473d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] go-gir-generator: init at 2.2.0
+Date: Mon, 30 Jan 2023 07:48:51 +0000
+Message-ID: <213522.patch.ea00098756a2@nixpkgs.nixlore.dev>
 In-Reply-To: <213522@nixpkgs.nixlore.dev>
 References: <213522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213522/commits/732cfc79473d57728e16dd71c5d80c7b7aaf9897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213522/commits/ea00098756a2e2504ddee623c9849ce28ff04c42
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-s
 ---
- pkgs/desktops/deepin/default.nix              | 12 +++++
- .../deepin/go-package/go-lib/default.nix      | 45 +++++++++++++++++++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/desktops/deepin/go-package/go-lib/default.nix
+ pkgs/desktops/deepin/default.nix              |  1 +
+ .../go-package/go-gir-generator/default.nix   | 43 +++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/go-package/go-gir-generator/default.nix
 
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index ec3302908a05..3e01b43f1ed3 100644
+index 3e01b43f1ed3..ac17a10fe1a0 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -3,6 +3,15 @@ let
-   packages = self:
-   let
-     inherit (self) callPackage;
-+
-+    replaceAll = x: y: ''
-+      echo Replacing "${x}" to "${y}":
-+      for file in $(grep -rl "${x}"); do
-+        echo -- $file
-+        substituteInPlace $file \
-+          --replace "${x}" "${y}"
-+      done
-+    '';
-   in {
-     #### LIBRARIES
-     dtkcommon = callPackage ./library/dtkcommon { };
-@@ -25,6 +34,9 @@ let
-     deepin-editor = callPackage ./apps/deepin-editor { };
-     deepin-terminal = callPackage ./apps/deepin-terminal { };
+@@ -36,6 +36,7 @@ let
  
-+    #### Go Packages
-+    go-lib = callPackage ./go-package/go-lib { inherit replaceAll; };
-+
+     #### Go Packages
+     go-lib = callPackage ./go-package/go-lib { inherit replaceAll; };
++    go-gir-generator = callPackage ./go-package/go-gir-generator { };
+ 
      #### ARTWORK
      dde-account-faces = callPackage ./artwork/dde-account-faces { };
-     deepin-icon-theme = callPackage ./artwork/deepin-icon-theme { };
-diff --git a/pkgs/desktops/deepin/go-package/go-lib/default.nix b/pkgs/desktops/deepin/go-package/go-lib/default.nix
+diff --git a/pkgs/desktops/deepin/go-package/go-gir-generator/default.nix b/pkgs/desktops/deepin/go-package/go-gir-generator/default.nix
 new file mode 100644
-index 000000000000..3a6a8f03dfb5
+index 000000000000..7f377d2a6e74
 --- /dev/null
-+++ b/pkgs/desktops/deepin/go-package/go-lib/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/desktops/deepin/go-package/go-gir-generator/default.nix
+@@ -0,0 +1,43 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, fetchpatch
-+, replaceAll
-+, runtimeShell
++, go
++, pkg-config
++, libgudev
++, gobject-introspection
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "go-lib";
-+  version = "5.8.27";
++  pname = "go-gir-generator";
++  version = "2.2.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-ZV5zWu7UvNKVcVo79/iKMhF4H09rGyDCvEL61H05lZc=";
++    sha256 = "sha256-lFseui/M3+TyfYoa+rnS0cGhN6gdLrgpzgOwqzYcyPk=";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      name = "fix_IsDir_for_symlink";
-+      url = "https://github.com/linuxdeepin/go-lib/commit/79239904679dc70a11e1ac8e65670afcfdd7c122.patch";
-+      sha256 = "sha256-RsN9hK26i/W6P/+e1l1spCLdlgIEWTehhIW6POBOvW4=";
-+    })
++  nativeBuildInputs = [
++    pkg-config
++    go
 +  ];
 +
-+  postPatch = replaceAll "/bin/sh" "${runtimeShell}";
++  buildInputs = [
++    libgudev
++    gobject-introspection
++  ];
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/gocode/src/github.com/linuxdeepin/go-lib
-+    cp -a * $out/share/gocode/src/github.com/linuxdeepin/go-lib
-+    rm -r $out/share/gocode/src/github.com/linuxdeepin/go-lib/debian
-+    runHook postInstall
-+  '';
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "GOCACHE=$(TMPDIR)/go-cache"
++  ];
 +
 +  meta = with lib; {
-+    description = "Library containing many useful go routines for things such as glib, gettext, archive, graphic, etc";
-+    homepage = "https://github.com/linuxdeepin/go-lib";
++    description = "Generate static golang bindings for GObject";
++    homepage = "https://github.com/linuxdeepin/go-gir-generator";
 +    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
