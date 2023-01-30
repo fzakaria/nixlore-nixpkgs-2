@@ -1,66 +1,87 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] burpsuite: add desktop item and icon
-Date: Mon, 30 Jan 2023 11:40:20 +0000
-Message-ID: <213559.patch.64873373e648@nixpkgs.nixlore.dev>
-In-Reply-To: <213559@nixpkgs.nixlore.dev>
-References: <213559@nixpkgs.nixlore.dev>
+Subject: fetchurl succeeds on status http 300 Multiple Choices
+Date: Mon, 30 Jan 2023 11:43:32 +0000
+Message-ID: <213560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213559/commits/64873373e648daf104f607f52870fb0d44d8a189
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213560
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #201079, original credit goes to tboerger
----
- pkgs/tools/networking/burpsuite/default.nix | 22 ++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+`http 300 Multiple Choices` is a rare error when fetching by tag from github
 
-diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
-index 7a800045fd0f..986d58ea90f4 100644
---- a/pkgs/tools/networking/burpsuite/default.nix
-+++ b/pkgs/tools/networking/burpsuite/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, jdk, buildFHSUserEnv }:
-+{ lib, fetchurl, jdk, buildFHSUserEnv, unzip, makeDesktopItem }:
- let
-   version = "2022.12.7";
- 
-@@ -11,9 +11,19 @@ let
-     sha256 = "2e354c2aadc58267bc282dde462d20b3aca7108077eb141d49f89a16172763cf";
-   };
- 
-+  description = "An integrated platform for performing security testing of web applications";
-+  desktopItem = makeDesktopItem rec {
-+    name = "burpsuite";
-+    exec = name;
-+    icon = name;
-+    desktopName = "Burp Suite Community Edition";
-+    comment = description;
-+    categories = [ "Development" "Security" "System" ];
-+  };
-+
- in
- buildFHSUserEnv {
--  name = "burpsuite";
-+  name = "burpsuite-${version}";
- 
-   runScript = "${jdk}/bin/java -jar ${src}";
- 
-@@ -42,8 +52,14 @@ buildFHSUserEnv {
-     xorg.libXrandr
-   ];
- 
-+  extraInstallCommands = ''
-+    mkdir -p "$out/share/pixmaps"
-+    ${lib.getBin unzip}/bin/unzip -p ${src} resources/Media/icon64community.png > "$out/share/pixmaps/burpsuite.png"
-+    cp -r ${desktopItem}/share/applications $out/share
-+  '';
-+
-   meta = with lib; {
--    description = "An integrated platform for performing security testing of web applications";
-+    inherit description;
-     longDescription = ''
-       Burp Suite is an integrated platform for performing security testing of web applications.
-       Its various tools work seamlessly together to support the entire testing process, from
+workaround: fetch by commit hash
+
+problem: fetchurl does not throw on http 300
+
+https://github.com/NixOS/nixpkgs/blob/9eabff18b4665e1f9198396ef4297f70966b7251/pkgs/build-support/fetchurl/builder.sh#L45-L55
+
+`curl --fail` does not catch http 300
+
+example url:
+```console
+$ curl https://github.com/flashlight/wav2letter/archive/v0.2.tar.gz
+the given path has multiple possibilities: #<Git::Ref:0x00007f3eeb54ca00>, #<Git::Ref:0x00007f3eeb54c640>
+```
+```console
+$ curl https://github.com/flashlight/wav2letter/archive/v0.2.tar.gz -O --silent -w "%{http_code}"
+300
+```
+`fetchurl` is called by `fetchzip` is called by `fetchFromGitHub`
+
+failing fetchFromGitHub expression
+```sh
+nix-build -E 'with import <nixpkgs> {}; 
+fetchFromGitHub {
+  owner = "flashlight";
+  repo = "wav2letter";
+  rev = "v0.2";
+  sha256 = "";
+}
+'
+```
+```
+warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
+this derivation will be built:
+  /nix/store/dmgjlg8ncmdq5wgjzn5bzxd7dkmwcxv8-source.drv
+resolved derivation: '/nix/store/dmgjlg8ncmdq5wgjzn5bzxd7dkmwcxv8-source.drv' -> '/nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv'...
+building '/nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv'...
+
+trying https://github.com/flashlight/wav2letter/archive/v0.2.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   105  100   105    0     0    112      0 --:--:-- --:--:-- --:--:--   112
+unpacking source archive /build/v0.2.tar.gz
+tar: This does not look like a tar archive
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+do not know how to unpack source archive /build/v0.2.tar.gz
+error: builder for '/nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv' failed with exit code 1;
+       last 10 log lines:
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       > 100   105  100   105    0     0    112      0 --:--:-- --:--:-- --:--:--   112
+       > unpacking source archive /build/v0.2.tar.gz
+       > tar: This does not look like a tar archive
+       >
+       > gzip: stdin: not in gzip format
+       > tar: Child returned status 1
+       > tar: Error is not recoverable: exiting now
+       > do not know how to unpack source archive /build/v0.2.tar.gz
+       For full logs, run 'nix log /nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv'.
+error: build of '/nix/store/dmgjlg8ncmdq5wgjzn5bzxd7dkmwcxv8-source.drv' failed
+```
+> tar: This does not look like a tar archive
+
+because the downloaded file contains
+```
+the given path has multiple possibilities: #<Git::Ref:0x00007f3eeb54ca00>, #<Git::Ref:0x00007f3eeb54c640>
+```
+git blame: @davidak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213560
