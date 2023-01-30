@@ -1,39 +1,69 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_089/100]_gtksourceview5:_5.6.1_=E2=86=92_5.6.2?=
-Date: Mon, 30 Jan 2023 10:55:22 +0000
-Message-ID: <213552.patch.1d6645c65157@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] rust-bindgen: 0.61.0 -> 0.63.0
+Date: Mon, 30 Jan 2023 10:55:23 +0000
+Message-ID: <213552.patch.71de590a0baa@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/1d6645c6515771c1d0731a001a13ca99e2a229ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/71de590a0baabadd5721db09cae562c2c2d0f0e3
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtksourceview/-/compare/5.6.1...5.6.2
 ---
- pkgs/development/libraries/gtksourceview/5.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/bindgen/default.nix   | 6 +++---
+ pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
-index 506dcefcff3b..849c3caf2672 100644
---- a/pkgs/development/libraries/gtksourceview/5.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/5.x.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+index 444db1173225..cc2cb444a5d7 100644
+--- a/pkgs/development/tools/rust/bindgen/default.nix
++++ b/pkgs/development/tools/rust/bindgen/default.nix
+@@ -17,19 +17,19 @@ let
+       passthru.tests = {
+         simple-c = runCommandCC "simple-c-bindgen-tests" { } ''
+           echo '#include <stdlib.h>' > a.c
+-          ${self}/bin/bindgen a.c --whitelist-function atoi | tee output
++          ${self}/bin/bindgen a.c --allowlist-function atoi | tee output
+           grep atoi output
+           touch $out
+         '';
+         simple-cpp = runCommandCC "simple-cpp-bindgen-tests" { } ''
+           echo '#include <cmath>' > a.cpp
+-          ${self}/bin/bindgen a.cpp --whitelist-function erf -- -xc++ | tee output
++          ${self}/bin/bindgen a.cpp --allowlist-function erf -- -xc++ | tee output
+           grep erf output
+           touch $out
+         '';
+         with-lib = runCommandCC "zlib-bindgen-tests" { buildInputs = [ zlib ]; } ''
+           echo '#include <zlib.h>' > a.c
+-          ${self}/bin/bindgen a.c --whitelist-function compress | tee output
++          ${self}/bin/bindgen a.c --allowlist-function compress | tee output
+           grep compress output
+           touch $out
+         '';
+diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+index 95754d16502a..f9e8038b6b32 100644
+--- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
++++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
+@@ -7,15 +7,15 @@ let
+   rustfmt-nightly = rustfmt.override { asNightly = true; };
+ in rustPlatform.buildRustPackage rec {
+   pname = "rust-bindgen-unwrapped";
+-  version = "0.61.0";
++  version = "0.63.0";
  
- stdenv.mkDerivation rec {
-   pname = "gtksourceview";
--  version = "5.6.1";
-+  version = "5.6.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "ZZ2cydA0oRTwfn4TTugNd97ASXyxUWrlNpEZwvy52hY=";
-+    sha256 = "HxRsFW8TWmBJnZeeNXfJm24VoRFEV2er5iGbs0xUXHc=";
+   src = fetchCrate {
+     pname = "bindgen-cli";
+     inherit version;
+-    sha256 = "sha256-sKcKIAkUC2GfAZ4tJBNweXhoFzqO95iCpHgekpOyHzc=";
++    sha256 = "sha256-qynsHbcljbJyi4wq9AxEE7KIclnDqNTMFAW366JhBSo=";
    };
  
-   patches = [
+-  cargoSha256 = "sha256-P246tw5Kznpxav0LashIkLlmQGVB+aKbFUQQdmcASPw=";
++  cargoSha256 = "sha256-nOPJo6vWMAcG9VG03uceYyLiJfomFERViDCZ0vFnenY=";
+ 
+   buildInputs = [ clang.cc.lib ];
+ 
