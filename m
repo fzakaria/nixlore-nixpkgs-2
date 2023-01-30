@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] pure-maps: 3.1.1 -> 3.2.0
-Date: Mon, 30 Jan 2023 10:54:53 +0000
-Message-ID: <213552.patch.df464ec77195@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] mill: 0.10.10 -> 0.10.11
+Date: Mon, 30 Jan 2023 10:54:54 +0000
+Message-ID: <213552.patch.14971257e9cd@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/df464ec771955025974a2302a9da8a81c34e8b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/14971257e9cd0e85c0b2f312ee4d4fe26fbb71ab
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pure-maps/default.nix | 4 ++--
+ pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/pure-maps/default.nix b/pkgs/applications/misc/pure-maps/default.nix
-index 793e5291d5b5..0220778277c1 100644
---- a/pkgs/applications/misc/pure-maps/default.nix
-+++ b/pkgs/applications/misc/pure-maps/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
+index 966937deffa8..6ede440cc611 100644
+--- a/pkgs/development/tools/build-managers/mill/default.nix
++++ b/pkgs/development/tools/build-managers/mill/default.nix
+@@ -2,11 +2,11 @@
  
- mkDerivation rec {
-   pname = "pure-maps";
--  version = "3.1.1";
-+  version = "3.2.0";
+ stdenv.mkDerivation rec {
+   pname = "mill";
+-  version = "0.10.10";
++  version = "0.10.11";
  
-   src = fetchFromGitHub {
-     owner = "rinigus";
-     repo = "pure-maps";
-     rev = version;
--    hash = "sha256-ZPW2hNnaRfv5aTXqku7hPShN0leOuVEJ3T/OOTzwgXQ=";
-+    hash = "sha256-07Jk5ufYbBAa/UY1B0IoyuOAVt15rGCxCRXu3OeYyWU=";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}-assembly";
+-    hash = "sha256-Qen3z2qbgyHHYUscBh7Udc1/c82WDLnDIsZJF+tcR5M=";
++    hash = "sha256-B47C7sqOqiHa/2kC5lk/J1pXK61l1M5umVKaCfVO7cc=";
    };
  
+   nativeBuildInputs = [ makeWrapper ];
