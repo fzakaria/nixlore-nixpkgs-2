@@ -1,32 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] systemd: disable BPF for ARMv5
-Date: Mon, 30 Jan 2023 20:01:39 +0000
-Message-ID: <213635.patch.0da24fa3ba06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mesa: fix build for armv5tel
+Date: Mon, 30 Jan 2023 20:01:40 +0000
+Message-ID: <213635.patch.b538df31338b@nixpkgs.nixlore.dev>
 In-Reply-To: <213635@nixpkgs.nixlore.dev>
 References: <213635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213635/commits/0da24fa3ba069404faf7820767e01dd8e7ca1c3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213635/commits/b538df31338bc1b126202ba8b299ad1c721d0c2a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ARMv5 does not have hardware floating point, so can't build systemd's
-BPF code.
+Fixes: e7a2c65ab54 ("mesa: reorganize default driver list")
 ---
- pkgs/os-specific/linux/systemd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/mesa/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 4af13ea26af5..aa5bc8fe40bb 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -93,6 +93,7 @@
- , withHwdb ? true
- , withImportd ? !stdenv.hostPlatform.isMusl
- , withLibBPF ? lib.versionAtLeast buildPackages.llvmPackages.clang.version "10.0"
-+    && stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6" # assumes hard floats
-     && !stdenv.hostPlatform.isMips64   # see https://github.com/NixOS/nixpkgs/pull/194149#issuecomment-1266642211
- , withLocaled ? true
- , withLogind ? true
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 89526fbda7f4..56fa74e5c0c5 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -39,7 +39,11 @@
+       "amd" # AMD (aka RADV)
+       "microsoft-experimental" # WSL virtualized GPU (aka DZN/Dozen)
+       "swrast" # software renderer (aka Lavapipe)
+-      "virtio-experimental" # QEMU virtualized GPU (aka VirGL)
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isAarch -> lib.versionAtLeast stdenv.hostPlatform.parsed.cpu.version "6") [
++      # QEMU virtualized GPU (aka VirGL)
++      # Requires ATOMIC_INT_LOCK_FREE == 2.
++      "virtio-experimental"
+     ]
+     ++ lib.optionals stdenv.isAarch64 [
+       "broadcom" # Broadcom VC5 (Raspberry Pi 4, aka V3D)
