@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-node-shell: 1.6.0 -> 1.7.0
-Date: Mon, 30 Jan 2023 01:59:59 +0000
-Message-ID: <213410.merged.1675043999@nixpkgs.nixlore.dev>
-In-Reply-To: <213410@nixpkgs.nixlore.dev>
-References: <213410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: add package-option
+Date: Mon, 30 Jan 2023 02:02:32 +0000
+Message-ID: <213482.c1407878032@nixpkgs.nixlore.dev>
+In-Reply-To: <213482@nixpkgs.nixlore.dev>
+References: <213482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213410
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213482#issuecomment-1407878032
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8afc5921f9efd3621c828949ae8741559fedb4e9.
+```
+> Explanation: The documentation contains descriptions, examples, or defaults written in DocBook. NixOS is in the process of migrating from DocBook to Markdown, and DocBook is disallowed for in-tree modules. To change your contribution to use Markdown, apply mdDoc and literalMD and use the *MD variants of option creation functions where they are available. For example:
+```
+
+I haven't included a new DocBook/mdDoc-text here. Is it just to remove the calls? Didn't found the ticket for this/some guide.
