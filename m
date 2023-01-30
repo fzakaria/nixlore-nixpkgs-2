@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.3.1_=E2=86=92_4.4.0?=
-Date: Mon, 30 Jan 2023 15:13:33 +0000
-Message-ID: <213528.merged.1675091613@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 15:13:40 +0000
+Message-ID: <213528.c1408803929@nixpkgs.nixlore.dev>
 In-Reply-To: <213528@nixpkgs.nixlore.dev>
 References: <213528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213528#issuecomment-1408803929
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a737e433aaf90fb9a0605933e4af5fa42f801b8e.
+Thanks.
