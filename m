@@ -1,63 +1,38 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_002/100]_azpainter:_3.0.4_=E2=86=92_3.0.6?=
-Date: Mon, 30 Jan 2023 10:53:55 +0000
-Message-ID: <213552.patch.8ecc61a2e4f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] vpnc-scripts: unstable-2021-09-24 -> unstable-2023-01-03
+Date: Mon, 30 Jan 2023 10:53:56 +0000
+Message-ID: <213552.patch.b8f9441040af@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/8ecc61a2e4f3d2329f09d08d8391380c9eb92caf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/b8f9441040af873d552e6659bff6f9c408c859f5
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/azpainter/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/vpnc-scripts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/azpainter/default.nix b/pkgs/applications/graphics/azpainter/default.nix
-index 0e61da0041b6..a780fc039a14 100644
---- a/pkgs/applications/graphics/azpainter/default.nix
-+++ b/pkgs/applications/graphics/azpainter/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitLab
--, desktop-file-utils, shared-mime-info
-+, desktop-file-utils, shared-mime-info, ninja, pkg-config
- , libiconv
- , libX11, libXcursor, libXext, libXi
- , freetype, fontconfig
-@@ -9,18 +9,20 @@
+diff --git a/pkgs/tools/networking/vpnc-scripts/default.nix b/pkgs/tools/networking/vpnc-scripts/default.nix
+index a3b6b0f738ab..7b6a760f5f00 100644
+--- a/pkgs/tools/networking/vpnc-scripts/default.nix
++++ b/pkgs/tools/networking/vpnc-scripts/default.nix
+@@ -13,12 +13,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "azpainter";
--  version = "3.0.4";
-+  version = "3.0.6";
+ stdenv.mkDerivation {
+   pname = "vpnc-scripts";
+-  version = "unstable-2021-09-24";
++  version = "unstable-2023-01-03";
  
-   src = fetchFromGitLab {
-     owner = "azelpg";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-2gTTF1ti9bO24d75mhwyvJISSgMKdmp+oJVmgzEQHdY=";
-+    hash = "sha256-/shmLdZ4mCBZAeUuqJtCiUjeI8B5f/8dIGPqmXMjZ1I=";
+   src = fetchgit {
+     url = "https://gitlab.com/openconnect/vpnc-scripts.git";
+-    rev = "b749c2cadc2f32e2efffa69302861f9a7d4a4e5f";
+-    sha256 = "sha256-DDGpxzQBaOOG+MYDXnVEB6/Q4qmdNM+86XNRNl01UqU=";
++    rev = "22756827315bc875303190abb3756b5b1dd147ce";
++    hash = "sha256-EWrDyXg47Ur9mFutaG8+oYOCAW9AZowzwwJp3YbogIY=";
    };
  
-   nativeBuildInputs = [
-     desktop-file-utils # for update-desktop-database
-     shared-mime-info   # for update-mime-info
-+    ninja
-+    pkg-config
-   ];
- 
-   buildInputs = [
-@@ -30,6 +32,10 @@ stdenv.mkDerivation rec {
-     zlib
-   ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
- 
-+  preBuild = ''
-+    cd build
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+   nativeBuildInputs = [ makeWrapper ];
