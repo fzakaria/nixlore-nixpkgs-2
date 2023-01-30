@@ -1,35 +1,31 @@
-From: "nesnera" <nesnera@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: broadcom_sta fails to build on kernel 6.1.8
-Date: Mon, 30 Jan 2023 10:39:01 +0000
-Message-ID: <213547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-r: 0.4.0 -> 0.6.0
+Date: Mon, 30 Jan 2023 10:41:46 +0000
+Message-ID: <213545.rc1090451439@nixpkgs.nixlore.dev>
+In-Reply-To: <213545.patch.d966f15a423d@nixpkgs.nixlore.dev>
+References: <213545@nixpkgs.nixlore.dev> <213545.patch.d966f15a423d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213547
-X-GitHub-Login: nesnera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213545#discussion_r1090451439
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run `$ nix-shell -p linuxKernel.packages.linux_6_1.broadcom_sta` ([package](https://search.nixos.org/packages?channel=22.11&show=linuxKernel.packages.linux_6_1.broadcom_sta&from=0&size=50&sort=relevance&type=packages&query=linux_6_1.broadcom_sta))
+> diff --git a/pkgs/development/ocaml-modules/ocaml-r/default.nix b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+> @@ -1,10 +1,10 @@
+> [...]
+>  }:
+>  
+>  buildDunePackage rec {
+>    pname = "ocaml-r";
+> -  version = "0.4.0";
+> +  version = "0.6.0";
+>  
+>    useDune2 = true;
 
-### Build log
-[log](https://gist.github.com/nesnera/eabc32e06691888a845ddd149e37099f)
-
-### Notify maintainers
-@X9VoiD 
-
-### Metadata
-```$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.8, NixOS, 22.11 (Raccoon), 22.11.2028.def9e420d27`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```suggestion
+  duneVersion = "3";
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/213547
+(not tested)
