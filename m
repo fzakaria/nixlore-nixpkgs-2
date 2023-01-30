@@ -1,19 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gitlab-container-registry: init at v3.66.0-gitlab
-Date: Mon, 30 Jan 2023 11:37:36 +0000
-Message-ID: <213552.c1408469339@nixpkgs.nixlore.dev>
-In-Reply-To: <213552@nixpkgs.nixlore.dev>
-References: <213552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich: 4.0.3 -> 4.1
+Date: Mon, 30 Jan 2023 11:39:00 +0000
+Message-ID: <213460.merged.1675078740@nixpkgs.nixlore.dev>
+In-Reply-To: <213460@nixpkgs.nixlore.dev>
+References: <213460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552#issuecomment-1408469339
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213460
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gitlab-container-registry
+Merged into master as 425b82b4b2ad1f6348a547199cffc1e85c35aa6b.
