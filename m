@@ -1,31 +1,17 @@
-From: "bhoudebert" <bhoudebert@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Using docker during a nix build
-Date: Mon, 30 Jan 2023 08:42:12 +0000
-Message-ID: <213526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alt-ergo: fix src URL
+Date: Mon, 30 Jan 2023 08:42:17 +0000
+Message-ID: <213520.r1274689227@nixpkgs.nixlore.dev>
+In-Reply-To: <213520@nixpkgs.nixlore.dev>
+References: <213520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213526
-X-GitHub-Login: bhoudebert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213520#pullrequestreview-1274689227
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Changes requested.
 
-## Situation
-
-We are building a Rust application which need to contact at build time a live instance of a postgres instance (sqlx crate), so let's say a docker container. We know this is quite an unorthodox thing and we do not wish to use any offline pattern.
-
-We tried to move forward using `buildRustPackage`,but as expected, it does not work as is when it tries to connect to the database. We got either connection failure or cannot connect to docker (when we tried to start a docker container).
-
-## Questions
-
-- Is it possible to contact the host docker daemon via docker.sock?
-- Is there any way to start a daemon during the `buildPhase`?
-
-We are a bit short on how to solve that part and we really want to avoid at all cost using the `cargo sqlx prepare` (offline mode) as it does not totally enforce discrepancies between sql/schema.
-
-Thanks.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/213526
+They added a branch named the same as the tag (wtf?); use `refs/tags/${version}` rather than changing the fetcher.
