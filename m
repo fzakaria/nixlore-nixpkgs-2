@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos: Pulse without pulseaudio
-Date: Mon, 30 Jan 2023 16:10:53 +0000
-Message-ID: <181350.rc1090837168@nixpkgs.nixlore.dev>
-In-Reply-To: <181350@nixpkgs.nixlore.dev>
-References: <181350@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 16:21:12 +0000
+Message-ID: <181350.rc1090851813@nixpkgs.nixlore.dev>
+In-Reply-To: <181350.rc1090837168@nixpkgs.nixlore.dev>
+References: <181350@nixpkgs.nixlore.dev> <181350.rc1090837168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181350#discussion_r1090837168
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181350#discussion_r1090851813
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    # optionally enable 32bit pulseaudio support if pulseaudio is available
 > +    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.available;
 
-This will really only have an effect when PulseAudio is enabled:
+Right, so this change is a no-op. I'll revert it.
 
-https://github.com/roberth/nixpkgs/blob/64a8896374a5c1faa611b392e0ab2a631c556667/nixos/modules/config/pulseaudio.nix#L242-L248
+> set `services.pipewire.alsa.support32Bit` instead.
 
-For PipeWire, we will probably need to set `services.pipewire.alsa.support32Bit` instead.
+That will be up to the user. I don't think generalizing this would be particularly helpful, so I don't think this PR can help with that.
