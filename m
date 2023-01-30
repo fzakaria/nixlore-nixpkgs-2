@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-sans: convert to stdenvNoCC.mkDerivation
-Date: Mon, 30 Jan 2023 22:16:24 +0000
-Message-ID: <213654.c1409434982@nixpkgs.nixlore.dev>
-In-Reply-To: <213654@nixpkgs.nixlore.dev>
-References: <213654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: unstable-2022-09-06 -> unstable-2023-03-31
+Date: Mon, 30 Jan 2023 22:17:04 +0000
+Message-ID: <213619.rc1091227093@nixpkgs.nixlore.dev>
+In-Reply-To: <213619.patch.5df6db9577b1@nixpkgs.nixlore.dev>
+References: <213619@nixpkgs.nixlore.dev> <213619.patch.5df6db9577b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213654#issuecomment-1409434982
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213619#discussion_r1091227093
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213654` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
+> @@ -1,30 +1,32 @@
+> [...]
+> -    rev = "cd36798a61a37652eb549d7dfcdf06d2028eddc4";
+> -    sha256 = "sha256-X2PzI2XJje4DpPh7gTtYnMIwerR1IDY53HImvEtFmF4=";
+> +    rev = "159496edc0609c953a813a41844bbb4f0ee22db4";
+> +    sha256 = "sha256-WqAlnwD/Q7+OUf2MuJfsFkruYQnlYahRCm1p+1zu8eA=";
+>    };
+>  
+> -  buildInputs = [ plasma-framework plasma-wayland-protocols qtwayland xorg.libpthreadstubs xorg.libXdmcp xorg.libSM wayland ];
+> +  buildInputs = [ plasma-framework plasma-wayland-protocols qtwayland xorg.libpthreadstubs xorg.libXdmcp xorg.libSM wayland kde-cli-tools ];
 
-  1 package built:
-
-- open-sans
+Do you need kde-cli-tools in buildInputs? If the build process doesn't use them (and the only way they're used is the `lib.makeBinPath` below) then this is not needed.
