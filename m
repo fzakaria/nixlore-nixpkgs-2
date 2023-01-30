@@ -1,15 +1,19 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] poke: 2.4 -> 3.0
-Date: Mon, 30 Jan 2023 08:03:23 +0000
-Message-ID: <212675.c1408146806@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 08:05:50 +0000
+Message-ID: <212675.c1408149962@nixpkgs.nixlore.dev>
 In-Reply-To: <212675@nixpkgs.nixlore.dev>
 References: <212675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212675#issuecomment-1408146806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212675#issuecomment-1408149962
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg managed to build `aarch64-darwin`. Ready to review.
+Result of `nixpkgs-review pr 212675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- poke
