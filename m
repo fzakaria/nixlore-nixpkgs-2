@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-shelly-exporter: init at 1.0.0
-Date: Mon, 30 Jan 2023 20:34:07 +0000
-Message-ID: <213534.rc1091114393@nixpkgs.nixlore.dev>
-In-Reply-To: <213534.rc1090946987@nixpkgs.nixlore.dev>
-References: <213534@nixpkgs.nixlore.dev> <213534.rc1090946987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.evdev: 1.6.0 -> 1.6.1
+Date: Mon, 30 Jan 2023 20:36:32 +0000
+Message-ID: <213551.merged.1675110992@nixpkgs.nixlore.dev>
+In-Reply-To: <213551@nixpkgs.nixlore.dev>
+References: <213551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213534#discussion_r1091114393
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213551
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/shelly-exporter.nix b/pkgs/servers/monitoring/prometheus/shelly-exporter.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v" + version;
-> +    sha256 = "sha256-L0TuBDq5eEahQvzqd1WuvmXuQbbblCM+Nvj15IybnVo=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-BCrge2xLT4b4wpYA+zcsH64a/nfV8+HeZF7L49p2gEw=";
-> +
-> +  passthru.tests = { inherit (nixosTests.prometheus-exporters) shelly_exporter; };
-
-Oh. I think I did it. Let me know what you think.
+Merged into master as 52b7c0e7248799e0ab9906a4157ba783995b02d1.
