@@ -1,25 +1,23 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkdt: 0.5.1 -> 0.5.3
-Date: Mon, 30 Jan 2023 03:11:49 +0000
-Message-ID: <211534.c1407928394@nixpkgs.nixlore.dev>
-In-Reply-To: <211534@nixpkgs.nixlore.dev>
-References: <211534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] findex: init at 0.7.1
+Date: Mon, 30 Jan 2023 06:38:28 +0000
+Message-ID: <211336.rc1090223150@nixpkgs.nixlore.dev>
+In-Reply-To: <211336.rc1089982657@nixpkgs.nixlore.dev>
+References: <211336@nixpkgs.nixlore.dev> <211336.rc1089982657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211534#issuecomment-1407928394
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211336#discussion_r1090223150
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be fine, it should merge cleanly. 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -38711,4 +38711,7 @@ with pkgs;
+>    resgate = callPackage ../servers/resgate { };
+>  
+>    oversteer = callPackage ../applications/misc/oversteer { };
+> +
+> +  findex = callPackage ../applications/misc/findex { };
 
-On January 29, 2023 6:57:24 PM PST, Weijia Wang ***@***.***> wrote:
->Merged #211534 into master.
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/211534#event-8383652397
->You are receiving this because you were mentioned.
->
->Message ID: ***@***.***>
+may I ask how?
