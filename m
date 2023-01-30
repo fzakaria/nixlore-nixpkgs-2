@@ -1,16 +1,29 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arrow-cpp: 9.0.1 -> 11.0.0
-Date: Mon, 30 Jan 2023 10:29:52 +0000
-Message-ID: <213324.c1408368015@nixpkgs.nixlore.dev>
-In-Reply-To: <213324@nixpkgs.nixlore.dev>
-References: <213324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] craftos-pc: init plugins compatibility
+Date: Mon, 30 Jan 2023 10:29:58 +0000
+Message-ID: <213486.rc1090438426@nixpkgs.nixlore.dev>
+In-Reply-To: <213486.patch.124084b8e924@nixpkgs.nixlore.dev>
+References: <213486@nixpkgs.nixlore.dev> <213486.patch.124084b8e924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213324#issuecomment-1408368015
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213486#discussion_r1090438426
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recommend to rebase onto master (with a few conflicts) before running `nixpkgs-review` here.
-I rebuilt up to `pyarrow` on staging and had to disable checks for `libarchive`, `e2fsprogs`, and `python3Packages.ephemeral-port-reserve` to get there.
+> diff --git a/pkgs/applications/emulators/craftos-pc/wrapper.nix b/pkgs/applications/emulators/craftos-pc/wrapper.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      passthru.unwrapped = craftos-pc;
+> +
+> +      postBuild = ''
+> +        # wrapProgram can't operate on symlinks
+> +        rm "$out/bin/${craftos-pc.meta.mainProgram}"
+> +        makeWrapper "${craftos-pc}/bin/${craftos-pc.meta.mainProgram}" "$out/bin/${craftos-pc.meta.mainProgram}" ${mostMakeWrapperArgs}
+> +      '' + lib.optionalString stdenv.isDarwin ''
+> +        # wrapProgram can't operate on symlinks
+
+```suggestion
+```
+We already had this comment above
