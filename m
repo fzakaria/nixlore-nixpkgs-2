@@ -1,15 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.decompress:_1.5.1_=E2=86=92_1.5.2?=
-Date: Mon, 30 Jan 2023 07:00:23 +0000
-Message-ID: <213512.c1408087598@nixpkgs.nixlore.dev>
-In-Reply-To: <213512@nixpkgs.nixlore.dev>
-References: <213512@nixpkgs.nixlore.dev>
+Subject: Re: SD card does not boot on Raspberry PI 4 (or at least uart does not work)
+Date: Mon, 30 Jan 2023 07:01:26 +0000
+Message-ID: <213504.c1408088589@nixpkgs.nixlore.dev>
+In-Reply-To: <213504@nixpkgs.nixlore.dev>
+References: <213504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213512#issuecomment-1408087598
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213504#issuecomment-1408088589
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build comby dune-release jackline ligo liquidsoap
+Some more info:
+
+- Ethernet doesn't work or at least dhcp request is not sent
+- Firmware update doesn't help
