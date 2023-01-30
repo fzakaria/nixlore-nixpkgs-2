@@ -1,15 +1,21 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "damhiya" <damhiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsBuildBuild.pkgsi686Linux in pkgsCross is build for cross platform
-Date: Mon, 30 Jan 2023 13:50:23 +0000
-Message-ID: <212494.c1408663415@nixpkgs.nixlore.dev>
-In-Reply-To: <212494@nixpkgs.nixlore.dev>
-References: <212494@nixpkgs.nixlore.dev>
+Subject: Re: Suspend does not work
+Date: Mon, 30 Jan 2023 15:12:02 +0000
+Message-ID: <212415.c1408801376@nixpkgs.nixlore.dev>
+In-Reply-To: <212415@nixpkgs.nixlore.dev>
+References: <212415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212494#issuecomment-1408663415
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212415#issuecomment-1408801376
+X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For completeness, my original entry point to this was `stdenv_32bit` which uses `gcc_multi`. The typical approach in the packaging when software needs a 32-bit host compiler, I would expect, is to use `stdenv_32bit`. The same applies when I need it to compile some build tool during cross-compilation. I would simply use `buildPackages.stdenv_32bit` but that doesn't work, and neither does `buildPackages.buildPackages.stdenv_32bit`. Those environments consider a local system to be `i686` but a host system to be the cross-compilation target.
+After testing, I realized that downgrading pipewire does not solve the problem.
+I tried
+- reverting https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/f62c40c205f84d70d41fef3f3d361b0e4651a50e.patch
+- pipewire 0.3.63
+- pipewire 0.3.60
+
+~~But downgrading NixOS revision to https://github.com/NixOS/nixpkgs/commit/9930b3a9c2a364dde4235ed46664d8fffe932b7c gave me a system that suspend works. The version of pipewire in this revision is 0.3.64.~~ (It randomly works and sometimes doesn't)
