@@ -1,87 +1,30 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchurl succeeds on status http 300 Multiple Choices
-Date: Mon, 30 Jan 2023 11:43:32 +0000
-Message-ID: <213560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] cinnamon.cinnamon-common: various changes
+Date: Mon, 30 Jan 2023 11:45:35 +0000
+Message-ID: <213561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213560
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213561
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`http 300 Multiple Choices` is a rare error when fetching by tag from github
+###### Description of changes
 
-workaround: fetch by commit hash
+See commit message
 
-problem: fetchurl does not throw on http 300
+I will try to do some of the fix on upstream soon, this file is becoming more and more complex to me...
 
-https://github.com/NixOS/nixpkgs/blob/9eabff18b4665e1f9198396ef4297f70966b7251/pkgs/build-support/fetchurl/builder.sh#L45-L55
+###### Things done
 
-`curl --fail` does not catch http 300
-
-example url:
-```console
-$ curl https://github.com/flashlight/wav2letter/archive/v0.2.tar.gz
-the given path has multiple possibilities: #<Git::Ref:0x00007f3eeb54ca00>, #<Git::Ref:0x00007f3eeb54c640>
-```
-```console
-$ curl https://github.com/flashlight/wav2letter/archive/v0.2.tar.gz -O --silent -w "%{http_code}"
-300
-```
-`fetchurl` is called by `fetchzip` is called by `fetchFromGitHub`
-
-failing fetchFromGitHub expression
-```sh
-nix-build -E 'with import <nixpkgs> {}; 
-fetchFromGitHub {
-  owner = "flashlight";
-  repo = "wav2letter";
-  rev = "v0.2";
-  sha256 = "";
-}
-'
-```
-```
-warning: found empty hash, assuming 'sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='
-this derivation will be built:
-  /nix/store/dmgjlg8ncmdq5wgjzn5bzxd7dkmwcxv8-source.drv
-resolved derivation: '/nix/store/dmgjlg8ncmdq5wgjzn5bzxd7dkmwcxv8-source.drv' -> '/nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv'...
-building '/nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv'...
-
-trying https://github.com/flashlight/wav2letter/archive/v0.2.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   105  100   105    0     0    112      0 --:--:-- --:--:-- --:--:--   112
-unpacking source archive /build/v0.2.tar.gz
-tar: This does not look like a tar archive
-
-gzip: stdin: not in gzip format
-tar: Child returned status 1
-tar: Error is not recoverable: exiting now
-do not know how to unpack source archive /build/v0.2.tar.gz
-error: builder for '/nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv' failed with exit code 1;
-       last 10 log lines:
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       > 100   105  100   105    0     0    112      0 --:--:-- --:--:-- --:--:--   112
-       > unpacking source archive /build/v0.2.tar.gz
-       > tar: This does not look like a tar archive
-       >
-       > gzip: stdin: not in gzip format
-       > tar: Child returned status 1
-       > tar: Error is not recoverable: exiting now
-       > do not know how to unpack source archive /build/v0.2.tar.gz
-       For full logs, run 'nix log /nix/store/j2n3y6k9j7bwxa6wpkaljx6g3hw6kxkf-source.drv'.
-error: build of '/nix/store/dmgjlg8ncmdq5wgjzn5bzxd7dkmwcxv8-source.drv' failed
-```
-> tar: This does not look like a tar archive
-
-because the downloaded file contains
-```
-the given path has multiple possibilities: #<Git::Ref:0x00007f3eeb54ca00>, #<Git::Ref:0x00007f3eeb54c640>
-```
-git blame: @davidak
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/213560
+GitHub: https://github.com/NixOS/nixpkgs/pull/213561
+base-commit: c6ffb739b1a6f2c3570d4133bf1ac628b8659682
