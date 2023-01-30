@@ -1,41 +1,88 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/61] Revert "arrayfire: 3.7.3 -> 3.8.2"
-Date: Mon, 30 Jan 2023 10:02:35 +0000
-Message-ID: <213532.patch.84fb8b05229a@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/61] fftw cmake: fix cmakeFlags
+Date: Mon, 30 Jan 2023 10:02:36 +0000
+Message-ID: <213532.patch.544aaab3f84e@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/84fb8b05229a27dd25b9c01b804cd3425762763d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/544aaab3f84e29c7ec1a009ecd8650a2e149e4c3
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit cfad250876188c1e8e2b82d459bfbd72b82230a7.
-
-TODO: update patches for 3.8.2
 ---
- pkgs/development/libraries/arrayfire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/fftw/default.nix | 44 +++++++++++++--------
+ 1 file changed, 27 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
-index cb7c7af0c006..bc0da2ddea20 100644
---- a/pkgs/development/libraries/arrayfire/default.nix
-+++ b/pkgs/development/libraries/arrayfire/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
+index f3a3b96de95a..a56a9b9eaf1d 100644
+--- a/pkgs/development/libraries/fftw/default.nix
++++ b/pkgs/development/libraries/fftw/default.nix
+@@ -12,7 +12,7 @@
+ , enableFma ? stdenv.hostPlatform.fmaSupport
+ , enableMpi ? false
+ , mpi
+-, withDoc ? stdenv.cc.isGNU
++, enableFortran ? stdenv.cc.isGNU # generate Fortran wrapper with hardcoded gcc
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "arrayfire";
--  version = "3.8.2";
-+  version = "3.7.3";
+ with lib;
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+   '';
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ByXc9BoayT2URMbThLjMovYUkghumawbrtOPMnnUW6w=";
-+    sha256 = "0gcbg6b6gs38xhks5pp0vkcqs89zl7rh9982jqlzsd0h724qddw0";
-     fetchSubmodules = true;
-   };
+   outputs = [ "out" "dev" ];
+-  outputBin = "dev"; # fftw-wisdom
++  #outputBin = "dev"; # fftw-wisdom # not in cmake
+ 
+   nativeBuildInputs = [
+     gfortran
+@@ -51,22 +51,32 @@ stdenv.mkDerivation rec {
+     llvmPackages.openmp
+   ] ++ optional enableMpi mpi;
+ 
+-  configureFlags =
+-    [ "--enable-shared"
+-      "--enable-threads"
++  cmakeFlags =
++    let
++      # all x86_64 have sse2
++      # however, not all float sizes fit
++      enableSse2 = (stdenv.isx86_64 && (precision == "single" || precision == "double"));
++      enableSse = enableSse2;
++    in
++    [
++      "-DBUILD_SHARED_LIBS=ON"
++      #"-DBUILD_TESTS=ON" # default ON
++      "-DENABLE_OPENMP=ON" # Use OpenMP for multithreading
++      "-DENABLE_THREADS=ON" # Use pthread for multithreading
+     ]
+-    ++ optional (precision != "double") "--enable-${precision}"
+-    # all x86_64 have sse2
+-    # however, not all float sizes fit
+-    ++ optional (stdenv.isx86_64 && (precision == "single" || precision == "double") )  "--enable-sse2"
+-    ++ optional enableAvx "--enable-avx"
+-    ++ optional enableAvx2 "--enable-avx2"
+-    ++ optional enableAvx512 "--enable-avx512"
+-    ++ optional enableFma "--enable-fma"
+-    ++ [ "--enable-openmp" ]
+-    ++ optional enableMpi "--enable-mpi"
+-    # doc generation causes Fortran wrapper generation which hard-codes gcc
+-    ++ optional (!withDoc) "--disable-doc";
++    # default precision is double
++    ++ optional (precision == "single") "-DENABLE_FLOAT=ON"
++    ++ optional (precision == "long-double") "-DENABLE_LONG_DOUBLE=ON"
++    ++ optional (precision == "quad-precision") "-DENABLE_QUAD_PRECISION=ON"
++    ++ optional enableSse "-DENABLE_SSE=ON"
++    ++ optional enableSse2 "-DENABLE_SSE2=ON"
++    ++ optional enableAvx "-DENABLE_AVX=ON"
++    ++ optional enableAvx2 "-DENABLE_AVX2=ON"
++    #++ optional enableAvx512 "-DENABLE_AVX512=ON" # missing in cmake
++    #++ optional enableFma "-DENABLE_FMA=ON" # missing in cmake
++    #++ optional enableMpi "-DENABLE_MPI=ON" # missing in cmake
++    ++ optional (!enableFortran) "-DDISABLE_FORTRAN=ON"
++  ;
+ 
+   enableParallelBuilding = true;
  
