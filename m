@@ -1,19 +1,25 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: add package-option
-Date: Mon, 30 Jan 2023 02:02:32 +0000
-Message-ID: <213482.c1407878032@nixpkgs.nixlore.dev>
-In-Reply-To: <213482@nixpkgs.nixlore.dev>
-References: <213482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.16.6 -> 0.16.8
+Date: Mon, 30 Jan 2023 02:05:41 +0000
+Message-ID: <213415.c1407880300@nixpkgs.nixlore.dev>
+In-Reply-To: <213415@nixpkgs.nixlore.dev>
+References: <213415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213482#issuecomment-1407878032
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213415#issuecomment-1407880300
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> Explanation: The documentation contains descriptions, examples, or defaults written in DocBook. NixOS is in the process of migrating from DocBook to Markdown, and DocBook is disallowed for in-tree modules. To change your contribution to use Markdown, apply mdDoc and literalMD and use the *MD variants of option creation functions where they are available. For example:
-```
+Result of `nixpkgs-review pr 213415` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I haven't included a new DocBook/mdDoc-text here. Is it just to remove the calls? Didn't found the ticket for this/some guide.
+  1 package marked as broken and skipped:
+
+- liquidsoap
+
+  3 packages built:
+
+- awscli2
+- python310Packages.awscrt
+- python311Packages.awscrt
