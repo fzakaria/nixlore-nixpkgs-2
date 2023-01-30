@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fritzconnection: 1.10.3 -> 1.11.0
-Date: Mon, 30 Jan 2023 11:34:48 +0000
-Message-ID: <213554.c1408465619@nixpkgs.nixlore.dev>
-In-Reply-To: <213554@nixpkgs.nixlore.dev>
-References: <213554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gitlab-container-registry: init at v3.66.0-gitlab
+Date: Mon, 30 Jan 2023 11:37:36 +0000
+Message-ID: <213552.c1408469339@nixpkgs.nixlore.dev>
+In-Reply-To: <213552@nixpkgs.nixlore.dev>
+References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213554#issuecomment-1408465619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552#issuecomment-1408469339
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 213552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- home-assistant-component-tests.fritz
-- home-assistant-component-tests.fritzbox_callmonitor
-- python310Packages.fritzconnection
-- python311Packages.fritzconnection
+- gitlab-container-registry
