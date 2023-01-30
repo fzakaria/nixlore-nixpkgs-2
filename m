@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alt-ergo: fix src URL
-Date: Mon, 30 Jan 2023 09:47:18 +0000
-Message-ID: <213520.r1274809070@nixpkgs.nixlore.dev>
-In-Reply-To: <213520@nixpkgs.nixlore.dev>
-References: <213520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert 43 fonts to stdenvNoCC.mkDerivation
+Date: Mon, 30 Jan 2023 09:51:36 +0000
+Message-ID: <213527.merged.1675072296@nixpkgs.nixlore.dev>
+In-Reply-To: <213527@nixpkgs.nixlore.dev>
+References: <213527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213520#pullrequestreview-1274809070
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213527
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Merged into master as 231731a0349124471f3fbca3459590cb33e712ae.
