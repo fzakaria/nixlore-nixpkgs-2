@@ -1,30 +1,64 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/61] wav2letter_0_2 comment
-Date: Mon, 30 Jan 2023 10:02:07 +0000
-Message-ID: <213532.patch.64e228cdd114@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/61] flashlight_0_3: distributedOption true
+Date: Mon, 30 Jan 2023 10:02:08 +0000
+Message-ID: <213532.patch.976e271a2613@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/64e228cdd1141069bffa8623ba35de5546b8dc79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/976e271a261383c4ae467ad98a0653c421a1150b
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/accessibility/talon/wav2letter_0_2.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../libraries/science/math/flashlight/0_3.nix          | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/accessibility/talon/wav2letter_0_2.nix b/pkgs/applications/accessibility/talon/wav2letter_0_2.nix
-index 7021e7de1d02..6f3284f25613 100644
---- a/pkgs/applications/accessibility/talon/wav2letter_0_2.nix
-+++ b/pkgs/applications/accessibility/talon/wav2letter_0_2.nix
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
-     glog
-     # Use Flashlight's 0.3 branch
-     # https://github.com/flashlight/wav2letter/blob/93bffaef9caa9c8711ff383c1fce338e5cb5a506/CMakeLists.txt#L12
-+    # flashlight must be build in distributed mode for wav2letter++
-     flashlight_0_3
-   ];
+diff --git a/pkgs/development/libraries/science/math/flashlight/0_3.nix b/pkgs/development/libraries/science/math/flashlight/0_3.nix
+index 122702bfce2a..b683a46b3848 100644
+--- a/pkgs/development/libraries/science/math/flashlight/0_3.nix
++++ b/pkgs/development/libraries/science/math/flashlight/0_3.nix
+@@ -12,22 +12,18 @@
+ , mpi
+ , cudaPackages
+ , cudatoolkit
+-, glog
+-, gflags
+ , dnnl
+ #, gloo
+ , cudaSupport ? false # GPU backend
+ , cudnnSupport ? false # GPU backend
+-, ncclSupport ? false # GPU distributed training
+ , mklSupport ? false # CPU backend
+ , oneDNNSupport ? false # CPU backend
+ #, glooSupport ? false # CPU distributed training
+ , backendOption ? "CPU" # CUDA, CPU, OPENCL
+-#, distributedOption ? false
++, distributedOption ? true # needed for wav2letter
+ }:
+ 
+ let
+-  distributedOption = ncclSupport; # || glooSupport;
+   # TODO validate backendOption: assert ...
+ in
+ 
+@@ -68,7 +64,7 @@ stdenv.mkDerivation rec {
+     cudatoolkit
+   ]) ++ (lib.optionals (backendOption == "GPU" && cudnnSupport) [
+     cudaPackages.cudnn
+-  ]) ++ (lib.optionals (backendOption == "GPU" && ncclSupport) [
++  ]) ++ (lib.optionals (backendOption == "GPU" && distributedOption) [
+     cudaPackages.nccl
+   ]) ++ (lib.optionals (backendOption == "CPU" && mklSupport) [
+     mkl
+@@ -76,7 +72,7 @@ stdenv.mkDerivation rec {
+     dnnl
+   ]) ++ (lib.optionals (backendOption == "CPU" && oneDNNSupport) [
+     oneDNN
+-  ])/* ++ (lib.optionals (backendOption == "CPU" && glooSupport) [
++  ])/* TODO? ++ (lib.optionals (backendOption == "CPU" && distributedOption) [
+     gloo
+   ])*/;
  
