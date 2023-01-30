@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.enlighten: 1.11.1 -> 1.11.2
-Date: Mon, 30 Jan 2023 03:01:51 +0000
-Message-ID: <213496.patch.ce389aa7c608@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.enlighten: add changelog to meta
+Date: Mon, 30 Jan 2023 03:01:52 +0000
+Message-ID: <213496.patch.4f266763f34f@nixpkgs.nixlore.dev>
 In-Reply-To: <213496@nixpkgs.nixlore.dev>
 References: <213496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213496/commits/ce389aa7c608d0ad3c060b9272c251e09329aa99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213496/commits/4f266763f34f30a715c474a3d188f413e5c00ef3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/enlighten/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/enlighten/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/enlighten/default.nix b/pkgs/development/python-modules/enlighten/default.nix
-index 2d2e4c7a479a..6689822479ca 100644
+index 6689822479ca..f6568e691fa1 100644
 --- a/pkgs/development/python-modules/enlighten/default.nix
 +++ b/pkgs/development/python-modules/enlighten/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "enlighten";
--  version = "1.11.1";
-+  version = "1.11.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-V6vZij0/g0hO+fkfklX00jyLMJfs22R8e5sASdYAt/g=";
-+    hash = "sha256-koSGHe5aJy4OGjdYzT87cYCxvRdUh12naHbyp/Rsy2E=";
+@@ -47,6 +47,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Enlighten Progress Bar for Python Console Apps";
+     homepage = "https://github.com/Rockhopper-Technologies/enlighten";
++    changelog = "https://github.com/Rockhopper-Technologies/enlighten/releases/tag/${version}";
+     license = with licenses; [ mpl20 ];
+     maintainers = with maintainers; [ veprbl ];
    };
- 
-   propagatedBuildInputs = [
