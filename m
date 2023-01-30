@@ -1,86 +1,66 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libyamlcpp: Refactor
-Date: Mon, 30 Jan 2023 02:15:47 +0000
-Message-ID: <213490.patch.bc4ed466562d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libyamlcpp_0_3: Refactor
+Date: Mon, 30 Jan 2023 02:15:48 +0000
+Message-ID: <213490.patch.4cb50969147b@nixpkgs.nixlore.dev>
 In-Reply-To: <213490@nixpkgs.nixlore.dev>
 References: <213490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213490/commits/bc4ed466562d2941d7726b1f713536633aa4fe9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213490/commits/4cb50969147bbadd48b0b6964727db98b2b31508
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libyaml-cpp/default.nix         | 43 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 11 deletions(-)
+ .../libraries/libyaml-cpp/0.3.0.nix           | 34 +++++++++++--------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/libyaml-cpp/default.nix b/pkgs/development/libraries/libyaml-cpp/default.nix
-index 9b30ce19b1d8..c9468b10b99b 100644
---- a/pkgs/development/libraries/libyaml-cpp/default.nix
-+++ b/pkgs/development/libraries/libyaml-cpp/default.nix
-@@ -1,40 +1,61 @@
--{ lib, stdenv, fetchFromGitHub, cmake, fetchpatch }:
+diff --git a/pkgs/development/libraries/libyaml-cpp/0.3.0.nix b/pkgs/development/libraries/libyaml-cpp/0.3.0.nix
+index e379c3472679..fad3397b74b6 100644
+--- a/pkgs/development/libraries/libyaml-cpp/0.3.0.nix
++++ b/pkgs/development/libraries/libyaml-cpp/0.3.0.nix
+@@ -1,32 +1,38 @@
+-{ lib, stdenv, fetchFromGitHub, cmake }:
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, gitUpdater
 +, cmake
-+, fetchpatch
 +}:
  
  stdenv.mkDerivation rec {
 -  pname = "libyaml-cpp";
 +  pname = "yaml-cpp";
-   version = "0.7.0";
+   version = "0.3.0";
  
    src = fetchFromGitHub {
      owner = "jbeder";
      repo = "yaml-cpp";
-     rev = "yaml-cpp-${version}";
--    sha256 = "sha256-2tFWccifn0c2lU/U1WNg2FHrBohjx8CXMllPJCevaNk=";
-+    hash = "sha256-2tFWccifn0c2lU/U1WNg2FHrBohjx8CXMllPJCevaNk=";
+     rev = "release-${version}";
+-    sha256 = "sha256-pmgcULTXhl83+Wc8ZsGebnJ1t0XybHhUEJxDnEZE5x8=";
++    hash = "sha256-pmgcULTXhl83+Wc8ZsGebnJ1t0XybHhUEJxDnEZE5x8=";
    };
  
-   patches = [
-     # https://github.com/jbeder/yaml-cpp/issues/774
-     # https://github.com/jbeder/yaml-cpp/pull/1037
-     (fetchpatch {
-+      name = "yaml-cpp-Fix-generated-cmake-config.patch";
-       url = "https://github.com/jbeder/yaml-cpp/commit/4f48727b365962e31451cd91027bd797bc7d2ee7.patch";
--      sha256 = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
-+      hash = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
-     })
-     # TODO: Remove with the next release, when https://github.com/jbeder/yaml-cpp/pull/1058 is available
-     (fetchpatch {
--      name = "libyaml-cpp-Fix-pc-paths-for-absolute-GNUInstallDirs.patchj";
-+      name = "yaml-cpp-Fix-pc-paths-for-absolute-GNUInstallDirs.patch";
-       url = "https://github.com/jbeder/yaml-cpp/commit/328d2d85e833be7cb5a0ab246cc3f5d7e16fc67a.patch";
--      sha256 = "12g5h7lxzd5v16ykay03zww5g28j3k69k228yr3v8fnmyv2spkfl";
-+      hash = "sha256-1M2rxfbVOrRH9kiImcwcEolXOP8DeDW9Cbu03+mB5Yk=";
-     })
-   ];
- 
--  nativeBuildInputs = [ cmake ];
+-  # implement https://github.com/jbeder/yaml-cpp/commit/52a1378e48e15d42a0b755af7146394c6eff998c
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'option(YAML_BUILD_SHARED_LIBS "Build Shared Libraries" OFF)' \
+-                'option(YAML_BUILD_SHARED_LIBS "Build yaml-cpp shared library" ''${BUILD_SHARED_LIBS})'
+-  '';
 +  strictDeps = true;
  
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DYAML_CPP_BUILD_TESTS=OFF" ];
+-  nativeBuildInputs = [ cmake ];
 +  nativeBuildInputs = [
 +    cmake
 +  ];
-+
+ 
+-  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" "-DYAML_CPP_BUILD_TESTS=OFF" ];
 +  cmakeFlags = [
-+    "-DYAML_CPP_BUILD_TOOLS=false"
-+    "-DYAML_BUILD_SHARED_LIBS=${lib.boolToString (!stdenv.hostPlatform.isStatic)}"
-+    "-DINSTALL_GTEST=false"
++    "-DYAML_CPP_BUILD_TOOLS=${lib.boolToString doCheck}"
++    "-DBUILD_SHARED_LIBS=${lib.boolToString (!stdenv.hostPlatform.isStatic)}"
 +  ];
 +
 +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "yaml-cpp-";
-+  };
  
    meta = with lib; {
 -    inherit (src.meta) homepage;
