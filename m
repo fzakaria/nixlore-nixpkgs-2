@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.getmac: 0.8.3 -> 0.9.1
-Date: Mon, 30 Jan 2023 08:36:29 +0000
-Message-ID: <213462.merged.1675067789@nixpkgs.nixlore.dev>
-In-Reply-To: <213462@nixpkgs.nixlore.dev>
-References: <213462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.enlighten: 1.11.1 -> 1.11.2
+Date: Mon, 30 Jan 2023 08:36:39 +0000
+Message-ID: <213496.r1274681274@nixpkgs.nixlore.dev>
+In-Reply-To: <213496@nixpkgs.nixlore.dev>
+References: <213496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213496#pullrequestreview-1274681274
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01f6e17b96aa8e28ebc1645a5d79c05b6472c356.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
