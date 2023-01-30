@@ -1,16 +1,24 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: add AppImage derivation
-Date: Mon, 30 Jan 2023 16:49:52 +0000
-Message-ID: <207081.c1408971091@nixpkgs.nixlore.dev>
-In-Reply-To: <207081@nixpkgs.nixlore.dev>
-References: <207081@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Mon, 30 Jan 2023 16:51:36 +0000
+Message-ID: <207552.c1408973416@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207081#issuecomment-1408971091
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1408973416
+X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens : Please have a look and help decide, which is better. This now changes your derivation and doesn't just add a different one. 
-Without using the AppImage, essential integrations like Strava will not work, since the API Key is baked in the binary. Therefore I personally think it is more useful in the AppImage form (as it then uses the API keys of the developers)
+Thank you very much for the quick reply!
+For anyone reading this till the newer nixos-unstable drops  I got it working now via:
+```
+let
+  staging = import (builtins.fetchTarball "https://github.com/nixos/nixpkgs/tarball/staging-next") { config = config.nixpkgs.config; };
+in
+```
+```
+hardware.opengl.package = (pkgs.mesa.override { llvmPackages = staging.llvmPackages_15; enableOpenCL = false; }).drivers;
+```
