@@ -1,34 +1,28 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openvscode-server: fix build
-Date: Mon, 30 Jan 2023 13:32:59 +0000
-Message-ID: <213583.patch.abb2fde32d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] code-server: fix build
+Date: Mon, 30 Jan 2023 13:33:00 +0000
+Message-ID: <213583.patch.8696a5c96093@nixpkgs.nixlore.dev>
 In-Reply-To: <213583@nixpkgs.nixlore.dev>
 References: <213583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213583/commits/abb2fde32d4487241a3c934f31ed40ca1f333f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213583/commits/8696a5c9609385cdbc3d1f3319221f5de216ca33
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/openvscode-server/default.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/servers/code-server/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
-index e4f558c790b2..e6e7130e3fdb 100644
---- a/pkgs/servers/openvscode-server/default.nix
-+++ b/pkgs/servers/openvscode-server/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper, runCommand
-+{ lib, stdenv, fetchFromGitHub, buildGoModule, makeWrapper, runCommand
- , cacert, moreutils, jq, git, pkg-config, yarn, python3
- , esbuild, nodejs-16_x-openssl_1_1, libsecret, xorg, ripgrep
- , AppKit, Cocoa, Security, cctools }:
-@@ -17,12 +17,25 @@ let
-     aarch64-darwin = "darwin-arm64";
-   }.${system} or (throw "Unsupported system ${system}");
+diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
+index 44edf3be7a81..05808d605d26 100644
+--- a/pkgs/servers/code-server/default.nix
++++ b/pkgs/servers/code-server/default.nix
+@@ -11,12 +11,25 @@ let
+   yarn' = yarn.override { inherit nodejs; };
+   defaultYarnOpts = [ ];
  
 +  esbuild' = esbuild.override {
 +    buildGoModule = args: buildGoModule (args // rec {
