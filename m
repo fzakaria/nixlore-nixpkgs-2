@@ -1,41 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opentsdb: 2.4.0 -> 2.4.1
-Date: Mon, 30 Jan 2023 01:17:36 +0000
-Message-ID: <213485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchMavenArtifact: add classifier to filename
+Date: Mon, 30 Jan 2023 01:17:37 +0000
+Message-ID: <213485.patch.0bc28dafcdc0@nixpkgs.nixlore.dev>
+In-Reply-To: <213485@nixpkgs.nixlore.dev>
+References: <213485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213485/commits/0bc28dafcdc025e1ee5f6d6550789c34217e863c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-https://github.com/OpenTSDB/opentsdb/releases/tag/v2.4.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213485
-base-commit: b7701bfc73d9e4ac06349006c351aacac6b91632
+ pkgs/build-support/fetchmavenartifact/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchmavenartifact/default.nix b/pkgs/build-support/fetchmavenartifact/default.nix
+index efdbd0decf95..b1d8593e72d4 100644
+--- a/pkgs/build-support/fetchmavenartifact/default.nix
++++ b/pkgs/build-support/fetchmavenartifact/default.nix
+@@ -43,13 +43,15 @@ let
+       (lib.replaceStrings ["."] ["_"] artifactId) "-"
+       version
+     ];
++  suffix = if isNull classifier then "" else "-${classifier}";
++  filename = "${artifactId}-${version}${suffix}.jar";
+   mkJarUrl = repoUrl:
+     lib.concatStringsSep "/" [
+       (lib.removeSuffix "/" repoUrl)
+       (lib.replaceStrings ["."] ["/"] groupId)
+       artifactId
+       version
+-      "${artifactId}-${version}${lib.optionalString (!isNull classifier) "-${classifier}"}.jar"
++      filename
+     ];
+   urls_ =
+     if url != "" then [url]
+@@ -68,7 +70,7 @@ in
+     # packages packages that mention this derivation in their buildInputs.
+     installPhase = ''
+       mkdir -p $out/share/java
+-      ln -s ${jar} $out/share/java/${artifactId}-${version}.jar
++      ln -s ${jar} $out/share/java/${filename}
+     '';
+     # We also add a `jar` attribute that can be used to easily obtain the path
+     # to the downloaded jar file.
