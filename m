@@ -1,27 +1,37 @@
-From: "tehmatt" <tehmatt@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flac2all: init at version 5.1
-Date: Mon, 30 Jan 2023 00:09:43 +0000
-Message-ID: <206026.rc1090083889@nixpkgs.nixlore.dev>
-In-Reply-To: <206026.rc1080607663@nixpkgs.nixlore.dev>
-References: <206026@nixpkgs.nixlore.dev> <206026.rc1080607663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] syncthing: add support for untrusted devices
+Date: Mon, 30 Jan 2023 12:57:19 +0000
+Message-ID: <205653.c1408585792@nixpkgs.nixlore.dev>
+In-Reply-To: <205653@nixpkgs.nixlore.dev>
+References: <205653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206026#discussion_r1090083889
-X-GitHub-Login: tehmatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205653#issuecomment-1408585792
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/flac2all/default.nix b/pkgs/applications/audio/flac2all/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    # Hard requirements
-> +    python3Packages.pyzmq
-> +    flac
-> +    lame
-> +    # Optional deps
-> +    opusTools
-> +    vorbis-tools
-> +    ffmpeg
+I know it would break a lot of existing configurations, but wouldn't it be nice to turn `services.syncthing.folders.<name>.devices` into an attrset?
 
-Oh thanks, that makes sense.  We want to set our own path rather than rely on the user's path along with propagated inputs.
+This way the configuration would look like:
+```nix
+{
+  services.syncthing.folders = {
+    foo = {
+      path = "/var/lib/syncthing/foo";
+      devices = {
+        "b" = {};
+        "c" = {};
+      };
+    };
+    bar = {
+      path = "/var/lib/syncthing/bar";
+      devices = {
+        "c".encryptionPasswordFile = "${testPasswordFile}";
+      };
+    };
+  };       
+}
+```
+To make it backwards compatible or nice for the folder `foo` it could also support both a list and an attrset.
