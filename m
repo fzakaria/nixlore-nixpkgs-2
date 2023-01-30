@@ -1,15 +1,15 @@
-From: "maddiemort" <maddiemort@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sound often muted on gnome+pipewire
-Date: Mon, 30 Jan 2023 12:56:52 +0000
-Message-ID: <209155.c1408584766@nixpkgs.nixlore.dev>
-In-Reply-To: <209155@nixpkgs.nixlore.dev>
-References: <209155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt-extras: 2022-11-11 -> 2023-01-05
+Date: Mon, 30 Jan 2023 15:33:24 +0000
+Message-ID: <209432.merged.1675092804@nixpkgs.nixlore.dev>
+In-Reply-To: <209432@nixpkgs.nixlore.dev>
+References: <209432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209155#issuecomment-1408584766
-X-GitHub-Login: maddiemort
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209432
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if the issue I'm having is the same one, because I was on 5.17 before and I'm on 6.0 now, and I'm still having the problem.
+Merged into master as a92f046faf8426151c0cf5413f94fbc46e38b142.
