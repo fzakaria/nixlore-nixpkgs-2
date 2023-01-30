@@ -1,91 +1,43 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus-shelly-exporter: add NixOS module
-Date: Mon, 30 Jan 2023 10:07:35 +0000
-Message-ID: <213534.patch.9f17e032e7e7@nixpkgs.nixlore.dev>
-In-Reply-To: <213534@nixpkgs.nixlore.dev>
-References: <213534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.goodwe: 0.2.21 -> 0.2.22
+Date: Mon, 30 Jan 2023 10:15:37 +0000
+Message-ID: <213535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213534/commits/9f17e032e7e7c34ddf8c04472bee9d627951fc44
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213535
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/shelly.nix           | 27 +++++++++++++++++++
- nixos/tests/prometheus-exporters.nix          | 14 ++++++++++
- 3 files changed, 42 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/shelly.nix
+Diff: https://github.com/marcelblijleven/goodwe/compare/refs/tags/v0.2.21...v0.2.22
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index f3fbfb149ad7..b2132b62d678 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -64,6 +64,7 @@ let
-     "rspamd"
-     "rtl_433"
-     "script"
-+    "shelly"
-     "snmp"
-     "smartctl"
-     "smokeping"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/shelly.nix b/nixos/modules/services/monitoring/prometheus/exporters/shelly.nix
-new file mode 100644
-index 000000000000..b9cfd1b1e84a
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/shelly.nix
-@@ -0,0 +1,27 @@
-+{ config, lib, pkgs, options }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.prometheus.exporters.shelly;
-+in
-+{
-+  port = 9784;
-+  extraOpts = {
-+    metrics-file = mkOption {
-+      type = types.path;
-+      description = lib.mdDoc ''
-+        Path to the JSON file with the metric definitions
-+      '';
-+    };
-+  };
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = ''
-+        ${pkgs.prometheus-shelly-exporter}/bin/shelly_exporter \
-+          -metrics-file ${cfg.metrics-file} \
-+          -listen-address ${cfg.listenAddress}:${toString cfg.port}
-+      '';
-+    };
-+  };
-+}
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 5f50a3f87d5d..82d50da63818 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -1060,6 +1060,20 @@ let
-       '';
-     };
- 
-+    shelly = {
-+      exporterConfig = {
-+        enable = true;
-+        metrics-file = "${pkgs.writeText "test.json" ''{}''}";
-+      };
-+      exporterTest = ''
-+        wait_for_unit("prometheus-shelly-exporter.service")
-+        wait_for_open_port(9784)
-+        wait_until_succeeds(
-+            "curl -sSf 'localhost:9784/metrics'"
-+        )
-+      '';
-+    };
-+
-     script = {
-       exporterConfig = {
-         enable = true;
+Changelog: https://github.com/marcelblijleven/goodwe/releases/tag/v0.2.22
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213535
+base-commit: 0125b49eeb938a98a59b72e5a2d40999858a6727
