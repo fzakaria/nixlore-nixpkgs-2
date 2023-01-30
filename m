@@ -1,39 +1,33 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/61] wav2letter_0_2: FIXME flashlight must be build in distributed mode
-Date: Mon, 30 Jan 2023 10:02:15 +0000
-Message-ID: <213532.patch.b34ab436d70b@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/61] flashlight: fix distributed
+Date: Mon, 30 Jan 2023 10:02:16 +0000
+Message-ID: <213532.patch.3dd908ee9076@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/b34ab436d70b085e4c2b9f4b239583ade8cabd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/3dd908ee907603ef5d75da21aeaf78ca747d5d25
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../accessibility/talon/wav2letter_0_2.nix          | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/development/libraries/science/math/flashlight/0_3.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/accessibility/talon/wav2letter_0_2.nix b/pkgs/applications/accessibility/talon/wav2letter_0_2.nix
-index 6f3284f25613..6ecc470ecad4 100644
---- a/pkgs/applications/accessibility/talon/wav2letter_0_2.nix
-+++ b/pkgs/applications/accessibility/talon/wav2letter_0_2.nix
-@@ -1,3 +1,16 @@
-+/*
-+FIXME
-+
-+find_package(flashlight REQUIRED)
-+if (flashlight_FOUND)
-+  message(STATUS "flashlight found (include: ${FLASHLIGHT_INCLUDE_DIRS} lib: flashlight::flashlight )")
-+  if (NOT TARGET flashlight::Distributed)
-+    message(FATAL_ERROR "flashlight must be build in distributed mode for wav2letter++")
-+
-+-> try a newer version of wav2letter?
-+
-+*/
-+
- { lib
- , stdenv
- , fetchFromGitHub
+diff --git a/pkgs/development/libraries/science/math/flashlight/0_3.nix b/pkgs/development/libraries/science/math/flashlight/0_3.nix
+index 0e86a7efdbdc..3ffded52ec58 100644
+--- a/pkgs/development/libraries/science/math/flashlight/0_3.nix
++++ b/pkgs/development/libraries/science/math/flashlight/0_3.nix
+@@ -48,6 +48,10 @@ stdenv.mkDerivation rec {
+     ("-DFL_BUILD_DISTRIBUTED=" + (if distributedOption then "ON" else "OFF"))
+     # offline build
+     "-DFL_BUILD_STANDALONE=OFF"
++    ("-DUSE_GLOO=" + (if (backendOption == "CPU" && distributedOption) then "ON" else "OFF"))
++    ("-DUSE_NCCL=" + (if (backendOption == "GPU" && distributedOption) then "ON" else "OFF"))
++    # -DUSE_STATIC_CUDNN=OFF
++    #
+   ];
+ 
+   buildInputs = [
