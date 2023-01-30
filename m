@@ -1,67 +1,56 @@
-From: "Madoura" <madouura@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] composable_kernel: fix hydra workaround
-Date: Mon, 30 Jan 2023 10:54:02 +0000
-Message-ID: <213552.patch.94d55e9cd74e@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] bugdom: 1.3.2 -> 1.3.3
+Date: Mon, 30 Jan 2023 10:54:03 +0000
+Message-ID: <213552.patch.8b6b36990793@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/94d55e9cd74efb1d64d4093dd6e4d5d92a043ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/8b6b36990793857e4cf4ae1480c6006ede6e17ec
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/composable_kernel/default.nix          | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/games/bugdom/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
-index 9ced4e0a44d5..8b0ac955810e 100644
---- a/pkgs/development/libraries/composable_kernel/default.nix
-+++ b/pkgs/development/libraries/composable_kernel/default.nix
-@@ -28,8 +28,7 @@ let
-       "example"
-     ];
+diff --git a/pkgs/games/bugdom/default.nix b/pkgs/games/bugdom/default.nix
+index 75bcad2f0db1..9bceef012907 100644
+--- a/pkgs/games/bugdom/default.nix
++++ b/pkgs/games/bugdom/default.nix
+@@ -2,13 +2,13 @@
  
--    # There is now a release, but it's cpu-only it seems to be for a very specific purpose
--    # Thus, we're sticking with the develop branch for now...
-+    # ROCm 5.6 should release composable_kernel as stable with a tag in the future
-     src = fetchFromGitHub {
-       owner = "ROCmSoftwarePlatform";
-       repo = "composable_kernel";
-@@ -53,6 +52,7 @@ let
-       "-DCMAKE_CXX_COMPILER=hipcc"
-     ] ++ lib.optionals (gpuTargets != [ ]) [
-       "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-+      "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-     ] ++ lib.optionals buildTests [
-       "-DGOOGLETEST_DIR=${gtest.src}" # Custom linker names
-     ];
-@@ -82,7 +82,6 @@ let
-       license = with licenses; [ mit ];
-       maintainers = teams.rocm.members;
-       platforms = platforms.linux;
--      broken = buildExamples; # bin/example_grouped_gemm_xdl_bfp16] Error 139
-     };
-   });
+ stdenv.mkDerivation rec {
+   pname = "bugdom";
+-  version = "1.3.2";
++  version = "1.3.3";
  
-@@ -93,6 +92,7 @@ in stdenv.mkDerivation {
-   inherit (ck) pname version outputs src passthru meta;
+   src = fetchFromGitHub {
+     owner = "jorio";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-pgms2mipW1zol35LVCuU5+7mN7CBiVGFvu1CJ3CrGU0=";
++    hash = "sha256-oe7xxvoL82YF+EoIJDK6AfN3PmpqeGRlIsbaGx8xGeM=";
+     fetchSubmodules = true;
+   };
  
-   dontUnpack = true;
-+  dontPatch = true;
-   dontConfigure = true;
-   dontBuild = true;
- 
-@@ -109,4 +109,10 @@ in stdenv.mkDerivation {
-   '' + ''
-     runHook postInstall
+@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
+     # Passing this in cmakeFlags doesn't work because the path is hard-coded for Darwin
+     substituteInPlace cmake/FindSDL2.cmake \
+       --replace 'set(SDL2_LIBRARIES' 'set(SDL2_LIBRARIES "${SDL2}/lib/libSDL2.dylib") #'
++    # Expects plutil, which we don't have
++    sed -i '/plutil/d' CMakeLists.txt
    '';
-+
-+  # Fix paths
-+  preFixup = ''
-+    substituteInPlace $out/lib/cmake/composable_kernel/*.cmake \
-+      --replace "${ck}" "$out"
-+  '';
- }
+ 
+   buildInputs = [
+@@ -43,7 +45,7 @@ stdenv.mkDerivation rec {
+   '' + (if stdenv.hostPlatform.isDarwin then ''
+     mkdir -p $out/{bin,Applications}
+     mv {,$out/Applications/}Bugdom.app
+-    ln -s $out/{Applications/Bugdom.app/Contents/MacOS,bin}/Bugdom
++    makeWrapper $out/{Applications/Bugdom.app/Contents/MacOS,bin}/Bugdom
+   '' else ''
+     mkdir -p $out/share/bugdom
+     mv Data $out/share/bugdom
