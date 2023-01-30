@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.py-synologydsm-api: 1.0.8 -> 2.1.0
-Date: Mon, 30 Jan 2023 12:52:35 +0000
-Message-ID: <213575.c1408574947@nixpkgs.nixlore.dev>
-In-Reply-To: <213575@nixpkgs.nixlore.dev>
-References: <213575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] alt-ergo: fix src URL
+Date: Mon, 30 Jan 2023 12:55:05 +0000
+Message-ID: <213576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213575#issuecomment-1408574947
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213576
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #213520.
 
-  3 packages built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.synology_dsm
-- python310Packages.py-synologydsm-api
-- python311Packages.py-synologydsm-api
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213576
+base-commit: 25c40bfa2fdd3d3075bff34acd9d55b33ae4af33
