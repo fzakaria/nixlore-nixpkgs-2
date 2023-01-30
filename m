@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-outdated: 0.11.1 -> 0.11.2
-Date: Mon, 30 Jan 2023 06:26:42 +0000
-Message-ID: <212362.closed.1675060002@nixpkgs.nixlore.dev>
-In-Reply-To: <212362@nixpkgs.nixlore.dev>
-References: <212362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] defaultPkgConfigPackages: init
+Date: Mon, 30 Jan 2023 08:48:53 +0000
+Message-ID: <212282.merged.1675068533@nixpkgs.nixlore.dev>
+In-Reply-To: <212282@nixpkgs.nixlore.dev>
+References: <212282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212362
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212282
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 663c41affd45f58c45363fbb440705cadc258ff4.
