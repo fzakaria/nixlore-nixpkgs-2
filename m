@@ -1,27 +1,17 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Mon, 30 Jan 2023 11:13:24 +0000
-Message-ID: <210685.rc1090487706@nixpkgs.nixlore.dev>
-In-Reply-To: <210685.rc1089813909@nixpkgs.nixlore.dev>
-References: <210685@nixpkgs.nixlore.dev> <210685.rc1089813909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] nixos/wordpress: component directories should match name
+Date: Mon, 30 Jan 2023 11:17:47 +0000
+Message-ID: <210689.c1408440815@nixpkgs.nixlore.dev>
+In-Reply-To: <210689@nixpkgs.nixlore.dev>
+References: <210689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1090487706
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210689#issuecomment-1408440815
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/build-julia-package.nix b/pkgs/development/compilers/julia/build-julia-package.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +}:
-> +
-> +# Build an individual package
-> +{ fullPkgName ? "${attrs.pname}-${attrs.version}"
-> +
-> +, src
-> +
-> +, dontPatch ? false
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've deleted this as it's not really used. The other phases are disabled with the standard `dontConfigure`, `dontBuild`, ...
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1770
