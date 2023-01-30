@@ -1,37 +1,39 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "pedrovelho" <pedrovelho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add llvm packages 15
-Date: Mon, 30 Jan 2023 03:13:47 +0000
-Message-ID: <209536.c1407930145@nixpkgs.nixlore.dev>
-In-Reply-To: <209536@nixpkgs.nixlore.dev>
-References: <209536@nixpkgs.nixlore.dev>
+Subject: Re: Sound often muted on gnome+pipewire
+Date: Mon, 30 Jan 2023 09:27:03 +0000
+Message-ID: <209155.c1408256686@nixpkgs.nixlore.dev>
+In-Reply-To: <209155@nixpkgs.nixlore.dev>
+References: <209155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209536#issuecomment-1407930145
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209155#issuecomment-1408256686
+X-GitHub-Login: pedrovelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i cherry-picked this into https://github.com/milahu/nixpkgs/tree/flutter-engine/init and im getting `internal compiler error: Segmentation fault`
-> 
-> ```
-> [ 74%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMTargetObjectFile.cpp.o
-> In file included from /build/llvm-src-15.0.6/llvm/lib/Target/Mips/MipsPostLegalizerCombiner.cpp:38:
-> /build/llvm-src-15.0.6/llvm/build/lib/Target/Mips/MipsGenPostLegalizeGICombiner.inc:90:6: warning: 'bool {anonymous}::Mip>
->    90 | bool MipsGenPostLegalizerCombinerHelperRuleConfig::isRuleDisabled(unsigned RuleID) const {
->       |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> [ 74%] Building CXX object lib/Target/AMDGPU/CMakeFiles/LLVMAMDGPUCodeGen.dir/AMDGPUPromoteAlloca.cpp.o
-> [ 75%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMTargetTransformInfo.cpp.o
-> In file included from /build/llvm-src-15.0.6/llvm/include/llvm/CodeGen/MachineOutliner.h:20,
->                  from /build/llvm-src-15.0.6/llvm/include/llvm/CodeGen/TargetInstrInfo.h:27,
->                  from /build/llvm-src-15.0.6/llvm/lib/Target/Mips/MipsInstrInfo.h:27,
->                  from /build/llvm-src-15.0.6/llvm/lib/Target/Mips/MipsSEInstrInfo.h:16,
->                  from /build/llvm-src-15.0.6/llvm/lib/Target/Mips/MipsSEInstrInfo.cpp:13:
-> /build/llvm-src-15.0.6/llvm/include/llvm/CodeGen/MachineRegisterInfo.h:112:3: internal compiler error: Segmentation fault
->   112 |   }
->       |   ^
-> ```
-> 
-> [gnp7zdjb5jfqdx1a4lxfmi1l1dxdn3c5-llvm-15.0.6.drv.log.gz](https://github.com/NixOS/nixpkgs/files/10489552/gnp7zdjb5jfqdx1a4lxfmi1l1dxdn3c5-llvm-15.0.6.drv.log.gz)
+Same issue here, but it is also the same issue with pulse when disabling pipewire. It happens with wireplumber and pipewire-media-session. Restarting pipewire services is a valid workaround for me, I use:
 
-Do you get it on master ? Even with one jobs at the time ? if yes open an issue please, so we don't loose it here.
+```bash
+systemctl --user restart pipewire{,-pulse}.{socket,service}
+```
+
+The status of pipewire services show one suspected ALSA error:
+
+```bash
+systemctl --user restart pipewire{,-pulse}.{socket,service}
+...
+Jan 30 10:05:20 pipewire[****]: default: can't setup properties: No such file or directory
+Jan 30 10:05:20 pipewire[****]: default: can't setup properties: No such file or directory
+Jan 30 10:05:20 pipewire[****]: jack-device 0x5582e162bc38: can't open client: Input/output error
+Jan 30 10:05:20 pipewire[*]: ALSA lib parser.c:1194:(parse_sequence) error: sequence command 'devdisall' is ignored
+Jan 30 10:13:35 systemd[*]: pipewire.service: Current command vanished from the unit file, execution of the command list won't be resumed.
+...
+```
+
+I searched for this ALSA lib error and it has been fixed on version 1.2.8, i am on 1.2.7:
+https://github.com/alsa-project/alsa-ucm-conf/commit/c802ca0b7d8186413b728382f8310359afa6a144
+
+I am on kernel 5.15.85 and alsa-ucm-conf 1.2.7. I have a lenovo thinkpad X1 extreme gen 3.
+
+If I manage to get these updated I will report back here.
