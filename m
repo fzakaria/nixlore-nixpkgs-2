@@ -1,18 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Puddletag fails to run
-Date: Mon, 30 Jan 2023 20:51:34 +0000
-Message-ID: <212738.c1409314119@nixpkgs.nixlore.dev>
-In-Reply-To: <212738@nixpkgs.nixlore.dev>
-References: <212738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwl: 0.3.1 -> 0.4
+Date: Mon, 30 Jan 2023 23:07:34 +0000
+Message-ID: <212600.c1409495560@nixpkgs.nixlore.dev>
+In-Reply-To: <212600@nixpkgs.nixlore.dev>
+References: <212600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212738#issuecomment-1409314119
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#issuecomment-1409495560
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-pkgs.puddletag.overrideAttrs (old: { preFixup = (old.preFixup or "") + "\nwrapQtApp $out/bin/puddletag"; })
-```
-runs fine for me.
+I remember a similar error in labwc. I reported upstream and it was indeed a bug.
