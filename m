@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] mill: 0.10.10 -> 0.10.11
-Date: Mon, 30 Jan 2023 10:54:54 +0000
-Message-ID: <213552.patch.14971257e9cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] wayland: mark as broken on darwin
+Date: Mon, 30 Jan 2023 10:54:55 +0000
+Message-ID: <213552.patch.402f564e0293@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/14971257e9cd0e85c0b2f312ee4d4fe26fbb71ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/402f564e0293dfd1c5e98ba566d102abfae214c8
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/mill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/wayland/default.nix |  2 +-
+ pkgs/top-level/all-packages.nix                | 12 +++++++++++-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 966937deffa8..6ede440cc611 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index bb764d641436..8d229678a3c8 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -8,7 +8,7 @@
+ , wayland-scanner
+ , expat
+ , libxml2
+-, withLibraries ? stdenv.isLinux
++, withLibraries ? true
+ , libffi
+ , withDocumentation ? withLibraries && stdenv.hostPlatform == stdenv.buildPlatform
+ , graphviz-nox
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5087eea25cf8..82c0410b2a71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9020,7 +9020,17 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "mill";
--  version = "0.10.10";
-+  version = "0.10.11";
+   memtester = callPackage ../tools/system/memtester { };
  
-   src = fetchurl {
-     url = "https://github.com/com-lihaoyi/mill/releases/download/${version}/${version}-assembly";
--    hash = "sha256-Qen3z2qbgyHHYUscBh7Udc1/c82WDLnDIsZJF+tcR5M=";
-+    hash = "sha256-B47C7sqOqiHa/2kC5lk/J1pXK61l1M5umVKaCfVO7cc=";
-   };
+-  mesa-demos = callPackage ../tools/graphics/mesa-demos { };
++  mesa-demos =
++    let
++      wayland' = wayland.override { withLibraries = stdenv.isLinux; };
++    in
++    callPackage ../tools/graphics/mesa-demos {
++      wayland = wayland';
++      wayland-protocols = wayland-protocols.override {
++        wayland = wayland';
++        wayland-scanner = wayland'.bin;
++      };
++    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   mhonarc = perlPackages.MHonArc;
+ 
