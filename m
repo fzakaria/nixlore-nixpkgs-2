@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NRHelmi" <NRHelmi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreddit: 0.27.1 -> 0.28.0
-Date: Mon, 30 Jan 2023 13:16:11 +0000
-Message-ID: <213536.merged.1675084571@nixpkgs.nixlore.dev>
-In-Reply-To: <213536@nixpkgs.nixlore.dev>
-References: <213536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xteve: init at 2.2.0.200
+Date: Mon, 30 Jan 2023 13:24:32 +0000
+Message-ID: <213411.c1408627165@nixpkgs.nixlore.dev>
+In-Reply-To: <213411@nixpkgs.nixlore.dev>
+References: <213411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213536
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213411#issuecomment-1408627165
+X-GitHub-Login: NRHelmi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deb85c6b174184459895c33569f84706fec2a4df.
+> Well you need to learn Git I suppose.
+
+find it much easier than rebasing :grin:   :shrug:
