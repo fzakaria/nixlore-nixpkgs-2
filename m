@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Mon, 30 Jan 2023 20:12:12 +0000
-Message-ID: <213256.rc1091093673@nixpkgs.nixlore.dev>
-In-Reply-To: <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev> <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 20:21:07 +0000
+Message-ID: <213256.rc1091101587@nixpkgs.nixlore.dev>
+In-Reply-To: <213256.rc1091093673@nixpkgs.nixlore.dev>
+References: <213256@nixpkgs.nixlore.dev> <213256.rc1091093673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1091093673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1091101587
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        done
 > +      )
 
-If the man pages are already named correct, we can just use installManPage.
+we'll have to move them into a new subdirectory to do that, but that sounds good.
