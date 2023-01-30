@@ -1,26 +1,15 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwl: 0.3.1 -> 0.4
-Date: Mon, 30 Jan 2023 18:25:21 +0000
-Message-ID: <212600.rc1090992511@nixpkgs.nixlore.dev>
-In-Reply-To: <212600.rc1086939112@nixpkgs.nixlore.dev>
-References: <212600@nixpkgs.nixlore.dev> <212600.rc1086939112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos-render-docs: init, use for some manual rendering to docbook
+Date: Mon, 30 Jan 2023 18:26:07 +0000
+Message-ID: <212684.merged.1675103167@nixpkgs.nixlore.dev>
+In-Reply-To: <212684@nixpkgs.nixlore.dev>
+References: <212684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212600#discussion_r1090992511
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/dwl/default.nix b/pkgs/applications/window-managers/dwl/default.nix
-> @@ -88,9 +98,10 @@ stdenv.mkDerivation rec {
->        - Limited to 2000 SLOC to promote hackability
->        - Tied to as few external dependencies as possible
->      '';
-> -    license = licenses.gpl3Only;
-> -    maintainers = with maintainers; [ AndersonTorres ];
-> +    changelog = "https://github.com/djpohly/dwl/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = [ lib.maintainers.AndersonTorres ];
-
-I think this is fine since there is only one maintainer for now.
+Merged into master as 5b6dcece880b1fe45532b383e1c1f9574ddac4cf.
