@@ -1,54 +1,38 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/61] flashlight add opencl
-Date: Mon, 30 Jan 2023 10:01:57 +0000
-Message-ID: <213532.patch.7b96f5c2de8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/61] flashlight add cudnn
+Date: Mon, 30 Jan 2023 10:01:58 +0000
+Message-ID: <213532.patch.20e67d024834@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/7b96f5c2de8b4397ebdc2415dec285e1cf8ceab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/20e67d024834621a1d185502131f87e43c002d81
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/flashlight/default.nix           | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/flashlight/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/science/math/flashlight/default.nix b/pkgs/development/libraries/science/math/flashlight/default.nix
-index 22524dabc282..198439d965f1 100644
+index 198439d965f1..c157262ea4a7 100644
 --- a/pkgs/development/libraries/science/math/flashlight/default.nix
 +++ b/pkgs/development/libraries/science/math/flashlight/default.nix
-@@ -2,13 +2,14 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, pkg-config
- , googletest
- , cereal
- , arrayfire
- , oneDNN
+@@ -10,6 +10,7 @@
  , mkl
  , mpi
--, pkg-config
-+, opencl
+ , opencl
++, cudaPackages
  }:
  
  stdenv.mkDerivation rec {
-@@ -27,13 +28,14 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    pkg-config
-     googletest
-     cereal
-     arrayfire
-     oneDNN
+@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
      mkl
      mpi
--    pkg-config
-+    opencl
+     opencl
++    cudaPackages.cudnn
    ];
  
    # workaround for https://github.com/NixOS/nixpkgs/issues/213585
