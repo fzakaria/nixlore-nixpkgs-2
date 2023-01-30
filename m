@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] alt-ergo: fix src URL
-Date: Mon, 30 Jan 2023 19:37:13 +0000
-Message-ID: <213576.merged.1675107433@nixpkgs.nixlore.dev>
-In-Reply-To: <213576@nixpkgs.nixlore.dev>
-References: <213576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.findlib: Allow built-in libraries to clash
+Date: Mon, 30 Jan 2023 19:38:05 +0000
+Message-ID: <213577.c1409226561@nixpkgs.nixlore.dev>
+In-Reply-To: <213577@nixpkgs.nixlore.dev>
+References: <213577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213576
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213577#issuecomment-1409226561
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as e6836e8294e199f89cfcccb032420283ac5223e9.
+cool!
+
+However it would be nice to provide a way to reproduce the issue on vanilla nixpkgs so that I can review.
