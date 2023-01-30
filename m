@@ -1,41 +1,64 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] w_scan2: init at 1.0.14
-Date: Mon, 30 Jan 2023 23:02:20 +0000
-Message-ID: <213667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] w_scan2: init at 1.0.14
+Date: Mon, 30 Jan 2023 23:02:21 +0000
+Message-ID: <213667.patch.2843cd434ead@nixpkgs.nixlore.dev>
+In-Reply-To: <213667@nixpkgs.nixlore.dev>
+References: <213667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213667/commits/2843cd434ead9020f0b400397cb2659fca53be9d
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [w_scan2](https://github.com/stefantalpalaru/w_scan2) to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213667
-base-commit: 5d731bf306589acca55ac11986eafde5550e5d52
+ pkgs/applications/video/w_scan2/default.nix | 25 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/video/w_scan2/default.nix
+
+diff --git a/pkgs/applications/video/w_scan2/default.nix b/pkgs/applications/video/w_scan2/default.nix
+new file mode 100644
+index 000000000000..56000407fce6
+--- /dev/null
++++ b/pkgs/applications/video/w_scan2/default.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "w_scan2";
++  version = "1.0.14";
++
++  src = fetchFromGitHub {
++    owner = "stefantalpalaru";
++    repo = "w_scan2";
++    rev = version;
++    sha256 = "sha256-fDFAJ4EMwu4X1Go3jkRjwA66xDY4tJ5wCKlEdZUT4qQ=";
++  };
++
++  meta = {
++    description = "A small channel scan tool which generates ATSC, DVB-C, DVB-S/S2 and DVB-T/T2 channels.conf files";
++    homepage = "https://github.com/stefantalpalaru/w_scan2";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ _0x4A6F ] ;
++    license = lib.licenses.gpl2Only;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff64d0a9979b..dbdb72dbeb74 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29098,6 +29098,8 @@ with pkgs;
+ 
+   w_scan = callPackage ../applications/video/w_scan { };
+ 
++  w_scan2 = callPackage ../applications/video/w_scan2 { };
++
+   wavrsocvt = callPackage ../applications/misc/audio/wavrsocvt { };
+ 
+   welle-io = libsForQt5.callPackage ../applications/radio/welle-io { };
