@@ -1,15 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imv: 4.3.1 -> 4.4.0
-Date: Sun, 29 Jan 2023 23:35:05 +0000
-Message-ID: <212702.c1407803585@nixpkgs.nixlore.dev>
-In-Reply-To: <212702@nixpkgs.nixlore.dev>
-References: <212702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-01-17 -> 2023-01-26
+Date: Mon, 30 Jan 2023 02:47:22 +0000
+Message-ID: <212764.merged.1675046842@nixpkgs.nixlore.dev>
+In-Reply-To: <212764@nixpkgs.nixlore.dev>
+References: <212764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212702#issuecomment-1407803585
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212764
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for helping out with a patch, I've updated the PR - let's see what ofborg says :)✌🏻
+Merged into master as 84eed3e542e7094d291da8fb50a9be13e4230f0f.
