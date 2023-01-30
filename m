@@ -1,27 +1,19 @@
 From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] concord: init at 2.2.0
-Date: Mon, 30 Jan 2023 16:00:10 +0000
-Message-ID: <213598.rc1090823020@nixpkgs.nixlore.dev>
-In-Reply-To: <213598.patch.17cc9f375aa4@nixpkgs.nixlore.dev>
-References: <213598@nixpkgs.nixlore.dev> <213598.patch.17cc9f375aa4@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 16:01:29 +0000
+Message-ID: <213598.r1275459312@nixpkgs.nixlore.dev>
+In-Reply-To: <213598@nixpkgs.nixlore.dev>
+References: <213598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213598#discussion_r1090823020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213598#pullrequestreview-1275459312
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/concord/default.nix b/pkgs/development/libraries/concord/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [
-> +    curl
-> +  ];
-> +
-> +  installFlags = [
-> +  	"PREFIX=${"out"}"
+Changes requested.
 
-IIRC this is basically the default. I think you can safely remove the `installFlags`
+1. Please also add a commit *before* the commit adding the package, that adds yourself to the maintainers set.
+2. Please add the package to the all-packages list
+3. Use spaces, not tabs: https://github.com/NixOS/nixpkgs/actions/runs/4045587446/jobs/6957254479#step:7:8
