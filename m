@@ -1,23 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: add wayland runtime dependency
-Date: Mon, 30 Jan 2023 08:33:31 +0000
-Message-ID: <213515.rc1090306724@nixpkgs.nixlore.dev>
-In-Reply-To: <213515.patch.8def12471ce0@nixpkgs.nixlore.dev>
-References: <213515@nixpkgs.nixlore.dev> <213515.patch.8def12471ce0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2023.1.7 -> 2023.1.8
+Date: Mon, 30 Jan 2023 08:35:41 +0000
+Message-ID: <213523.c1408188019@nixpkgs.nixlore.dev>
+In-Reply-To: <213523@nixpkgs.nixlore.dev>
+References: <213523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213515#discussion_r1090306724
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213523#issuecomment-1408188019
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-> @@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
->  
->    unpackPhase = "dpkg-deb -x $src .";
->  
-> -  runtimeDependencies = [ (lib.getLib systemd) libnotify libappindicator ];
-> +  runtimeDependencies = [ (lib.getLib systemd) libnotify libappindicator wayland ];
+Result of `nixpkgs-review pr 213523` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Shouldn't it be easier to put this into `deps` such that autopatchelf just links it in?
+  2 packages built:
+
+- python310Packages.hahomematic
+- python311Packages.hahomematic
