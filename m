@@ -1,46 +1,24 @@
-From: "hsjobeki" <hsjobeki+github@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] reformat comments to make them markdown-renderable
-Date: Mon, 30 Jan 2023 12:28:47 +0000
-Message-ID: <213570.patch.ab673bd11d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <213570@nixpkgs.nixlore.dev>
-References: <213570@nixpkgs.nixlore.dev>
+Subject: Package request: BiglyBT
+Date: Mon, 30 Jan 2023 12:29:12 +0000
+Message-ID: <213571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213570/commits/ab673bd11d0bc85e3f6967f6085f6dd74ee9a993
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213571
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+**Project description**
+A feature filled, open source, ad-free, bittorrent client. It is forked from the original project and is being maintained by two of the original developers as well as members of the community. With over 15 years of development, there's a good chance we have the features you are looking for, as well as the decade old bugs you aren't looking for.
 
-diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-index 0ab6b5841217..d8aa6c232444 100644
---- a/pkgs/build-support/trivial-builders.nix
-+++ b/pkgs/build-support/trivial-builders.nix
-@@ -837,14 +837,18 @@ rec {
-     };
- 
- 
--  # Copy a path to the Nix store.
--  # Nix automatically copies files to the store before stringifying paths.
--  # If you need the store path of a file, ${copyPathToStore <path>} can be
--  # shortened to ${<path>}.
-+  /*
-+    Copy a path to the Nix store.
-+    Nix automatically copies files to the store before stringifying paths.
-+    If you need the store path of a file, ${copyPathToStore <path>} can be
-+    shortened to ${<path>}.
-+  */
-   copyPathToStore = builtins.filterSource (p: t: true);
- 
- 
--  # Copy a list of paths to the Nix store.
-+  /*
-+    Copy a list of paths to the Nix store.
-+  */
-   copyPathsToStore = builtins.map copyPathToStore;
- 
-   /* Applies a list of patches to a source directory.
+**Metadata**
+
+* homepage URL: https://github.com/BiglySoftware/BiglyBT
+* source URL: https://github.com/BiglySoftware/BiglyBT
+* license: gpl2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213571
