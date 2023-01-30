@@ -1,27 +1,19 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: unstable-2022-09-06 -> unstable-2023-03-31
-Date: Mon, 30 Jan 2023 22:16:14 +0000
-Message-ID: <213619.rc1091226310@nixpkgs.nixlore.dev>
-In-Reply-To: <213619.patch.5df6db9577b1@nixpkgs.nixlore.dev>
-References: <213619@nixpkgs.nixlore.dev> <213619.patch.5df6db9577b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-sans: convert to stdenvNoCC.mkDerivation
+Date: Mon, 30 Jan 2023 22:16:24 +0000
+Message-ID: <213654.c1409434982@nixpkgs.nixlore.dev>
+In-Reply-To: <213654@nixpkgs.nixlore.dev>
+References: <213654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213619#discussion_r1091226310
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213654#issuecomment-1409434982
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
-> @@ -1,30 +1,32 @@
-> [...]
->      ./0001-Disable-autostart.patch
-> +    ./0002-Detect-kde-version.patch
->    ];
->  
->    postInstall = ''
->      mkdir -p $out/etc/xdg/autostart
->      cp $out/share/applications/org.kde.latte-dock.desktop $out/etc/xdg/autostart
-> +    wrapProgram $out/bin/latte-dock --prefix PATH : ${lib.makeBinPath [ kde-cli-tools ]}
+Result of `nixpkgs-review pr 213654` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Do I understand correctly that this is newly required? (i.e. that this worked beforehand and something changed in latte-dock that caused it to start using kde-cli-tools in the meantime)
+  1 package built:
+
+- open-sans
