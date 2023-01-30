@@ -1,42 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] perlPackages.libapreq2: 2.16 -> 2.17
-Date: Mon, 30 Jan 2023 10:55:14 +0000
-Message-ID: <213552.patch.be23ac435c8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] s2n-tls: 1.3.33 -> 1.3.34
+Date: Mon, 30 Jan 2023 10:55:15 +0000
+Message-ID: <213552.patch.e6a8e306ea27@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/be23ac435c8f486ebc3b2c84ac255a9b96c45c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/e6a8e306ea276ec6699d1f5e8abb940100dd5131
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-22728.
-
-https://httpd.apache.org/apreq/docs/libapreq2/apreq_changes.html
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/s2n-tls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a25ff5f986de..525d737b8260 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12911,12 +12911,12 @@ let
-     };
+diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
+index 20ad2b81ee14..f9a12322c47b 100644
+--- a/pkgs/development/libraries/s2n-tls/default.nix
++++ b/pkgs/development/libraries/s2n-tls/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "s2n-tls";
+-  version = "1.3.33";
++  version = "1.3.34";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-MfVRAv5Ss+QMjY3IhFJakUO05w6j5WaAM0cCdtLIgAk=";
++    sha256 = "sha256-CaVo2OxfB7ImMOgPuyvKQFbTeEm3PqD8CV96jUEZ8U0=";
    };
  
--  libapreq2 = buildPerlPackage {
-+  libapreq2 = buildPerlPackage rec {
-     pname = "libapreq2";
--    version = "2.16";
-+    version = "2.17";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHAY/libapreq2-2.16.tar.gz";
--      hash = "sha256-4EyFWj6gcLiGNWn7rgL+go9TSsiHVbI+JNOGPMlZg0k=";
-+      url = "mirror://apache/httpd/libapreq/${pname}-${version}.tar.gz";
-+      hash = "sha256-BGSH8ITBL6HIIq/8X33lbv7ZtIkFpCbmMaa5ScEU2Gw=";
-     };
-     outputs = [ "out" ];
-     buildInputs = [ pkgs.apacheHttpd pkgs.apr pkgs.aprutil ApacheTest ExtUtilsXSBuilder ];
+   nativeBuildInputs = [ cmake ];
