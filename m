@@ -1,19 +1,15 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] studio-link: init at 21.0.7
-Date: Mon, 30 Jan 2023 11:46:36 +0000
-Message-ID: <213010.c1408479141@nixpkgs.nixlore.dev>
-In-Reply-To: <213010@nixpkgs.nixlore.dev>
-References: <213010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.64 -> 0.3.65
+Date: Mon, 30 Jan 2023 11:47:14 +0000
+Message-ID: <212972.c1408479739@nixpkgs.nixlore.dev>
+In-Reply-To: <212972@nixpkgs.nixlore.dev>
+References: <212972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213010#issuecomment-1408479141
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212972#issuecomment-1408479739
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This only works for linux while it seems macOS is also supported by studio-link. How difficult would it be to build for source ? Otherwise we could maybe fetch a different url if on darwin ?
-
-I've looked into building it from source - and it is a total PITA. I do not even understand the way the software is build.
-
-There are two builds for MacOS available. I don't know which to choose or how to decide this.
+At a glance it seems like it's supported on Intel Moorefield and some Qualcomm stuff, so might be worth adding I guess.
