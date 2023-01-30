@@ -1,33 +1,42 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] vscode-extensions.streetsidesoftware.code-spell-checker: 2.14.0 -> 2.15.0
-Date: Mon, 30 Jan 2023 10:55:11 +0000
-Message-ID: <213552.patch.ff7f15190505@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] clash: 1.12.0 -> 1.13.0
+Date: Mon, 30 Jan 2023 10:55:12 +0000
+Message-ID: <213552.patch.68d103cce8ea@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/ff7f15190505e997164e497453b49d16cd320623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/68d103cce8ea7721caba27af25aef8f28b3c0171
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/clash/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0dfed1116433..a1f830f0e53d 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2580,8 +2580,8 @@ let
-         mktplcRef = {
-           name = "code-spell-checker";
-           publisher = "streetsidesoftware";
--          version = "2.14.0";
--          sha256 = "sha256-DvcQ0wNmWqmMen7jYVP0tCDz/wdzBb56An+OaD3d4xA=";
-+          version = "2.15.0";
-+          sha256 = "sha256-YfcO/01nO+92xZEJgYyLYAkqXMqfV/QDkcN9Dnjp5ZA=";
-         };
-         meta = with lib; {
-           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";
+diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
+index e5594d2e0c43..74156366730c 100644
+--- a/pkgs/tools/networking/clash/default.nix
++++ b/pkgs/tools/networking/clash/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "clash";
+-  version = "1.12.0";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Dreamacro";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-SE+nZIatvwyc6JubMb7YUlNiJv+LYtJjFMlKEoJzEn8=";
++    hash = "sha256-f/iSnSaRr1dqMRKb7GDZdc2WuykO42XMSNKwMOwuagc=";
+   };
+ 
+-  vendorSha256 = "sha256-ikcGZ1Gfxb4zBkav8MDi3+xNbvhqHIk6NhLfI2ne3ns=";
++  vendorHash = "sha256-fDn6UlijI2TJPF4FS50u1MMDxnd8eDTbqHLnGso/FoU=";
+ 
+   # Do not build testing suit
+   excludedPackages = [ "./test" ];
