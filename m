@@ -1,17 +1,15 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server,openvscode-server: fix build
-Date: Mon, 30 Jan 2023 15:06:20 +0000
-Message-ID: <213583.r1275348482@nixpkgs.nixlore.dev>
-In-Reply-To: <213583@nixpkgs.nixlore.dev>
-References: <213583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.email-validator: 1.3.0 -> 1.3.1
+Date: Mon, 30 Jan 2023 15:08:54 +0000
+Message-ID: <213582.c1408796171@nixpkgs.nixlore.dev>
+In-Reply-To: <213582@nixpkgs.nixlore.dev>
+References: <213582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213583#pullrequestreview-1275348482
-X-GitHub-Login: henkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213582#issuecomment-1408796171
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: henkery <henkery@users.noreply.github.com>
+Needs to go to `staging`...
