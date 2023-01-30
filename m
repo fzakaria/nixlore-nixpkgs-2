@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/wireless: fix failure on missing config file
-Date: Mon, 30 Jan 2023 07:23:07 +0000
-Message-ID: <212685.c1408111765@nixpkgs.nixlore.dev>
-In-Reply-To: <212685@nixpkgs.nixlore.dev>
-References: <212685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poke: 2.4 -> 3.0
+Date: Mon, 30 Jan 2023 08:03:23 +0000
+Message-ID: <212675.c1408146806@nixpkgs.nixlore.dev>
+In-Reply-To: <212675@nixpkgs.nixlore.dev>
+References: <212675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212685#issuecomment-1408111765
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212675#issuecomment-1408146806
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have fixed the test unrealiability.
+ofborg managed to build `aarch64-darwin`. Ready to review.
