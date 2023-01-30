@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsidplayfp: 2.4.1 -> 2.4.2
-Date: Mon, 30 Jan 2023 16:38:28 +0000
-Message-ID: <213608.patch.b7243816a0ac@nixpkgs.nixlore.dev>
-In-Reply-To: <213608@nixpkgs.nixlore.dev>
-References: <213608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] concord: init at 2.2.0
+Date: Mon, 30 Jan 2023 16:41:15 +0000
+Message-ID: <213598.rc1090875476@nixpkgs.nixlore.dev>
+In-Reply-To: <213598.rc1090823020@nixpkgs.nixlore.dev>
+References: <213598@nixpkgs.nixlore.dev> <213598.rc1090823020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213608/commits/b7243816a0aca2bc2d1239108cc4fdda00a11b63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213598#discussion_r1090875476
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsidplayfp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/concord/default.nix b/pkgs/development/libraries/concord/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [
+> +    curl
+> +  ];
+> +
+> +  installFlags = [
+> +  	"PREFIX=${"out"}"
 
-diff --git a/pkgs/development/libraries/libsidplayfp/default.nix b/pkgs/development/libraries/libsidplayfp/default.nix
-index 315530bcfab2..84d0f01c1549 100644
---- a/pkgs/development/libraries/libsidplayfp/default.nix
-+++ b/pkgs/development/libraries/libsidplayfp/default.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsidplayfp";
--  version = "2.4.1";
-+  version = "2.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "libsidplayfp";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-stfpyJC1AVmDh1Nk5c5Lv0j6ic2AU6mwY02L/IDr8tE=";
-+    sha256 = "sha256-e+blEdO2KA/noW9pq56qZ0/vvtqQwiDbBJoQR0cQeds=";
-   };
- 
-   postPatch = ''
+Then it was the default for configuration. Which is not done here. Okay. Will resolve.
