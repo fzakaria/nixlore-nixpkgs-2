@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow-probability: 0.15.0 -> 0.19.0
-Date: Mon, 30 Jan 2023 05:04:20 +0000
-Message-ID: <212421.c1408003095@nixpkgs.nixlore.dev>
-In-Reply-To: <212421@nixpkgs.nixlore.dev>
-References: <212421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-outdated: 0.11.1 -> 0.11.2
+Date: Mon, 30 Jan 2023 06:26:41 +0000
+Message-ID: <212362.c1408064416@nixpkgs.nixlore.dev>
+In-Reply-To: <212362@nixpkgs.nixlore.dev>
+References: <212362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212421#issuecomment-1408003095
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212362#issuecomment-1408064416
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.tensorflow-probability python310Packages.bsuite python310Packages.dm-haiku python310Packages.rlax python310Packages.trfl
+Closed by #213506.
