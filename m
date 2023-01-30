@@ -1,45 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pdisk: update src
-Date: Mon, 30 Jan 2023 22:30:23 +0000
-Message-ID: <213663.patch.8c137ec9e899@nixpkgs.nixlore.dev>
-In-Reply-To: <213663@nixpkgs.nixlore.dev>
-References: <213663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] honeymarker, honeyvent, honeytail: uses fetchFromGitHub
+Date: Mon, 30 Jan 2023 22:34:45 +0000
+Message-ID: <213664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213663/commits/8c137ec9e899a08b6ee37e03424231bf1fd93a4a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213664
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/pdisk/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/system/pdisk/default.nix b/pkgs/tools/system/pdisk/default.nix
-index 87fc683063c7..e0a78b6b9409 100644
---- a/pkgs/tools/system/pdisk/default.nix
-+++ b/pkgs/tools/system/pdisk/default.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , lib
--, fetchzip
-+, fetchFromGitHub
- , fetchpatch
- , installShellFiles
- , libbsd
-@@ -12,9 +12,11 @@ stdenv.mkDerivation rec {
-   pname = "pdisk";
-   version = "0.9";
- 
--  src = fetchzip {
--    url = "https://opensource.apple.com/tarballs/pdisk/pdisk-${lib.versions.minor version}.tar.gz";
--    sha256 = "sha256-+gBgnk/1juEHE0nXaz7laUaH7sxrX5SzsLGr0PHsdHs=";
-+  src = fetchFromGitHub {
-+    owner = "apple-oss-distributions";
-+    repo = pname;
-+    rev = "${pname}-${lib.versions.minor version}";
-+    hash = "sha256-+gBgnk/1juEHE0nXaz7laUaH7sxrX5SzsLGr0PHsdHs=";
-   };
- 
-   patches = [
+The archive hashes has changed.
+See https://github.blog/changelog/2023-01-30-git-archive-checksums-may-change/
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213664
+base-commit: 2caf4ef5005ecc68141ecb4aac271079f7371c44
