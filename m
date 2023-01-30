@@ -1,52 +1,51 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.dasbus: 1.7 -> unstable-11-10-2022
-Date: Mon, 30 Jan 2023 10:55:30 +0000
-Message-ID: <213552.patch.a57eb9c60534@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] grafana: 9.3.1 -> 9.3.6
+Date: Mon, 30 Jan 2023 10:55:31 +0000
+Message-ID: <213552.patch.e9f1bbe65400@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/a57eb9c605342f4cbcae43e0f4e7cf6df8b8c647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/e9f1bbe654008f09e086884ea4e4f565d0cbdf90
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change format to pyproject
-add hatchling as a build time dep
-test with pytestCheckHook
+fixes CVE-2022-23552, CVE-2022-41912, and CVE-2022-39324
 ---
- .../python-modules/dasbus/default.nix            | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dasbus/default.nix b/pkgs/development/python-modules/dasbus/default.nix
-index c34d402de5e5..a7e0b754273f 100644
---- a/pkgs/development/python-modules/dasbus/default.nix
-+++ b/pkgs/development/python-modules/dasbus/default.nix
-@@ -1,16 +1,20 @@
--{ lib, buildPythonPackage, fetchPypi, pygobject3, dbus }:
-+{ lib, buildPythonPackage, fetchFromGitHub, pygobject3, dbus, hatchling, pytestCheckHook }:
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 02f0ed567b92..71377d55b7a9 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
  
- buildPythonPackage rec {
-   pname = "dasbus";
--  version = "1.7";
-+  version = "unstable-11-10-2022";
-+  format = "pyproject";
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "9.3.1";
++  version = "9.3.6";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-qIUNhBrf6O5fe7n4LPRJq5tJUNwGM4lwcXGODQA2tvY=";
-+  src = fetchFromGitHub {
-+    owner = "rhinstaller";
-+    repo = pname;
-+    rev = "64b6b4d9e37cd7e0cbf4a7bf75faa7cdbd01086d";
-+    hash = "sha256-TmhhDrfpP+nUErAd7dUb+RtGBRtWwn3bYOoIqa0VRoc=";
+   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" "devenv" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "sha256-XZsR6h7qG2EYKv0Zr/ZjDf4WqF16khqFzYIF3ekQ08c=";
++    sha256 = "sha256-7t30AvGtCyU02fOYWHYcMWgcnmkepUpZzUMR4NjIlvw=";
    };
  
-+  nativeBuildInputs = [ hatchling ];
-   propagatedBuildInputs = [ pygobject3 ];
--  nativeCheckInputs = [ dbus ];
-+  nativeCheckInputs = [ dbus pytestCheckHook ];
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "sha256-7LIcSPxvueQYxeofzmtvvlnSboeo+TOF6xVA+g+oHqE=";
++    sha256 = "sha256-jRUPrb6ocqux4SrMm/Hw/2DuG7sj2jKhSln16ynjHwM=";
+   };
  
-   meta = with lib; {
-     homepage = "https://github.com/rhinstaller/dasbus";
+-  vendorSha256 = "sha256-oV440W9r6b74JaY8Ej2OEIPpxhdUmjq77RJOoJb6Upw=";
++  vendorSha256 = "sha256-uGJ3D14qAvDkBUIlNxF1pCHMDYeuUoM8tPWfoEvA5o4=";
+ 
+   nativeBuildInputs = [ wire ];
+ 
