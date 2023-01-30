@@ -1,31 +1,15 @@
-From: "fehrenbach" <fehrenbach@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
-Date: Mon, 30 Jan 2023 16:39:09 +0000
-Message-ID: <212801.c1408956601@nixpkgs.nixlore.dev>
-In-Reply-To: <212801@nixpkgs.nixlore.dev>
-References: <212801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] nixos-render-docs: init, use for some manual rendering to docbook
+Date: Mon, 30 Jan 2023 17:57:03 +0000
+Message-ID: <212684.c1409068117@nixpkgs.nixlore.dev>
+In-Reply-To: <212684@nixpkgs.nixlore.dev>
+References: <212684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801#issuecomment-1408956601
-X-GitHub-Login: fehrenbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212684#issuecomment-1409068117
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How the author announces new releases?
-
-Updates to this page https://frinklang.org/whatsnew.html (and twitter).
-
-> If the author merely overwrites the file, [...]
-
-Yep, that's my understanding.
-
-> [...] you can use the Web Archive trick
-
-That's a neat trick, thanks for showing me!
-
-I've (just) sent an email to the author to ask about versioned download links. I'll wait some time for an answer before resorting to (admittedly kinda cool) hacks like archive.org.
-
----
-
-I take it `pname` + `version` is now preferred over `name`? I'll fix that when I get a moment. I wanted to add a test that checks against the version reported by Frink itself anyway.
+@jtojnar do you consider our replies to currently unclosed comments satisfactory on their own, or do you think more actions should be taken?
