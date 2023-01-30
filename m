@@ -1,40 +1,39 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python310Packages.fastparquet: 2022.12.0 -> 2023.1.0
-Date: Mon, 30 Jan 2023 10:54:14 +0000
-Message-ID: <213552.patch.dbb2949b4750@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] nelua: 2022-11-20 -> 2023-01-21
+Date: Mon, 30 Jan 2023 10:54:15 +0000
+Message-ID: <213552.patch.685146aab8be@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/dbb2949b47503b8f69b1b6ca71d18afe21be299c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/685146aab8be8dcc1af092fa5f4089fd898ff316
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastparquet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/nelua/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index 92bc5100256f..16e3bd7ed229 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/interpreters/nelua/default.nix b/pkgs/development/interpreters/nelua/default.nix
+index 85a980958da3..8030980b7788 100644
+--- a/pkgs/development/interpreters/nelua/default.nix
++++ b/pkgs/development/interpreters/nelua/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "fastparquet";
--  version = "2022.12.0";
-+  version = "2023.1.0";
-   format = "pyproject";
+ stdenv.mkDerivation {
+   pname = "nelua";
+-  version = "unstable-2022-11-20";
++  version = "unstable-2023-01-21";
  
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    hash = "sha256-/DSe2vZwrHHTuAXWJh9M1wCes5c4/QAVUnJVEI4Evyw=";
-+    hash = "sha256-p8JydnrDEl9W4clrOkd+np0NYGP3hVnq+lyyF/zaVk8=";
+   src = fetchFromGitHub {
+     owner = "edubart";
+     repo = "nelua-lang";
+-    rev = "63909dc834708a5bd7c21d65a6633880f40295db";
+-    hash = "sha256-GeknXYsdRUzihzF3qHcCgbcB3w8geiWe5O1Az+4UqMs=";
++    rev = "d10cc61bc54050b07874a8597f8df20534885105";
++    hash = "sha256-HyNYqhPCQVBJqEcAUUXfvycXE8tWIMIUJJMTIV48ne8=";
    };
  
-   nativeBuildInputs = [
+   makeFlags = [ "PREFIX=$(out)" ];
