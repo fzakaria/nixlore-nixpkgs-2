@@ -1,69 +1,38 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] rust-bindgen: 0.61.0 -> 0.63.0
-Date: Mon, 30 Jan 2023 10:55:23 +0000
-Message-ID: <213552.patch.71de590a0baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] cmark: 0.30.2 -> 0.30.3
+Date: Mon, 30 Jan 2023 10:55:24 +0000
+Message-ID: <213552.patch.666552e35e98@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/71de590a0baabadd5721db09cae562c2c2d0f0e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/666552e35e981497e1868e1c41762657e4879481
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/bindgen/default.nix   | 6 +++---
- pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/cmark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index 444db1173225..cc2cb444a5d7 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -17,19 +17,19 @@ let
-       passthru.tests = {
-         simple-c = runCommandCC "simple-c-bindgen-tests" { } ''
-           echo '#include <stdlib.h>' > a.c
--          ${self}/bin/bindgen a.c --whitelist-function atoi | tee output
-+          ${self}/bin/bindgen a.c --allowlist-function atoi | tee output
-           grep atoi output
-           touch $out
-         '';
-         simple-cpp = runCommandCC "simple-cpp-bindgen-tests" { } ''
-           echo '#include <cmath>' > a.cpp
--          ${self}/bin/bindgen a.cpp --whitelist-function erf -- -xc++ | tee output
-+          ${self}/bin/bindgen a.cpp --allowlist-function erf -- -xc++ | tee output
-           grep erf output
-           touch $out
-         '';
-         with-lib = runCommandCC "zlib-bindgen-tests" { buildInputs = [ zlib ]; } ''
-           echo '#include <zlib.h>' > a.c
--          ${self}/bin/bindgen a.c --whitelist-function compress | tee output
-+          ${self}/bin/bindgen a.c --allowlist-function compress | tee output
-           grep compress output
-           touch $out
-         '';
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index 95754d16502a..f9e8038b6b32 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -7,15 +7,15 @@ let
-   rustfmt-nightly = rustfmt.override { asNightly = true; };
- in rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.61.0";
-+  version = "0.63.0";
+diff --git a/pkgs/development/libraries/cmark/default.nix b/pkgs/development/libraries/cmark/default.nix
+index f2945116e7ef..065d3bc411be 100644
+--- a/pkgs/development/libraries/cmark/default.nix
++++ b/pkgs/development/libraries/cmark/default.nix
+@@ -2,13 +2,13 @@
  
-   src = fetchCrate {
-     pname = "bindgen-cli";
-     inherit version;
--    sha256 = "sha256-sKcKIAkUC2GfAZ4tJBNweXhoFzqO95iCpHgekpOyHzc=";
-+    sha256 = "sha256-qynsHbcljbJyi4wq9AxEE7KIclnDqNTMFAW366JhBSo=";
+ stdenv.mkDerivation rec {
+   pname = "cmark";
+-  version = "0.30.2";
++  version = "0.30.3";
+ 
+   src = fetchFromGitHub {
+     owner = "jgm";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-IkNybUe/XYwAvPowym3aqfVyvNdw2t/brRjhOrjVRpA=";
++    sha256 = "sha256-/7TzaZYP8lndkfRPgCpBbazUBytVLXxqWHYktIsGox0=";
    };
  
--  cargoSha256 = "sha256-P246tw5Kznpxav0LashIkLlmQGVB+aKbFUQQdmcASPw=";
-+  cargoSha256 = "sha256-nOPJo6vWMAcG9VG03uceYyLiJfomFERViDCZ0vFnenY=";
- 
-   buildInputs = [ clang.cc.lib ];
- 
+   nativeBuildInputs = [ cmake ];
