@@ -1,12 +1,12 @@
 From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix Julia packages with binary blobs failures and add `withPackages` attribute
-Date: Mon, 30 Jan 2023 10:40:11 +0000
-Message-ID: <210685.rc1090449549@nixpkgs.nixlore.dev>
-In-Reply-To: <210685.rc1089816444@nixpkgs.nixlore.dev>
-References: <210685@nixpkgs.nixlore.dev> <210685.rc1089816444@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2023 10:54:10 +0000
+Message-ID: <210685.rc1090464875@nixpkgs.nixlore.dev>
+In-Reply-To: <210685.rc1089816321@nixpkgs.nixlore.dev>
+References: <210685@nixpkgs.nixlore.dev> <210685.rc1089816321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1090449549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210685#discussion_r1090464875
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/julia-packages.nix b/pkgs/top-level/julia-packages.nix
 > @@ -0,0 +1,60 @@
-> [...]
-> +    computeJuliaArtifacts = jpkgs: lib.filter (p: p.isJuliaArtifact or false) jpkgs;
+> +{ pkgs
+> +, lib
+> +, stdenv
+> +, newScope
+> +, julia
+> +}:
 > +
-> +    # The pname must correspond to the name 'PkgName' of the package
-> +    # as used in the Julia command "using PkgName".
-> +    # The content of '../development/julia-modules/default.nix' is generated
-> +    # with 'julia2nix'.
-> +    juliaPkgsList = callPackage ../development/julia-modules {
-> +      inherit juliaPkgs pkgs lib;
+> +with lib;
 
-I'll change it.
+OK, I'll change that.
