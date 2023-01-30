@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.41 -> 2.0.42
-Date: Mon, 30 Jan 2023 01:41:17 +0000
-Message-ID: <213488.c1407862045@nixpkgs.nixlore.dev>
-In-Reply-To: <213488@nixpkgs.nixlore.dev>
-References: <213488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pekwm: add changelog
+Date: Mon, 30 Jan 2023 01:42:31 +0000
+Message-ID: <213382.merged.1675042951@nixpkgs.nixlore.dev>
+In-Reply-To: <213382@nixpkgs.nixlore.dev>
+References: <213382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213488#issuecomment-1407862045
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213382
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test miniflux
+Merged into master as f9c0f98e3610965ccb94c37fa4a7292638f22bd5.
