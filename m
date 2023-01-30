@@ -1,59 +1,62 @@
-From: "toastal" <toastal@posteo.net>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_soupault:_4.3.1_=E2=86=92_4.4.0?=
-Date: Mon, 30 Jan 2023 09:20:09 +0000
-Message-ID: <213528.patch.01aac27f9b50@nixpkgs.nixlore.dev>
-In-Reply-To: <213528@nixpkgs.nixlore.dev>
-References: <213528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert 43 fonts to stdenvNoCC.mkDerivation
+Date: Mon, 30 Jan 2023 09:20:21 +0000
+Message-ID: <213527.c1408245811@nixpkgs.nixlore.dev>
+In-Reply-To: <213527@nixpkgs.nixlore.dev>
+References: <213527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213528/commits/01aac27f9b50351d7c5bc4d22454751fb33a6fc9
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213527#issuecomment-1408245811
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also did some package cleanup like removing `rec`.
----
- pkgs/tools/typesetting/soupault/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 213527` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-index e6cd6de9e679..3c3b736bf2c6 100644
---- a/pkgs/tools/typesetting/soupault/default.nix
-+++ b/pkgs/tools/typesetting/soupault/default.nix
-@@ -5,24 +5,31 @@
- , testers
- }:
- 
--ocamlPackages.buildDunePackage rec {
-+let
-   pname = "soupault";
--  version = "4.3.1";
- 
--  minimalOCamlVersion = "4.08";
-+  version = "4.4.0";
-+in
-+ocamlPackages.buildDunePackage {
-+  inherit pname version;
-+
-+  minimalOCamlVersion = "4.13";
-+
-+  duneVersion = "3";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "PataphysicalSociety";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-P8PGSJ7TOlnMoTcE5ZXqc7pJe4l+zRhBh0A/2iIJLQI=";
-+    sha256 = "sha256-M4gaPxBxQ1Bk2C3BwvobYHyaWKIZgQ6buZ6S5wBlvPg=";
-   };
- 
-   buildInputs = with ocamlPackages; [
-     base64
-     camomile
-     containers
-+    digestif
-     ezjsonm
-     fileutils
-     fmt
+  44 packages built:
+
+- atkinson-hyperlegible
+- aurulent-sans
+- b612
+- behdad-fonts
+- cabin
+- comfortaa
+- comic-mono
+- dancing-script
+- dosis
+- etBook
+- fira
+- gandom-fonts
+- gelasio
+- ia-writer-duospace
+- inriafonts
+- ir-standard-fonts
+- junicode
+- kreative-square-fonts
+- lalezar-fonts
+- libre-baskerville
+- libre-bodoni
+- libre-franklin
+- manrope
+- material-icons
+- montserrat
+- myrica
+- nahid-fonts
+- nika-fonts
+- office-code-pro
+- orbitron
+- oxygenfonts
+- parastoo-fonts
+- powerline-fonts
+- raleway
+- redhat-official-fonts
+- rhodium-libre
+- sahel-fonts
+- samim-fonts
+- satysfi
+- shabnam-fonts
+- tt2020
+- vazir-code-font
+- vazir-fonts
+- xkcd-font
