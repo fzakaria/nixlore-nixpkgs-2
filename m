@@ -1,32 +1,39 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] systemtap: mark supported only for Glibc platforms
-Date: Mon, 30 Jan 2023 10:54:44 +0000
-Message-ID: <213552.patch.e3c4c315c970@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] linuxPackages.perf: only use systemtap where available
+Date: Mon, 30 Jan 2023 10:54:45 +0000
+Message-ID: <213552.patch.3a3a20525dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/e3c4c315c9704e915f7c0c85c816b7b5d01e4d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/3a3a20525dc36b59c3f31c27cadd5dd5b80ab454
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses obstack, a GNU API not implemented by other Linux libcs.
+Fixes pkgsMusl.perf.
 ---
- pkgs/development/tools/profiling/systemtap/default.nix | 2 +-
+ pkgs/os-specific/linux/kernel/perf/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index cadf9b9eeb16..84f1670e6dff 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -42,7 +42,7 @@ in runCommand "systemtap-${kernel.version}-${version}" {
-     homepage = "https://sourceware.org/systemtap/";
-     description = "Provides a scripting language for instrumentation on a live kernel plus user-space";
-     license = lib.licenses.gpl2;
--    platforms = lib.platforms.linux;
-+    platforms = lib.systems.inspect.patterns.isGnu;
-   };
- } ''
-   mkdir -p $out/bin
+diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+index ae028b980ce2..c1f6fd03a2e1 100644
+--- a/pkgs/os-specific/linux/kernel/perf/default.nix
++++ b/pkgs/os-specific/linux/kernel/perf/default.nix
+@@ -108,7 +108,6 @@ stdenv.mkDerivation {
+     libunwind
+     zlib
+     openssl
+-    systemtap.stapBuild
+     numactl
+     python3
+     perl
+@@ -116,6 +115,7 @@ stdenv.mkDerivation {
+   ] ++ (if (lib.versionAtLeast kernel.version "5.19")
+   then [ libbfd libopcodes ]
+   else [ libbfd_2_38 libopcodes_2_38 ])
++  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform systemtap) systemtap.stapBuild
+   ++ lib.optional withGtk gtk2
+   ++ lib.optional withZstd zstd
+   ++ lib.optional withLibcap libcap
