@@ -1,33 +1,551 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/61] flashlight: remove postPatch
-Date: Mon, 30 Jan 2023 10:01:50 +0000
-Message-ID: <213532.patch.12759804773a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/61] talon-bin -> talon
+Date: Mon, 30 Jan 2023 10:01:51 +0000
+Message-ID: <213532.patch.6b0bfe1f840e@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/12759804773a64962a83d8dd1609796e10fc23d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/6b0bfe1f840e936dbedaa0e2a61b9099eeb23a0a
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/science/math/flashlight/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ .../accessibility/talon/default.nix           | 259 ++++++++++++++++++
+ .../accessibility/talon/talon-bin.nix         | 259 ------------------
+ 2 files changed, 259 insertions(+), 259 deletions(-)
+ create mode 100644 pkgs/applications/accessibility/talon/default.nix
+ delete mode 100644 pkgs/applications/accessibility/talon/talon-bin.nix
 
-diff --git a/pkgs/development/libraries/science/math/flashlight/default.nix b/pkgs/development/libraries/science/math/flashlight/default.nix
-index e4bffcb2a6eb..0c0deada1cad 100644
---- a/pkgs/development/libraries/science/math/flashlight/default.nix
-+++ b/pkgs/development/libraries/science/math/flashlight/default.nix
-@@ -21,10 +21,6 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-1RgEBA59SydmwSoNlkaO5lwAwcHlgzI4viSkji8I1U8=";
-   };
- 
--  postPatch = ''
--    cp ${./flashlight_fl_tensor_backend_jit_CMakeLists.txt} flashlight/fl/tensor/backend/jit/CMakeLists.txt
+diff --git a/pkgs/applications/accessibility/talon/default.nix b/pkgs/applications/accessibility/talon/default.nix
+new file mode 100644
+index 000000000000..80887e990150
+--- /dev/null
++++ b/pkgs/applications/accessibility/talon/default.nix
+@@ -0,0 +1,259 @@
++# based on https://github.com/nix-community/talon-nix
++
++{ stdenv
++, lib
++, curl
++, cacert
++, requireFile
++, makeWrapper
++, autoPatchelfHook
++, dbus
++, fontconfig
++, freetype
++, glib
++, libGL
++, libxkbcommon_7
++, sqlite
++, udev
++, xorg
++, zlib
++, fetchurl
++, libpulseaudio
++, bzip2
++, ncurses5
++, gdk-pixbuf
++, libuuid
++, libdrm
++, gtk3-x11
++, cairo
++, gdbm
++, gnome2
++, atk
++, wayland
++, wayland-protocols
++, wlroots
++, xwayland
++, libinput
++, libxml2
++, speechd
++, qt5
++, python39
++, openssl
++, libusb
++, callPackage
++}:
++
++let
++  inherit (lib.importJSON ./src.json) version sha256 url mirrorUrls contentLength lastModified;
++  python3 = python39;
++  w2ldecode = callPackage ./w2ldecode.nix { };
++  # TODO try latest version of wav2letter in https://github.com/flashlight/flashlight/tree/main/flashlight/app/asr
++  # flashlight is not in nixpkgs
++  wav2letter = callPackage ./wav2letter_0_2.nix { };
++in
++
++stdenv.mkDerivation rec {
++  pname = "talon-bin";
++  inherit version;
++
++  # the original url is mutable.
++  # when the original url changed, fallback to mirror urls.
++  #src = fetchurl { inherit url sha256; }; # this would fail with the original url
++  # TODO move fetcher to separate file
++  src = stdenv.mkDerivation {
++    name = builtins.baseNameOf url;
++    outputHashMode = "flat";
++    outputHashAlgo = "sha256";
++    outputHash = sha256;
++    inherit url mirrorUrls contentLength lastModified;
++    phases = "buildPhase";
++    nativeBuildInputs = [
++      curl
++      cacert
++    ];
++    # test: force download from mirror
++    #contentLength=$((contentLength - 1))
++    #lastModified="''${lastModified}-old"
++    buildPhase = ''
++      echo "fetching headers from original url $url ..."
++      headers=$(curl -L -I $url)
++      echo "headers:"
++      echo "$headers"
++      # note: -1 to remove trailing \r
++      contentLengthActual=$(echo "$headers" | grep "^Content-Length:" | tail -n1)
++      contentLengthActual=''${contentLengthActual:16: -1}
++      lastModifiedActual=$(echo "$headers" | grep "^Last-Modified:" | tail -n1)
++      lastModifiedActual=''${lastModifiedActual:15: -1}
++
++      if [[ "$contentLengthActual" == "$contentLength" && "$lastModifiedActual" == "$lastModified" ]]
++      then
++        echo "fetching file from original url $url ..."
++        curl -L -o $out $url
++      else
++        echo "note: original url has changed:"
++        if [[ "$contentLengthActual" != "$contentLength" ]]; then
++          echo "-Content-Length: $contentLength"
++          echo "+Content-Length: $contentLengthActual"
++        fi
++        if [[ "$lastModifiedActual" != "$lastModified" ]]; then
++          echo "-Last-Modified: $lastModified"
++          echo "+Last-Modified: $lastModifiedActual"
++        fi
++        for url in "''${mirrorUrls[@]}"; do
++          echo "fetching file from mirror $url ..."
++          curl -L -o temp $url # TODO keep time?
++          stat temp # debug
++          contentLengthActual=$(stat -c%s temp)
++          if [[ "$contentLengthActual" == "$contentLength" ]]; then
++            mv temp $out
++            break
++          else
++            echo "note: mirror url has changed:"
++            echo "-Content-Length: $contentLength"
++            echo "+Content-Length: $contentLengthActual"
++          fi
++        done
++      fi
++    '';
++  };
++
++  preferLocalBuild = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++    autoPatchelfHook
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc
++    stdenv.cc.libc
++    dbus
++    fontconfig
++    freetype
++    glib
++    libGL
++    libxkbcommon_7
++    sqlite
++    zlib
++    libpulseaudio
++    udev
++    xorg.libX11
++    xorg.libSM
++    xorg.libXcursor
++    xorg.libICE
++    xorg.libXrender
++    xorg.libxcb
++    xorg.libXext
++    xorg.libXcomposite
++    bzip2
++    ncurses5
++    libuuid
++    gtk3-x11
++    gdk-pixbuf
++    cairo
++    libdrm
++    gnome2.pango
++    gdbm
++    atk
++    wayland
++    wayland-protocols
++    wlroots
++    xwayland
++    libinput
++    libxml2
++    speechd
++    qt5.qtbase
++    qt5.qtspeech
++    qt5.qtx11extras
++    openssl
++    libusb
++    qt5.qtsvg
++    qt5.qtgamepad
++    python3
++    wav2letter
++    w2ldecode
++  ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  # TODO use python3 from nixpkgs
++  # talon requires libpython3.9.so.1.0 but nixpkgs has python 3.10
++  installPhase =  let libPath = lib.makeLibraryPath buildInputs; in ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mkdir -p $out/lib
++    mkdir -p $out/etc/udev/rules.d
++    mkdir -p $out/share/applications
++    mkdir -p $out/opt/talon
++
++    cp talon $out/bin
++
++    # TODO build from https://github.com/mono/SkiaSharp
++    cp lib/libSkiaSharp.so $out/lib
++
++    # TODO copy some? dont copy all python
++    rm -rf resources/python
++    cp -r resources $out/opt/talon/resources
++
++    # based on run.sh
++    wrapProgram $out/bin/talon \
++      --unset QT_AUTO_SCREEN_SCALE_FACTOR \
++      --unset QT_SCALE_FACTOR \
++      --set LC_NUMERIC C \
++      --set QT_PLUGIN_PATH "$out/lib/plugins" \
++      --set LD_LIBRARY_PATH "$out/opt/talon/resources/python/lib/python3.9/site-packages/numpy.libs:$out/lib:$out/opt/talon/resources/python/lib:$out/opt/talon/resources/pypy/lib:${libPath}" \
++      --set QT_DEBUG_PLUGINS 1
++
++    if false; then
++    # fix the talon repl
++    patchelf \
++      --interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
++      $out/opt/talon/resources/python/bin/python3
++    # TODO remove?
++    wrapProgram "$out/opt/talon/resources/python/bin/python3" \
++      --set LD_LIBRARY_PATH ${libPath}
++    fi
++    #rm -rf $out/opt/talon/resources/python
++    ln -v -s ${python3} $out/opt/talon/resources/python
++
++    # TODO remove?
++    if false; then
++    (
++      cd $out/lib
++      ln -s ${bzip2.out}/lib/libbz2.so.1 libbz2.so.1.0
++      ln -s ${gdbm}/lib/libgdbm.so libgdbm.so.5
++    )
++    fi
++
++    cat >$out/share/applications/talon.desktop <<EOF
++    [Desktop Entry]
++    Categories=Utility;
++    Exec=talon
++    Name=Talon
++    Terminal=false
++    Type=Application
++    EOF
++
++    cp 10-talon.rules $out/etc/udev/rules.d
++    # Remove udev compatibility hack using plugdev for older debian/ubuntu
++    # This breaks NixOS usage of these rules (see https://github.com/NixOS/nixpkgs/issues/76482)
++    substituteInPlace $out/etc/udev/rules.d/10-talon.rules --replace 'GROUP="plugdev",' ""
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://talonvoice.com/";
++    description = "Voice coding application";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ milahu ];
++    platforms = lib.platforms.linux;
++  };
++
++  passthru = {
++    inherit w2ldecode wav2letter;
++  };
++}
+diff --git a/pkgs/applications/accessibility/talon/talon-bin.nix b/pkgs/applications/accessibility/talon/talon-bin.nix
+deleted file mode 100644
+index 80887e990150..000000000000
+--- a/pkgs/applications/accessibility/talon/talon-bin.nix
++++ /dev/null
+@@ -1,259 +0,0 @@
+-# based on https://github.com/nix-community/talon-nix
+-
+-{ stdenv
+-, lib
+-, curl
+-, cacert
+-, requireFile
+-, makeWrapper
+-, autoPatchelfHook
+-, dbus
+-, fontconfig
+-, freetype
+-, glib
+-, libGL
+-, libxkbcommon_7
+-, sqlite
+-, udev
+-, xorg
+-, zlib
+-, fetchurl
+-, libpulseaudio
+-, bzip2
+-, ncurses5
+-, gdk-pixbuf
+-, libuuid
+-, libdrm
+-, gtk3-x11
+-, cairo
+-, gdbm
+-, gnome2
+-, atk
+-, wayland
+-, wayland-protocols
+-, wlroots
+-, xwayland
+-, libinput
+-, libxml2
+-, speechd
+-, qt5
+-, python39
+-, openssl
+-, libusb
+-, callPackage
+-}:
+-
+-let
+-  inherit (lib.importJSON ./src.json) version sha256 url mirrorUrls contentLength lastModified;
+-  python3 = python39;
+-  w2ldecode = callPackage ./w2ldecode.nix { };
+-  # TODO try latest version of wav2letter in https://github.com/flashlight/flashlight/tree/main/flashlight/app/asr
+-  # flashlight is not in nixpkgs
+-  wav2letter = callPackage ./wav2letter_0_2.nix { };
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "talon-bin";
+-  inherit version;
+-
+-  # the original url is mutable.
+-  # when the original url changed, fallback to mirror urls.
+-  #src = fetchurl { inherit url sha256; }; # this would fail with the original url
+-  # TODO move fetcher to separate file
+-  src = stdenv.mkDerivation {
+-    name = builtins.baseNameOf url;
+-    outputHashMode = "flat";
+-    outputHashAlgo = "sha256";
+-    outputHash = sha256;
+-    inherit url mirrorUrls contentLength lastModified;
+-    phases = "buildPhase";
+-    nativeBuildInputs = [
+-      curl
+-      cacert
+-    ];
+-    # test: force download from mirror
+-    #contentLength=$((contentLength - 1))
+-    #lastModified="''${lastModified}-old"
+-    buildPhase = ''
+-      echo "fetching headers from original url $url ..."
+-      headers=$(curl -L -I $url)
+-      echo "headers:"
+-      echo "$headers"
+-      # note: -1 to remove trailing \r
+-      contentLengthActual=$(echo "$headers" | grep "^Content-Length:" | tail -n1)
+-      contentLengthActual=''${contentLengthActual:16: -1}
+-      lastModifiedActual=$(echo "$headers" | grep "^Last-Modified:" | tail -n1)
+-      lastModifiedActual=''${lastModifiedActual:15: -1}
+-
+-      if [[ "$contentLengthActual" == "$contentLength" && "$lastModifiedActual" == "$lastModified" ]]
+-      then
+-        echo "fetching file from original url $url ..."
+-        curl -L -o $out $url
+-      else
+-        echo "note: original url has changed:"
+-        if [[ "$contentLengthActual" != "$contentLength" ]]; then
+-          echo "-Content-Length: $contentLength"
+-          echo "+Content-Length: $contentLengthActual"
+-        fi
+-        if [[ "$lastModifiedActual" != "$lastModified" ]]; then
+-          echo "-Last-Modified: $lastModified"
+-          echo "+Last-Modified: $lastModifiedActual"
+-        fi
+-        for url in "''${mirrorUrls[@]}"; do
+-          echo "fetching file from mirror $url ..."
+-          curl -L -o temp $url # TODO keep time?
+-          stat temp # debug
+-          contentLengthActual=$(stat -c%s temp)
+-          if [[ "$contentLengthActual" == "$contentLength" ]]; then
+-            mv temp $out
+-            break
+-          else
+-            echo "note: mirror url has changed:"
+-            echo "-Content-Length: $contentLength"
+-            echo "+Content-Length: $contentLengthActual"
+-          fi
+-        done
+-      fi
+-    '';
+-  };
+-
+-  preferLocalBuild = true;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    autoPatchelfHook
+-    qt5.wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    stdenv.cc.cc
+-    stdenv.cc.libc
+-    dbus
+-    fontconfig
+-    freetype
+-    glib
+-    libGL
+-    libxkbcommon_7
+-    sqlite
+-    zlib
+-    libpulseaudio
+-    udev
+-    xorg.libX11
+-    xorg.libSM
+-    xorg.libXcursor
+-    xorg.libICE
+-    xorg.libXrender
+-    xorg.libxcb
+-    xorg.libXext
+-    xorg.libXcomposite
+-    bzip2
+-    ncurses5
+-    libuuid
+-    gtk3-x11
+-    gdk-pixbuf
+-    cairo
+-    libdrm
+-    gnome2.pango
+-    gdbm
+-    atk
+-    wayland
+-    wayland-protocols
+-    wlroots
+-    xwayland
+-    libinput
+-    libxml2
+-    speechd
+-    qt5.qtbase
+-    qt5.qtspeech
+-    qt5.qtx11extras
+-    openssl
+-    libusb
+-    qt5.qtsvg
+-    qt5.qtgamepad
+-    python3
+-    wav2letter
+-    w2ldecode
+-  ];
+-
+-  dontBuild = true;
+-  dontConfigure = true;
+-
+-  # TODO use python3 from nixpkgs
+-  # talon requires libpython3.9.so.1.0 but nixpkgs has python 3.10
+-  installPhase =  let libPath = lib.makeLibraryPath buildInputs; in ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    mkdir -p $out/lib
+-    mkdir -p $out/etc/udev/rules.d
+-    mkdir -p $out/share/applications
+-    mkdir -p $out/opt/talon
+-
+-    cp talon $out/bin
+-
+-    # TODO build from https://github.com/mono/SkiaSharp
+-    cp lib/libSkiaSharp.so $out/lib
+-
+-    # TODO copy some? dont copy all python
+-    rm -rf resources/python
+-    cp -r resources $out/opt/talon/resources
+-
+-    # based on run.sh
+-    wrapProgram $out/bin/talon \
+-      --unset QT_AUTO_SCREEN_SCALE_FACTOR \
+-      --unset QT_SCALE_FACTOR \
+-      --set LC_NUMERIC C \
+-      --set QT_PLUGIN_PATH "$out/lib/plugins" \
+-      --set LD_LIBRARY_PATH "$out/opt/talon/resources/python/lib/python3.9/site-packages/numpy.libs:$out/lib:$out/opt/talon/resources/python/lib:$out/opt/talon/resources/pypy/lib:${libPath}" \
+-      --set QT_DEBUG_PLUGINS 1
+-
+-    if false; then
+-    # fix the talon repl
+-    patchelf \
+-      --interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
+-      $out/opt/talon/resources/python/bin/python3
+-    # TODO remove?
+-    wrapProgram "$out/opt/talon/resources/python/bin/python3" \
+-      --set LD_LIBRARY_PATH ${libPath}
+-    fi
+-    #rm -rf $out/opt/talon/resources/python
+-    ln -v -s ${python3} $out/opt/talon/resources/python
+-
+-    # TODO remove?
+-    if false; then
+-    (
+-      cd $out/lib
+-      ln -s ${bzip2.out}/lib/libbz2.so.1 libbz2.so.1.0
+-      ln -s ${gdbm}/lib/libgdbm.so libgdbm.so.5
+-    )
+-    fi
+-
+-    cat >$out/share/applications/talon.desktop <<EOF
+-    [Desktop Entry]
+-    Categories=Utility;
+-    Exec=talon
+-    Name=Talon
+-    Terminal=false
+-    Type=Application
+-    EOF
+-
+-    cp 10-talon.rules $out/etc/udev/rules.d
+-    # Remove udev compatibility hack using plugdev for older debian/ubuntu
+-    # This breaks NixOS usage of these rules (see https://github.com/NixOS/nixpkgs/issues/76482)
+-    substituteInPlace $out/etc/udev/rules.d/10-talon.rules --replace 'GROUP="plugdev",' ""
+-
+-    runHook postInstall
 -  '';
 -
-   nativeBuildInputs = [
-     cmake
-   ];
+-  meta = {
+-    homepage = "https://talonvoice.com/";
+-    description = "Voice coding application";
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ milahu ];
+-    platforms = lib.platforms.linux;
+-  };
+-
+-  passthru = {
+-    inherit w2ldecode wav2letter;
+-  };
+-}
