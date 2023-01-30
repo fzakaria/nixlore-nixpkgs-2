@@ -1,34 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] alt-ergo: fix src URL
-Date: Mon, 30 Jan 2023 12:55:06 +0000
-Message-ID: <213576.patch.1d5764dafaec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.psmt2-frontend: minor cleaning
+Date: Mon, 30 Jan 2023 12:55:07 +0000
+Message-ID: <213576.patch.c51cb888790b@nixpkgs.nixlore.dev>
 In-Reply-To: <213576@nixpkgs.nixlore.dev>
 References: <213576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213576/commits/1d5764dafaecd65c3e156b5847ae4711cb55dcd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213576/commits/c51cb888790bfc6e2068edeb749879f72ba18580
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffe1ba89853cee12c75cf98f620022a758fc7818)
+(cherry picked from commit 229ef3021c27511f3b765058e0d6eeafd24467f6)
 ---
- pkgs/applications/science/logic/alt-ergo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/psmt2-frontend/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
-index 7077d56f8069..75288b5ff80b 100644
---- a/pkgs/applications/science/logic/alt-ergo/default.nix
-+++ b/pkgs/applications/science/logic/alt-ergo/default.nix
-@@ -9,8 +9,8 @@ let
-   src = fetchFromGitHub {
-     owner = "OCamlPro";
+diff --git a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+index 41e13f21a412..1cb14f75faa8 100644
+--- a/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
++++ b/pkgs/development/ocaml-modules/psmt2-frontend/default.nix
+@@ -8,12 +8,10 @@ buildDunePackage rec {
+     owner = "ACoquereau";
      repo = pname;
--    rev = version;
--    sha256 = "sha256-8pJ/1UAbheQaLFs5Uubmmf5D0oFJiPxF6e2WTZgRyAc=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-8pJ/1UAbheQaLFs5Uubmmf5D0oFJiPxF6e2WTZgRyAc=";
+     rev = version;
+-    sha256 = "sha256-cYY9x7QZjH7pdJyHMqfMXgHZ3/zJLp/6ntY6OSIo6Vs=";
++    hash = "sha256-cYY9x7QZjH7pdJyHMqfMXgHZ3/zJLp/6ntY6OSIo6Vs=";
    };
- in
+ 
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.03";
++  minimalOCamlVersion = "4.03";
+ 
+   strictDeps = true;
  
