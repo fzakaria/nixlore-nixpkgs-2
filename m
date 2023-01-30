@@ -1,41 +1,35 @@
-From: "CardboardTurkey" <CardboardTurkey@users.noreply.github.com>
+From: "Kiran Ostrolenk" <kiran.ostrolenk@codethink.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.zhwu95.riscv: init at 0.0.8
-Date: Mon, 30 Jan 2023 16:34:31 +0000
-Message-ID: <213607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add CardboardTurkey
+Date: Mon, 30 Jan 2023 16:34:32 +0000
+Message-ID: <213607.patch.e2d5eeeee0aa@nixpkgs.nixlore.dev>
+In-Reply-To: <213607@nixpkgs.nixlore.dev>
+References: <213607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213607/commits/e2d5eeeee0aa5159db1afdb7ef8d13fea2e9f703
 X-GitHub-Login: CardboardTurkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Provides basic RISC-V colorization and snippets support: https://github.com/zhuanhao-wu/vscode-riscv-support
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213607
-base-commit: 87691eb9efe95110cb23a598eb2a2dc86e8f3e4f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bdf93d4e6d29..1b8b42512218 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2361,6 +2361,12 @@
+     github = "CaptainJawZ";
+     githubId = 43111068;
+   };
++  CardboardTurkey = {
++    name = "Kiran Ostrolenk";
++    email = "kostrolenk@gmail.com";
++    github = "CardboardTurkey";
++    githubId = 34030186;
++  };
+   carlosdagos = {
+     email = "m@cdagostino.io";
+     github = "carlosdagos";
