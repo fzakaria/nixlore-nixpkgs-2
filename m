@@ -1,19 +1,19 @@
-From: "snglth" <snglth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flacon: 9.5.1 -> 10.0.0
-Date: Mon, 30 Jan 2023 13:15:36 +0000
-Message-ID: <213305.r1275145432@nixpkgs.nixlore.dev>
-In-Reply-To: <213305@nixpkgs.nixlore.dev>
-References: <213305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.27.1 -> 0.28.0
+Date: Mon, 30 Jan 2023 13:16:04 +0000
+Message-ID: <213536.r1275146214@nixpkgs.nixlore.dev>
+In-Reply-To: <213536@nixpkgs.nixlore.dev>
+References: <213536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213305#pullrequestreview-1275145432
-X-GitHub-Login: snglth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213536#pullrequestreview-1275146214
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Change looks good to me.
 
-Reviewed-by: snglth <snglth@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
