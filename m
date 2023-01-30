@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.126.0 -> 0.127.0
-Date: Mon, 30 Jan 2023 17:54:02 +0000
-Message-ID: <213614.patch.3601988caeb1@nixpkgs.nixlore.dev>
-In-Reply-To: <213614@nixpkgs.nixlore.dev>
-References: <213614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: electron_18 -> electron_21
+Date: Mon, 30 Jan 2023 17:56:47 +0000
+Message-ID: <213593.r1275667425@nixpkgs.nixlore.dev>
+In-Reply-To: <213593@nixpkgs.nixlore.dev>
+References: <213593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213614/commits/3601988caeb14d2d8c8762504060a85f81a55ac3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213593#pullrequestreview-1275667425
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 61753bb8330b..e3b2ae74ca4b 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.126.0";
-+  version = "0.127.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ul02G6FULaSFMtQfmqrSRSAgAxx5/cpG6qeDrGB2m5g=";
-+    sha256 = "sha256-WCkVCND3c8HYLi0UrgF3zoEykIs1/D7HgeblZETvU4M=";
-   };
- 
--  vendorHash = "sha256-Z6elKuSGvXPjMk8upqJ2Z0I5Cu3s3LeGUkQFcUKheH0=";
-+  vendorHash = "sha256-FBKwWApiIs0y0IZqJOJwzdBq1ihaPv8mqqSTO42ggi0=";
- 
-   doCheck = false;
- 
+Fixes ```error: Package ‘electron-18.1.0’ in /nix/store/c913y6lyhkaw6z5cr61rp7kj9s43h473-nixpkgs-patched/pkgs/development/tools/electron/generic.nix:27 is marked as insecure, refusing to evaluate.```
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
