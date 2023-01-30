@@ -1,15 +1,31 @@
-From: "UsernameRox" <UsernameRox@users.noreply.github.com>
+From: "bhoudebert" <bhoudebert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: mangohud stopped working with soldier runtime beta
-Date: Mon, 30 Jan 2023 08:41:18 +0000
-Message-ID: <213366.c1408194187@nixpkgs.nixlore.dev>
-In-Reply-To: <213366@nixpkgs.nixlore.dev>
-References: <213366@nixpkgs.nixlore.dev>
+Subject: Using docker during a nix build
+Date: Mon, 30 Jan 2023 08:42:12 +0000
+Message-ID: <213526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213366#issuecomment-1408194187
-X-GitHub-Login: UsernameRox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213526
+X-GitHub-Login: bhoudebert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly I have low Nix EXP - so I can not give you any idea for that OS. But I know some typical errors from **Steam**. A popular one is: _if you change something in the Prefix, best you can do is reboot the whole system. Even when you just uncheck a box._
+Hello,
+
+## Situation
+
+We are building a Rust application which need to contact at build time a live instance of a postgres instance (sqlx crate), so let's say a docker container. We know this is quite an unorthodox thing and we do not wish to use any offline pattern.
+
+We tried to move forward using `buildRustPackage`,but as expected, it does not work as is when it tries to connect to the database. We got either connection failure or cannot connect to docker (when we tried to start a docker container).
+
+## Questions
+
+- Is it possible to contact the host docker daemon via docker.sock?
+- Is there any way to start a daemon during the `buildPhase`?
+
+We are a bit short on how to solve that part and we really want to avoid at all cost using the `cargo sqlx prepare` (offline mode) as it does not totally enforce discrepancies between sql/schema.
+
+Thanks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213526
