@@ -1,30 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.blinkpy: add changelog to meta
-Date: Mon, 30 Jan 2023 10:51:18 +0000
-Message-ID: <213551.patch.66b6fd2fd85b@nixpkgs.nixlore.dev>
-In-Reply-To: <213551@nixpkgs.nixlore.dev>
-References: <213551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyhaversion: 22.8.0 -> 23.1.0
+Date: Mon, 30 Jan 2023 10:51:39 +0000
+Message-ID: <213543.c1408400249@nixpkgs.nixlore.dev>
+In-Reply-To: <213543@nixpkgs.nixlore.dev>
+References: <213543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213551/commits/66b6fd2fd85bcbc1ea7e2736e389626c456cc1df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213543#issuecomment-1408400249
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/blinkpy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 213543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
-index 20525c0f267e..1127577dbf67 100644
---- a/pkgs/development/python-modules/blinkpy/default.nix
-+++ b/pkgs/development/python-modules/blinkpy/default.nix
-@@ -52,6 +52,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for the Blink Camera system";
-     homepage = "https://github.com/fronzbot/blinkpy";
-+    changelog = "https://github.com/fronzbot/blinkpy/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+  1 package failed to build:
+
+- python311Packages.pyhaversion
+
+  2 packages built:
+
+- home-assistant-component-tests.version
+- python310Packages.pyhaversion
