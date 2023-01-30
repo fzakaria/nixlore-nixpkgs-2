@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.moku: 2.5.1 -> 2.6.0
-Date: Mon, 30 Jan 2023 01:28:40 +0000
-Message-ID: <213487.patch.aa49baac70e5@nixpkgs.nixlore.dev>
-In-Reply-To: <213487@nixpkgs.nixlore.dev>
-References: <213487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: 0.8.5 -> 0.9.0
+Date: Mon, 30 Jan 2023 01:30:50 +0000
+Message-ID: <213450.c1407855239@nixpkgs.nixlore.dev>
+In-Reply-To: <213450@nixpkgs.nixlore.dev>
+References: <213450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213487/commits/aa49baac70e5ff48e43216b000766e014917c50b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213450#issuecomment-1407855239
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/moku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 213450` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/moku/default.nix b/pkgs/development/python-modules/moku/default.nix
-index e93f1a054fac..3aba750f22e7 100644
---- a/pkgs/development/python-modules/moku/default.nix
-+++ b/pkgs/development/python-modules/moku/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "moku";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   /*
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   */
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oFRwJ6i4wfjA3E2QMqE4ybutT7OZiFZ3LYXoplY3D/I=";
-+    hash = "sha256-tG54V26H7viu5DPs3EWTg7ouCsdC3EXoeb8iexO6YBw=";
-   };
-   /*
- 
+  1 package marked as broken and skipped:
+
+- resholve
+
+  13 packages built:
+
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- git-ftp
+- ix
+- locate-dominating-file
+- mons
+- msmtp
+- packcc
+- pdf2odt
+- shunit2
+- yadm
