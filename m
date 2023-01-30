@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: don't start Plymouth on config switch
-Date: Mon, 30 Jan 2023 00:08:36 +0000
-Message-ID: <199784.c1407812894@nixpkgs.nixlore.dev>
-In-Reply-To: <199784@nixpkgs.nixlore.dev>
-References: <199784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: add vim-dirtytalk (wordlist)
+Date: Mon, 30 Jan 2023 14:09:35 +0000
+Message-ID: <199958.c1408690891@nixpkgs.nixlore.dev>
+In-Reply-To: <199958@nixpkgs.nixlore.dev>
+References: <199958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199784#issuecomment-1407812894
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199958#issuecomment-1408690891
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1769
+please rebase on master instead of merging, and your commit message should be `vimPlugins.vim-dirtytalk: init at 2022-10-31`, which the update script should automatically do
