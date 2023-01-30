@@ -1,31 +1,40 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] jetbrains.clion: correct patchelf searchpath
-Date: Mon, 30 Jan 2023 10:55:18 +0000
-Message-ID: <213552.patch.6fca13dea90e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_086/100]_jetbrains.jdk:_17.0.5-b653.14_=E2=86=92_17.0.5-?= =?utf-8?q?b653.25?=
+Date: Mon, 30 Jan 2023 10:55:19 +0000
+Message-ID: <213552.patch.01d30c7702e6@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/6fca13dea90eef701e3aa59c38927e12784915fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/01d30c7702e6493673488b1f7256743b5ff60840
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/jetbrains-jdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 913ef7570eee..c04e215b9908 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -62,7 +62,7 @@ let
-           rm -rf bin/gdb/linux
-           ln -s ${gdb} bin/gdb/linux
+diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+index 2d42d69775ef..5702ba2a2e6c 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/default.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/default.nix
+@@ -30,7 +30,7 @@
+ openjdk17.overrideAttrs (oldAttrs: rec {
+   pname = "jetbrains-jdk-jcef";
+   javaVersion = "17.0.5";
+-  build = "653.14";
++  build = "653.25";
+   # To get the new tag:
+   # git clone https://github.com/jetbrains/jetbrainsruntime
+   # cd jetbrainsruntime
+@@ -43,7 +43,7 @@ openjdk17.overrideAttrs (oldAttrs: rec {
+     owner = "JetBrains";
+     repo = "JetBrainsRuntime";
+     rev = "jb${version}";
+-    hash = "sha256-7Nx7Y12oMfs4zeQMSfnUaDCW1xJYMEkcoTapSpmVCfU=";
++    hash = "sha256-/3NzluFpzKC8mFQxrKY9WlgBh9asbEE7lrGJy/ZJXRU=";
+   };
  
--          ls -d $PWD/bin/lldb/linux/lib/python3.8/lib-dynload/* |
-+          ls -d $PWD/bin/lldb/linux/x64/lib/python3.8/lib-dynload/* |
-           xargs patchelf \
-             --replace-needed libssl.so.10 libssl.so \
-             --replace-needed libcrypto.so.10 libcrypto.so
+   BOOT_JDK = openjdk17-bootstrap.home;
