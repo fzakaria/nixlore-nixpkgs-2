@@ -1,49 +1,52 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] werf: 1.2.197 -> 1.2.198
-Date: Mon, 30 Jan 2023 10:55:29 +0000
-Message-ID: <213552.patch.93b08c4e870e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.dasbus: 1.7 -> unstable-11-10-2022
+Date: Mon, 30 Jan 2023 10:55:30 +0000
+Message-ID: <213552.patch.a57eb9c60534@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/93b08c4e870eec2835b30ed93310e33d2cd1b0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/a57eb9c605342f4cbcae43e0f4e7cf6df8b8c647
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+change format to pyproject
+add hatchling as a build time dep
+test with pytestCheckHook
 ---
- pkgs/applications/networking/cluster/werf/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../python-modules/dasbus/default.nix            | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index cad2c936a331..ae56b05bd96d 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/dasbus/default.nix b/pkgs/development/python-modules/dasbus/default.nix
+index c34d402de5e5..a7e0b754273f 100644
+--- a/pkgs/development/python-modules/dasbus/default.nix
++++ b/pkgs/development/python-modules/dasbus/default.nix
+@@ -1,16 +1,20 @@
+-{ lib, buildPythonPackage, fetchPypi, pygobject3, dbus }:
++{ lib, buildPythonPackage, fetchFromGitHub, pygobject3, dbus, hatchling, pytestCheckHook }:
  
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.197";
-+  version = "1.2.198";
+ buildPythonPackage rec {
+   pname = "dasbus";
+-  version = "1.7";
++  version = "unstable-11-10-2022";
++  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-cRpXdV/aHxVxMd54nmf9bMogiC9V8ryvCtSe+6Vx/Hk=";
-+    hash = "sha256-fJDcVqHVN+2KXoqFCTACDevFtOllEGDMcQO/oDb6GMI=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-qIUNhBrf6O5fe7n4LPRJq5tJUNwGM4lwcXGODQA2tvY=";
++  src = fetchFromGitHub {
++    owner = "rhinstaller";
++    repo = pname;
++    rev = "64b6b4d9e37cd7e0cbf4a7bf75faa7cdbd01086d";
++    hash = "sha256-TmhhDrfpP+nUErAd7dUb+RtGBRtWwn3bYOoIqa0VRoc=";
    };
  
-   vendorHash = "sha256-GjcmpHyjhjCWE5gQR/oTHfhHYg5WRu8uhgAuWhdxlYk=";
-@@ -64,6 +64,10 @@ buildGoModule rec {
-       integration/suites \
-       pkg/true_git/*test.go \
-       test/e2e
-+  '' + lib.optionalString (stdenv.isLinux && stdenv.isAarch64) ''
-+    # Remove failing tests.
-+    rm -rf \
-+      cmd/werf/docs/replacers/kubectl/kubectl_test.go
-   '' + lib.optionalString (CGO_ENABLED == 0) ''
-     # A workaround for osusergo.
-     export USER=nixbld
++  nativeBuildInputs = [ hatchling ];
+   propagatedBuildInputs = [ pygobject3 ];
+-  nativeCheckInputs = [ dbus ];
++  nativeCheckInputs = [ dbus pytestCheckHook ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/rhinstaller/dasbus";
