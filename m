@@ -1,339 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opentsdb: 2.4.0 -> 2.4.1
-Date: Mon, 30 Jan 2023 01:17:38 +0000
-Message-ID: <213485.patch.b8fd3acdf3f1@nixpkgs.nixlore.dev>
-In-Reply-To: <213485@nixpkgs.nixlore.dev>
-References: <213485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] craftos-pc: init plugins compatibility
+Date: Mon, 30 Jan 2023 01:24:54 +0000
+Message-ID: <213486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213485/commits/b8fd3acdf3f1f542d335eed752f49e18264052af
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213486
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenTSDB/opentsdb/releases/tag/v2.4.1
----
- pkgs/tools/misc/opentsdb/default.nix | 297 +++++++++++++++++++++++++--
- 1 file changed, 281 insertions(+), 16 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/opentsdb/default.nix b/pkgs/tools/misc/opentsdb/default.nix
-index 0429e854338b..0ad5b060119e 100644
---- a/pkgs/tools/misc/opentsdb/default.nix
-+++ b/pkgs/tools/misc/opentsdb/default.nix
-@@ -1,34 +1,299 @@
--{ lib, stdenv, autoconf, automake, curl, fetchurl, fetchpatch, jdk8, makeWrapper, nettools
--, python3, git
-+{ lib
-+, stdenv
-+, autoconf
-+, automake
-+, bash
-+, curl
-+, fetchFromGitHub
-+, fetchMavenArtifact
-+, fetchurl
-+, git
-+, jdk8
-+, makeWrapper
-+, nettools
-+, python3
- }:
- 
--let jdk = jdk8; jre = jdk8.jre; in
--
--stdenv.mkDerivation rec {
-+let
-+  jdk = jdk8;
-+  jre = jdk8.jre;
-+  artifacts = {
-+    apache = [
-+      (fetchMavenArtifact {
-+        groupId = "org.apache.commons";
-+        artifactId = "commons-math3";
-+        version = "3.4.1";
-+        hash = "sha256-0QdbFKcQhwOLC/0Zjw992OSbWzUp2OLrqZ59nrhWXks=";
-+      })
-+    ];
-+    guava = [
-+      (fetchMavenArtifact {
-+        groupId = "com.google.guava";
-+        artifactId = "guava";
-+        version = "18.0";
-+        hash = "sha256-1mT7/APS5c6cqypE+wHx0L+d/r7MwaRzsfnqMfefb5k=";
-+      })
-+    ];
-+    gwt = [
-+      (fetchMavenArtifact {
-+        groupId = "com.google.gwt";
-+        artifactId = "gwt-dev";
-+        version = "2.6.0";
-+        hash = "sha256-4MLdI7q5fkftHTMoN7W3l5zsq1QB2R/8bF86vEqBI+A=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "com.google.gwt";
-+        artifactId = "gwt-user";
-+        version = "2.6.0";
-+        hash = "sha256-HR5/aopn605inHeENNHBAqKrjkvIl9wPDM+nOwOpiEg=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "net.opentsdb";
-+        artifactId = "opentsdb-gwt-theme";
-+        version = "1.0.0";
-+        hash = "sha256-JJsjcRlQmIrwpOtMweH12e/Ut5NG8R50VPiOAMMGEdc=";
-+      })
-+    ];
-+    hamcrest = [
-+      (fetchMavenArtifact {
-+        url = "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar";
-+        groupId = "org.hamcrest";
-+        artifactId = "hamcrest-core";
-+        version = "1.3";
-+        hash = "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=";
-+      })
-+    ];
-+    hbase = [
-+      (fetchMavenArtifact {
-+        groupId = "org.hbase";
-+        artifactId = "asynchbase";
-+        version = "1.8.2";
-+        hash = "sha256-D7mKprHMW23dE0SzdNsagv3Hp2G5HUN7sKfs1nVzQF4=";
-+      })
-+    ];
-+    jackson = [
-+      (fetchMavenArtifact {
-+        groupId = "com.fasterxml.jackson.core";
-+        artifactId = "jackson-annotations";
-+        version = "2.9.5";
-+        hash = "sha256-OKDkUASfZDVwrayZiIqjSA7C3jhXkKcJaQi/Q7/AhdY=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "com.fasterxml.jackson.core";
-+        artifactId = "jackson-core";
-+        version = "2.9.5";
-+        hash = "sha256-or66oyWtJUVbAhScZ+YFI2en1/wc533gAO7ShKUhTqw=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "com.fasterxml.jackson.core";
-+        artifactId = "jackson-databind";
-+        version = "2.9.5";
-+        hash = "sha256-D7TgecEY51LMlMFa0i5ngrDfxdwJFF9IE/s52C5oYEc=";
-+      })
-+    ];
-+    javacc = [
-+      (fetchMavenArtifact {
-+        groupId = "net.java.dev.javacc";
-+        artifactId = "javacc";
-+        version = "6.1.2";
-+        hash = "sha256-7Qxclglhz+tDE4LPAVKCewEVZ0fbN5LRv5PoHjLCBKs=";
-+      })
-+    ];
-+    javassist = [
-+      (fetchMavenArtifact {
-+        groupId = "org.javassist";
-+        artifactId = "javassist";
-+        version = "3.21.0-GA";
-+        hash = "sha256-eqWeAx+UGYSvB9rMbKhebcm9OkhemqJJTLwDTvoSJdA=";
-+      })
-+    ];
-+    jexl = [
-+      (fetchMavenArtifact {
-+        groupId = "commons-logging";
-+        artifactId = "commons-logging";
-+        version = "1.1.1";
-+        hash = "sha256-zm+RPK0fDbOq1wGG1lxbx//Mmpnj/o4LE3MSgZ98Ni8=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "org.apache.commons";
-+        artifactId = "commons-jexl";
-+        version = "2.1.1";
-+        hash = "sha256-A8mp+uXaeM5SwL8kRnzDc1W34jGW3/SDniwP8BigEwY=";
-+      })
-+    ];
-+    jgrapht = [
-+      (fetchMavenArtifact {
-+        groupId = "org.jgrapht";
-+        artifactId = "jgrapht-core";
-+        version = "0.9.1";
-+        hash = "sha256-5u8cEVaJ7aCBQrhtUkYg2mQ7bp8BNAUletB/QtxcaXg=";
-+      })
-+    ];
-+    junit = [
-+      (fetchMavenArtifact {
-+        groupId = "junit";
-+        artifactId = "junit";
-+        version = "4.11";
-+        hash = "sha256-kKjhYD7spI5+h586+8lWBxUyKYXzmidPb2BwtD+dBv4=";
-+      })
-+    ];
-+    kryo = [
-+      (fetchMavenArtifact {
-+        groupId = "org.ow2.asm";
-+        artifactId = "asm";
-+        version = "4.0";
-+        hash = "sha256-+y3ekCCke7AkxD2d4KlOc6vveTvwjwE1TMl8stLiqVc=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "com.esotericsoftware.kryo";
-+        artifactId = "kryo";
-+        version = "2.21.1";
-+        hash = "sha256-adEG73euU3sZBp9WUQNLZBN6Y3UAZXTAxjsuvDuy7q4=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "com.esotericsoftware.minlog";
-+        artifactId = "minlog";
-+        version = "1.2";
-+        hash = "sha256-pnjLGqj10D2QHJksdXQYQdmKm8PVXa0C6E1lMVxOYPI=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "com.esotericsoftware.reflectasm";
-+        artifactId = "reflectasm";
-+        version = "1.07";
-+        classifier = "shaded";
-+        hash = "sha256-CKcOrbSydO2u/BGUwfdXBiGlGwqaoDaqFdzbe5J+fHY=";
-+      })
-+    ];
-+    logback = [
-+      (fetchMavenArtifact {
-+        groupId = "ch.qos.logback";
-+        artifactId = "logback-classic";
-+        version = "1.0.13";
-+        hash = "sha256-EsGTDKkWU0IqxJ/qM/zovhsfzS0iIM6jg8R5SXbHQY8=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "ch.qos.logback";
-+        artifactId = "logback-core";
-+        version = "1.0.13";
-+        hash = "sha256-7NjyT5spQShOmPFU/zND5yDLMcj0e2dVSxRXRfWW87g=";
-+      })
-+    ];
-+    mockito = [
-+      (fetchMavenArtifact {
-+        groupId = "org.mockito";
-+        artifactId = "mockito-core";
-+        version = "1.9.5";
-+        hash = "sha256-+XSDuglEufoTOqKWOHZN2+rbUew9vAIHTFj6LK7NB/o=";
-+      })
-+    ];
-+    netty = [
-+      (fetchMavenArtifact {
-+        groupId = "io.netty";
-+        artifactId = "netty";
-+        version = "3.10.6.Final";
-+        hash = "sha256-h2ilD749k6iNjmAA6l1o4w9Q3JFbN2TDxYcPcMT7O0k=";
-+      })
-+    ];
-+    objenesis = [
-+      (fetchMavenArtifact {
-+        groupId = "org.objenesis";
-+        artifactId = "objenesis";
-+        version = "1.3";
-+        hash = "sha256-3U7z0wkQY6T+xXjLsrvmwfkhwACRuimT3Nmv0l/5REo=";
-+      })
-+    ];
-+    powermock = [
-+      (fetchMavenArtifact {
-+        groupId = "org.powermock";
-+        artifactId = "powermock-mockito-release-full";
-+        version = "1.5.4";
-+        classifier = "full";
-+        hash = "sha256-GWXaFG/ZtPlc7uKrghQHNAPzEu2k5VGYCYTXIlbylb4=";
-+      })
-+    ];
-+    protobuf = [
-+      (fetchMavenArtifact {
-+        groupId = "com.google.protobuf";
-+        artifactId = "protobuf-java";
-+        version = "2.5.0";
-+        hash = "sha256-4MHGRXXABWAXJefGoCzr+eEoXoiPdWsqHXP/qNclzHQ=";
-+      })
-+    ];
-+    slf4j = [
-+      (fetchMavenArtifact {
-+        groupId = "org.slf4j";
-+        artifactId = "log4j-over-slf4j";
-+        version = "1.7.7";
-+        hash = "sha256-LjcWxCtsAm/jzd2pK7oaVZsTZjjcexj7qKQSxBiVecI=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "org.slf4j";
-+        artifactId = "slf4j-api";
-+        version = "1.7.7";
-+        hash = "sha256-aZgMA4yhsTGSZWFZFhfZwl+r/Hspgor5FZfKhXDPNf4=";
-+      })
-+    ];
-+    suasync = [
-+      (fetchMavenArtifact {
-+        groupId = "com.stumbleupon";
-+        artifactId = "async";
-+        version = "1.4.0";
-+        hash = "sha256-FJ1HH68JOkjNtkShjLTJ8K4NO/A/qu88ap7J7SEndrM=";
-+      })
-+    ];
-+    validation-api = [
-+      (fetchMavenArtifact {
-+        groupId = "javax.validation";
-+        artifactId = "validation-api";
-+        version = "1.0.0.GA";
-+        hash = "sha256-5FnzE+vG2ySD+M6q05rwcIY2G0dPqS5A9ELo3l2Yldw=";
-+      })
-+      (fetchMavenArtifact {
-+        groupId = "javax.validation";
-+        artifactId = "validation-api";
-+        version = "1.0.0.GA";
-+        classifier = "sources";
-+        hash = "sha256-o5TVKpt/4rsU8HGNKzyDCP/o836RGVYBI5jVXJ+fm1Q=";
-+      })
-+    ];
-+    zookeeper = [
-+      (fetchMavenArtifact {
-+        groupId = "org.apache.zookeeper";
-+        artifactId = "zookeeper";
-+        version = "3.4.6";
-+        hash = "sha256-ijdaHvmMvA4fbp39DZbZFLdNN60AtL+Bvrd/qPNNM64=";
-+      })
-+    ];
-+  };
-+in stdenv.mkDerivation rec {
-   pname = "opentsdb";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
--  src = fetchurl {
--    url = "https://github.com/OpenTSDB/opentsdb/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "0b0hilqmgz6n1q7irp17h48v8fjpxhjapgw1py8kyav1d51s7mm2";
-+  src = fetchFromGitHub {
-+    owner = "OpenTSDB";
-+    repo = "opentsdb";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-899m1H0UCLsI/bnSrNFnnny4MxSw3XBzf7rgDuEajDs=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2020-35476.patch";
--      url = "https://github.com/OpenTSDB/opentsdb/commit/b89fded4ee326dc064b9d7e471e9f29f7d1dede9.patch";
--      sha256 = "1vb9m0a4fsjqcjagiypvkngzgsw4dil8jrlhn5xbz7rwx8x96wvb";
--    })
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    makeWrapper
-   ];
- 
--  nativeBuildInputs = [ makeWrapper autoconf automake ];
-   buildInputs = [ curl jdk nettools python3 git ];
- 
-   preConfigure = ''
-+    chmod +x build-aux/fetchdep.sh.in
-     patchShebangs ./build-aux/
-     ./bootstrap
-   '';
- 
-+  preBuild = lib.concatStrings (lib.mapAttrsToList (dir: lib.concatMapStrings (artifact: ''
-+    ln -s ${artifact}/share/java/* third_party/${dir}
-+  '')) artifacts);
-+
-   postInstall = ''
-     wrapProgram $out/bin/tsdb \
-       --set JAVA_HOME "${jre}" \
+This PR adds a wrapper for the `craftos-pc` plugins which allows the user to add custom plugins to CraftOS-PC in a similar fashion to `mpv`.
+
+This PR will also add the plugins from the [official plugins repository](); it will most likely make them available in the `craftosPlugins` attrset.
+
+Non-technical description: This allows users to enable plugins with CraftOS-PC via Nix.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213486
+base-commit: 5469e4cc1e4daac54e283a99043f5345bf7a9c19
