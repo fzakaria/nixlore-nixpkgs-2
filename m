@@ -2,14 +2,14 @@ From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ani-cli: 3.4 -> 4.0
 Date: Mon, 30 Jan 2023 12:10:15 +0000
-Message-ID: <213568.c1408508258@nixpkgs.nixlore.dev>
+Message-ID: <213568.closed.1675080615@nixpkgs.nixlore.dev>
 In-Reply-To: <213568@nixpkgs.nixlore.dev>
 References: <213568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213568#issuecomment-1408508258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213568
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't seen the open PR, whoops.
+Closed without merging.
