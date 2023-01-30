@@ -1,31 +1,18 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/roon-bridge: fix exec name
-Date: Mon, 30 Jan 2023 00:58:17 +0000
-Message-ID: <213483.patch.259cc7903c78@nixpkgs.nixlore.dev>
-In-Reply-To: <213483@nixpkgs.nixlore.dev>
-References: <213483@nixpkgs.nixlore.dev>
+Subject: ergochat do not include languages
+Date: Mon, 30 Jan 2023 01:00:07 +0000
+Message-ID: <213484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213483/commits/259cc7903c78d48d10c930b019bea049a5471884
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213484
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/roon-bridge.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/nixos/modules/services/audio/roon-bridge.nix b/nixos/modules/services/audio/roon-bridge.nix
-index e9335091ba9a..70392b647cc6 100644
---- a/nixos/modules/services/audio/roon-bridge.nix
-+++ b/nixos/modules/services/audio/roon-bridge.nix
-@@ -42,7 +42,7 @@ in {
-       environment.ROON_DATAROOT = "/var/lib/${name}";
- 
-       serviceConfig = {
--        ExecStart = "${pkgs.roon-bridge}/start.sh";
-+        ExecStart = "${pkgs.roon-bridge}/bin/RoonBridge";
-         LimitNOFILE = 8192;
-         User = cfg.user;
-         Group = cfg.group;
+Our ergochat derivation do not include the languages, which makes impossible to use the i18n feature.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213484
