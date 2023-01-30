@@ -1,24 +1,23 @@
-From: "m5x" <m5x@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: how to configure kernel module load priority to prioritize driver from dddvb package
-Date: Mon, 30 Jan 2023 22:02:19 +0000
-Message-ID: <213658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.identify: 2.5.16 -> 2.5.17
+Date: Mon, 30 Jan 2023 22:02:44 +0000
+Message-ID: <213634.c1409418592@nixpkgs.nixlore.dev>
+In-Reply-To: <213634@nixpkgs.nixlore.dev>
+References: <213634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213658
-X-GitHub-Login: m5x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213634#issuecomment-1409418592
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Result of `nixpkgs-review pr 213634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I keep failing to find a way to use `ddbridge` driver from `dddvb` package in NixOS. Kernel always loads integrated version instead of the one provided by `dddvb` package and stored in `extra` modules directory. On standard Linux systems the solution would be to add file to `/etc/depmod.d` containing something like `override ddbridge * extra` but I found no documentation nor clues on how to achieve the same effect on NixOS.
+  5 packages built:
 
-## Proposal
-
-Add description how to override kernel modules load priority to NixOS kernel documentation or add description to `dddvb` package what to do to make sure its version of the `ddbridge` module gets loaded instead of the one distributed with the kernel.
-
-@mweinelt  Any ideas please? Thank you very much.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/213658
+- check-jsonschema
+- commitizen
+- pre-commit
+- python310Packages.identify
+- python311Packages.identify
