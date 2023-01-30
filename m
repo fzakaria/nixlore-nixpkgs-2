@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] bgpq4: 1.7 -> 1.8
-Date: Mon, 30 Jan 2023 10:54:09 +0000
-Message-ID: <213552.patch.7da4ccc7a8af@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] pantheon.appcenter: 7.0.0 -> 7.1.0
+Date: Mon, 30 Jan 2023 10:54:10 +0000
+Message-ID: <213552.patch.15ba05c5f7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/7da4ccc7a8af008153aee34a0eaa92a1bf2a34f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/15ba05c5f7f1b1a19051d113d8820952158fbc77
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/bgpq4/default.nix | 4 ++--
+ pkgs/desktops/pantheon/apps/appcenter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/bgpq4/default.nix b/pkgs/tools/networking/bgpq4/default.nix
-index 8b8659f28151..0ec15e9c35c3 100644
---- a/pkgs/tools/networking/bgpq4/default.nix
-+++ b/pkgs/tools/networking/bgpq4/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index 4fb9768ef7ee..4d3c09a9f204 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -25,13 +25,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "bgpq4";
--  version = "1.7";
-+  version = "1.8";
+   pname = "appcenter";
+-  version = "7.0.0";
++  version = "7.1.0";
  
    src = fetchFromGitHub {
-     owner = "bgp";
+     owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-0gqd/bEj8ZDpf/3J2iZnGswTO6k8aJOuRiZXMZLm7zo=";
-+    sha256 = "sha256-y1Btpp1xzjAezLaIJBF2+ghMgC/p8mHS/hStGIaKb1o=";
+-    sha256 = "sha256-fRurEkatWbtGiTRNe6tA2NyYk1IRCBW8SKBSUm4FrO4=";
++    sha256 = "sha256-ToRY27qB/cNKjKW22MTEojxxOXMBfO1LUusy/pXKJ9A=";
    };
  
-   nativeBuildInputs = [
+   patches = [
