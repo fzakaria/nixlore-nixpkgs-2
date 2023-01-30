@@ -1,19 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw_unstable: remove
-Date: Mon, 30 Jan 2023 13:07:44 +0000
-Message-ID: <213518.r1275131423@nixpkgs.nixlore.dev>
-In-Reply-To: <213518@nixpkgs.nixlore.dev>
-References: <213518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.27.1 -> 0.28.0
+Date: Mon, 30 Jan 2023 13:12:08 +0000
+Message-ID: <213536.c1408608537@nixpkgs.nixlore.dev>
+In-Reply-To: <213536@nixpkgs.nixlore.dev>
+References: <213536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213518#pullrequestreview-1275131423
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213536#issuecomment-1408608537
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 213536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changes look straight forward to me.
+  1 package built:
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+- libreddit
