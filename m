@@ -1,41 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python310Packages.identify: 2.5.15 -> 2.5.16
-Date: Mon, 30 Jan 2023 10:54:49 +0000
-Message-ID: <213552.patch.99a6969d6d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python310Packages.prayer-times-calculator: add changelog to meta
+Date: Mon, 30 Jan 2023 10:54:50 +0000
+Message-ID: <213552.patch.328177e29c56@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/99a6969d6d820ebaae6bbd9ccb8054a07df87651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/328177e29c5652fe246d74e41d43eb949c9a208d
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pre-commit/identify/compare/v2.5.15...v2.5.16
 ---
- pkgs/development/python-modules/identify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/prayer-times-calculator/default.nix   | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index 00b6e6ba9aba..c0db14ca1fdd 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -9,7 +9,7 @@
- 
+diff --git a/pkgs/development/python-modules/prayer-times-calculator/default.nix b/pkgs/development/python-modules/prayer-times-calculator/default.nix
+index d686ac3bd0b0..d6ecd0304171 100644
+--- a/pkgs/development/python-modules/prayer-times-calculator/default.nix
++++ b/pkgs/development/python-modules/prayer-times-calculator/default.nix
+@@ -8,13 +8,15 @@
  buildPythonPackage rec {
-   pname = "identify";
--  version = "2.5.15";
-+  version = "2.5.16";
-   format = "setuptools";
+   pname = "prayer-times-calculator";
+   version = "0.0.7";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "pre-commit";
+   src = fetchFromGitHub {
+     owner = "uchagani";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5M51eWdER9/K15H2yUQjvXMjzYNwx9BLIKSW/ToDU5g=";
-+    sha256 = "sha256-4A+3O3z2bdJ/bUcIy9H8HTxaARxWJ7uDM4gD+dRFLtE=";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-fIfv10oi5Lv1dj5Y5CYI94/UdWG3bAY/ENCiMTkO0RE=";
++    hash = "sha256-fIfv10oi5Lv1dj5Y5CYI94/UdWG3bAY/ENCiMTkO0RE=";
    };
  
-   nativeCheckInputs = [
+   propagatedBuildInputs = [
+@@ -24,11 +26,14 @@ buildPythonPackage rec {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "prayer_times_calculator" ];
++  pythonImportsCheck = [
++    "prayer_times_calculator"
++  ];
+ 
+   meta = with lib; {
+     description = "Python client for the Prayer Times API";
+     homepage = "https://github.com/uchagani/prayer-times-calculator";
++    changelog = "https://github.com/uchagani/prayer-times-calculator/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
