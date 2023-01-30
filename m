@@ -1,80 +1,40 @@
-From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] discord-gamesdk: init at 3.2.1
-Date: Mon, 30 Jan 2023 10:54:13 +0000
-Message-ID: <213552.patch.f772bd99f771@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python310Packages.fastparquet: 2022.12.0 -> 2023.1.0
+Date: Mon, 30 Jan 2023 10:54:14 +0000
+Message-ID: <213552.patch.dbb2949b4750@nixpkgs.nixlore.dev>
 In-Reply-To: <213552@nixpkgs.nixlore.dev>
 References: <213552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/f772bd99f771a615b96fe00cbb082169ed7e6edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213552/commits/dbb2949b47503b8f69b1b6ca71d18afe21be299c
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/discord-gamesdk/default.nix     | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/libraries/discord-gamesdk/default.nix
+ pkgs/development/python-modules/fastparquet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/discord-gamesdk/default.nix b/pkgs/development/libraries/discord-gamesdk/default.nix
-new file mode 100644
-index 000000000000..513eebe7124f
---- /dev/null
-+++ b/pkgs/development/libraries/discord-gamesdk/default.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, autoPatchelfHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "discord-gamesdk";
-+  version = "3.2.1";
-+
-+  src = fetchzip {
-+    url = "https://dl-game-sdk.discordapp.net/${version}/discord_game_sdk.zip";
-+    sha256 = "sha256-83DgL9y3lHLLJ8vgL3EOVk2Tjcue64N+iuDj/UpSdLc=";
-+    stripRoot = false;
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  installPhase =
-+    let
-+      processor = stdenv.hostPlatform.uname.processor;
-+      sharedLibrary = stdenv.hostPlatform.extensions.sharedLibrary;
-+    in
-+    ''
-+      runHook preInstall
-+
-+      install -Dm555 lib/${processor}/discord_game_sdk${sharedLibrary} $out/lib/discord_game_sdk${sharedLibrary}
-+
-+      runHook postInstall
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "https://discord.com/developers/docs/game-sdk/sdk-starter-guide";
-+    description = "Library to allow other programs to interact with the Discord desktop application";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ tomodachi94 ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" "x86_64-windows" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84588a3fb207..1463780e90b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19309,6 +19309,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
+index 92bc5100256f..16e3bd7ed229 100644
+--- a/pkgs/development/python-modules/fastparquet/default.nix
++++ b/pkgs/development/python-modules/fastparquet/default.nix
+@@ -18,7 +18,7 @@
  
-   discordchatexporter-cli = callPackage ../tools/backup/discordchatexporter-cli { };
+ buildPythonPackage rec {
+   pname = "fastparquet";
+-  version = "2022.12.0";
++  version = "2023.1.0";
+   format = "pyproject";
  
-+  discord-gamesdk = callPackage ../development/libraries/discord-gamesdk { };
-+
-   discord-rpc = callPackage ../development/libraries/discord-rpc {
-     inherit (darwin.apple_sdk.frameworks) AppKit;
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-/DSe2vZwrHHTuAXWJh9M1wCes5c4/QAVUnJVEI4Evyw=";
++    hash = "sha256-p8JydnrDEl9W4clrOkd+np0NYGP3hVnq+lyyF/zaVk8=";
    };
+ 
+   nativeBuildInputs = [
