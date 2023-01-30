@@ -1,64 +1,43 @@
 From: "Milan Hauth" <milahu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/61] flashlight_0_3: distributedOption true
-Date: Mon, 30 Jan 2023 10:02:08 +0000
-Message-ID: <213532.patch.976e271a2613@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/61] flashlight_0_3: add gloo
+Date: Mon, 30 Jan 2023 10:02:09 +0000
+Message-ID: <213532.patch.d5e1424ed8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <213532@nixpkgs.nixlore.dev>
 References: <213532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/976e271a261383c4ae467ad98a0653c421a1150b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213532/commits/d5e1424ed8eb0f5d20c3c3cd48dfe4fb92f7dc27
 X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/flashlight/0_3.nix          | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/science/math/flashlight/0_3.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/math/flashlight/0_3.nix b/pkgs/development/libraries/science/math/flashlight/0_3.nix
-index 122702bfce2a..b683a46b3848 100644
+index b683a46b3848..0e86a7efdbdc 100644
 --- a/pkgs/development/libraries/science/math/flashlight/0_3.nix
 +++ b/pkgs/development/libraries/science/math/flashlight/0_3.nix
-@@ -12,22 +12,18 @@
- , mpi
+@@ -13,7 +13,7 @@
  , cudaPackages
  , cudatoolkit
--, glog
--, gflags
  , dnnl
- #, gloo
+-#, gloo
++, gloo
  , cudaSupport ? false # GPU backend
  , cudnnSupport ? false # GPU backend
--, ncclSupport ? false # GPU distributed training
  , mklSupport ? false # CPU backend
- , oneDNNSupport ? false # CPU backend
- #, glooSupport ? false # CPU distributed training
- , backendOption ? "CPU" # CUDA, CPU, OPENCL
--#, distributedOption ? false
-+, distributedOption ? true # needed for wav2letter
- }:
- 
- let
--  distributedOption = ncclSupport; # || glooSupport;
-   # TODO validate backendOption: assert ...
- in
- 
-@@ -68,7 +64,7 @@ stdenv.mkDerivation rec {
-     cudatoolkit
-   ]) ++ (lib.optionals (backendOption == "GPU" && cudnnSupport) [
-     cudaPackages.cudnn
--  ]) ++ (lib.optionals (backendOption == "GPU" && ncclSupport) [
-+  ]) ++ (lib.optionals (backendOption == "GPU" && distributedOption) [
-     cudaPackages.nccl
-   ]) ++ (lib.optionals (backendOption == "CPU" && mklSupport) [
-     mkl
-@@ -76,7 +72,7 @@ stdenv.mkDerivation rec {
+@@ -72,9 +72,9 @@ stdenv.mkDerivation rec {
      dnnl
    ]) ++ (lib.optionals (backendOption == "CPU" && oneDNNSupport) [
      oneDNN
--  ])/* ++ (lib.optionals (backendOption == "CPU" && glooSupport) [
-+  ])/* TODO? ++ (lib.optionals (backendOption == "CPU" && distributedOption) [
+-  ])/* TODO? ++ (lib.optionals (backendOption == "CPU" && distributedOption) [
++  ]) ++ (lib.optionals (backendOption == "CPU" && distributedOption) [
      gloo
-   ])*/;
+-  ])*/;
++  ]);
  
+   # workaround for https://github.com/NixOS/nixpkgs/issues/213585
+   # cmake would replace "/opt" with "/var/empty" in
