@@ -1,26 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HolyParzival" <HolyParzival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pathy: 0.6.1 -> 0.10.1
-Date: Mon, 30 Jan 2023 20:55:36 +0000
-Message-ID: <213573.c1409319670@nixpkgs.nixlore.dev>
-In-Reply-To: <213573@nixpkgs.nixlore.dev>
-References: <213573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.mpvacious: 0.18 -> 0.20
+Date: Mon, 30 Jan 2023 20:55:49 +0000
+Message-ID: <213643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213573#issuecomment-1409319670
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213643
+X-GitHub-Login: HolyParzival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213573` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  3 packages marked as broken and skipped:
+Changelog for 0.20
+https://github.com/Ajatt-Tools/mpvacious/releases/tag/v0.20
 
-- python310Packages.spacy
-- python310Packages.spacy-transformers
-- python310Packages.textacy
+Changelog for 0.19
+https://github.com/Ajatt-Tools/mpvacious/releases/tag/v0.19
 
-  2 packages built:
+###### Things done
 
-- python310Packages.pathy
-- python311Packages.pathy
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213643
+base-commit: b926430adf3583e3236c68f4c4e3e3e7233e22eb
