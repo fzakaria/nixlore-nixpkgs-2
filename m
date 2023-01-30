@@ -1,61 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] cinnamon.cinnamon-common: unbreak calendar-server
-Date: Mon, 30 Jan 2023 11:45:39 +0000
-Message-ID: <213561.patch.bdc6404b0f8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/cinnamon: don't install evince
+Date: Mon, 30 Jan 2023 11:45:40 +0000
+Message-ID: <213561.patch.fa9ad6e624cc@nixpkgs.nixlore.dev>
 In-Reply-To: <213561@nixpkgs.nixlore.dev>
 References: <213561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213561/commits/bdc6404b0f8bea200b3633431814d700c612b04b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213561/commits/fa9ad6e624cc634263d4b79690af0fff03a3a9ab
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported in issue 213728. With this change you can see
-list of your EDS events in your calendar applet.
+On Linux Mint this is a symbolic link of xreader, we don't need
+two PDF readers that does the same thing.
 ---
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 ++
- pkgs/desktops/cinnamon/cinnamon-common/default.nix       | 2 ++
- 2 files changed, 4 insertions(+)
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index a693f3e2379a..b910c09fd836 100644
+index b910c09fd836..2d8addb0f10e 100644
 --- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -109,6 +109,7 @@ in
-         xapp
-       ];
-       services.cinnamon.apps.enable = mkDefault true;
-+      services.gnome.evolution-data-server.enable = true;
-       services.gnome.glib-networking.enable = true;
-       services.gnome.gnome-keyring.enable = true;
-       services.gvfs.enable = true;
-@@ -232,6 +233,7 @@ in
-         # external apps shipped with linux-mint
-         hexchat
-         gnome-calculator
-+        gnome-calendar
-         gnome-screenshot
-       ] config.environment.cinnamon.excludePackages;
-     })
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 76d91a2076de..bd2e2a32cd76 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -7,6 +7,7 @@
- , cinnamon-session
- , cinnamon-translations
- , cjs
-+, evolution-data-server
- , fetchFromGitHub
- , gdk-pixbuf
- , gettext
-@@ -91,6 +92,7 @@ stdenv.mkDerivation rec {
-     cinnamon-menus
-     cjs
-     dbus
-+    evolution-data-server # for calendar-server
-     gdk-pixbuf
-     glib
-     gsound
+@@ -215,7 +215,6 @@ in
+       programs.geary.enable = mkDefault true;
+       programs.gnome-disks.enable = mkDefault true;
+       programs.gnome-terminal.enable = mkDefault true;
+-      programs.evince.enable = mkDefault true;
+       programs.file-roller.enable = mkDefault true;
+ 
+       environment.systemPackages = with pkgs // pkgs.gnome // pkgs.cinnamon; utils.removePackagesByName [
