@@ -1,15 +1,15 @@
-From: "alternateved" <alternateved@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 4.3.1 -> 4.4.0
-Date: Mon, 30 Jan 2023 15:10:16 +0000
-Message-ID: <213190.c1408798435@nixpkgs.nixlore.dev>
-In-Reply-To: <213190@nixpkgs.nixlore.dev>
-References: <213190@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soupault:_4.3.1_=E2=86=92_4.4.0?=
+Date: Mon, 30 Jan 2023 15:13:33 +0000
+Message-ID: <213528.merged.1675091613@nixpkgs.nixlore.dev>
+In-Reply-To: <213528@nixpkgs.nixlore.dev>
+References: <213528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213190#issuecomment-1408798435
-X-GitHub-Login: alternateved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213528
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qbit I stopped using Nix on my systems some time ago so I am unable to test this package myself (without installing Nix which kinda isn't feasible). Would you be willing to either add yourself to maintainers of this package or just replace me in that list? I would greatly appreciate it.
+Merged into master as a737e433aaf90fb9a0605933e4af5fa42f801b8e.
