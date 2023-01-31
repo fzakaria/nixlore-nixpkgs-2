@@ -1,27 +1,40 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zram-generator: init at 1.1.2
-Date: Tue, 31 Jan 2023 01:10:45 +0000
-Message-ID: <210190.rc1091323758@nixpkgs.nixlore.dev>
-In-Reply-To: <210190.rc1091099876@nixpkgs.nixlore.dev>
-References: <210190@nixpkgs.nixlore.dev> <210190.rc1091099876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo: move cert info to fetch-cargo-tarball
+Date: Tue, 31 Jan 2023 01:16:08 +0000
+Message-ID: <210366.c1409603725@nixpkgs.nixlore.dev>
+In-Reply-To: <210366@nixpkgs.nixlore.dev>
+References: <210366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210190#discussion_r1091323758
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210366#issuecomment-1409603725
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zram-generator.nix b/nixos/tests/zram-generator.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +    environment.etc."systemd/zram-generator.conf".text = ''
-> +      [zram0]
-> +      zram-size = ram / 2
-> +    '';
-> +    systemd.packages = [ pkgs.zram-generator ];
-> +  };
-> +
-> +  testScript = ''
+Thanks for the PR, I've been meaning to follow up on rust/cacert. https://github.com/NixOS/nixpkgs/pull/206195#issuecomment-1364923573
 
-The test is failing as expected, and that's the reason why this hasn't been merged: https://github.com/NixOS/nixpkgs/pull/210190#issuecomment-1378663461. We can incorporate the workaround then call it a day, or we can really fix this on systemd side.
+I think we might be able to remove `cacert` from `buildRustPackage` as well?
+```diff
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 69ee4f56b98..b057d1681b0 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -4,7 +4,6 @@
+ , rust
+ , stdenv
+ , callPackage
+-, cacert
+ , cargoBuildHook
+ , cargoCheckHook
+ , cargoInstallHook
+@@ -124,7 +123,6 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+       inherit cargo cargo-auditable;
+     })
+   ] ++ [
+-    cacert
+     cargoBuildHook
+     (if useNextest then cargoNextestHook else cargoCheckHook)
+     cargoInstallHook
+
+```
