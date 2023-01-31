@@ -1,13 +1,13 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picoprobe-udev-rules: init at unstable-2023-01-31
-Date: Tue, 31 Jan 2023 05:48:14 +0000
-Message-ID: <213420.rc1091477308@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 05:49:15 +0000
+Message-ID: <213420.rc1091477757@nixpkgs.nixlore.dev>
 In-Reply-To: <213420.rc1091329432@nixpkgs.nixlore.dev>
 References: <213420@nixpkgs.nixlore.dev> <213420.rc1091329432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213420#discussion_r1091477308
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213420#discussion_r1091477757
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "https://probe.rs/files/69-probe-rs.rules";
 
-Oh, I'll port it to the latest commit from that repo, thanks!
+And just set the version to `unstable-YYYY-MM-DD`.
