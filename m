@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cc-wrapper: conditionalize the nonexistent sysroot hack
-Date: Tue, 31 Jan 2023 08:11:33 +0000
-Message-ID: <213738.rc1091576234@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 08:21:21 +0000
+Message-ID: <213738.rc1091585373@nixpkgs.nixlore.dev>
 In-Reply-To: <213738.rc1091571761@nixpkgs.nixlore.dev>
 References: <213738@nixpkgs.nixlore.dev> <213738.rc1091571761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213738#discussion_r1091576234
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213738#discussion_r1091585373
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '' + optionalString enableNonExistentSysroot ''
 > +      echo "--sysroot=/nix/store/does/not/exist" >> $out/nix-support/cc-cflags-before
 
-The conditional is only enabled for `xgcc`, which is never used to compile any of those packages.
+My suggestion would be to explore ways to add the flag locally to the place where it's intended to be used instead of changing the driver. I still think it's too heavy a hammer even for `gcc`.
