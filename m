@@ -1,43 +1,38 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Tue, 31 Jan 2023 19:16:46 +0000
-Message-ID: <213832@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] Add GenericNerdyUsername to maintainer-list.nix
+Date: Tue, 31 Jan 2023 19:16:47 +0000
+Message-ID: <213832.patch.08938e24b14c@nixpkgs.nixlore.dev>
+In-Reply-To: <213832@nixpkgs.nixlore.dev>
+References: <213832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/08938e24b14c26fb0917c4600dc04a8efa3a8576
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add riscof (and dependencies)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Relevant: #213222
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213832
-base-commit: dcf4487fc79fcdc1b3adba6e9b3d70eeec27f527
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6431ef96fc59..857679feb546 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5263,6 +5263,15 @@
+     githubId = 313929;
+     name = "Gabriel Ebner";
+   };
++  genericnerdyusername = {
++    name = "GenericNerdyUsername";
++    email = "genericnerdyusername@proton.me";
++    github = "GenericNerdyUsername";
++    githubId = 111183546;
++    keys = [{
++      fingerprint = "58CE D4BE 6B10 149E DA80  A990 2F48 6356 A4CB 30F3";
++    }];
++  };
+   genofire = {
+     name = "genofire";
+     email = "geno+dev@fireorbit.de";
