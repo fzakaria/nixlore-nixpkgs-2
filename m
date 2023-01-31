@@ -1,27 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
-Date: Tue, 31 Jan 2023 21:03:25 +0000
-Message-ID: <213845.rc1092479035@nixpkgs.nixlore.dev>
-In-Reply-To: <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
-References: <213845@nixpkgs.nixlore.dev> <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 21:03:29 +0000
+Message-ID: <213845.r1278008356@nixpkgs.nixlore.dev>
+In-Reply-To: <213845@nixpkgs.nixlore.dev>
+References: <213845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1092479035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#pullrequestreview-1278008356
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-> @@ -31,7 +31,69 @@ mesonConfigurePhase() {
-> [...]
-> +}
-> +
->  if [ -z "${dontUseMesonConfigure-}" -a -z "${configurePhase-}" ]; then
->      setOutputFlags=
->      configurePhase=mesonConfigurePhase
->  fi
-> +
-> +if [ -z "${dontUseMesonBuild-${dontUseMesonConfigure-}}" -a -z "${buildPhase-}" ]; then
-
-What if ninja setup hook runs first?
+Great, wanted this for a while now: https://github.com/NixOS/nixpkgs/issues/113829
