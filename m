@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using docker during a nix build
-Date: Tue, 31 Jan 2023 05:41:54 +0000
-Message-ID: <213526.c1409794987@nixpkgs.nixlore.dev>
-In-Reply-To: <213526@nixpkgs.nixlore.dev>
-References: <213526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picoprobe-udev-rules: init at unstable-2023-01-31
+Date: Tue, 31 Jan 2023 05:48:14 +0000
+Message-ID: <213420.rc1091477308@nixpkgs.nixlore.dev>
+In-Reply-To: <213420.rc1091329432@nixpkgs.nixlore.dev>
+References: <213420@nixpkgs.nixlore.dev> <213420.rc1091329432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213526#issuecomment-1409794987
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213420#discussion_r1091477308
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If all you need is a live postgresql database, you can use `postgresqlTestHook`.
+> diff --git a/pkgs/os-specific/linux/picoprobe-udev-rules/default.nix b/pkgs/os-specific/linux/picoprobe-udev-rules/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +#   services.udev.packages = [ pkgs.picoprobe-udev-rules ];
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "picoprobe-udev-rules";
+> +  version = "0.0.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://probe.rs/files/69-probe-rs.rules";
+
+Oh, I'll port it to the latest commit from that repo, thanks!
