@@ -1,8 +1,8 @@
 From: "NoelGisler" <NoelGisler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] packaged Steam-Devices udev rules for Game Controllers
-Date: Tue, 31 Jan 2023 16:04:56 +0000
-Message-ID: <213799.closed.1675181096@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 16:06:23 +0000
+Message-ID: <213799.reopened.1675181183@nixpkgs.nixlore.dev>
 In-Reply-To: <213799@nixpkgs.nixlore.dev>
 References: <213799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
