@@ -1,43 +1,44 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: apply patch to fix thin archive reading
-Date: Tue, 31 Jan 2023 23:23:23 +0000
-Message-ID: <213873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: apply patch to fix thin archive reading
+Date: Tue, 31 Jan 2023 23:23:24 +0000
+Message-ID: <213873.patch.9cc2273b1308@nixpkgs.nixlore.dev>
+In-Reply-To: <213873@nixpkgs.nixlore.dev>
+References: <213873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213873/commits/9cc2273b1308491a9db1d7e1152a2990d7a94b9d
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/212811#issuecomment-1411173622
-
-built `mesa` on x86_64-linux on master
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213873
-base-commit: 9e2af388274a7abf08633c5c21a29a7fc404b479
+ pkgs/development/compilers/rust/1_67.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/compilers/rust/1_67.nix b/pkgs/development/compilers/rust/1_67.nix
+index c86a3e7541a3..b2a37aa95d8a 100644
+--- a/pkgs/development/compilers/rust/1_67.nix
++++ b/pkgs/development/compilers/rust/1_67.nix
+@@ -17,6 +17,7 @@
+ , makeRustPlatform
+ , llvmPackages_11
+ , llvmPackages_15, llvm_15
++, fetchpatch
+ } @ args:
+ 
+ import ./default.nix {
+@@ -58,6 +59,13 @@ import ./default.nix {
+   selectRustPackage = pkgs: pkgs.rust_1_67;
+ 
+   rustcPatches = [
++    # fix thin archive reading
++    # https://github.com/rust-lang/rust/pull/107360
++    (fetchpatch {
++      name = "revert-back-to-llvmarchivebuilder-on-all-platforms.patch";
++      url = "https://github.com/rust-lang/rust/commit/de363d54c40a378717881240e719f5f7223ba376.patch";
++      hash = "sha256-3Xb803LZUZ1dldxGJ65Iw6gg1V1K827OB/0b32GqilU=";
++    })
+   ];
+ }
+ 
