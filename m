@@ -1,27 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: init plugins compatibility
-Date: Tue, 31 Jan 2023 06:50:40 +0000
-Message-ID: <213486.rc1091516777@nixpkgs.nixlore.dev>
-In-Reply-To: <213486.rc1090436973@nixpkgs.nixlore.dev>
-References: <213486@nixpkgs.nixlore.dev> <213486.rc1090436973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.26-14599-d3183708e -> 0.0.26-14637-c471120a8
+Date: Tue, 31 Jan 2023 07:20:50 +0000
+Message-ID: <213294.r1276606161@nixpkgs.nixlore.dev>
+In-Reply-To: <213294@nixpkgs.nixlore.dev>
+References: <213294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213486#discussion_r1091516777
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213294#pullrequestreview-1276606161
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2020,13 +2020,11 @@ with pkgs;
-> [...]
-> -  darcnes = callPackage ../applications/emulators/darcnes { };
-> -
-> -  desmume = callPackage ../applications/emulators/desmume { };
-> -
-> -  dgen-sdl = callPackage ../applications/emulators/dgen-sdl { };
-> +  # Wraps without trigerring a rebuild
-> +  wrapCraftosPC = callPackage ../applications/emulators/craftos-pc/wrapper.nix { };
-> +  craftos-pc = wrapCraftosPC craftos-pc-unwrapped { };
+Approved.
 
-I kept it at top-level because that's what `mpv` did; I'm not sure if we should keep it.
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
