@@ -1,85 +1,41 @@
-From: "Antonio Yang" <yanganto@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leftwm: 0.4.0 -> 0.4.1
-Date: Tue, 31 Jan 2023 07:08:16 +0000
-Message-ID: <213733.patch.63f028357a67@nixpkgs.nixlore.dev>
-In-Reply-To: <213733@nixpkgs.nixlore.dev>
-References: <213733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itchiodl: 2.1.2 -> 2.2.0
+Date: Tue, 31 Jan 2023 07:57:09 +0000
+Message-ID: <213737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213733/commits/63f028357a6713ae4078bd25e1636c4d4034112b
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213737
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../leftwm/0001-patch-version.patch           | 22 +++++++++++++++++++
- .../window-managers/leftwm/default.nix        | 12 ++++++----
- 2 files changed, 30 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/window-managers/leftwm/0001-patch-version.patch
+###### Description of changes
 
-diff --git a/pkgs/applications/window-managers/leftwm/0001-patch-version.patch b/pkgs/applications/window-managers/leftwm/0001-patch-version.patch
-new file mode 100644
-index 000000000000..8c28f0c22abe
---- /dev/null
-+++ b/pkgs/applications/window-managers/leftwm/0001-patch-version.patch
-@@ -0,0 +1,22 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index ac3125a..c02b11d 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -431,7 +431,7 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "leftwm"
-+-version = "0.4.0"
-++version = "0.4.1"
-+ dependencies = [
-+  "anyhow",
-+  "clap",
-+@@ -467,7 +467,7 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "leftwm-core"
-+-version = "0.4.0"
-++version = "0.4.1"
-+ dependencies = [
-+  "dirs-next",
-+  "futures",
-diff --git a/pkgs/applications/window-managers/leftwm/default.nix b/pkgs/applications/window-managers/leftwm/default.nix
-index fe3e46f7b47a..70d7476432a2 100644
---- a/pkgs/applications/window-managers/leftwm/default.nix
-+++ b/pkgs/applications/window-managers/leftwm/default.nix
-@@ -6,16 +6,20 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "leftwm";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "leftwm";
-     repo = "leftwm";
-     rev = version;
--    sha256 = "sha256-4f9YOVkOXn7+TzTUZS2Lultgj9WhiOPUa/fHUeyLBUU=";
-+    sha256 = "sha256-ZAlX8Vu4JAwQlwBOHT435Bz3g3qqK5ePm9v0cDqP8Q4=";
-   };
- 
--  cargoSha256 = "sha256-D00IFTELRlqeKQ7zheJKTvu5FBgYQXsZ+OnPnVzweC4=";
-+  cargoSha256 = "sha256-nn/P9ZZNf1Zts4JiJ2kXWAAG/HT1GnlYHXcPijYiBlU=";
-+
-+  cargoPatches = [
-+    ./0001-patch-version.patch
-+  ];
- 
-   buildInputs = rpathLibs;
- 
-@@ -33,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/leftwm/leftwm";
-     license = licenses.mit;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ yanganto ];
-     changelog = "https://github.com/leftwm/leftwm/blob/${version}/CHANGELOG";
-   };
- }
+https://github.com/Emersont1/itchio/releases/tag/v2.2.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213737
+base-commit: 13ac55a095f1f58efa113d6b4c46af15d9c732b6
