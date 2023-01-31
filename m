@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-recoveryservicesbackup: 5.0.0 -> 5.1.0
-Date: Tue, 31 Jan 2023 10:08:43 +0000
-Message-ID: <213748.c1410084927@nixpkgs.nixlore.dev>
-In-Reply-To: <213748@nixpkgs.nixlore.dev>
-References: <213748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] discourse.plugins.discourse-reactions: Init
+Date: Tue, 31 Jan 2023 10:15:17 +0000
+Message-ID: <213747.merged.1675160117@nixpkgs.nixlore.dev>
+In-Reply-To: <213747@nixpkgs.nixlore.dev>
+References: <213747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213748#issuecomment-1410084927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213747
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build azure-cli python310Packages.azure-mgmt-recoveryservicesbackup python311Packages.azure-mgmt-recoveryservicesbackup
+Merged into release-22.11 as d5ad8780024fda5ff5773360a02e7b461d17b201.
