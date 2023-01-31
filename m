@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bip_utils: fix build
-Date: Tue, 31 Jan 2023 11:54:04 +0000
-Message-ID: <213684.merged.1675166044@nixpkgs.nixlore.dev>
-In-Reply-To: <213684@nixpkgs.nixlore.dev>
-References: <213684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: support cross-compile for armv7l and aarch64
+Date: Tue, 31 Jan 2023 12:12:40 +0000
+Message-ID: <213609.merged.1675167160@nixpkgs.nixlore.dev>
+In-Reply-To: <213609@nixpkgs.nixlore.dev>
+References: <213609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213684
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213609
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86ee8db4b5cb927ef17074d03049e8e9edeaa61.
+Merged into master as d289affac300cee2ff1567eec8b763e4f3944a0e.
