@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baronleonardo" <baronleonardo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-stage-control: 1.21.0 -> 1.22.0
-Date: Tue, 31 Jan 2023 06:09:09 +0000
-Message-ID: <213727.patch.741e9a679ade@nixpkgs.nixlore.dev>
-In-Reply-To: <213727@nixpkgs.nixlore.dev>
-References: <213727@nixpkgs.nixlore.dev>
+Subject: Cinnamon - multiple bugs
+Date: Tue, 31 Jan 2023 06:18:36 +0000
+Message-ID: <213728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213727/commits/741e9a679adee5d7b734427c6b045f57857b0aeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213728
+X-GitHub-Login: baronleonardo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/open-stage-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I have 2 clear bugs for cinnamon that I can't find a way to solve
+1- `cinnamon-looking-glass` not working due to missing of `pyinotify`
+2- `calendar applet` doesn't show events due to missing of `EDataServer`
 
-diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-index 3574dc2f5ac9..0860501c87c4 100644
---- a/pkgs/applications/audio/open-stage-control/default.nix
-+++ b/pkgs/applications/audio/open-stage-control/default.nix
-@@ -2,13 +2,13 @@
- 
- buildNpmPackage rec {
-   pname = "open-stage-control";
--  version = "1.21.0";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "jean-emmanuel";
-     repo = "open-stage-control";
-     rev = "v${version}";
--    hash = "sha256-6tRd8boVwWc8qGlklYqA/Kp76VOMvtUJlu/G/InvHkA=";
-+    hash = "sha256-tfWimJ9eEFBUxPRVNjgbu8tQNokPbXOxOXO64mFuMfM=";
-   };
- 
-   # Remove some Electron stuff from package.json
+both of the issues related to `cinnamon-common`
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `services.xserver.desktopManager.cinnamon.enable = true;` in Configuration.nix
+2. run any of the bugged apps
+
+### Notify maintainers
+@bobby285271 
+@mkg20001 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.90, NixOS, 22.11 (Raccoon), 22.11.2117.22c4a7a4796`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213728
