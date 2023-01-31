@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.magic-wormhole-mailbox-server: add patch for Python 3.11
-Date: Tue, 31 Jan 2023 08:39:17 +0000
-Message-ID: <213695.merged.1675154357@nixpkgs.nixlore.dev>
-In-Reply-To: <213695@nixpkgs.nixlore.dev>
-References: <213695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igrep: 1.0.0 -> 1.1.0
+Date: Tue, 31 Jan 2023 08:39:50 +0000
+Message-ID: <213736.c1409966747@nixpkgs.nixlore.dev>
+In-Reply-To: <213736@nixpkgs.nixlore.dev>
+References: <213736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213695
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213736#issuecomment-1409966747
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f43a2b85c3e130c99eccac66347f91b498102a0e.
+Result of `nixpkgs-review pr 213736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- igrep
