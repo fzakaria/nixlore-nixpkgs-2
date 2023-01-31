@@ -1,53 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] awstats: add changelog to meta
-Date: Tue, 31 Jan 2023 19:39:11 +0000
-Message-ID: <213836.patch.561d0ffabee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] eternal-terminal: 6.2.1 -> 6.2.4
+Date: Tue, 31 Jan 2023 19:39:12 +0000
+Message-ID: <213836.patch.905bac69de26@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/561d0ffabee33276105386c359bf676e4f067754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/905bac69de26a45c8a14fb617f93b647644daa35
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a2d98d6b2d1a78d17acd0213ac2b84a4072b7a6)
----
- pkgs/tools/system/awstats/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Fixes CVE-2022-48257 and CVE-2022-48258.
 
-diff --git a/pkgs/tools/system/awstats/default.nix b/pkgs/tools/system/awstats/default.nix
-index 83625e305114..21b76adf3e59 100644
---- a/pkgs/tools/system/awstats/default.nix
-+++ b/pkgs/tools/system/awstats/default.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchurl, perlPackages, jdk }:
-+{ lib
-+, fetchurl
-+, perlPackages
-+, jdk
-+}:
+https://github.com/MisterTea/EternalTerminal/releases/tag/et-v6.2.4
+(cherry picked from commit f45624e43d990ce8415c12688aaf1f0cc5c40bba)
+---
+ pkgs/tools/networking/eternal-terminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+index 900d54dc745c..c9ed68206b87 100644
+--- a/pkgs/tools/networking/eternal-terminal/default.nix
++++ b/pkgs/tools/networking/eternal-terminal/default.nix
+@@ -12,13 +12,13 @@
  
- perlPackages.buildPerlPackage rec {
-   pname = "awstats";
-@@ -15,6 +19,7 @@ perlPackages.buildPerlPackage rec {
-   '';
+ stdenv.mkDerivation rec {
+   pname = "eternal-terminal";
+-  version = "6.2.1";
++  version = "6.2.4";
  
-   outputs = [ "bin" "out" "doc" ]; # bin just links the user-run executable
-+
-   propagatedBuildOutputs = [ ]; # otherwise out propagates bin -> cycle
- 
-   buildInputs = with perlPackages; [ ]; # plugins will need some
-@@ -53,10 +58,10 @@ perlPackages.buildPerlPackage rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://www.awstats.org/docs/awstats_changelog.txt";
-     description = "Real-time logfile analyzer to get advanced statistics";
-     homepage = "https://awstats.org";
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
+   src = fetchFromGitHub {
+     owner = "MisterTea";
+     repo = "EternalTerminal";
+     rev = "et-v${version}";
+-    hash = "sha256-YQ8Qx6RTmDoNWY8AQlnBJJendQl+tF1QA+Z6h/ar9qs=";
++    hash = "sha256-9W9Pz0VrFU+HNpf98I3CLrn8+kpjjNLOUK8gGcDJcI8=";
    };
- }
--
+ 
+   nativeBuildInputs = [
