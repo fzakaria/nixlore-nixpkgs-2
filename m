@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xarchiver: 0.5.4.19 -> 0.5.4.20
-Date: Tue, 31 Jan 2023 05:39:19 +0000
-Message-ID: <213724.patch.20725055e0ae@nixpkgs.nixlore.dev>
-In-Reply-To: <213724@nixpkgs.nixlore.dev>
-References: <213724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.mautrix: 0.18.9 -> 0.19.3
+Date: Tue, 31 Jan 2023 05:42:43 +0000
+Message-ID: <213717.c1409795420@nixpkgs.nixlore.dev>
+In-Reply-To: <213717@nixpkgs.nixlore.dev>
+References: <213717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213724/commits/20725055e0aedeb00906161a527de3e7d41e9fb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213717#issuecomment-1409795420
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/xarchiver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 213717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/archivers/xarchiver/default.nix b/pkgs/tools/archivers/xarchiver/default.nix
-index 8862ad8030bf..3a3223728a7a 100644
---- a/pkgs/tools/archivers/xarchiver/default.nix
-+++ b/pkgs/tools/archivers/xarchiver/default.nix
-@@ -2,14 +2,14 @@
-   coreutils, zip, unzip, p7zip, unar, gnutar, bzip2, gzip, lhasa, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
--  version = "0.5.4.19";
-+  version = "0.5.4.20";
-   pname = "xarchiver";
- 
-   src = fetchFromGitHub {
-     owner = "ib";
-     repo = "xarchiver";
-     rev = version;
--    sha256 = "sha256-YCfjOGbjjv4ntNDK3E49hYCVYDhMsRBJ7zsHt8hqQ7Y=";
-+    sha256 = "sha256-OzcfIFYaWez2B1lmAYvhm+knuYbyMu2ohs+kGEVG7K0=";
-   };
- 
-   nativeBuildInputs = [ intltool pkg-config makeWrapper wrapGAppsHook ];
+  3 packages failed to build:
+
+- mautrix-googlechat
+- mautrix-signal
+- mautrix-telegram
+
+  4 packages built:
+
+- heisenbridge
+- mautrix-facebook
+- python310Packages.mautrix (python310Packages.mautrix-appservice)
+- python311Packages.mautrix (python311Packages.mautrix-appservice)
