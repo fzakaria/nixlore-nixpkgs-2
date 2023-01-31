@@ -1,41 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cc-wrapper: conditionalize the nonexistent sysroot hack
-Date: Tue, 31 Jan 2023 07:59:43 +0000
-Message-ID: <213738.patch.20e2ac984c1e@nixpkgs.nixlore.dev>
-In-Reply-To: <213738@nixpkgs.nixlore.dev>
-References: <213738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-credential-keepassxc: 0.11.0 -> 0.12.0
+Date: Tue, 31 Jan 2023 08:04:20 +0000
+Message-ID: <213739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213738/commits/20e2ac984c1e044b9ae4f36e0c153ef63bf45912
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213739
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/cc-wrapper/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 33df804d5efe..3ee89ea154ba 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -18,6 +18,7 @@
- , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
- , buildPackages ? {}
- , libcxx ? null
-+, enableNonExistentSysroot ? false
- }:
- 
- with lib;
-@@ -353,8 +354,9 @@ stdenv.mkDerivation {
-       touch "$out/nix-support/libc-cflags"
-       touch "$out/nix-support/libc-ldflags"
-       echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
--    '' + optionalString (!(cc.langD or false)) ''
-+    '' + optionalString enableNonExistentSysroot ''
-       echo "--sysroot=/nix/store/does/not/exist" >> $out/nix-support/cc-cflags-before
-+    '' + optionalString (!(cc.langD or false)) ''
-       echo "-idirafter ${libc_dev}${libc.incdir or "/include"}" >> $out/nix-support/libc-cflags
-     '' + optionalString (isGNU && (!(cc.langD or false))) ''
-       for dir in "${cc}"/lib/gcc/*/*/include-fixed; do
+https://github.com/Frederick888/git-credential-keepassxc/releases/tag/v0.12.0
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213739
+base-commit: 13ac55a095f1f58efa113d6b4c46af15d9c732b6
