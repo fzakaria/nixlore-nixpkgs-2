@@ -1,15 +1,38 @@
-From: "cleeyv" <cleeyv@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] Merge pull request #212392 from NixOS/backport-211565-to-release-22.11
-Date: Tue, 31 Jan 2023 19:38:49 +0000
-Message-ID: <213836.patch.9c5660ebb40d@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] roundcube: 1.6.0 -> 1.6.1
+Date: Tue, 31 Jan 2023 19:38:50 +0000
+Message-ID: <213836.patch.0a5d24a6a917@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/9c5660ebb40d1f64a5f7d9c47ac575c29d8204f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/0a5d24a6a9175560183c9e3dd75966ddfec9704a
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9c5660ebb40d1f64a5f7d9c47ac575c29d8204f1 is a merge and has no patch of its own.]
+ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.1
+(cherry picked from commit 8732560381bd5862bb409113a3e6ab45b387ec19)
+---
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 18856c556772..288aa6f4e78d 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.0";
++  version = "1.6.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-JAnM3+LkZfCGy5/BjIjf4Kr2zMI5JFZJdQYSCZIWlLo=";
++    sha256 = "sha256-RsL2ujS8t+V+R8sDS/M45fx9zO3dqSEqLvO9MUbZe+0=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
