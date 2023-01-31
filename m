@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
-Date: Tue, 31 Jan 2023 12:07:58 +0000
-Message-ID: <120015.rc1091835472@nixpkgs.nixlore.dev>
-In-Reply-To: <120015.patch.5c50976ec485@nixpkgs.nixlore.dev>
-References: <120015@nixpkgs.nixlore.dev> <120015.patch.5c50976ec485@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 16:44:44 +0000
+Message-ID: <120015.rc1092213315@nixpkgs.nixlore.dev>
+In-Reply-To: <120015.rc1091835472@nixpkgs.nixlore.dev>
+References: <120015@nixpkgs.nixlore.dev> <120015.rc1091835472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#discussion_r1091835472
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#discussion_r1092213315
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      [Service]
 > +      Environment=PATH=${lib.concatMapStringsSep ":" (p: "${lib.getBin p}/bin") config.system.fsPackages}
 
-Did this adding to `$PATH` end up somewhere?
+@flokli I believe it's covered by the DefaultEnvironment in system.conf
