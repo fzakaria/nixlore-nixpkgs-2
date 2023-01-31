@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] prefetch-npm-deps: download dev deps for git deps with install scripts
-Date: Tue, 31 Jan 2023 03:10:44 +0000
-Message-ID: <206476.c1409678519@nixpkgs.nixlore.dev>
-In-Reply-To: <206476@nixpkgs.nixlore.dev>
-References: <206476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.coincurve: 17.0.0 -> 18.0.0
+Date: Tue, 31 Jan 2023 09:59:10 +0000
+Message-ID: <206150.c1410070629@nixpkgs.nixlore.dev>
+In-Reply-To: <206150@nixpkgs.nixlore.dev>
+References: <206150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206476#issuecomment-1409678519
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206150#issuecomment-1410070629
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, we should be good to go with this set of changes. Apologies for the delay as always.
-
-@lilyinstarlight Please take a look, especially at the commit messages. Thanks.
+Superseded by #208871 and #208232
