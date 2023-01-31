@@ -1,26 +1,28 @@
-From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
-Date: Tue, 31 Jan 2023 21:25:09 +0000
-Message-ID: <213845.r1278044278@nixpkgs.nixlore.dev>
-In-Reply-To: <213845@nixpkgs.nixlore.dev>
-References: <213845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: disable IPX on musl
+Date: Tue, 31 Jan 2023 21:26:24 +0000
+Message-ID: <213757.rc1092497861@nixpkgs.nixlore.dev>
+In-Reply-To: <213757.patch.ed5afe8b9d0e@nixpkgs.nixlore.dev>
+References: <213757@nixpkgs.nixlore.dev> <213757.patch.ed5afe8b9d0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#pullrequestreview-1278044278
-X-GitHub-Login: eli-schwartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213757#discussion_r1092497861
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+> @@ -53,6 +53,14 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  # This can probably be removed if version > 2.4.9, as IPX support
+> +  # has been removed upstream[1].  Just check whether pkgsMusl.ppp
+> +  # still builds.
+> +  #
+> +  # [1]: https://github.com/ppp-project/ppp/commit/c2881a6b71a36d28a89166e82820dc5e711fd775
+> +  NIX_CFLAGS_COMPILE =
+> +    lib.optionalString stdenv.hostPlatform.isMusl "-UIPX_CHANGE";
 
-> The reason to prefer using the Meson commands is that they take additional options (e.g. setting custom timeouts for tests — my motivation for this change).
-
-- The functionality that is implemented in python (`meson foobar` subcommands) come with convenience targets in ninja, that run the python tools.
-- The functionality that is implemented in ninja comes with a convenience target in python, that simply runs ninja.
-
-Practically speaking, this means that if you want the default functionality, you can more or less use either entry point interchangeably.
-
-The difference between the two is that building is purely ninja, and everything else is implemented in python. So it makes sense to run `meson test` and `meson install` directly if you want to pass additional options, but there's no advantage to running `meson compile <args>` since it will do nothing other than subprocess out to `ninja <args>`.
-
-... Oh wait, actually that's not quite true. On Windows, `meson compile` will first run vcvarsall.bat to set up an MSVC dev cmd environment, if you're using the MSVC compiler and didn't start off in one. This functionality has no reason to exist except that ninja's feature request to not be broken by default, but rather to include functionality for loading an environment block at startup, is in limbo. You don't need this if you use a sane operating system, or if you use a mingw-based compiler even on Windows.
+I don't have much context here. Just trying to understand.
+Where does `-UIPX_CHANGE` come from?
