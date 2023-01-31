@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: support cross-compile for armv7l and aarch64
-Date: Tue, 31 Jan 2023 11:18:22 +0000
-Message-ID: <213609.rc1091785902@nixpkgs.nixlore.dev>
-In-Reply-To: <213609.rc1091702970@nixpkgs.nixlore.dev>
-References: <213609@nixpkgs.nixlore.dev> <213609.rc1091702970@nixpkgs.nixlore.dev>
+Subject: Re: Some package requests
+Date: Tue, 31 Jan 2023 11:32:38 +0000
+Message-ID: <213735.c1410195986@nixpkgs.nixlore.dev>
+In-Reply-To: <213735@nixpkgs.nixlore.dev>
+References: <213735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213609#discussion_r1091785902
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213735#issuecomment-1410195986
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
-> @@ -1,6 +1,8 @@
->  { stdenv, lib, fetchFromGitHub, fetchpatch, protobuf, protobufc, asciidoc, iptables
->  , xmlto, docbook_xsl, libpaper, libnl, libcap, libnet, pkg-config, iproute2
-> -, which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd }:
-> +, which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd
-> +, buildPackages, buildPlatform, targetPlatform
-
-fixed it for you
+`unison-ucm` already exists in nixpkgs - https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/compilers/unison/default.nix#L41. Is that what you are looking for or something else?
