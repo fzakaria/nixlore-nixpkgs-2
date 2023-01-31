@@ -1,15 +1,25 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] hashlink: 1.12 -> 1.13
-Date: Tue, 31 Jan 2023 06:00:17 +0000
-Message-ID: <213722.merged.1675144817@nixpkgs.nixlore.dev>
-In-Reply-To: <213722@nixpkgs.nixlore.dev>
-References: <213722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.mautrix: 0.18.9 -> 0.19.3
+Date: Tue, 31 Jan 2023 06:06:57 +0000
+Message-ID: <213717.c1409820077@nixpkgs.nixlore.dev>
+In-Reply-To: <213717@nixpkgs.nixlore.dev>
+References: <213717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213717#issuecomment-1409820077
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as e5f6b820e77c55788dae525ae786a6a39f022a76.
+Result of `nixpkgs-review pr 213717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- heisenbridge
+- mautrix-facebook
+- mautrix-googlechat
+- mautrix-signal
+- mautrix-telegram
+- python310Packages.mautrix (python310Packages.mautrix-appservice)
+- python311Packages.mautrix (python311Packages.mautrix-appservice)
