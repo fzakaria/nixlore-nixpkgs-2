@@ -1,13 +1,13 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Tue, 31 Jan 2023 18:06:46 +0000
-Message-ID: <175000.rc1092305586@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 18:08:53 +0000
+Message-ID: <175000.rc1092307658@nixpkgs.nixlore.dev>
 In-Reply-To: <175000.rc1092298451@nixpkgs.nixlore.dev>
 References: <175000@nixpkgs.nixlore.dev> <175000.rc1092298451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092305586
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092307658
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++if [ -z "$OPENSEARCH_HOME" ]; then
 > ++    echo "You must set the OPENSEARCH_HOME var" >&2
 
-Make the existing elastic search one compatible or a new one?
+That really depends on how compatible they still are.
