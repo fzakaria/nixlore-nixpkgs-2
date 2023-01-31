@@ -1,41 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.magic-wormhole-mailbox-server: add patch for Python 3.11
-Date: Tue, 31 Jan 2023 02:21:00 +0000
-Message-ID: <213695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.magic-wormhole-mailbox-server: add patch for Python 3.11
+Date: Tue, 31 Jan 2023 02:21:01 +0000
+Message-ID: <213695.patch.10c516b2b6c9@nixpkgs.nixlore.dev>
+In-Reply-To: <213695@nixpkgs.nixlore.dev>
+References: <213695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213695/commits/10c516b2b6c9e388c56937dec7fc34526c5cb631
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/213680#issuecomment-1409608600
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213695
-base-commit: 13ac55a095f1f58efa113d6b4c46af15d9c732b6
+ .../magic-wormhole-mailbox-server/default.nix            | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+index 3e4f31dff60a..849f8362e788 100644
+--- a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , six
+ , attrs
+ , twisted
+@@ -20,6 +21,14 @@ buildPythonPackage rec {
+     sha256 = "1af10592909caaf519c00e706eac842c5e77f8d4356215fe9c61c7b2258a88fb";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-for-python-3.11.patch";
++      url = "https://github.com/magic-wormhole/magic-wormhole-mailbox-server/commit/4b358859ba80de37c3dc0a5f67ec36909fd48234.patch";
++      hash = "sha256-RzZ5kD+xhmFYusVzAbGE+CODXtJVR1zN2rZ+VGApXiQ=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     attrs
+     six
