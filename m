@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dinghy: 1.1.0 -> 1.2.0
-Date: Tue, 31 Jan 2023 20:23:42 +0000
-Message-ID: <213824.merged.1675196622@nixpkgs.nixlore.dev>
-In-Reply-To: <213824@nixpkgs.nixlore.dev>
-References: <213824@nixpkgs.nixlore.dev>
+Subject: Packaging Request: Duelyst
+Date: Tue, 31 Jan 2023 20:24:01 +0000
+Message-ID: <213840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213824
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213840
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76f4cd83583c8a3238cfd7f4e372340c74870fb2.
+**Project description**
+Digital collectible card game and turn-based strategy hybrid developed by Counterplay Games and released in 2016.
+
+**Metadata**
+
+* homepage URL: https://github.com/open-duelyst/duelyst
+* source URL: https://github.com/open-duelyst/duelyst
+* licenses: CC0
+* platforms: Linux, Mac, Windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213840
