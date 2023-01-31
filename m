@@ -1,45 +1,103 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emblem: init at 1.1.0
-Date: Tue, 31 Jan 2023 08:24:34 +0000
-Message-ID: <213740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emblem: init at 1.1.0
+Date: Tue, 31 Jan 2023 08:24:35 +0000
+Message-ID: <213740.patch.18eca121d2f2@nixpkgs.nixlore.dev>
+In-Reply-To: <213740@nixpkgs.nixlore.dev>
+References: <213740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213740/commits/18eca121d2f29331f97818a0a3fca39f5859d83e
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [Emblem](https://gitlab.gnome.org/World/design/emblem), an application for generating avatar/project icons with a symbolic icon.
-
-Take note this application requires librsvg 2.55.90 but it mostly runs and looks fine with the current version in this branch (which should be librsvg 2.55.1) in my initial testing.
-
-The basic testing with this package went smoothly (e.g., choosing an icon, choosing the colors, exporting the icon as PNG and SVG).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213740
-base-commit: 4bff9cd9f809b8f510a21be0c845bf37e6af148c
+ pkgs/applications/graphics/emblem/default.nix | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/applications/graphics/emblem/default.nix
+
+diff --git a/pkgs/applications/graphics/emblem/default.nix b/pkgs/applications/graphics/emblem/default.nix
+new file mode 100644
+index 000000000000..8df8b7680139
+--- /dev/null
++++ b/pkgs/applications/graphics/emblem/default.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, rustPlatform
++, pkg-config
++, meson
++, ninja
++, glib
++, gobject-introspection
++, libadwaita
++, libxml2
++, librsvg
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "emblem";
++  version = "1.1.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World/design";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-kNPV1SHkNTBXbMzDJGuDbaGz1WkBqMpVgZKjsh7ejmo=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-yhXxlUOe+mWVpAEB0yN9m5S5yfNRrHnx7XHLXbbf1hc=";
++  };
++
++  nativeBuildInputs = [
++    appstream-glib
++    glib
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++  ] ++ (with rustPlatform; [
++    cargoSetupHook
++    rust.cargo
++    rust.rustc
++  ]);
++
++  buildInputs = [
++    desktop-file-utils
++    libadwaita
++    librsvg
++    libxml2
++  ];
++
++  meta = with lib; {
++    description = "Generate project icons and avatars from a symbolic icon";
++    homepage = "https://gitlab.gnome.org/World/design/emblem";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ foo-dogsquared ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5bf8b93ac662..5943d9ac096a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6949,6 +6949,8 @@ with pkgs;
+ 
+   emborg = python3Packages.callPackage ../development/python-modules/emborg { };
+ 
++  emblem = callPackage ../applications/graphics/emblem { };
++
+   emem = callPackage ../applications/misc/emem { };
+ 
+   empty = callPackage ../tools/misc/empty { };
