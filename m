@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dinghy: 1.1.0 -> 1.2.0
-Date: Tue, 31 Jan 2023 18:45:43 +0000
-Message-ID: <213824.patch.e5a691df5493@nixpkgs.nixlore.dev>
-In-Reply-To: <213824@nixpkgs.nixlore.dev>
-References: <213824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] packaged Udev Rules for Steam-Devices Gaming Controllers in a NixPkg
+Date: Tue, 31 Jan 2023 18:46:40 +0000
+Message-ID: <213801.c1410894199@nixpkgs.nixlore.dev>
+In-Reply-To: <213801@nixpkgs.nixlore.dev>
+References: <213801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213824/commits/e5a691df5493cd552179346853755e0be038dbfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213801#issuecomment-1410894199
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dinghy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> a hardware.steam-devices.enable module to automatically call it is next on my list of things to do btw :)
 
-diff --git a/pkgs/development/python-modules/dinghy/default.nix b/pkgs/development/python-modules/dinghy/default.nix
-index 124fb1b690a6..fa62731071b6 100644
---- a/pkgs/development/python-modules/dinghy/default.nix
-+++ b/pkgs/development/python-modules/dinghy/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "dinghy";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "nedbat";
-     repo = pname;
-     rev = version;
--    hash = "sha256-3qj3CU0A7oyPcUMEoqe4lUK5Jl1tlnCaqXMtDnn9+bw=";
-+    hash = "sha256-xtcNcykfgcWvifso0xaeMT31+G5x4HCp+tLAIEEq4cw=";
-   };
- 
-   propagatedBuildInputs = [
+There's already a option for the steam rules so it would be good to use this slimmer package there
+
+The package file should be in the same dir as steam
