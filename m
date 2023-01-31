@@ -1,25 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] internetarchive: 3.2.0 -> 3.3.0
-Date: Tue, 31 Jan 2023 09:21:43 +0000
-Message-ID: <213693.c1410020250@nixpkgs.nixlore.dev>
-In-Reply-To: <213693@nixpkgs.nixlore.dev>
-References: <213693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.18.0 -> 0.19.0
+Date: Tue, 31 Jan 2023 09:22:31 +0000
+Message-ID: <213646.c1410022156@nixpkgs.nixlore.dev>
+In-Reply-To: <213646@nixpkgs.nixlore.dev>
+References: <213646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213693#issuecomment-1410020250
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213646#issuecomment-1410022156
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213693` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python311Packages.internetarchive
-- python311Packages.tubeup
-
-  2 packages built:
-
-- internetarchive (python310Packages.internetarchive)
-- python310Packages.tubeup
+@ofborg build headscale
