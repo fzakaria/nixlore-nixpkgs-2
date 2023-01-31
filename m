@@ -1,13 +1,13 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Tue, 31 Jan 2023 17:40:24 +0000
-Message-ID: <175000.rc1092276830@nixpkgs.nixlore.dev>
-In-Reply-To: <175000.rc1092275220@nixpkgs.nixlore.dev>
-References: <175000@nixpkgs.nixlore.dev> <175000.rc1092275220@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 17:40:46 +0000
+Message-ID: <175000.rc1092277245@nixpkgs.nixlore.dev>
+In-Reply-To: <175000.patch.9e9007e45fec@nixpkgs.nixlore.dev>
+References: <175000@nixpkgs.nixlore.dev> <175000.patch.9e9007e45fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092276830
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092277245
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  version = "2.5.0";
 > +
 > +  src = fetchurl {
-> +    url = "https://artifacts.opensearch.org/releases/bundle/opensearch/2.5.0/opensearch-2.5.0-linux-x64.tar.gz";
+> +    url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${version}/opensearch-2.5.0-linux-x64.tar.gz";
 
-Added it :)
+```suggestion
+    url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${version}/opensearch-${version}-linux-x64.tar.gz";
+```
