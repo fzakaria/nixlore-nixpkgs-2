@@ -1,23 +1,17 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages_8_16.coq-lsp: init at 0.1.6+8.16
-Date: Tue, 31 Jan 2023 10:53:17 +0000
-Message-ID: <213397.rc1091760722@nixpkgs.nixlore.dev>
-In-Reply-To: <213397@nixpkgs.nixlore.dev>
-References: <213397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] completely: init at 0.5.2
+Date: Tue, 31 Jan 2023 10:54:39 +0000
+Message-ID: <213326.c1410147213@nixpkgs.nixlore.dev>
+In-Reply-To: <213326@nixpkgs.nixlore.dev>
+References: <213326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397#discussion_r1091760722
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213326#issuecomment-1410147213
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/coq-lsp/default.nix b/pkgs/development/tools/language-servers/coq-lsp/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, fetchurl, fetchFromGitHub, makeBinaryWrapper, ocamlPackages, coqPackages }:
-> +
-> +ocamlPackages.buildDunePackage rec {
-> +  pname = "coq-lsp";
-> +  version = "0.1.3+v8.16";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`+v8.16` refers to the Coq version right? Shouldn't this package inherit Coq version from attributes like `coqPackages_8_16` instead?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1774
