@@ -1,23 +1,19 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.48.0 -> 0.49.1
-Date: Tue, 31 Jan 2023 08:39:06 +0000
-Message-ID: <213681.rc1091602629@nixpkgs.nixlore.dev>
-In-Reply-To: <213681.patch.d8cfaff2adb7@nixpkgs.nixlore.dev>
-References: <213681@nixpkgs.nixlore.dev> <213681.patch.d8cfaff2adb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: 18622 -> 18646
+Date: Tue, 31 Jan 2023 08:39:09 +0000
+Message-ID: <213731.c1409965965@nixpkgs.nixlore.dev>
+In-Reply-To: <213731@nixpkgs.nixlore.dev>
+References: <213731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213681#discussion_r1091602629
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213731#issuecomment-1409965965
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/misc/navidrome/update.nix b/pkgs/servers/misc/navidrome/update.nix
-> @@ -22,7 +22,7 @@ writeScript "update-navidrome" ''
->    tempDir=$(mktemp -d)
->    cp $src/ui/package.json $src/ui/package-lock.json $tempDir
->    cd $tempDir
-> -  node2nix -l package-lock.json -c node-composition.nix
-> +  node2nix -d -l package-lock.json -c node-composition.nix
+Result of `nixpkgs-review pr 213731` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Why is `-d` needed?
+  1 package built:
+
+- josm
