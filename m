@@ -1,77 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bip_utils: fix build
-Date: Tue, 31 Jan 2023 01:17:46 +0000
-Message-ID: <213684.patch.5bc42e957ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <213684@nixpkgs.nixlore.dev>
-References: <213684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] standardnotes: 3.139.0 -> 3.142.1
+Date: Tue, 31 Jan 2023 01:18:24 +0000
+Message-ID: <213685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213684/commits/5bc42e957ce015f2bd36ed6d3def80216945d57e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213685
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bip_utils/default.nix      | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/bip_utils/default.nix b/pkgs/development/python-modules/bip_utils/default.nix
-index ec351457a222..16786b2e0189 100644
---- a/pkgs/development/python-modules/bip_utils/default.nix
-+++ b/pkgs/development/python-modules/bip_utils/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , pythonOlder
- , ecdsa
--, pysha3
- , coincurve
- , pynacl
- , crcmod
-@@ -14,21 +13,26 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "bip_utils";
-+  pname = "bip-utils";
-   version = "2.7.0";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "ebellocchia";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-m7/CC5/T6qR2Ot4y5WQlzOAR0czz6XHCjJskES+2nns=";
-+    repo = "bip_utils";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-m7/CC5/T6qR2Ot4y5WQlzOAR0czz6XHCjJskES+2nns=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "coincurve>=15.0.1,<18.0.0" "coincurve"
-+  '';
-+
-   propagatedBuildInputs = [
-     ecdsa
--    pysha3
-     cbor2
-     pynacl
-     coincurve
-@@ -42,10 +46,11 @@ buildPythonPackage rec {
-     "bip_utils"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     description = "Implementation of BIP39, BIP32, BIP44, BIP49 and BIP84 for wallet seeds, keys and addresses generation";
-     homepage = "https://github.com/ebellocchia/bip_utils";
--    license = with lib.licenses; [ mit ];
--    maintainers = with lib.maintainers; [ prusnak stargate01 ];
-+    changelog = "https://github.com/ebellocchia/bip_utils/blob/v${version}/CHANGELOG.md";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ prusnak stargate01 ];
-   };
- }
+Updates standardnotes to 3.142.1.
+
+Tested the binary on x86_64-linux.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213685
+base-commit: cdd68cdadc89a8774d6fbee15b4b21a6fb45b53f
