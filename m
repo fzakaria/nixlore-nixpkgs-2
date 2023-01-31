@@ -1,17 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.objsize: init at 0.6.1
-Date: Tue, 31 Jan 2023 08:31:46 +0000
-Message-ID: <212892.r1276695039@nixpkgs.nixlore.dev>
-In-Reply-To: <212892@nixpkgs.nixlore.dev>
-References: <212892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dxvk: 2.0 -> 2.1
+Date: Tue, 31 Jan 2023 08:49:04 +0000
+Message-ID: <213026.merged.1675154944@nixpkgs.nixlore.dev>
+In-Reply-To: <213026@nixpkgs.nixlore.dev>
+References: <213026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212892#pullrequestreview-1276695039
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213026
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mattmelling <mattmelling@users.noreply.github.com>
+Merged into master as 7095515e486805602532f2341b2d547fdf142d5a.
