@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igrep: 1.0.0 -> 1.1.0
-Date: Tue, 31 Jan 2023 08:27:53 +0000
-Message-ID: <213736.c1409953930@nixpkgs.nixlore.dev>
-In-Reply-To: <213736@nixpkgs.nixlore.dev>
-References: <213736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jql: 5.1.4 -> 5.1.6
+Date: Tue, 31 Jan 2023 08:28:51 +0000
+Message-ID: <213720.r1276690884@nixpkgs.nixlore.dev>
+In-Reply-To: <213720@nixpkgs.nixlore.dev>
+References: <213720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213736#issuecomment-1409953930
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213720#pullrequestreview-1276690884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213736` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+reviewed upstream changes, deps bump only.
 
-- igrep
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
