@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Tue, 31 Jan 2023 11:47:31 +0000
-Message-ID: <213256.rc1091815627@nixpkgs.nixlore.dev>
-In-Reply-To: <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev> <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: add wayland runtime dependency
+Date: Tue, 31 Jan 2023 11:48:44 +0000
+Message-ID: <213515.merged.1675165724@nixpkgs.nixlore.dev>
+In-Reply-To: <213515@nixpkgs.nixlore.dev>
+References: <213515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1091815627
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213515
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/manpages/nixos-option.8 b/nixos/doc/manual/manpages/nixos-option.8
-> @@ -0,0 +1,99 @@
-> [...]
-> +  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/system/boot/loader/grub/grub.nix"
-> +.Ed
-> +.
-> +.
-> +.
-> +.Sh BUGS
-> +The author listed in the following section is wrong. If there is any other
-> +bug, please report to Nicolas Pierron.
-
-I guess this can be fixed now…
+Merged into master as 8fa665a7c808db826e6e0a7c4a307c3ae0b1085e.
