@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] packaged Udev Rules for Steam-Devices Gaming Controllers in a NixPkg
-Date: Tue, 31 Jan 2023 16:36:03 +0000
-Message-ID: <213801.c1410705259@nixpkgs.nixlore.dev>
-In-Reply-To: <213801@nixpkgs.nixlore.dev>
-References: <213801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: add required x libraries
+Date: Tue, 31 Jan 2023 16:36:41 +0000
+Message-ID: <213804.c1410706088@nixpkgs.nixlore.dev>
+In-Reply-To: <213804@nixpkgs.nixlore.dev>
+References: <213804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213801#issuecomment-1410705259
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213804#issuecomment-1410706088
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`steam` already contains these.
-
-Read https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md for your future contributions
-
-steam-devices/default.nix isn't being called anywhere so it wouldn't be available
+(this was already done in ac636c9e22096040f1d111353512faf117990e7e)
