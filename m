@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kradalby" <kradalby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gremlin-console: 3.6.1 -> 3.6.2
-Date: Tue, 31 Jan 2023 09:09:08 +0000
-Message-ID: <213723.merged.1675156148@nixpkgs.nixlore.dev>
-In-Reply-To: <213723@nixpkgs.nixlore.dev>
-References: <213723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.18.0 -> 0.19.0
+Date: Tue, 31 Jan 2023 09:12:37 +0000
+Message-ID: <213646.c1410007678@nixpkgs.nixlore.dev>
+In-Reply-To: <213646@nixpkgs.nixlore.dev>
+References: <213646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213723
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213646#issuecomment-1410007678
+X-GitHub-Login: kradalby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70790a6d693587ae52afe6904436ae6d44234e73.
+> Is this release note worthy?
+
+Headscale _always_ recommends people to backup their database before an upgrade, this is in principle an extra reminder.
