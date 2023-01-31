@@ -1,45 +1,36 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rustc, cargo: add rust team to maintainers
-Date: Tue, 31 Jan 2023 02:22:44 +0000
-Message-ID: <213697.patch.e4eb0f103627@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] CODEOWNERS: add new Rust team members, re-add Rust build support/docs
+Date: Tue, 31 Jan 2023 02:22:45 +0000
+Message-ID: <213697.patch.8137dfb4351d@nixpkgs.nixlore.dev>
 In-Reply-To: <213697@nixpkgs.nixlore.dev>
 References: <213697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213697/commits/e4eb0f1036277360c57dc3bccac1c8f605100b61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213697/commits/8137dfb4351d927f316c0fb8906bc81df01a64fe
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+8ce6fdf581b191d67c62590ec73a22cbf8797ae8 removed the build support/docs
+entries, but per discussion in #213697, we think having multiple members
+justifies its readdition.
 ---
- pkgs/development/compilers/rust/cargo.nix | 2 +-
- pkgs/development/compilers/rust/rustc.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 9b10767e5bff..d04eebe7eadf 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage {
-   meta = with lib; {
-     homepage = "https://crates.io";
-     description = "Downloads your Rust project's dependencies and builds your project";
--    maintainers = with maintainers; [ retrry ];
-+    maintainers = with maintainers; [ retrry ] ++ teams.rust.members;
-     license = [ licenses.mit licenses.asl20 ];
-     platforms = platforms.unix;
-   };
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index 64254d502529..426f13778838 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -211,7 +211,7 @@ in stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://www.rust-lang.org/";
-     description = "A safe, concurrent, practical language";
--    maintainers = with maintainers; [ cstrahan globin havvy ];
-+    maintainers = with maintainers; [ cstrahan globin havvy ] ++ teams.rust.members;
-     license = [ licenses.mit licenses.asl20 ];
-     platforms = platforms.linux ++ platforms.darwin;
-   };
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index a4a653b175e3..fedcd5d75f63 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -134,7 +134,9 @@
+ /pkgs/development/ruby-modules      @marsam
+ 
+ # Rust
+-/pkgs/development/compilers/rust @Mic92 @LnL7 @zowoq
++/pkgs/development/compilers/rust @Mic92 @LnL7 @zowoq @winterqt @figsoda
++/pkgs/build-support/rust @zowoq @winterqt @figsoda
++/doc/languages-frameworks/rust.section.md @zowoq @winterqt @figsoda
+ 
+ # C compilers
+ /pkgs/development/compilers/gcc @matthewbauer
