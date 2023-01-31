@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyramid: 2.0 -> 2.0.1
-Date: Tue, 31 Jan 2023 09:53:03 +0000
-Message-ID: <213699.merged.1675158783@nixpkgs.nixlore.dev>
-In-Reply-To: <213699@nixpkgs.nixlore.dev>
-References: <213699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.findlib: Allow built-in libraries to clash
+Date: Tue, 31 Jan 2023 09:55:42 +0000
+Message-ID: <213577.c1410066027@nixpkgs.nixlore.dev>
+In-Reply-To: <213577@nixpkgs.nixlore.dev>
+References: <213577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213699
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213577#issuecomment-1410066027
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e147df2324fbd7e1909ba60660af839c7c4a7b1.
+> Could we split ocaml compiler instead ? so that it has native stdlib when compiling native binary and cross stdlib to compile cross library ?
+
+I think this is a bigger effort 😅
+
+@symphorien I'm trying to find a way to repro in this repo.
+
+@anmonteiro what would need to be upstreamed here to have good crosscompilation? The OCaml patches + what?
