@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haven-cli: 3.0.3 -> 3.0.7
-Date: Tue, 31 Jan 2023 09:00:53 +0000
-Message-ID: <213712.merged.1675155653@nixpkgs.nixlore.dev>
-In-Reply-To: <213712@nixpkgs.nixlore.dev>
-References: <213712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liboqs: init at 0.7.2
+Date: Tue, 31 Jan 2023 09:01:44 +0000
+Message-ID: <213588.rc1091631353@nixpkgs.nixlore.dev>
+In-Reply-To: <213588.patch.b76807be004e@nixpkgs.nixlore.dev>
+References: <213588@nixpkgs.nixlore.dev> <213588.patch.b76807be004e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213712
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213588#discussion_r1091631353
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a7ef6935ff55e32ab937120a047246c11827059.
+> diff --git a/pkgs/development/libraries/liboqs/default.nix b/pkgs/development/libraries/liboqs/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, openssl
+> +, buildStatic ? stdenv.hostPlatform.isStatic
+
+One last thing: `enableStatic` is more commonly used in nixpkgs.
