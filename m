@@ -1,28 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg-agent user services do not work anymore, making it unusable as a ssh-agent
-Date: Tue, 31 Jan 2023 19:10:15 +0000
-Message-ID: <213794.c1410923142@nixpkgs.nixlore.dev>
-In-Reply-To: <213794@nixpkgs.nixlore.dev>
-References: <213794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bintools: Add response file support to `ld-wrapper`
+Date: Tue, 31 Jan 2023 19:10:18 +0000
+Message-ID: <213831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213794#issuecomment-1410923142
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213831
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> gpg-agent stopped working recently
+The motivation behind this is to alleviate the problem described in https://github.com/NixOS/nixpkgs/issues/41340.  I'm not sure if this completely fixes the problem, but it eliminates one more area where we can exceed command line length limits.
 
-Can you be more specific? If you mean this is an issue on 22.11 I can't reproduce it, I don't know about unstable.
+This is essentially the same change as in #112449, except for `ld-wrapper.sh` instead of `cc-wrapper.sh`.
 
-> albeit possibly missing the pinentry program configuration?
+However, that change alone was not enough; on macOS the `ld` provided by `darwin.cctools` fails if you use process substitution to generate the response file, so I put up a PR to fix that:
 
-Yes, that's the most annoying issue with gpg-agent. As far as I know, there is no system-wide configuration file, so the user service was necessary to set the pinentry program.
+https://github.com/tpoechtrager/cctools-port/pull/131
 
-> gpg launches gpg-agent as needed and to avoid concurrent launching by other gpg or gpgsm processes, it takes a file system lock during the launch process. systemd does not know about this and we end up with sometimes end up with two gpg-agent processes
+… and I included a patch referencing that fix so that the new `ld-wrapper` still works on macOS.
 
-Well, I would have gone the other way around: deprecating the automatic starting of the agent that has been a constant source of pain, but go figure.
+I verified that the `ld` provided by `.#bintools` now correctly handles response files without a segmentation fault
 
-So, I guess we have implement the services and socket in NixOS, or maybe we could use `gpgconf` in a user activation script.
-The second option is intriguing because it's much less work but I don't know how it works exactly, I'll have to look into it.
+###### Things done
+
+- Built on platform(s)
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213831
+base-commit: 90904c440eb6b99cc18d073a490d92788ec96ad0
