@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: add AppImage derivation
-Date: Mon, 30 Jan 2023 22:01:54 +0000
-Message-ID: <207081.c1409417694@nixpkgs.nixlore.dev>
-In-Reply-To: <207081@nixpkgs.nixlore.dev>
-References: <207081@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Tue, 31 Jan 2023 09:02:58 +0000
+Message-ID: <207552.c1409993561@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207081#issuecomment-1409417694
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1409993561
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Sorry, I didn't see this when doing my upgrade. My personal preference would be to split this into a second package, something like `golden-cheetah-bin`. I have no need for any of the cloud services and thus would prefer the nixpkgs-native build. There are other examples of this, such as `osu-lazer` and `osu-lazer-bin`.
-
-I'd be happy to help maintain that version if you want to include me though. Thoughts?
+It may also be a good idea to bump your kernel to `linuxPackages_testing`. I could not get to the desktop at all with 6.1.x, had to update to 6.2-rc5. With that and bleeding edge mesa it has finally been somewhat usable.
