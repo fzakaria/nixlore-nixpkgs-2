@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.azure-mgmt-recoveryservicesbackup: 5.0.0 -> 5.1.0
-Date: Tue, 31 Jan 2023 09:42:09 +0000
-Message-ID: <213748.patch.8429858c5700@nixpkgs.nixlore.dev>
-In-Reply-To: <213748@nixpkgs.nixlore.dev>
-References: <213748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-open-on-gh: 2.3.0 -> 2.3.1
+Date: Tue, 31 Jan 2023 09:47:38 +0000
+Message-ID: <213744.c1410055652@nixpkgs.nixlore.dev>
+In-Reply-To: <213744@nixpkgs.nixlore.dev>
+References: <213744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213748/commits/8429858c5700ea8acfca4aa76fd0aee99937b6fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213744#issuecomment-1410055652
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-recoveryservicesbackup/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 213744` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-index d5fe92f320b0..6334df663747 100644
---- a/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-recoveryservicesbackup/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-recoveryservicesbackup";
--  version = "5.0.0";
-+  version = "5.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    hash = "sha256-BciA3sFyja5xo9yS3WVglC73y8gTfw8UejdEzbD4HYE=";
-+    hash = "sha256-xl+KbNGceJWFvJKH8Aw02Ho+wMAxvxPZ4T09Qimn7OU=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- mdbook-open-on-gh
