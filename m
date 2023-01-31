@@ -1,42 +1,29 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-credential-keepassxc: 0.11.0 -> 0.12.0
-Date: Tue, 31 Jan 2023 08:04:21 +0000
-Message-ID: <213739.patch.266eafadc01d@nixpkgs.nixlore.dev>
-In-Reply-To: <213739@nixpkgs.nixlore.dev>
-References: <213739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: conditionalize the nonexistent sysroot hack
+Date: Tue, 31 Jan 2023 08:06:06 +0000
+Message-ID: <213738.rc1091571761@nixpkgs.nixlore.dev>
+In-Reply-To: <213738.patch.20e2ac984c1e@nixpkgs.nixlore.dev>
+References: <213738@nixpkgs.nixlore.dev> <213738.patch.20e2ac984c1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213739/commits/266eafadc01d98b4c2046b136a4edeb78a68c647
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213738#discussion_r1091571761
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-credential-keepassxc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -343,10 +344,18 @@ stdenv.mkDerivation {
+> [...]
+> +    # used. 'cc-cflags-before' is used to allow user's --sysroot= option
+> +    # to override our default.
+>      + optionalString (libc != null) (''
+>        touch "$out/nix-support/libc-cflags"
+>        touch "$out/nix-support/libc-ldflags"
+>        echo "-B${libc_lib}${libc.libdir or "/lib/"}" >> $out/nix-support/libc-crt1-cflags
+> +    '' + optionalString enableNonExistentSysroot ''
+> +      echo "--sysroot=/nix/store/does/not/exist" >> $out/nix-support/cc-cflags-before
 
-diff --git a/pkgs/applications/version-management/git-credential-keepassxc/default.nix b/pkgs/applications/version-management/git-credential-keepassxc/default.nix
-index 27998f1c9c15..e9b4d75bf64a 100644
---- a/pkgs/applications/version-management/git-credential-keepassxc/default.nix
-+++ b/pkgs/applications/version-management/git-credential-keepassxc/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-credential-keepassxc";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "Frederick888";
-     repo = "git-credential-keepassxc";
-     rev = "v${version}";
--    hash = "sha256-ZpysJ+xs3IenqAdoswG0OkzxzuNPSKkqlutGxn4VRw8=";
-+    hash = "sha256-siVSZke+anVTaLiJVyDEKvgX+VmS0axa+4721nlgmiw=";
-   };
- 
--  cargoHash = "sha256-IPsMlVfgwoFEQlXmW4gnt16WNF5W6akobUVct/iF42E=";
-+  cargoHash = "sha256-QMAAKkjWgM/UiOfkNMLQxyGEYYmiSvE0Pd8fZXYyN48=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ DiskArbitration Foundation ];
- 
+As stated in https://github.com/NixOS/nixpkgs/pull/213185 blanket `--sysroot=` changes library search path in transitive libraries. As a result we get linkage failures in `dmd`, `d-seams`, `llvmPackages_rocm.compiler-rt`. Conditional or not it's breaking real packages. The intent in the comment was only attempting to change header search path and not library search path.
+
+For just headers there is an `-isysroot` flag. But it has it's own caveats as blanket `--sysroot=` also exposed failures in `ipxe` and `wimboot`. Those show that existing `-idirafter` sequence is incorrectly overridden in `nixpkgs`. It has to be fixed by chaning a priority.
