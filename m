@@ -1,41 +1,27 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: =?utf-8?q?Cyryl_P=C5=82otnicki?= <cyplo@cyplo.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer:0.3.1059 -> 0.3.1386
-Date: Tue, 31 Jan 2023 21:09:49 +0000
-Message-ID: <213850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.rust-lang.rust-analyzer:0.3.1059 -> 0.3.1386
+Date: Tue, 31 Jan 2023 21:09:50 +0000
+Message-ID: <213850.patch.002f14a4b852@nixpkgs.nixlore.dev>
+In-Reply-To: <213850@nixpkgs.nixlore.dev>
+References: <213850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213850/commits/002f14a4b8520fc095b32abd377a65070d1231c1
 X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Changelog - https://github.com/rust-lang/rust-analyzer/releases/2023-01-30
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213850
-base-commit: 4ee247bc9290b5c168562de07af480bbdc3cc0b8
+ .../rust-analyzer/build-deps/package.json     |   29 +-
+ .../extensions/rust-analyzer/default.nix      |    4 +-
+ .../node-packages/node-packages.nix           | 3869 +++++++----------
+ 3 files changed, 1493 insertions(+), 2409 deletions(-)
+
+[nixlore: this patch is 337698 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json b/pkgs/applications/editors/vscode/extensions/rust-analyzer/build-deps/package.json
+diff --git a/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-analyzer/default.nix
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/002f14a4b8520fc095b32abd377a65070d1231c1.patch
