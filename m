@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo: move cert info to fetch-cargo-tarball
-Date: Tue, 31 Jan 2023 20:53:43 +0000
-Message-ID: <210366.merged.1675198423@nixpkgs.nixlore.dev>
-In-Reply-To: <210366@nixpkgs.nixlore.dev>
-References: <210366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eduvpn-client: init at 3.1.0
+Date: Tue, 31 Jan 2023 23:53:04 +0000
+Message-ID: <210180.c1411230981@nixpkgs.nixlore.dev>
+In-Reply-To: <210180@nixpkgs.nixlore.dev>
+References: <210180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210366
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210180#issuecomment-1411230981
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c6d203467aa1a68fc3419bef7402d7d27ce924b3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1779
