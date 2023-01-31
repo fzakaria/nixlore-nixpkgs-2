@@ -1,40 +1,43 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] apacheHttpd: 2.4.54 -> 2.4.55
-Date: Tue, 31 Jan 2023 19:39:02 +0000
-Message-ID: <213836.patch.1a29905a6da6@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pkgconf-unwrapped: 1.9.3 -> 1.9.4
+Date: Tue, 31 Jan 2023 19:39:03 +0000
+Message-ID: <213836.patch.be21274e30f3@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/1a29905a6da6dd3ab11c08aed5c039f5863d06b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/be21274e30f385e377cf464ff3132825fff17ea4
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-37436, CVE-2022-36766 and CVE-2006-20001
+Fixes CVE-2023-24056
 
-https://downloads.apache.org/httpd/CHANGES_2.4.55
-(cherry picked from commit 3470711e51585457cb43664e078ba6211be3f749)
+https://ariadne.space/2023/01/24/pkgconf-cve-2023-24056-and-disinformation/
+
+Changelog:
+https://github.com/pkgconf/pkgconf/blob/pkgconf-1.9.4/NEWS
+(cherry picked from commit 9013498050af5e0cd8be40c9ecafb96b96144733)
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ pkgs/development/tools/misc/pkgconf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index ec8b3e5c6fa2..fa20e4605540 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
+index 7e7b60de295f..b80def838887 100644
+--- a/pkgs/development/tools/misc/pkgconf/default.nix
++++ b/pkgs/development/tools/misc/pkgconf/default.nix
+@@ -6,11 +6,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "apache-httpd";
--  version = "2.4.54";
-+  version = "2.4.55";
+   pname = "pkgconf";
+-  version = "1.9.3";
++  version = "1.9.4";
  
    src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "sha256-6zl/7u/MryVPjUXeN2jZ1o6Oc4UcSa/VtxdtHs+Aw0A=";
-+    sha256 = "sha256-Eda6GeNsC5PKYuR+b/wtLyiElCaUvODyPznHG9xfaaw=";
+     url = "https://distfiles.dereferenced.org/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-X7NVtIfVT7bTQeTxjU4vfoE6ZiLPA6noev+mpAVlaZ0=";
++    hash = "sha256-2szxu+WjDRSbVWx9L//+r9dte1FOJJJxq91QFTPB2K4=";
    };
  
-   # FIXME: -dev depends on -doc
+   outputs = [ "out" "lib" "dev" "man" "doc" ];
