@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Tue, 31 Jan 2023 22:55:16 +0000
-Message-ID: <209870.c1411182071@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 23:03:16 +0000
+Message-ID: <209870.c1411190011@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1411182071
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1411190011
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, `revert-mallinfo2.patch` smells of mismatched `glibc` headers between `./configure` and `make` phases. That has a chance of breaking a lot more than just use of incorrectly detected interfaces.
+> I am not sure if cutting out mallinfo2 is justified. According to trofi's blog posts that is a symptom of the header order being messed up and is the reason the now-reverted `--sysroot` hack was proposed.
+
+Should we also patch GCC 12 if #206907 is merged?
