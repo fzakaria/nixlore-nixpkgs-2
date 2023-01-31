@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] netbird: 0.11.6 -> 0.12.0
-Date: Tue, 31 Jan 2023 19:38:43 +0000
-Message-ID: <213836.patch.1251d2754c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] linuxPackages.rtl8189es: 2022-08-30 -> 2022-10-30
+Date: Tue, 31 Jan 2023 19:38:44 +0000
+Message-ID: <213836.patch.440c6fe5040f@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/1251d2754c6e2431f3824b2bd33c665735fcb081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/440c6fe5040f350d6d2399258b6263ec111cfd53
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4073bd40f7b9936ea43f3b3a7b4f854c752836a4)
+This fixes the build with Linux 6.1.
+
+(cherry picked from commit 211a27df4b85940be905d53d65c3983d907476d4)
 ---
- pkgs/tools/networking/netbird/default.nix | 6 +++---
+ pkgs/os-specific/linux/rtl8189es/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index cc05f5381706..c1becc886a59 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,16 +14,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.11.6";
-+  version = "0.12.0";
+diff --git a/pkgs/os-specific/linux/rtl8189es/default.nix b/pkgs/os-specific/linux/rtl8189es/default.nix
+index f53ed777d08c..e50129f1e2b9 100644
+--- a/pkgs/os-specific/linux/rtl8189es/default.nix
++++ b/pkgs/os-specific/linux/rtl8189es/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rtl8189es-${kernel.version}-${version}";
+-  version = "2022-08-30";
++  version = "2022-10-30";
  
    src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-q86GVCRppBU9qiCch0sjTnSsjl17xU5l3o72cBF3zZo=";
-+    sha256 = "sha256-ajfNHkdYNJCuDhFmww1X0d9F0dmo2/h0GlfLYWvTHKc=";
+     owner = "jwrdegoede";
+     repo = "rtl8189ES_linux";
+-    rev = "c93cfd712a3acd2ecdeda19a66d269c20f8803f1";
+-    sha256 = "sha256-bBUxo8lplFwXfsSNf5lz9XCpQ6M0vWelmFoCal95FpI=";
++    rev = "e58bd86c9d9408c648b1246a0dd76b16856ec172";
++    sha256 = "sha256-KKly72N6ACBTB4CSBM6Q/S1wGMTg5NZA3QYslYPNUr8=";
    };
  
--  vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
-+  vendorHash = "sha256-3uEcb0nVHrfHZTZ/j/9l6zR1zMfLR0mVaN/Hydyam4Q=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+   nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
