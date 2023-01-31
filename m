@@ -1,19 +1,23 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: unstable-2022-09-06 -> unstable-2023-03-31
-Date: Tue, 31 Jan 2023 13:01:59 +0000
-Message-ID: <213619.c1410302370@nixpkgs.nixlore.dev>
-In-Reply-To: <213619@nixpkgs.nixlore.dev>
-References: <213619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: support cross-compile for armv7l and aarch64
+Date: Tue, 31 Jan 2023 13:54:12 +0000
+Message-ID: <213609.rc1091965495@nixpkgs.nixlore.dev>
+In-Reply-To: <213609.rc1091702970@nixpkgs.nixlore.dev>
+References: <213609@nixpkgs.nixlore.dev> <213609.rc1091702970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213619#issuecomment-1410302370
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213609#discussion_r1091965495
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please format the commit message like [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes) requests: `latte-dock: unstable-2022-09-06 -> unstable-2023-01-26`.
-> 
-> If you can find one, point at a changelog that describes what changed in the package in that interval in the commit message.
+> diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
+> @@ -1,6 +1,8 @@
+>  { stdenv, lib, fetchFromGitHub, fetchpatch, protobuf, protobufc, asciidoc, iptables
+>  , xmlto, docbook_xsl, libpaper, libnl, libcap, libnet, pkg-config, iproute2
+> -, which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd }:
+> +, which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd
+> +, buildPackages, buildPlatform, targetPlatform
 
-Thank you for your review. I made the changes accordingly.
+Thanks!
