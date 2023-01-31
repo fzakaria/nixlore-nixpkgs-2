@@ -1,56 +1,30 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "NoelGisler" <NoelGisler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: add patch for CVE-2022-48281
-Date: Tue, 31 Jan 2023 19:17:44 +0000
-Message-ID: <213833.patch.bf18393ed339@nixpkgs.nixlore.dev>
-In-Reply-To: <213833@nixpkgs.nixlore.dev>
-References: <213833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] packaged Udev Rules for Steam-Devices Gaming Controllers in a NixPkg
+Date: Tue, 31 Jan 2023 19:19:07 +0000
+Message-ID: <213801.c1410934349@nixpkgs.nixlore.dev>
+In-Reply-To: <213801@nixpkgs.nixlore.dev>
+References: <213801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213833/commits/bf18393ed339d43bd5433e9a9386e4aaefe2a49e
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213801#issuecomment-1410934349
+X-GitHub-Login: NoelGisler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue:
-https://gitlab.com/libtiff/libtiff/-/issues/488
----
- .../libraries/libtiff/4.4.0-CVE-2022-48281.patch | 16 ++++++++++++++++
- pkgs/development/libraries/libtiff/default.nix   |  1 +
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/libtiff/4.4.0-CVE-2022-48281.patch
+yeah, I'm sorry, i'm not used to GitHub and i expected a pop-up. After i converted it away from a draft, i didn't find the button to re-draft it, so i assumed that only repo-owners can mark something as a draft. found it now and fixed it ✌🏼 
+Githubs Docs are actually really decent! (i still like the console and gitea more though)
 
-diff --git a/pkgs/development/libraries/libtiff/4.4.0-CVE-2022-48281.patch b/pkgs/development/libraries/libtiff/4.4.0-CVE-2022-48281.patch
-new file mode 100644
-index 000000000000..53a885fd0a25
---- /dev/null
-+++ b/pkgs/development/libraries/libtiff/4.4.0-CVE-2022-48281.patch
-@@ -0,0 +1,16 @@
-+Based on upstream d1b6b9c1b3cae2d9e37754506c1ad8f4f7b646b5, adjusted for
-+formatting differences in 4.4.0
-+
-+diff --git a/tools/tiffcrop.c b/tools/tiffcrop.c
-+index 5ebb30ae..698fb1cb 100644
-+--- a/tools/tiffcrop.c
-++++ b/tools/tiffcrop.c
-+@@ -7735,7 +7735,7 @@ processCropSelections(struct image_data *image, struct crop_mask *crop,
-+         crop_buff = (unsigned char *)limitMalloc(cropsize + NUM_BUFF_OVERSIZE_BYTES);
-+       else
-+         {
-+-        prev_cropsize = seg_buffs[0].size;
-++        prev_cropsize = seg_buffs[i].size;
-+         if (prev_cropsize < cropsize)
-+           {
-+           next_buff = _TIFFrealloc(crop_buff, cropsize + NUM_BUFF_OVERSIZE_BYTES);
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 579abd2c7661..45a4681f05bb 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libtiff/libtiff/-/commit/227500897dfb07fb7d27f7aa570050e62617e3be.patch";
-       sha256 = "sha256-pgItgS+UhMjoSjkDJH5y7iGFZ+yxWKqlL7BdT2mFcH0=";
-     })
-+    ./4.4.0-CVE-2022-48281.patch
-   ];
- 
-   postPatch = ''
+----------------------------------------------------------
+
+you mean hardware.steam-hardware.enable?
+yeah, i realized by now that that was and is what i was trying to do from the beginning.
+but in my opinion it has 2 flaws:
+1. like you said, it seems to be a larger package than mine
+2. it's labelled incorrectly:
+the name is steam-hardware instead of the correct and widely used steam-devices and, more importantly:
+the description suggests it only works for first-party hardware such as the HTC Vive and the Steam Controller, when the Steam-Devices Repo actually also contains multiple other devices such as the Nintendo switch pro Controller
+
+wouldn't it be smarter to make a new, correctly labeled module and depreciate the old one?
+or should i just change the description of it for the sake of legacy compatibility?
+i would suggest to make a new one, as the same package in other distros / repos is also called steam-devices (i.e. Fedora Linux) and that's how it gets recommended and referred to in the Linux Gaming community
