@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: quickmedia
-Date: Tue, 31 Jan 2023 07:29:57 +0000
-Message-ID: <213288.closed.1675150197@nixpkgs.nixlore.dev>
-In-Reply-To: <213288@nixpkgs.nixlore.dev>
-References: <213288@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_build-support/cc-wrapper:_revert_"pass_in_non-e?= =?utf-8?q?xistent_--sysroot=3D_to_=E2=80=A6?=
+Date: Tue, 31 Jan 2023 07:40:49 +0000
+Message-ID: <213185.c1409902651@nixpkgs.nixlore.dev>
+In-Reply-To: <213185@nixpkgs.nixlore.dev>
+References: <213185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213185#issuecomment-1409902651
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Did anybody review this PR before it was merged?
