@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rodrgz" <rodrgz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iosevka: use buildNpmPackage
-Date: Tue, 31 Jan 2023 16:39:22 +0000
-Message-ID: <213481.merged.1675183162@nixpkgs.nixlore.dev>
-In-Reply-To: <213481@nixpkgs.nixlore.dev>
-References: <213481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu_2: 2.2.1 -> 2.2.2
+Date: Tue, 31 Jan 2023 17:17:06 +0000
+Message-ID: <213169.c1410769597@nixpkgs.nixlore.dev>
+In-Reply-To: <213169@nixpkgs.nixlore.dev>
+References: <213169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213481
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213169#issuecomment-1410769597
+X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1e1b192c1a5aab2960bf0a0bd53a2e8124fa18e.
+> Is there any reason for this? It is a bit strange...
+
+ncdu_1 is the C version that is still being maintained. More info: https://dev.yorhel.nl/ncdu
