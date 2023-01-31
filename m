@@ -1,16 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Docs/fix: make doc-strings nixdoc compliant
-Date: Tue, 31 Jan 2023 08:21:14 +0000
-Message-ID: <213570.c1409946679@nixpkgs.nixlore.dev>
-In-Reply-To: <213570@nixpkgs.nixlore.dev>
-References: <213570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpvacious: 0.18 -> 0.20
+Date: Tue, 31 Jan 2023 08:21:19 +0000
+Message-ID: <213643.r1276680051@nixpkgs.nixlore.dev>
+In-Reply-To: <213643@nixpkgs.nixlore.dev>
+References: <213643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213570#issuecomment-1409946679
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213643#pullrequestreview-1276680051
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lassulus @Profpatsch seems there is no codeowner for this file of nixpkgs.
-Can one of you review it, or assign it to the appropriate person?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
