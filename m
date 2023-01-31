@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings: add `concatLines`
-Date: Tue, 31 Jan 2023 16:02:13 +0000
-Message-ID: <205557.r1277533239@nixpkgs.nixlore.dev>
-In-Reply-To: <205557@nixpkgs.nixlore.dev>
-References: <205557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.*: Enable on aarch64-linux
+Date: Tue, 31 Jan 2023 16:31:16 +0000
+Message-ID: <205940.c1410698411@nixpkgs.nixlore.dev>
+In-Reply-To: <205940@nixpkgs.nixlore.dev>
+References: <205940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205557#pullrequestreview-1277533239
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205940#issuecomment-1410698411
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1776
