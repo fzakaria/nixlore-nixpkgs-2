@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-01-21
-Date: Tue, 31 Jan 2023 08:43:38 +0000
-Message-ID: <211923.merged.1675154618@nixpkgs.nixlore.dev>
-In-Reply-To: <211923@nixpkgs.nixlore.dev>
-References: <211923@nixpkgs.nixlore.dev>
+Subject: Re: helvum broken on unstable
+Date: Tue, 31 Jan 2023 09:04:23 +0000
+Message-ID: <211610.c1409995789@nixpkgs.nixlore.dev>
+In-Reply-To: <211610@nixpkgs.nixlore.dev>
+References: <211610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211923
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211610#issuecomment-1409995789
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4957a85c9db87ed5124310dfbb5f4c9886c1b75.
+Caused by: https://github.com/rust-lang/rust-bindgen/issues/2402
