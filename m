@@ -1,18 +1,17 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: option to enable speech synthesis
-Date: Tue, 31 Jan 2023 09:31:22 +0000
-Message-ID: <210453.c1410035331@nixpkgs.nixlore.dev>
-In-Reply-To: <210453@nixpkgs.nixlore.dev>
-References: <210453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 90.0.4480.84 -> 94.0.4606.54
+Date: Tue, 31 Jan 2023 10:54:41 +0000
+Message-ID: <210376.c1410147249@nixpkgs.nixlore.dev>
+In-Reply-To: <210376@nixpkgs.nixlore.dev>
+References: <210376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210453#issuecomment-1410035331
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210376#issuecomment-1410147249
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt 
-> Did you test whether speech synthesis worked?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, I replaced nixpkgs with my fork and enabled speech synthesis with `nixpkgs.config.firefox.speechSynthesisSupport = true;`, launched Firefox and made sure it worked on https://mdn.github.io/dom-examples/web-speech-api/speak-easy-synthesis/.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1774
