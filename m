@@ -1,17 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: I cannot install redpanda on an MacOS M1 (arm64)
-Date: Tue, 31 Jan 2023 00:12:09 +0000
-Message-ID: <213672.c1409553389@nixpkgs.nixlore.dev>
-In-Reply-To: <213672@nixpkgs.nixlore.dev>
-References: <213672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: apply patch for CVE-2022-48281
+Date: Tue, 31 Jan 2023 00:21:08 +0000
+Message-ID: <213647.r1276221328@nixpkgs.nixlore.dev>
+In-Reply-To: <213647@nixpkgs.nixlore.dev>
+References: <213647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213672#issuecomment-1409553389
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213647#pullrequestreview-1276221328
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only got a x86_64 darwin machine at hand.
-https://github.com/NixOS/nixpkgs/pull/213674
-I'm waiting for the ci to give me the other hashes. If you can build on your machine to get any other hash, happy to add them.
+Approved.
+
+`passthru.tests` builds successfully, macos 10.15 & nixos x86_64. `pkgsStatic` & `pkgsCross.aarch64-multiplatform` variants build successfully. Personally tested the issue's PoC is fixed by this patch.
+
+(cherry-picked to master for testing)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
