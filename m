@@ -1,40 +1,29 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eval-release.nix: Tolerate null
-Date: Tue, 31 Jan 2023 14:14:02 +0000
-Message-ID: <213784.patch.5cfdab8950f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "Revert "tests.defaultPkgConfigPackages: Add recurseIntoAttrs""
+Date: Tue, 31 Jan 2023 14:14:03 +0000
+Message-ID: <213784.patch.9520feaf765d@nixpkgs.nixlore.dev>
 In-Reply-To: <213784@nixpkgs.nixlore.dev>
 References: <213784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213784/commits/5cfdab8950f275a8d0370d75bcc7b7f41ce8ee19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213784/commits/9520feaf765d232d7455b93c83e077edfd38f7af
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will allow tests.pkg-config.defaultPkgConfigPackages to run on
-hydra without breaking the tarball job.
-
-Regarding the use of null, I'll quote 473ac96 which does lib.hydraJob.
-
-By allowing null, we allow code to avoid filterAttrs, improving
-laziness in real world use cases.
-Specifically, this strategy prevents infinite recursion errors,
-performance issues and possibly other errors that are unrelated to
-the user's code.
+This reverts commit deed04ab81207cf769af23d6f31b62afc2df0ec8.
 ---
- maintainers/scripts/eval-release.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/scripts/eval-release.nix b/maintainers/scripts/eval-release.nix
-index bb9572cbc795..4f0ca2465025 100644
---- a/maintainers/scripts/eval-release.nix
-+++ b/maintainers/scripts/eval-release.nix
-@@ -17,6 +17,7 @@ let
-         if (builtins.tryEval attrs.drvPath).success
-         then { inherit (attrs) name drvPath; }
-         else { failed = true; }
-+      else if attrs == null then {}
-       else { recurseForDerivations = true; } //
-            mapAttrs (n: v: let path' = path ++ [n]; in trace path' (recurse path' v)) attrs
-     else { };
+diff --git a/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix b/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
+index 1e53a02ec8a9..37687117987d 100644
+--- a/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
++++ b/pkgs/top-level/pkg-config/test-defaultPkgConfigPackages.nix
+@@ -42,4 +42,4 @@ let
+     else testers.hasPkgConfigModule { inherit moduleName; package = pkg; };
+ 
+ in
+-  allTests // { inherit tests-combined; }
++  lib.recurseIntoAttrs allTests // { inherit tests-combined; }
