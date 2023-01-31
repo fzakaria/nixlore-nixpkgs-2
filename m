@@ -1,24 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo: move cert info to fetch-cargo-tarball
-Date: Tue, 31 Jan 2023 06:52:42 +0000
-Message-ID: <210366.rc1091518149@nixpkgs.nixlore.dev>
-In-Reply-To: <210366.rc1091326308@nixpkgs.nixlore.dev>
-References: <210366@nixpkgs.nixlore.dev> <210366.rc1091326308@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 08:17:45 +0000
+Message-ID: <210366.c1409943001@nixpkgs.nixlore.dev>
+In-Reply-To: <210366@nixpkgs.nixlore.dev>
+References: <210366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210366#discussion_r1091518149
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210366#issuecomment-1409943001
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetch-cargo-tarball/default.nix b/pkgs/build-support/rust/fetch-cargo-tarball/default.nix
-> @@ -73,6 +73,10 @@ in stdenv.mkDerivation ({
->  
->      ${cargoUpdateHook}
->  
-> +    # Override the `http.cainfo` option usually specified in `.cargo/config`.
-> +    export CARGO_HTTP_CAINFO=${cacert}/etc/ssl/certs/ca-bundle.crt
-> +    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
+May as well make use of the new team. cc @nixos/rust
+___
+I reverted the formatting changes and added the buildRustPackage diff in a separate commit.
 
-Good catch, thanks!
+@linsui The email you're using for your commits doesn't seem to match with your github account so the authorship of the commits on github doesn't look correct.
