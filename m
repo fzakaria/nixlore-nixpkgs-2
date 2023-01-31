@@ -2,14 +2,14 @@ From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mautrix-signal: fix v11 migration for SQLite
 Date: Tue, 31 Jan 2023 05:07:48 +0000
-Message-ID: <203359.c1409766344@nixpkgs.nixlore.dev>
+Message-ID: <203359.closed.1675141668@nixpkgs.nixlore.dev>
 In-Reply-To: <203359@nixpkgs.nixlore.dev>
 References: <203359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203359#issuecomment-1409766344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203359
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already part of upstream release v0.4.2.
+Closed without merging.
