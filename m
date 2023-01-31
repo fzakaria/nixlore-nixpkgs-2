@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Tue, 31 Jan 2023 17:44:54 +0000
-Message-ID: <175000.rc1092282658@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 17:45:03 +0000
+Message-ID: <175000.rc1092282847@nixpkgs.nixlore.dev>
 In-Reply-To: <175000.patch.9e9007e45fec@nixpkgs.nixlore.dev>
 References: <175000@nixpkgs.nixlore.dev> <175000.patch.9e9007e45fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092282658
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092282847
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -27,5 +27,3 @@ Content-Transfer-Encoding: 8bit
 ```suggestion
     runHook postInstall
 ```
-
-That should be the last fixup for now.
