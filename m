@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Peertube: add aarch64-linux support
-Date: Tue, 31 Jan 2023 14:24:30 +0000
-Message-ID: <207982.rc1092006300@nixpkgs.nixlore.dev>
-In-Reply-To: <207982.patch.8e4da6fef3db@nixpkgs.nixlore.dev>
-References: <207982@nixpkgs.nixlore.dev> <207982.patch.8e4da6fef3db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/generic-extlinux-compatible: Add specialisations to boot menu
+Date: Tue, 31 Jan 2023 17:23:18 +0000
+Message-ID: <207779.c1410777992@nixpkgs.nixlore.dev>
+In-Reply-To: <207779@nixpkgs.nixlore.dev>
+References: <207779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207982#discussion_r1092006300
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207779#issuecomment-1410777992
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-> @@ -2,14 +2,21 @@
-> [...]
-> +      "arch" = "linux-x64";
-> +      "hash" = "sha256-I1ceMi7h6flvKBmMIU1qjAU1S6z5MzguHDul3g1zMKw=";
-> +    };
-> +    "aarch64-linux" = {
-> +      arch = "linux-arm64";
-> +      hash = "sha256-q8BR7kILYV8i8ozDkpcuKarf4s1TgRqOrUeLqjdWEQ0=";
-> +    };
-> +  };
-
-Missing or unsupported system
+Sorry @FRidh @jonringer, I amended the wrong commit and you both got linked in as reviewers. Feel free to ignore.
