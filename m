@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Tue, 31 Jan 2023 08:23:05 +0000
-Message-ID: <209870.c1409948712@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2: 0.12.0 -> 0.12.1
+Date: Tue, 31 Jan 2023 11:25:09 +0000
+Message-ID: <210009.merged.1675164309@nixpkgs.nixlore.dev>
+In-Reply-To: <210009@nixpkgs.nixlore.dev>
+References: <210009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1409948712
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210009
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `--sysroot` was reverted in #213185 ... The revert will probably broke your PR as well.
-
-Rebased, dealt with fallout from #213185.
+Merged into master as 9d47951678a9e052a31d507080331cd5c1eb0634.
