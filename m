@@ -1,118 +1,100 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] ocamlPackages.sail: init at 0.15
-Date: Tue, 31 Jan 2023 19:16:58 +0000
-Message-ID: <213832.patch.fc50807657bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] sail-riscv-*: init at 0.5
+Date: Tue, 31 Jan 2023 19:16:59 +0000
+Message-ID: <213832.patch.6f2d5c582b48@nixpkgs.nixlore.dev>
 In-Reply-To: <213832@nixpkgs.nixlore.dev>
 References: <213832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/fc50807657bc1820e2a857f5d67c97a273523a5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/6f2d5c582b489efa2b52585fe8754e18b3fe1ee5
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/sail/default.nix            | 79 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/sail/default.nix
+ .../virtualization/sail-riscv/default.nix     | 55 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  8 +++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/sail-riscv/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/sail/default.nix b/pkgs/development/ocaml-modules/sail/default.nix
+diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
 new file mode 100644
-index 000000000000..f66abd2bdcf1
+index 000000000000..b952b0f18918
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/sail/default.nix
-@@ -0,0 +1,79 @@
-+{ lib
++++ b/pkgs/applications/virtualization/sail-riscv/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv
 +, fetchFromGitHub
-+, buildDunePackage
-+, base64
-+, omd
-+, menhir
-+, ott
-+, linenoise
-+, dune-site
-+, pprint
-+, makeWrapper
-+, lem
++, lib
++, arch
++, ocamlPackages
++, ocaml
++, zlib
 +, z3
-+, linksem
-+, num
 +}:
 +
-+buildDunePackage rec {
-+  pname = "sail";
-+  version = "0.15";
++
++stdenv.mkDerivation rec {
++  pname = "sail-riscv";
++  version = "0.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "rems-project";
-+    repo = "sail";
++    owner = "riscv";
++    repo = pname;
 +    rev = version;
-+    hash = "sha256-eNdFOSzkniNvSCZeORRJ/IYAu+9P4HSouwmhd4BQLPk=";
++    hash = "sha256-7PZNNUMaCZEBf0lOCqkquewRgZPooBOjIbGF7JlLnEo=";
 +  };
 +
-+  duneVersion = "3";
-+  minimalOCamlVersion = "4.08";
++  nativeBuildInputs = with ocamlPackages; [ ocamlbuild findlib ocaml z3 sail ];
++  buildInputs = with ocamlPackages; [ zlib linksem ];
++  strictDeps = true;
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+    ott
-+    menhir
-+    lem
++  postPatch = ''
++    rm -r prover_snapshots
++  '';
++
++  makeFlags = [
++    "SAIL=sail"
++    "ARCH=${arch}"
++    "SAIL_DIR=${ocamlPackages.sail}/share/sail"
 +  ];
 +
-+  propagatedBuildInputs = [
-+    base64
-+    omd
-+    dune-site
-+    linenoise
-+    pprint
-+    linksem
-+  ];
-+
-+  preBuild = ''
-+    rm -r aarch*  # Remove code derived from non-bsd2 arm spec
-+    rm -r snapshots  # Some of this might be derived from stuff in the aarch dir, it builds fine without it
-+  '';
-+  # `buildDunePackage` only builds the [pname] package
-+  # This doesnt work in this case, as sail includes multiple packages in the same source tree
-+  buildPhase = ''
-+    runHook preBuild
-+    dune build --release ''${enableParallelBuild:+-j $NIX_BUILD_CORES}
-+    runHook postBuild
-+  '';
-+  checkPhase = ''
-+    runHook preCheck
-+    dune runtest ''${enableParallelBuild:+-j $NIX_BUILD_CORES}
-+    runHook postCheck
-+  '';
 +  installPhase = ''
 +    runHook preInstall
-+    dune install --prefix $out --libdir $OCAMLFIND_DESTDIR
++
++    mkdir -p $out/bin
++    cp c_emulator/riscv_sim_${arch} $out/bin
++    mkdir $out/share/
++    cp -r generated_definitions/{coq,hol4,isabelle} $out/share/
++
 +    runHook postInstall
 +  '';
-+  postInstall = ''
-+    wrapProgram $out/bin/sail --set SAIL_DIR $out/share/sail
-+  '';
++
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/rems-project/sail";
-+    description = "A language for describing the instruction-set architecture (ISA) semantics of processors";
++    homepage = "https://github.com/riscv/sail-riscv";
++    description = "A formal specification of the RISC-V architecture, written in Sail";
 +    maintainers = with maintainers; [ genericnerdyusername ];
 +    license = licenses.bsd2;
 +  };
 +}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 145203e837bd..0e704ce26af8 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1244,6 +1244,8 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2ff22c0ad24..9db20e4eacca 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38112,6 +38112,14 @@ with pkgs;
  
-     rusage = callPackage ../development/ocaml-modules/rusage { };
+   sailsd = callPackage ../misc/sailsd { };
  
-+    sail = callPackage ../development/ocaml-modules/sail { };
++  sail-riscv-rv32 = callPackage ../applications/virtualization/sail-riscv {
++    arch = "RV32";
++  };
 +
-     samplerate = callPackage ../development/ocaml-modules/samplerate { };
++  sail-riscv-rv64 = callPackage ../applications/virtualization/sail-riscv {
++    arch = "RV64";
++  };
++
+   shc = callPackage ../tools/security/shc { };
  
-     secp256k1 = callPackage ../development/ocaml-modules/secp256k1 {
+   shellz = callPackage ../tools/security/shellz { };
