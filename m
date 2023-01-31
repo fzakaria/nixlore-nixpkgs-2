@@ -1,25 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
-Date: Tue, 31 Jan 2023 20:56:08 +0000
-Message-ID: <213845.rc1092472555@nixpkgs.nixlore.dev>
-In-Reply-To: <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
-References: <213845@nixpkgs.nixlore.dev> <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: show supported and requested platforms when check meta fails
+Date: Tue, 31 Jan 2023 20:59:34 +0000
+Message-ID: <213780.r1278012606@nixpkgs.nixlore.dev>
+In-Reply-To: <213780@nixpkgs.nixlore.dev>
+References: <213780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1092472555
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213780#pullrequestreview-1278012606
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
-> @@ -31,7 +31,69 @@ mesonConfigurePhase() {
->      runHook postConfigure
->  }
->  
-> +mesonBuildPhase() {
-> +    runHook preBuild
-> +
-> +    localFlagsArray=(
+Approved.
 
-Missing space between `local` and `flagsArray`?
+Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
