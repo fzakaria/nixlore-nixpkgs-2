@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 18622 -> 18646
-Date: Tue, 31 Jan 2023 08:40:57 +0000
-Message-ID: <213731.merged.1675154457@nixpkgs.nixlore.dev>
-In-Reply-To: <213731@nixpkgs.nixlore.dev>
-References: <213731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-storage-azcopy: 10.16.2 -> 10.17.0
+Date: Tue, 31 Jan 2023 08:41:16 +0000
+Message-ID: <213689.r1276709326@nixpkgs.nixlore.dev>
+In-Reply-To: <213689@nixpkgs.nixlore.dev>
+References: <213689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213731
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213689#pullrequestreview-1276709326
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17cfad589f313100c3c86033b588eec341f2123a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
