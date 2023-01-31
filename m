@@ -1,67 +1,84 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3Packages.riscv-config: init at 3.5.0
-Date: Tue, 31 Jan 2023 19:16:55 +0000
-Message-ID: <213832.patch.0e6fa5a27b9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] ocamlPackages.lem: init at 2022-12-10
+Date: Tue, 31 Jan 2023 19:16:56 +0000
+Message-ID: <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
 In-Reply-To: <213832@nixpkgs.nixlore.dev>
 References: <213832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/0e6fa5a27b9ccc4e6a5512011fb4c690aa3083e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/7ff1dcdf744a3bb7c41780b3902b25ba15cb1416
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/riscv-config/default.nix   | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/riscv-config/default.nix
+ .../development/ocaml-modules/lem/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/lem/default.nix
 
-diff --git a/pkgs/development/python-modules/riscv-config/default.nix b/pkgs/development/python-modules/riscv-config/default.nix
+diff --git a/pkgs/development/ocaml-modules/lem/default.nix b/pkgs/development/ocaml-modules/lem/default.nix
 new file mode 100644
-index 000000000000..fdfd6741f6e2
+index 000000000000..39952366dbac
 --- /dev/null
-+++ b/pkgs/development/python-modules/riscv-config/default.nix
-@@ -0,0 +1,28 @@
-+{ buildPythonPackage
++++ b/pkgs/development/ocaml-modules/lem/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv
 +, fetchFromGitHub
 +, lib
-+, cerberus
-+, pyyaml
-+, ruamel-yaml
++, ncurses
++, makeWrapper
++, ocamlbuild
++, findlib
++, ocaml
++, num
++, zarith
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "riscv-config";
-+  version = "3.5.0";
++lib.throwIfNot (lib.versionAtLeast ocaml.version "4.07")
++  "lem is not available for OCaml ${ocaml.version}"
++
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-lem";
++  version = "2022-12-10";
 +
 +  src = fetchFromGitHub {
-+    owner = "riscv-software-src";
-+    repo = pname;
++    owner = "rems-project";
++    repo = "lem";
 +    rev = version;
-+    hash = "sha256-HKmHrvOF4OOzoILrBJG46UOKow5gRxMcXXiI6f34dPc=";
++    hash = "sha256-ZQgcuIVRkJS0KtpzjbO4OPHGg6B0TadWA6XpRir30y8=";
 +  };
 +
-+  propagatedBuildInputs = [ cerberus pyyaml ruamel-yaml ];
++  nativeBuildInputs = [ makeWrapper ocamlbuild findlib ocaml ];
++  propagatedBuildInputs = [ zarith num ];
++
++  installFlags = [ "INSTALL_DIR=$(out)" ];
++
++  createFindlibDestdir = true;
++
++  postInstall = ''
++    wrapProgram $out/bin/lem --set LEMLIB $out/share/lem/library
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/riscv/riscv-config";
-+    description = "RISC-V configuration validator";
++    homepage = "https://github.com/rems-project/lem";
++    description = "A tool for lightweight executable mathematics";
 +    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = licenses.bsd3;
++    license = with licenses; [ bsd3 gpl2 ];
++    platforms = ocaml.meta.platforms;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df697f14134a..497eca8e8b68 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10057,6 +10057,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 77580b9a32f0..6c70185c0cbc 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -743,6 +743,8 @@ let
  
-   ripser = callPackage ../development/python-modules/ripser { };
+     lastfm = callPackage ../development/ocaml-modules/lastfm { };
  
-+  riscv-config = callPackage ../development/python-modules/riscv-config { };
++    lem = callPackage ../development/ocaml-modules/lem { };
 +
-   riscv-isac = callPackage ../development/python-modules/riscv-isac { };
+     lens = callPackage ../development/ocaml-modules/lens { };
  
-   rising = callPackage ../development/python-modules/rising { };
+     letsencrypt = callPackage ../development/ocaml-modules/letsencrypt { };
