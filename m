@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwltool: 3.1.20221201130942 -> 3.1.20230127121939
-Date: Mon, 30 Jan 2023 18:13:23 +0000
-Message-ID: <169342.merged.1675102403@nixpkgs.nixlore.dev>
-In-Reply-To: <169342@nixpkgs.nixlore.dev>
-References: <169342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cc wrapper: fix a minor problem in cc-wrapper
+Date: Tue, 31 Jan 2023 03:19:55 +0000
+Message-ID: <169327.c1409688731@nixpkgs.nixlore.dev>
+In-Reply-To: <169327@nixpkgs.nixlore.dev>
+References: <169327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169342
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169327#issuecomment-1409688731
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9cde24420919e95236e8e06cc30180ed80d007d.
+Fix merge conflicts.
