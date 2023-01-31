@@ -1,29 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cinnamon.cinnamon-common: various changes
-Date: Tue, 31 Jan 2023 15:24:28 +0000
-Message-ID: <213561.rc1092091440@nixpkgs.nixlore.dev>
-In-Reply-To: <213561.rc1092007784@nixpkgs.nixlore.dev>
-References: <213561@nixpkgs.nixlore.dev> <213561.rc1092007784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.dnspython: 2.2.1 -> 2.3.0
+Date: Tue, 31 Jan 2023 15:35:54 +0000
+Message-ID: <213580.c1410601249@nixpkgs.nixlore.dev>
+In-Reply-To: <213580@nixpkgs.nixlore.dev>
+References: <213580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213561#discussion_r1092091440
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213580#issuecomment-1410601249
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-> @@ -52,6 +53,23 @@
-> [...]
->  
-> +let
-> +  pythonEnv = python3.withPackages (pp: with pp; [
-> +    dbus-python
-> +    setproctitle
-> +    pygobject3
-> +    pycairo
-> +    python3.pkgs.xapp # The scope prefix is required
+I'd suggest adding
+```
+index e653bda8caa..0a7c6fa01d2 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -15,14 +15,14 @@
 
-Yes, I tested this on [one of the PRs](https://github.com/NixOS/nixpkgs/pull/189824#discussion_r962701929) before, you may find changing one to another causes a rebuild. We have both `cinnamon.xapp` and `python3.pkgs.xapp`, they are different package but are both needed here and we have `xapp` as one of the args (for `cinnamon.xapp`) and looks like the arg will have higher priority if we just use `xapp` here. I am unfortunately not able to explain the reason :-(
+ buildPythonPackage rec {
+   pname = "eventlet";
+-  version = "0.33.1";
++  version = "0.33.3";
+   format = "setuptools";
 
-I wonder if we should just rename `python3.pkgs.xapp` to `python3.pkgs.python-xapp` according to upstream's [meson project name](https://github.com/linuxmint/python3-xapp/blob/master/meson.build#L1).
+   src = fetchFromGitHub {
+     owner = "eventlet";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-8tIvvTTCcIG56VaPZMhdzAKnFRsYV3YC9xcf47nh838=";
++    hash = "sha256-iSSEZgPkK7RrZfU11z7hUk+JbFsCPH/SD16e+/f6TFU=";
+   };
+
+   propagatedBuildInputs = [
+```
+
+to this PR, since `eventlet` 0.33.3 has some fixups for `dnspython` 2.3.0 and many packages depend on it.
