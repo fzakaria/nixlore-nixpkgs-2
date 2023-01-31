@@ -1,15 +1,17 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages_8_16.coq-lsp: init at 0.1.6+8.16
-Date: Tue, 31 Jan 2023 11:02:34 +0000
-Message-ID: <213397.r1276952847@nixpkgs.nixlore.dev>
-In-Reply-To: <213397@nixpkgs.nixlore.dev>
-References: <213397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] paperless-ngx: 1.11.3 -> 1.12.2
+Date: Tue, 31 Jan 2023 11:26:06 +0000
+Message-ID: <213489.c1410188547@nixpkgs.nixlore.dev>
+In-Reply-To: <213489@nixpkgs.nixlore.dev>
+References: <213489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397#pullrequestreview-1276952847
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213489#issuecomment-1410188547
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- [x] nixpkgs-review shows no errors
+- [x] `nix-build -A nixosTests.paperless` succeeds 
+- [x] running paperless within a Gnome VM works just fine. Adding and saving documents as well
