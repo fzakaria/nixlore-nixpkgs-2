@@ -1,15 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_build-support/cc-wrapper:_pass_in_non-existent_?= =?utf-8?q?--sysroot=3D_to_untangle=E2=80=A6?=
-Date: Tue, 31 Jan 2023 08:00:13 +0000
-Message-ID: <210004.c1409922463@nixpkgs.nixlore.dev>
-In-Reply-To: <210004@nixpkgs.nixlore.dev>
-References: <210004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
+Date: Tue, 31 Jan 2023 08:23:05 +0000
+Message-ID: <209870.c1409948712@nixpkgs.nixlore.dev>
+In-Reply-To: <209870@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210004#issuecomment-1409922463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1409948712
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/213738
+> `--sysroot` was reverted in #213185 ... The revert will probably broke your PR as well.
+
+Rebased, dealt with fallout from #213185.
