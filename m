@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alice-tools: init at 0.12.1
-Date: Tue, 31 Jan 2023 13:05:10 +0000
-Message-ID: <208433.rc1091897161@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 13:19:29 +0000
+Message-ID: <208433.rc1091915195@nixpkgs.nixlore.dev>
 In-Reply-To: <208433.rc1059556785@nixpkgs.nixlore.dev>
 References: <208433@nixpkgs.nixlore.dev> <208433.rc1059556785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433#discussion_r1091897161
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433#discussion_r1091915195
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Don't know if this is a bug in Qt6 or meson but moc, uic & rrc don't get found without this
 > +    export PATH=${qtbase.dev}/libexec:$PATH
 
-The fix for this just hit master. Can you see if it works against master without this hack now?
+Yep works fine now, will update.
