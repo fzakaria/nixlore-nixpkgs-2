@@ -1,23 +1,27 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: support cross-compile for armv7l and aarch64
-Date: Tue, 31 Jan 2023 13:54:12 +0000
-Message-ID: <213609.rc1091965495@nixpkgs.nixlore.dev>
-In-Reply-To: <213609.rc1091702970@nixpkgs.nixlore.dev>
-References: <213609@nixpkgs.nixlore.dev> <213609.rc1091702970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] binutils: symlink libraries and headers for "target" to lib/ and include/
+Date: Tue, 31 Jan 2023 14:06:26 +0000
+Message-ID: <213662.rc1091979885@nixpkgs.nixlore.dev>
+In-Reply-To: <213662.rc1091733444@nixpkgs.nixlore.dev>
+References: <213662@nixpkgs.nixlore.dev> <213662.rc1091733444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213609#discussion_r1091965495
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213662#discussion_r1091979885
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
-> @@ -1,6 +1,8 @@
->  { stdenv, lib, fetchFromGitHub, fetchpatch, protobuf, protobufc, asciidoc, iptables
->  , xmlto, docbook_xsl, libpaper, libnl, libcap, libnet, pkg-config, iproute2
-> -, which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd }:
-> +, which, python3, makeWrapper, docbook_xml_dtd_45, perl, nftables, libbsd
-> +, buildPackages, buildPlatform, targetPlatform
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -247,8 +247,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      hasGold = enableGold;
+>      isGNU = true;
+> -    # Having --enable-plugins is not enough, system has to support dlopen()
+> -    hasPluginAPI = enableGold && !stdenv.isDarwin && !stdenv.targetPlatform.isWasi;
+> +    # Having --enable-plugins is not enough, system has to support
+> +    # dlopen() or equivalent. See config/plugins.m4 and configure.ac
+> +    # (around PLUGINS) for cases that support or not support plugins.
+> +    hasPluginAPI = enableGold && !stdenv.isDarwin;
 
-Thanks!
+Aha, will give it a try on x86_64-darwin this evening and and will try to remove.
