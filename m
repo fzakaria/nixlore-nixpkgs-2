@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Tue, 31 Jan 2023 10:31:52 +0000
-Message-ID: <213256.rc1091736857@nixpkgs.nixlore.dev>
-In-Reply-To: <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev> <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: refactor
+Date: Tue, 31 Jan 2023 10:39:11 +0000
+Message-ID: <213533.c1410126397@nixpkgs.nixlore.dev>
+In-Reply-To: <213533@nixpkgs.nixlore.dev>
+References: <213533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1091736857
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213533#issuecomment-1410126397
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/manpages/nixos-enter.8 b/nixos/doc/manual/manpages/nixos-enter.8
-> @@ -0,0 +1,76 @@
-> [...]
-> +.Op Fl -help
-> +.Op Fl - Ar arguments ...
-> +.
-> +.
-> +.
-> +.Sh DESCRIPTION
-> +This command runs a command in a NixOS chroot environment, that is, in a filesystem hierarchy previously prepared using
-> +.Nm Ns .
-
-The self reference seems odd, shouldn't it be `.Xr nixos-install 8`?
+Result of `nixpkgs-review pr 213533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
