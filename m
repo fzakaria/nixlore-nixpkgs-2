@@ -1,34 +1,24 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "smarwei" <smarwei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update sunshine to 0.18.0
-Date: Tue, 31 Jan 2023 13:01:04 +0000
-Message-ID: <213769@nixpkgs.nixlore.dev>
+Subject: Package request: blink
+Date: Tue, 31 Jan 2023 13:15:54 +0000
+Message-ID: <213770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213769
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213770
+X-GitHub-Login: smarwei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+**Project description**
+Blink is a real-time communications client using the SIP protocol.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+**Metadata**
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: sunshine
-
-current version: 0.16.0
-desired version: 0.18.0
-
-###### Notify maintainers
-
-maintainers: @devusb
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+* homepage URL: https://icanblink.com/
+* source URL: http://devel.ag-projects.com/repositories/blink-qt
+* license: GPL-3+
+* platforms: linux, macOS, windows
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/213769
+GitHub: https://github.com/NixOS/nixpkgs/issues/213770
