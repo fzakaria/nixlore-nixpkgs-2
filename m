@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yesplaymusic: init at 0.4.5
-Date: Tue, 31 Jan 2023 11:17:18 +0000
-Message-ID: <211200.merged.1675163838@nixpkgs.nixlore.dev>
-In-Reply-To: <211200@nixpkgs.nixlore.dev>
-References: <211200@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 13.2 fails to start
+Date: Tue, 31 Jan 2023 11:17:42 +0000
+Message-ID: <211117.c1410178668@nixpkgs.nixlore.dev>
+In-Reply-To: <211117@nixpkgs.nixlore.dev>
+References: <211117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211200
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211117#issuecomment-1410178668
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81f4d73fcf891ad0f305d2c6d0f585cfa9236693.
+Update: I'm contacting a Wolfram employee for help. I'll post all updates later on.
