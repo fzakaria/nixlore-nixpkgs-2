@@ -1,42 +1,39 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] linuxPackages.rtl8189es: 2022-08-30 -> 2022-10-30
-Date: Tue, 31 Jan 2023 19:38:44 +0000
-Message-ID: <213836.patch.440c6fe5040f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] vscode-extensions.dbaeumer.vscode-eslint: add metadata
+Date: Tue, 31 Jan 2023 19:38:45 +0000
+Message-ID: <213836.patch.fb77364cc6e3@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/440c6fe5040f350d6d2399258b6263ec111cfd53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/fb77364cc6e3b283a2c7914ba564fe7195cc0cee
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build with Linux 6.1.
-
-(cherry picked from commit 211a27df4b85940be905d53d65c3983d907476d4)
+(cherry picked from commit d529678ff892c624610a504675940be6fe35b113)
 ---
- pkgs/os-specific/linux/rtl8189es/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rtl8189es/default.nix b/pkgs/os-specific/linux/rtl8189es/default.nix
-index f53ed777d08c..e50129f1e2b9 100644
---- a/pkgs/os-specific/linux/rtl8189es/default.nix
-+++ b/pkgs/os-specific/linux/rtl8189es/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 0c1bc89cf76d..f5e8602f35c9 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -708,8 +708,13 @@ let
+           version = "2.2.6";
+           sha256 = "sha256-1yZeyLrXuubhKzobWcd00F/CdU824uJDTkB6qlHkJlQ=";
+         };
+-        meta = {
+-          license = lib.licenses.mit;
++        meta = with lib; {
++          changelog = "https://marketplace.visualstudio.com/items/dbaeumer.vscode-eslint/changelog";
++          description = "Integrates ESLint JavaScript into VS Code.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint";
++          homepage = "https://github.com/Microsoft/vscode-eslint";
++          license = licenses.mit;
++          maintainers = with maintainers; [ datafoo ];
+         };
+       };
  
- stdenv.mkDerivation rec {
-   name = "rtl8189es-${kernel.version}-${version}";
--  version = "2022-08-30";
-+  version = "2022-10-30";
- 
-   src = fetchFromGitHub {
-     owner = "jwrdegoede";
-     repo = "rtl8189ES_linux";
--    rev = "c93cfd712a3acd2ecdeda19a66d269c20f8803f1";
--    sha256 = "sha256-bBUxo8lplFwXfsSNf5lz9XCpQ6M0vWelmFoCal95FpI=";
-+    rev = "e58bd86c9d9408c648b1246a0dd76b16856ec172";
-+    sha256 = "sha256-KKly72N6ACBTB4CSBM6Q/S1wGMTg5NZA3QYslYPNUr8=";
-   };
- 
-   nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
