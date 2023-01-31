@@ -1,84 +1,75 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] ocamlPackages.lem: init at 2022-12-10
-Date: Tue, 31 Jan 2023 19:16:56 +0000
-Message-ID: <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] ocamlPackages.linksem: init at 0.8
+Date: Tue, 31 Jan 2023 19:16:57 +0000
+Message-ID: <213832.patch.8205f9ac2f91@nixpkgs.nixlore.dev>
 In-Reply-To: <213832@nixpkgs.nixlore.dev>
 References: <213832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/7ff1dcdf744a3bb7c41780b3902b25ba15cb1416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/8205f9ac2f9153b1622c393628f8833d99637b1c
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/lem/default.nix | 45 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/lem/default.nix
+ .../ocaml-modules/linksem/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/linksem/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/lem/default.nix b/pkgs/development/ocaml-modules/lem/default.nix
+diff --git a/pkgs/development/ocaml-modules/linksem/default.nix b/pkgs/development/ocaml-modules/linksem/default.nix
 new file mode 100644
-index 000000000000..39952366dbac
+index 000000000000..751f4e14a2d3
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/lem/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv
++++ b/pkgs/development/ocaml-modules/linksem/default.nix
+@@ -0,0 +1,36 @@
++{ lib
 +, fetchFromGitHub
-+, lib
-+, ncurses
-+, makeWrapper
-+, ocamlbuild
++, stdenv
 +, findlib
 +, ocaml
-+, num
-+, zarith
++, lem
 +}:
 +
 +lib.throwIfNot (lib.versionAtLeast ocaml.version "4.07")
-+  "lem is not available for OCaml ${ocaml.version}"
++  "linksem is not available for OCaml ${ocaml.version}"
 +
 +stdenv.mkDerivation rec {
-+  pname = "ocaml${ocaml.version}-lem";
-+  version = "2022-12-10";
++  pname = "ocaml${ocaml.version}-linksem";
++  version = "0.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "rems-project";
-+    repo = "lem";
++    repo = "linksem";
 +    rev = version;
-+    hash = "sha256-ZQgcuIVRkJS0KtpzjbO4OPHGg6B0TadWA6XpRir30y8=";
++    hash = "sha256-7/YfDK3TruKCckMzAPLRrwBkHRJcX1S+AzXHWRxkZPA=";
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ocamlbuild findlib ocaml ];
-+  propagatedBuildInputs = [ zarith num ];
++  nativeBuildInputs = [ findlib ocaml ];
 +
-+  installFlags = [ "INSTALL_DIR=$(out)" ];
++  propagatedBuildInputs = [ lem ];
 +
 +  createFindlibDestdir = true;
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/lem --set LEMLIB $out/share/lem/library
-+  '';
-+
 +  meta = with lib; {
-+    homepage = "https://github.com/rems-project/lem";
-+    description = "A tool for lightweight executable mathematics";
++    homepage = "https://github.com/rems-project/linksem";
++    description = "A formalisation of substantial parts of ELF linking and DWARF debug information";
 +    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = with licenses; [ bsd3 gpl2 ];
++    license = licenses.bsd2;
 +    platforms = ocaml.meta.platforms;
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 77580b9a32f0..6c70185c0cbc 100644
+index 6c70185c0cbc..145203e837bd 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -743,6 +743,8 @@ let
+@@ -759,6 +759,8 @@ let
  
-     lastfm = callPackage ../development/ocaml-modules/lastfm { };
+     linenoise = callPackage ../development/ocaml-modules/linenoise { };
  
-+    lem = callPackage ../development/ocaml-modules/lem { };
++    linksem = callPackage ../development/ocaml-modules/linksem { };
 +
-     lens = callPackage ../development/ocaml-modules/lens { };
- 
-     letsencrypt = callPackage ../development/ocaml-modules/letsencrypt { };
+     llvm = callPackage ../development/ocaml-modules/llvm {
+       libllvm = pkgs.llvmPackages_10.libllvm;
+     };
