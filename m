@@ -1,51 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cleeyv" <cleeyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] ticker: add changelog to meta
-Date: Tue, 31 Jan 2023 19:37:50 +0000
-Message-ID: <213836.patch.ca7a2a237ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Merge pull request #211822 from NixOS/backport-211283-to-release-22.11
+Date: Tue, 31 Jan 2023 19:37:51 +0000
+Message-ID: <213836.patch.581f27ee1473@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/ca7a2a237ebf1870f68ed9f82b87a81723bd9b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/581f27ee1473fcb9ed5a33629269ce901b7d7359
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 087b38754583e3f1f661ccd14b9b1084d24c871c)
----
- pkgs/applications/misc/ticker/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/ticker/default.nix b/pkgs/applications/misc/ticker/default.nix
-index 310349a440ee..765462d78acf 100644
---- a/pkgs/applications/misc/ticker/default.nix
-+++ b/pkgs/applications/misc/ticker/default.nix
-@@ -10,14 +10,16 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "achannarasappa";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-7FSyW71NWmWmBNQ5QUqMJ4x9WLXpm0kvvjdjzx1yk/M=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-7FSyW71NWmWmBNQ5QUqMJ4x9WLXpm0kvvjdjzx1yk/M=";
-   };
- 
-   vendorHash = "sha256-6bosJ2AlbLZ551tCNPmvNyyReFJG+iS3SYUFti2/CAw=";
- 
-   ldflags = [
--    "-s" "-w" "-X github.com/achannarasappa/ticker/cmd.Version=v${version}"
-+    "-s"
-+    "-w"
-+    "-X github.com/achannarasappa/ticker/cmd.Version=v${version}"
-   ];
- 
-   # Tests require internet
-@@ -26,6 +28,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Terminal stock ticker with live updates and position tracking";
-     homepage = "https://github.com/achannarasappa/ticker";
-+    changelog = "https://github.com/achannarasappa/ticker/releases/tag/v${version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ siraben ];
-   };
+[nixlore: commit 581f27ee1473fcb9ed5a33629269ce901b7d7359 is a merge and has no patch of its own.]
