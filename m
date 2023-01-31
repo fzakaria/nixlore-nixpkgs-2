@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] busybox: 1.35.0 -> 1.36.0
-Date: Tue, 31 Jan 2023 12:57:58 +0000
-Message-ID: <209106.rc1091888301@nixpkgs.nixlore.dev>
-In-Reply-To: <209106.patch.976970b2bb5c@nixpkgs.nixlore.dev>
-References: <209106@nixpkgs.nixlore.dev> <209106.patch.976970b2bb5c@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 15:41:11 +0000
+Message-ID: <209106.rc1092115448@nixpkgs.nixlore.dev>
+In-Reply-To: <209106.rc1091888301@nixpkgs.nixlore.dev>
+References: <209106@nixpkgs.nixlore.dev> <209106.rc1091888301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209106#discussion_r1091888301
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209106#discussion_r1092115448
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "sha256-vl1wPbsHtXY9naajjnTicQ7Uj3N+EQ8pRNnrdsiow+w=";
 > -    })
 
-Why were the CVE-2022-28391 patches dropped?  I don't see any fixes for them in the release.
+Good catch 😨
+
+I have added them back and I will request an update of the CVE information.
