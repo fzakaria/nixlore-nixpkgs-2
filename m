@@ -1,30 +1,43 @@
-From: "NoelGisler" <NoelGisler@users.noreply.github.com>
+From: "DrTobe" <DrTobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] packaged Udev Rules for Steam-Devices Gaming Controllers in a NixPkg
-Date: Tue, 31 Jan 2023 19:19:07 +0000
-Message-ID: <213801.c1410934349@nixpkgs.nixlore.dev>
-In-Reply-To: <213801@nixpkgs.nixlore.dev>
-References: <213801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stm32cubemx: 6.6.1 -> 6.7.0
+Date: Tue, 31 Jan 2023 19:20:05 +0000
+Message-ID: <213834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213801#issuecomment-1410934349
-X-GitHub-Login: NoelGisler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213834
+X-GitHub-Login: DrTobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, I'm sorry, i'm not used to GitHub and i expected a pop-up. After i converted it away from a draft, i didn't find the button to re-draft it, so i assumed that only repo-owners can mark something as a draft. found it now and fixed it ✌🏼 
-Githubs Docs are actually really decent! (i still like the console and gitea more though)
+###### Description of changes / Commit message
 
-----------------------------------------------------------
+Release notes available at https://community.st.com/s/feed/0D53W00001yFCKTSA4
 
-you mean hardware.steam-hardware.enable?
-yeah, i realized by now that that was and is what i was trying to do from the beginning.
-but in my opinion it has 2 flaws:
-1. like you said, it seems to be a larger package than mine
-2. it's labelled incorrectly:
-the name is steam-hardware instead of the correct and widely used steam-devices and, more importantly:
-the description suggests it only works for first-party hardware such as the HTC Vive and the Steam Controller, when the Steam-Devices Repo actually also contains multiple other devices such as the Nintendo switch pro Controller
+The jdk11 note has been updated to inform that the initial issue seems to be resolved but at least one other issue has been found with JDK19.
 
-wouldn't it be smarter to make a new, correctly labeled module and depreciate the old one?
-or should i just change the description of it for the sake of legacy compatibility?
-i would suggest to make a new one, as the same package in other distros / repos is also called steam-devices (i.e. Fedora Linux) and that's how it gets recommended and referred to in the Linux Gaming community
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213834
+base-commit: ba0f7ba3c1ad28ed6d0f75d485e874de8974c4ce
