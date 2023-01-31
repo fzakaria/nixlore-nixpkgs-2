@@ -1,17 +1,27 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bitwarden: build from source
-Date: Tue, 31 Jan 2023 14:06:56 +0000
-Message-ID: <212712.c1410416569@nixpkgs.nixlore.dev>
-In-Reply-To: <212712@nixpkgs.nixlore.dev>
-References: <212712@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 15:05:54 +0000
+Message-ID: <212712.rc1092065876@nixpkgs.nixlore.dev>
+In-Reply-To: <212712.patch.c7e43a6aabf6@nixpkgs.nixlore.dev>
+References: <212712@nixpkgs.nixlore.dev> <212712.patch.c7e43a6aabf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#issuecomment-1410416569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#discussion_r1092065876
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linyinfeng Hi! Thank you for the review. The error was a result of the NPM deps derivation being fixed-output, and my having it built and cached. I added a `postPatch` later, that being inherited into the NPM deps drv from the parent drv, causing the failure that was masked by the fixed-output.
+> diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
+> @@ -1,73 +1,126 @@
+> [...]
+> +
+> +    checkPhase = ''
+> +      runHook preCheck
+> +      export -f cargoCheckHook runHook
+> +      dbus-run-session \
+> +        --config-file=${dbus}/share/dbus-1/session.conf \
+> +        -- bash -c cargoCheckHook
+> +      runHook postCheck
 
-To simplify, I’ve moved the `postPatch` commands into `buildPhase` to avoid them being added to the NPM deps drv as well. I’ve verified by nil-ing the `npmDepsHash` as well as explicit `--rebuild` for the NPM deps drv. See updates.
+Not sure if there’s a better way to do this. I didn’t find many uses of `export -f` in nixpkgs. I wanted to avoid just doing `cargo test` instead of using the existing `cargoCheckHook` that has a lot of useful functionality (and for consistency with other `buildRustPackage` drvs. Afaik there’s not a straightforward way to `dbus-run-session` without letting it exec.
