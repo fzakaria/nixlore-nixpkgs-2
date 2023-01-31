@@ -1,17 +1,15 @@
-From: "spwhitt" <spwhitt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-zsh-completions: 0.4.4 -> unstable-2023-01-30
-Date: Tue, 31 Jan 2023 17:59:15 +0000
-Message-ID: <213660.r1277755060@nixpkgs.nixlore.dev>
-In-Reply-To: <213660@nixpkgs.nixlore.dev>
-References: <213660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: apply patch for CVE-2022-48281
+Date: Tue, 31 Jan 2023 18:54:55 +0000
+Message-ID: <213647.c1410903191@nixpkgs.nixlore.dev>
+In-Reply-To: <213647@nixpkgs.nixlore.dev>
+References: <213647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213660#pullrequestreview-1277755060
-X-GitHub-Login: spwhitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213647#issuecomment-1410903191
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: spwhitt <spwhitt@users.noreply.github.com>
+Anyone want to guess why this extremely simple patch won't apply to 4.4.0? https://gitlab.com/libtiff/libtiff/-/commit/b0ae5d7071890160da67d2e833d84a400e0406d0
