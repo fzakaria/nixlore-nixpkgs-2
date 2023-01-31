@@ -1,16 +1,15 @@
-From: "ValdikSS" <ValdikSS@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eventual near-hangs with transparent hugepages
-Date: Mon, 30 Jan 2023 23:51:18 +0000
-Message-ID: <211548.c1409534448@nixpkgs.nixlore.dev>
-In-Reply-To: <211548@nixpkgs.nixlore.dev>
-References: <211548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytz: 2022.7 -> 2022.7.1
+Date: Tue, 31 Jan 2023 11:08:24 +0000
+Message-ID: <211472.merged.1675163304@nixpkgs.nixlore.dev>
+In-Reply-To: <211472@nixpkgs.nixlore.dev>
+References: <211472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211548#issuecomment-1409534448
-X-GitHub-Login: ValdikSS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211472
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applying this patch (revering the original patch) did not help.
-https://github.com/torvalds/linux/commit/95e7a450b8190673675836bfef236262ceff084a
+Merged into staging as 5113767cea06466458c9df92a29d2960c824ec85.
