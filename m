@@ -1,15 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_build-support/cc-wrapper:_revert_"pass_in_non-e?= =?utf-8?q?xistent_--sysroot=3D_to_=E2=80=A6?=
-Date: Tue, 31 Jan 2023 08:00:52 +0000
-Message-ID: <213185.c1409923159@nixpkgs.nixlore.dev>
-In-Reply-To: <213185@nixpkgs.nixlore.dev>
-References: <213185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `mpy-utils`: Init at 0.1.13
+Date: Tue, 31 Jan 2023 08:26:19 +0000
+Message-ID: <213165.rc1091590215@nixpkgs.nixlore.dev>
+In-Reply-To: <213165.patch.7cf9c5dde583@nixpkgs.nixlore.dev>
+References: <213165@nixpkgs.nixlore.dev> <213165.patch.7cf9c5dde583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213185#issuecomment-1409923159
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213165#discussion_r1091590215
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`staging-next` started accumulating a bunch of failures caused by the blanket `--sysroot=` as you might have noticed in series of the reverts. To prevent further data I merged it faster into `staging`. Original change certainly did more than originally intended.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1469,6 +1469,10 @@ with pkgs;
+>  
+>    mprocs = callPackage ../tools/misc/mprocs { };
+>  
+> +  mpy-utils = callPackage ../tools/misc/mpy-utils {
+> +    inherit (python3Packages) buildPythonApplication;
+> +  };
+
+Remove the inherit and either use `python3Packages.callPackage` or get `buildPythonApplication` from `python3.pkgs`
