@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itchiodl: init at 2.1.2
-Date: Tue, 31 Jan 2023 01:15:36 +0000
-Message-ID: <212632.merged.1675127736@nixpkgs.nixlore.dev>
-In-Reply-To: <212632@nixpkgs.nixlore.dev>
-References: <212632@nixpkgs.nixlore.dev>
+Subject: Re: Puddletag fails to run
+Date: Tue, 31 Jan 2023 02:52:44 +0000
+Message-ID: <212738.c1409666148@nixpkgs.nixlore.dev>
+In-Reply-To: <212738@nixpkgs.nixlore.dev>
+References: <212738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212632
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212738#issuecomment-1409666148
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdd68cdadc89a8774d6fbee15b4b21a6fb45b53f.
+So definitely a purity thing then.
+
+Care to do a PR?
