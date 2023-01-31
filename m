@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Tue, 31 Jan 2023 11:33:46 +0000
-Message-ID: <213256.rc1091802618@nixpkgs.nixlore.dev>
-In-Reply-To: <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev> <213256.patch.0b5bde379b69@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 11:34:19 +0000
+Message-ID: <213256.rc1091803126@nixpkgs.nixlore.dev>
+In-Reply-To: <213256.rc1091802618@nixpkgs.nixlore.dev>
+References: <213256@nixpkgs.nixlore.dev> <213256.rc1091802618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1091802618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1091803126
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +.Bd -literal -offset indent
 > +$ </prompt>nixos-generate-config --root /mnt
 
-```suggestion
-$ nixos-generate-config --root /mnt
-```
+Could use `Dl` here (one line literal indented display).
