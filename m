@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: add musl patch
-Date: Tue, 31 Jan 2023 14:36:54 +0000
-Message-ID: <213755.r1277334878@nixpkgs.nixlore.dev>
-In-Reply-To: <213755@nixpkgs.nixlore.dev>
-References: <213755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emblem: init at 1.1.0
+Date: Tue, 31 Jan 2023 14:41:52 +0000
+Message-ID: <213740.rc1092030973@nixpkgs.nixlore.dev>
+In-Reply-To: <213740.rc1091690759@nixpkgs.nixlore.dev>
+References: <213740@nixpkgs.nixlore.dev> <213740.rc1091690759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213755#pullrequestreview-1277334878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213740#discussion_r1092030973
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/emblem/default.nix b/pkgs/applications/graphics/emblem/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Generate project icons and avatars from a symbolic icon.";
+> +    homepage = "https://gitlab.gnome.org/World/design/emblem";
+> +    license = licenses.gpl3Plus;
+> +    platforms = platforms.linux;
+> +    maintainer = with maintainers; [ foo-dogsquared ];
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done.
