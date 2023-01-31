@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: support cross-compile for armv7l and aarch64
-Date: Tue, 31 Jan 2023 12:12:40 +0000
-Message-ID: <213609.merged.1675167160@nixpkgs.nixlore.dev>
-In-Reply-To: <213609@nixpkgs.nixlore.dev>
-References: <213609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.plpgsql_check: 2.2.6 -> 2.3.0
+Date: Tue, 31 Jan 2023 12:34:34 +0000
+Message-ID: <213701.merged.1675168474@nixpkgs.nixlore.dev>
+In-Reply-To: <213701@nixpkgs.nixlore.dev>
+References: <213701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213609
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213701
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d289affac300cee2ff1567eec8b763e4f3944a0e.
+Merged into master as aefde6e88a243f7f28f073f038303f7ad3488a17.
