@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "msm-code" <msm-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.66.1 -> 1.67.0
-Date: Tue, 31 Jan 2023 01:04:25 +0000
-Message-ID: <212811.merged.1675127065@nixpkgs.nixlore.dev>
-In-Reply-To: <212811@nixpkgs.nixlore.dev>
-References: <212811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.opensearch-py: init at 2.1.1
+Date: Tue, 31 Jan 2023 01:12:13 +0000
+Message-ID: <213054.c1409601120@nixpkgs.nixlore.dev>
+In-Reply-To: <213054@nixpkgs.nixlore.dev>
+References: <213054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212811
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213054#issuecomment-1409601120
+X-GitHub-Login: msm-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 63f869f5ff10b570fcf3a0d002a7aa25938f6f9f.
+Result of `nixpkgs-review pr 213054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.opensearch-py
+- python311Packages.opensearch-py
