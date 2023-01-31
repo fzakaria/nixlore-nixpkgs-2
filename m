@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "msm-code" <msm-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-shelly-exporter: init at 1.0.0
-Date: Tue, 31 Jan 2023 19:50:40 +0000
-Message-ID: <213534.rc1092406372@nixpkgs.nixlore.dev>
-In-Reply-To: <213534.rc1090946987@nixpkgs.nixlore.dev>
-References: <213534@nixpkgs.nixlore.dev> <213534.rc1090946987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reggie: init at 1.0.1
+Date: Tue, 31 Jan 2023 20:33:48 +0000
+Message-ID: <213451.c1411029347@nixpkgs.nixlore.dev>
+In-Reply-To: <213451@nixpkgs.nixlore.dev>
+References: <213451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213534#discussion_r1092406372
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213451#issuecomment-1411029347
+X-GitHub-Login: msm-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/shelly-exporter.nix b/pkgs/servers/monitoring/prometheus/shelly-exporter.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v" + version;
-> +    sha256 = "sha256-L0TuBDq5eEahQvzqd1WuvmXuQbbblCM+Nvj15IybnVo=";
-> +  };
-> +
-> +  vendorSha256 = "sha256-BCrge2xLT4b4wpYA+zcsH64a/nfV8+HeZF7L49p2gEw=";
-> +
-> +  passthru.tests = { inherit (nixosTests.prometheus-exporters) shelly_exporter; };
+Result of `nixpkgs-review pr 213451` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed now.
+  1 package built:
+
+- reggie
