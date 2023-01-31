@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-musicfox: init at 3.6.1
-Date: Tue, 31 Jan 2023 01:53:04 +0000
-Message-ID: <213399.rc1091344361@nixpkgs.nixlore.dev>
-In-Reply-To: <213399.patch.b5158decda21@nixpkgs.nixlore.dev>
-References: <213399@nixpkgs.nixlore.dev> <213399.patch.b5158decda21@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 02:15:23 +0000
+Message-ID: <213399.rc1091354876@nixpkgs.nixlore.dev>
+In-Reply-To: <213399.rc1091344361@nixpkgs.nixlore.dev>
+References: <213399@nixpkgs.nixlore.dev> <213399.rc1091344361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213399#discussion_r1091344361
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213399#discussion_r1091354876
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoModule.override { stdenv = clangStdenv; } rec {
 
-Any reason to use clangStdenv here?
+I don't know why, but it can not build in `stdenv`.
+
+https://github.com/anhoder/go-musicfox/blob/master/.goreleaser.yaml#L12
