@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TLP defaults to `powersave` scheduler, which results in terrible performance on recent kernels
-Date: Mon, 09 Jan 2023 21:29:16 +0000
-Message-ID: <119746.c1376345713@nixpkgs.nixlore.dev>
-In-Reply-To: <119746@nixpkgs.nixlore.dev>
-References: <119746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
+Date: Tue, 31 Jan 2023 12:07:58 +0000
+Message-ID: <120015.rc1091835472@nixpkgs.nixlore.dev>
+In-Reply-To: <120015.patch.5c50976ec485@nixpkgs.nixlore.dev>
+References: <120015@nixpkgs.nixlore.dev> <120015.patch.5c50976ec485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119746#issuecomment-1376345713
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#discussion_r1091835472
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything actionable here?
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -327,6 +297,29 @@ in
+> [...]
+> +    # IgnoreOnIsolate, the Requires dependency between sysroot.mount
+> +    # and systemd-makefs@dev-vda.service causes the file system to be
+> +    # unmounted when the service is stopped by the isolate command.
+> +    boot.initrd.unitOverrides."systemd-makefs@.service".mke2fs = pkgs.writeText "mke2fs.conf" ''
+> +      [Unit]
+> +      IgnoreOnIsolate=yes
+> +      [Service]
+> +      Environment=PATH=${lib.concatMapStringsSep ":" (p: "${lib.getBin p}/bin") config.system.fsPackages}
+
+Did this adding to `$PATH` end up somewhere?
