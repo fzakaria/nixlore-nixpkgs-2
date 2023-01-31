@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elfutils-0.188: fails to compile against latest curl (7.87.0)
-Date: Tue, 31 Jan 2023 08:43:33 +0000
-Message-ID: <210911.closed.1675154613@nixpkgs.nixlore.dev>
-In-Reply-To: <210911@nixpkgs.nixlore.dev>
-References: <210911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse.plugins.discourse-reactions: Init
+Date: Tue, 31 Jan 2023 09:16:22 +0000
+Message-ID: <210837.merged.1675156582@nixpkgs.nixlore.dev>
+In-Reply-To: <210837@nixpkgs.nixlore.dev>
+References: <210837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/210911
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210837
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8cf1718a0257cfc8ac830ff873c2feb40b1c8d80.
