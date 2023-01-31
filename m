@@ -1,27 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] binutils: symlink libraries and headers for "target" to lib/ and include/
-Date: Tue, 31 Jan 2023 14:12:58 +0000
-Message-ID: <213662.rc1091987650@nixpkgs.nixlore.dev>
-In-Reply-To: <213662.rc1091718412@nixpkgs.nixlore.dev>
-References: <213662@nixpkgs.nixlore.dev> <213662.rc1091718412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cinnamon.cinnamon-common: various changes
+Date: Tue, 31 Jan 2023 14:25:16 +0000
+Message-ID: <213561.rc1092007784@nixpkgs.nixlore.dev>
+In-Reply-To: <213561.patch.6997aefc84d0@nixpkgs.nixlore.dev>
+References: <213561@nixpkgs.nixlore.dev> <213561.patch.6997aefc84d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213662#discussion_r1091987650
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213561#discussion_r1092007784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-> @@ -228,6 +228,21 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+> @@ -52,6 +53,23 @@
 > [...]
-> +  # TODO(trofi): fix installation paths upstream so we could remove this
-> +  # code and have "lib" output unconditionally.
-> +  postInstall = lib.optionalString (hostPlatform != targetPlatform) ''
-> +    for e in $out/${hostPlatform.config}/${targetPlatform.config}/lib/*; do
-> +      ln -vs $e $out/lib/
-> +    done
-> +    for e in $out/${hostPlatform.config}/${targetPlatform.config}/include/*; do
-> +      ln -vs $e $dev/include/
+>  
+> +let
+> +  pythonEnv = python3.withPackages (pp: with pp; [
+> +    dbus-python
+> +    setproctitle
+> +    pygobject3
+> +    pycairo
+> +    python3.pkgs.xapp # The scope prefix is required
 
-Ah, good point! Yeah, it's just 7 files. Will do in a few hours.
+You are really sure on this? Not just xapp?
