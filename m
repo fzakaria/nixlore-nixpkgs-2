@@ -1,12 +1,12 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
-Date: Tue, 31 Jan 2023 18:29:11 +0000
-Message-ID: <213256.rc1092328319@nixpkgs.nixlore.dev>
-In-Reply-To: <213256.rc1091819402@nixpkgs.nixlore.dev>
-References: <213256@nixpkgs.nixlore.dev> <213256.rc1091819402@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 18:34:08 +0000
+Message-ID: <213256.rc1092333259@nixpkgs.nixlore.dev>
+In-Reply-To: <213256.rc1091822686@nixpkgs.nixlore.dev>
+References: <213256@nixpkgs.nixlore.dev> <213256.rc1091822686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1092328319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1092333259
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/doc/manual/manpages/nixos-rebuild.8 b/nixos/doc/manual/manpages/nixos-rebuild.8
 > @@ -0,0 +1,454 @@
-> +.Dd January 1, 1980
-> +.\" nixpkgs groff will use Nixpkgs the OS in the title by default, taking it from
-> +.\" doc-default-operating-system. mandoc doesn't have this register set by default,
-> +.\" so we can use it as a groff/mandoc switch.
-> +.ie ddoc-default-operating-system .Dt nixos-rebuild \&8 "NixOS System Manager's Manual"
-> +.el .Dt nixos-rebuild 8
-> +.Os NixOS
+> [...]
+> +.Nd reconfigure a NixOS machine
+> +.
+> +.
+> +.
+> +.Sh SYNOPSIS
+> +.Nm
+> +.Bro
+> +.Cm switch | boot | test | build | dry-build | dry-activate | edit | build-vm | build-vm-with-bootloader
 
-because it picks up the os as `Nixpkgs` since that's what's in our groff site.tmac. that's technically wrong and confusing, thus this entire dance :confused:
+haven't found a good way to do that. Bro seems to entirely inhibit newlines, and putting down literal `{}`, while possible, doesn't seem that great :(
