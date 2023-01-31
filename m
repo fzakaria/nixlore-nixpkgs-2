@@ -1,27 +1,27 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsane: fix src location
-Date: Tue, 31 Jan 2023 21:03:01 +0000
-Message-ID: <213830.rc1092478703@nixpkgs.nixlore.dev>
-In-Reply-To: <213830.rc1092412251@nixpkgs.nixlore.dev>
-References: <213830@nixpkgs.nixlore.dev> <213830.rc1092412251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
+Date: Tue, 31 Jan 2023 21:03:25 +0000
+Message-ID: <213845.rc1092479035@nixpkgs.nixlore.dev>
+In-Reply-To: <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
+References: <213845@nixpkgs.nixlore.dev> <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213830#discussion_r1092478703
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1092479035
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/xsane.nix b/pkgs/applications/graphics/sane/xsane.nix
-> @@ -10,15 +10,19 @@
+> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+> @@ -31,7 +31,69 @@ mesonConfigurePhase() {
 > [...]
-> -  src = fetchurl {
-> -    url = "http://www.xsane.org/download/xsane-${version}.tar.gz";
-> -    sha256 = "0jrb918sfb9jw3vmrz0z7np4q55hgsqqffpixs0ir5nwcwzd50jp";
-> +  src = fetchFromGitLab {
-> +    owner = "frontend";
-> +    group = "sane-project";
-> +    repo = "xsane";
-> +    rev = "0.999";
+> +}
+> +
+>  if [ -z "${dontUseMesonConfigure-}" -a -z "${configurePhase-}" ]; then
+>      setOutputFlags=
+>      configurePhase=mesonConfigurePhase
+>  fi
+> +
+> +if [ -z "${dontUseMesonBuild-${dontUseMesonConfigure-}}" -a -z "${buildPhase-}" ]; then
 
-Thanks :+1:
+What if ninja setup hook runs first?
