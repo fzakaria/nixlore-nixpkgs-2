@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qimage2ndarray: 1.9.0 -> 1.10.0
-Date: Tue, 31 Jan 2023 09:28:02 +0000
-Message-ID: <213652.merged.1675157282@nixpkgs.nixlore.dev>
-In-Reply-To: <213652@nixpkgs.nixlore.dev>
-References: <213652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyedropper: 0.5.0 -> 0.5.1
+Date: Tue, 31 Jan 2023 09:34:09 +0000
+Message-ID: <213729.merged.1675157649@nixpkgs.nixlore.dev>
+In-Reply-To: <213729@nixpkgs.nixlore.dev>
+References: <213729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213729
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 363f5a8d49b742bcc76887431bf8aebbaa643b3f.
+Merged into master as 5c4da4dbba967c43b846bca65b6e879fbf9fde83.
