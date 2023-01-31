@@ -1,13 +1,13 @@
-From: "eli-schwartz" <eli-schwartz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
-Date: Tue, 31 Jan 2023 22:18:01 +0000
-Message-ID: <213845.rc1092540719@nixpkgs.nixlore.dev>
-In-Reply-To: <213845.rc1092476649@nixpkgs.nixlore.dev>
-References: <213845@nixpkgs.nixlore.dev> <213845.rc1092476649@nixpkgs.nixlore.dev>
+Date: Tue, 31 Jan 2023 22:19:55 +0000
+Message-ID: <213845.rc1092542339@nixpkgs.nixlore.dev>
+In-Reply-To: <213845.rc1092479035@nixpkgs.nixlore.dev>
+References: <213845@nixpkgs.nixlore.dev> <213845.rc1092479035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1092540719
-X-GitHub-Login: eli-schwartz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1092542339
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
 > @@ -31,7 +31,69 @@ mesonConfigurePhase() {
 > [...]
+> +}
 > +
-> +    localFlagsArray=(
-> +        -j$NIX_BUILD_CORES
-> +        $mesonBuildFlags "${mesonBuildFlags[@]}"
-> +    )
+>  if [ -z "${dontUseMesonConfigure-}" -a -z "${configurePhase-}" ]; then
+>      setOutputFlags=
+>      configurePhase=mesonConfigurePhase
+>  fi
 > +
-> +    echoCmd 'build flags' "${flagsArray[@]}"
-> +    TERM=dumb meson compile "${flagsArray[@]}"
+> +if [ -z "${dontUseMesonBuild-${dontUseMesonConfigure-}}" -a -z "${buildPhase-}" ]; then
 
-They do, because Meson doesn't know whether you called `ninja` immediately beforehand. But since you *did*, it should just print out:
-```
-ninja: no work to do.
-```
+Yeah, I do not see many other options. It is still better than [what we do in g-i setup hook](https://github.com/NixOS/nixpkgs/blob/d19f38fda982d507684b65efcb00e4b143597843/pkgs/development/libraries/gobject-introspection/setup-hook.sh#L21-L28).
