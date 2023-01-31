@@ -1,27 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Stash-bin: Init at 0.18.0
-Date: Tue, 31 Jan 2023 00:50:14 +0000
-Message-ID: <210307.rc1091313790@nixpkgs.nixlore.dev>
-In-Reply-To: <210307.rc1091305178@nixpkgs.nixlore.dev>
-References: <210307@nixpkgs.nixlore.dev> <210307.rc1091305178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zram-generator: init at 1.1.2
+Date: Tue, 31 Jan 2023 01:10:45 +0000
+Message-ID: <210190.rc1091323758@nixpkgs.nixlore.dev>
+In-Reply-To: <210190.rc1091099876@nixpkgs.nixlore.dev>
+References: <210190@nixpkgs.nixlore.dev> <210190.rc1091099876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307#discussion_r1091313790
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210190#discussion_r1091323758
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/stash-bin.nix b/nixos/modules/services/misc/stash-bin.nix
-> @@ -0,0 +1,117 @@
+> diff --git a/nixos/tests/zram-generator.nix b/nixos/tests/zram-generator.nix
+> @@ -0,0 +1,17 @@
 > [...]
-> +          rm -f ~/.stash/ffmpeg && ln -s ${cfg.ffmpegPkg}/bin/ffmpeg ~/.stash/ffmpeg;
-> +          rm -f ~/.stash/ffprobe && ln -s ${cfg.ffmpegPkg}/bin/ffprobe ~/.stash/ffprobe;
-> +        '';
+> +    environment.etc."systemd/zram-generator.conf".text = ''
+> +      [zram0]
+> +      zram-size = ram / 2
+> +    '';
+> +    systemd.packages = [ pkgs.zram-generator ];
+> +  };
 > +
-> +        serviceConfig = {
-> +          Type = "simple";
-> +          Restart = "on-failure";
-> +          DynamicUser = true;
+> +  testScript = ''
 
-Getting rid of `user` seems okay, but a way to at least set `SupplementaryGroups` would be good, since this will be accessing files on disk and the perms will matter.
+The test is failing as expected, and that's the reason why this hasn't been merged: https://github.com/NixOS/nixpkgs/pull/210190#issuecomment-1378663461. We can incorporate the workaround then call it a day, or we can really fix this on systemd side.
