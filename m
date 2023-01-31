@@ -1,41 +1,117 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.mautrix: 0.18.9 -> 0.19.3
-Date: Tue, 31 Jan 2023 05:00:30 +0000
-Message-ID: <213717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.mautrix: 0.18.9 -> 0.19.3
+Date: Tue, 31 Jan 2023 05:00:31 +0000
+Message-ID: <213717.patch.e33dc05e71fa@nixpkgs.nixlore.dev>
+In-Reply-To: <213717@nixpkgs.nixlore.dev>
+References: <213717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213717/commits/e33dc05e71fa547aff374296049618514b7cf82b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/mautrix/python/releases/tag/v0.19.3
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213717
-base-commit: 70d8e51d872b179865cd50359d970af33ce37ddf
+ .../python-modules/mautrix/default.nix        | 65 +++++++++++++------
+ 1 file changed, 46 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index ff92d814a099..dd3553419792 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -1,40 +1,67 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, aiohttp
++, fetchFromGitHub
+ , pythonOlder
+-, sqlalchemy
+-, ruamel-yaml
+-, CommonMark
+-, lxml
++  # deps
++, aiohttp
++, attrs
++, yarl
++  # optional deps
++, python-magic
++, python-olm
++, unpaddedbase64
++, pycryptodome
++  # check deps
++, pytestCheckHook
++, pytest-asyncio
+ , aiosqlite
++, sqlalchemy
++, asyncpg
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mautrix";
+-  version = "0.18.9";
++  version = "0.19.3";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-Ihaz/izB9L6osu3CPwBWOwLZ2JOLKhsDuqOUf/B02qI=";
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "python";
++    rev = "v${version}";
++    hash = "sha256-7nvy2/DUS2BkcyQUUG8+aT/JHcPu141e5YWOiccS6cU=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiohttp
++    attrs
++    yarl
++  ];
+ 
+-    # defined in optional-requirements.txt
+-    sqlalchemy
+-    aiosqlite
+-    ruamel-yaml
+-    CommonMark
+-    lxml
++  passthru.optional-dependencies = {
++    detect_mimetype = [
++      python-magic
++    ];
++    encryption = [
++      python-olm
++      unpaddedbase64
++      pycryptodome
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
+   ];
+ 
+-  # no tests available
+-  doCheck = false;
++  checkInputs = [
++    pytest-asyncio
++    aiosqlite
++    sqlalchemy
++    asyncpg
++  ] ++ passthru.optional-dependencies.encryption;
++
++  SQLALCHEMY_SILENCE_UBER_WARNING = 1;
+ 
+   pythonImportsCheck = [
+     "mautrix"
+@@ -45,6 +72,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/tulir/mautrix-python";
+     changelog = "https://github.com/mautrix/python/releases/tag/v${version}";
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ nyanloutre ma27 sumnerevans ];
++    maintainers = with maintainers; [ nyanloutre ma27 sumnerevans nickcao ];
+   };
+ }
