@@ -1,21 +1,25 @@
-From: "roman" <roman@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] locate-dominating-file: init 0.0.1
-Date: Tue, 31 Jan 2023 17:36:31 +0000
-Message-ID: <210256.c1410797227@nixpkgs.nixlore.dev>
-In-Reply-To: <210256@nixpkgs.nixlore.dev>
-References: <210256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.8.15 -> 0.8.16
+Date: Tue, 31 Jan 2023 19:01:06 +0000
+Message-ID: <210367.c1410911015@nixpkgs.nixlore.dev>
+In-Reply-To: <210367@nixpkgs.nixlore.dev>
+References: <210367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210256#issuecomment-1410797227
-X-GitHub-Login: roman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210367#issuecomment-1410911015
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @abathur,
+Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
 
-Thanks for reaching out. 
-
-Coming from a curiosity standpoint, I'm confused about the differences between having `getopt` explicitly as a dependency in the derivation vs using `resholve.mkDerivation`. I noticed on your diff that I still need to list `getopt` in the `solutions` section of the derivation, so why not just include the `getopt` package?
-
-I'll be updating this derivation soon to accommodate the tests in macOS, I'll also try to update the CI in the project to asses if I can have a darwin backend in GHA.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.11
+git worktree add -d .worktree/backport-210367-to-release-22.11 origin/release-22.11
+cd .worktree/backport-210367-to-release-22.11
+git checkout -b backport-210367-to-release-22.11
+ancref=$(git merge-base 832bdf74072489b8da042f9769a0a2fac9b579c7 63f96b8e028fa93e63722a41e13d8d35b059a388)
+git cherry-pick -x $ancref..63f96b8e028fa93e63722a41e13d8d35b059a388
+```
