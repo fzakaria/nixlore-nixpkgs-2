@@ -1,34 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python310Packages.dateparser: patch ReDoS
-Date: Tue, 31 Jan 2023 19:38:42 +0000
-Message-ID: <213836.patch.7ad3c78cf0b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] netbird: 0.11.6 -> 0.12.0
+Date: Tue, 31 Jan 2023 19:38:43 +0000
+Message-ID: <213836.patch.1251d2754c6e@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/7ad3c78cf0b6472c2acc39741d4024f51c802f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/1251d2754c6e2431f3824b2bd33c665735fcb081
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4073bd40f7b9936ea43f3b3a7b4f854c752836a4)
 ---
- pkgs/development/python-modules/dateparser/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/networking/netbird/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index ca9e2f823748..b6b8d6dede98 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -34,6 +34,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index cc05f5381706..c1becc886a59 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -14,16 +14,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.11.6";
++  version = "0.12.0";
  
-   patches = [
-     ./regex-compat.patch
-+    (fetchpatch {
-+      name = "prevent-redos-in-spanish-sentence-splitting-regex.patch";
-+      url = "https://github.com/scrapinghub/dateparser/pull/1084.patch";
-+      hash = "sha256-5dJ4TnrM0Eq9W02GWOTEpRnZzk1QzNQEc7JbEPfDVgY=";
-+    })
-   ];
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-q86GVCRppBU9qiCch0sjTnSsjl17xU5l3o72cBF3zZo=";
++    sha256 = "sha256-ajfNHkdYNJCuDhFmww1X0d9F0dmo2/h0GlfLYWvTHKc=";
+   };
  
-   postPatch = ''
+-  vendorSha256 = "sha256-TfHBvcG3e+yjifPVo0ZgcvLvD16fni4m71nCr4cCBD4=";
++  vendorHash = "sha256-3uEcb0nVHrfHZTZ/j/9l6zR1zMfLR0mVaN/Hydyam4Q=";
+ 
+   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
+ 
