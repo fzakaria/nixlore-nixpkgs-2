@@ -1,15 +1,15 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "isobit" <isobit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GameConqueror
-Date: Tue, 17 Jan 2023 04:00:56 +0000
-Message-ID: <107650.c1384802949@nixpkgs.nixlore.dev>
-In-Reply-To: <107650@nixpkgs.nixlore.dev>
-References: <107650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: add option to configure monitors.xml
+Date: Tue, 31 Jan 2023 02:26:15 +0000
+Message-ID: <107850.closed.1675131975@nixpkgs.nixlore.dev>
+In-Reply-To: <107850@nixpkgs.nixlore.dev>
+References: <107850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107650#issuecomment-1384802949
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107850
+X-GitHub-Login: isobit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgonyea based on this PR https://github.com/NixOS/nixpkgs/pull/189505/files , I think you need to add `gobject-introspection` to `nativeBuildInputs`.
+Closed without merging.
