@@ -1,108 +1,42 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] python3Packages.riscof: init at 1.25.2
-Date: Tue, 31 Jan 2023 19:17:00 +0000
-Message-ID: <213832.patch.530af6b5b99b@nixpkgs.nixlore.dev>
-In-Reply-To: <213832@nixpkgs.nixlore.dev>
-References: <213832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] libtiff: add patch for CVE-2022-48281
+Date: Tue, 31 Jan 2023 19:17:43 +0000
+Message-ID: <213833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832/commits/530af6b5b99b2dbdb039c55092ad118a8d35d115
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213833
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/riscof/default.nix         | 36 +++++++++++++++++++
- .../riscof/make_writeable.patch               | 25 +++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/riscof/default.nix
- create mode 100644 pkgs/development/python-modules/riscof/make_writeable.patch
+###### Description of changes
+See  #213647 in master
 
-diff --git a/pkgs/development/python-modules/riscof/default.nix b/pkgs/development/python-modules/riscof/default.nix
-new file mode 100644
-index 000000000000..52dce6a15090
---- /dev/null
-+++ b/pkgs/development/python-modules/riscof/default.nix
-@@ -0,0 +1,36 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, lib
-+, git
-+, riscv-isac
-+, riscv-config
-+, jinja2
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "riscof";
-+  version = "1.25.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "riscv-software-src";
-+    repo = pname;
-+    rev = "1.25.2";
-+    hash = "sha256-6jiKBGj4NN038/qq3ze+L0MYpQEEaN5xt4CTWu0i4qs=";
-+  };
-+
-+  postPatch = "substituteInPlace riscof/requirements.txt --replace 'GitPython==3.1.17' GitPython";
-+
-+  propagatedBuildInputs = [ riscv-isac riscv-config jinja2 ];
-+
-+  patches = [
-+    # riscof copies a template directory from the store, but breaks because it doesn't change permissions and expects it to be writeable
-+    ./make_writeable.patch
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/riscv-software-src/riscof";
-+    description = "RISC-V Architectural Test Framework";
-+    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/development/python-modules/riscof/make_writeable.patch b/pkgs/development/python-modules/riscof/make_writeable.patch
-new file mode 100644
-index 000000000000..938f9913a7ad
---- /dev/null
-+++ b/pkgs/development/python-modules/riscof/make_writeable.patch
-@@ -0,0 +1,25 @@
-+diff --git a/riscof/cli.py b/riscof/cli.py
-+index 26af62e..9d0ddbf 100644
-+--- a/riscof/cli.py
-++++ b/riscof/cli.py
-+@@ -502,6 +502,7 @@ def setup(dutname,refname,work_dir):
-+         src = os.path.join(constants.root, "Templates/setup/model/")
-+         dest = os.path.join(cwd, dutname)
-+         distutils.dir_util.copy_tree(src, dest)
-++        os.system(f"chmod +w -R '{dest}'")
-+ 
-+         os.rename(cwd+'/'+dutname+'/model_isa.yaml',
-+                 cwd+'/'+dutname+'/'+dutname+'_isa.yaml')
-+@@ -525,10 +526,12 @@ def setup(dutname,refname,work_dir):
-+             src = os.path.join(constants.root, "Templates/setup/sail_cSim/")
-+             dest = os.path.join(cwd, refname)
-+             distutils.dir_util.copy_tree(src, dest)
-++            os.system(f"chmod +w -R '{dest}'")
-+         else:
-+             src = os.path.join(constants.root, "Templates/setup/reference/")
-+             dest = os.path.join(cwd, refname)
-+             distutils.dir_util.copy_tree(src, dest)
-++            os.system(f"chmod +w -R '{dest}'")
-+             os.rename(cwd+'/'+refname+'/riscof_model.py',
-+                 cwd+'/'+refname+'/riscof_'+refname+'.py')
-+             with open(cwd+'/'+refname+'/riscof_'+refname+'.py', 'r') as file :
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 497eca8e8b68..4bf4a0931fe8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10057,6 +10057,8 @@ self: super: with self; {
- 
-   ripser = callPackage ../development/python-modules/ripser { };
- 
-+  riscof = callPackage ../development/python-modules/riscof { };
-+
-   riscv-config = callPackage ../development/python-modules/riscv-config { };
- 
-   riscv-isac = callPackage ../development/python-modules/riscv-isac { };
+Have personally tested the PoC is fixed by this patch.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213833
+base-commit: 7e5ab28a249c08991f14ff5db9b39f85efc8126c
