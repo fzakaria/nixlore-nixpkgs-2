@@ -1,41 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "yuuyins" <yuuyins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant.intents: 2023.1.25 -> 2023.1.31
-Date: Tue, 31 Jan 2023 21:11:21 +0000
-Message-ID: <213852.patch.fc7f9a103964@nixpkgs.nixlore.dev>
-In-Reply-To: <213852@nixpkgs.nixlore.dev>
-References: <213852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-epub: init at unstable-2022-12-25
+Date: Tue, 31 Jan 2023 21:12:23 +0000
+Message-ID: <213853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213852/commits/fc7f9a1039648f064aa33705266c5a7d638e2615
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213853
+X-GitHub-Login: yuuyins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/intents/compare/refs/tags/2023.1.25...2023.1.31
----
- pkgs/servers/home-assistant/intents.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index d7ed384e8d53..97c6b8bd23e2 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "home-assistant-intents";
--  version = "2023.1.25";
-+  version = "2023.1.31";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "home-assistant";
-     repo = "intents";
-     rev = "refs/tags/${version}";
--    hash = "sha256-nMEcN2b0XHF4yRRsHKMplxqcMLl+gJcPAdvwnySN+ug=";
-+    hash = "sha256-buq/SLXDFP0xvIb2yGiHQzuL7HKvc7bxxdkhq4KHpvM=";
-   };
- 
-   sourceRoot = "source/package";
+add mdbook backend for creating EPUB documents
+
+https://github.com/michael-f-bryan/mdbook-epub
+
+e.g. [mdbook-epub generated Nix manual](https://upload.disroot.org/r/gy708ZVp#4fD057G0jPi17i9/YaAflq9iz4X2IGJ0jKrEavUYWgQ=)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213853
+base-commit: cdf6dd68364a5233f1da32d2d9d1994e588ddbd4
