@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hashlink: 1.12 -> 1.13
-Date: Tue, 31 Jan 2023 05:30:35 +0000
-Message-ID: <213708.merged.1675143035@nixpkgs.nixlore.dev>
-In-Reply-To: <213708@nixpkgs.nixlore.dev>
-References: <213708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] hashlink: 1.12 -> 1.13
+Date: Tue, 31 Jan 2023 05:31:14 +0000
+Message-ID: <213722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213708
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213722
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70d8e51d872b179865cd50359d970af33ce37ddf.
+Bot-based backport to `release-22.11`, triggered by a label in #213708.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213722
+base-commit: 071b284375ddb0de83b5597bf1f6169ea6e663f2
