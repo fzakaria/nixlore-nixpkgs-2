@@ -1,43 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] changelogger: 0.5.3 -> 0.6.0
-Date: Tue, 31 Jan 2023 19:39:01 +0000
-Message-ID: <213836.patch.232d2355b7e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] apacheHttpd: 2.4.54 -> 2.4.55
+Date: Tue, 31 Jan 2023 19:39:02 +0000
+Message-ID: <213836.patch.1a29905a6da6@nixpkgs.nixlore.dev>
 In-Reply-To: <213836@nixpkgs.nixlore.dev>
 References: <213836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/232d2355b7e8c665f002906d6c17ea03a2bfff34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213836/commits/1a29905a6da6dd3ab11c08aed5c039f5863d06b6
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfaedf6c3bd4156be3ab775faaad1585c455b7e5)
----
- pkgs/tools/misc/changelogger/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes CVE-2022-37436, CVE-2022-36766 and CVE-2006-20001
 
-diff --git a/pkgs/tools/misc/changelogger/default.nix b/pkgs/tools/misc/changelogger/default.nix
-index c659aa543595..ce7a37c7cc1a 100644
---- a/pkgs/tools/misc/changelogger/default.nix
-+++ b/pkgs/tools/misc/changelogger/default.nix
-@@ -6,16 +6,16 @@
+https://downloads.apache.org/httpd/CHANGES_2.4.55
+(cherry picked from commit 3470711e51585457cb43664e078ba6211be3f749)
+---
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index ec8b3e5c6fa2..fa20e4605540 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -11,11 +11,11 @@
  
- buildGoModule rec {
-   pname = "changelogger";
--  version = "0.5.3";
-+  version = "0.6.0";
+ stdenv.mkDerivation rec {
+   pname = "apache-httpd";
+-  version = "2.4.54";
++  version = "2.4.55";
  
-   src = fetchFromGitHub {
-     owner = "MarkusFreitag";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-AP5cuXAuh5LX6FTsku38Zh1Y4SVaa4l5XEBTMZnYr6g=";
-+    sha256 = "sha256-g3d4BEVMQGBEKx+YVPjPrypWQNtEun/pSRgAsJY/RT4=";
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "sha256-6zl/7u/MryVPjUXeN2jZ1o6Oc4UcSa/VtxdtHs+Aw0A=";
++    sha256 = "sha256-Eda6GeNsC5PKYuR+b/wtLyiElCaUvODyPznHG9xfaaw=";
    };
  
--  vendorSha256 = "sha256-RmLSuLZdYpA557xN7fkPZm5ektxvRHil1E2u1qR7EO0=";
-+  vendorHash = "sha256-E6J+0tZriskBnXdhQOQA240c3z+laXM5honoREjHPfM=";
- 
-   ldflags = [
-     "-s"
+   # FIXME: -dev depends on -doc
