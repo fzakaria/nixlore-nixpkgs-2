@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iotop-c: 1.22 -> 1.23
-Date: Tue, 31 Jan 2023 22:21:17 +0000
-Message-ID: <213861.patch.95bf8681e119@nixpkgs.nixlore.dev>
-In-Reply-To: <213861@nixpkgs.nixlore.dev>
-References: <213861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
+Date: Tue, 31 Jan 2023 22:21:59 +0000
+Message-ID: <213845.rc1092543927@nixpkgs.nixlore.dev>
+In-Reply-To: <213845.rc1092479035@nixpkgs.nixlore.dev>
+References: <213845@nixpkgs.nixlore.dev> <213845.rc1092479035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213861/commits/95bf8681e119033eaf9497448cd2d4c21c0ab630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1092543927
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iotop-c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+> @@ -31,7 +31,69 @@ mesonConfigurePhase() {
+> [...]
+> +}
+> +
+>  if [ -z "${dontUseMesonConfigure-}" -a -z "${configurePhase-}" ]; then
+>      setOutputFlags=
+>      configurePhase=mesonConfigurePhase
+>  fi
+> +
+> +if [ -z "${dontUseMesonBuild-${dontUseMesonConfigure-}}" -a -z "${buildPhase-}" ]; then
 
-diff --git a/pkgs/os-specific/linux/iotop-c/default.nix b/pkgs/os-specific/linux/iotop-c/default.nix
-index 39429cba4b9c..2917ace349fb 100644
---- a/pkgs/os-specific/linux/iotop-c/default.nix
-+++ b/pkgs/os-specific/linux/iotop-c/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iotop-c";
--  version = "1.22";
-+  version = "1.23";
- 
-   src = fetchFromGitHub {
-     owner = "Tomas-M";
-     repo = "iotop";
-     rev = "v${version}";
--    sha256 = "sha256-MHjG14vZsuDrR9/SLotb7Uc3RW8Np9E2X0GXkSM+RxE=";
-+    sha256 = "sha256-4DTYtUltmZ+nkm4ZLac+6JbBW3z+qby7sP33LwEXtcQ=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Possibly, we could use an auxiliary variable `usingImplicitNinjaCheckPhase=1` added to ninja setup hook to distinguish it from user explicitly setting `checkPhase=ninjaCheckPhase` but that’s more of the same thing and I probably would not bother.
