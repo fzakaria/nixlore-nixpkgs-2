@@ -1,142 +1,71 @@
-From: "Gabriella Gonzalez" <gabriella@mercury.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] haskellPackages.mkDerivation: New `intermediates` output
-Date: Tue, 31 Jan 2023 17:42:25 +0000
-Message-ID: <213817.patch.a09fbc6b8edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tests.haskell.incremental: init
+Date: Tue, 31 Jan 2023 17:42:26 +0000
+Message-ID: <213817.patch.2aca80999f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <213817@nixpkgs.nixlore.dev>
 References: <213817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213817/commits/a09fbc6b8edddb1d41600803f672a5739a98de2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213817/commits/2aca80999f9ca9bd5ffde4dbc6893ecb7320cbd3
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a new `intermediates` output that can be used to
-accelerate a Haskell build by importing build products
-exported from a prior similar build.
-
-The motivation for this is explained by the following post:
-
-https://www.haskellforall.com/2022/12/nixpkgs-support-for-incremental-haskell.html
 ---
- .../haskell-modules/generic-builder.nix       | 50 ++++++++++++++++---
- 1 file changed, 43 insertions(+), 7 deletions(-)
+ pkgs/test/haskell/default.nix             |  1 +
+ pkgs/test/haskell/incremental/default.nix | 35 +++++++++++++++++++++++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/test/haskell/incremental/default.nix
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 73986361499a..77bbaa1d79ab 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -31,6 +31,7 @@ in
- , doBenchmark ? false
- , doHoogle ? true
- , doHaddockQuickjump ? doHoogle && lib.versionAtLeast ghc.version "8.6"
-+, doInstallIntermediates ? false
- , editedCabalFile ? null
- # aarch64 outputs otherwise exceed 2GB limit
- , enableLibraryProfiling ? !(ghc.isGhcjs or stdenv.targetPlatform.isAarch64 or false)
-@@ -84,6 +85,7 @@ in
- , enableSeparateBinOutput ? false
- , enableSeparateDataOutput ? false
- , enableSeparateDocOutput ? doHaddock
-+, enableSeparateIntermediatesOutput ? false
- , # Don't fail at configure time if there are multiple versions of the
-   # same package in the (recursive) dependencies of the package being
-   # built. Will delay failures, if any, to compile time.
-@@ -93,6 +95,10 @@ in
-   # This can make it slightly faster to load this library into GHCi, but takes
-   # extra disk space and compile time.
-   enableLibraryForGhci ? false
-+  # Set this to a previous build of this same package to reuse the intermediate
-+  # build products from that prior build as a starting point for accelerating
-+  # this build
-+, previousIntermediates ? null
- } @ args:
- 
- assert editedCabalFile != null -> revision != null;
-@@ -240,6 +246,8 @@ let
-     "--ghc-options=-haddock"
-   ];
- 
-+  postPhases = optional doInstallIntermediates [ "installIntermediatesPhase" ];
+diff --git a/pkgs/test/haskell/default.nix b/pkgs/test/haskell/default.nix
+index 337d2811c655..86764380ecc3 100644
+--- a/pkgs/test/haskell/default.nix
++++ b/pkgs/test/haskell/default.nix
+@@ -6,4 +6,5 @@ lib.recurseIntoAttrs {
+   documentationTarball = callPackage ./documentationTarball { };
+   setBuildTarget = callPackage ./setBuildTarget { };
+   writers = callPackage ./writers { };
++  incremental = callPackage ./incremental { };
+ }
+diff --git a/pkgs/test/haskell/incremental/default.nix b/pkgs/test/haskell/incremental/default.nix
+new file mode 100644
+index 000000000000..b94a85277db3
+--- /dev/null
++++ b/pkgs/test/haskell/incremental/default.nix
+@@ -0,0 +1,35 @@
++# Demonstration of incremental builds for Haskell. Useful for speeding up CI.
++#
++# See: https://www.haskellforall.com/2022/12/nixpkgs-support-for-incremental-haskell.html
++# See: https://felixspringer.xyz/homepage/blog/incrementalHaskellBuildsWithNix
 +
-   setupCompileFlags = [
-     (optionalString (!coreSetup) "-${nativePackageDbFlag}=$setupPackageConfDir")
-     (optionalString enableParallelBuilding (parallelBuildingFlags))
-@@ -316,7 +324,9 @@ stdenv.mkDerivation ({
-   outputs = [ "out" ]
-          ++ (optional enableSeparateDataOutput "data")
-          ++ (optional enableSeparateDocOutput "doc")
--         ++ (optional enableSeparateBinOutput "bin");
-+         ++ (optional enableSeparateBinOutput "bin")
-+         ++ (optional enableSeparateIntermediatesOutput "intermediates");
++{ haskell, lib }:
 +
-   setOutputFlags = false;
- 
-   pos = builtins.unsafeGetAttrPos "pname" args;
-@@ -393,7 +403,13 @@ stdenv.mkDerivation ({
-   # only use the links hack if we're actually building dylibs. otherwise, the
-   # "dynamic-library-dirs" point to nonexistent paths, and the ln command becomes
-   # "ln -s $out/lib/links", which tries to recreate the links dir and fails
--  + (optionalString (stdenv.isDarwin && (enableSharedLibraries || enableSharedExecutables)) ''
++let
++  inherit (haskell.lib.compose) overrideCabal;
++
++  # Incremental builds work with GHC >=9.4.
++  turtle = haskell.packages.ghc944.turtle;
++
++  # This will do a full build of `turtle`, while writing the intermediate build products
++  # (compiled modules, etc.) to the `intermediates` output.
++  turtle-full-build-with-incremental-output = overrideCabal (drv: {
++    doInstallIntermediates = true;
++    enableSeparateIntermediatesOutput = true;
++  }) turtle;
++
++  # This will do an incremental build of `turtle` by copying the previously
++  # compiled modules and intermediate build products into the source tree
++  # before running the build.
 +  #
-+  # Note: We need to disable this work-around when using intermediate build
-+  # products from a prior build because otherwise Nix will change permissions on
-+  # the `$out/lib/links` directory to read-only when the build is done after the
-+  # dist directory has already been exported, which triggers an unnecessary
-+  # rebuild of modules included in the exported dist directory.
-+  + (optionalString (stdenv.isDarwin && (enableSharedLibraries || enableSharedExecutables) && !enableSeparateIntermediatesOutput) ''
-     # Work around a limit in the macOS Sierra linker on the number of paths
-     # referenced by any one dynamic library:
-     #
-@@ -471,11 +487,22 @@ stdenv.mkDerivation ({
-     runHook postConfigure
-   '';
- 
--  buildPhase = ''
--    runHook preBuild
--    ${setupCommand} build ${buildTarget}${crossCabalFlagsString}${buildFlagsString}
--    runHook postBuild
--  '';
-+  buildPhase =
-+      ''
-+      runHook preBuild
-+      ''
-+    + lib.optionalString (previousIntermediates != null)
-+        ''
-+        mkdir -p dist;
-+        rm -r dist/build
-+        cp -r ${previousIntermediates}/dist/build dist/build
-+        find dist/build -exec chmod u+w {} +
-+        find dist/build -exec touch -d '1970-01-01T00:00:00Z' {} +
-+        ''
-+    + ''
-+      ${setupCommand} build ${buildTarget}${crossCabalFlagsString}${buildFlagsString}
-+      runHook postBuild
-+      '';
- 
-   inherit doCheck;
- 
-@@ -558,6 +585,14 @@ stdenv.mkDerivation ({
-     runHook postInstall
-   '';
- 
-+  ${if doInstallIntermediates then "installIntermediatesPhase" else null} = ''
-+    runHook preInstallIntermediates
-+    installIntermediatesDir=${if enableSeparateIntermediatesOutput then "$intermediates" else "$out"}
-+    mkdir -p $installIntermediatesDir/dist
-+    cp -r dist/build $installIntermediatesDir/dist
-+    runHook postInstallIntermediates
-+  '';
-+
-   passthru = passthru // rec {
- 
-     inherit pname version;
-@@ -719,6 +754,7 @@ stdenv.mkDerivation ({
- // optionalAttrs (args ? preFixup)               { inherit preFixup; }
- // optionalAttrs (args ? postFixup)              { inherit postFixup; }
- // optionalAttrs (args ? dontStrip)              { inherit dontStrip; }
-+// optionalAttrs (postPhases != [])              { inherit postPhases; }
- // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
- )
- )
++  # GHC will then naturally pick up and reuse these products, making this build
++  # complete much more quickly than the previous one.
++  turtle-incremental-build = overrideCabal (drv: {
++    previousIntermediates = turtle-full-build-with-incremental-output.intermediates;
++  }) turtle;
++in
++  turtle-incremental-build.overrideAttrs (old: {
++    meta = {
++      maintainers = lib.teams.mercury.members;
++    };
++  })
