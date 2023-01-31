@@ -1,19 +1,15 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armcord: wayland screen sharing support
-Date: Tue, 31 Jan 2023 04:50:24 +0000
-Message-ID: <211859.c1409750947@nixpkgs.nixlore.dev>
-In-Reply-To: <211859@nixpkgs.nixlore.dev>
-References: <211859@nixpkgs.nixlore.dev>
+Subject: Re: helvum broken on unstable
+Date: Tue, 31 Jan 2023 08:40:45 +0000
+Message-ID: <211610.c1409967822@nixpkgs.nixlore.dev>
+In-Reply-To: <211610@nixpkgs.nixlore.dev>
+References: <211610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211859#issuecomment-1409750947
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211610#issuecomment-1409967822
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211859` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- armcord
+For reference, with #211923 containing #212972 this gets broken again.  Affected packages: `apsh-demo`, `authenticator`, `helvum`, `pw-viz` (anything with the pipewire-rs I guess).
