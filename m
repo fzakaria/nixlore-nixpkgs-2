@@ -1,15 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kinfocenter: add required tools
-Date: Tue, 31 Jan 2023 06:46:07 +0000
-Message-ID: <212921.merged.1675147567@nixpkgs.nixlore.dev>
-In-Reply-To: <212921@nixpkgs.nixlore.dev>
-References: <212921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.objsize: init at 0.6.1
+Date: Tue, 31 Jan 2023 08:31:41 +0000
+Message-ID: <212892.c1409958227@nixpkgs.nixlore.dev>
+In-Reply-To: <212892@nixpkgs.nixlore.dev>
+References: <212892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212921
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212892#issuecomment-1409958227
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9abbbc5979d7ddff0e479737460e725fb33f1b50.
+Result of `nixpkgs-review pr 212892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.objsize
+- python311Packages.objsize
