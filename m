@@ -1,39 +1,23 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.2.6 -> 2.3.0
-Date: Tue, 31 Jan 2023 02:43:19 +0000
-Message-ID: <213701.patch.0ac4b2825cba@nixpkgs.nixlore.dev>
-In-Reply-To: <213701@nixpkgs.nixlore.dev>
-References: <213701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/teams: add figsoda, tjni, and winter to rust
+Date: Tue, 31 Jan 2023 02:44:32 +0000
+Message-ID: <213697.rc1091370891@nixpkgs.nixlore.dev>
+In-Reply-To: <213697.patch.570199d332c5@nixpkgs.nixlore.dev>
+References: <213697@nixpkgs.nixlore.dev> <213697.patch.570199d332c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213701/commits/0ac4b2825cba5105a6f412c62a8f7ab615392b93
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213697#discussion_r1091370891
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/okbob/plpgsql_check/releases/tag/v2.3.0
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -699,8 +699,11 @@ with lib.maintainers; {
+>    rust = {
+>      members = [
+>        andir
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index 4c5b00609918..14078659aeac 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plpgsql_check";
--  version = "2.2.6";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8HFyIzJ1iF3K2vTlibFallvkMKjFTJ2DO64fORToD8E=";
-+    hash = "sha256-zl7AF+1hj6UFnf9sKO40ZTzm7edKguUYFqaT5/qf8Ic=";
-   };
- 
-   buildInputs = [ postgresql ];
+Don't think I knew that this team existed, must have been generated from codeowners.
+
+Please remove `andir`, they removed themselves treewide in 31e5b8dc2198eacec3e009e21fc8226486aa674e, I think they're only listed here because they used to be a codeowner.
