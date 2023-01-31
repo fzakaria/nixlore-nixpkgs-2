@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtorrent: make directory permissions configurable
-Date: Tue, 31 Jan 2023 14:03:10 +0000
-Message-ID: <212153.merged.1675173790@nixpkgs.nixlore.dev>
-In-Reply-To: <212153@nixpkgs.nixlore.dev>
-References: <212153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx: init at 1.4.2
+Date: Tue, 31 Jan 2023 14:06:47 +0000
+Message-ID: <212142.c1410416340@nixpkgs.nixlore.dev>
+In-Reply-To: <212142@nixpkgs.nixlore.dev>
+References: <212142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212153
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212142#issuecomment-1410416340
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as badb11b99fbab1cf36086e3977d575740767db8b.
+Seems like you need to copy that file (or your own config) to `/etc/apx/config.json` @Zahrun.
