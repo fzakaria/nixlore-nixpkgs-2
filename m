@@ -1,43 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube: 1.28.0 -> 1.29.0
-Date: Tue, 31 Jan 2023 08:37:02 +0000
-Message-ID: <213742.patch.8fdaf00e8c69@nixpkgs.nixlore.dev>
-In-Reply-To: <213742@nixpkgs.nixlore.dev>
-References: <213742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.fontalias: 1.0.3 -> 1.0.4
+Date: Tue, 31 Jan 2023 08:51:25 +0000
+Message-ID: <213743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213742/commits/8fdaf00e8c692ffb3d5e8d9545e6af32b1f14171
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213743
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes: https://lists.x.org/archives/xorg-announce/2020-August/003054.html
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index 997b52434b82..e05e7847cfd4 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -12,9 +12,9 @@
- 
- buildGoModule rec {
-   pname = "minikube";
--  version = "1.28.0";
-+  version = "1.29.0";
- 
--  vendorSha256 = "sha256-CyIpzwSYHbv96UoQ/SZXOl6v3xn3pvT39ZO+RpVHU5I=";
-+  vendorHash = "sha256-wRCSUDzz+1e4/ijwAnIM8a/AlnNNdVkiz3WO4Nhuy+M=";
- 
-   doCheck = false;
- 
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "kubernetes";
-     repo = "minikube";
-     rev = "v${version}";
--    sha256 = "sha256-Gn/RXZedID0sh5qTcBNg7GeLtI1JZYKXEWg2RZGXlDw=";
-+    sha256 = "sha256-rdcMgL7bzdlxrelui+V1APJik0v/4YyUqj9QlMRq1nI=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles pkg-config which makeWrapper ];
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213743
+base-commit: 82c24e442dece53edd3ebc87d36f5d5c3a5c1070
