@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: data: convert to stdenvNoCC.mkDerivation
-Date: Wed, 01 Feb 2023 01:47:56 +0000
-Message-ID: <213765.c1411328704@nixpkgs.nixlore.dev>
-In-Reply-To: <213765@nixpkgs.nixlore.dev>
-References: <213765@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_10.3_?= =?utf-8?q?=E2=86=92_11.0?=
+Date: Wed, 01 Feb 2023 01:52:47 +0000
+Message-ID: <213866.c1411331724@nixpkgs.nixlore.dev>
+In-Reply-To: <213866@nixpkgs.nixlore.dev>
+References: <213866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213765#issuecomment-1411328704
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213866#issuecomment-1411331724
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The one downside of this approach is that the entire CLDR ends up unpacked to store as an intermediate step. `cldr-annotations` is about 91MB, while the entirety of the CLDR is 242MB unpacked, and we don't use the rest of it elsewhere.
+> We also require `pytestCheckHook` in case pytest is going to be used, which at the same time introduces it into the `checkPhase`.
 
-Would you prefer that I convert it to `fetchurl` for storage constraints?
+Also in `propagatedBuildInputs` or only in `nativeCheckInputs`?
