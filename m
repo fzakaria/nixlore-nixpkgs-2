@@ -1,41 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/36] python310Packages.aiopvpc: add changelog to meta
-Date: Wed, 01 Feb 2023 23:23:18 +0000
-Message-ID: <214070.patch.2aee105cba70@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/36] python310Packages.aiopvpc: 3.0.0 -> 4.0.1
+Date: Wed, 01 Feb 2023 23:23:19 +0000
+Message-ID: <214070.patch.f7732397309f@nixpkgs.nixlore.dev>
 In-Reply-To: <214070@nixpkgs.nixlore.dev>
 References: <214070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070/commits/2aee105cba7013f3e6e1b812689d4abd935b7dfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070/commits/f7732397309f77546df2fda8031f56f98d11916e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/azogue/aiopvpc/compare/refs/tags/v3.0.0...v4.0.1
+
+Changelog: https://github.com/azogue/aiopvpc/blob/v4.0.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiopvpc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/aiopvpc/default.nix        | 25 +++++++------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiopvpc/default.nix b/pkgs/development/python-modules/aiopvpc/default.nix
-index 84b9f9c7bcf0..67ff18b14e29 100644
+index 67ff18b14e29..0f44a49a3979 100644
 --- a/pkgs/development/python-modules/aiopvpc/default.nix
 +++ b/pkgs/development/python-modules/aiopvpc/default.nix
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -4,18 +4,17 @@
+ , backports-zoneinfo
+ , buildPythonPackage
+ , fetchFromGitHub
+-, holidays
+ , poetry-core
+ , pytest-asyncio
+ , pytest-timeout
+ , pytestCheckHook
+ , pythonOlder
+-, tzdata
++, python-dotenv
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiopvpc";
+-  version = "3.0.0";
++  version = "4.0.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -24,17 +23,20 @@ buildPythonPackage rec {
      owner = "azogue";
      repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-eTCQddoZIaCs7iKGNBC8aSq6ek4vwYXgIXx35UlME/k=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-eTCQddoZIaCs7iKGNBC8aSq6ek4vwYXgIXx35UlME/k=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-eTCQddoZIaCs7iKGNBC8aSq6ek4vwYXgIXx35UlME/k=";
++    hash = "sha256-E5z74/5VuFuOyAfeT4PQlHUNOiVT4sPgOdxoAIIymxU=";
    };
  
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace \
++      " --cov --cov-report term --cov-report html" ""
++  '';
++
    nativeBuildInputs = [
-@@ -63,6 +63,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to download Spanish electricity hourly prices (PVPC)";
-     homepage = "https://github.com/azogue/aiopvpc";
-+    changelog = "https://github.com/azogue/aiopvpc/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+     poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
+-    holidays
+-    tzdata
+     async-timeout
+   ] ++ lib.optionals (pythonOlder "3.9") [
+     backports-zoneinfo
+@@ -44,18 +46,9 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytest-timeout
+     pytestCheckHook
++    python-dotenv
+   ];
+ 
+-  disabledTests = [
+-    # Failures seem related to changes in holidays-0.13, https://github.com/azogue/aiopvpc/issues/44
+-    "test_number_of_national_holidays"
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace \
+-      " --cov --cov-report term --cov-report html" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "aiopvpc"
+   ];
