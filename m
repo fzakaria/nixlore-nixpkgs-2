@@ -1,61 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] harfbuzz: re-disable introspection when not available
-Date: Wed, 01 Feb 2023 15:01:13 +0000
-Message-ID: <213998.patch.5b9c205aa7c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] harfbuzz: broaden platforms
+Date: Wed, 01 Feb 2023 15:01:14 +0000
+Message-ID: <213998.patch.91a0ddeb2685@nixpkgs.nixlore.dev>
 In-Reply-To: <213998@nixpkgs.nixlore.dev>
 References: <213998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213998/commits/5b9c205aa7c7a66da8035a270bc9fa0793a1e4fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213998/commits/91a0ddeb2685de0332e89c6ee1b21a3b4d33fbbc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gobject-introspection is now usable when cross-compiling, but only if
-we can emulate the host platform, which is not the case in general.
-For example, when cross-compiling from Linux to BSD.
-
-Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
+Builds for FreeBSD.
 ---
- pkgs/development/libraries/harfbuzz/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/harfbuzz/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 7a9904f31dab..c40450b4239f 100644
+index c40450b4239f..e2b0697de59b 100644
 --- a/pkgs/development/libraries/harfbuzz/default.nix
 +++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -10,6 +10,8 @@
- , meson
- , ninja
- , gobject-introspection
-+, buildPackages
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
- , icu
- , graphite2
- , harfbuzz # The icu variant uses and propagates the non-icu one.
-@@ -61,6 +63,7 @@ stdenv.mkDerivation rec {
-     (lib.mesonEnable "coretext" withCoreText)
-     (lib.mesonEnable "graphite" withGraphite2)
-     (lib.mesonEnable "icu" withIcu)
-+    (lib.mesonEnable "introspection" withIntrospection)
-   ];
- 
-   depsBuildBuild = [
-@@ -70,14 +73,14 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     meson
-     ninja
--    gobject-introspection
-     libintl
-     pkg-config
-     python3
-+    glib
-     gtk-doc
-     docbook-xsl-nons
-     docbook_xml_dtd_43
--  ];
-+  ] ++ lib.optional withIntrospection gobject-introspection;
- 
-   buildInputs = [ glib freetype ]
-     ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
+@@ -110,6 +110,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://harfbuzz.github.io/";
+     maintainers = [ maintainers.eelco ];
+     license = licenses.mit;
+-    platforms = with platforms; linux ++ darwin;
++    platforms = platforms.unix;
+   };
+ }
