@@ -1,50 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_gi-docgen:_2022.2_=E2=86=92_2023.1?=
-Date: Wed, 01 Feb 2023 23:14:19 +0000
-Message-ID: <214067.patch.7673d2be9094@nixpkgs.nixlore.dev>
-In-Reply-To: <214067@nixpkgs.nixlore.dev>
-References: <214067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.eigenpy: 2.9.1 -> 2.9.2
+Date: Wed, 01 Feb 2023 23:14:32 +0000
+Message-ID: <214068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214067/commits/7673d2be9094aa528355d9add56d84fdb19ebdb5
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214068
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gi-docgen/-/compare/2022.2...2023.1
+###### Description of changes
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+https://github.com/stack-of-tasks/eigenpy/compare/v2.9.1...v2.9.2
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/documentation/gi-docgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/documentation/gi-docgen/default.nix b/pkgs/development/tools/documentation/gi-docgen/default.nix
-index 512f7aeb7bd5..05da1f3aa0c1 100644
---- a/pkgs/development/tools/documentation/gi-docgen/default.nix
-+++ b/pkgs/development/tools/documentation/gi-docgen/default.nix
-@@ -8,13 +8,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gi-docgen";
--  version = "2022.2";
-+  version = "2023.1";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gi-docgen/${lib.versions.major version}/gi-docgen-${version}.tar.xz";
--    sha256 = "JlQ5ENdqedYvZnEihWkqO2KnXzHQfLvupG7sfjTmOlQ=";
-+    sha256 = "qaaHwbfEpBOaIUvUUeAcqGExoxYfaKo+BzJbBgArv7Y=";
-   };
- 
-   depsBuildBuild = [
-@@ -31,7 +31,7 @@ python3.pkgs.buildPythonApplication rec {
-     markdown
-     markupsafe
-     pygments
--    toml
-+    toml # remove once python311 is the default
-     typogrify
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/214068
+base-commit: 34f5d8cd2408228aac02861acc0995b7dfd23272
