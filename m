@@ -1,54 +1,45 @@
-From: "paretoOptimalDev" <paretooptimal@mailfence.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] libuv: fix musl libc dlerror test expectation
-Date: Wed, 01 Feb 2023 16:07:39 +0000
-Message-ID: <214010.patch.cb7cb27083ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] opusfile: apply patch for CVE-2022-47021
+Date: Wed, 01 Feb 2023 16:07:40 +0000
+Message-ID: <214010.patch.6515a7acd54d@nixpkgs.nixlore.dev>
 In-Reply-To: <214010@nixpkgs.nixlore.dev>
 References: <214010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/cb7cb27083ff852a1218a114fbf74817195d49ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/6515a7acd54d71b5a1272564d01699a9aa754cf2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #189180
+Upstream issue: https://github.com/xiph/opusfile/issues/36
 ---
- pkgs/development/libraries/libuv/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/opusfile/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index ec5a90cec87f..8a86bc46d4da 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
+diff --git a/pkgs/applications/audio/opusfile/default.nix b/pkgs/applications/audio/opusfile/default.nix
+index f86595361b65..47d7a64e3c20 100644
+--- a/pkgs/applications/audio/opusfile/default.nix
++++ b/pkgs/applications/audio/opusfile/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices }:
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, autoconf, automake, libtool, pkg-config, ApplicationServices, CoreServices, pkgsStatic }:
+-{ lib, stdenv, fetchurl, pkg-config, openssl, libogg, libopus }:
++{ lib, stdenv, fetchurl, pkg-config, openssl, libogg, libopus, fetchpatch }:
  
  stdenv.mkDerivation rec {
-   version = "1.44.2";
-@@ -11,6 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-K6v+00basjI32ON27ZjC5spQi/zWCcslDwQwyosq2iY=";
-   };
- 
+   pname = "opusfile";
+@@ -12,7 +12,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl libogg ];
+   propagatedBuildInputs = [ libopus ];
+   outputs = [ "out" "dev" ];
+-  patches = [ ./include-multistream.patch ]
 +  patches = [
-+    # Fix tests for statically linked variant upstream PR is
-+    # https://github.com/libuv/libuv/pull/3735
++    ./include-multistream.patch
 +    (fetchpatch {
-+      url = "https://github.com/libuv/libuv/commit/9d898acc564351dde74e9ed9865144e5c41f5beb.patch";
-+      sha256 = "sha256-6XsjrseD8a+ny887EKOX0NmHocLMXGf2YL13vkNHUZ0=";
++      name = "CVE-2022-47021.patch";
++      url = "https://github.com/xiph/opusfile/commit/0a4cd796df5b030cb866f3f4a5e41a4b92caddf5.patch";
++      sha256 = "sha256-XThI/ys5caB+OncFVfxm5IsvQPy1MbLQKwIlYjPvTJQ=";
 +    })
-+  ];
-+
-   postPatch = let
-     toDisable = [
-       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
-@@ -70,6 +79,8 @@ stdenv.mkDerivation rec {
-   # Some of the tests use localhost networking.
-   __darwinAllowLocalNetworking = true;
- 
-+  passthru.tests.static = pkgsStatic.libuv;
-+
-   meta = with lib; {
-     description = "A multi-platform support library with a focus on asynchronous I/O";
-     homepage    = "https://libuv.org/";
++  ]
+     # fixes problem with openssl 1.1 dependency
+     # see https://github.com/xiph/opusfile/issues/13
+     ++ lib.optionals stdenv.hostPlatform.isWindows [ ./disable-cert-store.patch ];
