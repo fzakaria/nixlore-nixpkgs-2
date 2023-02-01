@@ -1,45 +1,117 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kitty: 0.26.5 -> 0.27.0
-Date: Wed, 01 Feb 2023 13:56:38 +0000
-Message-ID: <213978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kitty: 0.26.5 -> 0.27.0
+Date: Wed, 01 Feb 2023 13:56:39 +0000
+Message-ID: <213978.patch.a8e8bbd54cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <213978@nixpkgs.nixlore.dev>
+References: <213978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213978/commits/a8e8bbd54cfa7d35b358c28a6ca507799b287cab
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://sw.kovidgoyal.net/kitty/changelog/
-
-This version adds a dependency on go during the build process to compile standalone executables for `kitten`. Unfortunately, it generates some of this go code using the kitty executable and python code. Therefore we vendor the go modules during the build process to ensure everything builds smoothly.
-
-This new `kitten` binary is statically built, and intended to be installed on remote hosts, so I've added a second output to allow for it to be installed independently.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213978
-base-commit: 1602f4034c9d122a239f77c553a351a0624081f0
+ .../terminal-emulators/kitty/default.nix      | 37 +++++++++++--------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index aad2c367b91f..360ba038989a 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, python3Packages, libunistring
++{ lib, stdenv, fetchFromGitHub, python3Packages, libunistring
+ , harfbuzz, fontconfig, pkg-config, ncurses, imagemagick
+ , libstartup_notification, libGL, libX11, libXrandr, libXinerama, libXcursor
+ , libxkbcommon, libXi, libXext, wayland-protocols, wayland
+@@ -21,20 +21,23 @@
+ , zsh
+ , fish
+ , nixosTests
++, go
++, buildGoModule
+ }:
+ 
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.26.5";
++  version = "0.27.0";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-UloBlV26HnkvbzP/NynlPI77z09MBEVgtrg5SeTmwB4=";
++    hash = "sha256-742RB5ijCEYgjGgGyb6ZZ34GfMHm8253d3cNLQQzL38=";
+   };
++  vendorHash = "sha256-0hylttMwkmhpydKY7cpOoHrKmaGF4ediI8uwtcT3x4I=";
+ 
+   buildInputs = [
+     harfbuzz
+@@ -67,6 +70,7 @@ buildPythonApplication rec {
+     sphinx-copybutton
+     sphinxext-opengraph
+     sphinx-inline-tabs
++    go
+   ] ++ lib.optionals stdenv.isDarwin [
+     imagemagick
+     libicns  # For the png2icns tool.
+@@ -75,13 +79,6 @@ buildPythonApplication rec {
+   outputs = [ "out" "terminfo" "shell_integration" ];
+ 
+   patches = [
+-    # Fix clone-in-kitty not working on bash >= 5.2
+-    # TODO: Removed on kitty release > 0.26.5
+-    (fetchpatch {
+-      url = "https://github.com/kovidgoyal/kitty/commit/51bba9110e9920afbefeb981e43d0c1728051b5e.patch";
+-      sha256 = "sha256-1aSU4aU6j1/om0LsceGfhH1Hdzp+pPaNeWAi7U6VcP4=";
+-    })
+-
+     # Gets `test_ssh_env_vars` to pass when `bzip2` is in the output of `env`.
+     ./fix-test_ssh_env_vars.patch
+ 
+@@ -99,7 +96,17 @@ buildPythonApplication rec {
+   # Causes build failure due to warning
+   hardeningDisable = lib.optional stdenv.cc.isClang "strictoverflow";
+ 
+-  dontConfigure = true;
++  configurePhase = let
++    goModules = (buildGoModule {
++      pname = "kitty-go-modules";
++      inherit src vendorHash version;
++    }).go-modules;
++  in ''
++    export GOCACHE=$TMPDIR/go-cache
++    export GOPATH="$TMPDIR/go"
++    export GOPROXY=off
++    cp -r --reflink=auto ${goModules} vendor
++  '';
+ 
+   buildPhase = let
+     commonOptions = ''
+@@ -114,17 +121,17 @@ buildPythonApplication rec {
+     runHook preBuild
+     ${ lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) "export MACOSX_DEPLOYMENT_TARGET=11" }
+     ${if stdenv.isDarwin then ''
+-      ${python.interpreter} setup.py build ${darwinOptions}
++      ${python.pythonForBuild.interpreter} setup.py build ${darwinOptions}
+       make docs
+-      ${python.interpreter} setup.py kitty.app ${darwinOptions}
++      ${python.pythonForBuild.interpreter} setup.py kitty.app ${darwinOptions}
+     '' else ''
+-      ${python.interpreter} setup.py build-launcher
+-      ${python.interpreter} setup.py linux-package \
++      ${python.pythonForBuild.interpreter} setup.py linux-package \
+       --egl-library='${lib.getLib libGL}/lib/libEGL.so.1' \
+       --startup-notification-library='${libstartup_notification}/lib/libstartup-notification-1.so' \
+       --canberra-library='${libcanberra}/lib/libcanberra.so' \
+       --fontconfig-library='${fontconfig.lib}/lib/libfontconfig.so' \
+       ${commonOptions}
++      ${python.pythonForBuild.interpreter} setup.py build-launcher
+     ''}
+     runHook postBuild
+   '';
