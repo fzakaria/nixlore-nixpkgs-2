@@ -1,15 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Wed, 01 Feb 2023 19:52:56 +0000
-Message-ID: <213832.c1412637511@nixpkgs.nixlore.dev>
-In-Reply-To: <213832@nixpkgs.nixlore.dev>
-References: <213832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 7.2.2 -> 7.3.0
+Date: Wed, 01 Feb 2023 19:54:15 +0000
+Message-ID: <214025.r1279772512@nixpkgs.nixlore.dev>
+In-Reply-To: <214025@nixpkgs.nixlore.dev>
+References: <214025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#issuecomment-1412637511
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214025#pullrequestreview-1279772512
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you applied suggestion on the other PR ?
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
