@@ -1,13 +1,13 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/virtualbox-image: Make virtualbox OVA generation more generic
-Date: Wed, 01 Feb 2023 11:15:09 +0000
-Message-ID: <196840.rc1093084049@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 11:47:48 +0000
+Message-ID: <196840.rc1093115062@nixpkgs.nixlore.dev>
 In-Reply-To: <196840.rc1092923402@nixpkgs.nixlore.dev>
 References: <196840@nixpkgs.nixlore.dev> <196840.rc1092923402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196840#discussion_r1093084049
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196840#discussion_r1093115062
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          VBoxManage storagectl "$vmName" ${lib.cli.toGNUCommandLineShell { } cfg.storageController}
 > +          VBoxManage storageattach "$vmName" --storagectl ${cfg.storageController.name} --port 0 --device 0 --type hdd \
 
-By default it should be a no-op but this makes it so that it isn't hard-coded and for VMware you can make it be SCSI, as it doesn't support SATA, see https://github.com/Graylog2/graylog2-images/issues/211
+Ah, I see.
