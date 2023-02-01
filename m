@@ -1,15 +1,27 @@
-From: "charlesbaynham" <charlesbaynham@users.noreply.github.com>
+From: "dlip" <dlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python env: pip behaves as if in a virtualenv when it isn't
-Date: Tue, 31 Jan 2023 10:58:49 +0000
-Message-ID: <201037.c1410152861@nixpkgs.nixlore.dev>
-In-Reply-To: <201037@nixpkgs.nixlore.dev>
-References: <201037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo: init at 1.7.0
+Date: Wed, 01 Feb 2023 03:59:37 +0000
+Message-ID: <200788.rc1092741187@nixpkgs.nixlore.dev>
+In-Reply-To: <200788.rc1091579217@nixpkgs.nixlore.dev>
+References: <200788@nixpkgs.nixlore.dev> <200788.rc1091579217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201037#issuecomment-1410152861
-X-GitHub-Login: charlesbaynham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788#discussion_r1092741187
+X-GitHub-Login: dlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, sorry for the slow reply. What problems would you expect? From https://docs.python.org/3/library/sys.html#sys.base_prefix it looks like `base_prefix` should only differ from `prefix` and `exec_prefix` if in a virtual environment, which Nix environments are not.
+> diff --git a/pkgs/tools/misc/turbo/default.nix b/pkgs/tools/misc/turbo/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  ];
+> +  buildInputs = [
+> +    openssl
+> +    fontconfig
+> +  ];
+> +
+> +  postInstall = ''
+> +    cp ${go-turbo}/bin/turbo $out/bin/go-turbo
+
+updated
