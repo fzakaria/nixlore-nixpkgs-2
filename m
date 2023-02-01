@@ -1,23 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't include drvs in disallowedRefs as build-time deps.
-Date: Wed, 01 Feb 2023 13:16:45 +0000
-Message-ID: <211783.c1412043477@nixpkgs.nixlore.dev>
-In-Reply-To: <211783@nixpkgs.nixlore.dev>
-References: <211783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] file: 5.43 -> 5.44
+Date: Wed, 01 Feb 2023 14:50:24 +0000
+Message-ID: <212030.merged.1675263024@nixpkgs.nixlore.dev>
+In-Reply-To: <212030@nixpkgs.nixlore.dev>
+References: <212030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211783#issuecomment-1412043477
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212030
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed content-addressed failures on today's system build. Small reproducer against `staging`:
-
-```
-$ nix build -f. ruby --arg config '{ contentAddressedByDefault = true; }'
-error: derivation contains an illegal reference specifier '/0mklx5bj004nxkcf7snqj2ssbnlj5s04fllg1gmdqjdrdhjyvz3r'
-error: 1 dependencies of derivation '/nix/store/nq950lipshdnjnv3j64nj88x7xhbczxs-ruby-2.7.7.drv' failed to build
-```
-
-Did not look in detail yet. Will spend some time this evening to understand it unless someone gets earlier to it.
+Merged into staging as d0312d36e0593cdb126108e00e6b250b22684e18.
