@@ -1,39 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] Revert "stdenv: disable libidn2+libunistring hack if external bootstrap"
-Date: Wed, 01 Feb 2023 08:11:59 +0000
-Message-ID: <213931.patch.b902cd274366@nixpkgs.nixlore.dev>
-In-Reply-To: <213931@nixpkgs.nixlore.dev>
-References: <213931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.dune_3: enable for OCaml < 4.08
+Date: Wed, 01 Feb 2023 08:23:02 +0000
+Message-ID: <213932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213931/commits/b902cd274366247d15d4e7c937416319433815d8
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213932
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 250c9e5a6feb18b58755b24d4f2684afde690e53.
----
- pkgs/stdenv/linux/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index e1de4d768b9d..c6eb7116dc57 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -403,7 +403,6 @@ in
-         perl gnum4 bison;
-       dejagnu = super.dejagnu.overrideAttrs (a: { doCheck = false; } );
- 
--    } // lib.optionalAttrs (!enableGccExternalBootstrapForStdenv) {
-       # We need libidn2 and its dependency libunistring as glibc dependency.
-       # To avoid the cycle, we build against bootstrap libc, nuke references,
-       # and use the result as input for our final glibc.  We also pass this pair
-@@ -423,7 +422,6 @@ in
-             "$out"/lib/lib*.so.*.*
-         '';
-       });
--    } // {
- 
-       # This also contains the full, dynamically linked, final Glibc.
-       binutils = prevStage.binutils.override {
+This allows building with Dune 3 some OCaml libraries that are also available for older versions of OCaml, as exemplified by the second commit.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213932
+base-commit: b2529be70a669b728568f50350d3994b35e064f5
