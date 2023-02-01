@@ -1,29 +1,24 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 01 Feb 2023 22:43:27 +0000
-Message-ID: <209870.rc1093810402@nixpkgs.nixlore.dev>
-In-Reply-To: <209870.r1279925010@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev> <209870.r1279925010@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 22:47:44 +0000
+Message-ID: <209870.rc1093813097@nixpkgs.nixlore.dev>
+In-Reply-To: <209870.patch.7553d0fe2980@nixpkgs.nixlore.dev>
+References: <209870@nixpkgs.nixlore.dev> <209870.patch.7553d0fe2980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1093810402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1093813097
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/external-bootstrap.nix b/pkgs/development/compilers/gcc/common/external-bootstrap.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +        rm -f $out/lib/libgcc_s.so*
-> +      '' + lib.optionalString enableLibGccOutput (''
-> +        # move libgcc from lib to its own output (libgcc)
-> +        mkdir -p $libgcc/lib
-> +        mv    $lib/lib/libgcc_s.so       $libgcc/lib/
-> +        mv    $lib/lib/libgcc_s.so.1     $libgcc/lib/
-> +        ln -s $libgcc/lib/libgcc_s.so   $lib/lib/
-> +        ln -s $libgcc/lib/libgcc_s.so.1 $lib/lib/
+> diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+> @@ -4,6 +4,7 @@
+>  , withGd ? false
+>  , withLibcrypt? false
+>  , buildPackages
+> +, enableCopyLibGccHack ? !stdenv.enableGccExternalBootstrapForStdenv or false
 
-Does it work on `darwin` with it's `.dylib` suffix? Does it have to? Same question for pkgsStatic.
+Making these things optional makes it very hard to reason about the system various configurations.
 
-Why singling out `libgcc_s.so`? Is it different from `libasan.so`?
+Is there a table or something that describes where `libgcc_s.so` is expected to be present in various configurations and where those configurations encounter?
