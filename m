@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teler: 2.0.0-dev.2 -> 2.0.0-dev.3
-Date: Wed, 01 Feb 2023 18:32:05 +0000
-Message-ID: <213973.merged.1675276325@nixpkgs.nixlore.dev>
-In-Reply-To: <213973@nixpkgs.nixlore.dev>
-References: <213973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.schema-salad: 8.4.20230127112827 -> 8.4.20230128170514
+Date: Wed, 01 Feb 2023 18:33:34 +0000
+Message-ID: <213849.c1412533619@nixpkgs.nixlore.dev>
+In-Reply-To: <213849@nixpkgs.nixlore.dev>
+References: <213849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213973
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213849#issuecomment-1412533619
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60a2901f84a3eec243ebb575b3867c051cbdd9ed.
+@GrahamcOfBorg build python310Packages.cwl-utils
