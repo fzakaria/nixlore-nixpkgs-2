@@ -1,17 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 25.2.1 -> 25.2.2
-Date: Wed, 01 Feb 2023 03:53:59 +0000
-Message-ID: <213893.r1278396478@nixpkgs.nixlore.dev>
-In-Reply-To: <213893@nixpkgs.nixlore.dev>
-References: <213893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmark3-rrg: 4.15864 -> 4.16191
+Date: Wed, 01 Feb 2023 03:55:17 +0000
+Message-ID: <213875.merged.1675223717@nixpkgs.nixlore.dev>
+In-Reply-To: <213875@nixpkgs.nixlore.dev>
+References: <213875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213893#pullrequestreview-1278396478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213875
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as ec55817f850128a94be9ddbaadd004f350896a54.
