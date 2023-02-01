@@ -1,27 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
-Date: Wed, 01 Feb 2023 02:45:06 +0000
-Message-ID: <212331.rc1092707069@nixpkgs.nixlore.dev>
-In-Reply-To: <212331.rc1091851235@nixpkgs.nixlore.dev>
-References: <212331@nixpkgs.nixlore.dev> <212331.rc1091851235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-rust-crate: handle ILP32 platforms correctly
+Date: Wed, 01 Feb 2023 02:48:10 +0000
+Message-ID: <212303.r1278357964@nixpkgs.nixlore.dev>
+In-Reply-To: <212303@nixpkgs.nixlore.dev>
+References: <212303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331#discussion_r1092707069
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212303#pullrequestreview-1278357964
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  # case of no tests here
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "laszip" ];
-> +
-> +  meta = with lib; {
-> +    description = "Unofficial bindings between Python and LASzip made using pybind11";
-> +    homepage = "https://github.com/tmontaigu/laszip-python";
+Approved.
 
-https://github.com/tmontaigu/laszip-python/issues/6
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
