@@ -1,12 +1,12 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 01 Feb 2023 22:34:14 +0000
-Message-ID: <209870.rc1093802708@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 22:39:23 +0000
+Message-ID: <209870.rc1093807456@nixpkgs.nixlore.dev>
 In-Reply-To: <209870.r1279925010@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev> <209870.r1279925010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1093802708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#discussion_r1093807456
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/gcc/common/external-bootstrap.nix b/pkgs/development/compilers/gcc/common/external-bootstrap.nix
 > @@ -0,0 +1,166 @@
 > [...]
-> +
-> +    (pkg: pkg.overrideAttrs (previousAttrs: lib.optionalAttrs ((!langC) || langJit || enableLibGccOutput) {
-> +      # This is a separate phase because gcc assembles its phase scripts
-> +      # in bash instead of nix (we should fix that).
-> +      preFixupPhases = (previousAttrs.preFixupPhases or []) ++ [ "postPostInstallPhase" ];
 > +      postPostInstallPhase = lib.optionalString langJit ''
 > +        # this is to keep clang happy
 > +        mv $out/lib/gcc/${stdenv.targetPlatform.config}/${version}/* $out/lib/gcc/
+> +        rmdir $out/lib/gcc/${stdenv.targetPlatform.config}/${version}
+> +        rmdir $out/lib/gcc/${stdenv.targetPlatform.config}
+> +      '' + lib.optionalString enableLibGccOutput ''
+> +        # eliminate false lib->out references
+> +        find $lib/lib/ -name \*.so\* -exec patchelf --shrink-rpath {} \; || true
 
-What files do you move here? `gcc` embeds search paths in libraries in it's spec files and pulls them in based on target. My worry is that in some cases gcc at beast will stop finding the files and at worst will start pulling it in from other locations passed by -L / -B parameters in our wrappers. What prevents int from happening?
+Isn't `--shrink-rpath` plagued by the same https://github.com/NixOS/patchelf/issues/453 issue where actual strings might not be wiped out? `nuke-references` sound more direct way to achieve reference removal.
+
+I'm also not sure it's a false reference. Which libraries (apart from `libgcc_s.so`) you intend to change here and what paths you are removing?
