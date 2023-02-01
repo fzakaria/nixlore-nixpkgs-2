@@ -1,59 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/36] python310Packages.devolo-plc-api: 0.9.0 -> 1.0.0
-Date: Wed, 01 Feb 2023 23:23:25 +0000
-Message-ID: <214070.patch.70539541e26e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/36] python310Packages.env-canada: 0.5.26 -> 0.5.27
+Date: Wed, 01 Feb 2023 23:23:26 +0000
+Message-ID: <214070.patch.aec5591a37e2@nixpkgs.nixlore.dev>
 In-Reply-To: <214070@nixpkgs.nixlore.dev>
 References: <214070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070/commits/70539541e26eb12aacd7c44f58799f1b2ada18dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070/commits/aec5591a37e21082f3f499e2b6c3c718476ef29b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/2Fake/devolo_plc_api/releases/tag/v1.0.0
----
- .../python-modules/devolo-plc-api/default.nix          | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Diff: https://github.com/michaeldavie/env_canada/compare/refs/tags/v0.5.26...v0.5.27
 
-diff --git a/pkgs/development/python-modules/devolo-plc-api/default.nix b/pkgs/development/python-modules/devolo-plc-api/default.nix
-index c5a0bd83137c..944c2f317f2e 100644
---- a/pkgs/development/python-modules/devolo-plc-api/default.nix
-+++ b/pkgs/development/python-modules/devolo-plc-api/default.nix
-@@ -15,8 +15,8 @@
+Changelog: https://github.com/michaeldavie/env_canada/blob/v0.5.27/CHANGELOG.md
+---
+ pkgs/development/python-modules/env-canada/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
+index cf99d4051af0..d444c06901f1 100644
+--- a/pkgs/development/python-modules/env-canada/default.nix
++++ b/pkgs/development/python-modules/env-canada/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "devolo-plc-api";
--  version = "0.9.0";
--  format = "setuptools";
-+  version = "1.0.0";
-+  format = "pyproject";
+   pname = "env-canada";
+-  version = "0.5.26";
++  version = "0.5.27";
+   format = "setuptools";
  
    disabled = pythonOlder "3.8";
- 
 @@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "2Fake";
-     repo = "devolo_plc_api";
+     owner = "michaeldavie";
+     repo = "env_canada";
      rev = "refs/tags/v${version}";
--    hash = "sha256-FBcDEEWgfV+OgHriSOZKWZPt0O89nDe2CsY3oqX/6zo=";
-+    hash = "sha256-W5wOedxl3ES5xUt98zwRTk0X23MPuJ7J3QjVCjeDM+o=";
+-    sha256 = "sha256-k8GaW88PhHgHuG4UU4ha6N8iRkZRlIKxAHrWt1Yq3G0=";
++    hash = "sha256-tZp3r0LALo32vmbeBOjHHg6sexpP+iq9WGRSob13mmE=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -46,14 +46,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--
--
-   pythonImportsCheck = [
-     "devolo_plc_api"
-   ];
- 
-   meta = with lib; {
--    description = "Python module to interact with Devolo PLC devices";
-+    description = "Module to interact with Devolo PLC devices";
-     homepage = "https://github.com/2Fake/devolo_plc_api";
-     changelog = "https://github.com/2Fake/devolo_plc_api/releases/tag/v${version}";
-     license = licenses.gpl3Only;
+   propagatedBuildInputs = [
