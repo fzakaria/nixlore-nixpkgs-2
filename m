@@ -1,41 +1,81 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roboto-serif: init at 1.007
-Date: Wed, 01 Feb 2023 01:44:35 +0000
-Message-ID: <213890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roboto-serif: init at 1.007
+Date: Wed, 01 Feb 2023 01:44:36 +0000
+Message-ID: <213890.patch.15036f26642a@nixpkgs.nixlore.dev>
+In-Reply-To: <213890@nixpkgs.nixlore.dev>
+References: <213890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213890/commits/15036f26642a53d2144aee78a98b42eb4c5ff5ea
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #213883.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213890
-base-commit: 398e21cd56b5ccc25297e0ae80f17ded41c3f5fc
+ pkgs/data/fonts/roboto-serif/default.nix | 42 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/data/fonts/roboto-serif/default.nix
+
+diff --git a/pkgs/data/fonts/roboto-serif/default.nix b/pkgs/data/fonts/roboto-serif/default.nix
+new file mode 100644
+index 000000000000..d6cc1019ccd4
+--- /dev/null
++++ b/pkgs/data/fonts/roboto-serif/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, unzip
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "roboto-serif";
++  version = "1.007";
++
++  src = fetchurl {
++    url = "https://github.com/googlefonts/roboto-serif/releases/download/v${version}/RobotoSerifFonts-v${version}.zip";
++    hash = "sha256-A14GztkTvaLBvcm1i3A0Vi9vaz77nFYYoSNggqbffFo=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    unzip
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 variable/*.ttf -t $out/share/fonts/truetype
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "The Roboto family of fonts";
++    longDescription = ''
++      Google’s signature family of fonts, the default font on Android and
++      Chrome OS, and the recommended font for Google’s visual language,
++      Material Design.
++    '';
++    homepage = "https://github.com/googlefonts/roboto-serif";
++    license = licenses.ofl;
++    maintainers = with maintainers; [ wegank ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd0415aa89f0..c53fcbbabec6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27661,6 +27661,8 @@ with pkgs;
+ 
+   roboto-mono = callPackage ../data/fonts/roboto-mono { };
+ 
++  roboto-serif = callPackage ../data/fonts/roboto-serif { };
++
+   roboto-slab = callPackage ../data/fonts/roboto-slab { };
+ 
+   hasklig = callPackage ../data/fonts/hasklig {};
