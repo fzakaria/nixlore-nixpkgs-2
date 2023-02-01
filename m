@@ -1,31 +1,28 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pjsip: enable building shared libraries
-Date: Wed, 01 Feb 2023 16:19:37 +0000
-Message-ID: <214011.patch.c2a0dc782d50@nixpkgs.nixlore.dev>
-In-Reply-To: <214011@nixpkgs.nixlore.dev>
-References: <214011@nixpkgs.nixlore.dev>
+Subject: Re: `virtualisation.docker.enableOnBoot = false` does not work
+Date: Wed, 01 Feb 2023 16:20:43 +0000
+Message-ID: <213974.c1412337714@nixpkgs.nixlore.dev>
+In-Reply-To: <213974@nixpkgs.nixlore.dev>
+References: <213974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214011/commits/c2a0dc782d5036dd71302d83ea9e79109442dd17
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213974#issuecomment-1412337714
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/pjsip/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> Also note that it has been broken for some time, so changing the default for enableOnBoot to true might make sense, since it'll prob confuse users
 
-diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
-index 781b8462a392..33747e2d669b 100644
---- a/pkgs/applications/networking/pjsip/default.nix
-+++ b/pkgs/applications/networking/pjsip/default.nix
-@@ -54,6 +54,8 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" ]
-     ++ lib.optional pythonSupport "py";
- 
-+  configureFlags = [ "--enable-shared" ];
-+
-   postInstall = ''
-     mkdir -p $out/bin
-     cp pjsip-apps/bin/pjsua-* $out/bin/pjsua
+`enableOnBoot`'s default is already `true` :eyes:
+See #21326
+
+> Problem is that wantedBy is set by the systemd service file shipped with docker.
+
+`WantedBy=` in the packaged unit file doesn't actually do anything.
+See #81138 and https://discourse.nixos.org/t/disable-a-systemd-service-while-having-it-in-nixoss-conf/12732/3
+
+Note that due to `docker.socket`, `docker.service` will start as soon as you interact with the *socket*, which includes almost every command from the `docker` cli.
+
+Can you elaborate on how you checked whether docker is auto-starting?
+Because I can't reproduce what you are describing :(
