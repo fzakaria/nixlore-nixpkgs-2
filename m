@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 01 Feb 2023 17:05:39 +0000
-Message-ID: <209870.c1412406216@nixpkgs.nixlore.dev>
-In-Reply-To: <209870@nixpkgs.nixlore.dev>
-References: <209870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.aiohue: 4.5.0 -> 4.6.1
+Date: Wed, 01 Feb 2023 21:47:12 +0000
+Message-ID: <209584.merged.1675288032@nixpkgs.nixlore.dev>
+In-Reply-To: <209584@nixpkgs.nixlore.dev>
+References: <209584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1412406216
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209584
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amjoseph-nixpkgs #206907 was merged first... Would you please rebase so that this is also merged?
+Merged into home-assistant as .
