@@ -1,40 +1,17 @@
-From: "Bouke van der Bijl" <i@bou.ke>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-bindgen-cli: 0.2.83 -> 0.2.84
-Date: Wed, 01 Feb 2023 19:43:40 +0000
-Message-ID: <214035.patch.fe776684583f@nixpkgs.nixlore.dev>
-In-Reply-To: <214035@nixpkgs.nixlore.dev>
-References: <214035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.45.1 -> 0.45.2.1
+Date: Wed, 01 Feb 2023 19:44:15 +0000
+Message-ID: <214028.r1279759616@nixpkgs.nixlore.dev>
+In-Reply-To: <214028@nixpkgs.nixlore.dev>
+References: <214028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214035/commits/fe776684583f74a7fe4817271fd30e95ffcd50ca
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214028#pullrequestreview-1279759616
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wasm-bindgen-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
-index 7f9d8fae4c24..ec336d422ab1 100644
---- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
-+++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-bindgen-cli";
--  version = "0.2.83";
-+  version = "0.2.84";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-+PWxeRL5MkIfJtfN3/DjaDlqRgBgWZMa6dBt1Q+lpd0=";
-+    sha256 = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
-   };
- 
--  cargoSha256 = "sha256-GwLeA6xLt7I+NzRaqjwVpt1pzRex1/snq30DPv4FR+g=";
-+  cargoSha256 = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Reviewed-by: wegank <wegank@users.noreply.github.com>
