@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dontmerge: stdenv: test regression on staging
-Date: Wed, 01 Feb 2023 02:06:51 +0000
-Message-ID: <213454.c1411343125@nixpkgs.nixlore.dev>
-In-Reply-To: <213454@nixpkgs.nixlore.dev>
-References: <213454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-taskmanager: odd minor release numbers are stable
+Date: Wed, 01 Feb 2023 02:11:18 +0000
+Message-ID: <213380.r1278321599@nixpkgs.nixlore.dev>
+In-Reply-To: <213380@nixpkgs.nixlore.dev>
+References: <213380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213454#issuecomment-1411343125
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213380#pullrequestreview-1278321599
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The title of this commit is wrong; I don't see any of my commits in here.
+Approved.
 
-I've squashed your commits in the commit that references your PR. I _guess_ it's still OK since this PR is for testing.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
