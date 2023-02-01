@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyopenssl: 22.1.0 -> 23.0.0
-Date: Wed, 01 Feb 2023 22:54:58 +0000
-Message-ID: <214064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyopenssl: 22.1.0 -> 23.0.0
+Date: Wed, 01 Feb 2023 22:54:59 +0000
+Message-ID: <214064.patch.fa7a52b9a90f@nixpkgs.nixlore.dev>
+In-Reply-To: <214064@nixpkgs.nixlore.dev>
+References: <214064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214064/commits/fa7a52b9a90fb03367d2a6395ebff988ddd8fd73
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,88 @@ Content-Transfer-Encoding: 8bit
 https://github.com/pyca/pyopenssl/blob/23.0.0/CHANGELOG.rst
 
 Some light reformatting and we are building the documentation now.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214064
-base-commit: d80e8093d2a2c6bde8451fded32dec03e0936168
+ .../python-modules/pyopenssl/default.nix      | 40 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index 048c47184d16..ec6acefeb49d 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -2,32 +2,36 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , openssl
+ , cryptography
+ , pytestCheckHook
+ , pretend
++, sphinxHook
++, sphinx-rtd-theme
+ , flaky
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyopenssl";
+-  version = "22.1.0";
+-
+-  outputs = [ "out" "dev" ];
++  version = "23.0.0";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     pname = "pyOpenSSL";
+     inherit version;
+-    sha256 = "sha256-eoO3snLdWVIi1nL1zimqAw8fuDdjDvIp9i5y45XOiWg=";
++    hash = "sha256-wcxfhrys78hNrafTEXXK4bFRjV9g09C7WVpngiqGim8=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-flaky-darwin-handshake-tests.patch";
+-      url = "https://github.com/pyca/pyopenssl/commit/8a75898356806784caf742e8277ef03de830ce11.patch";
+-      hash = "sha256-UVsZ8Nq1jUTZhOUAilRgdtqMYp4AN7qvWHqc6RleqRI=";
+-    })
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
++
++  nativeBuildInputs = [
++    openssl
++    sphinxHook
++    sphinx-rtd-theme
+   ];
+ 
+   postPatch = ''
+@@ -35,10 +39,17 @@ buildPythonPackage rec {
+     sed "/cryptography/ s/,<[0-9]*//g" setup.py
+   '';
+ 
+-  nativeBuildInputs = [ openssl ];
+-  propagatedBuildInputs = [ cryptography ];
++  propagatedBuildInputs = [
++    cryptography
++  ];
++
++  nativeCheckInputs = [
++    flaky
++    pretend
++    pytestCheckHook
++  ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook pretend flaky ];
++  __darwinAllowLocalNetworking = true;
+ 
+   preCheck = ''
+     export LANG="en_US.UTF-8"
+@@ -82,6 +93,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python wrapper around the OpenSSL library";
+     homepage = "https://github.com/pyca/pyopenssl";
++    changelog = "https://github.com/pyca/pyopenssl/blob/${version}/CHANGELOG.rst";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ SuperSandro2000 ];
+   };
