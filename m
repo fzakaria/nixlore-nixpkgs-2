@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc/11: apply upstream fix 103910 so openjdk builds
-Date: Wed, 01 Feb 2023 16:23:00 +0000
-Message-ID: <212363.c1412341297@nixpkgs.nixlore.dev>
-In-Reply-To: <212363@nixpkgs.nixlore.dev>
-References: <212363@nixpkgs.nixlore.dev>
+Subject: Re: Bcachefs patches no longer apply on linuxPackages_latest (6.1.6+)
+Date: Wed, 01 Feb 2023 19:39:05 +0000
+Message-ID: <212086.c1412620871@nixpkgs.nixlore.dev>
+In-Reply-To: <212086@nixpkgs.nixlore.dev>
+References: <212086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212363#issuecomment-1412341297
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212086#issuecomment-1412620871
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(On current `staging-next` any `gcc11` changes shouldn't cause a big rebuild anymore.)
+While there isn't a conclusion on how to handle `bcachefs`, can it be marked broken?
