@@ -1,60 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wallabag: 2.5.2 -> 2.5.3
-Date: Wed, 01 Feb 2023 13:11:01 +0000
-Message-ID: <213966.patch.98c6798b1024@nixpkgs.nixlore.dev>
-In-Reply-To: <213966@nixpkgs.nixlore.dev>
-References: <213966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-epub: init at unstable-2022-12-25
+Date: Wed, 01 Feb 2023 13:13:45 +0000
+Message-ID: <213853.rc1093201351@nixpkgs.nixlore.dev>
+In-Reply-To: <213853.rc1092788595@nixpkgs.nixlore.dev>
+References: <213853@nixpkgs.nixlore.dev> <213853.rc1092788595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213966/commits/98c6798b10247ada432dca92ef5ca47d877ea23a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213853#discussion_r1093201351
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wallabag/wallabag/releases/tag/2.5.3
+> diff --git a/pkgs/tools/text/mdbook-epub/default.nix b/pkgs/tools/text/mdbook-epub/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    bzip2
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    CoreServices
+> +  ];
+> +
+> +  passthru = {
+> +    tests = {
+> +      inherit nix;
 
-Fixes two security issues, were an authorized user could
-- export other users entries
-- modify or delete other user's annotations
+mdbook is a dependency of nix, that's why nix is added as a test, which is not applicable to mdbook-epub.
 
-Fixes: CVE-2023-0609, CVE-2023-0610
----
- pkgs/servers/web-apps/wallabag/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-index 955eac2c6c33..4fb9c43380da 100644
---- a/pkgs/servers/web-apps/wallabag/default.nix
-+++ b/pkgs/servers/web-apps/wallabag/default.nix
-@@ -16,7 +16,7 @@
- 
- let
-   pname = "wallabag";
--  version = "2.5.2";
-+  version = "2.5.3";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
-       "https://static.wallabag.org/releases/wallabag-release-${version}.tar.gz"
-       "https://github.com/wallabag/wallabag/releases/download/${version}/wallabag-${version}.tar.gz"
-     ];
--    hash = "sha256-Q989SorGPm3KBuQhGAinYU6HGIa9RrhtRPvwGALU6jk=";
-+    hash = "sha256-a30z9rdXcfc2eVuShEobgDWWHr9TfMwq9WwaWdrI3QU=";
-   };
- 
-   patches = [
-@@ -45,8 +45,12 @@ stdenv.mkDerivation {
-   dontBuild = true;
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir $out
-     cp -R * $out/
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+If you follow the linked thread closely you would find that there's currently no direct benefit from removing that darwin inherit. Just keep it as-is is fine (given that it's indeed a dependency of mdbook-epub).
