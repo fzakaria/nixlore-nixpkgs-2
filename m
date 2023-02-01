@@ -1,16 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.mpi4py` fails tests with segfault on unstable
-Date: Wed, 01 Feb 2023 13:09:58 +0000
-Message-ID: <212220.c1412033328@nixpkgs.nixlore.dev>
-In-Reply-To: <212220@nixpkgs.nixlore.dev>
-References: <212220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: cleaned up iconv dependencies of inputs to synthpop
+Date: Wed, 01 Feb 2023 13:55:02 +0000
+Message-ID: <212539.c1412097698@nixpkgs.nixlore.dev>
+In-Reply-To: <212539@nixpkgs.nixlore.dev>
+References: <212539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212220#issuecomment-1412033328
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212539#issuecomment-1412097698
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hmenke I agree, that we should update libfabric at some point, but at least we have everything in a well working state right now.  IMHO that should have higher priority than updating at any cost.
-I would expect that we can either find a proper solution to fix the problem or that, ideally, libfabric is fixed upstream. Is someone willing to report this issue upstream?
+Done - thanks. Yes, you're right about this only being needed for aarch64. Synthpop already built fine on x86 for me too. I didn't dig too deep on the root cause, but something was missing libiconv on aarch64-darwin. With this patch, the library continues to build fine on x86.
