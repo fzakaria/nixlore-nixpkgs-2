@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-lint-js: 2.9.0 -> 2.11.0
-Date: Wed, 01 Feb 2023 03:49:24 +0000
-Message-ID: <213887.merged.1675223364@nixpkgs.nixlore.dev>
-In-Reply-To: <213887@nixpkgs.nixlore.dev>
-References: <213887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-terminal: init at 5.4.34
+Date: Wed, 01 Feb 2023 03:49:26 +0000
+Message-ID: <213894.rc1092737402@nixpkgs.nixlore.dev>
+In-Reply-To: <213894.patch.c6b19541909c@nixpkgs.nixlore.dev>
+References: <213894@nixpkgs.nixlore.dev> <213894.patch.c6b19541909c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213887
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213894#discussion_r1092737402
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a9605fda7edf1e26268a5a35df39f80294a6d97.
+> diff --git a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  buildInputs = [
+> +    dtkwidget
+> +    dde-qt-dbus-factory
+> +    qtx11extras
+> +    at-spi2-core
+> +    libsecret
+> +    chrpath
+> +    lxqt.lxqt-build-tools
+
+Aren't this a native build input? Please set strictDeps if possible.
