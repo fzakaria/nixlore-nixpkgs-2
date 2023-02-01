@@ -1,17 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Tue, 31 Jan 2023 22:56:52 +0000
-Message-ID: <206559.c1411183324@nixpkgs.nixlore.dev>
-In-Reply-To: <206559@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_[staging]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
+Date: Wed, 01 Feb 2023 16:04:17 +0000
+Message-ID: <206907.merged.1675267457@nixpkgs.nixlore.dev>
+In-Reply-To: <206907@nixpkgs.nixlore.dev>
+References: <206907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1411183324
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206907
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed the NixOS tests at https://github.com/NixOS/nixpkgs/commit/5a9d6a9832241a1d6c171d77357d91d01c523eb0
-
-However, I had to replace several waits for windows with sleeps, which is unfortunate. If anybody knows a better way to get this working, that’d be great!
+Merged into staging as b3195fa1aff668f3754d00b5b39953c5dbe10f52.
