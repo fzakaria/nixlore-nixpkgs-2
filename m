@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgt: 1.0.84 -> 1.0.85
-Date: Wed, 01 Feb 2023 09:18:24 +0000
-Message-ID: <213870.merged.1675243104@nixpkgs.nixlore.dev>
-In-Reply-To: <213870@nixpkgs.nixlore.dev>
-References: <213870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.etebase: 0.31.5 -> 0.31.6
+Date: Wed, 01 Feb 2023 09:18:36 +0000
+Message-ID: <213937.c1411720099@nixpkgs.nixlore.dev>
+In-Reply-To: <213937@nixpkgs.nixlore.dev>
+References: <213937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213870
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213937#issuecomment-1411720099
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c2f97e20782e6bbb4b264440fc201f6637f7390.
+`etesync-dav` is failing on overridden dependencies, unrelated to this PR.
