@@ -1,31 +1,33 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/14]_stdenv:_gcc=5F11_=E2=86=92_gcc=5F12?=
-Date: Wed, 01 Feb 2023 08:11:46 +0000
-Message-ID: <213931.patch.b59e259c4f05@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] linux/hardened: make GCC_STRUCTLEAK optional since it isn't an option with GCC 12
+Date: Wed, 01 Feb 2023 08:11:47 +0000
+Message-ID: <213931.patch.bbdd3ebef37b@nixpkgs.nixlore.dev>
 In-Reply-To: <213931@nixpkgs.nixlore.dev>
 References: <213931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213931/commits/b59e259c4f05f6aea9fc6dc5d23b187f1a752d96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213931/commits/bbdd3ebef37b6d59cb43d604936dcfdab572d204
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/hardened/config.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5c18da67c27d..df71d2dba62d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14258,7 +14258,7 @@ with pkgs;
-       num =
-         if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
-         else if (stdenv.targetPlatform.isAarch64 && stdenv.isLinux) then 9
--        else 11;
-+        else 12;
-       numS = toString num;
-     in {
-       gcc = pkgs.${"gcc${numS}"};
+diff --git a/pkgs/os-specific/linux/kernel/hardened/config.nix b/pkgs/os-specific/linux/kernel/hardened/config.nix
+index 198cd8681646..efc64e81af55 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened/config.nix
+@@ -65,8 +65,8 @@ assert (stdenv.hostPlatform.isx86_64 -> versions.majorMinor version != "5.4");
+   # Gather additional entropy at boot time for systems that may not have appropriate entropy sources.
+   GCC_PLUGIN_LATENT_ENTROPY = yes;
+ 
+-  GCC_PLUGIN_STRUCTLEAK = yes; # A port of the PaX structleak plugin
+-  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = yes; # Also cover structs passed by address
++  GCC_PLUGIN_STRUCTLEAK = option yes; # A port of the PaX structleak plugin
++  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL = option yes; # Also cover structs passed by address
+   GCC_PLUGIN_STACKLEAK = whenAtLeast "4.20" yes; # A port of the PaX stackleak plugin
+   GCC_PLUGIN_RANDSTRUCT = whenOlder "5.19" yes; # A port of the PaX randstruct plugin
+   GCC_PLUGIN_RANDSTRUCT_PERFORMANCE = whenOlder "5.19" yes;
