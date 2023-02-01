@@ -1,39 +1,52 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinocchio: 2.6.14 -> 2.6.15
-Date: Wed, 01 Feb 2023 09:32:00 +0000
-Message-ID: <213942.patch.4cebd0b7853c@nixpkgs.nixlore.dev>
-In-Reply-To: <213942@nixpkgs.nixlore.dev>
-References: <213942@nixpkgs.nixlore.dev>
+Subject: k3s: package all supported versions
+Date: Wed, 01 Feb 2023 09:32:48 +0000
+Message-ID: <213943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213942/commits/4cebd0b7853ccb88af4ebfd564f8d61c6d8f06a7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213943
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pinocchio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+K3s, just like with normal k8s, has a very specific [version skew policy](https://kubernetes.io/releases/version-skew-policy/#supported-component-upgrade-order).
 
-diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-index 4cf69bb795b1..df42dea81a5c 100644
---- a/pkgs/development/libraries/pinocchio/default.nix
-+++ b/pkgs/development/libraries/pinocchio/default.nix
-@@ -11,14 +11,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pinocchio";
--  version = "2.6.14";
-+  version = "2.6.15";
- 
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-3dPGeWnIVIErLnd+mxwudTj4qHyN2k7H94EsHYmKV1I=";
-+    hash = "sha256-bnm5nbb0mKw76k2J2Qi04n7bmfzadtqV/AmnWSzbb+0=";
-   };
- 
-   # error: use of undeclared identifier '__sincos'
+Summarizing, to have a successful HA cluster upgrade, you need to:
+
+1. Upgrade your server nodes to the latest *patch* version available. One node at a time.
+2. Do the same operation with worker nodes, in no particular order.
+3. Repeat steps 1-2, but this time upgrading to the latest patch version in the *next minor* version.
+4. Repeat step 3 until reached the *desired minor* version.
+
+Latest k3s in NixOS 22.05: https://github.com/NixOS/nixpkgs/blob/0874168639713f547c05947c76124f78441ea46c/pkgs/applications/networking/cluster/k3s/default.nix#L49
+
+And in Nixos 22.11: https://github.com/NixOS/nixpkgs/blob/0218941ea68b4c625533bead7bbb94ccce52dceb/pkgs/applications/networking/cluster/k3s/default.nix#L50
+
+**There's no 1.24.x version available** AFAICS.
+
+This problem unnecessarily complicates the upgrade from NixOS 22.05 to 21.11.
+
+### Expected behavior
+A similar problem happens with python, and nixpkgs has `python38`, `python39`, `python310` and `python311` packages. Of course, there's a default rolling `python3` one too.
+
+I would expect to be able to have the same structure for k3s. There should be `k3s123`, `k3s124`, `k3s125`, `k3s126`... and a `k3s` one which points to the latest release always.
+
+That would allow decoupling k3s from NixOS upgrades. It would also let us keep on getting patch updates for older k3s versions in newer NixOS systems (which BTW is a requirement for a safe upgrade, as indicated above).
+
+Given k8s clusters leverage critical production deployments usually, and upgrades involve drain of nodes and a lot of specific processes, I think this enhancement is very important and would make NixOS an even better candidate for a base system for these kind of workloads.
+
+### Additional context
+See [this related forum question](https://discourse.nixos.org/t/recommended-way-to-upgrade-k3s/24103).
+
+In [this announcement](https://kubernetes.io/blog/2021/07/20/new-kubernetes-release-cadence/) and [this page](https://endoflife.date/kubernetes) you can read that the release cadence of kubernetes is about 3 minor versions per year. NixOS' has 2 stable versions per year. This means that, even if the k3s package is up to date all the time, **the same problem will happen in every stable NixOS release**.
+
+### Notify maintainers
+
+@euank @mic92 @superherointj
+
+@moduon MT-1718
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213943
