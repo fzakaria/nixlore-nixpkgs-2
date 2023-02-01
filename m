@@ -1,25 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: add withIasl option
-Date: Wed, 01 Feb 2023 01:45:40 +0000
-Message-ID: <213825.rc1092666182@nixpkgs.nixlore.dev>
-In-Reply-To: <213825.patch.6a73e4303e0f@nixpkgs.nixlore.dev>
-References: <213825@nixpkgs.nixlore.dev> <213825.patch.6a73e4303e0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 2.0.9 -> 2.0.10
+Date: Wed, 01 Feb 2023 01:47:51 +0000
+Message-ID: <213813.merged.1675216071@nixpkgs.nixlore.dev>
+In-Reply-To: <213813@nixpkgs.nixlore.dev>
+References: <213813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213825#discussion_r1092666182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213813
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-> @@ -57,7 +58,9 @@ let
->        buildPhase = ''
->          export CROSSGCC_VERSION=$(cat .crossgcc_version)
->          make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
-> -      '';
-> +      '' + (lib.optionalString withIasl ''
-> +        make iasl CPUS=$NIX_BUILD_CORES DEST=$out
-> +      '');
-
-I think we should rework this part. setting `makeFlags` and so on instead of override buildPhase.
+Merged into master as e7c66e1d78fdc7da61dc04ca0f94a8d59b034d5a.
