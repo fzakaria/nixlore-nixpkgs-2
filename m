@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.11] libtiff: add patch for CVE-2022-48281
-Date: Wed, 01 Feb 2023 00:32:59 +0000
-Message-ID: <213833.merged.1675211579@nixpkgs.nixlore.dev>
-In-Reply-To: <213833@nixpkgs.nixlore.dev>
-References: <213833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: apply patch to fix thin archive reading
+Date: Wed, 01 Feb 2023 00:36:08 +0000
+Message-ID: <213873.c1411269851@nixpkgs.nixlore.dev>
+In-Reply-To: <213873@nixpkgs.nixlore.dev>
+References: <213873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213833
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213873#issuecomment-1411269851
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.11 as f08c213b23c9219c78c73cc874a1076dea749f35.
+I don't think these two commits are in 1.67.0
