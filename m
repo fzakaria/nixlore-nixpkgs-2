@@ -1,30 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Stash-bin: Init at 0.18.0
-Date: Wed, 01 Feb 2023 17:15:21 +0000
-Message-ID: <210307.rc1093515705@nixpkgs.nixlore.dev>
-In-Reply-To: <210307.patch.b12ca265772f@nixpkgs.nixlore.dev>
-References: <210307@nixpkgs.nixlore.dev> <210307.patch.b12ca265772f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: option to enable speech synthesis
+Date: Wed, 01 Feb 2023 20:28:42 +0000
+Message-ID: <210453.c1412681438@nixpkgs.nixlore.dev>
+In-Reply-To: <210453@nixpkgs.nixlore.dev>
+References: <210453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210307#discussion_r1093515705
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210453#issuecomment-1412681438
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/stash-bin.nix b/nixos/modules/services/misc/stash-bin.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +        openssl
-> +        sqlite
-> +        ffmpeg
-> +      ];
-> +    in
-> +    {
-> +      systemd.services.stash = {
-> +        description = mdDoc "Stash daemon";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-        description = "Stash daemon";
-```
-this isn't a nixos option, only those need `mdDoc`.
+https://discourse.nixos.org/t/no-tts-in-reader-mode-in-firefox/19475/4
