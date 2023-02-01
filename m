@@ -1,15 +1,15 @@
-From: "Slabity" <Slabity@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Radeon RX 7900 XTX not supported
-Date: Tue, 31 Jan 2023 23:17:12 +0000
-Message-ID: <207552.c1411205953@nixpkgs.nixlore.dev>
-In-Reply-To: <207552@nixpkgs.nixlore.dev>
-References: <207552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golden-cheetah: add AppImage derivation
+Date: Wed, 01 Feb 2023 02:36:58 +0000
+Message-ID: <207081.c1411370588@nixpkgs.nixlore.dev>
+In-Reply-To: <207081@nixpkgs.nixlore.dev>
+References: <207081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1411205953
-X-GitHub-Login: Slabity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207081#issuecomment-1411370588
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, has anyone here been able to get the USB-C port on these cards to work on NixOS? If so, are there any other changes required to get it to function properly?
+I respect @SuperSandro2000's opinion, but my preference would be to have two separate packages. There are many examples of source built versus release binaries in nixpkgs, and I would personally prefer to not use appimages if possible.
