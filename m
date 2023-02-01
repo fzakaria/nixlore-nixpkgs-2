@@ -1,39 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "roman" <roman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.eigenpy: 2.9.1 -> 2.9.2
-Date: Wed, 01 Feb 2023 23:14:33 +0000
-Message-ID: <214068.patch.d3a2d24853ce@nixpkgs.nixlore.dev>
-In-Reply-To: <214068@nixpkgs.nixlore.dev>
-References: <214068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] locate-dominating-file: fix Darwin build
+Date: Wed, 01 Feb 2023 23:19:20 +0000
+Message-ID: <214069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214068/commits/d3a2d24853ce2971ee3685c58b0ef8949460f807
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214069
+X-GitHub-Login: roman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
-index 66e6441c588d..19f265a7c39e 100644
---- a/pkgs/development/python-modules/eigenpy/default.nix
-+++ b/pkgs/development/python-modules/eigenpy/default.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenpy";
--  version = "2.9.1";
-+  version = "2.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "stack-of-tasks";
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-R+j68l2N+Qb2uqdl+Ng6nwj8O3YhqXgnYZBIzZ06aRA=";
-+    hash = "sha256-h088il9gih1rJJKOI09qq2180DxbxCAVZcgBXWh8aVk=";
-   };
- 
-   strictDeps = true;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Discovered that some elements of this script were not portable in macOS. This PR uses `resholve` to ensure this utility works on macOS machines as well as linux machines.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214069
+base-commit: 36ae005edf18e5c16431cb6e630edab30afd7597
