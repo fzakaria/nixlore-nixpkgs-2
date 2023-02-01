@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tanka: 0.23.1 -> 0.24.0
-Date: Wed, 01 Feb 2023 13:56:45 +0000
-Message-ID: <213979.patch.89aa0e65d367@nixpkgs.nixlore.dev>
-In-Reply-To: <213979@nixpkgs.nixlore.dev>
-References: <213979@nixpkgs.nixlore.dev>
+Subject: Re: k3s: package all supported versions
+Date: Wed, 01 Feb 2023 14:00:04 +0000
+Message-ID: <213943.c1412104513@nixpkgs.nixlore.dev>
+In-Reply-To: <213943@nixpkgs.nixlore.dev>
+References: <213943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213979/commits/89aa0e65d367522f5ea7f365d9b0acccf554e037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213943#issuecomment-1412104513
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tanka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Top-level as:
+```
+k3s_1_23 = callPackage ../applications/networking/cluster/k3s/1_23 { };
+k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
+k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
+k3s_1_26 = callPackage ../applications/networking/cluster/k3s/1_26 { };
+k3s = k3s_1_26;
+```
+Each version in it's own folder because patches, update script, tests might differ between versions; and old versions will be deleted eventually and deleting one version shouldn't affect others.
+Sharing mostly meta between versions (from k3s.meta).
 
-diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
-index 010527121e57..29727e0a697d 100644
---- a/pkgs/applications/networking/cluster/tanka/default.nix
-+++ b/pkgs/applications/networking/cluster/tanka/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tanka";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-exPFlcbku51Bs/YISRyjl8iwLYRVS9ltRQPpd/QpnWk=";
-+    sha256 = "sha256-RZLmbf9ginMbFAaUKL5mK5HIYQslP8Vu8zdh1OJ1P1Y=";
-   };
- 
--  vendorSha256 = "sha256-eo4B2p5Yo1r5jro49mSetp9AFYhcTXbyy7wGuaFwbb0=";
-+  vendorHash = "sha256-g9e0NesI7WdaTHZ57XRlo8as3IWAFlFW4nkyf6+kd40=";
- 
-   doCheck = false;
- 
+Will this do?
+
+Any **specific** idea on how the 'smooth' upgrade should happen? Or just having versions is enough for your use case?
