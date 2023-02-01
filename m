@@ -1,40 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python310Packages.ailment: 9.2.35 -> 9.2.36
-Date: Wed, 01 Feb 2023 07:04:34 +0000
-Message-ID: <213922.patch.3e99ca213eca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python310Packages.pyvex: 9.2.35 -> 9.2.36
+Date: Wed, 01 Feb 2023 07:04:35 +0000
+Message-ID: <213922.patch.597549b1e9f1@nixpkgs.nixlore.dev>
 In-Reply-To: <213922@nixpkgs.nixlore.dev>
 References: <213922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213922/commits/3e99ca213eca05143385bf795dcd6aa637d1621a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213922/commits/597549b1e9f16b2c95c3c8ee732a0a43ac7c30f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ailment/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvex/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index d5ec32348e75..2e878b014cc2 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index 7c647293176c..58523a13b066 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "ailment";
+   pname = "pyvex";
 -  version = "9.2.35";
 +  version = "9.2.36";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-t4t9TATmskvi/Qr9Eje7l+tRiKa+NiwI+KVYqEiSNgo=";
-+    hash = "sha256-PEX2SanglMqjtJHuH+gA5dnikh7qqLFiXbmrcIzs1+A=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-4qLfwzJhmcB1CwWTOvgX9qzYSfd2f3WOcXh+Aer1O3I=";
++    hash = "sha256-KV/fkgYUt8hfpGxDO3CNNrC91BaI9W8T2mr2H4eJdxo=";
    };
  
    nativeBuildInputs = [
