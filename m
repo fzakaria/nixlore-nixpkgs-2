@@ -1,30 +1,19 @@
-From: "necauqua" <necauqua@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logseq: Fix publishing graph
-Date: Wed, 01 Feb 2023 11:20:19 +0000
-Message-ID: <205057.c1411896902@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 14:39:39 +0000
+Message-ID: <205057.c1412168388@nixpkgs.nixlore.dev>
 In-Reply-To: <205057@nixpkgs.nixlore.dev>
 References: <205057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205057#issuecomment-1411896902
-X-GitHub-Login: necauqua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205057#issuecomment-1412168388
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that this change broke Logseq Sync:
-On start it asks for the password and then hangs (and sometimes unhangs and you can use logseq, but the sync is off - or you can cancel the password prompt).
-The log shows
-```
-Error occurred in handler for 'main': [Error: Failed to create napi buffer] { code: 'Unknown' }
-Error occurred in handler for 'main': [Error: Failed to create napi buffer] { code: 'Unknown' }
-Error occurred in handler for 'main': [Error: cannot age decrypt: Header is invalid] { code: 'InvalidArg' }
-```
-Logseq version is 0.8.16 ([b5b1a46](https://github.com/logseq/logseq/commit/b5b1a46))
+Looks  like Logseq Sync is a paid and limited feature. Unfortunately, I have no way of testing this.
 
-And if I roll back to when it wasn't an appimage the version and commit are the same and everything works (except publishing I guess), although it still shows this one error line in logs
-```
-Error occurred in handler for 'main': [Error: cannot age decrypt: Header is invalid] { code: 'InvalidArg' }
-```
+FYI they both use AppImage, the major difference is that prior to my PR the contents were extracted into the /nix/store (a read-only location) and now it's run with appimage-run which extracts the AppImage to a user's XDG folder (I think its the cache folder --> /home/user/.cache/...). Maybe appimage-run misses a step that mkDerivation does, I don't know 🫥 
 
-Soo creating native nodejs buffers broke or something?.
+Have you tried opening the developer console? (Ctrl+shift+I) Maybe there's more information there?
