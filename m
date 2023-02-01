@@ -1,19 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd-autopilot: 0.4.10 -> 0.4.11
-Date: Wed, 01 Feb 2023 17:55:25 +0000
-Message-ID: <214009.c1412484027@nixpkgs.nixlore.dev>
-In-Reply-To: <214009@nixpkgs.nixlore.dev>
-References: <214009@nixpkgs.nixlore.dev>
+Subject: python-starlark-go
+Date: Wed, 01 Feb 2023 17:56:00 +0000
+Message-ID: <214027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214009#issuecomment-1412484027
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214027
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214009` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Provides Python bindings for the Starlark programming language.
 
-  1 package built:
+**Metadata**
 
-- argocd-autopilot
+* homepage URL: https://github.com/caketop/python-starlark-go
+* source URL: https://github.com/caketop/python-starlark-go
+* license: Apache-2.0 license
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214027
