@@ -1,60 +1,34 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pikchr: enable tcl support
-Date: Wed, 01 Feb 2023 16:07:24 +0000
-Message-ID: <214010.patch.7f0ebaecd107@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] libepoxy: fix build without x11 support
+Date: Wed, 01 Feb 2023 16:07:25 +0000
+Message-ID: <214010.patch.f1df7a9788bf@nixpkgs.nixlore.dev>
 In-Reply-To: <214010@nixpkgs.nixlore.dev>
 References: <214010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/7f0ebaecd107960cce9fc8e15ec73a0ef71de816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/f1df7a9788bff637448248abb236ab532ce15756
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/pikchr/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/development/libraries/libepoxy/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/graphics/pikchr/default.nix b/pkgs/tools/graphics/pikchr/default.nix
-index aed3d485c4ad..d750d243fc36 100644
---- a/pkgs/tools/graphics/pikchr/default.nix
-+++ b/pkgs/tools/graphics/pikchr/default.nix
-@@ -1,6 +1,9 @@
- { lib
- , stdenv
- , fetchfossil
-+, tcl
-+
-+, enableTcl ? true
- }:
+diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
+index 196ac1afaae5..8b35097778de 100644
+--- a/pkgs/development/libraries/libepoxy/default.nix
++++ b/pkgs/development/libraries/libepoxy/default.nix
+@@ -50,8 +50,10 @@ stdenv.mkDerivation rec {
+   ];
  
- stdenv.mkDerivation {
-@@ -19,14 +22,27 @@ stdenv.mkDerivation {
-     substituteInPlace Makefile --replace open "test -f"
-   '';
+   mesonFlags = [
+-    "-Dtests=${if doCheck then "true" else "false"}"
++    "-Degl=${if x11Support then "yes" else "no"}"
+     "-Dglx=${if x11Support then "yes" else "no"}"
++    "-Dtests=${lib.boolToString doCheck}"
++    "-Dx11=${lib.boolToString x11Support}"
+   ];
  
-+  nativeBuildInputs = lib.optional enableTcl tcl.tclPackageHook;
-+
-+  buildInputs = lib.optional enableTcl tcl;
-+
-   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
- 
-+  buildFlags = [ "pikchr" ] ++ lib.optional enableTcl "piktcl";
-+
-   installPhase = ''
-+    runHook preInstall
-     install -Dm755 pikchr $out/bin/pikchr
-     install -Dm755 pikchr.out $out/lib/pikchr.o
-     install -Dm644 pikchr.h $out/include/pikchr.h
-+  '' + lib.optionalString enableTcl ''
-+    cp -r piktcl $out/lib/piktcl
-+  '' + ''
-+    runHook postInstall
-   '';
- 
-+  dontWrapTclBinaries = true;
-+
-   doCheck = true;
-   checkTarget = "test";
- 
+   NIX_CFLAGS_COMPILE = lib.optionalString x11Support ''-DLIBGL_PATH="${getLib libGL}/lib"'';
