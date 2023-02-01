@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] deepin(artwork): init at 20.8
-Date: Wed, 01 Feb 2023 02:05:21 +0000
-Message-ID: <212905.c1411341342@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 02:07:44 +0000
+Message-ID: <212905.r1278318363@nixpkgs.nixlore.dev>
 In-Reply-To: <212905@nixpkgs.nixlore.dev>
 References: <212905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212905#issuecomment-1411341342
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212905#pullrequestreview-1278318363
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/821
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
