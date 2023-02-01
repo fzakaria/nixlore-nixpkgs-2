@@ -1,43 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nimPackages.eris: init at 20230201
-Date: Wed, 01 Feb 2023 20:11:23 +0000
-Message-ID: <214037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nimPackages.preserves: init at 20221102
+Date: Wed, 01 Feb 2023 20:11:24 +0000
+Message-ID: <214037.patch.e2f9a36dcd8f@nixpkgs.nixlore.dev>
+In-Reply-To: <214037@nixpkgs.nixlore.dev>
+References: <214037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214037/commits/e2f9a36dcd8f79ebb65d0576571f9f19e4652131
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Nim implementation of [ERIS](https://eris.codeberg.page).
-
-https://codeberg.org/eris/nim-eris
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214037
-base-commit: b6f3d9cbeadb3b6364d479e848ca91cfd40b08f6
+ .../nim-packages/preserves/default.nix        | 20 +++++++++++++++++++
+ pkgs/top-level/nim-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/nim-packages/preserves/default.nix
+
+diff --git a/pkgs/development/nim-packages/preserves/default.nix b/pkgs/development/nim-packages/preserves/default.nix
+new file mode 100644
+index 000000000000..251975bcad6e
+--- /dev/null
++++ b/pkgs/development/nim-packages/preserves/default.nix
+@@ -0,0 +1,20 @@
++{ lib, stdenv, buildNimPackage, fetchFromGitea, npeg }:
++
++buildNimPackage rec {
++  pname = "preserves";
++  version = "20221102";
++  src = fetchFromGitea {
++    domain = "git.syndicate-lang.org";
++    owner = "ehmry";
++    repo = "${pname}-nim";
++    rev = version;
++    hash = "sha256-oRsq1ugtrOvTn23596BXRy71TQZ4h/Vv6JGqBTZdoKY=";
++  };
++  propagatedBuildInputs = [ npeg ];
++  doCheck = !stdenv.isDarwin;
++  meta = src.meta // {
++    description = "Nim implementation of the Preserves data language";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ ehmry ];
++  };
++}
+diff --git a/pkgs/top-level/nim-packages.nix b/pkgs/top-level/nim-packages.nix
+index ddd33e151ebf..bdcd88142a06 100644
+--- a/pkgs/top-level/nim-packages.nix
++++ b/pkgs/top-level/nim-packages.nix
+@@ -67,6 +67,8 @@ lib.makeScope newScope (self:
+ 
+     pixie = callPackage ../development/nim-packages/pixie { };
+ 
++    preserves = callPackage ../development/nim-packages/preserves { };
++
+     redis = callPackage ../development/nim-packages/redis { };
+ 
+     redpool = callPackage ../development/nim-packages/redpool { };
