@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] home-assistant: 2023.1.7 -> 2023.2.0
-Date: Wed, 01 Feb 2023 23:24:58 +0000
-Message-ID: <214070.rc1093844996@nixpkgs.nixlore.dev>
-In-Reply-To: <214070.patch.d520a5af4456@nixpkgs.nixlore.dev>
-References: <214070@nixpkgs.nixlore.dev> <214070.patch.d520a5af4456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow: 9.3.0 -> 9.4.0
+Date: Wed, 01 Feb 2023 23:28:02 +0000
+Message-ID: <214060.c1412900816@nixpkgs.nixlore.dev>
+In-Reply-To: <214060@nixpkgs.nixlore.dev>
+References: <214060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070#discussion_r1093844996
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214060#issuecomment-1412900816
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-> @@ -1509,8 +1619,7 @@
->        pyhomeworks
->      ];
->      "honeywell" = ps: with ps; [
-> -      somecomfort
-> -    ];
-> +    ]; # missing inputs: aiosomecomfort
-
-Newly missing dependency. @dotlambda
+@ofborg build python3Packages.pillow
