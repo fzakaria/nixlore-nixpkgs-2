@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
-Date: Wed, 01 Feb 2023 00:58:28 +0000
-Message-ID: <163568.rc1092642226@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 00:58:37 +0000
+Message-ID: <163568.rc1092642312@nixpkgs.nixlore.dev>
 In-Reply-To: <163568.patch.e2fa5eea4540@nixpkgs.nixlore.dev>
 References: <163568@nixpkgs.nixlore.dev> <163568.patch.e2fa5eea4540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r1092642226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r1092642312
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,11 @@ Content-Transfer-Encoding: 8bit
 > +{ lib
 > +, fetchFromGitHub
 > +, python3Packages
+> +, ffmpeg
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
 
 ```suggestion
-, python3
+python3.pkgs.buildPythonApplication rec {
 ```
