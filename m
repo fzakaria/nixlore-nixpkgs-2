@@ -1,17 +1,21 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't discard string context from ContentAddressed derivations
-Date: Wed, 01 Feb 2023 21:46:22 +0000
-Message-ID: <214044.c1412779561@nixpkgs.nixlore.dev>
-In-Reply-To: <214044@nixpkgs.nixlore.dev>
-References: <214044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_20: 1.20rc3 -> 1.20
+Date: Wed, 01 Feb 2023 21:49:44 +0000
+Message-ID: <214047.c1412782709@nixpkgs.nixlore.dev>
+In-Reply-To: <214047@nixpkgs.nixlore.dev>
+References: <214047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214044#issuecomment-1412779561
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214047#issuecomment-1412782709
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @trofi, thanks for the heads-up!
-
-I am not currently using CA derivations so this will not directly affect me, but I guess that this should be an extra motivation to fix the underlying bug in nix, as it could bite us again if CA derivations would become more widely used.
+Failures are just the skopeo passthru test, version is wrong but it still runs.
+```
+building '/nix/store/jp0fal6nah2j436vjgs86qzwspb3984f-skopeo-1.11.0-test-version.drv'...
+Version string '1.11.0' not found!
+The output was:
+skopeo version 1.11.1-dev
+```
