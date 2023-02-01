@@ -1,21 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dontmerge: stdenv: test regression on staging
-Date: Wed, 01 Feb 2023 02:26:51 +0000
-Message-ID: <213454.r1278333551@nixpkgs.nixlore.dev>
-In-Reply-To: <213454@nixpkgs.nixlore.dev>
-References: <213454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agdsn-zsh-config: init at 0.6.0
+Date: Wed, 01 Feb 2023 02:27:36 +0000
+Message-ID: <213206.rc1092695913@nixpkgs.nixlore.dev>
+In-Reply-To: <213206.patch.8236410735c8@nixpkgs.nixlore.dev>
+References: <213206@nixpkgs.nixlore.dev> <213206.patch.8236410735c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213454#pullrequestreview-1278333551
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213206#discussion_r1092695913
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/shells/zsh/agdsn-zsh-config/default.nix b/pkgs/shells/zsh/agdsn-zsh-config/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "sha256-/l2fE4ZsZ6f89fYG9sTEV1mrXZ3MLXx6K3CTUQHiAsc=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  strictDeps = true;
+> +  buildInputs = [ zsh coreutils procps ]
+> +    ++ optional stdenv.isLinux inetutils;
 
-I still don't see https://github.com/NixOS/nixpkgs/pull/206907 anywhere in the commit history of this PR, as [you claimed here](https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1411231385).
-
-As I pointed out, https://github.com/NixOS/nixpkgs/pull/206907 isn't rebased past https://github.com/NixOS/nixpkgs/pull/213185 so there is no way to make a clean comparison without mangling one PR or the other.
-
-That's why we wait for them to once again have a common ancestor.  This will have to happen in order for one of them to merge and the other to be merge-eligible.
+Why are these buildInputs added?
