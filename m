@@ -1,27 +1,19 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "msm-code" <msm-code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
-Date: Wed, 01 Feb 2023 00:41:17 +0000
-Message-ID: <212331.rc1092632225@nixpkgs.nixlore.dev>
-In-Reply-To: <212331.rc1091851235@nixpkgs.nixlore.dev>
-References: <212331@nixpkgs.nixlore.dev> <212331.rc1091851235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jazz2: init at 1.8.0
+Date: Wed, 01 Feb 2023 00:41:37 +0000
+Message-ID: <212426.c1411273676@nixpkgs.nixlore.dev>
+In-Reply-To: <212426@nixpkgs.nixlore.dev>
+References: <212426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331#discussion_r1092632225
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212426#issuecomment-1411273676
+X-GitHub-Login: msm-code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  # case of no tests here
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "laszip" ];
-> +
-> +  meta = with lib; {
-> +    description = "Unofficial bindings between Python and LASzip made using pybind11";
-> +    homepage = "https://github.com/tmontaigu/laszip-python";
+Result of `nixpkgs-review pr 212426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 the upstream does not contain a license, so I'm not sure what it is.
+  1 package built:
+
+- jazz2
