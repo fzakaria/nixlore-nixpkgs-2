@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apycula: 0.6.1 -> 0.6.2
-Date: Wed, 01 Feb 2023 06:02:25 +0000
-Message-ID: <213908.patch.4707249487d3@nixpkgs.nixlore.dev>
-In-Reply-To: <213908@nixpkgs.nixlore.dev>
-References: <213908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc/common/configure-flags.nix: fix comment
+Date: Wed, 01 Feb 2023 06:03:40 +0000
+Message-ID: <213909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213908/commits/4707249487d3229b32f5f2a9723c1c1cbe495d64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213909
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apycula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
-index 4347fd925dc1..894a30c7c606 100644
---- a/pkgs/development/python-modules/apycula/default.nix
-+++ b/pkgs/development/python-modules/apycula/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "apycula";
--  version = "0.6.1";
-+  version = "0.6.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "Apycula";
--    hash = "sha256-/XQ/Q4/LzCBDaTindbBENOh5OSIH2JPLyiYFWT9DcP4=";
-+    hash = "sha256-WnxH/AKi7j2u1SWVtyggUD09OqXfOST1Ayr9DrbYMcQ=";
-   };
- 
-   nativeBuildInputs = [
+On a native (host==build==target) build, `${with_build_sysroot}` can be omitted.  In that case, the line modified by this commit is correct.
+
+However, if `--with-build-sysroot=` is passed to `./configure`, then `${with_build_sysroot}` will be used, similar to the cross case, and the headers will be taken from:
+```
+  ${with_build_sysroot}${native_system_header_dir}
+```
+See:
+
+  https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/configure.ac;h=62bc908b991ff0b700225aef32743cd3d7c4daaf;hb=HEAD#l2439
+
+This commit adjusts the comment to account for the case where `--with-build-sysroot` is passed to a native compiler.
+
+Cc: @trofi @wegank
+
+###### Things done
+
+- Built on platform(s)
+  - [x] (no eval change)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213909
+base-commit: f7bae54f01be592983ef38a86efd6628160733ba
