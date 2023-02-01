@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dino fails to build on aarch64-darwin
-Date: Wed, 01 Feb 2023 01:16:39 +0000
-Message-ID: <213828.c1411305864@nixpkgs.nixlore.dev>
-In-Reply-To: <213828@nixpkgs.nixlore.dev>
-References: <213828@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_10.3_?= =?utf-8?q?=E2=86=92_11.0?=
+Date: Wed, 01 Feb 2023 01:17:37 +0000
+Message-ID: <213866.c1411306719@nixpkgs.nixlore.dev>
+In-Reply-To: <213866@nixpkgs.nixlore.dev>
+References: <213866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213828#issuecomment-1411305864
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213866#issuecomment-1411306719
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank Thanks for clarifying. I couldn't build package. So I don't know the actual solution myself. But it is good that you have added more hints on how to have it fixed. ~~Hope someone tries it to confirm issue/solution.~~ I see, you have solved it. Great!
+https://github.com/pytest-dev/pytest-rerunfailures/blob/11.0/setup.cfg#L44
+
+We need to propagate `packaging`. Ignore `importlib-metadata`, we don't support versions older than 3.8 anymore.
