@@ -1,24 +1,16 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.dune_3: enable for OCaml < 4.08
-Date: Wed, 01 Feb 2023 14:50:59 +0000
-Message-ID: <213932.rc1093330307@nixpkgs.nixlore.dev>
-In-Reply-To: <213932.patch.98f36b2d744c@nixpkgs.nixlore.dev>
-References: <213932@nixpkgs.nixlore.dev> <213932.patch.98f36b2d744c@nixpkgs.nixlore.dev>
+Subject: Re: Jackett 0.20.2264 fails to build on nixos-22.11
+Date: Wed, 01 Feb 2023 14:51:23 +0000
+Message-ID: <213971.c1412185908@nixpkgs.nixlore.dev>
+In-Reply-To: <213971@nixpkgs.nixlore.dev>
+References: <213971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213932#discussion_r1093330307
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213971#issuecomment-1412185908
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -357,7 +357,12 @@ let
->        then pkgs.dune_2
->        else throw "dune_2 is not available for OCaml ${ocaml.version}";
->  
-> -    dune_3 = callPackage ../development/tools/ocaml/dune/3.nix { };
-> +    dune_3 =
-> +      if lib.versionAtLeast ocaml.version "4.08"
-
-This seems correct (like dune_2 upper) but do you know where the version range is mentioned. IIRC dune require latest ocaml - 2 majors version for building. I can't find in the doc mention about any version.
+@pluskal Lol https://github.com/Jackett/Jackett/commit/9678329b2eb23042ecb44fc2f9fcf1cd0dce0ece
+And instead of fixing that, they just  increment the year every year.
