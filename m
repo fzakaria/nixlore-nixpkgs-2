@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.onnx-graphsurgeon: init at 0.3.25
-Date: Wed, 01 Feb 2023 08:07:56 +0000
-Message-ID: <213907.c1411623383@nixpkgs.nixlore.dev>
-In-Reply-To: <213907@nixpkgs.nixlore.dev>
-References: <213907@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] dontmerge: #209870 (external bootstrap) + #206907 (gcc12)
+Date: Wed, 01 Feb 2023 08:11:45 +0000
+Message-ID: <213931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213907#issuecomment-1411623383
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213931
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.onnx-graphsurgeon
+For OfBorg.  Merge commits used to bring #206907 up to latest
+`staging`.
+
+- https://github.com/NixOS/nixpkgs/pull/206907
+- https://github.com/NixOS/nixpkgs/pull/209870
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213931
+base-commit: af6287ee8176f4228bcbb9b7521791b6dbe34d8e
