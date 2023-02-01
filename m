@@ -1,37 +1,32 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmuxp: 1.23.0 -> 1.27.0
-Date: Wed, 01 Feb 2023 01:53:57 +0000
-Message-ID: <213891.patch.c4724df7dbc7@nixpkgs.nixlore.dev>
-In-Reply-To: <213891@nixpkgs.nixlore.dev>
-References: <213891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_10.3_?= =?utf-8?q?=E2=86=92_11.0?=
+Date: Wed, 01 Feb 2023 02:12:28 +0000
+Message-ID: <213866.rc1092686427@nixpkgs.nixlore.dev>
+In-Reply-To: <213866.patch.981e6981e184@nixpkgs.nixlore.dev>
+References: <213866@nixpkgs.nixlore.dev> <213866.patch.981e6981e184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213891/commits/c4724df7dbc7e58861ecbc8b8363d1dd345ffdfb
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213866#discussion_r1092686427
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/tools/misc/tmuxp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+> @@ -1,23 +1,23 @@
+> -{ lib, buildPythonPackage, pythonOlder, fetchPypi, pytest, mock }:
+> +{ lib, pythonPackages, pythonOlder, fetchPypi, setuptools, pytest, pytestCheckHook, mock }:
 
-diff --git a/pkgs/tools/misc/tmuxp/default.nix b/pkgs/tools/misc/tmuxp/default.nix
-index 1b21a4d6029b..4750897b7801 100644
---- a/pkgs/tools/misc/tmuxp/default.nix
-+++ b/pkgs/tools/misc/tmuxp/default.nix
-@@ -6,11 +6,11 @@ let
- in
- pypkgs.buildPythonApplication rec {
-   pname = "tmuxp";
--  version = "1.23.0";
-+  version = "1.27.0";
- 
-   src = pypkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "Ix/43QFOa0kCP5xndszFGk0p12w/t/z+fVcYRIj9y0s=";
-+    sha256 = "sha256-QAk+rcNYjhAgkJX2fa0bl3dHrB4yyYQ/oNlUX3IQMR8=";
-   };
- 
-   # No tests in archive
+```suggestion
+{ lib
+, buildPythonPackage
+, pythonOlder
+, fetchPypi
+, setuptools
+, packaging
+, pytest
+, pytestCheckHook
+}:
+```
+
+We pass all dependencies explicitly, instead of using `pythonPackages`.
