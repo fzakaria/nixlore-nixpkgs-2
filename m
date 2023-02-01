@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
-Date: Wed, 01 Feb 2023 01:05:46 +0000
-Message-ID: <212331.rc1092645524@nixpkgs.nixlore.dev>
-In-Reply-To: <212331.rc1091851235@nixpkgs.nixlore.dev>
-References: <212331@nixpkgs.nixlore.dev> <212331.rc1091851235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 20.10.21 -> 20.10.23
+Date: Wed, 01 Feb 2023 01:37:53 +0000
+Message-ID: <212357.merged.1675215473@nixpkgs.nixlore.dev>
+In-Reply-To: <212357@nixpkgs.nixlore.dev>
+References: <212357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331#discussion_r1092645524
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212357
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  # case of no tests here
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "laszip" ];
-> +
-> +  meta = with lib; {
-> +    description = "Unofficial bindings between Python and LASzip made using pybind11";
-> +    homepage = "https://github.com/tmontaigu/laszip-python";
-
-No license means all rights reserved, or just, unfree.
+Merged into master as 20c1b031182bbab497c11a743842969eab413869.
