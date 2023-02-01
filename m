@@ -1,23 +1,27 @@
-From: "msm-code" <msm-code@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibtex-tidy: init at 1.8.5
-Date: Tue, 31 Jan 2023 23:29:26 +0000
-Message-ID: <213590.r1278180435@nixpkgs.nixlore.dev>
-In-Reply-To: <213590@nixpkgs.nixlore.dev>
-References: <213590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] binutils: symlink libraries and headers for "target" to lib/ and include/
+Date: Wed, 01 Feb 2023 00:15:07 +0000
+Message-ID: <213662.rc1092619706@nixpkgs.nixlore.dev>
+In-Reply-To: <213662.rc1091718412@nixpkgs.nixlore.dev>
+References: <213662@nixpkgs.nixlore.dev> <213662.rc1091718412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213590#pullrequestreview-1278180435
-X-GitHub-Login: msm-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213662#discussion_r1092619706
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -228,6 +228,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  # TODO(trofi): fix installation paths upstream so we could remove this
+> +  # code and have "lib" output unconditionally.
+> +  postInstall = lib.optionalString (hostPlatform != targetPlatform) ''
+> +    for e in $out/${hostPlatform.config}/${targetPlatform.config}/lib/*; do
+> +      ln -vs $e $out/lib/
+> +    done
+> +    for e in $out/${hostPlatform.config}/${targetPlatform.config}/include/*; do
+> +      ln -vs $e $dev/include/
 
-Builds successfully. I've tested using commands from the project README:
-
-![image](https://user-images.githubusercontent.com/7026881/215907309-182a0c09-5746-446a-bb15-e0c2209d698b.png)
-
-and it seems to work
-
-Reviewed-by: msm-code <msm-code@users.noreply.github.com>
+Updated to avoid `for` loops and using globs directly.
