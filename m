@@ -1,39 +1,17 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_networkmanager:_1.40.6_=E2=86=92_1.40.12?=
-Date: Wed, 01 Feb 2023 23:14:17 +0000
-Message-ID: <214067.patch.e0e87e36c6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <214067@nixpkgs.nixlore.dev>
-References: <214067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.22 -> 0.107.23
+Date: Wed, 01 Feb 2023 23:14:18 +0000
+Message-ID: <214058.r1280019665@nixpkgs.nixlore.dev>
+In-Reply-To: <214058@nixpkgs.nixlore.dev>
+References: <214058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214067/commits/e0e87e36c6b54096fedfaddf8af5e129429c221a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214058#pullrequestreview-1280019665
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/compare/1.40.6...1.40.12
+Approved.
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
----
- pkgs/tools/networking/networkmanager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 03c205f2d647..5cd15525da72 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -58,11 +58,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "networkmanager";
--  version = "1.40.6";
-+  version = "1.40.12";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
--    sha256 = "sha256-LwJbLVr33lk7v0fBfk2YorlgjqkKgmD7CAgL6XQ5U04=";
-+    sha256 = "sha256-wCJ+BKttAylmLfoKftxGbgQGJek2odjo4CoFM6cRca8=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" "man" "doc" ];
+Reviewed-by: numkem <numkem@users.noreply.github.com>
