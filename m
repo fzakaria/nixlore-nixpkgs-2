@@ -1,15 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "gaurav712" <gaurav712@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: retroarchFull - build failure of libretro-picodrive-unstable-2022-12-20
-Date: Wed, 01 Feb 2023 13:44:24 +0000
-Message-ID: <213793.c1412082828@nixpkgs.nixlore.dev>
-In-Reply-To: <213793@nixpkgs.nixlore.dev>
-References: <213793@nixpkgs.nixlore.dev>
+Subject: Amethyst
+Date: Wed, 01 Feb 2023 13:45:56 +0000
+Message-ID: <213976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213793#issuecomment-1412082828
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213976
+X-GitHub-Login: gaurav712
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @thiagokokada.
+**Project description**
+It's a window management tool that tiles windows
+
+From their GitHub:
+"Automatic tiling window manager for macOS à la xmonad"
+
+* homepage URL: https://ianyh.com/amethyst/
+* source URL: https://github.com/ianyh/Amethyst
+* license: MIT
+* platforms: Darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213976
