@@ -1,41 +1,50 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptsetup: 2.5.0 -> 2.6.0
-Date: Wed, 01 Feb 2023 13:16:05 +0000
-Message-ID: <213968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptsetup: 2.5.0 -> 2.6.0
+Date: Wed, 01 Feb 2023 13:16:06 +0000
+Message-ID: <213968.patch.1abdf48ab4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <213968@nixpkgs.nixlore.dev>
+References: <213968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213968/commits/1abdf48ab4ee6a4cf7044fbc501ff5221af9c359
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to 2.6.0, add self as maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add self as maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213968
-base-commit: 1efc432d4f72c0e3146c1dd2e8a3ffa705be8a04
+ pkgs/os-specific/linux/cryptsetup/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 1ac2ccf842a2..6811e60eba5f 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -10,14 +10,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cryptsetup";
+-  version = "2.5.0";
++  version = "2.6.0";
+ 
+   outputs = [ "bin" "out" "dev" "man" ];
+   separateDebugInfo = true;
+ 
+   src = fetchurl {
+-    url = "mirror://kernel/linux/utils/cryptsetup/v2.5/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-kYSm672c5+shEVLn90GmyC8tHMDiSoTsnFKTnu4PBUI=";
++    url = "mirror://kernel/linux/utils/cryptsetup/v2.6/${pname}-${version}.tar.xz";
++    sha256 = "sha256-RDl7p251qc3lsCF3vGPNevQop4V4jjpwZ3M+d2GEJzU=";
+   };
+ 
+   patches = [
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.com/cryptsetup/cryptsetup/";
+     description = "LUKS for dm-crypt";
+     license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ melling ];
+     platforms = with lib.platforms; linux;
+   };
+ }
