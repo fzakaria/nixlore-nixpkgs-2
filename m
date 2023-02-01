@@ -1,17 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dontmerge: stdenv: test regression on staging
-Date: Wed, 01 Feb 2023 02:03:44 +0000
-Message-ID: <213454.r1278315955@nixpkgs.nixlore.dev>
-In-Reply-To: <213454@nixpkgs.nixlore.dev>
-References: <213454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: add package-option
+Date: Wed, 01 Feb 2023 02:05:10 +0000
+Message-ID: <213482.rc1092679288@nixpkgs.nixlore.dev>
+In-Reply-To: <213482.patch.528f7bfd5dc7@nixpkgs.nixlore.dev>
+References: <213482@nixpkgs.nixlore.dev> <213482.patch.528f7bfd5dc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213454#pullrequestreview-1278315955
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213482#discussion_r1092679288
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -42,6 +42,19 @@ in {
+>        <https://github.com/swaywm/sway/wiki> and
+>        "man 5 sway" for more information'');
+> 
+> +    package = mkOption {
+> +      type = with types; nullOr package;
+> +      default = defaultSwayPackage;
+> +      defaultText = literalExpression "pkgs.sway";
+> +      description = ''
 
-The title of this commit is wrong; I don't see any of my commits in here.
+```suggestion
+      description = lib.mdDoc ''
+```
