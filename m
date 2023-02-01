@@ -1,15 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Puddletag fails to run
-Date: Tue, 31 Jan 2023 23:43:06 +0000
-Message-ID: <212738.c1411224216@nixpkgs.nixlore.dev>
-In-Reply-To: <212738@nixpkgs.nixlore.dev>
-References: <212738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lbdb: Add IOSocketSSL Dependency for ldaps
+Date: Wed, 01 Feb 2023 01:35:06 +0000
+Message-ID: <212771.merged.1675215306@nixpkgs.nixlore.dev>
+In-Reply-To: <212771@nixpkgs.nixlore.dev>
+References: <212771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212738#issuecomment-1411224216
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212771
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Counting the layers outward from the core (rather than, say, in execution order), yes, that's correct.
+Merged into master as 506ee35ca073b523b5a0c40336ce4480c601da8c.
