@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: unpin openssl_1_1
-Date: Wed, 01 Feb 2023 14:54:28 +0000
-Message-ID: <213970.merged.1675263268@nixpkgs.nixlore.dev>
-In-Reply-To: <213970@nixpkgs.nixlore.dev>
-References: <213970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] gitlab: 15.7.5 -> 15.8.1
+Date: Wed, 01 Feb 2023 14:55:42 +0000
+Message-ID: <213996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213970
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213996
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dfeef6f195cdff86821cc4999fe422f70d8b450.
+Bot-based backport to `release-22.11`, triggered by a label in #212427.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213996
+base-commit: 285b3ff0660640575186a4086e1f8dc0df2874b5
