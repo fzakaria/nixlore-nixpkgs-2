@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: cleaned up iconv dependencies of inputs to synthpop
-Date: Wed, 01 Feb 2023 13:55:02 +0000
-Message-ID: <212539.c1412097698@nixpkgs.nixlore.dev>
-In-Reply-To: <212539@nixpkgs.nixlore.dev>
-References: <212539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconv: init (portable attribute for iconv(1))
+Date: Wed, 01 Feb 2023 14:51:18 +0000
+Message-ID: <212171.merged.1675263078@nixpkgs.nixlore.dev>
+In-Reply-To: <212171@nixpkgs.nixlore.dev>
+References: <212171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212539#issuecomment-1412097698
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212171
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done - thanks. Yes, you're right about this only being needed for aarch64. Synthpop already built fine on x86 for me too. I didn't dig too deep on the root cause, but something was missing libiconv on aarch64-darwin. With this patch, the library continues to build fine on x86.
+Merged into master as d35fb99d2d8cc3f4e70f5aa44f437412842cb5c1.
