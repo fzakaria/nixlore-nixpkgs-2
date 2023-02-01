@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.faraday-plugins: 1.9.1 -> 1.10.0
-Date: Wed, 01 Feb 2023 07:24:47 +0000
-Message-ID: <213917.c1411579852@nixpkgs.nixlore.dev>
-In-Reply-To: <213917@nixpkgs.nixlore.dev>
-References: <213917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-graft: 0.2.15 -> 0.2.16
+Date: Wed, 01 Feb 2023 07:25:19 +0000
+Message-ID: <213902.r1278550144@nixpkgs.nixlore.dev>
+In-Reply-To: <213902@nixpkgs.nixlore.dev>
+References: <213902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213917#issuecomment-1411579852
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213902#pullrequestreview-1278550144
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM.
 
-- faraday-agent-dispatcher
-- faraday-cli
-- python310Packages.faraday-plugins
-- python311Packages.faraday-plugins
+Reviewed-by: wegank <wegank@users.noreply.github.com>
