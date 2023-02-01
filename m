@@ -1,37 +1,36 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] valgrind-light: fix build for ELFv2 PowerPC BE
-Date: Wed, 01 Feb 2023 16:08:31 +0000
-Message-ID: <214010.patch.900d7d6d40fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] libvterm-neovim: 0.3 -> 0.3.1
+Date: Wed, 01 Feb 2023 16:08:32 +0000
+Message-ID: <214010.patch.a6441df4d885@nixpkgs.nixlore.dev>
 In-Reply-To: <214010@nixpkgs.nixlore.dev>
 References: <214010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/900d7d6d40fb6c9443baba69f78c8031eed07ba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/a6441df4d885f302b5b310d7b41cad56eabbfbd1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Void has an up to date version of the patch from the bug report.
-Might also fix valgrind (non-light) — I didn't test.
 ---
- pkgs/development/tools/analysis/valgrind/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/libvterm-neovim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index 3bec558803b4..9949ec7ec7c7 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libvterm-neovim/default.nix b/pkgs/development/libraries/libvterm-neovim/default.nix
+index ca16063cca6b..bbbceab3ab78 100644
+--- a/pkgs/development/libraries/libvterm-neovim/default.nix
++++ b/pkgs/development/libraries/libvterm-neovim/default.nix
+@@ -8,11 +8,11 @@
+ stdenv.mkDerivation rec {
+   pname = "libvterm-neovim";
+   # Releases are not tagged, look at commit history to find latest release
+-  version = "0.3";
++  version = "0.3.1";
+ 
+   src = fetchurl {
+     url = "https://www.leonerd.org.uk/code/libvterm/libvterm-${version}.tar.gz";
+-    sha256 = "sha256-YesNZijFK98CkA39RGiqhqGnElIourimcyiYGIdIM1g=";
++    sha256 = "sha256-JaitnBVIU2jf0Kip3KGuyP6lwn2j+nTsUY1dN4fww5c=";
    };
  
-   patches = [
-+    # Fix build on ELFv2 powerpc64
-+    # https://bugs.kde.org/show_bug.cgi?id=398883
-+    (fetchurl {
-+      url = "https://github.com/void-linux/void-packages/raw/3e16b4606235885463fc9ab45b4c120f1a51aa28/srcpkgs/valgrind/patches/elfv2-ppc64-be.patch";
-+      sha256 = "NV/F+5aqFZz7+OF5oN5MUTpThv4H5PEY9sBgnnWohQY=";
-+    })
-     # Fix checks on Musl.
-     # https://bugs.kde.org/show_bug.cgi?id=453929
-     (fetchpatch {
+   nativeBuildInputs = [ perl libtool ];
