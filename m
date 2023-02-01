@@ -1,71 +1,45 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pango: re-disable introspection when not available
-Date: Wed, 01 Feb 2023 15:01:15 +0000
-Message-ID: <213998.patch.fda7df1fe2f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pango: broaden platforms
+Date: Wed, 01 Feb 2023 15:01:16 +0000
+Message-ID: <213998.patch.e993a7bb357b@nixpkgs.nixlore.dev>
 In-Reply-To: <213998@nixpkgs.nixlore.dev>
 References: <213998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213998/commits/fda7df1fe2f9ef0ef5f51b286fafedbb5d6706d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213998/commits/e993a7bb357b09657665a60668efcb6da85bd082
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gobject-introspection is now usable when cross-compiling, but only if
-we can emulate the host platform, which is not the case in general.
-For example, when cross-compiling from Linux to BSD.
-
-Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
+Builds for FreeBSD.
 ---
- pkgs/development/libraries/pango/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/pango/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index 662437659147..7ef9f756abd4 100644
+index 7ef9f756abd4..50e2d5736ff0 100644
 --- a/pkgs/development/libraries/pango/default.nix
 +++ b/pkgs/development/libraries/pango/default.nix
-@@ -16,15 +16,16 @@
- , ninja
- , glib
- , python3
--, gobject-introspection
- , x11Support? !stdenv.isDarwin, libXft
-+, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
-+, buildPackages, gobject-introspection
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "pango";
-   version = "1.50.12";
- 
--  outputs = [ "bin" "out" "dev" "devdoc" ];
-+  outputs = [ "bin" "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-@@ -39,10 +40,9 @@ stdenv.mkDerivation rec {
+@@ -40,9 +40,11 @@ stdenv.mkDerivation rec {
      meson ninja
      glib # for glib-mkenum
      pkg-config
--    gobject-introspection
-     gi-docgen
+-    gi-docgen
      python3
--  ];
-+  ] ++ lib.optional withIntrospection gobject-introspection;
+-  ] ++ lib.optional withIntrospection gobject-introspection;
++  ] ++ lib.optionals withIntrospection [
++    gi-docgen
++    gobject-introspection
++  ];
  
    buildInputs = [
      fribidi
-@@ -64,9 +64,9 @@ stdenv.mkDerivation rec {
-   ];
+@@ -116,6 +118,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl2Plus;
  
-   mesonFlags = [
--    "-Dgtk_doc=true"
--  ] ++ lib.optionals (!x11Support) [
--    "-Dxft=disabled" # only works with x11
-+    (lib.mesonBool "gtk_doc" withIntrospection)
-+    (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonEnable "xft" x11Support)
-   ];
- 
-   # Fontconfig error: Cannot load default config file
+     maintainers = with maintainers; [ raskin ] ++ teams.gnome.members;
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.unix;
+   };
+ }
