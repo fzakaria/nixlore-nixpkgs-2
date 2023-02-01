@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: add AppImage derivation
-Date: Wed, 01 Feb 2023 02:36:58 +0000
-Message-ID: <207081.c1411370588@nixpkgs.nixlore.dev>
-In-Reply-To: <207081@nixpkgs.nixlore.dev>
-References: <207081@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Wed, 01 Feb 2023 04:05:35 +0000
+Message-ID: <207552.c1411433834@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207081#issuecomment-1411370588
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1411433834
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I respect @SuperSandro2000's opinion, but my preference would be to have two separate packages. There are many examples of source built versus release binaries in nixpkgs, and I would personally prefer to not use appimages if possible.
+amdgpu seems to drop the card into a weird state on shutdown sometimes @Slabity, 
+I've got it to work (when it stops working) by turning off my computer, flipping the power supply off (or removing the cord)
+and pressing the power button a few times to drain the motherboard caps of power, then turning everything back on
