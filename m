@@ -1,19 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.0.2 -> 4.0.3
-Date: Wed, 01 Feb 2023 19:52:53 +0000
-Message-ID: <213960.r1279770762@nixpkgs.nixlore.dev>
-In-Reply-To: <213960@nixpkgs.nixlore.dev>
-References: <213960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
+Date: Wed, 01 Feb 2023 19:52:56 +0000
+Message-ID: <213832.c1412637511@nixpkgs.nixlore.dev>
+In-Reply-To: <213832@nixpkgs.nixlore.dev>
+References: <213832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213960#pullrequestreview-1279770762
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#issuecomment-1412637511
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-wireshark & tshark works, no nixpkgs-review failures
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+Did you applied suggestion on the other PR ?
