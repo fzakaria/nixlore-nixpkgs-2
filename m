@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-signal: fix v11 migration for SQLite
-Date: Tue, 31 Jan 2023 05:07:48 +0000
-Message-ID: <203359.closed.1675141668@nixpkgs.nixlore.dev>
-In-Reply-To: <203359@nixpkgs.nixlore.dev>
-References: <203359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: init at 0.1.4.1596
+Date: Wed, 01 Feb 2023 13:01:22 +0000
+Message-ID: <203487.c1412020255@nixpkgs.nixlore.dev>
+In-Reply-To: <203487@nixpkgs.nixlore.dev>
+References: <203487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203359
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203487#issuecomment-1412020255
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Anything in particular blocking this from getting merged?
