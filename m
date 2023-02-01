@@ -1,41 +1,60 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.5.0 -> 2.6.0
-Date: Wed, 01 Feb 2023 14:38:50 +0000
-Message-ID: <213968.c1412167216@nixpkgs.nixlore.dev>
-In-Reply-To: <213968@nixpkgs.nixlore.dev>
-References: <213968@nixpkgs.nixlore.dev>
+Subject: IO Error (open failed path://.snapshots errno:2 (No such file or directory)).
+Date: Wed, 01 Feb 2023 14:40:48 +0000
+Message-ID: <213989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213968#issuecomment-1412167216
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213989
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference: 
+### Describe the bug
+snapper cannot automatically create the .snapshots
 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```nix
+  services.snapper.configs = {
+    root = {
+      subvolume = "/";
+      extraConfig = ''
+        ALLOW_GROUPS="wheel"
+        TIMELINE_CREATE=yes
+        TIMELINE_CLEANUP=yes
+      '';
+    };
+  };
 ```
-[yuka@yuyu:~/proj/nixpkgs]$ git rev-parse HEAD
-1abdf48ab4ee6a4cf7044fbc501ff5221af9c359
-[yuka@yuyu:~/proj/nixpkgs]$ git diff
-diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index 6811e60eba5..d0bf31f3bb7 100644
---- a/pkgs/os-specific/linux/cryptsetup/default.nix
-+++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -53,10 +53,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals rebuildMan [ asciidoctor ];
-   buildInputs = [ lvm2 json_c openssl libuuid popt ];
- 
--  # The test [7] header backup in compat-test fails with a mysterious
--  # "out of memory" error, even though tons of memory is available.
--  # Issue filed upstream: https://gitlab.com/cryptsetup/cryptsetup/-/issues/763
--  doCheck = !stdenv.hostPlatform.isMusl;
-+  doCheck = true;
- 
-   passthru = {
-     tests = {
+```sh
+$ snapper create
+IO Error (open failed path://.snapshots errno:2 (No such file or directory)).
+```
+### Expected behavior
+Not IO Error
 
-[yuka@yuyu:~/proj/nixpkgs]$ nix-build -A pkgsMusl.cryptsetup
-/nix/store/ly1y04vawlkrfpf107ahy7rb3apq0hns-cryptsetup-2.6.0-bin
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
-[yuka@yuyu:~/proj/nixpkgs]$
+### Additional context
+Related PR: <https://github.com/NixOS/nixpkgs/pull/78046>
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.7, NixOS, 23.05 (Stoat), 23.05pre447289.9b97ad7b433`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(wzy): `"nixos, nixpkgs"`
+ - channels(root): `"nixos, nixpkgs"`
+ - nixpkgs: `/home/wzy/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/213989
