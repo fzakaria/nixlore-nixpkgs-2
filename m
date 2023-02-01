@@ -1,15 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 102.6.1 -> 102.7.0
-Date: Wed, 01 Feb 2023 07:46:23 +0000
-Message-ID: <212211.closed.1675237583@nixpkgs.nixlore.dev>
-In-Reply-To: <212211@nixpkgs.nixlore.dev>
-References: <212211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc/11: apply upstream fix 103910 so openjdk builds
+Date: Wed, 01 Feb 2023 07:50:15 +0000
+Message-ID: <212363.r1278576574@nixpkgs.nixlore.dev>
+In-Reply-To: <212363@nixpkgs.nixlore.dev>
+References: <212363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212363#pullrequestreview-1278576574
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+`fetchurl` won't have a stable hash in this case.  This web generates the patch dynamically - there's even git version in the output.  I'd most likely just add the file into nixpkgs git just as others.  (`fetchpatch` is problematic during stdenv bootstrapping)
