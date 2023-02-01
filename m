@@ -1,41 +1,50 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xivlauncher: include GStreamer in closure
-Date: Wed, 01 Feb 2023 19:11:31 +0000
-Message-ID: <214031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xivlauncher: include GStreamer in closure
+Date: Wed, 01 Feb 2023 19:11:32 +0000
+Message-ID: <214031.patch.b69554a0d288@nixpkgs.nixlore.dev>
+In-Reply-To: <214031@nixpkgs.nixlore.dev>
+References: <214031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214031/commits/b69554a0d288345d889161c0e630395fba6d3441
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-previously, certain plugins would fail with the error `winegstreamer: failed to create decodebin, are 64-bit GStreamer "base" plugins installed?`; this fixes that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214031
-base-commit: 4a1c12792864bcdfb514c7edce0106c426be08bc
+ pkgs/games/xivlauncher/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+index 0fe7981f9651..888a8fe53f5b 100644
+--- a/pkgs/games/xivlauncher/default.nix
++++ b/pkgs/games/xivlauncher/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, glib, gnutls, aria2, steam-run
+-, copyDesktopItems, makeDesktopItem
++{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, glib, gnutls, aria2, steam-run, gst_all_1
++, copyDesktopItems, makeDesktopItem, makeWrapper
+ , useSteamRun ? true }:
+ 
+ let
+@@ -17,7 +17,9 @@ in
+       fetchSubmodules = true;
+     };
+ 
+-    nativeBuildInputs = [ copyDesktopItems ];
++    nativeBuildInputs = [ copyDesktopItems makeWrapper ];
++
++    buildInputs = with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ];
+ 
+     projectFile = "src/XIVLauncher.Core/XIVLauncher.Core.csproj";
+     nugetDeps = ./deps.nix; # File generated with `nix-build -A xivlauncher.passthru.fetch-deps`
+@@ -40,6 +42,8 @@ in
+     postFixup = lib.optionalString useSteamRun ''
+       substituteInPlace $out/bin/XIVLauncher.Core \
+         --replace 'exec' 'exec ${steam-run}/bin/steam-run'
++    '' + ''
++      wrapProgram $out/bin/XIVLauncher.Core --prefix GST_PLUGIN_SYSTEM_PATH_1_0 ":" "$GST_PLUGIN_SYSTEM_PATH_1_0"
+     '';
+ 
+     executables = [ "XIVLauncher.Core" ];
