@@ -1,21 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kitty: 0.26.5 -> 0.27.0
-Date: Wed, 01 Feb 2023 14:18:09 +0000
-Message-ID: <213978.rc1093287712@nixpkgs.nixlore.dev>
-In-Reply-To: <213978@nixpkgs.nixlore.dev>
-References: <213978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] wallabag: 2.5.2 -> 2.5.3
+Date: Wed, 01 Feb 2023 14:18:29 +0000
+Message-ID: <213985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213978#discussion_r1093287712
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213985
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/kitty/go-modules.nix b/pkgs/applications/terminal-emulators/kitty/go-modules.nix
-> @@ -0,0 +1,29 @@
-> +{stdenv
+Bot-based backport to `release-22.11`, triggered by a label in #213966.
 
-```suggestion
-{ stdenv
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213985
+base-commit: 285b3ff0660640575186a4086e1f8dc0df2874b5
