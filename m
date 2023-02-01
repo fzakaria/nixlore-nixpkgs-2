@@ -1,23 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_10.3_?= =?utf-8?q?=E2=86=92_11.0?=
-Date: Wed, 01 Feb 2023 01:27:16 +0000
-Message-ID: <213866.c1411314171@nixpkgs.nixlore.dev>
-In-Reply-To: <213866@nixpkgs.nixlore.dev>
-References: <213866@nixpkgs.nixlore.dev>
+Subject: Re: Dino fails to build on aarch64-darwin
+Date: Wed, 01 Feb 2023 01:28:48 +0000
+Message-ID: <213828.c1411315204@nixpkgs.nixlore.dev>
+In-Reply-To: <213828@nixpkgs.nixlore.dev>
+References: <213828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213866#issuecomment-1411314171
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213828#issuecomment-1411315204
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback, @mweinelt!
-
-> We need to propagate `packaging`.
-
-I guess that means it has to go into `propagatedBuildInputs`? (And why is that? Isn't `packaging` used for — well — packaging? Why would dependents need it, too?)
-
-> Ignore `importlib-metadata`, we don't support versions older than 3.8 anymore.
-
-Does that mean that `disabled = pythonOlder "3.7";` can (and should) be omitted?
+https://user-images.githubusercontent.com/9713184/215922605-d2542e14-3f94-44ae-8b7c-4b3a02e27d49.png
