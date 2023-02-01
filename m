@@ -1,20 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aliyun-python-sdk-cdn: 3.8.0 -> 3.8.1
-Date: Wed, 01 Feb 2023 06:58:25 +0000
-Message-ID: <213918.c1411553037@nixpkgs.nixlore.dev>
-In-Reply-To: <213918@nixpkgs.nixlore.dev>
-References: <213918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppsspp: fixup after https://github.com/NixOS/nixpkgs/pull/213533
+Date: Wed, 01 Feb 2023 07:00:01 +0000
+Message-ID: <213910.c1411554246@nixpkgs.nixlore.dev>
+In-Reply-To: <213910@nixpkgs.nixlore.dev>
+References: <213910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213918#issuecomment-1411553037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213910#issuecomment-1411554246
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+nix-env failed:
+error: value is a string while a list was expected
 
-  2 packages built:
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-4/pkgs/applications/emulators/ppsspp/default.nix:121:22:
 
-- python310Packages.aliyun-python-sdk-cdn
-- python311Packages.aliyun-python-sdk-cdn
+          120|     description = "A HLE Playstation Portable emulator, written in C++ ("
+          121|                   ++ (if enableQt then "Qt" else "SDL + headless") ++ ")";
+             |                      ^
+          122|     license = lib.licenses.gpl2Plus;
+
+       … while evaluating the attribute 'meta.description'
+```
+
+Euh !
