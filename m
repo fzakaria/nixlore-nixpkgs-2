@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_10.3_?= =?utf-8?q?=E2=86=92_11.0?=
-Date: Wed, 01 Feb 2023 02:15:23 +0000
-Message-ID: <213866.c1411352286@nixpkgs.nixlore.dev>
-In-Reply-To: <213866@nixpkgs.nixlore.dev>
-References: <213866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roboto-serif: init at 1.007
+Date: Wed, 01 Feb 2023 02:29:16 +0000
+Message-ID: <213890.r1278336499@nixpkgs.nixlore.dev>
+In-Reply-To: <213890@nixpkgs.nixlore.dev>
+References: <213890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213866#issuecomment-1411352286
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213890#pullrequestreview-1278336499
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > We also require `pytestCheckHook` in case pytest is going to be used, which at the same time introduces it into the `checkPhase`.
-> 
-> Also in `propagatedBuildInputs` or only in `nativeCheckInputs`?
+Approved.
 
-That was meant for packages consuming `pytest-rerunfailures`, not the package itself. Please see the review comments.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
