@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-lint-js: 2.9.0 -> 2.11.0
-Date: Wed, 01 Feb 2023 03:41:59 +0000
-Message-ID: <213887.c1411418006@nixpkgs.nixlore.dev>
-In-Reply-To: <213887@nixpkgs.nixlore.dev>
-References: <213887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iotop-c: 1.22 -> 1.23
+Date: Wed, 01 Feb 2023 03:44:23 +0000
+Message-ID: <213861.r1278391798@nixpkgs.nixlore.dev>
+In-Reply-To: <213861@nixpkgs.nixlore.dev>
+References: <213861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213887#issuecomment-1411418006
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213861#pullrequestreview-1278391798
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213887` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+still works.
 
-- quick-lint-js
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
