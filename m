@@ -1,43 +1,79 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/36] python3Packages.python-matter-server: 1.0.8 -> 2.0.2
-Date: Wed, 01 Feb 2023 23:23:35 +0000
-Message-ID: <214070.patch.0bb6811092d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/36] python3Packages.reolink-aio: 0.2.2 -> 0.3.1
+Date: Wed, 01 Feb 2023 23:23:36 +0000
+Message-ID: <214070.patch.4f9b60ea65a1@nixpkgs.nixlore.dev>
 In-Reply-To: <214070@nixpkgs.nixlore.dev>
 References: <214070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070/commits/0bb6811092d66110b32cac6b508e161b27570d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214070/commits/4f9b60ea65a14ea98291dba2eb8270182cdf421d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/python-matter-server/compare/refs/tags/1.0.8...2.0.2
-
-Changelog: https://github.com/home-assistant-libs/python-matter-server/releases/tag/2.0.2
+https://github.com/starkillerOG/reolink_aio/releases/tag/0.2.3
+https://github.com/starkillerOG/reolink_aio/releases/tag/0.3.0
+https://github.com/starkillerOG/reolink_aio/releases/tag/0.3.1
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/reolink-aio/default.nix    | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index a5b9617a59d6..d7dfee08633a 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
+index c88ec54643fa..3ec6a5e18335 100644
+--- a/pkgs/development/python-modules/reolink-aio/default.nix
++++ b/pkgs/development/python-modules/reolink-aio/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "1.0.8";
-+  version = "2.0.2";
-   format = "pyproject";
+   pname = "reolink-aio";
+-  version = "0.2.2";
++  version = "0.3.1";
+   format = "setuptools";
  
    disabled = pythonOlder "3.9";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
+@@ -20,26 +20,27 @@ buildPythonPackage rec {
+     owner = "starkillerOG";
+     repo = "reolink_aio";
      rev = "refs/tags/${version}";
--    hash = "sha256-7w2Gg70Sl84zs55z6Hg8JPtkY9dNzyb1iBC6O4ulr1M=";
-+    hash = "sha256-9Lb5Q54hPdyqMjrHvwBzVXPk8uKBLNRUl2Bljo64Fpo=";
+-    sha256 = "sha256-rHiKwr720aTpkem8urnK9TP5CkHCEOHdeBp00rhlitI=";
++    hash = "sha256-XFqZ/5eK7cYPNsWNFu8UlJfMe28qSZNFrtozB80ZcNM=";
    };
  
-   nativeBuildInputs = [
++  postPatch = ''
++    # Packages in nixpkgs is different than the module name
++    substituteInPlace setup.py \
++      --replace "ffmpeg" "ffmpeg-python"
++  '';
+   propagatedBuildInputs = [
+     aiohttp
+     ffmpeg-python
+     requests
+   ];
+ 
++  doCheck = false; # all testse require a network device
++
+   nativeCheckInputs = [
+     aiounittest
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    # Packages in nixpkgs is different than the module name
+-    substituteInPlace setup.py \
+-      --replace "ffmpeg" "ffmpeg-python"
+-  '';
+-
+   pytestFlagsArray = [
+     "tests/test.py"
+   ];
+@@ -51,7 +52,9 @@ buildPythonPackage rec {
+     "test3_images"
+     "test4_properties"
+     "test_succes"
++    "test_wrong_host"
+     "test_wrong_password"
++    "test_wrong_user"
+   ];
+ 
+   pythonImportsCheck = [
