@@ -1,42 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_3: 3.2.16 -> 3.2.17
-Date: Wed, 01 Feb 2023 14:55:44 +0000
-Message-ID: <213997.patch.d3e48e9f1bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <213997@nixpkgs.nixlore.dev>
-References: <213997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] python310Packages.django_4: 4.1.5 -> 4.1.6
+Date: Wed, 01 Feb 2023 14:57:15 +0000
+Message-ID: <213975.merged.1675263435@nixpkgs.nixlore.dev>
+In-Reply-To: <213975@nixpkgs.nixlore.dev>
+References: <213975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213997/commits/d3e48e9f1bfa05080a00156e8ea709e0cfc11f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213975
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/dev/releases/3.2.17/
-
-Fixes: CVE-2023-23969
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index f881ed5221ae..f54562742b15 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.16";
-+  version = "3.2.17";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    hash = "sha256-OtwoUSQkRySjlPqbmDnMjNEW+vfRWVVMQ+zaqM3wuU0=";
-+    hash = "sha256-ZEKINB8G6+STjuxoAba9WaZTSnjkrt3ioVMHXREUOJQ=";
-   };
- 
-   patches = [
+Merged into release-22.11 as 406276c6b95fe4108b1f6dba48d798a2fc41d459.
