@@ -1,21 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_20: 1.20rc3 -> 1.20
-Date: Wed, 01 Feb 2023 21:49:44 +0000
-Message-ID: <214047.c1412782709@nixpkgs.nixlore.dev>
-In-Reply-To: <214047@nixpkgs.nixlore.dev>
-References: <214047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.env-canada: 0.5.26 -> 0.5.27
+Date: Wed, 01 Feb 2023 21:57:04 +0000
+Message-ID: <213919.merged.1675288624@nixpkgs.nixlore.dev>
+In-Reply-To: <213919@nixpkgs.nixlore.dev>
+References: <213919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214047#issuecomment-1412782709
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213919
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures are just the skopeo passthru test, version is wrong but it still runs.
-```
-building '/nix/store/jp0fal6nah2j436vjgs86qzwspb3984f-skopeo-1.11.0-test-version.drv'...
-Version string '1.11.0' not found!
-The output was:
-skopeo version 1.11.1-dev
-```
+Merged into home-assistant as .
