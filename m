@@ -1,28 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: package all supported versions
-Date: Wed, 01 Feb 2023 14:00:04 +0000
-Message-ID: <213943.c1412104513@nixpkgs.nixlore.dev>
-In-Reply-To: <213943@nixpkgs.nixlore.dev>
-References: <213943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kitty: 0.26.5 -> 0.27.0
+Date: Wed, 01 Feb 2023 14:02:05 +0000
+Message-ID: <213978.rc1093264400@nixpkgs.nixlore.dev>
+In-Reply-To: <213978.patch.f97c900845d9@nixpkgs.nixlore.dev>
+References: <213978@nixpkgs.nixlore.dev> <213978.patch.f97c900845d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213943#issuecomment-1412104513
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213978#discussion_r1093264400
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Top-level as:
-```
-k3s_1_23 = callPackage ../applications/networking/cluster/k3s/1_23 { };
-k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
-k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
-k3s_1_26 = callPackage ../applications/networking/cluster/k3s/1_26 { };
-k3s = k3s_1_26;
-```
-Each version in it's own folder because patches, update script, tests might differ between versions; and old versions will be deleted eventually and deleting one version shouldn't affect others.
-Sharing mostly meta between versions (from k3s.meta).
+> diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+> @@ -118,13 +125,13 @@ buildPythonApplication rec {
+> [...]
+> -      ${python.interpreter} setup.py build-launcher
+>        ${python.interpreter} setup.py linux-package \
+>        --egl-library='${lib.getLib libGL}/lib/libEGL.so.1' \
+>        --startup-notification-library='${libstartup_notification}/lib/libstartup-notification-1.so' \
+>        --canberra-library='${libcanberra}/lib/libcanberra.so' \
+>        --fontconfig-library='${fontconfig.lib}/lib/libfontconfig.so' \
+>        ${commonOptions}
+> +      ${python.interpreter} setup.py build-launcher
 
-Will this do?
-
-Any **specific** idea on how the 'smooth' upgrade should happen? Or just having versions is enough for your use case?
+The launcher needs to be built after the package and is required for the tests to run.
