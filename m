@@ -1,46 +1,347 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] poetryPlugins.poetry-plugin-up: init at 0.2.1
-Date: Wed, 01 Feb 2023 06:49:56 +0000
-Message-ID: <213914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] poetry: add withPlugins
+Date: Wed, 01 Feb 2023 06:49:57 +0000
+Message-ID: <213914.patch.01959f61f0fd@nixpkgs.nixlore.dev>
+In-Reply-To: <213914@nixpkgs.nixlore.dev>
+References: <213914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213914/commits/01959f61f0fda94a9d85a01c777ae69568c8c311
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-All of these should now work:
-```bash
-nix-build -A poetry
-nix-build -A poetry.plugins.poetry-plugin-up
-nix-build -E "with import ./. { }; poetry.withPlugins (ps: with ps; [ poetry-plugin-up ])"
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes https://github.com/NixOS/nixpkgs/pull/211231
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/213914
-base-commit: 95642fb287d3ea743d0401770f0b2043646d0032
+ .../package-management/poetry/default.nix     | 133 +++-------------
+ .../package-management/poetry/unwrapped.nix   | 149 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 172 insertions(+), 112 deletions(-)
+ create mode 100644 pkgs/tools/package-management/poetry/unwrapped.nix
+
+diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
+index 069b6f24eaa5..e706f727c29b 100644
+--- a/pkgs/tools/package-management/poetry/default.nix
++++ b/pkgs/tools/package-management/poetry/default.nix
+@@ -1,13 +1,13 @@
+ { lib
+-, stdenv
+ , python3
+-, fetchFromGitHub
+-, installShellFiles
+ }:
+ 
+ let
+   python = python3.override {
+     packageOverrides = self: super: {
++      poetry = self.callPackage ./unwrapped.nix { };
++
++      # version overrides required by poetry and its plugins
+       dulwich = super.dulwich.overridePythonAttrs (old: rec {
+         version = "0.20.50";
+         src = self.fetchPypi {
+@@ -18,118 +18,27 @@ let
+       });
+     };
+   };
+-in python.pkgs.buildPythonApplication rec {
+-  pname = "poetry";
+-  version = "1.3.2";
+-  format = "pyproject";
+-
+-  disabled = python.pkgs.pythonOlder "3.7";
+ 
+-  src = fetchFromGitHub {
+-    owner = "python-poetry";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-12EiEGI9Vkb6EUY/W2KWeLigxWra1Be4ozvi8njBpEU=";
++  plugins = with python.pkgs; {
+   };
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  propagatedBuildInputs = with python.pkgs; [
+-    cachecontrol
+-    cleo
+-    crashtest
+-    dulwich
+-    filelock
+-    html5lib
+-    jsonschema
+-    keyring
+-    packaging
+-    pexpect
+-    pkginfo
+-    platformdirs
+-    poetry-core
+-    poetry-plugin-export
+-    requests
+-    requests-toolbelt
+-    shellingham
+-    tomlkit
+-    trove-classifiers
+-    virtualenv
+-  ] ++ lib.optionals (stdenv.isDarwin) [
+-    xattr
+-  ] ++ lib.optionals (pythonOlder "3.11") [
+-    tomli
+-  ] ++ lib.optionals (pythonOlder "3.10") [
+-    importlib-metadata
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    backports-cached-property
+-  ] ++ cachecontrol.optional-dependencies.filecache;
+-
+-  postInstall = ''
+-    installShellCompletion --cmd poetry \
+-      --bash <($out/bin/poetry completions bash) \
+-      --fish <($out/bin/poetry completions fish) \
+-      --zsh <($out/bin/poetry completions zsh) \
+-  '';
+-
+-  # Propagating dependencies leaks them through $PYTHONPATH which causes issues
+-  # when used in nix-shell.
+-  postFixup = ''
+-    rm $out/nix-support/propagated-build-inputs
+-  '';
++  # selector is a function mapping pythonPackages to a list of plugins
++  withPlugins = selector: let
++    selected = selector plugins;
++  in python.pkgs.toPythonApplication (python.pkgs.poetry.overridePythonAttrs (old: {
++    propagatedBuildInputs = old.propagatedBuildInputs ++ selected;
+ 
+-  nativeCheckInputs = with python.pkgs; [
+-    cachy
+-    deepdiff
+-    flatdict
+-    pytestCheckHook
+-    httpretty
+-    pytest-mock
+-    pytest-xdist
+-  ];
++    # save some build time when adding plugins by disabling tests
++    doCheck = selected == [ ];
+ 
+-  preCheck = (''
+-    export HOME=$TMPDIR
+-  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+-    # https://github.com/python/cpython/issues/74570#issuecomment-1093748531
+-    export no_proxy='*';
+-  '');
++    # Propagating dependencies leaks them through $PYTHONPATH which causes issues
++    # when used in nix-shell.
++    postFixup = ''
++      rm $out/nix-support/propagated-build-inputs
++    '';
+ 
+-  postCheck = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+-    unset no_proxy
+-  '';
+-
+-  disabledTests = [
+-    # touches network
+-    "git"
+-    "solver"
+-    "load"
+-    "vcs"
+-    "prereleases_if_they_are_compatible"
+-    "test_executor"
+-    # requires git history to work correctly
+-    "default_with_excluded_data"
+-    # toml ordering has changed
+-    "lock"
+-    # fs permission errors
+-    "test_builder_should_execute_build_scripts"
+-  ] ++ lib.optionals (python.pythonAtLeast "3.10") [
+-    # RuntimeError: 'auto_spec' might be a typo; use unsafe=True if this is intended
+-    "test_info_setup_complex_pep517_error"
+-  ];
+-
+-  # Allow for package to use pep420's native namespaces
+-  pythonNamespaces = [
+-    "poetry"
+-  ];
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/python-poetry/poetry/blob/${src.rev}/CHANGELOG.md";
+-    homepage = "https://python-poetry.org/";
+-    description = "Python dependency management and packaging made easy";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ jakewaksbaum dotlambda ];
+-  };
+-}
++    passthru = rec {
++      inherit plugins withPlugins;
++    };
++  }));
++in withPlugins (ps: [ ])
+diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+new file mode 100644
+index 000000000000..e98c571ddb75
+--- /dev/null
++++ b/pkgs/tools/package-management/poetry/unwrapped.nix
+@@ -0,0 +1,149 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, installShellFiles
++, cachecontrol
++, cleo
++, crashtest
++, dulwich
++, filelock
++, html5lib
++, jsonschema
++, keyring
++, packaging
++, pexpect
++, pkginfo
++, platformdirs
++, poetry-core
++, poetry-plugin-export
++, requests
++, requests-toolbelt
++, shellingham
++, tomlkit
++, trove-classifiers
++, virtualenv
++, xattr
++, tomli
++, importlib-metadata
++, backports-cached-property
++, cachy
++, deepdiff
++, flatdict
++, pytestCheckHook
++, httpretty
++, pytest-mock
++, pytest-xdist
++, pythonAtLeast
++}:
++
++buildPythonPackage rec {
++  pname = "poetry";
++  version = "1.3.2";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "python-poetry";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-12EiEGI9Vkb6EUY/W2KWeLigxWra1Be4ozvi8njBpEU=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  propagatedBuildInputs = [
++    cachecontrol
++    cleo
++    crashtest
++    dulwich
++    filelock
++    html5lib
++    jsonschema
++    keyring
++    packaging
++    pexpect
++    pkginfo
++    platformdirs
++    poetry-core
++    poetry-plugin-export
++    requests
++    requests-toolbelt
++    shellingham
++    tomlkit
++    trove-classifiers
++    virtualenv
++  ] ++ lib.optionals (stdenv.isDarwin) [
++    xattr
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
++  ] ++ lib.optionals (pythonOlder "3.10") [
++    importlib-metadata
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    backports-cached-property
++  ] ++ cachecontrol.optional-dependencies.filecache;
++
++  postInstall = ''
++    installShellCompletion --cmd poetry \
++      --bash <($out/bin/poetry completions bash) \
++      --fish <($out/bin/poetry completions fish) \
++      --zsh <($out/bin/poetry completions zsh) \
++  '';
++
++  nativeCheckInputs = [
++    cachy
++    deepdiff
++    flatdict
++    pytestCheckHook
++    httpretty
++    pytest-mock
++    pytest-xdist
++  ];
++
++  preCheck = (''
++    export HOME=$TMPDIR
++  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
++    # https://github.com/python/cpython/issues/74570#issuecomment-1093748531
++    export no_proxy='*';
++  '');
++
++  postCheck = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
++    unset no_proxy
++  '';
++
++  disabledTests = [
++    # touches network
++    "git"
++    "solver"
++    "load"
++    "vcs"
++    "prereleases_if_they_are_compatible"
++    "test_executor"
++    # requires git history to work correctly
++    "default_with_excluded_data"
++    # toml ordering has changed
++    "lock"
++    # fs permission errors
++    "test_builder_should_execute_build_scripts"
++  ] ++ lib.optionals (pythonAtLeast "3.10") [
++    # RuntimeError: 'auto_spec' might be a typo; use unsafe=True if this is intended
++    "test_info_setup_complex_pep517_error"
++  ];
++
++  # Allow for package to use pep420's native namespaces
++  pythonNamespaces = [
++    "poetry"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/python-poetry/poetry/blob/${src.rev}/CHANGELOG.md";
++    homepage = "https://python-poetry.org/";
++    description = "Python dependency management and packaging made easy";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jakewaksbaum dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c8916723831a..9f0f1cbf0f56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16597,6 +16597,8 @@ with pkgs;
+ 
+   poetry = callPackage ../tools/package-management/poetry { };
+ 
++  poetryPlugins = recurseIntoAttrs poetry.plugins;
++
+   poetry2nix = callPackage ../development/tools/poetry2nix/poetry2nix {
+     inherit pkgs lib;
+   };
