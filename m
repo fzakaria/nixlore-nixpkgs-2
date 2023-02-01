@@ -1,16 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: add withIasl option
-Date: Wed, 01 Feb 2023 05:39:57 +0000
-Message-ID: <213825.c1411495868@nixpkgs.nixlore.dev>
-In-Reply-To: <213825@nixpkgs.nixlore.dev>
-References: <213825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-terminal: init at 5.4.34
+Date: Wed, 01 Feb 2023 05:40:46 +0000
+Message-ID: <213894.rc1092785276@nixpkgs.nixlore.dev>
+In-Reply-To: <213894.patch.c6b19541909c@nixpkgs.nixlore.dev>
+References: <213894@nixpkgs.nixlore.dev> <213894.patch.c6b19541909c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213825#issuecomment-1411495868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213894#discussion_r1092785276
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`./buildgcc: line 940: ./getopt: Text file busy`
-Sounds like a race condition.
+> diff --git a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    chrpath
+> +    gtest
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  qtWrapperArgs = [
+> +    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
+
+Add a comment about the need for this workaround.
