@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fclones: 0.29.1 -> 0.29.3
-Date: Wed, 01 Feb 2023 18:42:37 +0000
-Message-ID: <213949.merged.1675276957@nixpkgs.nixlore.dev>
-In-Reply-To: <213949@nixpkgs.nixlore.dev>
-References: <213949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jet: 0.3.21 -> 0.4.23
+Date: Wed, 01 Feb 2023 18:45:40 +0000
+Message-ID: <213963.c1412547566@nixpkgs.nixlore.dev>
+In-Reply-To: <213963@nixpkgs.nixlore.dev>
+References: <213963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213963#issuecomment-1412547566
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073cb1b6a22cf9edf73acb9e3d3c68cd7e8222f9.
+Result of `nixpkgs-review pr 213963` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jet
