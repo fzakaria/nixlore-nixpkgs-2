@@ -1,31 +1,71 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] harfbuzz: broaden platforms
-Date: Wed, 01 Feb 2023 15:01:14 +0000
-Message-ID: <213998.patch.91a0ddeb2685@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pango: re-disable introspection when not available
+Date: Wed, 01 Feb 2023 15:01:15 +0000
+Message-ID: <213998.patch.fda7df1fe2f9@nixpkgs.nixlore.dev>
 In-Reply-To: <213998@nixpkgs.nixlore.dev>
 References: <213998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213998/commits/91a0ddeb2685de0332e89c6ee1b21a3b4d33fbbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213998/commits/fda7df1fe2f9ef0ef5f51b286fafedbb5d6706d6
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for FreeBSD.
----
- pkgs/development/libraries/harfbuzz/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+gobject-introspection is now usable when cross-compiling, but only if
+we can emulate the host platform, which is not the case in general.
+For example, when cross-compiling from Linux to BSD.
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index c40450b4239f..e2b0697de59b 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -110,6 +110,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://harfbuzz.github.io/";
-     maintainers = [ maintainers.eelco ];
-     license = licenses.mit;
--    platforms = with platforms; linux ++ darwin;
-+    platforms = platforms.unix;
-   };
- }
+Fixes: 1bd8727a4ca ("various: enable gobject-introspection when cross-compiling")
+---
+ pkgs/development/libraries/pango/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 662437659147..7ef9f756abd4 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -16,15 +16,16 @@
+ , ninja
+ , glib
+ , python3
+-, gobject-introspection
+ , x11Support? !stdenv.isDarwin, libXft
++, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
++, buildPackages, gobject-introspection
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pango";
+   version = "1.50.12";
+ 
+-  outputs = [ "bin" "out" "dev" "devdoc" ];
++  outputs = [ "bin" "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+@@ -39,10 +40,9 @@ stdenv.mkDerivation rec {
+     meson ninja
+     glib # for glib-mkenum
+     pkg-config
+-    gobject-introspection
+     gi-docgen
+     python3
+-  ];
++  ] ++ lib.optional withIntrospection gobject-introspection;
+ 
+   buildInputs = [
+     fribidi
+@@ -64,9 +64,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dgtk_doc=true"
+-  ] ++ lib.optionals (!x11Support) [
+-    "-Dxft=disabled" # only works with x11
++    (lib.mesonBool "gtk_doc" withIntrospection)
++    (lib.mesonEnable "introspection" withIntrospection)
++    (lib.mesonEnable "xft" x11Support)
+   ];
+ 
+   # Fontconfig error: Cannot load default config file
