@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-r: 0.4.0 -> 0.6.0
-Date: Wed, 01 Feb 2023 09:19:34 +0000
-Message-ID: <213545.r1278710078@nixpkgs.nixlore.dev>
-In-Reply-To: <213545@nixpkgs.nixlore.dev>
-References: <213545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
+Date: Wed, 01 Feb 2023 09:55:39 +0000
+Message-ID: <213202.c1411773000@nixpkgs.nixlore.dev>
+In-Reply-To: <213202@nixpkgs.nixlore.dev>
+References: <213202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213545#pullrequestreview-1278710078
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1411773000
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Now `mesa` is using `llvmPackages_15` in nixpkgs master already.
