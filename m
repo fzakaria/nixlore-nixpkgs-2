@@ -1,23 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] python3Packages.ipython: 8.4.0 -> 8.8.0
-Date: Wed, 01 Feb 2023 01:44:43 +0000
-Message-ID: <212441.rc1092665750@nixpkgs.nixlore.dev>
-In-Reply-To: <212441.patch.93d370164f63@nixpkgs.nixlore.dev>
-References: <212441@nixpkgs.nixlore.dev> <212441.patch.93d370164f63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] laspy: init at 2.3.0
+Date: Wed, 01 Feb 2023 02:45:06 +0000
+Message-ID: <212331.rc1092707069@nixpkgs.nixlore.dev>
+In-Reply-To: <212331.rc1091851235@nixpkgs.nixlore.dev>
+References: <212331@nixpkgs.nixlore.dev> <212331.rc1091851235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212441#discussion_r1092665750
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212331#discussion_r1092707069
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-> @@ -21,33 +20,22 @@
->  , stack-data
->  , traitlets
->  
-> -# Test dependencies
-> +  # Test dependencies
+> diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  # case of no tests here
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "laszip" ];
+> +
+> +  meta = with lib; {
+> +    description = "Unofficial bindings between Python and LASzip made using pybind11";
+> +    homepage = "https://github.com/tmontaigu/laszip-python";
 
-Please remove the reindentation of the three comments.
+https://github.com/tmontaigu/laszip-python/issues/6
