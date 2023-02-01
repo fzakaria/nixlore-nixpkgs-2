@@ -1,25 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "sebkur" <sebkur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qpageview: init at 0.6.2
-Date: Wed, 01 Feb 2023 16:29:01 +0000
-Message-ID: <214007.rc1093459387@nixpkgs.nixlore.dev>
-In-Reply-To: <214007.patch.1dd838585c5c@nixpkgs.nixlore.dev>
-References: <214007@nixpkgs.nixlore.dev> <214007.patch.1dd838585c5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briar-desktop: 0.3.1-beta -> 0.4.0-beta
+Date: Wed, 01 Feb 2023 16:29:09 +0000
+Message-ID: <213878.c1412350167@nixpkgs.nixlore.dev>
+In-Reply-To: <213878@nixpkgs.nixlore.dev>
+References: <213878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214007#discussion_r1093459387
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213878#issuecomment-1412350167
+X-GitHub-Login: sebkur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qpageview/default.nix b/pkgs/development/python-modules/qpageview/default.nix
-> @@ -0,0 +1,32 @@
-> +{ lib
-> +, python3
-> +, fetchFromGitHub
-> +, python3Packages
-
-```suggestion
-, python3Packages
-, pythonOlder
-```
+We're working on arm64 support. Generally it's already working but we're not yet publishing separate `.jar` files for arm yet. So for the moment marking as `x86_64-linux-only` should be fine.
