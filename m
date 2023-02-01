@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] llvmPackages_latest: 14 -> 15
-Date: Wed, 01 Feb 2023 09:55:39 +0000
-Message-ID: <213202.c1411773000@nixpkgs.nixlore.dev>
-In-Reply-To: <213202@nixpkgs.nixlore.dev>
-References: <213202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/manual: translate manpages to mdoc
+Date: Wed, 01 Feb 2023 10:16:32 +0000
+Message-ID: <213256.rc1093021723@nixpkgs.nixlore.dev>
+In-Reply-To: <213256.rc1091802618@nixpkgs.nixlore.dev>
+References: <213256@nixpkgs.nixlore.dev> <213256.rc1091802618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213202#issuecomment-1411773000
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213256#discussion_r1093021723
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now `mesa` is using `llvmPackages_15` in nixpkgs master already.
+> diff --git a/nixos/doc/manual/manpages/nixos-generate-config.8 b/nixos/doc/manual/manpages/nixos-generate-config.8
+> @@ -0,0 +1,169 @@
+> [...]
+> +configuration modules. For example, if you created and mounted the target file
+> +systems on
+> +.Pa /mnt
+> +and
+> +.Pa /mnt/boot Ns
+> +, you would run:
+> +.Bd -literal -offset indent
+> +$ </prompt>nixos-generate-config --root /mnt
+
+Fair enough.
