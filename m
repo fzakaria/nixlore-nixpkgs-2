@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] binutils: symlink libraries and headers for "target" to lib/ and include/
-Date: Wed, 01 Feb 2023 00:32:49 +0000
-Message-ID: <213662.r1278228299@nixpkgs.nixlore.dev>
-In-Reply-To: <213662@nixpkgs.nixlore.dev>
-References: <213662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.48.0 -> 0.49.1
+Date: Wed, 01 Feb 2023 00:35:15 +0000
+Message-ID: <213681.c1411269252@nixpkgs.nixlore.dev>
+In-Reply-To: <213681@nixpkgs.nixlore.dev>
+References: <213681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213662#pullrequestreview-1278228299
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213681#issuecomment-1411269252
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please migrate the frontend build to `buildNpmPackage`, which will simplify maintenance a lot.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Edit: Hold off for the moment, there seems to be a problem in the builder, that requires a fix. So if we're in a hurry we can also merge as is and migrate later.
+
+Anyway, here was my approach to test it using `buildNpmPackage`: https://github.com/NixOS/nixpkgs/compare/master...mweinelt:nixpkgs:winter-is-coming?expand=1
