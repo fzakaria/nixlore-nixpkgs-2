@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.4.3 -> 4.4.6
-Date: Wed, 01 Feb 2023 09:24:12 +0000
-Message-ID: <213776.merged.1675243452@nixpkgs.nixlore.dev>
-In-Reply-To: <213776@nixpkgs.nixlore.dev>
-References: <213776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] ruby: 2.7.6 -> 2.7.7, 3.0.4 -> 3.0.5
+Date: Wed, 01 Feb 2023 09:25:01 +0000
+Message-ID: <213941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213776
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213941
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8732054b8a06e286d3279f17a1ef595a2faafe75.
+Bot-based backport to `release-22.11`, triggered by a label in #211410.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/213941
+base-commit: 285b3ff0660640575186a4086e1f8dc0df2874b5
