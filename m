@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon-tweaks: 1.0.4 -> 1.1.0
-Date: Wed, 01 Feb 2023 18:16:57 +0000
-Message-ID: <213988.merged.1675275417@nixpkgs.nixlore.dev>
-In-Reply-To: <213988@nixpkgs.nixlore.dev>
-References: <213988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qpageview: init at 0.6.2
+Date: Wed, 01 Feb 2023 18:17:37 +0000
+Message-ID: <214007.c1412514790@nixpkgs.nixlore.dev>
+In-Reply-To: <214007@nixpkgs.nixlore.dev>
+References: <214007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214007#issuecomment-1412514790
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edad90eb35495b2d83f1b6c771f176dc9b93c3c3.
+@ofborg build python3Packages.qpageview
