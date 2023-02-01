@@ -1,25 +1,27 @@
-From: "icyrockcom" <icyrockcom@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blivet-gui
-Date: Wed, 01 Feb 2023 23:41:24 +0000
-Message-ID: <214073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] morewaita-icon-theme: init at 42.3
+Date: Wed, 01 Feb 2023 23:42:06 +0000
+Message-ID: <214057.rc1093855204@nixpkgs.nixlore.dev>
+In-Reply-To: <214057@nixpkgs.nixlore.dev>
+References: <214057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214073
-X-GitHub-Login: icyrockcom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214057#discussion_r1093855204
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/data/icons/morewaita-icon-theme/default.nix b/pkgs/data/icons/morewaita-icon-theme/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An Adwaita style extra icons theme for Gnome Shell.";
+> +    homepage = "https://github.com/somepaulo/MoreWaita";
+> +    license = with licenses; [gpl3];
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [pkosel];
 
-Blivet-gui is a graphical tool for storage management that uses[ Blivet](https://fedoraproject.org/wiki/Blivet) library. It provides an easy way to create, modify or delete various storage devices. Currently available features includes LVM storage management (including support for LVM cache, LVM RAID or Thin LVM), Btrfs (including support for Btrfs RAID, subvolumes and snapshots), MD RAID, encrypted devices using LUKS and of course support for managing standard disk partitions and filesystems.
-
-**Metadata**
-
-* homepage URL: https://fedoraproject.org/wiki/Blivet-gui
-* source URL: https://github.com/storaged-project/blivet-gui
-* license: gpl2+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/214073
+Please add yourself to the maintainer list in a separate commit before this one.
