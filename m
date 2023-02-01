@@ -1,27 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zram-generator: init at 1.1.2
-Date: Wed, 01 Feb 2023 06:30:24 +0000
-Message-ID: <210190.rc1092811265@nixpkgs.nixlore.dev>
-In-Reply-To: <210190.rc1091099876@nixpkgs.nixlore.dev>
-References: <210190@nixpkgs.nixlore.dev> <210190.rc1091099876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eduvpn-client: init at 3.1.0
+Date: Wed, 01 Feb 2023 08:58:18 +0000
+Message-ID: <210180.rc1092930760@nixpkgs.nixlore.dev>
+In-Reply-To: <210180.rc1092628422@nixpkgs.nixlore.dev>
+References: <210180@nixpkgs.nixlore.dev> <210180.rc1092628422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210190#discussion_r1092811265
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210180#discussion_r1092930760
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zram-generator.nix b/nixos/tests/zram-generator.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +    environment.etc."systemd/zram-generator.conf".text = ''
-> +      [zram0]
-> +      zram-size = ram / 2
-> +    '';
-> +    systemd.packages = [ pkgs.zram-generator ];
-> +  };
-> +
-> +  testScript = ''
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2943,6 +2943,8 @@ self: super: with self; {
+>      inherit (pkgs) edlib;
+>    };
+>  
+> +  eduvpn-client = callPackage ../development/python-modules/eduvpn-client { };
 
-Isn't `config.system.path` like containing everything, far beyond the limited set required by `systemd-fsck`. `config.system.fsPackages` is a more reasonable choice.
+There was some discussion about this in the previous pr: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r172017937. There is a python API, but I'm not sure if it's actually used by anyone as it's not well documented. Should I drop it from pythonPackages nevertheless?
