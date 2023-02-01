@@ -1,15 +1,15 @@
-From: "isobit" <isobit@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: add option to configure monitors.xml
-Date: Tue, 31 Jan 2023 02:26:15 +0000
-Message-ID: <107850.closed.1675131975@nixpkgs.nixlore.dev>
-In-Reply-To: <107850@nixpkgs.nixlore.dev>
-References: <107850@nixpkgs.nixlore.dev>
+Subject: Re: Convince upstream packages to use pkg-config
+Date: Wed, 01 Feb 2023 03:47:57 +0000
+Message-ID: <107647.c1411421106@nixpkgs.nixlore.dev>
+In-Reply-To: <107647@nixpkgs.nixlore.dev>
+References: <107647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107850
-X-GitHub-Login: isobit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107647#issuecomment-1411421106
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Still interested
