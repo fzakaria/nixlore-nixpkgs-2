@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hermit-rr: init at unstable-2022.12.22
-Date: Wed, 01 Feb 2023 02:48:57 +0000
-Message-ID: <212278.c1411377983@nixpkgs.nixlore.dev>
-In-Reply-To: <212278@nixpkgs.nixlore.dev>
-References: <212278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow-probability: 0.15.0 -> 0.19.0
+Date: Wed, 01 Feb 2023 06:38:23 +0000
+Message-ID: <212421.c1411539761@nixpkgs.nixlore.dev>
+In-Reply-To: <212421@nixpkgs.nixlore.dev>
+References: <212421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212278#issuecomment-1411377983
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212421#issuecomment-1411539761
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are quite a number of RUSTC_BOOTSTRAP set in nixpkgs, that's the unfortunate nature of the rust ecosystem. I'm ok with it.
+Result of `nixpkgs-review pr 212421` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python310Packages.distrax
+- python310Packages.rlax
+
+  2 packages built:
+
+- python310Packages.tensorflow-probability
+- python310Packages.trfl
