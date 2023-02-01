@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.airtouch4pyapi: 1.0.5 -> 1.0.8
-Date: Wed, 01 Feb 2023 06:38:02 +0000
-Message-ID: <213417.merged.1675233482@nixpkgs.nixlore.dev>
-In-Reply-To: <213417@nixpkgs.nixlore.dev>
-References: <213417@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_build-support/cc-wrapper:_revert_"pass_in_non-e?= =?utf-8?q?xistent_--sysroot=3D_to_=E2=80=A6?=
+Date: Wed, 01 Feb 2023 07:33:34 +0000
+Message-ID: <213185.c1411587895@nixpkgs.nixlore.dev>
+In-Reply-To: <213185@nixpkgs.nixlore.dev>
+References: <213185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213417
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213185#issuecomment-1411587895
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 713cb82825e33a51e4db77e51dbc3fae746dbfd0.
+I would say the change does not hurt if we are to allow any other value or `--sysroot=` and still expect gcc libraries to be found. I'm also fine with reverting it. But the comment could be better in any case, yes.
