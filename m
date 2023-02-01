@@ -1,19 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moltenvk: 1.2.1 -> 1.2.2
-Date: Wed, 01 Feb 2023 11:08:18 +0000
-Message-ID: <213668.r1278902265@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 13:17:55 +0000
+Message-ID: <213668.c1412045182@nixpkgs.nixlore.dev>
 In-Reply-To: <213668@nixpkgs.nixlore.dev>
 References: <213668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213668#pullrequestreview-1278902265
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213668#issuecomment-1412045182
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-No way to easily test it, but diff lgtm.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+I’ve got a separate branch rebased on master that I’ve been using with my FFXIV derivation. x86_64-darwin works well. Actually, performance is considerably improved.
