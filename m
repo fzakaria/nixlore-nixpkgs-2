@@ -1,47 +1,19 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc/common/configure-flags.nix: fix comment
-Date: Wed, 01 Feb 2023 06:03:41 +0000
-Message-ID: <213909.patch.b02da45b3c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <213909@nixpkgs.nixlore.dev>
-References: <213909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: conditionalize the nonexistent sysroot hack
+Date: Wed, 01 Feb 2023 06:03:58 +0000
+Message-ID: <213738.c1411512540@nixpkgs.nixlore.dev>
+In-Reply-To: <213738@nixpkgs.nixlore.dev>
+References: <213738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213909/commits/b02da45b3c0a665e2f5234d1ac60363bfb3c30f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213738#issuecomment-1411512540
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a native (host==build==target) build, `${with_build_sysroot}` can
-be omitted.  In that case, the line modified by this commit is
-correct.
+I think I have a solution that will make everybody happy: no patches to gcc and does not use nonexistent-sysroot at all.
 
-However, if `--with-build-sysroot=` is passed to `./configure`, then
-`${with_build_sysroot}` will be used, similar to the cross case, and
-the headers will be taken from:
+I'm running some test builds overnight and will clean it up in the morning, but the key insight is in:
 
-  ${with_build_sysroot}${native_system_header_dir}
-
-See:
-
-  https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/configure.ac;h=62bc908b991ff0b700225aef32743cd3d7c4daaf;hb=HEAD#l2439
-
-This commit adjusts the comment to account for the case where
-`--with-build-sysroot` is passed to a native compiler.
----
- pkgs/development/compilers/gcc/common/configure-flags.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
-index c9e9b00f60ed..25e59148440a 100644
---- a/pkgs/development/compilers/gcc/common/configure-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
-@@ -119,7 +119,7 @@ let
-       #  or ${with_sysroot}${native_system_header_dir}
-       # While native build (build == host == target) uses passed headers
-       # path as is:
--      #    ${native_system_header_dir}
-+      #    ${with_build_sysroot}${native_system_header_dir}
-       #
-       # Nixpkgs uses flat directory structure for both native and cross
-       # cases. As a result libc headers don't get found for cross case
+- https://github.com/NixOS/nixpkgs/pull/213909
