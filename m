@@ -1,27 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-terminal: init at 5.4.34
-Date: Wed, 01 Feb 2023 05:54:27 +0000
-Message-ID: <213894.rc1092791856@nixpkgs.nixlore.dev>
-In-Reply-To: <213894.patch.c6b19541909c@nixpkgs.nixlore.dev>
-References: <213894@nixpkgs.nixlore.dev> <213894.patch.c6b19541909c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsane: fix src location
+Date: Wed, 01 Feb 2023 05:58:07 +0000
+Message-ID: <213830.r1278472331@nixpkgs.nixlore.dev>
+In-Reply-To: <213830@nixpkgs.nixlore.dev>
+References: <213830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213894#discussion_r1092791856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213830#pullrequestreview-1278472331
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/apps/deepin-terminal/default.nix b/pkgs/desktops/deepin/apps/deepin-terminal/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +, qtx11extras
-> +, pkg-config
-> +, wrapQtAppsHook
-> +, at-spi2-core
-> +, libsecret
-> +, chrpath
-> +, lxqt
-> +, zssh
+Approved.
 
-Unused argument.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
