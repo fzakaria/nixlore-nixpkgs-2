@@ -1,12 +1,12 @@
 From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Tue, 31 Jan 2023 21:42:45 +0000
-Message-ID: <175000.rc1092514044@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 18:07:56 +0000
+Message-ID: <175000.rc1093569129@nixpkgs.nixlore.dev>
 In-Reply-To: <175000.rc1092298451@nixpkgs.nixlore.dev>
 References: <175000@nixpkgs.nixlore.dev> <175000.rc1092298451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1092514044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1093569129
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++if [ -z "$OPENSEARCH_HOME" ]; then
 > ++    echo "You must set the OPENSEARCH_HOME var" >&2
 
-I will look tomorrow at the moment I don't have a machine with kvm enabled
+test is added :)
