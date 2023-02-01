@@ -1,53 +1,187 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prefetch-yarn-deps: add `fixup-yarn-lock` command to fixup a yarn.lock
-Date: Wed, 01 Feb 2023 22:47:52 +0000
-Message-ID: <214062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prefetch-yarn-deps: add --fixup-lockfile flag to fixup a yarn.lock
+Date: Wed, 01 Feb 2023 22:47:53 +0000
+Message-ID: <214062.patch.874bec1ceb88@nixpkgs.nixlore.dev>
+In-Reply-To: <214062@nixpkgs.nixlore.dev>
+References: <214062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214062/commits/874bec1ceb88ca4d0499cbc830532b0e563d7d19
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I need this because `fixup_yarn_lock` doesn't necessarily parse all yarn.lock files correctly ([some versions of npm will rewrite yarn.lock files to have more quoting](https://github.com/npm/cli/issues/5126)...) and also does not clear out `integrity` for git deps. Clearing out `integrity` is needed for git deps since the hash recorded in the lockfile will not match the prefetched deps that are repacked to be more reproducible (this matches the behavior for `prefetch-npm-deps --fixup-lockfile`)
-
-The code was simple enough and `prefetch-yarn-deps` was already pulling in Yarn's actual lockfile parsing library (~~and also `prefetch-yarn-deps` now mirrors `prefetch-npm-deps --fixup-lockfile`~~), so I added it to the existing `prefetch-yarn-deps` package instead of rewriting `fixup_yarn_lock` from yarn2nix
-
-cc: @yu-re-ka @winterqt
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-###### nixpkgs-review
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- prefetch-yarn-deps
-
+The flag iterates through the lockfile entries, rewrites `resolved` URLs
+to those that will be in the cache (like `fixup_yarn_lock` from
+yarn2nix), removes `integrity` for git deps whose hash won't match the
+reproducible repacking that the fetcher does, writes the amended
+lockfile, and exits.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214062
-base-commit: 7055ad6182505cd2959b1e9b2e0d1860e0cc5fb1
+ .../node/fetch-yarn-deps/common.js            | 17 +++++
+ .../node/fetch-yarn-deps/default.nix          |  5 +-
+ .../node/fetch-yarn-deps/fixup.js             | 74 +++++++++++++++++++
+ .../node/fetch-yarn-deps/index.js             | 15 +---
+ 4 files changed, 95 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/build-support/node/fetch-yarn-deps/common.js
+ create mode 100755 pkgs/build-support/node/fetch-yarn-deps/fixup.js
+
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/common.js b/pkgs/build-support/node/fetch-yarn-deps/common.js
+new file mode 100644
+index 000000000000..8e0d1b0e470b
+--- /dev/null
++++ b/pkgs/build-support/node/fetch-yarn-deps/common.js
+@@ -0,0 +1,17 @@
++const path = require('path')
++
++// This has to match the logic in pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/urlToName.js
++// so that fixup_yarn_lock produces the same paths
++const urlToName = url => {
++	const isCodeloadGitTarballUrl = url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')
++
++	if (url.startsWith('git+') || isCodeloadGitTarballUrl) {
++		return path.basename(url)
++	} else {
++		return url
++			.replace(/https:\/\/(.)*(.com)\//g, '') // prevents having long directory names
++			.replace(/[@/%:-]/g, '_') // replace @ and : and - and % characters with underscore
++	}
++}
++
++module.exports = { urlToName };
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+index 4cf2507706ae..f3b5a6bd163b 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+@@ -21,8 +21,8 @@ in {
+       mkdir libexec
+       tar --strip-components=1 -xf ${yarnpkg-lockfile-tar} package/index.js
+       mv index.js libexec/yarnpkg-lockfile.js
+-      cp ${./index.js} libexec/index.js
+-      patchShebangs libexec/index.js
++      cp ${./.}/*.js libexec/
++      patchShebangs libexec
+ 
+       runHook postBuild
+     '';
+@@ -34,6 +34,7 @@ in {
+       cp -r libexec $out
+       makeWrapper $out/libexec/index.js $out/bin/prefetch-yarn-deps \
+         --prefix PATH : ${lib.makeBinPath [ coreutils nix-prefetch-git nix ]}
++      makeWrapper $out/libexec/fixup.js $out/bin/fixup-yarn-lock
+ 
+       runHook postInstall
+     '';
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
+new file mode 100755
+index 000000000000..8b91e7efa63f
+--- /dev/null
++++ b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
+@@ -0,0 +1,74 @@
++#!/usr/bin/env node
++'use strict'
++
++const fs = require('fs')
++const process = require('process')
++const lockfile = require('./yarnpkg-lockfile.js')
++const { urlToName } = require('./common.js')
++
++const fixupYarnLock = async (lockContents, verbose) => {
++	const lockData = lockfile.parse(lockContents)
++
++	const fixedData = Object.fromEntries(
++		Object.entries(lockData.object)
++		.map(([dep, pkg]) => {
++			const [ url, hash ] = pkg.resolved.split("#", 2)
++
++			if (hash || url.startsWith("https://codeload.github.com")) {
++				if (verbose) console.log(`Removing integrity for git dependency ${dep}`)
++				delete pkg.integrity
++			}
++
++			if (verbose) console.log(`Rewriting URL ${url} for dependency ${dep}`)
++			pkg.resolved = urlToName(url)
++
++			return [dep, pkg]
++		})
++	)
++
++	if (verbose) console.log('Done')
++
++	return fixedData
++}
++
++const showUsage = async () => {
++	process.stderr.write(`
++syntax: fixup-yarn-lock [path to yarn.lock] [options]
++
++Options:
++  -h --help         Show this help
++  -v --verbose      Verbose output
++`)
++	process.exit(1)
++}
++
++const main = async () => {
++	const args = process.argv.slice(2)
++	let next, lockFile, verbose
++	while (next = args.shift()) {
++		if (next == '--verbose' || next == '-v') {
++			verbose = true
++		} else if (next == '--help' || next == '-h') {
++			showUsage()
++		} else if (!lockFile) {
++			lockFile = next
++		} else {
++			showUsage()
++		}
++	}
++	let lockContents
++	try {
++		lockContents = await fs.promises.readFile(lockFile || 'yarn.lock', 'utf-8')
++	} catch {
++		showUsage()
++	}
++
++	const fixedData = await fixupYarnLock(lockContents, verbose)
++	await fs.promises.writeFile(lockFile || 'yarn.lock', lockfile.stringify(fixedData))
++}
++
++main()
++	.catch(e => {
++		console.error(e)
++		process.exit(1)
++	})
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
+index b66e1220218d..9f95e1697030 100755
+--- a/pkgs/build-support/node/fetch-yarn-deps/index.js
++++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
+@@ -10,6 +10,7 @@ const path = require('path')
+ const lockfile = require('./yarnpkg-lockfile.js')
+ const { promisify } = require('util')
+ const url = require('url')
++const { urlToName } = require('./common.js')
+ 
+ const execFile = promisify(child_process.execFile)
+ 
+@@ -19,20 +20,6 @@ const exec = async (...args) => {
+ 	return res
+ }
+ 
+-// This has to match the logic in pkgs/development/tools/yarn2nix-moretea/yarn2nix/lib/urlToName.js
+-// so that fixup_yarn_lock produces the same paths
+-const urlToName = url => {
+-	const isCodeloadGitTarballUrl = url.startsWith('https://codeload.github.com/') && url.includes('/tar.gz/')
+-
+-	if (url.startsWith('git+') || isCodeloadGitTarballUrl) {
+-		return path.basename(url)
+-	} else {
+-		return url
+-			.replace(/https:\/\/(.)*(.com)\//g, '') // prevents having long directory names
+-			.replace(/[@/%:-]/g, '_') // replace @ and : and - and % characters with underscore
+-	}
+-}
+-
+ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
+ 	return new Promise((resolve, reject) => {
+ 		https.get(url, (res) => {
