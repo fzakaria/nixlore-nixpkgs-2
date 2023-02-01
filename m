@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.7.2 -> 1.8
-Date: Wed, 01 Feb 2023 08:04:34 +0000
-Message-ID: <213844.merged.1675238674@nixpkgs.nixlore.dev>
-In-Reply-To: <213844@nixpkgs.nixlore.dev>
-References: <213844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppsspp: fixup after https://github.com/NixOS/nixpkgs/pull/213533
+Date: Wed, 01 Feb 2023 08:05:22 +0000
+Message-ID: <213910.merged.1675238722@nixpkgs.nixlore.dev>
+In-Reply-To: <213910@nixpkgs.nixlore.dev>
+References: <213910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213844
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213910
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e77e1592b61bdc6f441732c3b27ac68f9265248.
+Merged into master as bb1be98f5629f0495ec351747d43b170a6234250.
