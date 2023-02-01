@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iconv: init (portable attribute for iconv(1))
-Date: Wed, 01 Feb 2023 14:51:18 +0000
-Message-ID: <212171.merged.1675263078@nixpkgs.nixlore.dev>
-In-Reply-To: <212171@nixpkgs.nixlore.dev>
-References: <212171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 15.7.5 -> 15.8.1
+Date: Wed, 01 Feb 2023 14:54:58 +0000
+Message-ID: <212427.merged.1675263298@nixpkgs.nixlore.dev>
+In-Reply-To: <212427@nixpkgs.nixlore.dev>
+References: <212427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212171
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212427
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35fb99d2d8cc3f4e70f5aa44f437412842cb5c1.
+Merged into master as 8f7a2b6bc5d51ad9a8b438d9158a2a8974e19c11.
