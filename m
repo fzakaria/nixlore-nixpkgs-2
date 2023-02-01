@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] stdenv: Nix-driven bootstrap of gcc
-Date: Wed, 01 Feb 2023 02:05:25 +0000
-Message-ID: <209870.c1411341439@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 02:15:36 +0000
+Message-ID: <209870.c1411352461@nixpkgs.nixlore.dev>
 In-Reply-To: <209870@nixpkgs.nixlore.dev>
 References: <209870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1411341439
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209870#issuecomment-1411352461
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank, that comment belongs in #213454 not here.  I don't know how you cooked up that branch, but it doesn't contain any commits listing me as the author.
+I see no guarantee that GCC 11+ can still be easily patched if it started depending on something else in glibc 2.28+ on x86_64-linux, or other platforms. This is a blocker for me, whereas this PR definitely LGTM before last night. Something like your #213738 is much better than what is done now.
 
-Your review asked me to rebase past f54fac667d710ad7c1971fe33c15db81cdfdb3f2 and resolve the fallout, which I did.   #206907 has declined to rebase past f54fac667d710ad7c1971fe33c15db81cdfdb3f2, so there is no longer a common base commit for testing; I won't resume testing against it until there is.  If it merges first, it will have to be rebased in order to merge, and doing so will allow me to resume testing.
-
-I have resolved the sole issue you mentioned in your review.  Would you care to update it since it is now stale?
+Having said that, I think that a consensus between you and @trofi on what needs to be done should be reached.
