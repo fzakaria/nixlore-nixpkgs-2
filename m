@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpsm2: 11.2.229 -> 11.2.230
-Date: Wed, 01 Feb 2023 20:48:08 +0000
-Message-ID: <212072.c1412701015@nixpkgs.nixlore.dev>
-In-Reply-To: <212072@nixpkgs.nixlore.dev>
-References: <212072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: cleaned up iconv dependencies of inputs to synthpop
+Date: Wed, 01 Feb 2023 21:46:02 +0000
+Message-ID: <212539.c1412779199@nixpkgs.nixlore.dev>
+In-Reply-To: <212539@nixpkgs.nixlore.dev>
+References: <212539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212072#issuecomment-1412701015
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212539#issuecomment-1412779199
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gdal
+This seems darwin specific as aarch64-linux builds fine: https://hydra.nixos.org/job/nixpkgs/r-updates/rPackages.synthpop.aarch64-linux. Do you know if this is a problem on x86_64-darwin? There are a handful of other packages that have iconv dependencies on darwin specifically, e.g.,: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/r-modules/default.nix#L502. Perhaps we should add iconv to the general builder for darwin systems instead.
