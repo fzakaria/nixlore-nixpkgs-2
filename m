@@ -1,29 +1,30 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pianotrans: init at 1.0
-Date: Wed, 01 Feb 2023 01:00:47 +0000
-Message-ID: <163568.rc1092643492@nixpkgs.nixlore.dev>
-In-Reply-To: <163568.patch.540861c5f870@nixpkgs.nixlore.dev>
-References: <163568@nixpkgs.nixlore.dev> <163568.patch.540861c5f870@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 01:01:20 +0000
+Message-ID: <163568.rc1092643722@nixpkgs.nixlore.dev>
+In-Reply-To: <163568.patch.1b460f28fcf0@nixpkgs.nixlore.dev>
+References: <163568@nixpkgs.nixlore.dev> <163568.patch.1b460f28fcf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r1092643492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163568#discussion_r1092643722
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/piano-transcription-inference/default.nix b/pkgs/development/python-modules/piano-transcription-inference/default.nix
-> @@ -0,0 +1,74 @@
+> diff --git a/pkgs/development/python-modules/torchlibrosa/default.nix b/pkgs/development/python-modules/torchlibrosa/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  ];
+> +, librosa
+> +, numpy
+> +, torch
+> +}:
 > +
-> +  patches = [
-> +    # Fix run against librosa 0.9.0
-> +    # https://github.com/qiuqiangkong/piano_transcription_inference/pull/10
-> +    (fetchpatch {
-> +      url = "https://github.com/qiuqiangkong/piano_transcription_inference/commit/b2d448916be771cd228f709c23c474942008e3e8.patch";
-> +      sha256 = "sha256-8O4VtFij//k3fhcbMRz4J8Iz4AdOPLkuk3UTxuCSy8U=";
+> +buildPythonPackage rec {
+> +  pname = "torchlibrosa";
+> +  version = "0.0.9";
 
 ```suggestion
-      hash = "sha256-8O4VtFij//k3fhcbMRz4J8Iz4AdOPLkuk3UTxuCSy8U=";
+  version = "0.0.9";
+  format = "setuptools";
 ```
