@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systeroid: 0.3.0 -> 0.3.1
-Date: Wed, 01 Feb 2023 10:33:24 +0000
-Message-ID: <213948.patch.4304c56b49c4@nixpkgs.nixlore.dev>
-In-Reply-To: <213948@nixpkgs.nixlore.dev>
-References: <213948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openstacksdk: 0.103.0 -> 1.0.0
+Date: Wed, 01 Feb 2023 10:45:06 +0000
+Message-ID: <213884.c1411849228@nixpkgs.nixlore.dev>
+In-Reply-To: <213884@nixpkgs.nixlore.dev>
+References: <213884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213948/commits/4304c56b49c429af2f7fc80e60b56ec950a80052
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213884#issuecomment-1411849228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/systeroid/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+darwin is broken for a longer time, feel free to update the test exclusion for it, I don't have the time to debug this.
 
-diff --git a/pkgs/tools/system/systeroid/default.nix b/pkgs/tools/system/systeroid/default.nix
-index 4fd26b5d487c..88b19d1b92b5 100644
---- a/pkgs/tools/system/systeroid/default.nix
-+++ b/pkgs/tools/system/systeroid/default.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "systeroid";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-VkkobNYkz8FunyaS6EJpfqOvDdwZJE+P2YTSJCgHZI0=";
-+    sha256 = "sha256-uQa6n8DESnpO9xzfExywY6lG3nZkNSpjgEm5b+ayc8I=";
-   };
- 
-   postPatch = ''
-@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"/usr/share/doc/kernel-doc-*/Documentation/*",' '"${linux-doc}/share/doc/linux-doc/*",'
-   '';
- 
--  cargoSha256 = "sha256-ulmU33j2edzMA/L4KXiM5M6RhH3MmMAkA2DuHxdj2uk=";
-+  cargoHash = "sha256-baxXSjbS/5i9xnQGdPYPqgu0c2HGEAU7j7X8wtKSznA=";
- 
-   buildInputs = [
-     xorg.libxcb
+python 3.11 should be marked broken because a core openstack dependency does not work with it and it it probably going to take a bit until it is.
