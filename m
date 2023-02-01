@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into staging-next
-Date: Wed, 01 Feb 2023 16:09:02 +0000
-Message-ID: <214010.patch.352d046583a4@nixpkgs.nixlore.dev>
-In-Reply-To: <214010@nixpkgs.nixlore.dev>
-References: <214010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: apply patch to fix thin archive reading
+Date: Wed, 01 Feb 2023 16:13:39 +0000
+Message-ID: <213873.c1412326283@nixpkgs.nixlore.dev>
+In-Reply-To: <213873@nixpkgs.nixlore.dev>
+References: <213873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010/commits/352d046583a431a9b8a0d26ecadf8091cfce9008
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213873#issuecomment-1412326283
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 352d046583a431a9b8a0d26ecadf8091cfce9008 is a merge and has no patch of its own.]
+switching to staging-next: https://github.com/NixOS/nixpkgs/pull/214010
