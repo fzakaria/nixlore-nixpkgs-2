@@ -1,15 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] samba: fix broken sssd because of bundled samba dependencies
-Date: Wed, 01 Feb 2023 10:37:35 +0000
-Message-ID: <208795.c1411840092@nixpkgs.nixlore.dev>
-In-Reply-To: <208795@nixpkgs.nixlore.dev>
-References: <208795@nixpkgs.nixlore.dev>
+Subject: Re: fishPlugins.grc error regarding cat
+Date: Wed, 01 Feb 2023 18:39:06 +0000
+Message-ID: <208597.c1412540078@nixpkgs.nixlore.dev>
+In-Reply-To: <208597@nixpkgs.nixlore.dev>
+References: <208597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795#issuecomment-1411840092
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208597#issuecomment-1412540078
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 what do you think, can we merge this soonish? And how about the [backport](https://github.com/NixOS/nixpkgs/pull/208790)?
+Hey @Schweber
+
+I can reproduce the problem now in a virtual machine. I'll try to fix the package and add an additional section to the NixOS wiki page on how to use plugins without Home Manager (by just putting them into environment.systemPackages)
