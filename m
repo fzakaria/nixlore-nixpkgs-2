@@ -1,65 +1,40 @@
-From: "afreakk" <laderud@hotmail.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumiPackages.pulumi-language-go: init at 3.53.1
-Date: Wed, 01 Feb 2023 16:27:02 +0000
-Message-ID: <214012.patch.27b677f1075a@nixpkgs.nixlore.dev>
-In-Reply-To: <214012@nixpkgs.nixlore.dev>
-References: <214012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frescobaldi: 3.1.3 -> 3.2
+Date: Wed, 01 Feb 2023 16:27:23 +0000
+Message-ID: <214013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214012/commits/27b677f1075ad71c69aca76858e9c56c3b1baa33
-X-GitHub-Login: afreakk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214013
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi-packages/default.nix  |  1 +
- .../pulumi-packages/pulumi-language-go.nix    | 27 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix
+###### Description of changes
+Bumped frescobaldi to 3.2 and unbroked it.
 
-diff --git a/pkgs/tools/admin/pulumi-packages/default.nix b/pkgs/tools/admin/pulumi-packages/default.nix
-index 588214980782..5aed6b171783 100644
---- a/pkgs/tools/admin/pulumi-packages/default.nix
-+++ b/pkgs/tools/admin/pulumi-packages/default.nix
-@@ -7,6 +7,7 @@ in
-   pulumi-aws-native = callPackage' ./pulumi-aws-native.nix { };
-   pulumi-azure-native = callPackage' ./pulumi-azure-native.nix { };
-   pulumi-command = callPackage' ./pulumi-command.nix { };
-+  pulumi-language-go = callPackage ./pulumi-language-go.nix { };
-   pulumi-language-nodejs = callPackage ./pulumi-language-nodejs.nix { };
-   pulumi-language-python = callPackage ./pulumi-language-python.nix { };
-   pulumi-random = callPackage' ./pulumi-random.nix { };
-diff --git a/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix b/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix
-new file mode 100644
-index 000000000000..b43fdbe67270
---- /dev/null
-+++ b/pkgs/tools/admin/pulumi-packages/pulumi-language-go.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, buildGoModule
-+, pulumi
-+}:
-+buildGoModule rec {
-+  pname = "pulumi-language-go";
-+  inherit (pulumi) version src;
-+
-+  sourceRoot = "${src.name}/sdk";
-+
-+  vendorHash = pulumi.sdkVendorHash;
-+
-+  subPackages = [
-+    "go/pulumi-language-go"
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/pulumi/pulumi/sdk/v3/go/common/version.Version=${version}"
-+  ];
-+  meta = with lib; {
-+    description = "Golang language host plugin for Pulumi";
-+    homepage = "https://github.com/pulumi/pulumi/tree/master/sdk/go";
-+    license = licenses.asl20;
-+  };
-+}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214013
+base-commit: 5e6ed1c0c7ab23a4f42df4f8392cbbaadd8e2844
