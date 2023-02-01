@@ -1,92 +1,41 @@
-From: "nesnera" <nesnera@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: glXChooseVisual failed
-Date: Wed, 01 Feb 2023 14:13:17 +0000
-Message-ID: <213983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yesplaymusic: 0.4.5 -> 0.4.7
+Date: Wed, 01 Feb 2023 14:14:00 +0000
+Message-ID: <213984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213983
-X-GitHub-Login: nesnera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213984
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Starting steam fails with the error "glXChooseVisual failed"
+###### Description of changes
 
-### Steps To Reproduce
-Try to run installed steam
+https://github.com/qier222/YesPlayMusic/releases
 
-### Expected behavior
-Working application ;)
+###### Things done
 
-### Screenshots
---
-
-### Additional context
-
-CLI output
-```
-$ steam 
-steam.sh[102224]: Running Steam on nixos 22.11 64-bit
-steam.sh[102224]: STEAM_RUNTIME is enabled automatically
-setup.sh[102304]: Steam runtime environment up-to-date!
-run.sh[102316]: Warning: An unexpected error occurred while executing "/sbin/ldconfig -XNv", the exit status was 127
-steam.sh[102224]: Steam client's requirements are satisfied
-[2023-02-01 15:03:58] Startup - updater built Dec 15 2022 21:26:49
-[2023-02-01 15:03:58] Startup - Steam Client launched with: '/home/ln/.local/share/Steam/ubuntu12_32/steam'
-Installing breakpad exception handler for appid(steam)/version(1674790765)
-Looks like steam didn't shutdown cleanly, scheduling immediate update check
-[2023-02-01 15:03:58] Loading cached metrics from disk (/home/ln/.local/share/Steam/package/steam_client_metrics.bin)
-[2023-02-01 15:03:58] Failed to load cached hosts file (File 'update_hosts_cached.vdf' not found), using defaults
-[2023-02-01 15:03:58] Using the following download hosts for Public, Realm steamglobal
-[2023-02-01 15:03:58] 1. http://media.steampowered.com, /client/, Realm 'steamglobal', weight was 1, source = 'baked in'
-Installing breakpad exception handler for appid(steam)/version(1674790765)
-[2023-02-01 15:03:58] Checking for update on startup
-[2023-02-01 15:03:58] Checking for available updates...
-[2023-02-01 15:03:58] Downloading manifest: http://media.steampowered.com/client/steam_client_ubuntu12
-[2023-02-01 15:03:59] Manifest download: send request
-Installing breakpad exception handler for appid(steam)/version(1674790765)
-[2023-02-01 15:03:59] Manifest download: waiting for download to finish
-[2023-02-01 15:03:59] Manifest download: finished
-[2023-02-01 15:03:59] Download skipped: /client/steam_client_ubuntu12 version 1674790765, installed version 1674790765, existing pending version 0
-[2023-02-01 15:03:59] Nothing to do
-[2023-02-01 15:03:59] Verifying installation...
-[2023-02-01 15:03:59] Performing checksum verification of executable files
-[2023-02-01 15:04:02] Verification complete
-Loaded SDL version 2.27.0-p7692409
-XRRGetOutputInfo Workaround: initialized with override: 0 real: 0xf6c8d790
-XRRGetCrtcInfo Workaround: initialized with override: 0 real: 0xf6c8c060
-Installing breakpad exception handler for appid(steam)/version(1674790765)
-steamwebhelper.sh[102344]: Runtime for steamwebhelper: defaulting to /home/ln/.local/share/Steam/ubuntu12_64/steam-runtime-heavy
-steamwebhelper.sh[102344]: glibc >= 2.34, partially disabling sandbox until CEF supports clone3()
-glXChooseVisual failed
-glXChooseVisual failedsrc/steamUI/Main.cpp (395) : Assertion Failed: Error: glXChooseVisual failed
-src/steamUI/Main.cpp (395) : Assertion Failed: Error: glXChooseVisual failed
-Installing breakpad exception handler for appid(steam)/version(1674790765)
-assert_20230201150403_7.dmp[102368]: Uploading dump (out-of-process)
-/tmp/dumps/assert_20230201150403_7.dmp
-assert_20230201150403_7.dmp[102368]: Finished uploading minidump (out-of-process): success = yes
-assert_20230201150403_7.dmp[102368]: response: CrashID=bp-1deebf1c-9b48-468a-8926-d48f32230201
-assert_20230201150403_7.dmp[102368]: file ''/tmp/dumps/assert_20230201150403_7.dmp'', upload yes: ''CrashID=bp-1deebf1c-9b48-468a-8926-d48f32230201''
-crash_20230201150408_8.dmp[102413]: Uploading dump (out-of-process)
-/tmp/dumps/crash_20230201150408_8.dmp
-/home/ln/.local/share/Steam/steam.sh: line 798: 102339 Segmentation fault      (core dumped) "$STEAMROOT/$STEAMEXEPATH" "$@"
-```
-### Notify maintainers
-@jagajaga, @jonringer
-
-### Metadata
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.8, NixOS, 22.11 (Raccoon), 22.11.2028.def9e420d27`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixos-22.11, nixpkgs-unstable"`
- - channels(ln): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/213983
+GitHub: https://github.com/NixOS/nixpkgs/pull/213984
+base-commit: 9995a3a8f17c33608f53d149f10e77509fb55c8e
