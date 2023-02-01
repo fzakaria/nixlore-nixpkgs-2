@@ -1,15 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo: 0.17.0 -> 0.18.1
-Date: Wed, 01 Feb 2023 11:15:09 +0000
-Message-ID: <212503.c1411890211@nixpkgs.nixlore.dev>
-In-Reply-To: <212503@nixpkgs.nixlore.dev>
-References: <212503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages: cleaned up iconv dependencies of inputs to synthpop
+Date: Wed, 01 Feb 2023 11:15:20 +0000
+Message-ID: <212539.r1278912401@nixpkgs.nixlore.dev>
+In-Reply-To: <212539@nixpkgs.nixlore.dev>
+References: <212539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212503#issuecomment-1411890211
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212539#pullrequestreview-1278912401
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that `meta.description` is a bit wrong now that Kubo has been renamed. Kubo is "An IPFS implementation in Go" (Github tagline) not "A global, versioned, peer-to-peer filesystem".
+Changes requested.
+
+Could you fix the typo in the commit message? Otherwise, is this aarch64 specific? Synthpop seems to load for me without this patch on x86_64.
