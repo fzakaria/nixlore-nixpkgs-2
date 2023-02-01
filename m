@@ -1,27 +1,28 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Wed, 01 Feb 2023 18:07:56 +0000
-Message-ID: <175000.rc1093569129@nixpkgs.nixlore.dev>
-In-Reply-To: <175000.rc1092298451@nixpkgs.nixlore.dev>
-References: <175000@nixpkgs.nixlore.dev> <175000.rc1092298451@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2023 20:22:41 +0000
+Message-ID: <175000.rc1093693222@nixpkgs.nixlore.dev>
+In-Reply-To: <175000.patch.d7eb44a4210e@nixpkgs.nixlore.dev>
+References: <175000@nixpkgs.nixlore.dev> <175000.patch.d7eb44a4210e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1093569129
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1093693222
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/opensearch/opensearch-home-fix.patch b/pkgs/servers/search/opensearch/opensearch-home-fix.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> +-OPENSEARCH_HOME=`cd "$OPENSEARCH_HOME"; pwd`
-> +-
-> +-while [ "`basename "$OPENSEARCH_HOME"`" != "bin" ]; do
-> +-  OPENSEARCH_HOME=`dirname "$OPENSEARCH_HOME"`
-> +-done
-> +-OPENSEARCH_HOME=`dirname "$OPENSEARCH_HOME"`
-> ++if [ -z "$OPENSEARCH_HOME" ]; then
-> ++    echo "You must set the OPENSEARCH_HOME var" >&2
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -1042,6 +1042,7 @@
+>    ./services/search/elasticsearch.nix
+>    ./services/search/hound.nix
+>    ./services/search/kibana.nix
+> +  ./services/search/opensearch.nix
+>    ./services/search/meilisearch.nix
 
-test is added :)
+```suggestion
+  ./services/search/meilisearch.nix
+  ./services/search/opensearch.nix
+```
+
+Proper ordering.
