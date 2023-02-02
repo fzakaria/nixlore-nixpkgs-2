@@ -1,21 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arrow-cpp: 9.0.1 -> 11.0.0
-Date: Wed, 01 Feb 2023 23:52:02 +0000
-Message-ID: <213324.c1412919382@nixpkgs.nixlore.dev>
-In-Reply-To: <213324@nixpkgs.nixlore.dev>
-References: <213324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agdsn-zsh-config: init at 0.6.0
+Date: Thu, 02 Feb 2023 00:00:59 +0000
+Message-ID: <213206.rc1093864710@nixpkgs.nixlore.dev>
+In-Reply-To: <213206.rc1092695913@nixpkgs.nixlore.dev>
+References: <213206@nixpkgs.nixlore.dev> <213206.rc1092695913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213324#issuecomment-1412919382
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213206#discussion_r1093864710
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should be rebased on master.
+> diff --git a/pkgs/shells/zsh/agdsn-zsh-config/default.nix b/pkgs/shells/zsh/agdsn-zsh-config/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "sha256-/l2fE4ZsZ6f89fYG9sTEV1mrXZ3MLXx6K3CTUQHiAsc=";
+> +  };
+> +
+> +  dontBuild = true;
+> +
+> +  strictDeps = true;
+> +  buildInputs = [ zsh coreutils procps ]
+> +    ++ optional stdenv.isLinux inetutils;
 
-Rebased and retargeted now.
-
-> ^ failed on python3.10-cffi
-
-Can you try again?
+`grml-zsh-config` have a buildPhase that supposedly uses these buildInputs, while this package does not. You can check the build outputs with or without them to seee if there's any difference.
