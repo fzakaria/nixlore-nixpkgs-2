@@ -1,43 +1,56 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kde-rounded-corners: unstable-2022-09-17 -> 0.3.0
-Date: Thu, 02 Feb 2023 17:27:29 +0000
-Message-ID: <214220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kde-rounded-corners: unstable-2022-09-17 -> 0.3.0
+Date: Thu, 02 Feb 2023 17:27:30 +0000
+Message-ID: <214220.patch.881af8b8c69c@nixpkgs.nixlore.dev>
+In-Reply-To: <214220@nixpkgs.nixlore.dev>
+References: <214220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214220/commits/881af8b8c69c658ff079e1f93f4313516b753de4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/matinlotfali/KDE-Rounded-Corners/compare/cdf7460d957e82dfd571cf0f2a20fd9553ac4c2e...v0.3.0
-
-###### Description of changes
-
-Fixes build with KScreen 5.27.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214220
-base-commit: c30deffded85e3626345353dc8cc998fc3fdac47
+ .../kwin-decorations/kde-rounded-corners/default.nix   | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
+index 213bd7134acb..57da762b9d64 100644
+--- a/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
++++ b/pkgs/data/themes/kwin-decorations/kde-rounded-corners/default.nix
+@@ -6,19 +6,19 @@
+ , kwin
+ , kdelibs4support
+ , libepoxy
+-, libXdmcp
++, libxcb
+ , lib
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kde-rounded-corners";
+-  version = "unstable-2022-09-17";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "matinlotfali";
+     repo = "KDE-Rounded-Corners";
+-    rev = "cdf7460d957e82dfd571cf0f2a20fd9553ac4c2e";
+-    hash = "sha256-ubocO0Vr3g5kIuGNV6vH+ySP42gFps9gPi5d3EpQVFY=";
++    rev = "v${version}";
++    hash = "sha256-5b23QCyjPMC6iba84Y2WEar5uXzxg2GonRv3e4mLQlQ=";
+   };
+ 
+   postConfigure = ''
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
+-  buildInputs = [ kwin kdelibs4support libepoxy libXdmcp ];
++  buildInputs = [ kwin kdelibs4support libepoxy libxcb ];
+ 
+   meta = with lib; {
+     description = "Rounds the corners of your windows";
