@@ -1,40 +1,35 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ngtcp2-gnutls: 0.12.1 -> 0.13.0
-Date: Thu, 02 Feb 2023 12:05:22 +0000
-Message-ID: <214167.patch.7755cf6045ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] knot-resolver: avoid a flaky test
+Date: Thu, 02 Feb 2023 12:05:23 +0000
+Message-ID: <214167.patch.50c0e3188c00@nixpkgs.nixlore.dev>
 In-Reply-To: <214167@nixpkgs.nixlore.dev>
 References: <214167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214167/commits/7755cf6045ef177447adfc79d8b98970ee56c82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214167/commits/50c0e3188c0082e4197d903dc2f8992f374f6f48
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngtcp2/ngtcp2/releases/tag/v0.13.0
-knot-dns-3.2.5 dropped compatibility with older versions.
+The test is relatively sensitive on timing, so it can fail in case
+a builder is heavily loaded.  In practice we occasionally see that
+on *-darwin.  In distro such tests are more trouble than worth;
+and we keep running these upstream anyway.
 ---
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/dns/knot-resolver/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index ac8dec44412d..ef73f06e34a1 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index aee57689308f..ed64f6b791f4 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -90,7 +90,7 @@ unwrapped = stdenv.mkDerivation rec {
+   doInstallCheck = with stdenv; hostPlatform == buildPlatform;
+   nativeInstallCheckInputs = [ cmocka which cacert lua.cqueues lua.basexx lua.http ];
+   installCheckPhase = ''
+-    meson test --print-errorlogs
++    meson test --print-errorlogs --no-suite snowflake
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "0.12.1";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
-     rev = "v${version}";
--    sha256 = "sha256-nUUbGNxr2pGiEoYbArHppNE29rki9SM/3MZWMS9HmqY=";
-+    sha256 = "sha256-rKEF5R1GubgFiblmdTqh26PxTRxIqXUJHxj0Qwd3N00=";
-   };
- 
-   outputs = [ "out" "dev" ];
+   meta = with lib; {
