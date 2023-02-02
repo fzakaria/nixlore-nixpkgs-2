@@ -1,68 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jupyterlab-pygments: 0.1.2 -> 0.2.2
-Date: Thu, 02 Feb 2023 17:35:00 +0000
-Message-ID: <214222.patch.8728da739a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Thu, 02 Feb 2023 17:35:01 +0000
+Message-ID: <214222.patch.65a7a1b8177f@nixpkgs.nixlore.dev>
 In-Reply-To: <214222@nixpkgs.nixlore.dev>
 References: <214222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214222/commits/8728da739a2c5d547d24394f64d5881d3dcf429f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214222/commits/65a7a1b8177f45e4288665542a30fa68579e5a38
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pygments/pygments/releases/tag/2.14.0
 ---
- .../jupyterlab-pygments/default.nix           | 35 ++++++++++++-------
- 1 file changed, 23 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/pygments/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab-pygments/default.nix b/pkgs/development/python-modules/jupyterlab-pygments/default.nix
-index 3d6b9fa93350..01fbab154816 100644
---- a/pkgs/development/python-modules/jupyterlab-pygments/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-pygments/default.nix
-@@ -1,22 +1,33 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pygments }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, jupyter-packaging
-+, jupyterlab
-+, pygments
-+ }:
+diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
+index 22193faab82c..9e4c9ea37512 100644
+--- a/pkgs/development/python-modules/pygments/default.nix
++++ b/pkgs/development/python-modules/pygments/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, docutils
++, setuptools
+ , lxml
+ , pytestCheckHook
+ , wcag-contrast-ratio
+@@ -10,20 +10,22 @@
+ let pygments = buildPythonPackage
+   rec {
+     pname = "pygments";
+-    version = "2.13.0";
++    version = "2.14.0";
++    format = "pyproject";
  
- buildPythonPackage rec {
--  pname = "jupyterlab_pygments";
--  version = "0.1.2";
-+  pname = "jupyterlab-pygments";
-+  version = "0.2.2";
-+  format = "pyproject";
+     src = fetchPypi {
+       pname = "Pygments";
+       inherit version;
+-      sha256 = "sha256-VqhQiulfmOK5vfk6a+WuP32K+Fi0PgLFov8INya+QME=";
++      hash = "sha256-s+0GqeismpquWm9dvniopYZV0XtDuTwHjwlN3Edq4pc=";
+     };
  
--  src = fetchFromGitHub {
--    owner = "jupyterlab";
--    repo = pname;
--    rev = version;
--    sha256 = "02lv63qalw4x6xs70n2w2p3c2cnhk91sr961wlbi77xs0g8fcman";
-+  # requires yarn to build
-+  src = fetchPypi {
-+    pname = "jupyterlab_pygments";
-+    inherit version;
-+    hash = "sha256-dAXX/eYIGdkFqfqM6J5M2DDjGM2tIqADD3qQHacFWF0=";
-   };
+-    propagatedBuildInputs = [
+-      docutils
++    nativeBuildInputs = [
++      setuptools
+     ];
  
--  # no tests exist on upstream repo
--  doCheck = false;
-+  nativeBuildInputs = [
-+    jupyter-packaging
-+    pygments
-+  ];
- 
--  propagatedBuildInputs = [ pygments ];
-+  doCheck = false; # no tests
- 
--  pythonImportsCheck = [ "jupyterlab_pygments" ];
-+  pythonImportsCheck = [
-+    "jupyterlab_pygments"
-+  ];
- 
-   meta = with lib; {
-     description = "Jupyterlab syntax coloring theme for pygments";
+     # circular dependencies if enabled by default
+     doCheck = false;
++
+     nativeCheckInputs = [
+       lxml
+       pytestCheckHook
