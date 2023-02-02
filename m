@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-01-26 -> 2023-02-02
-Date: Thu, 02 Feb 2023 23:50:55 +0000
-Message-ID: <214276.merged.1675381855@nixpkgs.nixlore.dev>
-In-Reply-To: <214276@nixpkgs.nixlore.dev>
-References: <214276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 9.1p1 -> 9.2p1
+Date: Thu, 02 Feb 2023 23:54:41 +0000
+Message-ID: <214196.c1414524349@nixpkgs.nixlore.dev>
+In-Reply-To: <214196@nixpkgs.nixlore.dev>
+References: <214196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214276
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214196#issuecomment-1414524349
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6971e32235a8ff4daf7b77a2d2ad0301d02b7ae6.
+Cherry-picked to master for testing on macos 10.15, built `openssh`, `mosh`, `autossh`, `assh`, `pssh`, `borgbackup`, `sshuttle` and `gitFull` successfully.
