@@ -1,41 +1,26 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] haskell.packages.ghc94.haskell-language-server: update list of supported plugins
-Date: Thu, 02 Feb 2023 09:38:58 +0000
-Message-ID: <214145.patch.20f68e74e8a2@nixpkgs.nixlore.dev>
-In-Reply-To: <214145@nixpkgs.nixlore.dev>
-References: <214145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.26.58 -> 1.26.62
+Date: Thu, 02 Feb 2023 09:40:39 +0000
+Message-ID: <214135.c1413427305@nixpkgs.nixlore.dev>
+In-Reply-To: <214135@nixpkgs.nixlore.dev>
+References: <214135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214145/commits/20f68e74e8a24ebace34351ea693b7cb5fc4f4e9
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214135#issuecomment-1413427305
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-ghc-9.4.x.nix          | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 214135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 688df24c5342..30d117103c83 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -184,14 +184,13 @@ in {
-   })
-     self.ghc-exactprint_1_6_1_1;
- 
--  # 2022-10-06: plugins disabled for hls 1.8.0.0 based on
-+  # 2023-02-01: plugins disabled for hls 1.9.0.0 based on
-   # https://haskell-language-server.readthedocs.io/en/latest/support/plugin-support.html#current-plugin-support-tiers
-   haskell-language-server = super.haskell-language-server.override {
--    hls-refactor-plugin = null;
-     hls-eval-plugin = null;
--    hls-floskell-plugin = null;
--    hls-ormolu-plugin = null;
--    hls-rename-plugin = null;
-+    hls-ormolu-plugin = null;     # This plugin is supposed to work, but fails to compile.
-+    hls-floskell-plugin = null;   # This plugin is supposed to work, but fails to compile.
-+    hls-rename-plugin = null;     # This plugin is supposed to work, but fails to compile.
-     hls-stylish-haskell-plugin = null;
-   };
- 
+  1 package failed to build:
+
+- python311Packages.dependency-injector
+
+  4 packages built:
+
+- python310Packages.dependency-injector
+- python310Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3
+- toil
