@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ogre: 1.12.1 -> 1.12.9, cegui: enable build on darwin
-Date: Wed, 04 Jan 2023 11:43:26 +0000
-Message-ID: <99727.closed.1672832606@nixpkgs.nixlore.dev>
-In-Reply-To: <99727@nixpkgs.nixlore.dev>
-References: <99727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feat/ Added nb
+Date: Thu, 02 Feb 2023 20:54:32 +0000
+Message-ID: <100019.c1414359221@nixpkgs.nixlore.dev>
+In-Reply-To: <100019@nixpkgs.nixlore.dev>
+References: <100019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99727
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100019#issuecomment-1414359221
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+nb was added in 44414b485d7edd6639bf90a9295acc5957a8be30
