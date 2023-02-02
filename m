@@ -1,41 +1,97 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "John D. Boy" <2187261+jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.leidenalg: init at 0.9.1
-Date: Thu, 02 Feb 2023 11:59:58 +0000
-Message-ID: <214166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.leidenalg: init at 0.9.1
+Date: Thu, 02 Feb 2023 11:59:59 +0000
+Message-ID: <214166.patch.a6029ddfbb79@nixpkgs.nixlore.dev>
+In-Reply-To: <214166@nixpkgs.nixlore.dev>
+References: <214166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214166/commits/a6029ddfbb798329ab4587519369a6bef083e38d
 X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add [leidenalg](https://leidenalg.readthedocs.io/), an implementation of the Leiden algorithm for various quality functions to be used with igraph in Python.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214166
-base-commit: b2e3a85446bb72caa528c33b9e1914f073a358f3
+ .../python-modules/leidenalg/default.nix      | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/leidenalg/default.nix
+
+diff --git a/pkgs/development/python-modules/leidenalg/default.nix b/pkgs/development/python-modules/leidenalg/default.nix
+new file mode 100644
+index 000000000000..7d8207e53143
+--- /dev/null
++++ b/pkgs/development/python-modules/leidenalg/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, ddt
++, fetchPypi
++, igraph
++, igraph-c
++, pythonOlder
++, setuptools-scm
++, unittestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "leidenalg";
++  version = "0.9.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-flz+O2+A8yuQ9V81xo1KmQsEibEoLPP6usjNpJiJdfM=";
++  };
++
++  postPatch = ''
++    substituteInPlace ./setup.py \
++      --replace "[\"/usr/include/igraph\", \"/usr/local/include/igraph\"]" \
++                "[\"${igraph-c.dev}/include/igraph\"]"
++
++    rm -r vendor
++  '';
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    igraph
++    igraph-c
++  ];
++
++  doCheck = true;
++
++  checkInputs = [
++    ddt
++    unittestCheckHook
++  ];
++
++  pythonImportsCheck = [ "leidenalg" ];
++
++  meta = with lib; {
++    description = "Implementation of the Leiden algorithm for various quality functions to be used with igraph in Python";
++    homepage = "https://leidenalg.readthedocs.io";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ jboy ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22be0e013bbc..f5be11954e55 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5249,6 +5249,10 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
+   };
+ 
++  leidenalg = callPackage ../development/python-modules/leidenalg {
++    igraph-c = pkgs.igraph;
++  };
++
+   lektor = callPackage ../development/python-modules/lektor { };
+ 
+   leveldb = callPackage ../development/python-modules/leveldb { };
