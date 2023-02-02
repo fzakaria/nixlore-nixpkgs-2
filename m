@@ -1,193 +1,27 @@
-From: "Christoph Honal" <christoph.honal@web.de>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] segger-systemview: init at 360
-Date: Thu, 02 Feb 2023 15:16:42 +0000
-Message-ID: <214195.patch.de542f3d14ce@nixpkgs.nixlore.dev>
-In-Reply-To: <214195@nixpkgs.nixlore.dev>
-References: <214195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-symbols: init at unstable-2023-01-07
+Date: Thu, 02 Feb 2023 15:21:14 +0000
+Message-ID: <214174.rc1094674527@nixpkgs.nixlore.dev>
+In-Reply-To: <214174.rc1094664066@nixpkgs.nixlore.dev>
+References: <214174@nixpkgs.nixlore.dev> <214174.rc1094664066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195/commits/de542f3d14cee1a93754a2e36e05297e64666611
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214174#discussion_r1094674527
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/segger-systemview/package.nix | 168 ++++++++++++++++++
- 1 file changed, 168 insertions(+)
- create mode 100755 pkgs/by-name/se/segger-systemview/package.nix
+> diff --git a/pkgs/data/fonts/material-symbols/default.nix b/pkgs/data/fonts/material-symbols/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ util-linux ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    rename '[FILL,GRAD,opsz,wght]' "" variablefont/*
 
-diff --git a/pkgs/by-name/se/segger-systemview/package.nix b/pkgs/by-name/se/segger-systemview/package.nix
-new file mode 100755
-index 000000000000..a999f7a86b80
---- /dev/null
-+++ b/pkgs/by-name/se/segger-systemview/package.nix
-@@ -0,0 +1,168 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  segger-jlink-headless,
-+  config,
-+  fontconfig,
-+  xorg,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+}:
-+
-+let
-+  supported = {
-+    x86_64-linux = {
-+      name = "x86_64";
-+      sha256 = "5c776f54de822f3b45479cc385c7b2c991b736e5e9eccc920ae6719ec8b7cac2";
-+    };
-+    i686-linux = {
-+      name = "i386";
-+      sha256 = "b4e3b678385a5dcc7dd17d6fbf257315c92c465f16bb52f2228b2cbb66ae5c62";
-+    };
-+  };
-+
-+  platform =
-+    supported.${stdenv.targetPlatform.system}
-+      or (throw "unsupported platform ${stdenv.targetPlatform.system}");
-+
-+  version = "360";
-+
-+  url = "https://www.segger.com/downloads/systemview/SystemView_Linux_V${version}_${platform.name}.tgz";
-+
-+  src = fetchurl {
-+    inherit url;
-+    inherit (platform) sha256;
-+  };
-+
-+  qt4-bundled = stdenv.mkDerivation (finalAttrs: {
-+    pname = "segger-systemview-qt4";
-+    inherit src version;
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+    ];
-+
-+    buildInputs = [
-+      stdenv.cc.cc.lib
-+      fontconfig
-+      xorg.libXrandr
-+      xorg.libXfixes
-+      xorg.libXcursor
-+      xorg.libSM
-+      xorg.libICE
-+      xorg.libX11
-+    ];
-+
-+    dontConfigure = true;
-+    dontBuild = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      # Install libraries
-+      mkdir -p $out/lib
-+      mv libQt* $out/lib
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "Bundled QT4 libraries for the SystemView real-time software analysis tool";
-+      homepage = "https://www.segger.com/products/development-tools/systemview/";
-+      license = lib.licenses.lgpl21;
-+      maintainers = with lib.maintainers; [ stargate01 ];
-+      knownVulnerabilities = [
-+        "This bundled version of Qt 4 has reached its end of life after 2015. See https://github.com/NixOS/nixpkgs/pull/174634"
-+        "CVE-2023-43114"
-+        "CVE-2023-38197"
-+        "CVE-2023-37369"
-+        "CVE-2023-34410"
-+        "CVE-2023-32763"
-+        "CVE-2023-32762"
-+        "CVE-2023-32573"
-+        "CVE-2022-25634"
-+        "CVE-2020-17507"
-+        "CVE-2020-0570"
-+        "CVE-2018-21035"
-+        "CVE-2018-19873"
-+        "CVE-2018-19871"
-+        "CVE-2018-19870"
-+        "CVE-2018-19869"
-+        "CVE-2015-1290"
-+        "CVE-2014-0190"
-+        "CVE-2013-0254"
-+        "CVE-2012-6093"
-+        "CVE-2012-5624"
-+        "CVE-2009-2700"
-+      ];
-+    };
-+  });
-+
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "segger-systemview";
-+  inherit src version;
-+
-+  runtimeDependencies = [
-+    segger-jlink-headless
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    segger-jlink-headless
-+    qt4-bundled
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "SystemView";
-+      exec = "SystemView";
-+      icon = "applications-utilities";
-+      desktopName = "SystemView";
-+      genericName = "SEGGER SystemView";
-+      categories = [ "Development" ];
-+      type = "Application";
-+      terminal = false;
-+      startupNotify = false;
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Install binaries
-+    mkdir -p $out/bin
-+    install -Dm555 SystemView -t $out/bin
-+    mv Description $out/bin
-+
-+    # This library is opened via dlopen at runtime
-+    for libr in ${segger-jlink-headless}/lib/*; do
-+      ln -s $libr $out/bin
-+    done
-+
-+    # Install docs and examples
-+    mkdir -p $out/share/docs
-+    mv Doc/* $out/share/docs
-+    mkdir -p $out/share/examples
-+    mv Sample/* $out/share/examples
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Real-time software analysis tool from SEGGER";
-+    homepage = "https://www.segger.com/products/development-tools/systemview/";
-+    license = lib.licenses.unfree;
-+    platforms = lib.attrNames supported;
-+    maintainers = with lib.maintainers; [ stargate01 ];
-+  };
-+})
+I changed it to `pkgs.rename`, hopefully that works for darwin as well.
