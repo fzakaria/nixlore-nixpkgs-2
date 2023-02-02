@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.12.0_=E2=86=92_2.13.0?=
-Date: Thu, 02 Feb 2023 23:42:44 +0000
-Message-ID: <214121.c1414517517@nixpkgs.nixlore.dev>
-In-Reply-To: <214121@nixpkgs.nixlore.dev>
-References: <214121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monetdb: 11.45.11 -> 11.45.13
+Date: Thu, 02 Feb 2023 23:44:00 +0000
+Message-ID: <214201.rc1095206281@nixpkgs.nixlore.dev>
+In-Reply-To: <214201.patch.cd6a98473641@nixpkgs.nixlore.dev>
+References: <214201@nixpkgs.nixlore.dev> <214201.patch.cd6a98473641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214121#issuecomment-1414517517
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214201#discussion_r1095206281
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/sql/monetdb/default.nix b/pkgs/servers/sql/monetdb/default.nix
+> @@ -1,14 +1,13 @@
+> [...]
+> -  version = "11.45.11";
+> +  version = "11.45.13";
+>  
+>    src = fetchurl {
+> -    url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
+> -    sha256 = "sha256-0Hme9ohyRuiN9CAZq7SAWGcQxNakiDVWEoL+wt1GsfY=";
+> +    url =
+> +      "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1788
+```suggestion
+    url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${version}.tar.bz2";
+```
