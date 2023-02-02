@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] wallabag: 2.5.2 -> 2.5.3
-Date: Thu, 02 Feb 2023 21:39:10 +0000
-Message-ID: <213985.c1414409216@nixpkgs.nixlore.dev>
-In-Reply-To: <213985@nixpkgs.nixlore.dev>
-References: <213985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rt_5_10: 5.10.162-rt78 -> 5.10.165-rt81
+Date: Thu, 02 Feb 2023 21:42:52 +0000
+Message-ID: <214020.merged.1675374172@nixpkgs.nixlore.dev>
+In-Reply-To: <214020@nixpkgs.nixlore.dev>
+References: <214020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213985#issuecomment-1414409216
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214020
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg  build wallabag
+Merged into master as f64bd5ce6d1520f99a6af4ae571a84049483780e.
