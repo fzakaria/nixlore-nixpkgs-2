@@ -1,19 +1,28 @@
-From: "matthewpi" <matthewpi@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 0.38.3 -> 0.39.0
-Date: Thu, 02 Feb 2023 21:40:27 +0000
-Message-ID: <214203.c1414410766@nixpkgs.nixlore.dev>
-In-Reply-To: <214203@nixpkgs.nixlore.dev>
-References: <214203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Thu, 02 Feb 2023 21:41:53 +0000
+Message-ID: <214193.rc1095113208@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214203#issuecomment-1414410766
-X-GitHub-Login: matthewpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1095113208
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214203` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +      logLevel = mkOption {
+> +        type = types.str;
+> +        default = "debug";
+> +        description = mdDoc ''
+> +          The logging verbosity of the multipassd binary.
+> +
+> +          Options are <error|warning|info|debug|trace>
 
-  1 package built:
-
-- fluxcd
+```suggestion
+```
