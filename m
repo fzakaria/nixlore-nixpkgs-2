@@ -1,41 +1,53 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 4.0.2 -> 4.0.3
-Date: Thu, 02 Feb 2023 00:27:33 +0000
-Message-ID: <214078.patch.a7e49648e439@nixpkgs.nixlore.dev>
-In-Reply-To: <214078@nixpkgs.nixlore.dev>
-References: <214078@nixpkgs.nixlore.dev>
+Subject: veusz: build failure
+Date: Thu, 02 Feb 2023 00:39:50 +0000
+Message-ID: <214079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214078/commits/a7e49648e439956c6ca391644d7531c64dcb71f1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214079
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6e68f69bb02c8f0650ba4568984710ee214c73c)
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+  environment.systemPackages = [
+    pkgs.veusz
+  ];
+```
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index fbb8842393f5..c357723a1875 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -11,7 +11,7 @@ assert withQt  -> qt5  != null;
- with lib;
- 
- let
--  version = "4.0.2";
-+  version = "4.0.3";
-   variant = if withQt then "qt" else "cli";
- 
- in stdenv.mkDerivation {
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
--    sha256 = "sha256-81kVaZ8vmyjdshEgLUDsiYTlg008kRSDFEpJhLpEQR0=";
-+    sha256 = "sha256-bFHhW8wK+5NzTmhtv/NU/9FZ9XC9KQS8u61vP+t+lRE=";
-   };
- 
-   cmakeFlags = [
+### Build log
+```
+/nix/store/y2akhxn6qrn4bksfqzbvi1b9f4m4mfq0-python3.10-sip-4.19.25/bin/sip -c build/temp.linux-x86_64-cpython-310/sip-threed -n PyQt5.sip -t Qt_5_15_0 -t WS_X11 -I /nix/store/ygw4lnxa1j2168rh12n3nvnwbw6m3iwh-python3.10-PyQt5-5.15.7/lib/python3.10/site-packages/PyQt5/bindings veusz/helpers/src/threed/threed.sip
+sip: /nix/store/ygw4lnxa1j2168rh12n3nvnwbw6m3iwh-python3.10-PyQt5-5.15.7/lib/python3.10/site-packages/PyQt5/bindings/QtCore/QtCoremod.sip:23: syntax error
+error: command '/nix/store/y2akhxn6qrn4bksfqzbvi1b9f4m4mfq0-python3.10-sip-4.19.25/bin/sip' failed with exit code 1
+error: builder for '/nix/store/9bw97ri94i9jcmmpabjkpfrrlmskgaaj-veusz-3.3.1.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/jdjnq4vkqpccq84pxik688370wh1nvhq-man-paths.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/vxb38jbh1qx82vdvkz7klg4583zyxv57-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/7y739nxfhc50i6dqiblma2x7sd9hnrax-veusz-3.3.1_fish-completions.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/zb9829fbxsqx0jnx9flbi7cqbqn6dmzd-nixos-system-nixos-22.11.2179.0218941ea68.drv' failed to build
+
+```
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@laikq 
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.90, NixOS, 22.11 (Raccoon), 22.11.2179.0218941ea68`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(hervyqa): `""`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214079
