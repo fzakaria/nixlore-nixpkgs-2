@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: allow overriding libmysqlclient with mysql80
-Date: Thu, 02 Feb 2023 01:05:14 +0000
-Message-ID: <214045.merged.1675299914@nixpkgs.nixlore.dev>
-In-Reply-To: <214045@nixpkgs.nixlore.dev>
-References: <214045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 110.0b6 -> 110.0b7
+Date: Thu, 02 Feb 2023 01:06:32 +0000
+Message-ID: <213796.c1413000158@nixpkgs.nixlore.dev>
+In-Reply-To: <213796@nixpkgs.nixlore.dev>
+References: <213796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214045
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213796#issuecomment-1413000158
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bec9c73e5c0027dde9a80a1b5fe5d17e69fb9d2.
+Successfully created backport PR for `release-22.11`:
+- #214083
