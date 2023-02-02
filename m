@@ -1,48 +1,41 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate-dominating-file: fix Darwin build
-Date: Thu, 02 Feb 2023 02:12:08 +0000
-Message-ID: <214069.r1280167779@nixpkgs.nixlore.dev>
-In-Reply-To: <214069@nixpkgs.nixlore.dev>
-References: <214069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sanjuuni: 0.2 -> 0.3
+Date: Thu, 02 Feb 2023 02:16:06 +0000
+Message-ID: <214091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214069#pullrequestreview-1280167779
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214091
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-Looks like this works as I'd expect on macOS:
+Bumps Sanjuuni to [0.3](https://github.com/MCJack123/sanjuuni/releases/tag/0.3), as well as adding the `changelog` field.
 
-Result of `nixpkgs-review pr 214069` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  1 package built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- locate-dominating-file
-```console
-$ env PATH= $(type -p locate-dominating-file)
-Usage:
-  locate-dominating-file file|dir [options]
-
-  Outputs the closest parent directory containing the given file or directory
-  name. If it doesn't find file that matches the name, the program exits with
-  status code 1.
-
-OPTIONS
-  --print-dir  print directory name without file
-  --no-print   do not print any message
-  --help       prints this message
-
-EXAMPLE
-
-  $ cd /home/roman/my-project/src/internal/lib
-  $ locate-dominating-file .env.sh
-  => /home/roman/my-project/.env.sh
-
-$ env PATH= $(type -p locate-dominating-file) .gitignore
-/Users/abathur/.gitignore
-```
-
-Reviewed-by: abathur <abathur@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214091
+base-commit: 364c53f69db96a006de5f60e3c47dd06647c3273
