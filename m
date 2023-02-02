@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zram-generator: init at 1.1.2
-Date: Wed, 01 Feb 2023 21:31:56 +0000
-Message-ID: <210190.rc1093752006@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 00:07:15 +0000
+Message-ID: <210190.rc1093867758@nixpkgs.nixlore.dev>
 In-Reply-To: <210190.rc1091099876@nixpkgs.nixlore.dev>
 References: <210190@nixpkgs.nixlore.dev> <210190.rc1091099876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210190#discussion_r1093752006
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210190#discussion_r1093867758
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  testScript = ''
 
-Hui, this is some wild scripting. Would look forward for this to get replaced :-)
+So should we merge this without a module and migrate that module in a separate PR? Or do both things in this one?
