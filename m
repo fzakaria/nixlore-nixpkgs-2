@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comma: 1.4.0 -> 1.4.1
-Date: Thu, 02 Feb 2023 07:04:15 +0000
-Message-ID: <214112.merged.1675321455@nixpkgs.nixlore.dev>
-In-Reply-To: <214112@nixpkgs.nixlore.dev>
-References: <214112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.2.3 -> 0.2.4
+Date: Thu, 02 Feb 2023 07:12:26 +0000
+Message-ID: <214115.c1413253670@nixpkgs.nixlore.dev>
+In-Reply-To: <214115@nixpkgs.nixlore.dev>
+References: <214115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214115#issuecomment-1413253670
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f79b25907cc9eb1ed75accc73b435ac1e5bafbd.
+Result of `nixpkgs-review pr 214115` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- devbox
