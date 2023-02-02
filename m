@@ -1,39 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/12]_libsigcxx30:_3.2.0_=E2=86=92_3.4.0?=
-Date: Thu, 02 Feb 2023 10:05:27 +0000
-Message-ID: <214150.patch.4fba118d05e3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/12]_gupnp=5F1=5F6:_1.6.2_=E2=86=92_1.6.3?=
+Date: Thu, 02 Feb 2023 10:05:28 +0000
+Message-ID: <214150.patch.4d7d8c5e5e05@nixpkgs.nixlore.dev>
 In-Reply-To: <214150@nixpkgs.nixlore.dev>
 References: <214150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/4fba118d05e3c22ed0624a92927c6c81ca05abbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/4d7d8c5e5e051e11a3711fc6d77be146068f0b80
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libsigcplusplus/libsigcplusplus/releases/tag/3.4.0
+https://gitlab.gnome.org/GNOME/gupnp/-/compare/gupnp-1.6.2...gupnp-1.6.3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/libsigcxx/3.0.nix | 4 ++--
+ pkgs/development/libraries/gupnp/1.6.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsigcxx/3.0.nix b/pkgs/development/libraries/libsigcxx/3.0.nix
-index f6a796f2561d..ab36b271b3ae 100644
---- a/pkgs/development/libraries/libsigcxx/3.0.nix
-+++ b/pkgs/development/libraries/libsigcxx/3.0.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
+index fc9fc1da08b9..9145420ad252 100644
+--- a/pkgs/development/libraries/gupnp/1.6.nix
++++ b/pkgs/development/libraries/gupnp/1.6.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libsigc++";
--  version = "3.2.0";
-+  version = "3.4.0";
+   pname = "gupnp";
+-  version = "1.6.2";
++  version = "1.6.3";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "jNy5huPwp8W0R0qjyDPWduYkaVCfSJkRDd8RjwQIJlE=";
-+    sha256 = "AuJjD/tc6TzVLDhCNSHf5wYzKIY6bpbUHXZaYRa4cH4=";
+     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-6QBZzIOAXa2T6DvkflOVjwdHHMRk+UQ5HntcgqpRoY8=";
++    sha256 = "sha256-T09Biwe4EWTfH3q2EuKOTAFsLQhbik85+XlF+LFe4kg=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [
