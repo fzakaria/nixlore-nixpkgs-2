@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] coursera-dl: fix api version problems
-Date: Thu, 02 Feb 2023 21:09:02 +0000
-Message-ID: <214247.r1281899754@nixpkgs.nixlore.dev>
-In-Reply-To: <214247@nixpkgs.nixlore.dev>
-References: <214247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clldutils: 3.9.0 -> 3.19.0
+Date: Thu, 02 Feb 2023 21:09:22 +0000
+Message-ID: <214225.c1414375296@nixpkgs.nixlore.dev>
+In-Reply-To: <214225@nixpkgs.nixlore.dev>
+References: <214225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214247#pullrequestreview-1281899754
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214225#issuecomment-1414375296
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
+@ofborg build python310Packages.segments
