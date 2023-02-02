@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.wrapQtAppsHook: fix interaction with strictDeps
-Date: Thu, 02 Feb 2023 16:37:53 +0000
-Message-ID: <213926.merged.1675355873@nixpkgs.nixlore.dev>
-In-Reply-To: <213926@nixpkgs.nixlore.dev>
-References: <213926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd stage 1: Fix gzip wrapping
+Date: Thu, 02 Feb 2023 17:06:25 +0000
+Message-ID: <214048.merged.1675357585@nixpkgs.nixlore.dev>
+In-Reply-To: <214048@nixpkgs.nixlore.dev>
+References: <214048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213926
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214048
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ae2a076cadb50e3295aaf3b8dc7fb88190bd684e.
+Merged into master as c30deffded85e3626345353dc8cc998fc3fdac47.
