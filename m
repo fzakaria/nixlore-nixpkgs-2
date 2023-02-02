@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-homewizard-energy: 1.3.1 -> 1.4.0
-Date: Wed, 01 Feb 2023 22:27:47 +0000
-Message-ID: <209232.closed.1675290467@nixpkgs.nixlore.dev>
-In-Reply-To: <209232@nixpkgs.nixlore.dev>
-References: <209232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alttpr-opentracker: 1.8.2 -> 1.8.5
+Date: Thu, 02 Feb 2023 01:44:14 +0000
+Message-ID: <209427.merged.1675302254@nixpkgs.nixlore.dev>
+In-Reply-To: <209427@nixpkgs.nixlore.dev>
+References: <209427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209232
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209427
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as acce1a9cce3f5fa8c6f959e9a381a0a474ddd598.
