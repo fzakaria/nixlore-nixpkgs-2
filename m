@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caster-soundboard: init at unstable-2019-9-28
-Date: Mon, 14 Nov 2022 01:35:18 +0000
-Message-ID: <89714.c1312928051@nixpkgs.nixlore.dev>
-In-Reply-To: <89714@nixpkgs.nixlore.dev>
-References: <89714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] micropro: init at 0.4
+Date: Thu, 02 Feb 2023 20:53:28 +0000
+Message-ID: <89689.closed.1675371208@nixpkgs.nixlore.dev>
+In-Reply-To: <89689@nixpkgs.nixlore.dev>
+References: <89689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89714#issuecomment-1312928051
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89689
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project looks abandoned. No commit since [Sep 28, 2019](https://github.com/JupiterBroadcasting/CasterSoundboard/commit/1a84315b3a3d4bdca1a4b784bd19460637f44438).
+Closed without merging.
