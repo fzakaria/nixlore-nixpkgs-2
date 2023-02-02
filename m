@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitlab: Improve support for GitLab Pages
-Date: Tue, 17 Jan 2023 16:56:27 +0000
-Message-ID: <135926.c1385729576@nixpkgs.nixlore.dev>
-In-Reply-To: <135926@nixpkgs.nixlore.dev>
-References: <135926@nixpkgs.nixlore.dev>
+Subject: Re: DNS responses are cached
+Date: Thu, 02 Feb 2023 13:27:53 +0000
+Message-ID: <135888.c1413746910@nixpkgs.nixlore.dev>
+In-Reply-To: <135888@nixpkgs.nixlore.dev>
+References: <135888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/135926#issuecomment-1385729576
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-1413746910
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The updates have been pushed. Any help with testing would be appreciated!
+I think that this issue can be closed, nsncd is now used by default: https://github.com/NixOS/nixpkgs/pull/214153
