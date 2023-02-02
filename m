@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc944.X11-xft: add missing build-time dependencies
-Date: Thu, 02 Feb 2023 08:58:44 +0000
-Message-ID: <214129.merged.1675328324@nixpkgs.nixlore.dev>
-In-Reply-To: <214129@nixpkgs.nixlore.dev>
-References: <214129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith: unbreak on aarch64 platforms
+Date: Thu, 02 Feb 2023 08:59:59 +0000
+Message-ID: <214137.c1413367365@nixpkgs.nixlore.dev>
+In-Reply-To: <214137@nixpkgs.nixlore.dev>
+References: <214137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214129
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214137#issuecomment-1413367365
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56f5f40f81d15f56aa1470dc8f1d1716ba81fbb0.
+Result of `nixpkgs-review pr 214137` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- zenith-nvidia
+
+  1 package built:
+
+- zenith
