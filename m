@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] poetryPlugins.poetry-plugin-up: init at 0.2.1
-Date: Thu, 02 Feb 2023 17:59:30 +0000
-Message-ID: <213914.c1414147185@nixpkgs.nixlore.dev>
-In-Reply-To: <213914@nixpkgs.nixlore.dev>
-References: <213914@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 18:03:33 +0000
+Message-ID: <213914.rc1094892412@nixpkgs.nixlore.dev>
+In-Reply-To: <213914.rc1094851346@nixpkgs.nixlore.dev>
+References: <213914@nixpkgs.nixlore.dev> <213914.rc1094851346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213914#issuecomment-1414147185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213914#discussion_r1094892412
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put `poetry` in the plugin's `propagatedBuildInputs`. Moving to `buildInputs` fixes the issue.
-Now it works flawlessly:
-```
-$ poetry audit -C pkgs/tools/filesystems/rmfuse
-# poetry audit report
-Loading...
-Scanning 26 packages...
+> diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
+> @@ -16,120 +15,28 @@ let
+> [...]
+> +      # Propagating dependencies leaks them through $PYTHONPATH which causes issues
+> +      # when used in nix-shell.
+> +      postFixup = ''
+> +        rm $out/nix-support/propagated-build-inputs
+> +      '';
+> +
+> +      passthru = {
+> +        inherit plugins withPlugins;
 
-  • lxml       installed 4.9.0  affected <4.9.1  CVE CVE-2022-2309
-  • pillow     installed 9.1.1  affected <9.2.0  CVE CVE-2022-45198
-  • pillow     installed 9.1.1  affected <9.3.0  CVE CVE-2022-45199
-  • reportlab  installed 3.6.9  affected >=0     CVE CVE-2020-28463
-
-4 vulnerabilities found in 3 packages
-```
+I added `poetry-with-plugins` to `all-packages.nix`.
