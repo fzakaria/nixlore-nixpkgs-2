@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.somajo: 2.2.2 -> 2.2.3
-Date: Thu, 02 Feb 2023 16:06:11 +0000
-Message-ID: <214202.patch.60ae965e077a@nixpkgs.nixlore.dev>
-In-Reply-To: <214202@nixpkgs.nixlore.dev>
-References: <214202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Thu, 02 Feb 2023 16:06:54 +0000
+Message-ID: <214193.rc1094742569@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.patch.db9d730b1eca@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.patch.db9d730b1eca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214202/commits/60ae965e077a52361b92b8e59175cb23158a4e60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1094742569
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/somajo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +        qemu-utils
+> +        xterm
+> +      ])}
+> +    '';
+> +
+> +    meta = with lib; {
+> +      description = "A tool that orchestrates virtual Ubuntu instances";
+> +      homepage = "https://multipass.run";
 
-diff --git a/pkgs/development/python-modules/somajo/default.nix b/pkgs/development/python-modules/somajo/default.nix
-index 507e75356bed..e34a6babb042 100644
---- a/pkgs/development/python-modules/somajo/default.nix
-+++ b/pkgs/development/python-modules/somajo/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "somajo";
--  version = "2.2.2";
-+  version = "2.2.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "tsproisl";
-     repo = "SoMaJo";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-rzh+IASqs+uSgUq3BI9UdC4XRsozIGsaOt/LR+VhBxc=";
-+    sha256 = "sha256-EnYw8TSZLXgB4pZaZBgxaO13PpTDx4lGsdGJ+51A6wE=";
-   };
- 
-   propagatedBuildInputs = [
+Deprecated years ago.
+
+```suggestion
+      homepage = "https://multipass.run";
+```
