@@ -1,24 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] suricata: update homepage
-Date: Thu, 02 Feb 2023 14:23:45 +0000
-Message-ID: <214188.rc1094597865@nixpkgs.nixlore.dev>
-In-Reply-To: <214188.rc1094594659@nixpkgs.nixlore.dev>
-References: <214188@nixpkgs.nixlore.dev> <214188.rc1094594659@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 14:24:19 +0000
+Message-ID: <214188.r1281161630@nixpkgs.nixlore.dev>
+In-Reply-To: <214188@nixpkgs.nixlore.dev>
+References: <214188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214188#discussion_r1094597865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214188#pullrequestreview-1281161630
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-> @@ -149,8 +149,8 @@ stdenv.mkDerivation rec {
->    '';
->  
->    meta = with lib; {
-> -    description = "A free and open source, mature, fast and robust network threat detection engine";
-> -    homepage = "https://suricata-ids.org";
-> +    description = "Free and open source, mature, fast and robust network threat detection engine";
+Approved.
 
-No worry.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
