@@ -1,77 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: allow overriding disabled packages
-Date: Thu, 02 Feb 2023 18:02:35 +0000
-Message-ID: <214189.c1414151023@nixpkgs.nixlore.dev>
-In-Reply-To: <214189@nixpkgs.nixlore.dev>
-References: <214189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eris-go: 20230123 -> 20230202
+Date: Thu, 02 Feb 2023 18:05:22 +0000
+Message-ID: <214226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214189#issuecomment-1414151023
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214226
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change seems to break check-meta's assumption about `meta.maintainers` always being a list, if it exists.
-```
-❯ nom-build nixos/release-small.nix -A nixos.channel --builders "" --
-this derivation will be built:
-  /nix/store/4fk109xw0wc7ixq54lxqx32kdydh2gmm-nixos-channel-23.05pre56789.gfedcba.drv
-nixos-channel-23.05pre56789.gfedcba> building '/nix/store/4fk109xw0wc7ixq54lxqx32kdydh2gmm-nixos-channel-23.05pre56789.gfedcba.drv'
-nixos-channel-23.05pre56789.gfedcba> unpacking sources
-nixos-channel-23.05pre56789.gfedcba> unpacking source archive /nix/store/fvxp5ajf4wknmf8xr4r4ab54zsq2xgn5-source
-nixos-channel-23.05pre56789.gfedcba> source root is source
-nixos-channel-23.05pre56789.gfedcba> patching sources
-nixos-channel-23.05pre56789.gfedcba> autoconfPhase
-nixos-channel-23.05pre56789.gfedcba> No bootstrap, bootstrap.sh, configure.in or configure.ac. Assuming this is not an GNU Autotools package.
-nixos-channel-23.05pre56789.gfedcba> configuring
-nixos-channel-23.05pre56789.gfedcba> no configure script, doing nothing
-nixos-channel-23.05pre56789.gfedcba> post-installation fixup
-nixos-channel-23.05pre56789.gfedcba> shrinking RPATHs of ELF executables and libraries in /nix/store/9sds42y37hy2nmn5rmc82ipdkfbyc4qm-nixos-channel-23.05pre56789.gfedcba
-nixos-channel-23.05pre56789.gfedcba> checking for references to /build/ in /nix/store/9sds42y37hy2nmn5rmc82ipdkfbyc4qm-nixos-channel-23.05pre56789.gfedcba...
-nixos-channel-23.05pre56789.gfedcba> patching script interpreter paths in /nix/store/9sds42y37hy2nmn5rmc82ipdkfbyc4qm-nixos-channel-23.05pre56789.gfedcba
-nixos-channel-23.05pre56789.gfedcba> distPhase
-nixos-channel-23.05pre56789.gfedcba> error: value is a set while a list was expected
-nixos-channel-23.05pre56789.gfedcba> 
-nixos-channel-23.05pre56789.gfedcba>        at /build/nixos-23.05pre56789.gfedcba/pkgs/stdenv/generic/check-meta.nix:56:34:
-nixos-channel-23.05pre56789.gfedcba> 
-nixos-channel-23.05pre56789.gfedcba>            55|   hasNoMaintainers = attrs:
-nixos-channel-23.05pre56789.gfedcba>            56|     attrs ? meta.maintainers && (lib.length attrs.meta.maintainers) == 0;
-nixos-channel-23.05pre56789.gfedcba>              |                                  ^
-nixos-channel-23.05pre56789.gfedcba>            57|
-nixos-channel-23.05pre56789.gfedcba> (use '--show-trace' to show detailed location information)
-nixos-channel-23.05pre56789.gfedcba> build times:
-nixos-channel-23.05pre56789.gfedcba> user time for the shell             0m0.000s
-nixos-channel-23.05pre56789.gfedcba> system time for the shell           0m0.000s
-nixos-channel-23.05pre56789.gfedcba> user time for all child processes   0m0.000s
-nixos-channel-23.05pre56789.gfedcba> system time for all child processes 0m0.000s
-error: builder for '/nix/store/4fk109xw0wc7ixq54lxqx32kdydh2gmm-nixos-channel-23.05pre56789.gfedcba.drv' failed with exit code 1;
-```
-```
-d608fbb9f61f91d018e2a778df21373f0f340186 is the first bad commit
-commit d608fbb9f61f91d018e2a778df21373f0f340186
-Author: Alyssa Ross <hi@alyssa.is>
-Date:   Thu Feb 2 14:13:53 2023 +0000
+###### Description of changes
 
-    buildPython*: allow overriding disabled packages
-    
-    Previously:
-    
-            nix-repl> python3.pkgs.WSME
-            error: WSME-0.11.0 not supported for interpreter python3.10
-    
-            nix-repl> python3.pkgs.WSME.overridePythonAttrs (_: { disabled = false; })
-            error: WSME-0.11.0 not supported for interpreter python3.10
-    
-    Now:
-    
-            nix-repl> python3.pkgs.WSME
-            error: WSME-0.11.0 not supported for interpreter python3.10
-            «derivation
-    
-            nix-repl> python3.pkgs.WSME.overridePythonAttrs (_: { disabled = false; })
-            «derivation /nix/store/cxkiwdfm146zvl573s2hahlbjd1wfrrp-python3.10-WSME-0.11.0.drv»
+Update eris-go. Faster store selection for blocks and an integrated FUSE server for accessing decoded content. 
 
- .../development/interpreters/python/mk-python-derivation.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214226
+base-commit: 01bdbf903fce536e613e82352eb0d502ef4f593b
