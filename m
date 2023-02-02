@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkg-config: prepend added flags
-Date: Thu, 02 Feb 2023 12:51:48 +0000
-Message-ID: <207294.c1413696063@nixpkgs.nixlore.dev>
-In-Reply-To: <207294@nixpkgs.nixlore.dev>
-References: <207294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blis: 0.9.1 -> 0.7.9
+Date: Thu, 02 Feb 2023 19:46:11 +0000
+Message-ID: <207070.c1414276232@nixpkgs.nixlore.dev>
+In-Reply-To: <207070@nixpkgs.nixlore.dev>
+References: <207070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207294#issuecomment-1413696063
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207070#issuecomment-1414276232
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the author of the original `addFlags` mechanism, I think this change should be fine to backport — perhaps important to note that `addFlags` is only used with static builds. But if it's of unclear impact it's the release managers' call, not mine. :)
+Why is this put in draft?
