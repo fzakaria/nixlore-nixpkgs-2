@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_17.paramcoq: init at 1.1.3+coq8.17
-Date: Thu, 02 Feb 2023 07:12:32 +0000
-Message-ID: <212720.merged.1675321952@nixpkgs.nixlore.dev>
-In-Reply-To: <212720@nixpkgs.nixlore.dev>
-References: <212720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansi-escape-sequences-cli: init at 0.1.4
+Date: Thu, 02 Feb 2023 10:04:31 +0000
+Message-ID: <212639.rc1094306178@nixpkgs.nixlore.dev>
+In-Reply-To: <212639.rc1092977667@nixpkgs.nixlore.dev>
+References: <212639@nixpkgs.nixlore.dev> <212639.rc1092977667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212720
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212639#discussion_r1094306178
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4664292ca1c37cd015a8856d2063ec6ccc18ba03.
+> diff --git a/pkgs/development/tools/ansi/default.nix b/pkgs/development/tools/ansi/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    longDescription = ''
+> +      CLI utility called "ansi" to quickly get ANSI escape sequences. Supports
+> +      the colors and styles, such as bold or italic.";
+> +    '';
+> +    homepage = "https://github.com/phip1611/ansi-escape-sequences-cli";
+> +    license = with licenses; [ mit ];
+> +    maintainers = with maintainers; [ phip1611 ];
+> +  };
+
+resolved
