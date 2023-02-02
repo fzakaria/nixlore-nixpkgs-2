@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bintools: Add response file support to `ld-wrapper`
-Date: Thu, 02 Feb 2023 19:35:07 +0000
-Message-ID: <213831.r1281782545@nixpkgs.nixlore.dev>
-In-Reply-To: <213831@nixpkgs.nixlore.dev>
-References: <213831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxp: 1.23.0 -> 1.27.0
+Date: Thu, 02 Feb 2023 19:54:18 +0000
+Message-ID: <213891.r1281806601@nixpkgs.nixlore.dev>
+In-Reply-To: <213891@nixpkgs.nixlore.dev>
+References: <213891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213831#pullrequestreview-1281782545
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213891#pullrequestreview-1281806601
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
