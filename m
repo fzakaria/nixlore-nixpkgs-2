@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sogo: 5.7.0 -> 5.8.0
-Date: Thu, 02 Feb 2023 18:08:56 +0000
-Message-ID: <214228.patch.2d051e7ac919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sope: 5.7.0 -> 5.8.0
+Date: Thu, 02 Feb 2023 18:08:57 +0000
+Message-ID: <214228.patch.f9babe548929@nixpkgs.nixlore.dev>
 In-Reply-To: <214228@nixpkgs.nixlore.dev>
 References: <214228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214228/commits/2d051e7ac9195a20d2187d2c232ee94cdd1125e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214228/commits/f9babe54892901cfd6bb8cf80e07d82044afb808
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d2bbe40a4ff989014ab1d932eced5c2fa7a2774)
+(cherry picked from commit c5b108d8b5d6431053d073983e42af6b5cb253aa)
 ---
- pkgs/servers/web-apps/sogo/default.nix | 4 ++--
+ pkgs/development/libraries/sope/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/sogo/default.nix b/pkgs/servers/web-apps/sogo/default.nix
-index 6517ad1a6001..24f9dae86079 100644
---- a/pkgs/servers/web-apps/sogo/default.nix
-+++ b/pkgs/servers/web-apps/sogo/default.nix
-@@ -5,13 +5,13 @@
- , libwbxml }:
+diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
+index 83442035d7b4..ba072aa425ba 100644
+--- a/pkgs/development/libraries/sope/default.nix
++++ b/pkgs/development/libraries/sope/default.nix
+@@ -4,13 +4,13 @@ with lib;
+ 
  gnustep.stdenv.mkDerivation rec {
-   pname = "SOGo";
+   pname = "sope";
 -  version = "5.7.0";
 +  version = "5.8.0";
  
    src = fetchFromGitHub {
      owner = "inverse-inc";
      repo = pname;
-     rev = "SOGo-${version}";
--    hash = "sha256-3Xy0y1sdixy4gXhzhP9mfWeaDmOVJty+X95xCyxayPE=";
-+    hash = "sha256-lHUEV5yYLs3oc8Arl3KX8G/OEAoLmS7pRLCGsRAJAr4=";
+     rev = "SOPE-${version}";
+-    sha256 = "sha256-mS685NOB6IN3a5tE3yr+VUq55Ouc5af9aJ2wTfGsAlo=";
++    hash = "sha256-sXIpKdJ5930+W+FsxQ8DZOq/49XWMM1zV8dIzbQdcbc=";
    };
  
-   nativeBuildInputs = [ gnustep.make makeWrapper python3 pkg-config ];
+   hardeningDisable = [ "format" ];
