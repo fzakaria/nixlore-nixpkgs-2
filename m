@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: workrave fails to commit changes to dconf
-Date: Thu, 19 Jan 2023 10:45:18 +0000
-Message-ID: <92319.c1396772223@nixpkgs.nixlore.dev>
-In-Reply-To: <92319@nixpkgs.nixlore.dev>
-References: <92319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brasero: added cdrtools dependency.
+Date: Thu, 02 Feb 2023 21:55:00 +0000
+Message-ID: <92143.c1414426603@nixpkgs.nixlore.dev>
+In-Reply-To: <92143@nixpkgs.nixlore.dev>
+References: <92143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92319#issuecomment-1396772223
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92143#issuecomment-1414426603
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/soffice-bin-7117-failed-to-commit-changes-to-dconf-gdbus-error-org-freedesktop-dbus-error-serviceunknown-the-name-ca-desrt-dconf-was-not-provided-by-any-service-files/24785/1
+Reopen and rebase if you're still interested in this.
