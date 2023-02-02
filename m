@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-visual-star-search: init at 2021-07-14
-Date: Thu, 02 Feb 2023 20:24:10 +0000
-Message-ID: <214246.c1414329357@nixpkgs.nixlore.dev>
-In-Reply-To: <214246@nixpkgs.nixlore.dev>
-References: <214246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] coursera-dl: fix api version problems
+Date: Thu, 02 Feb 2023 20:27:25 +0000
+Message-ID: <214247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214246#issuecomment-1414329357
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214247
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-22.11`, triggered by a label in #213835.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1785
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214247
+base-commit: fa57425df0c35ce31813cac014c7c79e0defcc61
