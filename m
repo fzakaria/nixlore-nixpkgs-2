@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] larynx: Init at 1.1.0 (WIP)
-Date: Sun, 29 Jan 2023 13:03:22 +0000
-Message-ID: <174131.closed.1674997402@nixpkgs.nixlore.dev>
-In-Reply-To: <174131@nixpkgs.nixlore.dev>
-References: <174131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnupg: fix bugs in EdDSA/YubiKey support
+Date: Thu, 02 Feb 2023 09:51:59 +0000
+Message-ID: <174184.c1413446383@nixpkgs.nixlore.dev>
+In-Reply-To: <174184@nixpkgs.nixlore.dev>
+References: <174184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174131
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174184#issuecomment-1413446383
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Aren't stuff in here fixed by simply updating to 2.3.9/2.4.0? I had issues i temporarily resolved by pinning 2.3.6, but they are supposedly fixed https://dev.gnupg.org/T6179
