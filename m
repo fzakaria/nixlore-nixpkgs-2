@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmic-qt-krita: drop
-Date: Thu, 02 Feb 2023 18:12:37 +0000
-Message-ID: <214218.merged.1675361557@nixpkgs.nixlore.dev>
-In-Reply-To: <214218@nixpkgs.nixlore.dev>
-References: <214218@nixpkgs.nixlore.dev>
+Subject: nixops_unstable has insecure dependency
+Date: Thu, 02 Feb 2023 18:15:14 +0000
+Message-ID: <214229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214218
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214229
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f90a34bbc984e1d4d21173fd9c76077f4b7b8fc7.
+```
+$ poetry audit -C pkgs/applications/networking/cluster/nixops
+# poetry audit report
+Loading...
+Scanning 37 packages...
+
+  • future  installed 0.18.2  affected <=0.18.2  CVE CVE-2022-40899
+
+1 vulnerabilities found in 1 packages
+```
+cc @roberth @lukebfox @adisbladis @noneucat @lovesegfault
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214229
