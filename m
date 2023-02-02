@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.apple_sdk_11_0.rustPlatform: init
-Date: Thu, 02 Feb 2023 19:48:16 +0000
-Message-ID: <214119.r1281798969@nixpkgs.nixlore.dev>
-In-Reply-To: <214119@nixpkgs.nixlore.dev>
-References: <214119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8189fs: 2022-05-20 -> 2022-10-30
+Date: Thu, 02 Feb 2023 19:49:32 +0000
+Message-ID: <214224.c1414279798@nixpkgs.nixlore.dev>
+In-Reply-To: <214224@nixpkgs.nixlore.dev>
+References: <214224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214119#pullrequestreview-1281798969
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214224#issuecomment-1414279798
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+@ofborg build linuxPackages_lqx.rtl8189fs
