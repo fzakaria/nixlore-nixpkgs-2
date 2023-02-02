@@ -1,27 +1,41 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord4: 0.0.6 -> 0.0.8
-Date: Thu, 02 Feb 2023 13:18:08 +0000
-Message-ID: <214151.rc1094520880@nixpkgs.nixlore.dev>
-In-Reply-To: <214151.rc1094490460@nixpkgs.nixlore.dev>
-References: <214151@nixpkgs.nixlore.dev> <214151.rc1094490460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Adding elasticsearch8 to pkgs
+Date: Thu, 02 Feb 2023 13:19:32 +0000
+Message-ID: <214182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214151#discussion_r1094520880
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214182
+X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
-> @@ -38,19 +41,27 @@ buildGoModule rec {
-> [...]
->      libadwaita
->    ];
->  
->    tags = lib.optionals withLibadwaita [ "libadwaita" ];
->  
->    postInstall = ''
-> -    install -D -m 444 -t $out/share/applications .nix/com.github.diamondburned.gtkcord4.desktop
-> +    install -D -m 444 -t $out/share/applications nix/xyz.diamondb.gtkcord4.desktop
+###### Description of changes
 
-That's due to this upstream change https://github.com/diamondburned/gtkcord4/pull/102, which was necessary for FlatHub compatibility.
+Added Elasticsearch 8 (v8.6.1) package.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214182
+base-commit: f7455fa16579ad5a35c52b1cb5c7cfe6e07b6f46
