@@ -1,37 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-colorama: 0.4.15.4 -> 0.4.15.5
-Date: Thu, 02 Feb 2023 09:46:11 +0000
-Message-ID: <214146.patch.6b22d2c29f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <214146@nixpkgs.nixlore.dev>
-References: <214146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] morewaita-icon-theme: init at 42.3
+Date: Thu, 02 Feb 2023 09:46:45 +0000
+Message-ID: <214057.rc1094272132@nixpkgs.nixlore.dev>
+In-Reply-To: <214057@nixpkgs.nixlore.dev>
+References: <214057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214146/commits/6b22d2c29f1cb8400ec6bcc4283602a524f05458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214057#discussion_r1094272132
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-colorama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/icons/morewaita-icon-theme/default.nix b/pkgs/data/icons/morewaita-icon-theme/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    cp -r . $out/share/icons/MoreWaita
+> +    gtk-update-icon-cache -f -t $out/share/icons/MoreWaita && xdg-desktop-menu forceupdate
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An Adwaita style extra icons theme for Gnome Shell.";
+> +    homepage = "https://github.com/somepaulo/MoreWaita";
+> +    license = with licenses; [gpl3];
 
-diff --git a/pkgs/development/python-modules/types-colorama/default.nix b/pkgs/development/python-modules/types-colorama/default.nix
-index 932a88ef75a6..155b18f02841 100644
---- a/pkgs/development/python-modules/types-colorama/default.nix
-+++ b/pkgs/development/python-modules/types-colorama/default.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-colorama";
--  version = "0.4.15.4";
-+  version = "0.4.15.5";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YPfWJXkTE1IYVkzxudLpZ4wM5ywFHZ/6oadMdpBOWAg=";
-+    hash = "sha256-PSqJbsfz0fZpz3ruoO9+usRznwLbM6sTKB5qcewvwsU=";
-   };
- 
-   # Module has no tests
+```suggestion
+    license = with licenses; [ gpl3Only ];
+```
