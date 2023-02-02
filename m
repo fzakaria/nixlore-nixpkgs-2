@@ -1,27 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Wed, 01 Feb 2023 23:09:26 +0000
-Message-ID: <206559.rc1093831078@nixpkgs.nixlore.dev>
-In-Reply-To: <206559.rc1093772498@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev> <206559.rc1093772498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xrootd: provide fuse support (xrootdfs) for Darwin and fix the tests
+Date: Thu, 02 Feb 2023 03:23:23 +0000
+Message-ID: <206969.c1413097341@nixpkgs.nixlore.dev>
+In-Reply-To: <206969@nixpkgs.nixlore.dev>
+References: <206969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#discussion_r1093831078
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969#issuecomment-1413097341
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
-> @@ -2,13 +2,15 @@ import ./make-test-python.nix ({ pkgs, ...} :
-> [...]
-> +
-> +    [project]
-> +    preferredScoreCreationMode=1
->  
->      [ui]
-> -    application\startup\showTours=false
-> -    application\startup\showStartCenter=false
-> +    skippedVersion=4.0.1
-
-While 4.0.1 was out the 4.0.0 build would display a 4.0.1 upgrade prompt. Disabling this is called "skipping" a version by musescore.
+@ofborg build xrootd xrootd.passthru.tests
