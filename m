@@ -1,26 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.26.58 -> 1.26.62
-Date: Thu, 02 Feb 2023 09:40:39 +0000
-Message-ID: <214135.c1413427305@nixpkgs.nixlore.dev>
-In-Reply-To: <214135@nixpkgs.nixlore.dev>
-References: <214135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] morewaita-icon-theme: init at 42.3
+Date: Thu, 02 Feb 2023 09:43:57 +0000
+Message-ID: <214057.rc1094267296@nixpkgs.nixlore.dev>
+In-Reply-To: <214057@nixpkgs.nixlore.dev>
+References: <214057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214135#issuecomment-1413427305
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214057#discussion_r1094267296
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/icons/morewaita-icon-theme/default.nix b/pkgs/data/icons/morewaita-icon-theme/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    install -d $out/share/icons/MoreWaita
+> +    rm -rf ./.git
+> +    cp -r . $out/share/icons/MoreWaita
+> +    gtk-update-icon-cache -f -t $out/share/icons/MoreWaita && xdg-desktop-menu forceupdate
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An Adwaita style extra icons theme for Gnome Shell.";
 
-  1 package failed to build:
-
-- python311Packages.dependency-injector
-
-  4 packages built:
-
-- python310Packages.dependency-injector
-- python310Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3
-- toil
+```suggestion
+    description = "An Adwaita style extra icons theme for Gnome Shell";
+```
