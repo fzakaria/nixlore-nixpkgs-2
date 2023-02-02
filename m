@@ -1,37 +1,47 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] darwin.apple_sdk_11_0.rustPlatform: init
-Date: Thu, 02 Feb 2023 06:13:32 +0000
-Message-ID: <214119.patch.986e633a6cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bupstash: unbreak on x86_64-darwin
+Date: Thu, 02 Feb 2023 06:13:33 +0000
+Message-ID: <214119.patch.32bab823aa0d@nixpkgs.nixlore.dev>
 In-Reply-To: <214119@nixpkgs.nixlore.dev>
 References: <214119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214119/commits/986e633a6cbb5f36317eb4763d5fa2c5b987d53b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214119/commits/32bab823aa0ddcc2e78fda267d0ae1100cda0724
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/backup/bupstash/default.nix | 4 ----
+ pkgs/top-level/all-packages.nix        | 2 +-
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-index dfa52606c817..145c98496b49 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-@@ -84,8 +84,13 @@ let
-       inherit (pkgs.darwin.apple_sdk_11_0.frameworks) CoreServices CoreGraphics ImageIO;
-     };
+diff --git a/pkgs/tools/backup/bupstash/default.nix b/pkgs/tools/backup/bupstash/default.nix
+index ab5ae59977de..03d4f70711be 100644
+--- a/pkgs/tools/backup/bupstash/default.nix
++++ b/pkgs/tools/backup/bupstash/default.nix
+@@ -28,10 +28,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://bupstash.io";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    # = note: Undefined symbols for architecture x86_64:
+-    #           "_utimensat", referenced from:
+-    # https://github.com/NixOS/nixpkgs/issues/101229
+-    broken = (stdenv.isDarwin && stdenv.isx86_64);
+     maintainers = with maintainers; [ andrewchambers ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3cd933373bd8..86cffdbd2a11 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5782,7 +5782,7 @@ with pkgs;
  
-+    rustPlatform = pkgs.makeRustPlatform {
-+      inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
-+      inherit (pkgs) rustc cargo;
-+    };
-+
-     callPackage = newScope (lib.optionalAttrs stdenv.isDarwin rec {
--      inherit (pkgs.darwin.apple_sdk_11_0) stdenv xcodebuild;
-+      inherit (pkgs.darwin.apple_sdk_11_0) stdenv xcodebuild rustPlatform;
-       darwin = pkgs.darwin.overrideScope (_: prev: {
-         inherit (prev.darwin.apple_sdk_11_0) Libsystem LibsystemCross libcharset libunwind objc4 configd IOKit Security;
-         apple_sdk = prev.darwin.apple_sdk_11_0;
+   bup = callPackage ../tools/backup/bup { };
+ 
+-  bupstash = callPackage ../tools/backup/bupstash { };
++  bupstash = darwin.apple_sdk_11_0.callPackage ../tools/backup/bupstash { };
+ 
+   burp = callPackage ../tools/backup/burp { };
+ 
