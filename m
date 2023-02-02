@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libde265: 1.0.10 -> 1.0.11
-Date: Wed, 01 Feb 2023 23:48:22 +0000
-Message-ID: <214030.c1412916558@nixpkgs.nixlore.dev>
-In-Reply-To: <214030@nixpkgs.nixlore.dev>
-References: <214030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_20: 1.20rc3 -> 1.20
+Date: Thu, 02 Feb 2023 00:02:06 +0000
+Message-ID: <214047.r1280062046@nixpkgs.nixlore.dev>
+In-Reply-To: <214047@nixpkgs.nixlore.dev>
+References: <214047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214030#issuecomment-1412916558
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214047#pullrequestreview-1280062046
+X-GitHub-Login: colin-arnott-xero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-22.11`:
-- #214074
+Approved.
+
+Reviewed-by: colin-arnott-xero <colin-arnott-xero@users.noreply.github.com>
