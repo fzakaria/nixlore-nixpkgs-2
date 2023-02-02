@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comma: 1.4.0 -> 1.4.1
-Date: Thu, 02 Feb 2023 06:16:24 +0000
-Message-ID: <214112.c1413209694@nixpkgs.nixlore.dev>
-In-Reply-To: <214112@nixpkgs.nixlore.dev>
-References: <214112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.apple_sdk_11_0.rustPlatform: init
+Date: Thu, 02 Feb 2023 06:20:45 +0000
+Message-ID: <214119.c1413212699@nixpkgs.nixlore.dev>
+In-Reply-To: <214119@nixpkgs.nixlore.dev>
+References: <214119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214112#issuecomment-1413209694
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214119#issuecomment-1413212699
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214112` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+cc @reckenrode @toonn @NixOS/rust 
 
-  1 package built:
+> This PR makes it easy to build Rust applications using macOS 11 SDK on x86_64-darwin.
 
-- comma
+Could you include a package in this PR for testing please?
