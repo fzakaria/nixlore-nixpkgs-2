@@ -1,18 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] awscli2: 2.9.18 -> 2.9.19
-Date: Thu, 02 Feb 2023 22:49:36 +0000
-Message-ID: <213508.c1414477854@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 22:51:44 +0000
+Message-ID: <213508.c1414479408@nixpkgs.nixlore.dev>
 In-Reply-To: <213508@nixpkgs.nixlore.dev>
 References: <213508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213508#issuecomment-1414477854
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213508#issuecomment-1414479408
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There doesn't seem to be any build failures on Darwin these days. This is strange.
+Oh it builds in 4d7c2644dbac9cf8282c0afe68fca8f0f3e7b2db which is the nixos-unstable _after_ the broken one.
 
-- https://hydra.nixos.org/job/nixpkgs/trunk/awscli2.x86_64-darwin
-- https://hydra.nixos.org/job/nixpkgs/trunk/awscli2.aarch64-darwin
+I got really unlucky in when I updated my flake?
