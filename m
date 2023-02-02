@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdist: init at 7.0.0
-Date: Thu, 02 Feb 2023 01:54:37 +0000
-Message-ID: <209076.c1413037718@nixpkgs.nixlore.dev>
-In-Reply-To: <209076@nixpkgs.nixlore.dev>
-References: <209076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bupstash, httm, rustpython: unbreak on x86_64-darwin
+Date: Thu, 02 Feb 2023 06:24:21 +0000
+Message-ID: <209065.closed.1675319061@nixpkgs.nixlore.dev>
+In-Reply-To: <209065@nixpkgs.nixlore.dev>
+References: <209065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209076#issuecomment-1413037718
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209065
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabaff Can you take another look, please?
+Closed without merging.
