@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker: load more required kernel modules
-Date: Sat, 31 Dec 2022 23:50:31 +0000
-Message-ID: <97677.c1368295145@nixpkgs.nixlore.dev>
-In-Reply-To: <97677@nixpkgs.nixlore.dev>
-References: <97677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: use cmake rules
+Date: Thu, 02 Feb 2023 23:41:52 +0000
+Message-ID: <97703.c1414517056@nixpkgs.nixlore.dev>
+In-Reply-To: <97703@nixpkgs.nixlore.dev>
+References: <97703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97677#issuecomment-1368295145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97703#issuecomment-1414517056
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We want to finally merge this?
+Rebase and reopen if still interested
