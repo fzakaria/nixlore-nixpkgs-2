@@ -1,99 +1,75 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/multipass: init
-Date: Thu, 02 Feb 2023 15:12:17 +0000
-Message-ID: <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/multipass: init
+Date: Thu, 02 Feb 2023 15:12:18 +0000
+Message-ID: <214193.patch.978259361b72@nixpkgs.nixlore.dev>
 In-Reply-To: <214193@nixpkgs.nixlore.dev>
 References: <214193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193/commits/63e3f8da0977526c783839c1ed3854d5681a80ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193/commits/978259361b723ffe808a0c4a35dd45b9f9c4b402
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/virtualisation/multipass.nix | 61 ++++++++++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 nixos/modules/virtualisation/multipass.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/multipass.nix | 37 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/tests/multipass.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 82eec40ecf10..9174ea9500d5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1364,6 +1364,7 @@
-   ./virtualisation/lxc.nix
-   ./virtualisation/lxcfs.nix
-   ./virtualisation/lxd.nix
-+  ./virtualisation/multipass.nix
-   ./virtualisation/nixos-containers.nix
-   ./virtualisation/oci-containers.nix
-   ./virtualisation/openstack-options.nix
-diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a041faa8feb2..18d4eda1042d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -411,6 +411,7 @@ in {
+   mpd = handleTest ./mpd.nix {};
+   mpv = handleTest ./mpv.nix {};
+   mtp = handleTest ./mtp.nix {};
++  multipass = handleTest ./multipass.nix {};
+   mumble = handleTest ./mumble.nix {};
+   musescore = handleTest ./musescore.nix {};
+   munin = handleTest ./munin.nix {};
+diff --git a/nixos/tests/multipass.nix b/nixos/tests/multipass.nix
 new file mode 100644
-index 000000000000..d066932b6120
+index 000000000000..0980e9195f5a
 --- /dev/null
-+++ b/nixos/modules/virtualisation/multipass.nix
-@@ -0,0 +1,61 @@
-+{ config
-+, lib
-+, pkgs
-+, ...
-+}:
++++ b/nixos/tests/multipass.nix
+@@ -0,0 +1,37 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
 +
 +let
-+  cfg = config.virtualisation.multipass;
++  multipass-image = import ../release.nix {
++    configuration = {
++      # Building documentation makes the test unnecessarily take a longer time:
++      documentation.enable = lib.mkForce false;
++    };
++  };
++
 +in
 +{
-+  options = {
-+    virtualisation.multipass = {
-+      enable = lib.mkEnableOption (lib.mdDoc ''
-+        Multipass, a simple manager for virtualised Ubuntu instances.
-+      '');
++  name = "multipass";
 +
-+      logLevel = lib.mkOption {
-+        type = lib.types.enum [ "error" "warning" "info" "debug" "trace" ];
-+        default = "debug";
-+        description = lib.mdDoc ''
-+          The logging verbosity of the multipassd binary.
-+        '';
-+      };
++  meta.maintainers = [ lib.maintainers.jnsgruk ];
 +
-+      package = lib.mkPackageOptionMD pkgs "multipass" { };
++  nodes.machine = { lib, ... }: {
++    virtualisation = {
++      cores = 1;
++      memorySize = 1024;
++      diskSize = 4096;
++
++      multipass.enable = true;
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
++  testScript = ''
++    machine.wait_for_unit("sockets.target")
++    machine.wait_for_unit("multipass.service")
++    machine.wait_for_file("/var/lib/multipass/data/multipassd/network/multipass_subnet")
 +
-+    systemd.services.multipass = {
-+      description = "Multipass orchestrates virtual Ubuntu instances.";
++    # Wait for Multipass to settle
++    machine.sleep(1)
 +
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network.target" ];
-+      after = [ "network.target" ];
-+
-+      environment = {
-+        "XDG_DATA_HOME" = "/var/lib/multipass/data";
-+        "XDG_CACHE_HOME" = "/var/lib/multipass/cache";
-+        "XDG_CONFIG_HOME" = "/var/lib/multipass/config";
-+      };
-+
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/multipassd --logger platform --verbosity ${cfg.logLevel}";
-+        SyslogIdentifer = "multipassd";
-+        Restart = "on-failure";
-+        TimeoutStopSec = 300;
-+        Type = "simple";
-+
-+        WorkingDirectory = "/var/lib/multipass";
-+
-+        StateDirectory = "multipass";
-+        StateDirectoryMode = "0750";
-+        CacheDirectory = "multipass";
-+        CacheDirectoryMode = "0750";
-+      };
-+    };
-+  };
-+}
++    machine.succeed("multipass list")
++  '';
++})
