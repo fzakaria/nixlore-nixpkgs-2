@@ -1,41 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/12]_gupnp=5F1=5F6:_1.6.2_=E2=86=92_1.6.3?=
-Date: Thu, 02 Feb 2023 10:05:28 +0000
-Message-ID: <214150.patch.4d7d8c5e5e05@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/12]_gvfs:_1.50.2_=E2=86=92_1.50.3?=
+Date: Thu, 02 Feb 2023 10:05:29 +0000
+Message-ID: <214150.patch.25f94780dd64@nixpkgs.nixlore.dev>
 In-Reply-To: <214150@nixpkgs.nixlore.dev>
 References: <214150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/4d7d8c5e5e051e11a3711fc6d77be146068f0b80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/25f94780dd64de08f9d1d7db714e2969d272a4d3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gupnp/-/compare/gupnp-1.6.2...gupnp-1.6.3
+The daemon no longer hardcodes ssh path (https://gitlab.gnome.org/GNOME/gvfs/-/issues/465).
+Let’s revert that to make the dependency explicit. Even thought NixOS currently installs `ssh` to system path as required package user services picking it up from there is not guaranteed.
+
+https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.50.2...1.50.3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gupnp/1.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gvfs/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gupnp/1.6.nix b/pkgs/development/libraries/gupnp/1.6.nix
-index fc9fc1da08b9..9145420ad252 100644
---- a/pkgs/development/libraries/gupnp/1.6.nix
-+++ b/pkgs/development/libraries/gupnp/1.6.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index 37a282c4ccad..c4604a28a41e 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch2
+ , meson
+ , ninja
+ , pkg-config
+@@ -44,13 +45,23 @@
  
  stdenv.mkDerivation rec {
-   pname = "gupnp";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "gvfs";
+-  version = "1.50.2";
++  version = "1.50.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gupnp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-6QBZzIOAXa2T6DvkflOVjwdHHMRk+UQ5HntcgqpRoY8=";
-+    sha256 = "sha256-T09Biwe4EWTfH3q2EuKOTAFsLQhbik85+XlF+LFe4kg=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "A9crjBXvQ4EQ8M9Fe1ZVJmyLUV0EErMPTVXPoNoGrF4=";
++    sha256 = "aJcRnpe7FgKdJ3jhpaVKamWSYx+LLzoqHepO8rAYA/0=";
    };
  
-   depsBuildBuild = [
++  patches = [
++    # Hardcode the ssh path again.
++    # https://gitlab.gnome.org/GNOME/gvfs/-/issues/465
++    (fetchpatch2 {
++      url = "https://gitlab.gnome.org/GNOME/gvfs/-/commit/8327383e262e1e7f32750a8a2d3dd708195b0f53.patch";
++      hash = "sha256-ReD7qkezGeiJHyo9jTqEQNBjECqGhV9nSD+dYYGZWJ8=";
++      revert = true;
++    })
++  ];
++
+   postPatch = ''
+     # patchShebangs requires executable file
+     chmod +x meson_post_install.py
