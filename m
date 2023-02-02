@@ -1,45 +1,19 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.lttng-modules: 2.13.4 -> 2.13.8
-Date: Thu, 02 Feb 2023 21:26:05 +0000
-Message-ID: <214258.c1414394341@nixpkgs.nixlore.dev>
-In-Reply-To: <214258@nixpkgs.nixlore.dev>
-References: <214258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.rtl8814au: unstable-2022-08-18 -> unstable-2022-11-09
+Date: Thu, 02 Feb 2023 21:28:57 +0000
+Message-ID: <214261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214258#issuecomment-1414394341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214261
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+linuxKernel.rtl8814au: unstable-2022-08-18 -> unstable-2022-11-09
 
-  2 packages marked as broken and skipped:
+* Fixes Kernel 6.1
 
-- linuxKernel.packages.linux_5_10.lttng-modules
-- linuxKernel.packages.linux_5_10_hardened.lttng-modules
-
-  2 packages failed to build:
-
-- linuxKernel.packages.linux_5_4.lttng-modules
-- linuxKernel.packages.linux_testing_bcachefs.lttng-modules
-
-  14 packages built:
-
-- linuxKernel.packages.linux_4_14.lttng-modules
-- linuxKernel.packages.linux_4_14_hardened.lttng-modules
-- linuxKernel.packages.linux_4_19.lttng-modules
-- linuxKernel.packages.linux_4_19_hardened.lttng-modules
-- linuxKernel.packages.linux_5_15.lttng-modules
-- linuxKernel.packages.linux_hardened.lttng-modules (linuxKernel.packages.linux_5_15_hardened.lttng-modules)
-- linuxKernel.packages.linux_6_1.lttng-modules
-- linuxKernel.packages.linux_6_1_hardened.lttng-modules
-- linuxKernel.packages.linux_latest_libre.lttng-modules
-- linuxKernel.packages.linux_libre.lttng-modules
-- linuxKernel.packages.linux_lqx.lttng-modules
-- linuxKernel.packages.linux_xanmod.lttng-modules
-- linuxKernel.packages.linux_xanmod_latest.lttng-modules (linuxKernel.packages.linux_xanmod_stable.lttng-modules)
-- linuxKernel.packages.linux_zen.lttng-modules
-
-Note:
-* linux_testing_bcachefs is broken at master. Unrelated to this PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214261
+base-commit: 6462686d521c54d1adf405b026e9ad0f5a8d5c99
