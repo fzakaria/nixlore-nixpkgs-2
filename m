@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_testing: remove unused options for 6.2
-Date: Thu, 02 Feb 2023 23:29:18 +0000
-Message-ID: <214272.merged.1675380558@nixpkgs.nixlore.dev>
-In-Reply-To: <214272@nixpkgs.nixlore.dev>
-References: <214272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: 0.28.0 -> 0.28.1
+Date: Thu, 02 Feb 2023 23:35:26 +0000
+Message-ID: <214268.r1282068295@nixpkgs.nixlore.dev>
+In-Reply-To: <214268@nixpkgs.nixlore.dev>
+References: <214268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214272
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214268#pullrequestreview-1282068295
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8f7820433f1abc7a0da38a49ab57448baca1ff2.
+Approved.
+
+oneline css change.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
