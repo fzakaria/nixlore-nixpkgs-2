@@ -1,41 +1,193 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] segger-systemview: init at 352a
-Date: Thu, 02 Feb 2023 15:16:41 +0000
-Message-ID: <214195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] segger-systemview: init at 360
+Date: Thu, 02 Feb 2023 15:16:42 +0000
+Message-ID: <214195.patch.de542f3d14ce@nixpkgs.nixlore.dev>
+In-Reply-To: <214195@nixpkgs.nixlore.dev>
+References: <214195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214195/commits/de542f3d14cee1a93754a2e36e05297e64666611
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the [SEGGER SystemView](https://www.segger.com/products/development-tools/systemview/) debugging utility. It depends on the SEGGER J-Link libraries which are tracked in PR #255185 .
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214195
-base-commit: e748fb5348b7523afe6578616b59fd83d748f7b0
+ pkgs/by-name/se/segger-systemview/package.nix | 168 ++++++++++++++++++
+ 1 file changed, 168 insertions(+)
+ create mode 100755 pkgs/by-name/se/segger-systemview/package.nix
+
+diff --git a/pkgs/by-name/se/segger-systemview/package.nix b/pkgs/by-name/se/segger-systemview/package.nix
+new file mode 100755
+index 000000000000..a999f7a86b80
+--- /dev/null
++++ b/pkgs/by-name/se/segger-systemview/package.nix
+@@ -0,0 +1,168 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  segger-jlink-headless,
++  config,
++  fontconfig,
++  xorg,
++  makeDesktopItem,
++  copyDesktopItems,
++}:
++
++let
++  supported = {
++    x86_64-linux = {
++      name = "x86_64";
++      sha256 = "5c776f54de822f3b45479cc385c7b2c991b736e5e9eccc920ae6719ec8b7cac2";
++    };
++    i686-linux = {
++      name = "i386";
++      sha256 = "b4e3b678385a5dcc7dd17d6fbf257315c92c465f16bb52f2228b2cbb66ae5c62";
++    };
++  };
++
++  platform =
++    supported.${stdenv.targetPlatform.system}
++      or (throw "unsupported platform ${stdenv.targetPlatform.system}");
++
++  version = "360";
++
++  url = "https://www.segger.com/downloads/systemview/SystemView_Linux_V${version}_${platform.name}.tgz";
++
++  src = fetchurl {
++    inherit url;
++    inherit (platform) sha256;
++  };
++
++  qt4-bundled = stdenv.mkDerivation (finalAttrs: {
++    pname = "segger-systemview-qt4";
++    inherit src version;
++
++    nativeBuildInputs = [
++      autoPatchelfHook
++    ];
++
++    buildInputs = [
++      stdenv.cc.cc.lib
++      fontconfig
++      xorg.libXrandr
++      xorg.libXfixes
++      xorg.libXcursor
++      xorg.libSM
++      xorg.libICE
++      xorg.libX11
++    ];
++
++    dontConfigure = true;
++    dontBuild = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      # Install libraries
++      mkdir -p $out/lib
++      mv libQt* $out/lib
++
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "Bundled QT4 libraries for the SystemView real-time software analysis tool";
++      homepage = "https://www.segger.com/products/development-tools/systemview/";
++      license = lib.licenses.lgpl21;
++      maintainers = with lib.maintainers; [ stargate01 ];
++      knownVulnerabilities = [
++        "This bundled version of Qt 4 has reached its end of life after 2015. See https://github.com/NixOS/nixpkgs/pull/174634"
++        "CVE-2023-43114"
++        "CVE-2023-38197"
++        "CVE-2023-37369"
++        "CVE-2023-34410"
++        "CVE-2023-32763"
++        "CVE-2023-32762"
++        "CVE-2023-32573"
++        "CVE-2022-25634"
++        "CVE-2020-17507"
++        "CVE-2020-0570"
++        "CVE-2018-21035"
++        "CVE-2018-19873"
++        "CVE-2018-19871"
++        "CVE-2018-19870"
++        "CVE-2018-19869"
++        "CVE-2015-1290"
++        "CVE-2014-0190"
++        "CVE-2013-0254"
++        "CVE-2012-6093"
++        "CVE-2012-5624"
++        "CVE-2009-2700"
++      ];
++    };
++  });
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "segger-systemview";
++  inherit src version;
++
++  runtimeDependencies = [
++    segger-jlink-headless
++  ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    segger-jlink-headless
++    qt4-bundled
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "SystemView";
++      exec = "SystemView";
++      icon = "applications-utilities";
++      desktopName = "SystemView";
++      genericName = "SEGGER SystemView";
++      categories = [ "Development" ];
++      type = "Application";
++      terminal = false;
++      startupNotify = false;
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    # Install binaries
++    mkdir -p $out/bin
++    install -Dm555 SystemView -t $out/bin
++    mv Description $out/bin
++
++    # This library is opened via dlopen at runtime
++    for libr in ${segger-jlink-headless}/lib/*; do
++      ln -s $libr $out/bin
++    done
++
++    # Install docs and examples
++    mkdir -p $out/share/docs
++    mv Doc/* $out/share/docs
++    mkdir -p $out/share/examples
++    mv Sample/* $out/share/examples
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Real-time software analysis tool from SEGGER";
++    homepage = "https://www.segger.com/products/development-tools/systemview/";
++    license = lib.licenses.unfree;
++    platforms = lib.attrNames supported;
++    maintainers = with lib.maintainers; [ stargate01 ];
++  };
++})
