@@ -1,49 +1,60 @@
-From: "Alexey Lebedeff" <binarin@binarin.ru>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib3mf: fix include paths in pkg-config file
-Date: Thu, 02 Feb 2023 20:39:10 +0000
-Message-ID: <214251.patch.ac7b8b85ab92@nixpkgs.nixlore.dev>
-In-Reply-To: <214251@nixpkgs.nixlore.dev>
-References: <214251@nixpkgs.nixlore.dev>
+Subject: Re: nixos-render-docs manual build failure
+Date: Thu, 02 Feb 2023 20:41:28 +0000
+Message-ID: <214209.c1414346656@nixpkgs.nixlore.dev>
+In-Reply-To: <214209@nixpkgs.nixlore.dev>
+References: <214209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214251/commits/ac7b8b85ab92021f09aef5563a076bb7831fc468
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214209#issuecomment-1414346656
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multi-output `includedir` magic for `pkg-config` was not working, as not
-only `libdir` was affected by `postPatch` script. And absolute path to
-include directory is not compatibe with this magic either. So the
-pkg-config file contained a path to non-existing directory (`include`,
-but in the main `out` output).
+Looks like there is no source info in the token: https://github.com/executablebooks/markdown-it-py/issues/219
 
-The only package to use this library is openscad, but it's currently
-not picking it - will fix it in a separate PR.
----
- pkgs/development/libraries/lib3mf/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/lib3mf/default.nix b/pkgs/development/libraries/lib3mf/default.nix
-index b301ac13c2d8..56af02785979 100644
---- a/pkgs/development/libraries/lib3mf/default.nix
-+++ b/pkgs/development/libraries/lib3mf/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
+I wonder if we were able to add it using something like
+```patch
+--- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
++++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
+@@ -8,6 +8,7 @@ import re
+ from .types import RenderFn
  
-   cmakeFlags = [
--    "-DCMAKE_INSTALL_INCLUDEDIR=${placeholder "out"}/include/lib3mf"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include/lib3mf"
-     "-DUSE_INCLUDED_ZLIB=OFF"
-     "-DUSE_INCLUDED_LIBZIP=OFF"
-     "-DUSE_INCLUDED_GTEST=OFF"
-@@ -30,7 +30,8 @@ stdenv.mkDerivation rec {
+ import markdown_it
++from markdown_it.rules_core.state_core import StateCore
+ from markdown_it.token import Token
+ from markdown_it.utils import OptionsDict
+ from mdit_py_plugins.container import container_plugin # type: ignore[attr-defined]
+@@ -317,6 +318,18 @@ def _block_comment_plugin(md: markdown_it.MarkdownIt) -> None:
+     md.block.ruler.after("code", "block_comment", block_comment)
  
-   postPatch = ''
-     # fix libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
--    sed -i 's,=''${\(exec_\)\?prefix}/,=,' lib3mf.pc.in
-+    sed -i 's,libdir=''${\(exec_\)\?prefix}/,libdir=,' lib3mf.pc.in
+ _HEADER_ID_RE = re.compile(r"\s*\{\s*\#([\w-]+)\s*\}\s*$")
++LINE_START_RE = re.compile(r"^")
 +
++def line_nos(state: StateCore) -> None:
++    i = 0
++    def repl(match):
++        nonlocal i
++        i = i + 1
++        return f"<!-- line {i} -->"
++
++    string = LINE_START_RE.sub(repl, state.src)
++
++    state.src = string
  
-     # replace bundled binaries
-     for i in AutomaticComponentToolkit/bin/act.*; do
+ class Converter(ABC):
+     __renderer__: Callable[[Mapping[str, str], markdown_it.MarkdownIt], Renderer]
+@@ -333,6 +346,11 @@ class Converter(ABC):
+             },
+             renderer_cls=lambda parser: self.__renderer__(self._manpage_urls, parser)
+         )
++        self._md.core.ruler.before(
++            beforeName='normalize',
++            ruleName='line_nos',
++            fn=line_nos,
++        )
+         self._md.use(
+             container_plugin,
+             name="admonition",
+```
