@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] craftos-pc: 2.4.5 -> 2.6.4
-Date: Thu, 26 Jan 2023 00:43:49 +0000
-Message-ID: <154691.closed.1674693829@nixpkgs.nixlore.dev>
-In-Reply-To: <154691@nixpkgs.nixlore.dev>
-References: <154691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krfb: add missing pipewire dependency
+Date: Thu, 02 Feb 2023 16:40:14 +0000
+Message-ID: <154723.r1281437799@nixpkgs.nixlore.dev>
+In-Reply-To: <154723@nixpkgs.nixlore.dev>
+References: <154723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154691
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154723#pullrequestreview-1281437799
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
