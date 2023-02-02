@@ -1,23 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg-agent user services do not work anymore, making it unusable as a ssh-agent
-Date: Thu, 02 Feb 2023 17:36:45 +0000
-Message-ID: <213794.c1414120265@nixpkgs.nixlore.dev>
-In-Reply-To: <213794@nixpkgs.nixlore.dev>
-References: <213794@nixpkgs.nixlore.dev>
+Subject: Re: retroarchFull - build failure of libretro-picodrive-unstable-2022-12-20
+Date: Thu, 02 Feb 2023 17:51:43 +0000
+Message-ID: <213793.c1414137418@nixpkgs.nixlore.dev>
+In-Reply-To: <213793@nixpkgs.nixlore.dev>
+References: <213793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213794#issuecomment-1414120265
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213793#issuecomment-1414137418
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> NixOS itself having to write config files into the users home directory does not seem right.
+Looks fine to me:
 
-It's rare but non unheard of, for example the syncthing module does exactly this.
+```
+$ nix-build -A libretro.picodrive
+/nix/store/jlny0nxlwj1dl67m9csalabrii25lqy1-libretro-picodrive-unstable-2022-12-20
+```
 
-> We usually don't do this and I think we still have better options here.
+It is even in Hydra.
 
-What are you thinking?
-
-Anyway, I wrote a pretty comprehensive [test](https://github.com/NixOS/nixpkgs/compare/master...rnhmjoj:nixpkgs:pr-gnupg#diff-6457fa644e27cd3c4d79296279ff078b5f63934438c2026dd72bf1d28f1bc431) for gnupg and openssh. You should find it useful for experimenting.
+Commit: 695a83030fa42cf02f8cd106b00718c45c82d671
