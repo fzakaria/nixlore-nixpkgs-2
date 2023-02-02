@@ -1,90 +1,20 @@
-From: =?utf-8?b?U2Now6RmZXIsIERlbm55?= <denny.schaefer@tuxinaut.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] musikcube: order dependencies A-Z
-Date: Thu, 02 Feb 2023 00:23:08 +0000
-Message-ID: <214077.patch.2f6d2e99866c@nixpkgs.nixlore.dev>
-In-Reply-To: <214077@nixpkgs.nixlore.dev>
-References: <214077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wireshark: 4.0.2 -> 4.0.3
+Date: Thu, 02 Feb 2023 00:27:32 +0000
+Message-ID: <214078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214077/commits/2f6d2e99866cb816f2b401596996021d20048bf9
-X-GitHub-Login: tuxinaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214078
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/musikcube/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #213960.
 
-diff --git a/pkgs/applications/audio/musikcube/default.nix b/pkgs/applications/audio/musikcube/default.nix
-index a73703ddc904..4f158879557c 100644
---- a/pkgs/applications/audio/musikcube/default.nix
-+++ b/pkgs/applications/audio/musikcube/default.nix
-@@ -1,34 +1,33 @@
--{ lib
--, stdenv
-+{ asio
- , cmake
--, pkg-config
- , curl
--, asio
- , fetchFromGitHub
- , fetchpatch
- , ffmpeg
- , gnutls
- , lame
-+, lib
- , libev
- , game-music-emu
- , libmicrohttpd
- , libopenmpt
- , mpg123
- , ncurses
-+, pkg-config
- , portaudio
-+, stdenv
- , taglib
- # Linux Dependencies
- , alsa-lib
- , pipewireSupport ? true, pipewire
- , pulseaudio
- , sndioSupport ? true, sndio
--
--, systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
- , systemd
-+, systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
- # Darwin Dependencies
--, coreaudioSupport ? stdenv.hostPlatform.isDarwin
- , Cocoa
- , SystemConfiguration
-+, coreaudioSupport ? stdenv.hostPlatform.isDarwin
- }:
- 
- stdenv.mkDerivation rec {
-@@ -55,13 +54,13 @@ stdenv.mkDerivation rec {
-     ffmpeg
-     gnutls
-     lame
--    portaudio
-     libev
-     game-music-emu
-     libmicrohttpd
-     libopenmpt
-     mpg123
-     ncurses
-+    portaudio
-     taglib
-   ] ++ lib.optionals systemdSupport [
-     systemd
-@@ -69,9 +68,9 @@ stdenv.mkDerivation rec {
-     alsa-lib pulseaudio
-   ] ++ lib.optionals stdenv.isDarwin [
-     Cocoa coreaudioSupport SystemConfiguration
--  ] ++ lib.optionals sndioSupport [
-+  ] ++ lib.optional sndioSupport [
-     sndio
--  ] ++ lib.optionals pipewireSupport [
-+  ] ++ lib.optional pipewireSupport [
-     pipewire
-   ];
- 
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214078
+base-commit: f696f72a73467defc6996a72546626f1872716a9
