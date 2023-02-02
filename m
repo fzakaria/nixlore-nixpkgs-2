@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xu4: init at 1.4.3
-Date: Sun, 29 Jan 2023 17:12:51 +0000
-Message-ID: <181866.c1407719508@nixpkgs.nixlore.dev>
-In-Reply-To: <181866@nixpkgs.nixlore.dev>
-References: <181866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] julia: build julia_17-bin on aarch64-darwin
+Date: Thu, 02 Feb 2023 08:54:16 +0000
+Message-ID: <181772.c1413359535@nixpkgs.nixlore.dev>
+In-Reply-To: <181772@nixpkgs.nixlore.dev>
+References: <181772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#issuecomment-1407719508
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181772#issuecomment-1413359535
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/37
+Closed by #205584.
