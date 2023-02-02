@@ -1,27 +1,21 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxp: 1.23.0 -> 1.27.0
-Date: Thu, 02 Feb 2023 18:09:06 +0000
-Message-ID: <213891.rc1094899192@nixpkgs.nixlore.dev>
-In-Reply-To: <213891.rc1094575774@nixpkgs.nixlore.dev>
-References: <213891@nixpkgs.nixlore.dev> <213891.rc1094575774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bintools: Add response file support to `ld-wrapper`
+Date: Thu, 02 Feb 2023 19:06:05 +0000
+Message-ID: <213831.r1281724866@nixpkgs.nixlore.dev>
+In-Reply-To: <213831@nixpkgs.nixlore.dev>
+References: <213831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213891#discussion_r1094899192
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213831#pullrequestreview-1281724866
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-> @@ -32,12 +33,16 @@ buildPythonPackage rec {
-> [...]
->      pytestCheckHook
->    ];
->  
->    pytestFlagsArray = [
->      "tests"
-> +
-> +    # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
-> +    "-k 'not test_new_session_width_height'"
+Approved.
 
-Fixed. I cannot test Darwin so let us wait the CI to complete.
+LGTM
+
+Very nice fix! Survived a few thousand packages on `x86_64-linux` from my `system` as well.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
