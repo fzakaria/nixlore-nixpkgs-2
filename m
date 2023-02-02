@@ -1,43 +1,141 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nscd: use nsncd by default
-Date: Thu, 02 Feb 2023 10:19:04 +0000
-Message-ID: <214153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nscd: use nsncd by default
+Date: Thu, 02 Feb 2023 10:19:05 +0000
+Message-ID: <214153.patch.fbfe2907af64@nixpkgs.nixlore.dev>
+In-Reply-To: <214153@nixpkgs.nixlore.dev>
+References: <214153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214153/commits/fbfe2907af640ba3fb3528ab5e75d9dcd150a0e0
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As announced in the NixOS 22.11 release notes, 23.05 will switch NixOS to using nsncd (a non-caching reimplementation in Rust) as NSS lookup dispatcher, instead of the buggy and deprecated glibc-provided nscd.
+As announced in the NixOS 22.11 release notes, 23.05 will switch NixOS
+to using nsncd (a non-caching reimplementation in Rust) as NSS lookup
+dispatcher, instead of the buggy and deprecated glibc-provided nscd.
 
-If you need to switch back, set `services.nscd.enableNsncd = false`, but please open an issue in nixpkgs so your issue can be fixed.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+If you need to switch back, set `services.nscd.enableNsncd = false`, but
+please open an issue in nixpkgs so your issue can be fixed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214153
-base-commit: 652f69f9d5827dd527330396b600d19c6090c0ea
+ .../from_md/release-notes/rl-2305.section.xml | 10 ++++++++
+ .../manual/release-notes/rl-2305.section.md   |  2 ++
+ nixos/modules/services/system/nscd.nix        | 10 +++++---
+ nixos/tests/nscd.nix                          | 23 ++++++++++---------
+ 4 files changed, 31 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index 5f9d67b5e7d6..b8affabb8647 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -527,6 +527,16 @@
+           will no longer render properly or cause errors.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          NixOS now defaults to using nsncd (a non-caching
++          reimplementation in Rust) as NSS lookup dispatcher, instead of
++          the buggy and deprecated glibc-provided nscd. If you need to
++          switch back, set
++          <literal>services.nscd.enableNsncd = false</literal>, but
++          please open an issue in nixpkgs so your issue can be fixed.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>dnsmasq</literal> service now takes configuration
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index b19bf5d402a2..96f67673211d 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -130,6 +130,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+   DocBook option documentation support will be removed in the next release and CommonMark will become the default. DocBook option documentation that has not been migrated until then will no longer render properly or cause errors.
+ 
++- NixOS now defaults to using nsncd (a non-caching reimplementation in Rust) as NSS lookup dispatcher, instead of the buggy and deprecated glibc-provided nscd. If you need to switch back, set `services.nscd.enableNsncd = false`, but please open an issue in nixpkgs so your issue can be fixed.
++
+ - The `dnsmasq` service now takes configuration via the
+   `services.dnsmasq.settings` attribute set. The option
+   `services.dnsmasq.extraConfig` will be deprecated when NixOS 22.11 reaches
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index fdc5190d084b..971dffbadc13 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -29,10 +29,11 @@ in
+ 
+       enableNsncd = mkOption {
+         type = types.bool;
+-        default = false;
++        default = true;
+         description = lib.mdDoc ''
+-          Whether to use nsncd instead of nscd.
++          Whether to use nsncd instead of nscd from glibc.
+           This is a nscd-compatible daemon, that proxies lookups, without any caching.
++          Using nscd from glibc is discouraged.
+         '';
+       };
+ 
+@@ -55,7 +56,10 @@ in
+       config = mkOption {
+         type = types.lines;
+         default = builtins.readFile ./nscd.conf;
+-        description = lib.mdDoc "Configuration to use for Name Service Cache Daemon.";
++        description = lib.mdDoc ''
++          Configuration to use for Name Service Cache Daemon.
++          Only used in case glibc-nscd is used.
++        '';
+       };
+ 
+       package = mkOption {
+diff --git a/nixos/tests/nscd.nix b/nixos/tests/nscd.nix
+index 1922812ef8c8..356c6d2e2a54 100644
+--- a/nixos/tests/nscd.nix
++++ b/nixos/tests/nscd.nix
+@@ -40,12 +40,13 @@ in
+     };
+ 
+     specialisation = {
++      withGlibcNscd.configuration = { ... }: {
++        services.nscd.enableNsncd = false;
++      };
+       withUnscd.configuration = { ... }: {
++        services.nscd.enableNsncd = false;
+         services.nscd.package = pkgs.unscd;
+       };
+-      withNsncd.configuration = { ... }: {
+-        services.nscd.enableNsncd = true;
+-      };
+     };
+   };
+ 
+@@ -118,6 +119,14 @@ in
+       test_host_lookups()
+       test_nss_myhostname()
+ 
++      with subtest("glibc-nscd"):
++          machine.succeed('${specialisations}/withGlibcNscd/bin/switch-to-configuration test')
++          machine.wait_for_unit("default.target")
++
++          test_dynamic_user()
++          test_host_lookups()
++          test_nss_myhostname()
++
+       with subtest("unscd"):
+           machine.succeed('${specialisations}/withUnscd/bin/switch-to-configuration test')
+           machine.wait_for_unit("default.target")
+@@ -129,13 +138,5 @@ in
+ 
+           # known to fail, unscd doesn't load external NSS modules
+           # test_nss_myhostname()
+-
+-      with subtest("nsncd"):
+-          machine.succeed('${specialisations}/withNsncd/bin/switch-to-configuration test')
+-          machine.wait_for_unit("default.target")
+-
+-          test_dynamic_user()
+-          test_host_lookups()
+-          test_nss_myhostname()
+     '';
+ })
