@@ -1,27 +1,45 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_testing: remove unused options for 6.2
-Date: Thu, 02 Feb 2023 22:10:35 +0000
-Message-ID: <214272.rc1095140151@nixpkgs.nixlore.dev>
-In-Reply-To: <214272.patch.ad5c8e467ce9@nixpkgs.nixlore.dev>
-References: <214272@nixpkgs.nixlore.dev> <214272.patch.ad5c8e467ce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgpool: 4.4.1 -> 4.4.2
+Date: Thu, 02 Feb 2023 22:11:34 +0000
+Message-ID: <214274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214272#discussion_r1095140151
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214274
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -431,7 +431,7 @@ let
->        F2FS_FS_COMPRESSION = whenAtLeast "5.6" yes;
->        UDF_FS              = module;
->  
-> -      NFSD_V2_ACL            = yes;
-> +      NFSD_V2_ACL            = whenOlder "6.2" yes;
+###### Description of changes
 
-Just noting for the record (in case somebody comes searching) that this option still exists, but NFSD_V2 now needs to be manually enabled.  The description is:
+https://nvd.nist.gov/vuln/detail/CVE-2023-22332
 
-> NFSv2 (RFC 1094) was the first publicly-released version of NFS.  Unless you are hosting ancient (1990's era) NFS clients, you don't need this.
+A 4.3.5 release exists that we should use for the stable branch.
 
-So letting that go away with 6.2 sounds fine to me.
+Already broken on darwin.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214274
+base-commit: 58843af7879cf6b41d214e8d8d818fef73cb1de1
