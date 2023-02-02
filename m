@@ -1,41 +1,96 @@
-From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
+From: "Abhishek Adhikari" <abhiayush23@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Adding elasticsearch8 to pkgs
-Date: Thu, 02 Feb 2023 13:19:32 +0000
-Message-ID: <214182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Added 8.x in elasticsearch
+Date: Thu, 02 Feb 2023 13:19:33 +0000
+Message-ID: <214182.patch.250a0950723a@nixpkgs.nixlore.dev>
+In-Reply-To: <214182@nixpkgs.nixlore.dev>
+References: <214182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214182/commits/250a0950723a405696fa8c4cdb7a04c17b270bb5
 X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Added Elasticsearch 8 (v8.6.1) package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214182
-base-commit: f7455fa16579ad5a35c52b1cb5c7cfe6e07b6f46
+ pkgs/servers/search/elasticsearch/8.x.nix | 71 +++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/servers/search/elasticsearch/8.x.nix
+
+diff --git a/pkgs/servers/search/elasticsearch/8.x.nix b/pkgs/servers/search/elasticsearch/8.x.nix
+new file mode 100644
+index 000000000000..a80e60d1ee47
+--- /dev/null
++++ b/pkgs/servers/search/elasticsearch/8.x.nix
+@@ -0,0 +1,71 @@
++{ elk8Version
++, lib
++, stdenv
++, fetchurl
++, makeWrapper
++, jre_headless
++, util-linux
++, gnugrep
++, coreutils
++, autoPatchelfHook
++, zlib
++}:
++
++with lib;
++let
++  info = splitString "-" stdenv.hostPlatform.system;
++  arch = elemAt info 0;
++  plat = elemAt info 1;
++  shas =
++    {
++      x86_64-linux = "d600f984bd4b287e1aa62fef839a3cc4a0f6c604f7652457912822182e78b17b";
++      x86_64-darwin = "a1149e5d458b956fa4863cf43eccf8f0b7679474e9b3663fce620f1a211496ee";
++      aarch64-linux = "b0d2934bb919058e591787a03f363a930d0b14735a2d5100ca4bca053c152b1e";
++      aarch64-darwin = "bbcb1640272e2fbab8701d16f5917b54ded7ac69baa9fad98e2c265e8c37b499";
++    };
++in
++stdenv.mkDerivation rec {
++  pname = "elasticsearch";
++  version = elk8Version;
++
++  src = fetchurl {
++    url = "https://artifacts.elastic.co/downloads/elasticsearch/${pname}-${version}-${plat}-${arch}.tar.gz";
++    sha256 = shas.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
++  };
++
++  patches = [ ./es-home-6.x.patch ];
++
++  postPatch = ''
++    		substituteInPlace bin/elasticsearch-env --replace \
++    			"ES_CLASSPATH=\"\$ES_HOME/lib/*\"" \
++    			"ES_CLASSPATH=\"$out/lib/*\""
++    		substituteInPlace bin/elasticsearch-cli --replace \
++    			"ES_CLASSPATH=\"\$ES_CLASSPATH:\$ES_HOME/\$additional_classpath_directory/*\"" \
++    			"ES_CLASSPATH=\"\$ES_CLASSPATH:$out/\$additional_classpath_directory/*\""
++    	'';
++
++  nativeBuildInputs = [ makeWrapper ]
++    ++ lib.optional (!stdenv.hostPlatform.isDarwin) autoPatchelfHook;
++
++  buildInputs = [ jre_headless util-linux zlib ];
++
++  runtimeDependencies = [ zlib ];
++
++  installPhase = ''
++    		mkdir -p $out
++    		cp -R bin config lib modules plugins $out
++    		chmod +x $out/bin/*
++    		substituteInPlace $out/bin/elasticsearch \
++    			--replace 'bin/elasticsearch-keystore' "$out/bin/elasticsearch-keystore"
++    		wrapProgram $out/bin/elasticsearch \
++    			--prefix PATH : "${makeBinPath [ util-linux coreutils gnugrep ]}" \
++    			--set ES_JAVA_HOME "${jre_headless}"
++    		wrapProgram $out/bin/elasticsearch-plugin --set ES_JAVA_HOME "${jre_headless}"
++    	'';
++
++  passthru = { enableUnfree = true; };
++
++  meta = {
++    description = "Open Source, Distributed, RESTful Search Engine";
++  };
++}
