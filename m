@@ -1,19 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: Fix _CS_PATH to include default profile
-Date: Tue, 24 Jan 2023 01:36:12 +0000
-Message-ID: <94937.c1401290044@nixpkgs.nixlore.dev>
-In-Reply-To: <94937@nixpkgs.nixlore.dev>
-References: <94937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k8s-gen: init 20200804-27edf66731c4c32a2b13ed7376f75e5291665a52
+Date: Thu, 02 Feb 2023 20:51:50 +0000
+Message-ID: <94657.c1414356528@nixpkgs.nixlore.dev>
+In-Reply-To: <94657@nixpkgs.nixlore.dev>
+References: <94657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94937#issuecomment-1401290044
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94657#issuecomment-1414356528
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Non nix-managed tools would most likely be linked agains an external libc.
-
-Do we have a way to query os ? I see `stdenv.isCygwin`, `stdenv.isMips`, `stdenv.isSunOS` but no `stdenv.isNixOS`.
-
-Maybe add this variable in another PR and use it so on non nixos ok we keep impure path but on nixos we can safely remove them.
+Reopen and rebase if you're still interested in this.
