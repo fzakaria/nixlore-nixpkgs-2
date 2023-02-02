@@ -1,18 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redpanda: 22.3.5 -> 22.3.11
-Date: Thu, 02 Feb 2023 21:56:44 +0000
-Message-ID: <213674.c1414428168@nixpkgs.nixlore.dev>
-In-Reply-To: <213674@nixpkgs.nixlore.dev>
-References: <213674@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_jscoverage:_0.5.1=E2=86=92_jscover_2.0.16?=
+Date: Thu, 02 Feb 2023 22:04:30 +0000
+Message-ID: <213644.c1414436034@nixpkgs.nixlore.dev>
+In-Reply-To: <213644@nixpkgs.nixlore.dev>
+References: <213644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213674#issuecomment-1414428168
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213644#issuecomment-1414436034
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing to see someone from redpanda interested in Nix!
-One day if I see the redpanda team at a conference, I'll definitely ask from some swag! In the meanwhile, I'll refrain from sending physical things across the world (Climate change and stuff).
-If you ever need help merging a PR related to redpanda, feel free to ping me.
-Amazing product that you guys have! (A couple of people have asked for the full redpanda binary, but that is definitely above my C++ compilation level, happy to review anything related to it of course).
+I sure am the last one editing the file, but this does not mean, that I am the maintainer.
+I think @FRidh, @chaoflow or @disassembler have more experience with the package.
