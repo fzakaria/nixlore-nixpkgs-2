@@ -1,39 +1,116 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/12]_gnome.gnome-maps:_43.3_=E2=86=92_43.4?=
-Date: Thu, 02 Feb 2023 10:05:31 +0000
-Message-ID: <214150.patch.f3b449e8d446@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/12]_gnome-console:_42.2_=E2=86=92_43.0?=
+Date: Thu, 02 Feb 2023 10:05:32 +0000
+Message-ID: <214150.patch.864ebd79e266@nixpkgs.nixlore.dev>
 In-Reply-To: <214150@nixpkgs.nixlore.dev>
 References: <214150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/f3b449e8d446196ac5b1f7f0578ba3213a31abf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/864ebd79e2662fae936a95b95294dfd6994adda9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/v43.3...v43.4
+- Ported to GTK4
+- Nautilus plug-in was moved to Nautilus.
+
+https://gitlab.gnome.org/GNOME/console/-/compare/42.2...43.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/gnome-maps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-console/default.nix                 | 52 ++++++-------------
+ 1 file changed, 15 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-index 0cb6f374f29b..ba83f42fce60 100644
---- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
-@@ -28,11 +28,11 @@
+diff --git a/pkgs/applications/terminal-emulators/gnome-console/default.nix b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+index 85ee654a989a..95c4f0f71541 100644
+--- a/pkgs/applications/terminal-emulators/gnome-console/default.nix
++++ b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+@@ -1,72 +1,50 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , gettext
+ , gnome
+ , libgtop
+-, gtk3
+-, libhandy
++, gtk4
++, libadwaita
+ , pcre2
+-, vte
+-, appstream-glib
++, vte-gtk4
+ , desktop-file-utils
+-, git
+ , meson
+ , ninja
+ , pkg-config
+-, python3
+-, sassc
+-, wrapGAppsHook
++, wrapGAppsHook4
+ , nixosTests
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-maps";
--  version = "43.3";
-+  version = "43.4";
+   pname = "gnome-console";
+-  # Do not upgrade until https://gitlab.gnome.org/GNOME/vte/-/issues/2584 is resolved!
+-  version = "42.2";
++  version = "43.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-iVUelLEnEwXP/yBLRMGDZyZ3gaV9LMt7b3u6Yo4JxRE=";
-+    sha256 = "sha256-zlLVW6T2fYlu8tmZczc6iYZql7t0pLQCS23iZzx/8e8=";
+     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "fSbmwYdExXWnhykyY/YM7/YwEHCY6eWKd2WwCsdDcEk=";
++    sha256 = "uWQkhaN6cOgswQVTsOJoF1a6Nh/15MvzGC8VAjH+qZ4=";
    };
  
-   doCheck = true;
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-clang-build-issues.patch";
+-      url = "https://gitlab.gnome.org/GNOME/console/-/commit/0e29a417d52e27da62f5cac461400be6a764dc65.patch";
+-      sha256 = "sha256-5ORNZOxjC5dMk9VKaBcJu5OV1SEZo9SNUbN4Ob5hVJs=";
+-    })
+-  ];
+-
+-  buildInputs = [
+-    gettext
+-    libgtop
+-    gtk3
+-    libhandy
+-    pcre2
+-    vte
+-  ];
+-
+   nativeBuildInputs = [
+-    appstream-glib
+     desktop-file-utils
+-    git
++    gettext
+     meson
+     ninja
+     pkg-config
+-    python3
+-    sassc
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ];
+ 
+-  mesonFlags = [
+-    "-Dnautilus=disabled"
++  buildInputs = [
++    libgtop
++    gtk4
++    libadwaita
++    pcre2
++    vte-gtk4
+   ];
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
++      packageName = "gnome-console";
+     };
+   };
+ 
