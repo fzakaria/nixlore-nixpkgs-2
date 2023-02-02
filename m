@@ -1,15 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.findpython: 0.2.3 -> 0.2.4
-Date: Thu, 02 Feb 2023 15:58:56 +0000
-Message-ID: <214200.merged.1675353536@nixpkgs.nixlore.dev>
-In-Reply-To: <214200@nixpkgs.nixlore.dev>
-References: <214200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Thu, 02 Feb 2023 15:59:19 +0000
+Message-ID: <214193.rc1094733465@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214200
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1094733465
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6f3d9cbeadb3b6364d479e848ca91cfd40b08f6.
+> diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
+> @@ -0,0 +1,74 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+
+The [RFC 101](https://github.com/NixOS/rfcs/pull/101) recommends [nixpkgs-fmt](https://github.com/nix-community/nixpkgs-fmt) as formatter.
+
+
+```suggestion
+{ config
+  , lib
+  , pkgs
+  , ...
+}:
+```
