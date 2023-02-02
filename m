@@ -1,24 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otel-cli: 0.0.20 -> 0.1.0
-Date: Thu, 02 Feb 2023 23:28:08 +0000
-Message-ID: <214237.rc1095198517@nixpkgs.nixlore.dev>
-In-Reply-To: <214237.patch.9dafc0d27e3a@nixpkgs.nixlore.dev>
-References: <214237@nixpkgs.nixlore.dev> <214237.patch.9dafc0d27e3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_testing: remove unused options for 6.2
+Date: Thu, 02 Feb 2023 23:29:18 +0000
+Message-ID: <214272.merged.1675380558@nixpkgs.nixlore.dev>
+In-Reply-To: <214272@nixpkgs.nixlore.dev>
+References: <214272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214237#discussion_r1095198517
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214272
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/otel-cli/default.nix b/pkgs/tools/misc/otel-cli/default.nix
-> @@ -1,24 +1,28 @@
-> -{ lib, bash, buildGoModule, fetchFromGitHub, getent, stdenv }:
-> +{ lib, bash, buildGoModule, fetchFromGitHub, getent, stdenv, nix-update-script }:
-
-can you sort this?
-
-```suggestion
-{ lib, bash, buildGoModule, fetchFromGitHub, getent, nix-update-script, stdenv }:
-```
+Merged into master as f8f7820433f1abc7a0da38a49ab57448baca1ff2.
