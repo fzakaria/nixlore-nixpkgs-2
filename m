@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] suricata: update homepage
-Date: Thu, 02 Feb 2023 14:21:08 +0000
-Message-ID: <214188.rc1094594659@nixpkgs.nixlore.dev>
-In-Reply-To: <214188.patch.ab158ca8d7d2@nixpkgs.nixlore.dev>
-References: <214188@nixpkgs.nixlore.dev> <214188.patch.ab158ca8d7d2@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 14:23:06 +0000
+Message-ID: <214188.rc1094597123@nixpkgs.nixlore.dev>
+In-Reply-To: <214188.rc1094594659@nixpkgs.nixlore.dev>
+References: <214188@nixpkgs.nixlore.dev> <214188.rc1094594659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214188#discussion_r1094594659
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214188#discussion_r1094597123
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    homepage = "https://suricata-ids.org";
 > +    description = "Free and open source, mature, fast and robust network threat detection engine";
 
-`A free` is fine. It is actually more correct IMO.
+apologies i was mistaken :>
