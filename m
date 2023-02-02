@@ -1,62 +1,41 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-render-docs manual build failure
-Date: Thu, 02 Feb 2023 16:19:04 +0000
-Message-ID: <214209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stunnel: Misc improvements
+Date: Thu, 02 Feb 2023 16:19:16 +0000
+Message-ID: <214210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214209
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214210
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+###### Description of changes
 
-I have a little bit of trouble with this new PR:
+See each commit for details. The next step would be getting NixOS to leverage the systemd support.
 
-https://github.com/NixOS/nixpkgs/pull/212684
-```
-building '/nix/store/d4d59993gbfp4jqqhpn4dic1kglgrs2l-modules.xml.drv'...
-Traceback (most recent call last):
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/bin/.nixos-render-docs-wrapped", line 9, in <module>
-    sys.exit(main())
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/__init__.py", line 22, in main
-    manual.run_cli(args)
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/manual.py", line 141, in run_cli
-    _run_cli_db(args)
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/manual.py", line 131, in _run_cli_db
-    md.add_section(section.id, chapters)
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/manual.py", line 33, in add_section
-    self._sections[-1].chapters.append(self._render(content))
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/md.py", line 385, in _render
-    return self._md.renderer.render(tokens, self._md.options, env) # type: ignore[no-any-return]
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/docbook.py", line 46, in render
-    result = super().render(tokens, options, env)
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/md.py", line 101, in render
-    return "".join(map(lambda arg: do_one(*arg), enumerate(tokens)))
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/md.py", line 101, in <lambda>
-    return "".join(map(lambda arg: do_one(*arg), enumerate(tokens)))
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/md.py", line 98, in do_one
-    return self.rules[token.type](tokens[i], tokens, i, options, env)
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/docbook.py", line 230, in heading_open
-    (tag, attrs) = self._heading_tag(token, tokens, i, options, env)
-  File "/nix/store/jmhw25z7dxrpj78h3l98bnhd3jr1wgkc-nixos-render-docs-0.0/lib/python3.10/site-packages/nixos_render_docs/manual.py", line 48, in _heading_tag
-    raise RuntimeError("only one title heading allowed", token)
-RuntimeError: ('only one title heading allowed', Token(type='heading_open', tag='h1', nesting=1, attrs={}, map=[120, 121], level=0, children=None, content='', markup='#', info='', meta={}, block=True, hidden=False))
-error: builder for '/nix/store/d4d59993gbfp4jqqhpn4dic1kglgrs2l-modules.xml.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/a8bqisd13c3myqq9k3j5xxwjgqa3jv26-generated-docbook.drv' failed to build
+###### Things done
 
-```
-nixpkgs unstable is at:
-
-e1e1b192c1a nixos-unstable origin/nixos-unstable Merge pull request #213481 from lunik1/iosevka-buildnpmpackage
-
-Ping @pennae  @jtojnar
-
-Any ideas? Ideas on debugging still welcome.
-
-best,
-evrim.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/214209
+GitHub: https://github.com/NixOS/nixpkgs/pull/214210
+base-commit: a100acd7bbf105915b0004427802286c37738fef
