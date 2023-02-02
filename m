@@ -1,17 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.mkDerivation: New `intermediates` output
-Date: Thu, 02 Feb 2023 13:25:38 +0000
-Message-ID: <213817.c1413743505@nixpkgs.nixlore.dev>
-In-Reply-To: <213817@nixpkgs.nixlore.dev>
-References: <213817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schildichat-{web,desktop}: 1.11.13-sc.1 -> 1.11.22-sc.1
+Date: Thu, 02 Feb 2023 13:47:55 +0000
+Message-ID: <214053.c1413773556@nixpkgs.nixlore.dev>
+In-Reply-To: <214053@nixpkgs.nixlore.dev>
+References: <214053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213817#issuecomment-1413743505
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214053#issuecomment-1413773556
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a subset of the changes from #204020 that I believe are safe to merge while waiting for [NixOS/nix#7362](https://github.com/NixOS/nix/pull/7362) to be reviewed. I've incorporated outstanding feedback from the last PR into this one.
+Result of `nixpkgs-review pr 214053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Without that Nix change, this is hardly useful, though?
+  3 packages built:
+
+- schildichat-desktop
+- schildichat-desktop-wayland
+- schildichat-web
