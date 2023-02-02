@@ -1,15 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Make gprbuild build on Darwin
-Date: Thu, 02 Feb 2023 18:33:48 +0000
-Message-ID: <211526.r1281658366@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 18:55:11 +0000
+Message-ID: <211526.c1414213412@nixpkgs.nixlore.dev>
 In-Reply-To: <211526@nixpkgs.nixlore.dev>
 References: <211526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211526#pullrequestreview-1281658366
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211526#issuecomment-1414213412
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested the patch pkgs/development/tools/build-managers/gprbuild/darwin-dylib-install-name.patch and confirmed with `otool -lL` it does fix the running problem. I don't see where the second patch is needed.
+@Et7f3 *Just* use the patch I posted applied on current master. That fix is significantly simpler and does not require messing with upstream's code. It may be that we also need to apply a similar fix for reverse dependencies of gprbuild, but we'll see.
