@@ -1,15 +1,15 @@
-From: "kunimei" <kunimei@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eval failure androidenv.androidPkgs_9_0.google-tv-addons
-Date: Thu, 02 Feb 2023 06:06:54 +0000
-Message-ID: <213826.c1413202119@nixpkgs.nixlore.dev>
-In-Reply-To: <213826@nixpkgs.nixlore.dev>
-References: <213826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swift: 5.7 -> 5.7.3
+Date: Thu, 02 Feb 2023 06:37:18 +0000
+Message-ID: <213936.merged.1675319838@nixpkgs.nixlore.dev>
+In-Reply-To: <213936@nixpkgs.nixlore.dev>
+References: <213936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213826#issuecomment-1413202119
-X-GitHub-Login: kunimei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213936
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good thankyou
+Merged into master as 0d18971a0e8ed4b3429fe0af7d097d8e774664a8.
