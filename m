@@ -1,24 +1,39 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Make gprbuild build on Darwin
-Date: Thu, 02 Feb 2023 18:10:16 +0000
-Message-ID: <211526.c1414160704@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 18:19:50 +0000
+Message-ID: <211526.c1414172318@nixpkgs.nixlore.dev>
 In-Reply-To: <211526@nixpkgs.nixlore.dev>
 References: <211526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211526#issuecomment-1414160704
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211526#issuecomment-1414172318
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another thing is, that it seems to be possible to build `gprbuild` on macOS (I think there are even prebuilt binaries), so maybe something else is wrong?
+@Et7f3 Aha! So it is *that* problem (which doesn't occur on Linux). Can you try if the following patch fixes it?
 
-With the current master yes we can build gprbuild but it can't run:
+```diff
+diff --git a/pkgs/development/tools/build-managers/gprbuild/default.nix b/pkgs/development/tools/build-managers/gprbuild/default.nix
+index 3155151ae0f..0677dc8262c 100644
+--- a/pkgs/development/tools/build-managers/gprbuild/default.nix
++++ b/pkgs/development/tools/build-managers/gprbuild/default.nix
+@@ -6,6 +6,7 @@
+ , which
+ , gnat
+ , xmlada
++, fixDarwinDylibNames
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -25,7 +26,7 @@ stdenv.mkDerivation {
+     gnat
+     gprbuild-boot
+     which
+-  ];
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+ 
+   propagatedBuildInputs = [
+     xmlada
 ```
-$ /nix/store/b3n6r92f3c2cn9gjmxw31plvq0zdszqc-gprbuild-23.0.0/bin/gprbuild
-dyld[3732]: Library not loaded: @rpath/libgpr.dylib
-  Referenced from: <no uuid> /nix/store/b3n6r92f3c2cn9gjmxw31plvq0zdszqc-gprbuild-23.0.0/bin/gprbuild
-  Reason: tried: '/nix/store//gpr/lib/production/relocatable/libgpr.dylib' (no such file),
-  ```
-rpath has bad value `/nix/store/b3n6r92f3c2cn9gjmxw31plvq0zdszqc-gprbuild-23.0.0/lib/libgpr.dylib` exists. the issue might be visible on linux with .so instead try to build `gnatcoll-core` with current master. @sternenseemann
