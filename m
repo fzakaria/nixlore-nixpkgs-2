@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pynamodb: 5.3.5 -> 5.4.0
-Date: Thu, 02 Feb 2023 21:07:21 +0000
-Message-ID: <214163.merged.1675372041@nixpkgs.nixlore.dev>
-In-Reply-To: <214163@nixpkgs.nixlore.dev>
-References: <214163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.zwave-me-ws: 0.3.0 -> 0.3.1
+Date: Thu, 02 Feb 2023 21:07:59 +0000
+Message-ID: <214198.r1281898641@nixpkgs.nixlore.dev>
+In-Reply-To: <214198@nixpkgs.nixlore.dev>
+References: <214198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214163
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214198#pullrequestreview-1281898641
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 381455f109820667452408ac2b1cab08ec070c18.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
