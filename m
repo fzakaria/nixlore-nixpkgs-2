@@ -1,15 +1,27 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Docs/fix: make doc-strings nixdoc compliant
-Date: Thu, 02 Feb 2023 10:44:31 +0000
-Message-ID: <213570.c1413533139@nixpkgs.nixlore.dev>
-In-Reply-To: <213570@nixpkgs.nixlore.dev>
-References: <213570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cinnamon.cinnamon-common: various changes
+Date: Thu, 02 Feb 2023 12:19:54 +0000
+Message-ID: <213561.rc1094447263@nixpkgs.nixlore.dev>
+In-Reply-To: <213561.rc1092007784@nixpkgs.nixlore.dev>
+References: <213561@nixpkgs.nixlore.dev> <213561.rc1092007784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213570#issuecomment-1413533139
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213561#discussion_r1094447263
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank @Lassulus. Changes are nicely discoverable ( & formatted now): [https://noogle.dev](https://noogle.dev/?term=%22trivial-builders%22)
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+> @@ -52,6 +53,23 @@
+> [...]
+>  
+> +let
+> +  pythonEnv = python3.withPackages (pp: with pp; [
+> +    dbus-python
+> +    setproctitle
+> +    pygobject3
+> +    pycairo
+> +    python3.pkgs.xapp # The scope prefix is required
+
+We can also use `pp.xapp` here.
