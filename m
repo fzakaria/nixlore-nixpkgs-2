@@ -1,43 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8189fs: 2022-05-20 -> 2022-10-30
-Date: Thu, 02 Feb 2023 19:08:35 +0000
-Message-ID: <214224.c1414229639@nixpkgs.nixlore.dev>
-In-Reply-To: <214224@nixpkgs.nixlore.dev>
-References: <214224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Thu, 02 Feb 2023 19:12:01 +0000
+Message-ID: <214193.rc1094965125@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.rc1094929411@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.rc1094929411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214224#issuecomment-1414229639
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1094965125
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +    git
+> +    pkg-config
+> +    slang
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
+> +    "-DMULTIPASS_ENABLE_TESTS=off"
 
-  3 packages failed to build:
-
-- linuxKernel.packages.linux_5_10.rtl8189fs
-- linuxKernel.packages.linux_lqx.rtl8189fs
-- linuxKernel.packages.linux_testing_bcachefs.rtl8189fs
-
-  15 packages built:
-
-- linuxKernel.packages.linux_4_14.rtl8189fs
-- linuxKernel.packages.linux_4_14_hardened.rtl8189fs
-- linuxKernel.packages.linux_4_19.rtl8189fs
-- linuxKernel.packages.linux_4_19_hardened.rtl8189fs
-- linuxKernel.packages.linux_5_10_hardened.rtl8189fs
-- linuxKernel.packages.linux_5_15.rtl8189fs
-- linuxKernel.packages.linux_hardened.rtl8189fs (linuxKernel.packages.linux_5_15_hardened.rtl8189fs)
-- linuxKernel.packages.linux_5_4.rtl8189fs
-- linuxKernel.packages.linux_6_1.rtl8189fs
-- linuxKernel.packages.linux_6_1_hardened.rtl8189fs
-- linuxKernel.packages.linux_latest_libre.rtl8189fs
-- linuxKernel.packages.linux_libre.rtl8189fs
-- linuxKernel.packages.linux_xanmod.rtl8189fs
-- linuxKernel.packages.linux_xanmod_latest.rtl8189fs (linuxKernel.packages.linux_xanmod_stable.rtl8189fs)
-- linuxKernel.packages.linux_zen.rtl8189fs
-
-Remarks:
-* I think 5.10 is building fine. (some transient issue)
-* `bcachefs` package is already broken. (not caused by this PR)
+I was struggling before with Cmake going to fetch googletest from the internet; working on a patch for this now!
