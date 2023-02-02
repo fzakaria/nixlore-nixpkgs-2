@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.30.1 -> 0.30.2
-Date: Thu, 02 Feb 2023 12:07:00 +0000
-Message-ID: <214162.merged.1675339620@nixpkgs.nixlore.dev>
-In-Reply-To: <214162@nixpkgs.nixlore.dev>
-References: <214162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisgd: 0.3.6 -> 0.3.7
+Date: Thu, 02 Feb 2023 12:11:20 +0000
+Message-ID: <214092.r1280921375@nixpkgs.nixlore.dev>
+In-Reply-To: <214092@nixpkgs.nixlore.dev>
+References: <214092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214092#pullrequestreview-1280921375
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 848285111ebe15314cac6c74e72b5c2cb7426346.
+Approved.
+
+Single commit change: https://git.sr.ht/~mil/lisgd/commit/dcdb22f7efd0db797c11055fbaa8dafd89c3d520
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
