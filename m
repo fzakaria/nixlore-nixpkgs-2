@@ -1,25 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
-Date: Thu, 02 Feb 2023 16:29:44 +0000
-Message-ID: <214193.rc1094773717@nixpkgs.nixlore.dev>
-In-Reply-To: <214193.rc1094735751@nixpkgs.nixlore.dev>
-References: <214193@nixpkgs.nixlore.dev> <214193.rc1094735751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add comment about clearing Connection header
+Date: Thu, 02 Feb 2023 16:31:54 +0000
+Message-ID: <214211.c1414026352@nixpkgs.nixlore.dev>
+In-Reply-To: <214211@nixpkgs.nixlore.dev>
+References: <214211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1094773717
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214211#issuecomment-1414026352
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
-> @@ -0,0 +1,74 @@
-> +{
-> +  config,
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +with lib; let
+Maybe we should add the blog post link to the changelog too? What do you think, is it worth it?
 
-Got it, thanks
+(Also: can you fix the typo in the commit message? You dropped a G.)
