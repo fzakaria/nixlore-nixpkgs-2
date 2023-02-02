@@ -1,41 +1,31 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] suricata: update homepage
-Date: Thu, 02 Feb 2023 14:13:17 +0000
-Message-ID: <214188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] suricata: update homepage
+Date: Thu, 02 Feb 2023 14:13:18 +0000
+Message-ID: <214188.patch.ab158ca8d7d2@nixpkgs.nixlore.dev>
+In-Reply-To: <214188@nixpkgs.nixlore.dev>
+References: <214188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214188/commits/ab158ca8d7d28c64ffb7fdce74d18df66006e307
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to new project homepage. The old link is broken.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214188
-base-commit: c2947b5459c340da13c54efe825f4c56f06114e4
+ pkgs/applications/networking/ids/suricata/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+index 49b88c9fd680..a44f3f555dee 100644
+--- a/pkgs/applications/networking/ids/suricata/default.nix
++++ b/pkgs/applications/networking/ids/suricata/default.nix
+@@ -150,7 +150,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A free and open source, mature, fast and robust network threat detection engine";
+-    homepage = "https://suricata-ids.org";
++    homepage = "https://suricata.io";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ magenbluten ];
