@@ -1,19 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fishPlugins.grc error regarding cat
-Date: Thu, 02 Feb 2023 09:27:50 +0000
-Message-ID: <208597.c1413409767@nixpkgs.nixlore.dev>
-In-Reply-To: <208597@nixpkgs.nixlore.dev>
-References: <208597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.20
+Date: Thu, 02 Feb 2023 10:04:37 +0000
+Message-ID: <208706.r1280717029@nixpkgs.nixlore.dev>
+In-Reply-To: <208706@nixpkgs.nixlore.dev>
+References: <208706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208597#issuecomment-1413409767
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208706#pullrequestreview-1280717029
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an example configuration for enabling plugins system wide to the Wiki page https://nixos.wiki/wiki/Fish#System_wide
+Approved.
 
-The following PR fixes system wide usage https://github.com/NixOS/nixpkgs/pull/214144
-
-Thank you for the bug report :)
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
