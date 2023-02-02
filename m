@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eigenpy: 2.9.1 -> 2.9.2
-Date: Thu, 02 Feb 2023 00:07:50 +0000
-Message-ID: <214068.c1412933437@nixpkgs.nixlore.dev>
-In-Reply-To: <214068@nixpkgs.nixlore.dev>
-References: <214068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] firefox-beta-bin-unwrapped: 110.0b7 -> 110.0b8
+Date: Thu, 02 Feb 2023 00:15:41 +0000
+Message-ID: <214075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214068#issuecomment-1412933437
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214075
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.eigenpy
+Bot-based backport to `release-22.11`, triggered by a label in #214038.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214075
+base-commit: f696f72a73467defc6996a72546626f1872716a9
