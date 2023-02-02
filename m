@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poetryPlugins.poetry-plugin-up: init at 0.2.1
-Date: Thu, 02 Feb 2023 18:03:33 +0000
-Message-ID: <213914.rc1094892412@nixpkgs.nixlore.dev>
-In-Reply-To: <213914.rc1094851346@nixpkgs.nixlore.dev>
-References: <213914@nixpkgs.nixlore.dev> <213914.rc1094851346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxp: 1.23.0 -> 1.27.0
+Date: Thu, 02 Feb 2023 18:09:06 +0000
+Message-ID: <213891.rc1094899192@nixpkgs.nixlore.dev>
+In-Reply-To: <213891.rc1094575774@nixpkgs.nixlore.dev>
+References: <213891@nixpkgs.nixlore.dev> <213891.rc1094575774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213914#discussion_r1094892412
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213891#discussion_r1094899192
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-> @@ -16,120 +15,28 @@ let
+> diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
+> @@ -32,12 +33,16 @@ buildPythonPackage rec {
 > [...]
-> +      # Propagating dependencies leaks them through $PYTHONPATH which causes issues
-> +      # when used in nix-shell.
-> +      postFixup = ''
-> +        rm $out/nix-support/propagated-build-inputs
-> +      '';
+>      pytestCheckHook
+>    ];
+>  
+>    pytestFlagsArray = [
+>      "tests"
 > +
-> +      passthru = {
-> +        inherit plugins withPlugins;
+> +    # Fail with: 'no server running on /tmp/tmux-1000/libtmux_test8sorutj1'.
+> +    "-k 'not test_new_session_width_height'"
 
-I added `poetry-with-plugins` to `all-packages.nix`.
+Fixed. I cannot test Darwin so let us wait the CI to complete.
