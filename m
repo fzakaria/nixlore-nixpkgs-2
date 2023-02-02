@@ -1,37 +1,40 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] knot-dns: 3.2.4 -> 3.2.5
-Date: Thu, 02 Feb 2023 12:05:21 +0000
-Message-ID: <214167.patch.5bcee3f299c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ngtcp2-gnutls: 0.12.1 -> 0.13.0
+Date: Thu, 02 Feb 2023 12:05:22 +0000
+Message-ID: <214167.patch.7755cf6045ef@nixpkgs.nixlore.dev>
 In-Reply-To: <214167@nixpkgs.nixlore.dev>
 References: <214167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214167/commits/5bcee3f299c6894e595b29ab7dff37a133000d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214167/commits/7755cf6045ef177447adfc79d8b98970ee56c82c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.2.5
+https://github.com/ngtcp2/ngtcp2/releases/tag/v0.13.0
+knot-dns-3.2.5 dropped compatibility with older versions.
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 7e255c01d35d..539dbd6a8065 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+index ac8dec44412d..ef73f06e34a1 100644
+--- a/pkgs/development/libraries/ngtcp2/gnutls.nix
++++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.2.4";
-+  version = "3.2.5";
+   pname = "ngtcp2";
+-  version = "0.12.1";
++  version = "0.13.0";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "299e8de918f9fc7ecbe625b41cb085e47cdda542612efbd51cd5ec60deb9dd13";
-+    sha256 = "c6b122e92baa179d09ba4c8ce5b0d42fb7475805f4ff9c81d5036acfaa161820";
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = "ngtcp2";
+     rev = "v${version}";
+-    sha256 = "sha256-nUUbGNxr2pGiEoYbArHppNE29rki9SM/3MZWMS9HmqY=";
++    sha256 = "sha256-rKEF5R1GubgFiblmdTqh26PxTRxIqXUJHxj0Qwd3N00=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   outputs = [ "out" "dev" ];
