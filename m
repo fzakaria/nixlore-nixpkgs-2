@@ -1,29 +1,29 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python310Packages.jaraco-email: init at 3.1.0
-Date: Thu, 02 Feb 2023 04:26:38 +0000
-Message-ID: <214108.patch.aa2112a7f1fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python310Packages.jaraco-net: init at 9.3.0
+Date: Thu, 02 Feb 2023 04:26:39 +0000
+Message-ID: <214108.patch.f47461478d18@nixpkgs.nixlore.dev>
 In-Reply-To: <214108@nixpkgs.nixlore.dev>
 References: <214108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214108/commits/aa2112a7f1fdd0e109748097ffba1acae28f24f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214108/commits/f47461478d1877079f8ed143dbc5713fbdfb09bb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jaraco-email/default.nix   | 55 +++++++++++++++++++
+ .../python-modules/jaraco-net/default.nix     | 97 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/jaraco-email/default.nix
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jaraco-net/default.nix
 
-diff --git a/pkgs/development/python-modules/jaraco-email/default.nix b/pkgs/development/python-modules/jaraco-email/default.nix
+diff --git a/pkgs/development/python-modules/jaraco-net/default.nix b/pkgs/development/python-modules/jaraco-net/default.nix
 new file mode 100644
-index 000000000000..b99eff746f47
+index 000000000000..d4ff9e929460
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco-email/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/jaraco-net/default.nix
+@@ -0,0 +1,97 @@
 +{ lib
 +, stdenv
 +, buildPythonPackage
@@ -31,15 +31,31 @@ index 000000000000..b99eff746f47
 +, fetchFromGitHub
 +, setuptools
 +, setuptools-scm
-+, jaraco_text
-+, jaraco_collections
++, more-itertools
++, beautifulsoup4
++, mechanize
 +, keyring
++, requests
++, feedparser
++, jaraco_text
++, jaraco_logging
++, jaraco-email
++, jaraco_functools
++, jaraco_collections
++, path
++, python-dateutil
++, pathvalidate
++, jsonpickle
++, ifconfig-parser
 +, pytestCheckHook
++, cherrypy
++, importlib-resources
++, requests-mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco-email";
-+  version = "3.1.0";
++  pname = "jaraco-net";
++  version = "9.3.0";
 +
 +  disabled = pythonOlder "3.7";
 +
@@ -47,9 +63,9 @@ index 000000000000..b99eff746f47
 +
 +  src = fetchFromGitHub {
 +    owner = "jaraco";
-+    repo = "jaraco.email";
++    repo = "jaraco.net";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-MR/SX5jmZvEMULgvQbh0JBZjIosNCPWl1wvEoJbdw4Y=";
++    hash = "sha256-Ks8e3xPjIWgSO0PSpjMYftxAuDt3ilogoDFuJqfN74o=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -60,35 +76,61 @@ index 000000000000..b99eff746f47
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
 +  propagatedBuildInputs = [
-+    jaraco_text
-+    jaraco_collections
++    more-itertools
++    beautifulsoup4
++    mechanize
 +    keyring
++    requests
++    feedparser
++    jaraco_text
++    jaraco_logging
++    jaraco-email
++    jaraco_functools
++    jaraco_collections
++    path
++    python-dateutil
++    pathvalidate
++    jsonpickle
++  ] ++ lib.optionals stdenv.isDarwin [
++    ifconfig-parser
 +  ];
 +
-+  pythonImportsCheck = [ "jaraco.email" ];
++  pythonImportsCheck = [ "jaraco.net" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    cherrypy
++    importlib-resources
++    requests-mock
++  ];
++
++  disabledTestPaths = [
++    # doesn't actually contain tests
++    "fabfile.py"
++    # require networking
++    "jaraco/net/ntp.py"
++    "jaraco/net/scanner.py"
++    "tests/test_cookies.py"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/jaraco/jaraco.email/blob/${src.rev}/CHANGES.rst";
-+    description = "E-mail facilities by jaraco";
-+    homepage = "https://github.com/jaraco/jaraco.email";
++    changelog = "https://github.com/jaraco/jaraco.net/blob/${src.rev}/CHANGES.rst";
++    description = "Networking tools by jaraco";
++    homepage = "https://github.com/jaraco/jaraco.net";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22be0e013bbc..4fcaaae23b68 100644
+index 4fcaaae23b68..5ccf22c6a6a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4792,6 +4792,8 @@ self: super: with self; {
+@@ -4802,6 +4802,8 @@ self: super: with self; {
  
-   jaraco_collections = callPackage ../development/python-modules/jaraco_collections { };
+   jaraco_logging = callPackage ../development/python-modules/jaraco_logging { };
  
-+  jaraco-email = callPackage ../development/python-modules/jaraco-email { };
++  jaraco-net = callPackage ../development/python-modules/jaraco-net { };
 +
-   jaraco-context = callPackage ../development/python-modules/jaraco-context { };
+   jaraco_stream = callPackage ../development/python-modules/jaraco_stream { };
  
-   jaraco_functools = callPackage ../development/python-modules/jaraco_functools { };
+   jaraco-test = callPackage ../development/python-modules/jaraco-test { };
