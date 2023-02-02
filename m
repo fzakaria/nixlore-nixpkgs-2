@@ -1,19 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: add AppImage derivation
-Date: Wed, 01 Feb 2023 15:12:02 +0000
-Message-ID: <207081.r1279312639@nixpkgs.nixlore.dev>
-In-Reply-To: <207081@nixpkgs.nixlore.dev>
-References: <207081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: aarch64-linux: gcc9 -> gcc12
+Date: Thu, 02 Feb 2023 00:33:05 +0000
+Message-ID: <207135.c1412969844@nixpkgs.nixlore.dev>
+In-Reply-To: <207135@nixpkgs.nixlore.dev>
+References: <207135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207081#pullrequestreview-1279312639
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207135#issuecomment-1412969844
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me!
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Did you plan to rebuild with GCC 12? It looks at least like Ofborg is happy which is great.
