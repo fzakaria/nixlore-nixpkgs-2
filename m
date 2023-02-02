@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.rtl8814au: unstable-2022-08-18 -> unstable-2022-11-09
-Date: Thu, 02 Feb 2023 22:48:57 +0000
-Message-ID: <214261.merged.1675378137@nixpkgs.nixlore.dev>
-In-Reply-To: <214261@nixpkgs.nixlore.dev>
-References: <214261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookstack: 22.11.1 -> 23.01
+Date: Thu, 02 Feb 2023 22:56:07 +0000
+Message-ID: <214158.merged.1675378567@nixpkgs.nixlore.dev>
+In-Reply-To: <214158@nixpkgs.nixlore.dev>
+References: <214158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214261
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214158
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec382d4a72d28efe56fa2ef16605d3281a40d33b.
+Merged into master as c95374a8874b56bd87b0fa0d319563804bb269c8.
