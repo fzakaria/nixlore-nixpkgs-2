@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psycopg: 3.1.3 -> 3.1.8
-Date: Thu, 02 Feb 2023 15:39:36 +0000
-Message-ID: <213806.merged.1675352376@nixpkgs.nixlore.dev>
-In-Reply-To: <213806@nixpkgs.nixlore.dev>
-References: <213806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 7.2.2 -> 7.3.0
+Date: Thu, 02 Feb 2023 16:09:34 +0000
+Message-ID: <214025.c1413991639@nixpkgs.nixlore.dev>
+In-Reply-To: <214025@nixpkgs.nixlore.dev>
+References: <214025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213806
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214025#issuecomment-1413991639
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02b2b0bc607d6ffdd468e1da86784c7ba0fe1389.
+Ideally we should test this with nginx and to double check if we need to update the headers in the nixos module.
