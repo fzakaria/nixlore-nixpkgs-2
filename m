@@ -1,29 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
-Date: Thu, 02 Feb 2023 23:42:33 +0000
-Message-ID: <214193.rc1095205615@nixpkgs.nixlore.dev>
-In-Reply-To: <214193.patch.db9d730b1eca@nixpkgs.nixlore.dev>
-References: <214193@nixpkgs.nixlore.dev> <214193.patch.db9d730b1eca@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mozillavpn:_2.12.0_=E2=86=92_2.13.0?=
+Date: Thu, 02 Feb 2023 23:42:44 +0000
+Message-ID: <214121.c1414517517@nixpkgs.nixlore.dev>
+In-Reply-To: <214121@nixpkgs.nixlore.dev>
+References: <214121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1095205615
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214121#issuecomment-1414517517
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +  '';
-> +
-> +  passthru.tests = {
-> +    multipass = nixosTests.multipass;
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Ubuntu VMs on demand for any worktation.";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    description = "Ubuntu VMs on demand for any workstation.";
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1788
