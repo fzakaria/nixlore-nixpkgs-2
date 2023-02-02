@@ -1,70 +1,39 @@
-From: "nightkr" <nightkr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixopsUnstable` fails to build due to `libvirt` error
-Date: Thu, 02 Feb 2023 23:08:15 +0000
-Message-ID: <214280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-watch: fix build on x86_64-darwin
+Date: Thu, 02 Feb 2023 23:13:21 +0000
+Message-ID: <214281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214280
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214281
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build -f'<nixpkgs>' nixopsUnstable`
+###### Description of changes
 
-### Build log
-[/nix/store/9g78i9dr3p4gmw7fjifbgmm9nl4snjvg-python3.10-libvirt-python-8.10.0.drv](https://gist.github.com/nightkr/edc33acbc68e4731ef4493e8de2937c3)
+###### Things done
 
-In particular, the wheel build for libvirt-python fails with the following error:
-```
-Building wheels for collected packages: libvirt-python
-  Running command python setup.py bdist_wheel
-  running bdist_wheel
-  running build
-  running build_py
-  Missing type converters:
-  int *:1
-  ERROR: failed virDomainFDAssociate
-  Traceback (most recent call last):
-    File "<string>", line 2, in <module>
-    File "<pip-setuptools-caller>", line 34, in <module>
-    File "/build/libvirt-python-8.10.0/setup.py", line 337, in <module>
-      setup(name = 'libvirt-python',
-    File "/nix/store/yvv04lrgq2m4vkwlzs9jv720vj9jhdzy-python3.10-setuptools-65.6.3/lib/python3.10/site-packages/setuptools/__init__.py", line 87, in setup
-...skipping...
-      super().run_command(command)
-    File "/nix/store/yvv04lrgq2m4vkwlzs9jv720vj9jhdzy-python3.10-setuptools-65.6.3/lib/python3.10/site-packages/setuptools/_distutils/dist.py", line 988, in run_command
-      cmd_obj.run()
-    File "/build/libvirt-python-8.10.0/setup.py", line 155, in run
-      subprocess.check_call([sys.executable, "generator.py", "libvirt", apis[0], "py"])
-    File "/nix/store/sp5x6s8n36gjlwck74xhj1i61p66vcpa-python3-3.10.9/lib/python3.10/subprocess.py", line 369, in check_call
-      raise CalledProcessError(retcode, cmd)
-  subprocess.CalledProcessError: Command '['/nix/store/sp5x6s8n36gjlwck74xhj1i61p66vcpa-python3-3.10.9/bin/python3.10', 'generator.py', 'libvirt', '/nix/store/4bn5xygrcqnnjcgw7x3bi2dfrzs3ic8c-libvirt-9.0.0/share/l>
-  error: subprocess-exited-with-error
-```
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@adisbladis @aminechikhaoui
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-bash: warning: setlocale: LC_ALL: cannot change locale (en_DK.UTF-8)
-/nix/store/qqa28hmysc23yy081d178jfd9a1yk8aw-bash-5.2-p15/bin/bash: warning: setlocale: LC_ALL: cannot change locale (en_DK.UTF-8)
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.8-zen1-1-zen, Arch Linux, noversion, rolling`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(n): `"nixpkgs, nixpkgs-21.11-21.11"`
- - nixpkgs: `/home/teo/.nix-defexpr/channels/nixpkgs`
-```
-I'm running on the latest nixpkgs-unstable, which is `23.05pre450316.79feedf3853`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/214280
+GitHub: https://github.com/NixOS/nixpkgs/pull/214281
+base-commit: c95374a8874b56bd87b0fa0d319563804bb269c8
