@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.20
-Date: Thu, 02 Feb 2023 10:04:37 +0000
-Message-ID: <208706.r1280717029@nixpkgs.nixlore.dev>
-In-Reply-To: <208706@nixpkgs.nixlore.dev>
-References: <208706@nixpkgs.nixlore.dev>
+Subject: Re: fishPlugins.grc error regarding cat
+Date: Thu, 02 Feb 2023 11:13:23 +0000
+Message-ID: <208597.c1413569712@nixpkgs.nixlore.dev>
+In-Reply-To: <208597@nixpkgs.nixlore.dev>
+References: <208597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208706#pullrequestreview-1280717029
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208597#issuecomment-1413569712
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Thank you!
