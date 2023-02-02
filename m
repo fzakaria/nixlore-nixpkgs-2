@@ -1,43 +1,77 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmic-qt-krita: drop
-Date: Thu, 02 Feb 2023 17:19:01 +0000
-Message-ID: <214218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmic-qt-krita: drop
+Date: Thu, 02 Feb 2023 17:19:02 +0000
+Message-ID: <214218.patch.059556ab3ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <214218@nixpkgs.nixlore.dev>
+References: <214218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214218/commits/059556ab3ea6fe5e23d1bb84d8bf7f6e54cd216a
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Doesn't actually build, was removed upstream.
-
-https://github.com/c-koi/gmic-qt/commit/65a0e9493dfc42aa6a8cf0571e224f34788e7f22
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214218
-base-commit: c30deffded85e3626345353dc8cc998fc3fdac47
+ pkgs/tools/graphics/gmic-qt/default.nix | 8 --------
+ pkgs/top-level/aliases.nix              | 2 +-
+ pkgs/top-level/all-packages.nix         | 6 ------
+ 3 files changed, 1 insertion(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+index 0e6d0b0adb4e..f67021f38488 100644
+--- a/pkgs/tools/graphics/gmic-qt/default.nix
++++ b/pkgs/tools/graphics/gmic-qt/default.nix
+@@ -14,7 +14,6 @@
+ , libtiff
+ , libpng
+ , curl
+-, krita ? null
+ , gimp ? null
+ , gmic
+ , cimg
+@@ -38,13 +37,6 @@ let
+       description = "GIMP plugin for the G'MIC image processing framework";
+     };
+ 
+-    krita = {
+-      extraDeps = [
+-        krita
+-      ];
+-      description = "Krita plugin for the G'MIC image processing framework";
+-    };
+-
+     standalone = {
+       description = "Versatile front-end to the image processing framework G'MIC";
+     };
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a8b064f07a30..8e828c88c012 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -528,7 +528,7 @@ mapAliases ({
+   glib_networking = throw "'glib_networking' has been renamed to/replaced by 'glib-networking'"; # Converted to throw 2022-02-22
+   glimpse = throw "glimpse was removed, as the project was discontinued. You can use gimp instead."; # Added 2022-07-11
+   gmailieer = lieer; # Added 2020-04-19
+-  gmic_krita_qt = gmic-qt-krita; # Added 2019-09-07
++  gmic-qt-krita = throw "gmic-qt-krita was removed as it's no longer supported upstream."; # Converted to throw 2023-02-02
+   gmvault = throw "gmvault has been removed because it is unmaintained, mostly broken, and insecure"; # Added 2021-03-08
+   gnash = throw "gnash has been removed; broken and abandoned upstream"; # added 2022-02-06
+   gnome-breeze = throw "gnome-breeze has been removed, use libsForQt5.breeze-gtk instead"; # Added 2022-04-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index efa2f0dfe55a..67db500b9612 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4794,12 +4794,6 @@ with pkgs;
+ 
+   gmic-qt = libsForQt5.callPackage ../tools/graphics/gmic-qt { };
+ 
+-  # NOTE: If overriding qt version, krita needs to use the same qt version as
+-  # well.
+-  gmic-qt-krita = gmic-qt.override {
+-    variant = "krita";
+-  };
+-
+   gpg-tui = callPackage ../tools/security/gpg-tui {
+     inherit (darwin.apple_sdk.frameworks) AppKit Foundation;
+     inherit (darwin) libobjc libresolv;
