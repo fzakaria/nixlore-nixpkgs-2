@@ -1,42 +1,102 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_modemmanager:_1.18.12_=E2=86=92_1.20.4?=
-Date: Thu, 02 Feb 2023 01:43:03 +0000
-Message-ID: <214086@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_libmbim:_1.26.4_=E2=86=92_1.28.2?=
+Date: Thu, 02 Feb 2023 01:43:04 +0000
+Message-ID: <214086.patch.a1e8dfcdf477@nixpkgs.nixlore.dev>
+In-Reply-To: <214086@nixpkgs.nixlore.dev>
+References: <214086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214086/commits/a1e8dfcdf477f3458902a03019b12033437ec7e3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+- Autotools no longer supported.
+- Tarballs no longer available.
 
-###### Things done
-
-- [x] pkg-config files look okay
-- [x] output diffs look okay
-- [x] news look okay
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://lists.freedesktop.org/archives/libmbim-devel/2022-October/001193.html
+https://lists.freedesktop.org/archives/libmbim-devel/2022-October/001195.html
+https://lists.freedesktop.org/archives/libmbim-devel/2022-October/001196.html
+https://lists.freedesktop.org/archives/libmbim-devel/2022-October/001197.html
+https://lists.freedesktop.org/archives/libmbim-devel/2022-November/001198.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214086
-base-commit: d80e8093d2a2c6bde8451fded32dec03e0936168
+ .../development/libraries/libmbim/default.nix | 33 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
+index eb32fca71641..f9f15b683946 100644
+--- a/pkgs/development/libraries/libmbim/default.nix
++++ b/pkgs/development/libraries/libmbim/default.nix
+@@ -1,46 +1,63 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitLab
++, meson
++, ninja
+ , pkg-config
+ , glib
+ , python3
++, help2man
+ , systemd
++, bash-completion
+ , withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
+ , gobject-introspection
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libmbim";
+-  version = "1.26.4";
++  version = "1.28.2";
+ 
+   outputs = [ "out" "dev" "man" ];
+ 
+-  src = fetchurl {
+-    url = "https://www.freedesktop.org/software/libmbim/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-9ojOxMRYahdXX14ydEjOYvIADvagfJ5FiYc9SmhWitk=";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "mobile-broadband";
++    repo = "libmbim";
++    rev = version;
++    hash = "sha256-EtjUaSNBT1e/eeTX4oHzQolGrisbsGKBK8Cfl3rRQTQ=";
+   };
+ 
+-  configureFlags = [
+-    "--with-udev-base-dir=${placeholder "out"}/lib/udev"
+-    (lib.enableFeature withIntrospection "introspection")
++  mesonFlags = [
++    "-Dudevdir=${placeholder "out"}/lib/udev"
++    (lib.mesonBool "introspection" withIntrospection)
+   ];
+ 
+   nativeBuildInputs = [
++    meson
++    ninja
+     pkg-config
+     python3
++    help2man
+     gobject-introspection
+   ];
+ 
+   buildInputs = [
+     glib
+     systemd
++    bash-completion
+   ];
+ 
+   doCheck = true;
+ 
++  postPatch = ''
++    patchShebangs \
++      build-aux/mbim-codegen/mbim-codegen
++  '';
++
+   meta = with lib; {
+     homepage = "https://www.freedesktop.org/wiki/Software/libmbim/";
+     description = "Library for talking to WWAN modems and devices which speak the Mobile Interface Broadband Model (MBIM) protocol";
++    maintainers = teams.freedesktop.members;
+     platforms = platforms.linux;
+     license = licenses.gpl2Plus;
+   };
