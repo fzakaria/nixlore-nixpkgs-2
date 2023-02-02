@@ -1,30 +1,31 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] morewaita-icon-theme: init at 42.3
-Date: Thu, 02 Feb 2023 09:50:44 +0000
-Message-ID: <214057.rc1094281911@nixpkgs.nixlore.dev>
-In-Reply-To: <214057@nixpkgs.nixlore.dev>
-References: <214057@nixpkgs.nixlore.dev>
+Subject: rime-cli
+Date: Thu, 02 Feb 2023 09:51:22 +0000
+Message-ID: <214147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214057#discussion_r1094281911
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214147
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/morewaita-icon-theme/default.nix b/pkgs/data/icons/morewaita-icon-theme/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    gtk3
-> +    xdg-utils
-> +  ];
-> +
-> +  installPhase = ''
-> +    install -d $out/share/icons/MoreWaita
-> +    rm -rf ./.git
+**Project description**
+A tool for rime IME to add vocabulary, which is a dependency of [coc-rime](https://github.com/tonyfettes/coc-rime).
 
-
-```suggestion
+Now
+```sh
+patchelf --set-interpreter "$(nix-build --no-out-link '<nixpkgs>' -A glibc)"/lib/ld-linux-*.so.* rime-cli
+patchelf --set-rpath "$(nix-build --no-out-link '<nixpkgs>' -A glibc)/lib:$(nix-build --no-out-link '<nixpkgs>' -A json_c)/lib:$(nix-build --no-out-link '<nixpkgs>' -A librime)/lib" rime-cli
 ```
-It is not necessary to do this，`.git` will not install to $out
+can make the program work.
+
+**Metadata**
+
+* homepage URL: <https://github.com/puddinging/rime-cli>
+* source URL: <https://github.com/puddinging/rime-cli>
+* license: apache
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214147
