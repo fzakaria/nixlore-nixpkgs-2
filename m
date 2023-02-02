@@ -1,13 +1,13 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddccontrol-db: 20220903 -> 20230124
-Date: Thu, 02 Feb 2023 00:50:57 +0000
-Message-ID: <213391.rc1093895025@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 00:51:52 +0000
+Message-ID: <213391.rc1093895549@nixpkgs.nixlore.dev>
 In-Reply-To: <213391.rc1093858126@nixpkgs.nixlore.dev>
 References: <213391@nixpkgs.nixlore.dev> <213391.rc1093858126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213391#discussion_r1093895025
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213391#discussion_r1093895549
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      ./autogen.sh
 >    '';
 
-It seems to work with and without it, seems the bug-fix for sed you mention is from 2017 - so I would go without it we will see on further updates if the file will get relevant?
+Fine.
