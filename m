@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: 7.2.2 -> 7.3.0
-Date: Thu, 02 Feb 2023 16:09:34 +0000
-Message-ID: <214025.c1413991639@nixpkgs.nixlore.dev>
-In-Reply-To: <214025@nixpkgs.nixlore.dev>
-References: <214025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.wrapQtAppsHook: fix interaction with strictDeps
+Date: Thu, 02 Feb 2023 16:37:47 +0000
+Message-ID: <213926.r1281433462@nixpkgs.nixlore.dev>
+In-Reply-To: <213926@nixpkgs.nixlore.dev>
+References: <213926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214025#issuecomment-1413991639
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213926#pullrequestreview-1281433462
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we should test this with nginx and to double check if we need to update the headers in the nixos module.
+Approved.
+
+Sounds good!
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
