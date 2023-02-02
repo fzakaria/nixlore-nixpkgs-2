@@ -1,25 +1,37 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stefanDeveloper" <stefanDeveloper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GNOME staging updates
-Date: Thu, 02 Feb 2023 10:48:39 +0000
-Message-ID: <214067.c1413538031@nixpkgs.nixlore.dev>
-In-Reply-To: <214067@nixpkgs.nixlore.dev>
-References: <214067@nixpkgs.nixlore.dev>
+Subject: wtfis
+Date: Thu, 02 Feb 2023 10:49:01 +0000
+Message-ID: <214159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214067#issuecomment-1413538031
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214159
+X-GitHub-Login: stefanDeveloper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build glib
-@ofborg build pkgsMusl.glib
-@ofborg build pkgsCross.aarch64-multiplatform.glib
+**Project description**
+
+As stated by the developer:
+
+
+> Passive hostname, domain and IP lookup tool for non-robots
+> 
+> wtfis is a commandline tool that gathers information about a domain, FQDN or IP address using various OSINT services. Unlike other tools of its kind, it's built specifically for human consumption, providing results that are pretty (YMMV) and easy to read and understand.
+> 
+> This tool assumes that you are using free tier / community level accounts, and so makes as few API calls as possible to minimize hitting quotas and rate limits.
+> 
+> The project name is a play on "whois".
+> 
+
+Adding this package would be awesome!
+
+**Metadata**
+
+* homepage URL: https://github.com/pirxthepilot/wtfis
+* source URL: https://github.com/pirxthepilot/wtfis
+* license: MIT
+* platforms: unix, linux, darwin
 
 ---
-
-gi-docgen: Shall we add a short comment to document the toml -> tomlib change for python >= 3.11? :thinking: Something like  
-
-```nix
-toml # remove once python311 is the default
-```
+GitHub: https://github.com/NixOS/nixpkgs/issues/214159
