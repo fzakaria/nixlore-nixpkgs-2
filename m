@@ -1,22 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad: fix lib3mf usage
-Date: Thu, 02 Feb 2023 23:45:06 +0000
-Message-ID: <214253.c1414518853@nixpkgs.nixlore.dev>
-In-Reply-To: <214253@nixpkgs.nixlore.dev>
-References: <214253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-zsh: 2023-01-26 -> 2023-02-02
+Date: Thu, 02 Feb 2023 23:46:29 +0000
+Message-ID: <214276.r1282075511@nixpkgs.nixlore.dev>
+In-Reply-To: <214276@nixpkgs.nixlore.dev>
+References: <214276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214253#issuecomment-1414518853
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214276#pullrequestreview-1282075511
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- openscad
-- snis
-
-(I'm not reviewing this PR, was just testing something with nixpkgs-review and resolved to leave the results)
+Reviewed-by: wegank <wegank@users.noreply.github.com>
