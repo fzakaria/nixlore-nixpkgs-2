@@ -1,27 +1,17 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Thu, 02 Feb 2023 09:21:03 +0000
-Message-ID: <206559.rc1094238635@nixpkgs.nixlore.dev>
-In-Reply-To: <206559.patch.f0db4f165e12@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev> <206559.patch.f0db4f165e12@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 09:23:36 +0000
+Message-ID: <206559.c1413403745@nixpkgs.nixlore.dev>
+In-Reply-To: <206559@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#discussion_r1094238635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1413403745
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/musescore.nix b/nixos/tests/musescore.nix
-> @@ -40,51 +39,79 @@ in
-> [...]
->      machine.send_key("ret")
->  
-> -    machine.screenshot("MuseScore2")
-> +    machine.screenshot("MuseScore4")
->  
->      # Wait until PDF is exported
-> -    machine.wait_for_file("/root/Documents/MuseScore3/Scores/Untitled.pdf")
-> +    # machine.wait_for_file("/root/Documents/MuseScore4/Scores/Untitled score.pdf")
+> However, I had to replace several waits for windows with sleeps, which is unfortunate. If anybody knows a better way to get this working, that’d be great!
 
-Why is this commented?
+That's surprising. Would `wait_for_text` work instead? In general, `sleep` is not great because it invites race conditions and depends on CI load.
