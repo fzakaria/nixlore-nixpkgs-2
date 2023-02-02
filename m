@@ -1,27 +1,19 @@
-From: "hervyqa" <hervyqa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: openrefine
-Date: Thu, 02 Feb 2023 00:48:43 +0000
-Message-ID: <214080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-about: 0.5.3 -> 0.5.4
+Date: Thu, 02 Feb 2023 00:51:05 +0000
+Message-ID: <214066.r1280106969@nixpkgs.nixlore.dev>
+In-Reply-To: <214066@nixpkgs.nixlore.dev>
+References: <214066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214080
-X-GitHub-Login: hervyqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214066#pullrequestreview-1280106969
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-[https://raw.githubusercontent.com/OpenRefine/OpenRefine/master/graphics/icon/open-refine-320px.png](https://openrefine.org)
+reviewed upstream changes.
 
-OpenRefine is a Java-based power tool that allows you to load data, understand it, clean it up, reconcile it, and augment it with data coming from the web. All from a web browser and the comfort and privacy of your own computer.
-
-**Metadata**
-
-* homepage URL: https://openrefine.org/
-* source URL: https://github.com/OpenRefine/OpenRefine/releases
-* license: BSD-3-Clause license
-* platforms: unix, linux, darwin,
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/214080
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
