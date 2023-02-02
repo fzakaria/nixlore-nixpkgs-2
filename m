@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dklementowski" <dklementowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-watch: fix darwin build
-Date: Thu, 02 Feb 2023 03:14:05 +0000
-Message-ID: <213072.merged.1675307645@nixpkgs.nixlore.dev>
-In-Reply-To: <213072@nixpkgs.nixlore.dev>
-References: <213072@nixpkgs.nixlore.dev>
+Subject: Re: Teams-for-linux segfault when trying to share screen on Wayland
+Date: Thu, 02 Feb 2023 03:38:07 +0000
+Message-ID: <213058.c1413107811@nixpkgs.nixlore.dev>
+In-Reply-To: <213058@nixpkgs.nixlore.dev>
+References: <213058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213072
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213058#issuecomment-1413107811
+X-GitHub-Login: dklementowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79b6e4c0940509adbb460d346552aba83c109103.
+> It looks like it couldn't find libpulse.so even though #205790 was merged. Are you sure you're using a version built after that PR was merged?
+
+I guess... I'm on nixpkgs-unstable and I update pretty frequently. I can check that if Ill find a moment.
+
+> Also I will be updating the package to 1.0.49 which may help as well, but it'll have to wait on #214062 because of fun Yarn stuff
+
+No rush for me as the Flatpak version does the thing. Maybe it'll be fixed with a new build
