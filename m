@@ -1,35 +1,19 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] knot-resolver: avoid a flaky test
-Date: Thu, 02 Feb 2023 12:05:23 +0000
-Message-ID: <214167.patch.50c0e3188c00@nixpkgs.nixlore.dev>
-In-Reply-To: <214167@nixpkgs.nixlore.dev>
-References: <214167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.8.20 -> 1.8.21
+Date: Thu, 02 Feb 2023 12:05:54 +0000
+Message-ID: <214157.r1280913636@nixpkgs.nixlore.dev>
+In-Reply-To: <214157@nixpkgs.nixlore.dev>
+References: <214157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214167/commits/50c0e3188c0082e4197d903dc2f8992f374f6f48
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214157#pullrequestreview-1280913636
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test is relatively sensitive on timing, so it can fail in case
-a builder is heavily loaded.  In practice we occasionally see that
-on *-darwin.  In distro such tests are more trouble than worth;
-and we keep running these upstream anyway.
----
- pkgs/servers/dns/knot-resolver/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index aee57689308f..ed64f6b791f4 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -90,7 +90,7 @@ unwrapped = stdenv.mkDerivation rec {
-   doInstallCheck = with stdenv; hostPlatform == buildPlatform;
-   nativeInstallCheckInputs = [ cmocka which cacert lua.cqueues lua.basexx lua.http ];
-   installCheckPhase = ''
--    meson test --print-errorlogs
-+    meson test --print-errorlogs --no-suite snowflake
-   '';
- 
-   meta = with lib; {
+reviewed upstream changes.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
