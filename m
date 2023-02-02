@@ -1,25 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rising: disable broken test on aarch64-linux
-Date: Thu, 02 Feb 2023 22:18:18 +0000
-Message-ID: <214032.c1414449567@nixpkgs.nixlore.dev>
-In-Reply-To: <214032@nixpkgs.nixlore.dev>
-References: <214032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bintools: Add response file support to `ld-wrapper`
+Date: Thu, 02 Feb 2023 22:33:44 +0000
+Message-ID: <213831.c1414464364@nixpkgs.nixlore.dev>
+In-Reply-To: <213831@nixpkgs.nixlore.dev>
+References: <213831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214032#issuecomment-1414449567
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213831#issuecomment-1414464364
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or we can just apply
-> 
-> ```nix
->   disabledTests = lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
->     "test_progressive_resize_integration"
->   ];
-> ```
-> 
-> The other 178 tests pass for me on my aarch64-linux machine.
-
-Sure, I've done that (indeed it seems to be a pytorch DataLoader issue rather than anything specific to the package/test).
+Yeah, I think that test is flaky and just happens to be downstream of this change.  It failed earlier on this PR, then passed, then failed again
