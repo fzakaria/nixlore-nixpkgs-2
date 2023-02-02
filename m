@@ -1,47 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.24.0 -> 0.25.0
-Date: Thu, 02 Feb 2023 05:40:30 +0000
-Message-ID: <214117.patch.606efffdee6f@nixpkgs.nixlore.dev>
-In-Reply-To: <214117@nixpkgs.nixlore.dev>
-References: <214117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beebeep: init at 5.8.4
+Date: Thu, 02 Feb 2023 06:12:15 +0000
+Message-ID: <214118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214117/commits/606efffdee6fe5d06774fecf22ab76750141e853
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214118
+X-GitHub-Login: MGlolenstine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index 559ab478d867..499a42429230 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    sha256 = "sha256-5ZezJT1oxns6ZURj41UWLpfGs5dMUi8Vdv7OtwgVTF4=";
-+    sha256 = "sha256-9duL16AuwG3lBMq1hUAXbNrvoBF6SASCiakmT42LQ/E=";
-   };
- 
-   nativeBuildInputs = [
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ curl Security ];
- 
--  cargoHash = "sha256-vuwpaFUzN66jNj4lrDv2idMAm24o5ftYG40N56xeoqk=";
-+  cargoHash = "sha256-MXnE3Fq/jzWHvmO2i8cWixRKRuwVbUU/OmBj1SUkEiY=";
-   #checkFlags = [ "--test-threads" "1" ];
-   doCheck = false;
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214118
+base-commit: cb80417aadc630a96d05c1ca159c87c4e00481ad
