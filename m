@@ -1,15 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $NIX_GHC_DOCDIR points to non-existent directory
-Date: Thu, 02 Feb 2023 16:50:46 +0000
-Message-ID: <214204.closed.1675356646@nixpkgs.nixlore.dev>
-In-Reply-To: <214204@nixpkgs.nixlore.dev>
-References: <214204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Thu, 02 Feb 2023 16:52:12 +0000
+Message-ID: <214193.rc1094804721@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.patch.63e3f8da0977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214204
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1094804721
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +}:
+> +let
+> +  cfg = config.virtualisation.multipass;
+> +in
+> +{
+> +  options = {
+> +    virtualisation.multipass = {
+> +      enable = mkOption {
+
+```suggestion
+      enable = lib.mkOption {
+```
