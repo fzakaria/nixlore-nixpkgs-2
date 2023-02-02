@@ -1,43 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "libassuan: Use automatically detected libgpg-error"
-Date: Thu, 02 Feb 2023 12:26:05 +0000
-Message-ID: <214170.patch.14d9512d60fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libassuan: explain why we set libgpg-error prefix
+Date: Thu, 02 Feb 2023 12:26:06 +0000
+Message-ID: <214170.patch.a26fc6a7299d@nixpkgs.nixlore.dev>
 In-Reply-To: <214170@nixpkgs.nixlore.dev>
 References: <214170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214170/commits/14d9512d60fc759fa9295cee33e03c03af85f1cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214170/commits/a26fc6a7299dd31aeac83edc950cdc7a2dca9b78
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2d44dc9643c28346ea5b22561869d04a62a80be0.
-
-Cross-compilation only works if we set --with-libgpg-error-prefix,
-which is why that flag was there in the first place[1].  Unfortunately
-this was not noted in the commit message that added it, which made it
-difficult to discover…
-
-[1]: https://github.com/NixOS/nixpkgs/pull/57815
 ---
- pkgs/development/libraries/libassuan/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libassuan/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/libassuan/default.nix b/pkgs/development/libraries/libassuan/default.nix
-index 97f4548cb38e..3a00ca498cbe 100644
+index 3a00ca498cbe..e2fbb3f9287c 100644
 --- a/pkgs/development/libraries/libassuan/default.nix
 +++ b/pkgs/development/libraries/libassuan/default.nix
-@@ -13,7 +13,11 @@ stdenv.mkDerivation rec {
-   outputBin = "dev"; # libassuan-config
+@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ npth gettext ];
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  buildInputs = [ npth gettext libgpg-error ];
-+  buildInputs = [ npth gettext ];
-+
-+  configureFlags = [
-+    "--with-libgpg-error-prefix=${libgpg-error.dev}"
-+  ];
- 
-   doCheck = true;
+   configureFlags = [
++    # Required for cross-compilation.
+     "--with-libgpg-error-prefix=${libgpg-error.dev}"
+   ];
  
