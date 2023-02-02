@@ -1,15 +1,17 @@
-From: "1553007" <1553007@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use hashedPassword with mkpasswd package
-Date: Thu, 02 Feb 2023 09:37:18 +0000
-Message-ID: <214101.c1413423040@nixpkgs.nixlore.dev>
-In-Reply-To: <214101@nixpkgs.nixlore.dev>
-References: <214101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Multiple ghc-9.4.x build fixes
+Date: Thu, 02 Feb 2023 09:38:55 +0000
+Message-ID: <214145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214101#issuecomment-1413423040
-X-GitHub-Login: 1553007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214145
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `builtins.readFile hashedPasswordFile;` line will pass a hashed password with a `\n` character at the end to `hashedPassword` variable. It can be the reason why I cannot access my server. Is there anyway for me to login with this wrong hashed password? I wonder is it safer if we validate the hashed password before append to `/etc/shadow` file.
+All changes tested and verified on `x86_64-linux`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214145
+base-commit: 83f8025e543f01616ffb49efb401c565e815b3bb
