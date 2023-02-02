@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.mobly: 1.12 -> 1.12.1
-Date: Thu, 02 Feb 2023 03:37:20 +0000
-Message-ID: <214095.closed.1675309040@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 03:37:22 +0000
+Message-ID: <214095.reopened.1675309042@nixpkgs.nixlore.dev>
 In-Reply-To: <214095@nixpkgs.nixlore.dev>
 References: <214095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
