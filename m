@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.2.1 -> 0.2.3
-Date: Thu, 02 Feb 2023 00:26:33 +0000
-Message-ID: <213167.merged.1675297593@nixpkgs.nixlore.dev>
-In-Reply-To: <213167@nixpkgs.nixlore.dev>
-References: <213167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsctools: 1.6.0 -> 1.6.2
+Date: Thu, 02 Feb 2023 00:30:06 +0000
+Message-ID: <213505.c1412961595@nixpkgs.nixlore.dev>
+In-Reply-To: <213505@nixpkgs.nixlore.dev>
+References: <213505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213167
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213505#issuecomment-1412961595
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d99fb7a3836c4571299be31fdab0ca811fa5b542.
+@ofborg build pcsc-tools
