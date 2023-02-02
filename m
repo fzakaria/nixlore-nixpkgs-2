@@ -1,122 +1,137 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_libqmi:_1.30.8_=E2=86=92_1.32.2?=
-Date: Thu, 02 Feb 2023 01:43:05 +0000
-Message-ID: <214086.patch.57af6a6e7d3a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_modemmanager:_1.18.12_=E2=86=92_1.20.4?=
+Date: Thu, 02 Feb 2023 01:43:06 +0000
+Message-ID: <214086.patch.233dac2934f6@nixpkgs.nixlore.dev>
 In-Reply-To: <214086@nixpkgs.nixlore.dev>
 References: <214086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214086/commits/57af6a6e7d3a1a229dfe2e5ee7e5e59547b8e345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214086/commits/233dac2934f685e87e3f9a6480c3b66027c069b2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Autotools no longer supported.
 - Tarballs no longer available.
+- Autotools no longer supported.
+- Formatting the expression.
+- Dropped default configure flags (`--with-polkit` implies `yes`, which gets interpreted as `strict` on Autotools, which is the default with Meson; `systemd_suspend_resume` and `systemd_journal` default to `true` with Meson)
+- Dropped flags for paths that can be obtained from pkg-config (does not work for udev).
 
-https://lists.freedesktop.org/archives/libqmi-devel/2022-October/003803.html
-https://lists.freedesktop.org/archives/libqmi-devel/2022-October/003808.html
-https://lists.freedesktop.org/archives/libqmi-devel/2022-October/003811.html
-https://lists.freedesktop.org/archives/libqmi-devel/2022-November/003812.html
+https://lists.freedesktop.org/archives/modemmanager-devel/2022-October/009455.html
+https://lists.freedesktop.org/archives/wayland-devel/2022-November/042515.html
+https://lists.freedesktop.org/archives/modemmanager-devel/2022-November/009525.html
+https://lists.freedesktop.org/archives/modemmanager-devel/2022-December/009563.html
 ---
- pkgs/development/libraries/libqmi/default.nix | 46 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 11 deletions(-)
+ .../tools/networking/modemmanager/default.nix | 77 ++++++++++++++-----
+ 1 file changed, 57 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index b261967f5cf2..05a44980f83c 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -1,40 +1,61 @@
- { lib
- , stdenv
--, fetchurl
+diff --git a/pkgs/tools/networking/modemmanager/default.nix b/pkgs/tools/networking/modemmanager/default.nix
+index 01c70f3bf3f5..326e71075215 100644
+--- a/pkgs/tools/networking/modemmanager/default.nix
++++ b/pkgs/tools/networking/modemmanager/default.nix
+@@ -1,38 +1,77 @@
+-{ lib, stdenv, fetchurl
+-, glib, udev, libgudev, polkit, ppp, gettext, pkg-config, python3
+-, libmbim, libqmi, systemd, vala, gobject-introspection, dbus
++{ lib
++, stdenv
 +, fetchFromGitLab
-+, fetchpatch2
++, glib
++, udev
++, libgudev
++, polkit
++, ppp
++, gettext
++, pkg-config
++, libxslt
++, python3
++, libmbim
++, libqmi
++, systemd
++, bash-completion
 +, meson
 +, ninja
- , pkg-config
- , gobject-introspection
- , gtk-doc
- , docbook-xsl-nons
- , docbook_xml_dtd_43
-+, help2man
- , glib
- , python3
- , libgudev
-+, bash-completion
- , libmbim
- , libqrtr-glib
++, vala
++, gobject-introspection
++, dbus
  }:
  
  stdenv.mkDerivation rec {
-   pname = "libqmi";
--  version = "1.30.8";
-+  version = "1.32.2";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "modemmanager";
+-  version = "1.18.12";
++  version = "1.20.4";
  
 -  src = fetchurl {
--    url = "https://www.freedesktop.org/software/libqmi/${pname}-${version}.tar.xz";
--    sha256 = "sha256-hiSCzp460L1l0mQzTuMRzblLnfKGO1txNjCbQbisGZA=";
+-    url = "https://www.freedesktop.org/software/ModemManager/ModemManager-${version}.tar.xz";
+-    sha256 = "sha256-tGTkkl2VWmyobdCGFudjsmrkbX/Tfb4oFnjjQGWx5DA=";
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    owner = "mobile-broadband";
-+    repo = "libqmi";
++    repo = "ModemManager";
 +    rev = version;
-+    hash = "sha256-XIbeWgkPiJL8hN8Rb6KFt5Q5sG3KsiEQr0EnhwmI6h8=";
++    hash = "sha256-OWP23EQ7a8rghhV7AC9yinCxRI0xwcntB5dl9XtgK6M=";
    };
  
-+  patches = [
-+    # Fix pkg-config file missing qrtr in Requires.
-+    # https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/issues/99
-+    (fetchpatch2 {
-+      url = "https://gitlab.freedesktop.org/mobile-broadband/libqmi/-/commit/7d08150910974c6bd2c29f887c2c6d4a3526e085.patch";
-+      hash = "sha256-LFrlm2ZqLqewLGO2FxL5kFYbZ7HaxdxvVHsFHYSgZ4Y=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
+-  nativeBuildInputs = [ vala gobject-introspection gettext pkg-config ];
++  nativeBuildInputs = [
 +    meson
 +    ninja
-     pkg-config
-     gobject-introspection
-     python3
-     gtk-doc
-     docbook-xsl-nons
-     docbook_xml_dtd_43
-+    help2man
-   ];
++    vala
++    gobject-introspection
++    gettext
++    pkg-config
++    libxslt
++  ];
  
-   buildInputs = [
-     libgudev
+-  buildInputs = [ glib udev libgudev polkit ppp libmbim libqmi systemd ];
++  buildInputs = [
++    glib
++    udev
++    libgudev
++    polkit
++    ppp
++    libmbim
++    libqmi
++    systemd
 +    bash-completion
-     libmbim
-   ];
++    dbus
++  ];
  
-@@ -43,16 +64,19 @@ stdenv.mkDerivation rec {
-     libqrtr-glib
+   nativeInstallCheckInputs = [
+-    python3 python3.pkgs.dbus-python python3.pkgs.pygobject3
++    python3
++    python3.pkgs.dbus-python
++    python3.pkgs.pygobject3
    ];
  
 -  configureFlags = [
+-    "--with-polkit"
 -    "--with-udev-base-dir=${placeholder "out"}/lib/udev"
--    "--enable-gtk-doc=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "yes" else "no"}"
--    "--enable-introspection=${if (stdenv.buildPlatform == stdenv.hostPlatform) then "yes" else "no"}"
+-    "--with-dbus-sys-dir=${placeholder "out"}/share/dbus-1/system.d"
+-    "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
 +  mesonFlags = [
 +    "-Dudevdir=${placeholder "out"}/lib/udev"
-+    (lib.mesonBool "gtk_doc" (stdenv.buildPlatform == stdenv.hostPlatform))
-+    (lib.mesonBool "introspection" (stdenv.buildPlatform == stdenv.hostPlatform))
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    "--with-systemd-suspend-resume"
+-    "--with-systemd-journal"
++    "-Dvapi=true"
    ];
+ 
+   postPatch = ''
+-    patchShebangs tools/test-modemmanager-service.py
++    patchShebangs \
++      tools/test-modemmanager-service.py
+   '';
+ 
+   # In Nixpkgs g-ir-scanner is patched to produce absolute paths, and
+@@ -47,8 +86,6 @@ stdenv.mkDerivation rec {
+   '';
+   installCheckTarget = "check";
  
 -  enableParallelBuilding = true;
 -
-   doCheck = true;
- 
-+  postPatch = ''
-+    patchShebangs \
-+      build-aux/qmi-codegen/qmi-codegen
-+  '';
-+
    meta = with lib; {
-     homepage = "https://www.freedesktop.org/wiki/Software/libqmi/";
-     description = "Modem protocol helper library";
+     description = "WWAN modem manager, part of NetworkManager";
+     homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
