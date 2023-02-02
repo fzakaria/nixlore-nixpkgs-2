@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antimicrox: 3.3.2 -> 3.3.3
-Date: Thu, 02 Feb 2023 03:02:26 +0000
-Message-ID: <214097.patch.442480c4f084@nixpkgs.nixlore.dev>
-In-Reply-To: <214097@nixpkgs.nixlore.dev>
-References: <214097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update 2023-02-02
+Date: Thu, 02 Feb 2023 03:09:56 +0000
+Message-ID: <214098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214097/commits/442480c4f0847d990583dbf518f6e1d5aa1968b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/antimicrox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/tools/misc/antimicrox/default.nix b/pkgs/tools/misc/antimicrox/default.nix
-index 5c7c488af852..d95efa0dbd08 100644
---- a/pkgs/tools/misc/antimicrox/default.nix
-+++ b/pkgs/tools/misc/antimicrox/default.nix
-@@ -12,13 +12,13 @@
- 
- mkDerivation rec {
-   pname = "antimicrox";
--  version = "3.3.2";
-+  version = "3.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "AntiMicroX";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qp9K0lF7joFhfepncUoHvekMS+fZcPaBrsWY2DKmIUs=";
-+    sha256 = "sha256-svEk+IFttkCXmoAOFH3k2rRC/OL9HXOLiuGrCh10YNc=";
-   };
- 
-   nativeBuildInputs = [ cmake extra-cmake-modules pkg-config itstool ];
+https://github.com/NixOS/nixpkgs/actions/runs/4070856634
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214098
+base-commit: 9df4f25825936cb9e31d350b0fc6002ac94d441c
