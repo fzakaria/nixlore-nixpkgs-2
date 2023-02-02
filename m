@@ -1,39 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Make gprbuild build on Darwin
-Date: Thu, 02 Feb 2023 18:19:50 +0000
-Message-ID: <211526.c1414172318@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 18:33:48 +0000
+Message-ID: <211526.r1281658366@nixpkgs.nixlore.dev>
 In-Reply-To: <211526@nixpkgs.nixlore.dev>
 References: <211526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211526#issuecomment-1414172318
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211526#pullrequestreview-1281658366
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Et7f3 Aha! So it is *that* problem (which doesn't occur on Linux). Can you try if the following patch fixes it?
-
-```diff
-diff --git a/pkgs/development/tools/build-managers/gprbuild/default.nix b/pkgs/development/tools/build-managers/gprbuild/default.nix
-index 3155151ae0f..0677dc8262c 100644
---- a/pkgs/development/tools/build-managers/gprbuild/default.nix
-+++ b/pkgs/development/tools/build-managers/gprbuild/default.nix
-@@ -6,6 +6,7 @@
- , which
- , gnat
- , xmlada
-+, fixDarwinDylibNames
- }:
- 
- stdenv.mkDerivation {
-@@ -25,7 +26,7 @@ stdenv.mkDerivation {
-     gnat
-     gprbuild-boot
-     which
--  ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
- 
-   propagatedBuildInputs = [
-     xmlada
-```
+I have tested the patch pkgs/development/tools/build-managers/gprbuild/darwin-dylib-install-name.patch and confirmed with `otool -lL` it does fix the running problem. I don't see where the second patch is needed.
