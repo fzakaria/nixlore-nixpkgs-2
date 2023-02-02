@@ -1,17 +1,25 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.8.x to 0.9.0
-Date: Thu, 02 Feb 2023 19:15:50 +0000
-Message-ID: <214231.c1414238347@nixpkgs.nixlore.dev>
-In-Reply-To: <214231@nixpkgs.nixlore.dev>
-References: <214231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Thu, 02 Feb 2023 19:18:05 +0000
+Message-ID: <214193.c1414241018@nixpkgs.nixlore.dev>
+In-Reply-To: <214193@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214231#issuecomment-1414238347
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#issuecomment-1414241018
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this a continuation of what #212235 was originally trying to do?
+> > I've added some simple tests here; I initially added a test that actually started a VM and tested it, but since Multipass fetches the VM images from the internet, the tests don't pass, so I've removed them for now.
+> 
+> Thank you a lot for this! Can you rebase your branch into three commits:
+> 
+> * maintainer introduction commit
+> * multipass: init at 1.11.0
+> * nixos/multipass: init
+> 
+> separating package and module if possible :). (you can keep tests in the module commit, if it's too annoying, make it two commits with `multipass: init at 1.11.0`
 
-Yes, in #212235 I previously assumed 0.8.3 would be released from master, I didn't notice those are released from the 0.8 branch. The change in this PR depends on the upstream inclusion of the patch which is on master but not on the 0.8 branch.
+Will address your feedback, then rebase. Thanks!
