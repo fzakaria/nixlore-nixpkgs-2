@@ -1,29 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: Pulse without pulseaudio
-Date: Mon, 30 Jan 2023 16:21:12 +0000
-Message-ID: <181350.rc1090851813@nixpkgs.nixlore.dev>
-In-Reply-To: <181350.rc1090837168@nixpkgs.nixlore.dev>
-References: <181350@nixpkgs.nixlore.dev> <181350.rc1090837168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: cabal2json
+Date: Thu, 02 Feb 2023 20:30:30 +0000
+Message-ID: <181242.c1414335548@nixpkgs.nixlore.dev>
+In-Reply-To: <181242@nixpkgs.nixlore.dev>
+References: <181242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181350#discussion_r1090851813
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181242#issuecomment-1414335548
+X-GitHub-Login: ParetoOptimalDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -53,8 +53,8 @@ in {
->        driSupport32Bit = true;
->      };
->  
-> -    # optionally enable 32bit pulseaudio support if pulseaudio is enabled
-> -    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
-> +    # optionally enable 32bit pulseaudio support if pulseaudio is available
-> +    hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.available;
+> I kind of wanna question why such a trivial utility needs to have such a non trivial dependency tree and can't be built with GHC 9.* despite being released like yesterday?
 
-Right, so this change is a no-op. I'll revert it.
+@sternenseemann I think it's tied to the Cabal library and therefore requires lots of updates each new release after reading [this](https://github.com/NorfairKing/cabal2json/issues/6#issuecomment-1352716593):
 
-> set `services.pipewire.alsa.support32Bit` instead.
+> cabal2json should be updated to support newer versions of the cabal lib.
 
-That will be up to the user. I don't think generalizing this would be particularly helpful, so I don't think this PR can help with that.
+However the suggestion below that comment seems like it could free that library of that constraint maybe?
+
+> Maybe you can just depend on Cabal-syntax in the future. This package was singled out from Cabal to give third-party tools a bit more lightweight dependency.
+
+I'm not really sure though.
