@@ -1,17 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: v2rayA should start after nftables
-Date: Thu, 02 Feb 2023 05:05:45 +0000
-Message-ID: <205784.r1280342644@nixpkgs.nixlore.dev>
-In-Reply-To: <205784@nixpkgs.nixlore.dev>
-References: <205784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: link binary on darwin
+Date: Thu, 02 Feb 2023 05:25:26 +0000
+Message-ID: <205673.merged.1675315526@nixpkgs.nixlore.dev>
+In-Reply-To: <205673@nixpkgs.nixlore.dev>
+References: <205673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205784#pullrequestreview-1280342644
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205673
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO, the module changes and package changes should be split into two different commit.
-
-And other diffs look good to me.
+Merged into master as 080f7ce6ee0ff89bf8bcf08cec2731ef423ea2e0.
