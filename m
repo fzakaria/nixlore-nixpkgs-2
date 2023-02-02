@@ -1,41 +1,1702 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Uri Baghin" <uri@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel_3: remove
-Date: Thu, 02 Feb 2023 02:04:39 +0000
-Message-ID: <214090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel_3: remove
+Date: Thu, 02 Feb 2023 02:04:40 +0000
+Message-ID: <214090.patch.81dc5ee42594@nixpkgs.nixlore.dev>
+In-Reply-To: <214090@nixpkgs.nixlore.dev>
+References: <214090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214090/commits/81dc5ee42594e5463e133fb1a856706eca07e577
 X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Remove `bazel_3` as it's not supported anymore, and point `bazel` to `bazel_6`, the current stable version.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214090
-base-commit: 364c53f69db96a006de5f60e3c47dd06647c3273
+ .../build-managers/bazel/bazel_3/default.nix  | 628 -------------
+ .../build-managers/bazel/bazel_3/gcc11.patch  |  24 -
+ .../build-managers/bazel/bazel_3/no-arc.patch |  34 -
+ .../bazel/bazel_3/src-deps.json               | 861 ------------------
+ .../build-managers/bazel/bazel_4/default.nix  |   4 +-
+ .../build-managers/bazel/bazel_5/default.nix  |   4 +-
+ .../build-managers/bazel/bazel_6/default.nix  |   4 +-
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |  12 +-
+ 9 files changed, 5 insertions(+), 1567 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_3/gcc11.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_3/no-arc.patch
+ delete mode 100644 pkgs/development/tools/build-managers/bazel/bazel_3/src-deps.json
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
+deleted file mode 100644
+index be12b1651883..000000000000
+--- a/pkgs/development/tools/build-managers/bazel/bazel_3/default.nix
++++ /dev/null
+@@ -1,628 +0,0 @@
+-{ stdenv, callPackage, lib, fetchurl, fetchFromGitHub, installShellFiles
+-, runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
+-# this package (through the fixpoint glass)
+-, bazel_self
+-, lr, xe, zip, unzip, bash, writeCBin, coreutils
+-, which, gawk, gnused, gnutar, gnugrep, gzip, findutils
+-# updater
+-, python3, writeScript
+-# Apple dependencies
+-, cctools, libcxx, CoreFoundation, CoreServices, Foundation
+-# Allow to independently override the jdks used to build and run respectively
+-, buildJdk, runJdk
+-, buildJdkName
+-, runtimeShell
+-# Downstream packages for tests
+-, bazel-watcher
+-# Always assume all markers valid (this is needed because we remove markers; they are non-deterministic).
+-# Also, don't clean up environment variables (so that NIX_ environment variables are passed to compilers).
+-, enableNixHacks ? false
+-, gcc-unwrapped
+-, autoPatchelfHook
+-, file
+-, substituteAll
+-, writeTextFile
+-}:
+-
+-let
+-  version = "3.7.2";
+-
+-  src = fetchurl {
+-    url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    sha256 = "1cfrbs23lg0jnl22ddylx3clcjw7bdpbix7r5lqibab346s5n9fy";
+-  };
+-
+-  # Update with `eval $(nix-build -A bazel.updater)`,
+-  # then add new dependencies from the dict in ./src-deps.json as required.
+-  srcDeps = lib.attrsets.attrValues srcDepsSet;
+-  srcDepsSet =
+-    let
+-      srcs = lib.importJSON ./src-deps.json;
+-      toFetchurl = d: lib.attrsets.nameValuePair d.name (fetchurl {
+-        urls = d.urls;
+-        sha256 = d.sha256;
+-        });
+-        in builtins.listToAttrs (map toFetchurl [
+-      srcs.desugar_jdk_libs
+-      srcs.io_bazel_skydoc
+-      srcs.bazel_skylib
+-      srcs.io_bazel_rules_sass
+-      srcs.platforms
+-      # `bazel query` wants all of these to be available regardless of platform.
+-      srcs."java_tools_javac11_darwin-v10.0.zip"
+-      srcs."java_tools_javac11_linux-v10.0.zip"
+-      srcs."java_tools_javac11_windows-v10.0.zip"
+-      srcs."coverage_output_generator-v2.5.zip"
+-      srcs.build_bazel_rules_nodejs
+-      srcs."android_tools_pkg-0.19.0rc3.tar.gz"
+-      srcs."bazel-toolchains-3.1.0.tar.gz"
+-      srcs."com_github_grpc_grpc"
+-      srcs.upb
+-      srcs.rules_pkg
+-      srcs.rules_cc
+-      srcs.rules_java
+-      srcs.rules_proto
+-      srcs.com_google_protobuf
+-      ]);
+-
+-  distDir = runCommand "bazel-deps" {} ''
+-    mkdir -p $out
+-    for i in ${builtins.toString srcDeps}; do cp $i $out/$(stripHash $i); done
+-  '';
+-
+-  defaultShellPath = lib.makeBinPath
+-    # Keep this list conservative. For more exotic tools, prefer to use
+-    # @rules_nixpkgs to pull in tools from the nix repository. Example:
+-    #
+-    # WORKSPACE:
+-    #
+-    #     nixpkgs_git_repository(
+-    #         name = "nixpkgs",
+-    #         revision = "def5124ec8367efdba95a99523dd06d918cb0ae8",
+-    #     )
+-    #
+-    #     # This defines an external Bazel workspace.
+-    #     nixpkgs_package(
+-    #         name = "bison",
+-    #         repositories = { "nixpkgs": "@nixpkgs//:default.nix" },
+-    #     )
+-    #
+-    # some/BUILD.bazel:
+-    #
+-    #     genrule(
+-    #        ...
+-    #        cmd = "$(location @bison//:bin/bison) -other -args",
+-    #        tools = [
+-    #            ...
+-    #            "@bison//:bin/bison",
+-    #        ],
+-    #     )
+-    #
+-    [ bash coreutils findutils gawk gnugrep gnutar gnused gzip which unzip file zip ];
+-
+-  # Java toolchain used for the build and tests
+-  javaToolchain = "@bazel_tools//tools/jdk:toolchain_${buildJdkName}";
+-
+-  platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-
+-  # This repository is fetched by bazel at runtime
+-  # however it contains prebuilt java binaries, with wrong interpreter
+-  # and libraries path.
+-  # We prefetch it, patch it, and override it in a global bazelrc.
+-  system = if stdenv.hostPlatform.isDarwin then "darwin" else "linux";
+-
+-  # on aarch64 Darwin, `uname -m` returns "arm64"
+-  arch = with stdenv.hostPlatform; if isDarwin && isAarch64 then "arm64" else parsed.cpu.name;
+-
+-  remote_java_tools = stdenv.mkDerivation {
+-    name = "remote_java_tools_${system}";
+-
+-    src = srcDepsSet."java_tools_javac11_${system}-v10.0.zip";
+-
+-    nativeBuildInputs = [ unzip ]
+-      ++ lib.optional stdenv.isLinux autoPatchelfHook;
+-    buildInputs = [ gcc-unwrapped ];
+-
+-    sourceRoot = ".";
+-
+-    buildPhase = ''
+-      mkdir $out;
+-    '';
+-
+-    installPhase = ''
+-      cp -Ra * $out/
+-      touch $out/WORKSPACE
+-    '';
+-  };
+-
+-  bazelRC = writeTextFile {
+-    name = "bazel-rc";
+-    text = ''
+-      startup --server_javabase=${runJdk}
+-
+-      # Can't use 'common'; https://github.com/bazelbuild/bazel/issues/3054
+-      # Most commands inherit from 'build' anyway.
+-      build --distdir=${distDir}
+-      fetch --distdir=${distDir}
+-      query --distdir=${distDir}
+-
+-      build --override_repository=${remote_java_tools.name}=${remote_java_tools}
+-      fetch --override_repository=${remote_java_tools.name}=${remote_java_tools}
+-      query --override_repository=${remote_java_tools.name}=${remote_java_tools}
+-
+-      # Provide a default java toolchain, this will be the same as ${runJdk}
+-      build --host_javabase='@local_jdk//:jdk'
+-
+-      # load default location for the system wide configuration
+-      try-import /etc/bazel.bazelrc
+-    '';
+-  };
+-
+-in
+-stdenv.mkDerivation rec {
+-  pname = "bazel";
+-  inherit version;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/bazelbuild/bazel/";
+-    description = "Build tool that builds code quickly and reliably";
+-    sourceProvenance = with sourceTypes; [
+-      fromSource
+-      binaryBytecode  # source bundles dependencies as jars
+-    ];
+-    license = licenses.asl20;
+-    maintainers = lib.teams.bazel.members;
+-    inherit platforms;
+-    # never built on aarch64-darwin since first introduction in nixpkgs
+-    broken = stdenv.isDarwin && stdenv.isAarch64;
+-  };
+-
+-  inherit src;
+-  sourceRoot = ".";
+-
+-  patches = [
+-    # On Darwin, the last argument to gcc is coming up as an empty string. i.e: ''
+-    # This is breaking the build of any C target. This patch removes the last
+-    # argument if it's found to be an empty string.
+-    ../trim-last-argument-to-gcc-if-empty.patch
+-
+-    # On Darwin, using clang 6 to build fails because of a linker error (see #105573),
+-    # but using clang 7 fails because libarclite_macosx.a cannot be found when linking
+-    # the xcode_locator tool.
+-    # This patch removes using the -fobjc-arc compiler option and makes the code
+-    # compile without automatic reference counting. Caveat: this leaks memory, but
+-    # we accept this fact because xcode_locator is only a short-lived process used during the build.
+-    ./no-arc.patch
+-
+-    ./gcc11.patch
+-
+-    # --experimental_strict_action_env (which may one day become the default
+-    # see bazelbuild/bazel#2574) hardcodes the default
+-    # action environment to a non hermetic value (e.g. "/usr/local/bin").
+-    # This is non hermetic on non-nixos systems. On NixOS, bazel cannot find the required binaries.
+-    # So we are replacing this bazel paths by defaultShellPath,
+-    # improving hermeticity and making it work in nixos.
+-    (substituteAll {
+-      src = ../strict_action_env.patch;
+-      strictActionEnvPatch = defaultShellPath;
+-    })
+-
+-    # bazel reads its system bazelrc in /etc
+-    # override this path to a builtin one
+-    (substituteAll {
+-      src = ../bazel_rc.patch;
+-      bazelSystemBazelRCPath = bazelRC;
+-    })
+-
+-    # disable suspend detection during a build inside Nix as this is
+-    # not available inside the darwin sandbox
+-    ../bazel_darwin_sandbox.patch
+-  ] ++ lib.optional enableNixHacks ../nix-hacks.patch;
+-
+-
+-  # Additional tests that check bazel’s functionality. Execute
+-  #
+-  #     nix-build . -A bazel.tests
+-  #
+-  # in the nixpkgs checkout root to exercise them locally.
+-  passthru.tests =
+-    let
+-      runLocal = name: attrs: script:
+-      let
+-        attrs' = removeAttrs attrs [ "buildInputs" ];
+-        buildInputs = [ python3 ] ++ (attrs.buildInputs or []);
+-      in
+-      runCommandCC name ({
+-        inherit buildInputs;
+-        preferLocalBuild = true;
+-        meta.platforms = platforms;
+-      } // attrs') script;
+-
+-      # bazel wants to extract itself into $install_dir/install every time it runs,
+-      # so let’s do that only once.
+-      extracted = bazelPkg:
+-        let install_dir =
+-          # `install_base` field printed by `bazel info`, minus the hash.
+-          # yes, this path is kinda magic. Sorry.
+-          "$HOME/.cache/bazel/_bazel_nixbld";
+-        in runLocal "bazel-extracted-homedir" { passthru.install_dir = install_dir; } ''
+-            export HOME=$(mktemp -d)
+-            touch WORKSPACE # yeah, everything sucks
+-            install_base="$(${bazelPkg}/bin/bazel info | grep install_base)"
+-            # assert it’s actually below install_dir
+-            [[ "$install_base" =~ ${install_dir} ]] \
+-              || (echo "oh no! $install_base but we are \
+-            trying to copy ${install_dir} to $out instead!"; exit 1)
+-            cp -R ${install_dir} $out
+-          '';
+-
+-      bazelTest = { name, bazelScript, workspaceDir, bazelPkg, buildInputs ? [] }:
+-        let
+-          be = extracted bazelPkg;
+-        in runLocal name { inherit buildInputs; } (
+-          # skip extraction caching on Darwin, because nobody knows how Darwin works
+-          (lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-            # set up home with pre-unpacked bazel
+-            export HOME=$(mktemp -d)
+-            mkdir -p ${be.install_dir}
+-            cp -R ${be}/install ${be.install_dir}
+-
+-            # https://stackoverflow.com/questions/47775668/bazel-how-to-skip-corrupt-installation-on-centos6
+-            # Bazel checks whether the mtime of the install dir files
+-            # is >9 years in the future, otherwise it extracts itself again.
+-            # see PosixFileMTime::IsUntampered in src/main/cpp/util
+-            # What the hell bazel.
+-            ${lr}/bin/lr -0 -U ${be.install_dir} | ${xe}/bin/xe -N0 -0 touch --date="9 years 6 months" {}
+-          '')
+-          +
+-          ''
+-            # Note https://github.com/bazelbuild/bazel/issues/5763#issuecomment-456374609
+-            # about why to create a subdir for the workspace.
+-            cp -r ${workspaceDir} wd && chmod u+w wd && cd wd
+-
+-            ${bazelScript}
+-
+-            touch $out
+-          '');
+-
+-      bazelWithNixHacks = bazel_self.override { enableNixHacks = true; };
+-
+-      bazel-examples = fetchFromGitHub {
+-        owner = "bazelbuild";
+-        repo = "examples";
+-        rev = "5d8c8961a2516ebf875787df35e98cadd08d43dc";
+-        sha256 = "03c1bwlq5bs3hg96v4g4pg2vqwhqq6w538h66rcpw02f83yy7fs8";
+-      };
+-
+-    in (if !stdenv.hostPlatform.isDarwin then {
+-      # `extracted` doesn’t work on darwin
+-      shebang = callPackage ../shebang-test.nix { inherit runLocal extracted bazelTest distDir; };
+-    } else {}) // {
+-      bashTools = callPackage ../bash-tools-test.nix { inherit runLocal bazelTest distDir; };
+-      cpp = callPackage ../cpp-test.nix { inherit runLocal bazelTest bazel-examples distDir; };
+-      java = callPackage ../java-test.nix { inherit runLocal bazelTest bazel-examples distDir; };
+-      protobuf = callPackage ../protobuf-test.nix { inherit runLocal bazelTest distDir; };
+-      pythonBinPath = callPackage ../python-bin-path-test.nix { inherit runLocal bazelTest distDir; };
+-
+-      bashToolsWithNixHacks = callPackage ../bash-tools-test.nix { inherit runLocal bazelTest distDir; bazel = bazelWithNixHacks; };
+-
+-      cppWithNixHacks = callPackage ../cpp-test.nix { inherit runLocal bazelTest bazel-examples distDir; bazel = bazelWithNixHacks; };
+-      javaWithNixHacks = callPackage ../java-test.nix { inherit runLocal bazelTest bazel-examples distDir; bazel = bazelWithNixHacks; };
+-      protobufWithNixHacks = callPackage ../protobuf-test.nix { inherit runLocal bazelTest distDir; bazel = bazelWithNixHacks; };
+-      pythonBinPathWithNixHacks = callPackage ../python-bin-path-test.nix { inherit runLocal bazelTest distDir; bazel = bazelWithNixHacks; };
+-
+-      # downstream packages using buildBazelPackage
+-      # fixed-output hashes of the fetch phase need to be spot-checked manually
+-      downstream = recurseIntoAttrs ({
+-        inherit bazel-watcher;
+-      });
+-    };
+-
+-  # update the list of workspace dependencies
+-  passthru.updater = writeScript "update-bazel-deps.sh" ''
+-    #!${runtimeShell}
+-    cat ${runCommand "bazel-deps.json" {} ''
+-        ${unzip}/bin/unzip ${src} WORKSPACE
+-        ${python3}/bin/python3 ${../update-srcDeps.py} ./WORKSPACE > $out
+-    ''} > ${builtins.toString ./src-deps.json}
+-  '';
+-
+-  # Necessary for the tests to pass on Darwin with sandbox enabled.
+-  # Bazel starts a local server and needs to bind a local address.
+-  __darwinAllowLocalNetworking = true;
+-
+-  # Bazel expects several utils to be available in Bash even without PATH. Hence this hack.
+-  customBash = writeCBin "bash" ''
+-    #include <stdio.h>
+-    #include <stdlib.h>
+-    #include <string.h>
+-    #include <unistd.h>
+-
+-    extern char **environ;
+-
+-    int main(int argc, char *argv[]) {
+-      char *path = getenv("PATH");
+-      char *pathToAppend = "${defaultShellPath}";
+-      char *newPath;
+-      if (path != NULL) {
+-        int length = strlen(path) + 1 + strlen(pathToAppend) + 1;
+-        newPath = malloc(length * sizeof(char));
+-        snprintf(newPath, length, "%s:%s", path, pathToAppend);
+-      } else {
+-        newPath = pathToAppend;
+-      }
+-      setenv("PATH", newPath, 1);
+-      execve("${bash}/bin/bash", argv, environ);
+-      return 0;
+-    }
+-  '';
+-
+-  postPatch = let
+-
+-    darwinPatches = ''
+-      bazelLinkFlags () {
+-        eval set -- "$NIX_LDFLAGS"
+-        local flag
+-        for flag in "$@"; do
+-          printf ' -Wl,%s' "$flag"
+-        done
+-      }
+-
+-      # Disable Bazel's Xcode toolchain detection which would configure compilers
+-      # and linkers from Xcode instead of from PATH
+-      export BAZEL_USE_CPP_ONLY_TOOLCHAIN=1
+-
+-      # Explicitly configure gcov since we don't have it on Darwin, so autodetection fails
+-      export GCOV=${coreutils}/bin/false
+-
+-      # Framework search paths aren't added by bintools hook
+-      # https://github.com/NixOS/nixpkgs/pull/41914
+-      export NIX_LDFLAGS+=" -F${CoreFoundation}/Library/Frameworks -F${CoreServices}/Library/Frameworks -F${Foundation}/Library/Frameworks"
+-
+-      # libcxx includes aren't added by libcxx hook
+-      # https://github.com/NixOS/nixpkgs/pull/41589
+-      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
+-
+-      # don't use system installed Xcode to run clang, use Nix clang instead
+-      sed -i -E "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \
+-        scripts/bootstrap/compile.sh \
+-        src/tools/xcode/realpath/BUILD \
+-        src/tools/xcode/stdredirect/BUILD \
+-        tools/osx/BUILD
+-
+-      substituteInPlace scripts/bootstrap/compile.sh --replace ' -mmacosx-version-min=10.9' ""
+-
+-      # nixpkgs's libSystem cannot use pthread headers directly, must import GCD headers instead
+-      sed -i -e "/#include <pthread\/spawn.h>/i #include <dispatch/dispatch.h>" src/main/cpp/blaze_util_darwin.cc
+-
+-      # clang installed from Xcode has a compatibility wrapper that forwards
+-      # invocations of gcc to clang, but vanilla clang doesn't
+-      sed -i -e 's;_find_generic(repository_ctx, "gcc", "CC", overriden_tools);_find_generic(repository_ctx, "clang", "CC", overriden_tools);g' tools/cpp/unix_cc_configure.bzl
+-
+-      sed -i -e 's;/usr/bin/libtool;${cctools}/bin/libtool;g' tools/cpp/unix_cc_configure.bzl
+-      wrappers=( tools/cpp/osx_cc_wrapper.sh tools/cpp/osx_cc_wrapper.sh.tpl )
+-      for wrapper in "''${wrappers[@]}"; do
+-        sed -i -e "s,/usr/bin/install_name_tool,${cctools}/bin/install_name_tool,g" $wrapper
+-      done
+-    '';
+-
+-    genericPatches = ''
+-      # Substitute j2objc and objc wrapper's python shebang to plain python path.
+-      substituteInPlace tools/j2objc/j2objc_header_map.py --replace "$!/usr/bin/python2.7" "#!${python3.interpreter}"
+-      substituteInPlace tools/j2objc/j2objc_wrapper.py --replace "$!/usr/bin/python2.7" "#!${python3.interpreter}"
+-      substituteInPlace tools/objc/j2objc_dead_code_pruner.py --replace "$!/usr/bin/python2.7" "#!${python3.interpreter}"
+-
+-      # md5sum is part of coreutils
+-      sed -i 's|/sbin/md5|md5sum|g' \
+-        src/BUILD third_party/ijar/test/testenv.sh tools/objc/libtool.sh
+-
+-      # replace initial value of pythonShebang variable in BazelPythonSemantics.java
+-      substituteInPlace src/main/java/com/google/devtools/build/lib/bazel/rules/python/BazelPythonSemantics.java \
+-        --replace '"#!/usr/bin/env " + pythonExecutableName' "\"#!${python3}/bin/python\""
+-
+-      # substituteInPlace is rather slow, so prefilter the files with grep
+-      grep -rlZ /bin src/main/java/com/google/devtools | while IFS="" read -r -d "" path; do
+-        # If you add more replacements here, you must change the grep above!
+-        # Only files containing /bin are taken into account.
+-        substituteInPlace "$path" \
+-          --replace /bin/bash ${customBash}/bin/bash \
+-          --replace "/usr/bin/env bash" ${customBash}/bin/bash \
+-          --replace "/usr/bin/env python" ${python3}/bin/python \
+-          --replace /usr/bin/env ${coreutils}/bin/env \
+-          --replace /bin/true ${coreutils}/bin/true
+-      done
+-
+-      # bazel test runner include references to /bin/bash
+-      substituteInPlace tools/build_rules/test_rules.bzl \
+-        --replace /bin/bash ${customBash}/bin/bash
+-
+-      for i in $(find tools/cpp/ -type f)
+-      do
+-        substituteInPlace $i \
+-          --replace /bin/bash ${customBash}/bin/bash
+-      done
+-
+-      # Fixup scripts that generate scripts. Not fixed up by patchShebangs below.
+-      substituteInPlace scripts/bootstrap/compile.sh \
+-          --replace /bin/bash ${customBash}/bin/bash
+-
+-      # add nix environment vars to .bazelrc
+-      cat >> .bazelrc <<EOF
+-      # Limit the resources Bazel is allowed to use during the build to 1/2 the
+-      # available RAM and 3/4 the available CPU cores. This should help avoid
+-      # overwhelming the build machine.
+-      build --local_ram_resources=HOST_RAM*.5
+-      build --local_cpu_resources=HOST_CPUS*.75
+-
+-      build --distdir=${distDir}
+-      fetch --distdir=${distDir}
+-      build --copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt="/g')"
+-      build --host_copt="$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt="/g')"
+-      build --linkopt="$(echo $(< ${stdenv.cc}/nix-support/libcxx-ldflags) | sed -e 's/ /" --linkopt="/g')"
+-      build --host_linkopt="$(echo $(< ${stdenv.cc}/nix-support/libcxx-ldflags) | sed -e 's/ /" --host_linkopt="/g')"
+-      build --linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt="-Wl,/g')"
+-      build --host_linkopt="-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt="-Wl,/g')"
+-      build --host_javabase='@local_jdk//:jdk'
+-      build --host_java_toolchain='${javaToolchain}'
+-      EOF
+-
+-      # add the same environment vars to compile.sh
+-      sed -e "/\$command \\\\$/a --copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --copt=\"/g')\" \\\\" \
+-          -e "/\$command \\\\$/a --host_copt=\"$(echo $NIX_CFLAGS_COMPILE | sed -e 's/ /" --host_copt=\"/g')\" \\\\" \
+-          -e "/\$command \\\\$/a --linkopt=\"$(echo $(< ${stdenv.cc}/nix-support/libcxx-ldflags) | sed -e 's/ /" --linkopt=\"/g')\" \\\\" \
+-          -e "/\$command \\\\$/a --host_linkopt=\"$(echo $(< ${stdenv.cc}/nix-support/libcxx-ldflags) | sed -e 's/ /" --host_linkopt=\"/g')\" \\\\" \
+-          -e "/\$command \\\\$/a --linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --linkopt=\"-Wl,/g')\" \\\\" \
+-          -e "/\$command \\\\$/a --host_linkopt=\"-Wl,$(echo $NIX_LDFLAGS | sed -e 's/ /" --host_linkopt=\"-Wl,/g')\" \\\\" \
+-          -e "/\$command \\\\$/a --host_javabase='@local_jdk//:jdk' \\\\" \
+-          -e "/\$command \\\\$/a --host_java_toolchain='${javaToolchain}' \\\\" \
+-          -i scripts/bootstrap/compile.sh
+-
+-      # This is necessary to avoid:
+-      # "error: no visible @interface for 'NSDictionary' declares the selector
+-      # 'initWithContentsOfURL:error:'"
+-      # This can be removed when the apple_sdk is upgraded beyond 10.13+
+-      sed -i '/initWithContentsOfURL:versionPlistUrl/ {
+-        N
+-        s/error:nil\];/\];/
+-      }' tools/osx/xcode_locator.m
+-
+-      # append the PATH with defaultShellPath in tools/bash/runfiles/runfiles.bash
+-      echo "PATH=\$PATH:${defaultShellPath}" >> runfiles.bash.tmp
+-      cat tools/bash/runfiles/runfiles.bash >> runfiles.bash.tmp
+-      mv runfiles.bash.tmp tools/bash/runfiles/runfiles.bash
+-
+-      patchShebangs .
+-    '';
+-    in lib.optionalString stdenv.hostPlatform.isDarwin darwinPatches
+-     + genericPatches;
+-
+-  buildInputs = [
+-    buildJdk
+-    python3
+-  ];
+-
+-  # when a command can’t be found in a bazel build, you might also
+-  # need to add it to `defaultShellPath`.
+-  nativeBuildInputs = [
+-    installShellFiles
+-    zip
+-    python3
+-    unzip
+-    makeWrapper
+-    which
+-    customBash
+-  ] ++ lib.optionals (stdenv.isDarwin) [ cctools libcxx CoreFoundation CoreServices Foundation ];
+-
+-  # Bazel makes extensive use of symlinks in the WORKSPACE.
+-  # This causes problems with infinite symlinks if the build output is in the same location as the
+-  # Bazel WORKSPACE. This is why before executing the build, the source code is moved into a
+-  # subdirectory.
+-  # Failing to do this causes "infinite symlink expansion detected"
+-  preBuildPhases = ["preBuildPhase"];
+-  preBuildPhase = ''
+-    mkdir bazel_src
+-    shopt -s dotglob extglob
+-    mv !(bazel_src) bazel_src
+-  '';
+-
+-  buildPhase = ''
+-    # Increasing memory during compilation might be necessary.
+-    # export BAZEL_JAVAC_OPTS="-J-Xmx2g -J-Xms200m"
+-    ./bazel_src/compile.sh
+-    ./bazel_src/scripts/generate_bash_completion.sh \
+-        --bazel=./bazel_src/output/bazel \
+-        --output=./bazel_src/output/bazel-complete.bash \
+-        --prepend=./bazel_src/scripts/bazel-complete-header.bash \
+-        --prepend=./bazel_src/scripts/bazel-complete-template.bash
+-
+-    # need to change directory for bazel to find the workspace
+-    cd ./bazel_src
+-    # build execlog tooling
+-    export HOME=$(mktemp -d)
+-    ./output/bazel build  src/tools/execlog:parser_deploy.jar
+-    cd -
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-
+-    # official wrapper scripts that searches for $WORKSPACE_ROOT/tools/bazel
+-    # if it can’t find something in tools, it calls $out/bin/bazel-{version}-{os_arch}
+-    # The binary _must_ exist with this naming if your project contains a .bazelversion
+-    # file.
+-    cp ./bazel_src/scripts/packages/bazel.sh $out/bin/bazel
+-
+-    mkdir $out/share
+-    cp ./bazel_src/bazel-bin/src/tools/execlog/parser_deploy.jar $out/share/parser_deploy.jar
+-    mv ./bazel_src/output/bazel $out/bin/bazel-${version}-${system}-${arch}
+-    cat <<EOF > $out/bin/bazel-execlog
+-    #!${runtimeShell} -e
+-    ${runJdk}/bin/java -jar $out/share/parser_deploy.jar \$@
+-    EOF
+-    chmod +x $out/bin/bazel-execlog
+-
+-    # shell completion files
+-    installShellCompletion --bash \
+-      --name bazel.bash \
+-      ./bazel_src/output/bazel-complete.bash
+-    installShellCompletion --zsh \
+-      --name _bazel \
+-      ./bazel_src/scripts/zsh_completion/_bazel
+-    installShellCompletion --fish \
+-      --name bazel.fish \
+-      ./bazel_src/scripts/fish/completions/bazel.fish
+-  '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    export TEST_TMPDIR=$(pwd)
+-
+-    hello_test () {
+-      $out/bin/bazel test \
+-        --test_output=errors \
+-        --java_toolchain='${javaToolchain}' \
+-        examples/cpp:hello-success_test \
+-        examples/java-native/src/test/java/com/example/myproject:hello
+-    }
+-
+-    cd ./bazel_src
+-
+-    # test whether $WORKSPACE_ROOT/tools/bazel works
+-
+-    mkdir -p tools
+-    cat > tools/bazel <<"EOF"
+-    #!${runtimeShell} -e
+-    exit 1
+-    EOF
+-    chmod +x tools/bazel
+-
+-    # first call should fail if tools/bazel is used
+-    ! hello_test
+-
+-    cat > tools/bazel <<"EOF"
+-    #!${runtimeShell} -e
+-    exec "$BAZEL_REAL" "$@"
+-    EOF
+-
+-    # second call succeeds because it defers to $out/bin/bazel-{version}-{os_arch}
+-    hello_test
+-  '';
+-
+-  # Save paths to hardcoded dependencies so Nix can detect them.
+-  postFixup = ''
+-    mkdir -p $out/nix-support
+-    echo "${customBash} ${defaultShellPath}" >> $out/nix-support/depends
+-    # The templates get tar’d up into a .jar,
+-    # so nix can’t detect python is needed in the runtime closure
+-    echo "${python3}" >> $out/nix-support/depends
+-    # The string literal specifying the path to the bazel-rc file is sometimes
+-    # stored non-contiguously in the binary due to gcc optimisations, which leads
+-    # Nix to miss the hash when scanning for dependencies
+-    echo "${bazelRC}" >> $out/nix-support/depends
+-  '' + lib.optionalString stdenv.isDarwin ''
+-    echo "${cctools}" >> $out/nix-support/depends
+-  '';
+-
+-  dontStrip = true;
+-  dontPatchELF = true;
+-}
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/gcc11.patch b/pkgs/development/tools/build-managers/bazel/bazel_3/gcc11.patch
+deleted file mode 100644
+index 450bcd114776..000000000000
+--- a/pkgs/development/tools/build-managers/bazel/bazel_3/gcc11.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff --git a/third_party/ijar/mapped_file_unix.cc b/third_party/ijar/mapped_file_unix.cc
+-index 6e3a908..030e9ca 100644
+---- a/third_party/ijar/mapped_file_unix.cc
+-+++ b/third_party/ijar/mapped_file_unix.cc
+-@@ -19,6 +19,7 @@
+- #include <sys/mman.h>
+- 
+- #include <algorithm>
+-+#include <limits>
+- 
+- #include "third_party/ijar/mapped_file.h"
+- 
+-diff --git a/third_party/ijar/zlib_client.h b/third_party/ijar/zlib_client.h
+-index ed66163..c4b051e 100644
+---- a/third_party/ijar/zlib_client.h
+-+++ b/third_party/ijar/zlib_client.h
+-@@ -16,6 +16,7 @@
+- #define THIRD_PARTY_IJAR_ZLIB_CLIENT_H_
+- 
+- #include <limits.h>
+-+#include <limits>
+- 
+- #include "third_party/ijar/common.h"
+- 
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/no-arc.patch b/pkgs/development/tools/build-managers/bazel/bazel_3/no-arc.patch
+deleted file mode 100644
+index 012e613c2f19..000000000000
+--- a/pkgs/development/tools/build-managers/bazel/bazel_3/no-arc.patch
++++ /dev/null
+@@ -1,34 +0,0 @@
+---- a/tools/osx/xcode_locator.m	2020-12-10 13:27:29.000000000 +0100
+-+++ b/tools/osx/xcode_locator.m	2021-02-01 09:09:32.159557051 +0100
+-@@ -21,10 +21,6 @@
+- // 6,6.4,6.4.1 = 6.4.1
+- // 6.3,6.3.0 = 6.3
+- 
+--#if !defined(__has_feature) || !__has_feature(objc_arc)
+--#error "This file requires ARC support."
+--#endif
+--
+- #import <CoreServices/CoreServices.h>
+- #import <Foundation/Foundation.h>
+- 
+---- a/tools/osx/xcode_configure.bzl	1980-01-01 01:00:00.000000000 +0100
+-+++ b/tools/osx/xcode_configure.bzl	2021-02-01 09:36:57.773418444 +0100
+-@@ -123,7 +123,6 @@
+-         "macosx",
+-         "clang",
+-         "-mmacosx-version-min=10.9",
+--        "-fobjc-arc",
+-         "-framework",
+-         "CoreServices",
+-         "-framework",
+---- a/tools/osx/BUILD	2021-02-01 11:01:02.191659553 +0100
+-+++ b/tools/osx/BUILD	2021-02-01 11:04:29.735071019 +0100
+-@@ -27,7 +27,7 @@
+- ])
+- 
+- DARWIN_XCODE_LOCATOR_COMPILE_COMMAND = """
+--  /usr/bin/xcrun --sdk macosx clang -mmacosx-version-min=10.9 -fobjc-arc -framework CoreServices \
+-+  /usr/bin/xcrun --sdk macosx clang -mmacosx-version-min=10.9 -framework CoreServices \
+-       -framework Foundation -o $@ $<
+- """
+- 
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_3/src-deps.json b/pkgs/development/tools/build-managers/bazel/bazel_3/src-deps.json
+deleted file mode 100644
+index 96553d9d8859..000000000000
+--- a/pkgs/development/tools/build-managers/bazel/bazel_3/src-deps.json
++++ /dev/null
+@@ -1,861 +0,0 @@
+-{
+-    "1.25.0.zip": {
+-        "name": "1.25.0.zip",
+-        "sha256": "c78be58f5e0a29a04686b628cf54faaee0094322ae0ac99da5a8a8afca59a647",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_sass/archive/1.25.0.zip",
+-            "https://github.com/bazelbuild/rules_sass/archive/1.25.0.zip"
+-        ]
+-    },
+-    "1ef781ced3b1443dca3ed05dec1989eca1a4e1cd.tar.gz": {
+-        "name": "1ef781ced3b1443dca3ed05dec1989eca1a4e1cd.tar.gz",
+-        "sha256": "5a725b777976b77aa122b707d1b6f0f39b6020f66cd427bb111a585599c857b1",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/stardoc/archive/1ef781ced3b1443dca3ed05dec1989eca1a4e1cd.tar.gz",
+-            "https://github.com/bazelbuild/stardoc/archive/1ef781ced3b1443dca3ed05dec1989eca1a4e1cd.tar.gz"
+-        ]
+-    },
+-    "2d4c9528e0f453b5950eeaeac11d8d09f5a504d4.tar.gz": {
+-        "name": "2d4c9528e0f453b5950eeaeac11d8d09f5a504d4.tar.gz",
+-        "sha256": "c00ceec469dbcf7929972e3c79f20c14033824538038a554952f5c31d8832f96",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/archive/2d4c9528e0f453b5950eeaeac11d8d09f5a504d4.tar.gz",
+-            "https://github.com/bazelbuild/bazel-skylib/archive/2d4c9528e0f453b5950eeaeac11d8d09f5a504d4.tar.gz"
+-        ]
+-    },
+-    "46993efdd33b73649796c5fc5c9efb193ae19d51.zip": {
+-        "name": "46993efdd33b73649796c5fc5c9efb193ae19d51.zip",
+-        "sha256": "66184688debeeefcc2a16a2f80b03f514deac8346fe888fb7e691a52c023dd88",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/platforms/archive/46993efdd33b73649796c5fc5c9efb193ae19d51.zip",
+-            "https://github.com/bazelbuild/platforms/archive/46993efdd33b73649796c5fc5c9efb193ae19d51.zip"
+-        ]
+-    },
+-    "7cf3cefd652008d0a64a419c34c13bdca6c8f178.zip": {
+-        "name": "7cf3cefd652008d0a64a419c34c13bdca6c8f178.zip",
+-        "sha256": "bc81f1ba47ef5cc68ad32225c3d0e70b8c6f6077663835438da8d5733f917598",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_java/archive/7cf3cefd652008d0a64a419c34c13bdca6c8f178.zip",
+-            "https://github.com/bazelbuild/rules_java/archive/7cf3cefd652008d0a64a419c34c13bdca6c8f178.zip"
+-        ]
+-    },
+-    "97d8af4dc474595af3900dd85cb3a29ad28cc313.tar.gz": {
+-        "name": "97d8af4dc474595af3900dd85cb3a29ad28cc313.tar.gz",
+-        "sha256": "602e7161d9195e50246177e7c55b2f39950a9cf7366f74ed5f22fd45750cd208",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_proto/archive/97d8af4dc474595af3900dd85cb3a29ad28cc313.tar.gz",
+-            "https://github.com/bazelbuild/rules_proto/archive/97d8af4dc474595af3900dd85cb3a29ad28cc313.tar.gz"
+-        ]
+-    },
+-    "9effcbcb27f0a665f9f345030188c0b291e32482.tar.gz": {
+-        "name": "9effcbcb27f0a665f9f345030188c0b291e32482.tar.gz",
+-        "sha256": "61d0417abd60e65ed589c9deee7c124fe76a4106831f6ad39464e1525cef1454",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/protocolbuffers/upb/archive/9effcbcb27f0a665f9f345030188c0b291e32482.tar.gz",
+-            "https://github.com/protocolbuffers/upb/archive/9effcbcb27f0a665f9f345030188c0b291e32482.tar.gz"
+-        ]
+-    },
+-    "android_tools_for_testing": {
+-        "name": "android_tools_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "ea5c0589a01e2a9f43c20e5c145d3530e3b3bdbe7322789bc5da38d0ca49b837",
+-        "url": "https://mirror.bazel.build/bazel_android_tools/android_tools_pkg-0.19.0rc3.tar.gz"
+-    },
+-    "android_tools_pkg-0.19.0rc3.tar.gz": {
+-        "name": "android_tools_pkg-0.19.0rc3.tar.gz",
+-        "sha256": "ea5c0589a01e2a9f43c20e5c145d3530e3b3bdbe7322789bc5da38d0ca49b837",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_android_tools/android_tools_pkg-0.19.0rc3.tar.gz"
+-        ]
+-    },
+-    "b1c40e1de81913a3c40e5948f78719c28152486d.zip": {
+-        "name": "b1c40e1de81913a3c40e5948f78719c28152486d.zip",
+-        "sha256": "d0c573b94a6ef20ef6ff20154a23d0efcb409fb0e1ff0979cec318dfe42f0cdd",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_cc/archive/b1c40e1de81913a3c40e5948f78719c28152486d.zip",
+-            "https://github.com/bazelbuild/rules_cc/archive/b1c40e1de81913a3c40e5948f78719c28152486d.zip"
+-        ]
+-    },
+-    "bazel-toolchains-3.1.0.tar.gz": {
+-        "name": "bazel-toolchains-3.1.0.tar.gz",
+-        "sha256": "726b5423e1c7a3866a3a6d68e7123b4a955e9fcbe912a51e0f737e6dab1d0af2",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/bazel-toolchains/releases/download/3.1.0/bazel-toolchains-3.1.0.tar.gz",
+-            "https://github.com/bazelbuild/bazel-toolchains/releases/download/3.1.0/bazel-toolchains-3.1.0.tar.gz"
+-        ]
+-    },
+-    "bazel_j2objc": {
+-        "name": "bazel_j2objc",
+-        "sha256": "8d3403b5b7db57e347c943d214577f6879e5b175c2b59b7e075c0b6453330e9b",
+-        "strip_prefix": "j2objc-2.5",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/google/j2objc/releases/download/2.5/j2objc-2.5.zip",
+-            "https://github.com/google/j2objc/releases/download/2.5/j2objc-2.5.zip"
+-        ]
+-    },
+-    "bazel_skylib": {
+-        "name": "bazel_skylib",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "c00ceec469dbcf7929972e3c79f20c14033824538038a554952f5c31d8832f96",
+-        "strip_prefix": "bazel-skylib-2d4c9528e0f453b5950eeaeac11d8d09f5a504d4",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/bazel-skylib/archive/2d4c9528e0f453b5950eeaeac11d8d09f5a504d4.tar.gz",
+-            "https://github.com/bazelbuild/bazel-skylib/archive/2d4c9528e0f453b5950eeaeac11d8d09f5a504d4.tar.gz"
+-        ]
+-    },
+-    "bazel_toolchains": {
+-        "name": "bazel_toolchains",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "726b5423e1c7a3866a3a6d68e7123b4a955e9fcbe912a51e0f737e6dab1d0af2",
+-        "strip_prefix": "bazel-toolchains-3.1.0",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/bazel-toolchains/releases/download/3.1.0/bazel-toolchains-3.1.0.tar.gz",
+-            "https://github.com/bazelbuild/bazel-toolchains/releases/download/3.1.0/bazel-toolchains-3.1.0.tar.gz"
+-        ]
+-    },
+-    "bazel_website": {
+-        "build_file_content": "\nexports_files([\"_sass/style.scss\"])\n",
+-        "name": "bazel_website",
+-        "sha256": "a5f531dd1d62e6947dcfc279656ffc2fdf6f447c163914c5eabf7961b4cb6eb4",
+-        "strip_prefix": "bazel-website-c174fa288aa079b68416d2ce2cc97268fa172f42",
+-        "urls": [
+-            "https://github.com/bazelbuild/bazel-website/archive/c174fa288aa079b68416d2ce2cc97268fa172f42.tar.gz"
+-        ]
+-    },
+-    "build_bazel_rules_nodejs": {
+-        "name": "build_bazel_rules_nodejs",
+-        "sha256": "b6670f9f43faa66e3009488bbd909bc7bc46a5a9661a33f6bc578068d1837f37",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_nodejs/releases/download/1.3.0/rules_nodejs-1.3.0.tar.gz",
+-            "https://github.com/bazelbuild/rules_nodejs/releases/download/1.3.0/rules_nodejs-1.3.0.tar.gz"
+-        ]
+-    },
+-    "com_github_grpc_grpc": {
+-        "name": "com_github_grpc_grpc",
+-        "patch_args": [
+-            "-p1"
+-        ],
+-        "patches": [
+-            "//third_party/grpc:grpc_1.26.0.patch"
+-        ],
+-        "sha256": "2fcb7f1ab160d6fd3aaade64520be3e5446fc4c6fa7ba6581afdc4e26094bd81",
+-        "strip_prefix": "grpc-1.26.0",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/grpc/grpc/archive/v1.26.0.tar.gz",
+-            "https://github.com/grpc/grpc/archive/v1.26.0.tar.gz"
+-        ]
+-    },
+-    "com_google_googletest": {
+-        "name": "com_google_googletest",
+-        "sha256": "9dc9157a9a1551ec7a7e43daea9a694a0bb5fb8bec81235d8a1e6ef64c716dcb",
+-        "strip_prefix": "googletest-release-1.10.0",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/google/googletest/archive/release-1.10.0.tar.gz",
+-            "https://github.com/google/googletest/archive/release-1.10.0.tar.gz"
+-        ]
+-    },
+-    "com_google_protobuf": {
+-        "name": "com_google_protobuf",
+-        "patch_args": [
+-            "-p1"
+-        ],
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "patches": [
+-            "//third_party/protobuf:3.13.0.patch"
+-        ],
+-        "sha256": "9b4ee22c250fe31b16f1a24d61467e40780a3fbb9b91c3b65be2a376ed913a1a",
+-        "strip_prefix": "protobuf-3.13.0",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz",
+-            "https://github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz"
+-        ]
+-    },
+-    "coverage_output_generator-v2.5.zip": {
+-        "name": "coverage_output_generator-v2.5.zip",
+-        "sha256": "cd14f1cb4559e4723e63b7e7b06d09fcc3bd7ba58d03f354cdff1439bd936a7d",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_coverage_output_generator/releases/coverage_output_generator-v2.5.zip"
+-        ]
+-    },
+-    "desugar_jdk_libs": {
+-        "name": "desugar_jdk_libs",
+-        "sha256": "fe2e04f91ce8c59d49d91b8102edc6627c6fa2906c1b0e7346f01419ec4f419d",
+-        "strip_prefix": "desugar_jdk_libs-e0b0291b2c51fbe5a7cfa14473a1ae850f94f021",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/google/desugar_jdk_libs/archive/e0b0291b2c51fbe5a7cfa14473a1ae850f94f021.zip",
+-            "https://github.com/google/desugar_jdk_libs/archive/e0b0291b2c51fbe5a7cfa14473a1ae850f94f021.zip"
+-        ]
+-    },
+-    "e0b0291b2c51fbe5a7cfa14473a1ae850f94f021.zip": {
+-        "name": "e0b0291b2c51fbe5a7cfa14473a1ae850f94f021.zip",
+-        "sha256": "fe2e04f91ce8c59d49d91b8102edc6627c6fa2906c1b0e7346f01419ec4f419d",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/google/desugar_jdk_libs/archive/e0b0291b2c51fbe5a7cfa14473a1ae850f94f021.zip",
+-            "https://github.com/google/desugar_jdk_libs/archive/e0b0291b2c51fbe5a7cfa14473a1ae850f94f021.zip"
+-        ]
+-    },
+-    "e982924acee7f7313b4baa4ee5ec000c5e373c30.tar.gz": {
+-        "name": "e982924acee7f7313b4baa4ee5ec000c5e373c30.tar.gz",
+-        "sha256": "e8c2751ddc70fed9dc6f999acd92e232d5846f009ee1674f8aee81f19b2b915a",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/c-ares/c-ares/archive/e982924acee7f7313b4baa4ee5ec000c5e373c30.tar.gz",
+-            "https://github.com/c-ares/c-ares/archive/e982924acee7f7313b4baa4ee5ec000c5e373c30.tar.gz"
+-        ]
+-    },
+-    "io_bazel_rules_sass": {
+-        "name": "io_bazel_rules_sass",
+-        "sha256": "c78be58f5e0a29a04686b628cf54faaee0094322ae0ac99da5a8a8afca59a647",
+-        "strip_prefix": "rules_sass-1.25.0",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_sass/archive/1.25.0.zip",
+-            "https://github.com/bazelbuild/rules_sass/archive/1.25.0.zip"
+-        ]
+-    },
+-    "io_bazel_skydoc": {
+-        "name": "io_bazel_skydoc",
+-        "sha256": "5a725b777976b77aa122b707d1b6f0f39b6020f66cd427bb111a585599c857b1",
+-        "strip_prefix": "stardoc-1ef781ced3b1443dca3ed05dec1989eca1a4e1cd",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/stardoc/archive/1ef781ced3b1443dca3ed05dec1989eca1a4e1cd.tar.gz",
+-            "https://github.com/bazelbuild/stardoc/archive/1ef781ced3b1443dca3ed05dec1989eca1a4e1cd.tar.gz"
+-        ]
+-    },
+-    "java_tools_javac11_darwin-v10.0.zip": {
+-        "name": "java_tools_javac11_darwin-v10.0.zip",
+-        "sha256": "64e5de2175dfccb96831573946b80d106edf3801d9db38b564514bf3581d466b",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_darwin-v10.0.zip"
+-        ]
+-    },
+-    "java_tools_javac11_linux-v10.0.zip": {
+-        "name": "java_tools_javac11_linux-v10.0.zip",
+-        "sha256": "69e65353c2cd65780abcbcce4daae973599298273b0f8b4d469eed822cb220d1",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_linux-v10.0.zip"
+-        ]
+-    },
+-    "java_tools_javac11_windows-v10.0.zip": {
+-        "name": "java_tools_javac11_windows-v10.0.zip",
+-        "sha256": "d2f62af8daa0a3d55789b605f6582e37038329c64843337c71e64515468e55c4",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_windows-v10.0.zip"
+-        ]
+-    },
+-    "java_tools_langtools_javac11": {
+-        "name": "java_tools_langtools_javac11",
+-        "sha256": "cf0814fa002ef3d794582bb086516d8c9ed0958f83f19799cdb08949019fe4c7",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/jdk_langtools/langtools_jdk11_v2.zip"
+-        ]
+-    },
+-    "openjdk11_darwin_archive": {
+-        "build_file_content": "\njava_runtime(name = 'runtime', srcs =  glob(['**']), visibility = ['//visibility:public'])\nexports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])\n",
+-        "name": "openjdk11_darwin_archive",
+-        "sha256": "e1fe56769f32e2aaac95e0a8f86b5a323da5af3a3b4bba73f3086391a6cc056f",
+-        "strip_prefix": "zulu11.37.17-ca-jdk11.0.6-macosx_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-macosx_x64.tar.gz"
+-        ]
+-    },
+-    "openjdk11_linux_archive": {
+-        "build_file_content": "\njava_runtime(name = 'runtime', srcs =  glob(['**']), visibility = ['//visibility:public'])\nexports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])\n",
+-        "name": "openjdk11_linux_archive",
+-        "sha256": "360626cc19063bc411bfed2914301b908a8f77a7919aaea007a977fa8fb3cde1",
+-        "strip_prefix": "zulu11.37.17-ca-jdk11.0.6-linux_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-linux_x64.tar.gz"
+-        ]
+-    },
+-    "openjdk11_windows_archive": {
+-        "build_file_content": "\njava_runtime(name = 'runtime', srcs =  glob(['**']), visibility = ['//visibility:public'])\nexports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])\n",
+-        "name": "openjdk11_windows_archive",
+-        "sha256": "a9695617b8374bfa171f166951214965b1d1d08f43218db9a2a780b71c665c18",
+-        "strip_prefix": "zulu11.37.17-ca-jdk11.0.6-win_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-win_x64.zip"
+-        ]
+-    },
+-    "openjdk14_darwin_archive": {
+-        "build_file_content": "\njava_runtime(name = 'runtime', srcs =  glob(['**']), visibility = ['//visibility:public'])\nexports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])\n",
+-        "name": "openjdk14_darwin_archive",
+-        "sha256": "088bd4d0890acc9f032b738283bf0f26b2a55c50b02d1c8a12c451d8ddf080dd",
+-        "strip_prefix": "zulu14.28.21-ca-jdk14.0.1-macosx_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-macosx_x64.tar.gz"
+-        ]
+-    },
+-    "openjdk14_linux_archive": {
+-        "build_file_content": "\njava_runtime(name = 'runtime', srcs =  glob(['**']), visibility = ['//visibility:public'])\nexports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])\n",
+-        "name": "openjdk14_linux_archive",
+-        "sha256": "48bb8947034cd079ad1ef83335e7634db4b12a26743a0dc314b6b861480777aa",
+-        "strip_prefix": "zulu14.28.21-ca-jdk14.0.1-linux_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-linux_x64.tar.gz"
+-        ]
+-    },
+-    "openjdk14_windows_archive": {
+-        "build_file_content": "\njava_runtime(name = 'runtime', srcs =  glob(['**']), visibility = ['//visibility:public'])\nexports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])\n",
+-        "name": "openjdk14_windows_archive",
+-        "sha256": "9cb078b5026a900d61239c866161f0d9558ec759aa15c5b4c7e905370e868284",
+-        "strip_prefix": "zulu14.28.21-ca-jdk14.0.1-win_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-win_x64.zip"
+-        ]
+-    },
+-    "openjdk_linux": {
+-        "downloaded_file_path": "zulu-linux.tar.gz",
+-        "name": "openjdk_linux",
+-        "sha256": "65bfe4e0ffa74a680ee4410db46b17e30cd9397b664a92a886599fe1f3530969",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-linux_x64-linux_x64-allmodules-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581689070.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_aarch64": {
+-        "downloaded_file_path": "zulu-linux-aarch64.tar.gz",
+-        "name": "openjdk_linux_aarch64",
+-        "sha256": "6b245793087300db3ee82ab0d165614f193a73a60f2f011e347756c1e6ca5bac",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.48-ca-jdk11.0.6/zulu11.37.48-ca-jdk11.0.6-linux_aarch64-allmodules-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581690750.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_aarch64_minimal": {
+-        "downloaded_file_path": "zulu-linux-aarch64-minimal.tar.gz",
+-        "name": "openjdk_linux_aarch64_minimal",
+-        "sha256": "06f6520a877704c77614bcfc4f846cc7cbcbf5eaad149bf7f19f4f16e285c9de",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.48-ca-jdk11.0.6/zulu11.37.48-ca-jdk11.0.6-linux_aarch64-minimal-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581690750.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_aarch64_vanilla": {
+-        "downloaded_file_path": "zulu-linux-aarch64-vanilla.tar.gz",
+-        "name": "openjdk_linux_aarch64_vanilla",
+-        "sha256": "a452f1b9682d9f83c1c14e54d1446e1c51b5173a3a05dcb013d380f9508562e4",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.48-ca-jdk11.0.6/zulu11.37.48-ca-jdk11.0.6-linux_aarch64.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_minimal": {
+-        "downloaded_file_path": "zulu-linux-minimal.tar.gz",
+-        "name": "openjdk_linux_minimal",
+-        "sha256": "91f7d52f695c681d4e21499b4319d548aadef249a6b3053e306308992e1e29ae",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-linux_x64-minimal-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581689068.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_ppc64le_vanilla": {
+-        "downloaded_file_path": "adoptopenjdk-ppc64le-vanilla.tar.gz",
+-        "name": "openjdk_linux_ppc64le_vanilla",
+-        "sha256": "a417db0295b1f4b538ecbaf7c774f3a177fab9657a665940170936c0eca4e71a",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_ppc64le_linux_hotspot_11.0.7_10.tar.gz",
+-            "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_ppc64le_linux_hotspot_11.0.7_10.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_s390x_vanilla": {
+-        "downloaded_file_path": "adoptopenjdk-s390x-vanilla.tar.gz",
+-        "name": "openjdk_linux_s390x_vanilla",
+-        "sha256": "d9b72e87a1d3ebc0c9552f72ae5eb150fffc0298a7cb841f1ce7bfc70dcd1059",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz",
+-            "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz"
+-        ]
+-    },
+-    "openjdk_linux_vanilla": {
+-        "downloaded_file_path": "zulu-linux-vanilla.tar.gz",
+-        "name": "openjdk_linux_vanilla",
+-        "sha256": "360626cc19063bc411bfed2914301b908a8f77a7919aaea007a977fa8fb3cde1",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-linux_x64.tar.gz"
+-        ]
+-    },
+-    "openjdk_macos": {
+-        "downloaded_file_path": "zulu-macos.tar.gz",
+-        "name": "openjdk_macos",
+-        "sha256": "8e283cfd23c7555be8e17295ed76eb8f00324c88ab904b8de37bbe08f90e569b",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-macosx_x64-allmodules-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581689066.tar.gz"
+-        ]
+-    },
+-    "openjdk_macos_minimal": {
+-        "downloaded_file_path": "zulu-macos-minimal.tar.gz",
+-        "name": "openjdk_macos_minimal",
+-        "sha256": "1bacb1c07035d4066d79f0b65b4ea0ebd1954f3662bdfe3618da382ac8fd23a6",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-macosx_x64-minimal-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581689063.tar.gz"
+-        ]
+-    },
+-    "openjdk_macos_vanilla": {
+-        "downloaded_file_path": "zulu-macos-vanilla.tar.gz",
+-        "name": "openjdk_macos_vanilla",
+-        "sha256": "e1fe56769f32e2aaac95e0a8f86b5a323da5af3a3b4bba73f3086391a6cc056f",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-macosx_x64.tar.gz"
+-        ]
+-    },
+-    "openjdk_win": {
+-        "downloaded_file_path": "zulu-win.zip",
+-        "name": "openjdk_win",
+-        "sha256": "8e1604b3a27dcf639bc6d1a73103f1211848139e4cceb081d0a74a99e1e6f995",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-win_x64-allmodules-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581689080.zip"
+-        ]
+-    },
+-    "openjdk_win_minimal": {
+-        "downloaded_file_path": "zulu-win-minimal.zip",
+-        "name": "openjdk_win_minimal",
+-        "sha256": "b90a713c9c2d9ea23cad44d2c2dfcc9af22faba9bde55dedc1c3bb9f556ac1ae",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-win_x64-minimal-b23d4e05466f2aa1fdcd72d3d3a8e962206b64bf-1581689080.zip"
+-        ]
+-    },
+-    "openjdk_win_vanilla": {
+-        "downloaded_file_path": "zulu-win-vanilla.zip",
+-        "name": "openjdk_win_vanilla",
+-        "sha256": "a9695617b8374bfa171f166951214965b1d1d08f43218db9a2a780b71c665c18",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-win_x64.zip"
+-        ]
+-    },
+-    "platforms": {
+-        "name": "platforms",
+-        "sha256": "66184688debeeefcc2a16a2f80b03f514deac8346fe888fb7e691a52c023dd88",
+-        "strip_prefix": "platforms-46993efdd33b73649796c5fc5c9efb193ae19d51",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/platforms/archive/46993efdd33b73649796c5fc5c9efb193ae19d51.zip",
+-            "https://github.com/bazelbuild/platforms/archive/46993efdd33b73649796c5fc5c9efb193ae19d51.zip"
+-        ]
+-    },
+-    "remote_coverage_tools_for_testing": {
+-        "name": "remote_coverage_tools_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "cd14f1cb4559e4723e63b7e7b06d09fcc3bd7ba58d03f354cdff1439bd936a7d",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_coverage_output_generator/releases/coverage_output_generator-v2.5.zip"
+-        ]
+-    },
+-    "remote_java_tools_darwin_for_testing": {
+-        "name": "remote_java_tools_darwin_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "64e5de2175dfccb96831573946b80d106edf3801d9db38b564514bf3581d466b",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_darwin-v10.0.zip",
+-            "https://github.com/bazelbuild/java_tools/releases/download/javac11_v10.0/java_tools_javac11_darwin-v10.0.zip"
+-        ]
+-    },
+-    "remote_java_tools_javac11_test_darwin": {
+-        "name": "remote_java_tools_javac11_test_darwin",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "64e5de2175dfccb96831573946b80d106edf3801d9db38b564514bf3581d466b",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_darwin-v10.0.zip"
+-        ]
+-    },
+-    "remote_java_tools_javac11_test_linux": {
+-        "name": "remote_java_tools_javac11_test_linux",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "69e65353c2cd65780abcbcce4daae973599298273b0f8b4d469eed822cb220d1",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_linux-v10.0.zip"
+-        ]
+-    },
+-    "remote_java_tools_javac11_test_windows": {
+-        "name": "remote_java_tools_javac11_test_windows",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "d2f62af8daa0a3d55789b605f6582e37038329c64843337c71e64515468e55c4",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_windows-v10.0.zip"
+-        ]
+-    },
+-    "remote_java_tools_linux_for_testing": {
+-        "name": "remote_java_tools_linux_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "69e65353c2cd65780abcbcce4daae973599298273b0f8b4d469eed822cb220d1",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_linux-v10.0.zip",
+-            "https://github.com/bazelbuild/java_tools/releases/download/javac11_v10.0/java_tools_javac11_linux-v10.0.zip"
+-        ]
+-    },
+-    "remote_java_tools_windows_for_testing": {
+-        "name": "remote_java_tools_windows_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "d2f62af8daa0a3d55789b605f6582e37038329c64843337c71e64515468e55c4",
+-        "urls": [
+-            "https://mirror.bazel.build/bazel_java_tools/releases/javac11/v10.0/java_tools_javac11_windows-v10.0.zip",
+-            "https://github.com/bazelbuild/java_tools/releases/download/javac11_v10.0/java_tools_javac11_windows-v10.0.zip"
+-        ]
+-    },
+-    "remotejdk11_linux_aarch64_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk11_linux_aarch64_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "a452f1b9682d9f83c1c14e54d1446e1c51b5173a3a05dcb013d380f9508562e4",
+-        "strip_prefix": "zulu11.37.48-ca-jdk11.0.6-linux_aarch64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.48-ca-jdk11.0.6/zulu11.37.48-ca-jdk11.0.6-linux_aarch64.tar.gz"
+-        ]
+-    },
+-    "remotejdk11_linux_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk11_linux_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "360626cc19063bc411bfed2914301b908a8f77a7919aaea007a977fa8fb3cde1",
+-        "strip_prefix": "zulu11.37.17-ca-jdk11.0.6-linux_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-linux_x64.tar.gz"
+-        ]
+-    },
+-    "remotejdk11_linux_ppc64le_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk11_linux_ppc64le_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "a417db0295b1f4b538ecbaf7c774f3a177fab9657a665940170936c0eca4e71a",
+-        "strip_prefix": "jdk-11.0.7+10",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_ppc64le_linux_hotspot_11.0.7_10.tar.gz",
+-            "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_ppc64le_linux_hotspot_11.0.7_10.tar.gz"
+-        ]
+-    },
+-    "remotejdk11_linux_s390x_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk11_linux_s390x_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "d9b72e87a1d3ebc0c9552f72ae5eb150fffc0298a7cb841f1ce7bfc70dcd1059",
+-        "strip_prefix": "jdk-11.0.7+10",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz",
+-            "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7+10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz"
+-        ]
+-    },
+-    "remotejdk11_macos_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk11_macos_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "e1fe56769f32e2aaac95e0a8f86b5a323da5af3a3b4bba73f3086391a6cc056f",
+-        "strip_prefix": "zulu11.37.17-ca-jdk11.0.6-macosx_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-macosx_x64.tar.gz"
+-        ]
+-    },
+-    "remotejdk11_win_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk11_win_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "a9695617b8374bfa171f166951214965b1d1d08f43218db9a2a780b71c665c18",
+-        "strip_prefix": "zulu11.37.17-ca-jdk11.0.6-win_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-win_x64.zip"
+-        ]
+-    },
+-    "remotejdk14_linux_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk14_linux_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "48bb8947034cd079ad1ef83335e7634db4b12a26743a0dc314b6b861480777aa",
+-        "strip_prefix": "zulu14.28.21-ca-jdk14.0.1-linux_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-linux_x64.tar.gz"
+-        ]
+-    },
+-    "remotejdk14_macos_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk14_macos_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "088bd4d0890acc9f032b738283bf0f26b2a55c50b02d1c8a12c451d8ddf080dd",
+-        "strip_prefix": "zulu14.28.21-ca-jdk14.0.1-macosx_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-macosx_x64.tar.gz"
+-        ]
+-    },
+-    "remotejdk14_win_for_testing": {
+-        "build_file": "@local_jdk//:BUILD.bazel",
+-        "name": "remotejdk14_win_for_testing",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "9cb078b5026a900d61239c866161f0d9558ec759aa15c5b4c7e905370e868284",
+-        "strip_prefix": "zulu14.28.21-ca-jdk14.0.1-win_x64",
+-        "urls": [
+-            "https://mirror.bazel.build/cdn.azul.com/zulu/bin/zulu14.28.21-ca-jdk14.0.1-win_x64.zip"
+-        ]
+-    },
+-    "rules_cc": {
+-        "name": "rules_cc",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "d0c573b94a6ef20ef6ff20154a23d0efcb409fb0e1ff0979cec318dfe42f0cdd",
+-        "strip_prefix": "rules_cc-b1c40e1de81913a3c40e5948f78719c28152486d",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_cc/archive/b1c40e1de81913a3c40e5948f78719c28152486d.zip",
+-            "https://github.com/bazelbuild/rules_cc/archive/b1c40e1de81913a3c40e5948f78719c28152486d.zip"
+-        ]
+-    },
+-    "rules_java": {
+-        "name": "rules_java",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "bc81f1ba47ef5cc68ad32225c3d0e70b8c6f6077663835438da8d5733f917598",
+-        "strip_prefix": "rules_java-7cf3cefd652008d0a64a419c34c13bdca6c8f178",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_java/archive/7cf3cefd652008d0a64a419c34c13bdca6c8f178.zip",
+-            "https://github.com/bazelbuild/rules_java/archive/7cf3cefd652008d0a64a419c34c13bdca6c8f178.zip"
+-        ]
+-    },
+-    "rules_nodejs-1.3.0.tar.gz": {
+-        "name": "rules_nodejs-1.3.0.tar.gz",
+-        "sha256": "b6670f9f43faa66e3009488bbd909bc7bc46a5a9661a33f6bc578068d1837f37",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_nodejs/releases/download/1.3.0/rules_nodejs-1.3.0.tar.gz",
+-            "https://github.com/bazelbuild/rules_nodejs/releases/download/1.3.0/rules_nodejs-1.3.0.tar.gz"
+-        ]
+-    },
+-    "rules_pkg": {
+-        "name": "rules_pkg",
+-        "patch_cmds": [
+-            "test -f BUILD && chmod u+w BUILD || true",
+-            "echo >> BUILD",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "4ba8f4ab0ff85f2484287ab06c0d871dcb31cc54d439457d28fd4ae14b18450a",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_pkg/releases/download/0.2.4/rules_pkg-0.2.4.tar.gz",
+-            "https://github.com/bazelbuild/rules_pkg/releases/download/0.2.4/rules_pkg-0.2.4.tar.gz"
+-        ]
+-    },
+-    "rules_pkg-0.2.4.tar.gz": {
+-        "name": "rules_pkg-0.2.4.tar.gz",
+-        "sha256": "4ba8f4ab0ff85f2484287ab06c0d871dcb31cc54d439457d28fd4ae14b18450a",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_pkg/releases/download/0.2.4/rules_pkg-0.2.4.tar.gz",
+-            "https://github.com/bazelbuild/rules_pkg/releases/download/0.2.4/rules_pkg-0.2.4.tar.gz"
+-        ]
+-    },
+-    "rules_proto": {
+-        "name": "rules_proto",
+-        "patch_cmds": [
+-            "test -f BUILD.bazel && chmod u+w BUILD.bazel || true",
+-            "echo >> BUILD.bazel",
+-            "echo 'exports_files([\"WORKSPACE\"], visibility = [\"//visibility:public\"])' >> BUILD.bazel"
+-        ],
+-        "patch_cmds_win": [
+-            "Add-Content -Path BUILD.bazel -Value \"`nexports_files([`\"WORKSPACE`\"], visibility = [`\"//visibility:public`\"])`n\" -Force"
+-        ],
+-        "sha256": "602e7161d9195e50246177e7c55b2f39950a9cf7366f74ed5f22fd45750cd208",
+-        "strip_prefix": "rules_proto-97d8af4dc474595af3900dd85cb3a29ad28cc313",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/bazelbuild/rules_proto/archive/97d8af4dc474595af3900dd85cb3a29ad28cc313.tar.gz",
+-            "https://github.com/bazelbuild/rules_proto/archive/97d8af4dc474595af3900dd85cb3a29ad28cc313.tar.gz"
+-        ]
+-    },
+-    "upb": {
+-        "name": "upb",
+-        "patch_args": [
+-            "-p1"
+-        ],
+-        "patches": [
+-            "//third_party/grpc:upb_gcc10_fix.patch"
+-        ],
+-        "sha256": "61d0417abd60e65ed589c9deee7c124fe76a4106831f6ad39464e1525cef1454",
+-        "strip_prefix": "upb-9effcbcb27f0a665f9f345030188c0b291e32482",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/protocolbuffers/upb/archive/9effcbcb27f0a665f9f345030188c0b291e32482.tar.gz",
+-            "https://github.com/protocolbuffers/upb/archive/9effcbcb27f0a665f9f345030188c0b291e32482.tar.gz"
+-        ]
+-    },
+-    "v1.26.0.tar.gz": {
+-        "name": "v1.26.0.tar.gz",
+-        "sha256": "2fcb7f1ab160d6fd3aaade64520be3e5446fc4c6fa7ba6581afdc4e26094bd81",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/grpc/grpc/archive/v1.26.0.tar.gz",
+-            "https://github.com/grpc/grpc/archive/v1.26.0.tar.gz"
+-        ]
+-    },
+-    "v3.13.0.tar.gz": {
+-        "name": "v3.13.0.tar.gz",
+-        "sha256": "9b4ee22c250fe31b16f1a24d61467e40780a3fbb9b91c3b65be2a376ed913a1a",
+-        "urls": [
+-            "https://mirror.bazel.build/github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz",
+-            "https://github.com/protocolbuffers/protobuf/archive/v3.13.0.tar.gz"
+-        ]
+-    },
+-    "zulu11.37.17-ca-jdk11.0.6-linux_x64.tar.gz": {
+-        "name": "zulu11.37.17-ca-jdk11.0.6-linux_x64.tar.gz",
+-        "sha256": "360626cc19063bc411bfed2914301b908a8f77a7919aaea007a977fa8fb3cde1",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-linux_x64.tar.gz"
+-        ]
+-    },
+-    "zulu11.37.17-ca-jdk11.0.6-macosx_x64.tar.gz": {
+-        "name": "zulu11.37.17-ca-jdk11.0.6-macosx_x64.tar.gz",
+-        "sha256": "e1fe56769f32e2aaac95e0a8f86b5a323da5af3a3b4bba73f3086391a6cc056f",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-macosx_x64.tar.gz"
+-        ]
+-    },
+-    "zulu11.37.17-ca-jdk11.0.6-win_x64.zip": {
+-        "name": "zulu11.37.17-ca-jdk11.0.6-win_x64.zip",
+-        "sha256": "a9695617b8374bfa171f166951214965b1d1d08f43218db9a2a780b71c665c18",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.17-ca-jdk11.0.6/zulu11.37.17-ca-jdk11.0.6-win_x64.zip"
+-        ]
+-    },
+-    "zulu11.37.48-ca-jdk11.0.6-linux_aarch64.tar.gz": {
+-        "name": "zulu11.37.48-ca-jdk11.0.6-linux_aarch64.tar.gz",
+-        "sha256": "a452f1b9682d9f83c1c14e54d1446e1c51b5173a3a05dcb013d380f9508562e4",
+-        "urls": [
+-            "https://mirror.bazel.build/openjdk/azul-zulu11.37.48-ca-jdk11.0.6/zulu11.37.48-ca-jdk11.0.6-linux_aarch64.tar.gz"
+-        ]
+-    }
+-}
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+index 24580faa20ff..ce370dd414d8 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_4/default.nix
+@@ -2,8 +2,6 @@
+ , runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
+ # this package (through the fixpoint glass)
+ , bazel_self
+-# needed only for the updater
+-, bazel_3
+ , lr, xe, zip, unzip, bash, writeCBin, coreutils
+ , which, gawk, gnused, gnutar, gnugrep, gzip, findutils
+ # updater
+@@ -364,7 +362,7 @@ stdenv.mkDerivation rec {
+     #!${runtimeShell}
+     (cd "${src_for_updater}" &&
+         BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+-        "${bazel_3}"/bin/bazel \
++        "${bazel_self}"/bin/bazel \
+             query 'kind(http_archive, //external:all) + kind(http_file, //external:all) + kind(distdir_tar, //external:all) + kind(git_repository, //external:all)' \
+             --loading_phase_threads=1 \
+             --output build) \
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+index e00e2d4b271b..29874a82ad25 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+@@ -2,8 +2,6 @@
+ , runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
+ # this package (through the fixpoint glass)
+ , bazel_self
+-# needed only for the updater
+-, bazel_4
+ , lr, xe, zip, unzip, bash, writeCBin, coreutils
+ , which, gawk, gnused, gnutar, gnugrep, gzip, findutils
+ # updater
+@@ -326,7 +324,7 @@ stdenv.mkDerivation rec {
+     #!${runtimeShell}
+     (cd "${src_for_updater}" &&
+         BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+-        "${bazel_4}"/bin/bazel \
++        "${bazel_self}"/bin/bazel \
+             query 'kind(http_archive, //external:all) + kind(http_file, //external:all) + kind(distdir_tar, //external:all) + kind(git_repository, //external:all)' \
+             --loading_phase_threads=1 \
+             --output build) \
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+index 6f86be80f9a9..63d500e8247e 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+@@ -2,8 +2,6 @@
+ , runCommand, runCommandCC, makeWrapper, recurseIntoAttrs
+ # this package (through the fixpoint glass)
+ , bazel_self
+-# needed only for the updater
+-, bazel_4
+ , lr, xe, zip, unzip, bash, writeCBin, coreutils
+ , which, gawk, gnused, gnutar, gnugrep, gzip, findutils
+ # updater
+@@ -336,7 +334,7 @@ stdenv.mkDerivation rec {
+     #!${runtimeShell}
+     (cd "${src_for_updater}" &&
+         BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 \
+-        "${bazel_4}"/bin/bazel \
++        "${bazel_self}"/bin/bazel \
+             query 'kind(http_archive, //external:all) + kind(http_file, //external:all) + kind(distdir_tar, //external:all) + kind(git_repository, //external:all)' \
+             --loading_phase_threads=1 \
+             --output build) \
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d6dd82b8bda1..b69be4630a48 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -124,6 +124,7 @@ mapAliases ({
+   bazel_0_27 = throw "bazel 0.27 is past end of life as it is not an lts version"; # Added 2022-05-09
+   bazel_0_29 = throw "bazel 0.29 is past end of life as it is not an lts version"; # Added 2022-05-09
+   bazel_1 = throw "bazel 1 is past end of life as it is not an lts version"; # Added 2022-05-09
++  bazel_3 = throw "bazel 3 is past end of life as it is not an lts version"; # Added 2023-02-02
+   bcat = throw "bcat has been removed because upstream is dead"; # Added 2021-08-22
+   beetsExternalPlugins = throw "beetsExternalPlugins has been deprecated, use beetsPackages.$pluginname"; # Added 2022-05-07
+   beret = throw "beret has been removed"; # Added 2021-11-16
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3cd933373bd8..d6f315f2f59a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17091,17 +17091,7 @@ with pkgs;
+ 
+   bam = callPackage ../development/tools/build-managers/bam {};
+ 
+-  bazel = bazel_3;
+-
+-  bazel_3 = callPackage ../development/tools/build-managers/bazel/bazel_3 {
+-    inherit (darwin) cctools;
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Foundation;
+-    buildJdk = jdk11_headless;
+-    buildJdkName = "java11";
+-    runJdk = jdk11_headless;
+-    stdenv = if stdenv.cc.isClang then llvmPackages.stdenv else stdenv;
+-    bazel_self = bazel_3;
+-  };
++  bazel = bazel_6;
+ 
+   bazel_4 = callPackage ../development/tools/build-managers/bazel/bazel_4 {
+     inherit (darwin) cctools;
