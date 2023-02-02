@@ -1,27 +1,29 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
-Date: Thu, 02 Feb 2023 18:35:34 +0000
-Message-ID: <214193.rc1094929411@nixpkgs.nixlore.dev>
-In-Reply-To: <214193.patch.db9d730b1eca@nixpkgs.nixlore.dev>
-References: <214193@nixpkgs.nixlore.dev> <214193.patch.db9d730b1eca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anuko-time-tracker: init at 1.22.19.5806
+Date: Thu, 02 Feb 2023 18:35:45 +0000
+Message-ID: <214063.rc1094929561@nixpkgs.nixlore.dev>
+In-Reply-To: <214063.rc1094506069@nixpkgs.nixlore.dev>
+References: <214063@nixpkgs.nixlore.dev> <214063.rc1094506069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1094929411
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#discussion_r1094929561
+X-GitHub-Login: michaelshmitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/servers/web-apps/anuko/default.nix b/pkgs/servers/web-apps/anuko/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    git
-> +    pkg-config
-> +    slang
-> +  ];
+> +    cp -R * $out/
+> +  '';
 > +
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
-> +    "-DMULTIPASS_ENABLE_TESTS=off"
+> +  meta = with lib; {
+> +    description = "Simple, easy to use, open source time tracking system";
+> +    homepage = "https://github.com/anuko/timetracker/";
+> +    license = licenses.sspl;
+> +    maintainers = with maintainers; [ michaelshmitty ];
 
-Can you add a comment on why the tests have to be disabled?
+> If there are more places where these kind of discouragements are documented, please let me know!
+
+@Janik-Haag nevermind, I just found this https://nix.dev/anti-patterns/language
