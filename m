@@ -1,13 +1,13 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Thu, 02 Feb 2023 13:15:38 +0000
-Message-ID: <206559.rc1094518248@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2023 13:36:01 +0000
+Message-ID: <206559.rc1094540359@nixpkgs.nixlore.dev>
 In-Reply-To: <206559.rc1094238635@nixpkgs.nixlore.dev>
 References: <206559@nixpkgs.nixlore.dev> <206559.rc1094238635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#discussion_r1094518248
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#discussion_r1094540359
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    machine.wait_for_file("/root/Documents/MuseScore3/Scores/Untitled.pdf")
 > +    # machine.wait_for_file("/root/Documents/MuseScore4/Scores/Untitled score.pdf")
 
-It works! https://github.com/NixOS/nixpkgs/commit/a67f3fcbc3cfb4640df6feb75f1878ffd5f68a02
+> It works! [a67f3fc](https://github.com/NixOS/nixpkgs/commit/a67f3fcbc3cfb4640df6feb75f1878ffd5f68a02)
+
+Pushed!
