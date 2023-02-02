@@ -1,136 +1,112 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.jaraco-net: init at 9.3.0
-Date: Thu, 02 Feb 2023 04:26:39 +0000
-Message-ID: <214108.patch.f47461478d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.bx-py-utils: init at 75
+Date: Thu, 02 Feb 2023 04:26:40 +0000
+Message-ID: <214108.patch.3168323c6146@nixpkgs.nixlore.dev>
 In-Reply-To: <214108@nixpkgs.nixlore.dev>
 References: <214108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214108/commits/f47461478d1877079f8ed143dbc5713fbdfb09bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214108/commits/3168323c61467373b7d01fa66621335974439823
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jaraco-net/default.nix     | 97 +++++++++++++++++++
+ .../python-modules/bx-py-utils/default.nix    | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 99 insertions(+)
- create mode 100644 pkgs/development/python-modules/jaraco-net/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bx-py-utils/default.nix
 
-diff --git a/pkgs/development/python-modules/jaraco-net/default.nix b/pkgs/development/python-modules/jaraco-net/default.nix
+diff --git a/pkgs/development/python-modules/bx-py-utils/default.nix b/pkgs/development/python-modules/bx-py-utils/default.nix
 new file mode 100644
-index 000000000000..d4ff9e929460
+index 000000000000..c3072f914342
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco-net/default.nix
-@@ -0,0 +1,97 @@
++++ b/pkgs/development/python-modules/bx-py-utils/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
-+, stdenv
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, setuptools
-+, setuptools-scm
-+, more-itertools
++, poetry-core
 +, beautifulsoup4
-+, mechanize
-+, keyring
-+, requests
-+, feedparser
-+, jaraco_text
-+, jaraco_logging
-+, jaraco-email
-+, jaraco_functools
-+, jaraco_collections
-+, path
-+, python-dateutil
-+, pathvalidate
-+, jsonpickle
-+, ifconfig-parser
++, boto3
++, lxml
++, pdoc
 +, pytestCheckHook
-+, cherrypy
-+, importlib-resources
 +, requests-mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco-net";
-+  version = "9.3.0";
++  pname = "bx-py-utils";
++  version = "75";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "jaraco";
-+    repo = "jaraco.net";
++    owner = "boxine";
++    repo = "bx_py_utils";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-Ks8e3xPjIWgSO0PSpjMYftxAuDt3ilogoDFuJqfN74o=";
++    hash = "sha256-+RHt5QTXxuaY1tDe1M66TrQfT9I7X56oVQAW36mzSwM=";
 +  };
 +
 +  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
++    poetry-core
 +  ];
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  propagatedBuildInputs = [
-+    more-itertools
-+    beautifulsoup4
-+    mechanize
-+    keyring
-+    requests
-+    feedparser
-+    jaraco_text
-+    jaraco_logging
-+    jaraco-email
-+    jaraco_functools
-+    jaraco_collections
-+    path
-+    python-dateutil
-+    pathvalidate
-+    jsonpickle
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    ifconfig-parser
++  pythonImportsCheck = [
++    "bx_py_utils.anonymize"
++    "bx_py_utils.auto_doc"
++    "bx_py_utils.compat"
++    "bx_py_utils.dict_utils"
++    "bx_py_utils.environ"
++    "bx_py_utils.error_handling"
++    "bx_py_utils.file_utils"
++    "bx_py_utils.graphql_introspection"
++    "bx_py_utils.hash_utils"
++    "bx_py_utils.html_utils"
++    "bx_py_utils.iteration"
++    "bx_py_utils.path"
++    "bx_py_utils.processify"
++    "bx_py_utils.rison"
++    "bx_py_utils.stack_info"
++    "bx_py_utils.string_utils"
++    "bx_py_utils.test_utils"
++    "bx_py_utils.text_tools"
 +  ];
-+
-+  pythonImportsCheck = [ "jaraco.net" ];
 +
 +  nativeCheckInputs = [
++    beautifulsoup4
++    boto3
++    lxml
++    pdoc
 +    pytestCheckHook
-+    cherrypy
-+    importlib-resources
 +    requests-mock
 +  ];
 +
 +  disabledTestPaths = [
-+    # doesn't actually contain tests
-+    "fabfile.py"
-+    # require networking
-+    "jaraco/net/ntp.py"
-+    "jaraco/net/scanner.py"
-+    "tests/test_cookies.py"
++    "bx_py_utils_tests/tests/test_project_setup.py"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/jaraco/jaraco.net/blob/${src.rev}/CHANGES.rst";
-+    description = "Networking tools by jaraco";
-+    homepage = "https://github.com/jaraco/jaraco.net";
++    description = "Various Python utility functions";
++    homepage = "https://github.com/boxine/bx_py_utils";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4fcaaae23b68..5ccf22c6a6a9 100644
+index 5ccf22c6a6a9..d660cdd748ac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4802,6 +4802,8 @@ self: super: with self; {
+@@ -1487,6 +1487,8 @@ self: super: with self; {
  
-   jaraco_logging = callPackage ../development/python-modules/jaraco_logging { };
+   bundlewrap = callPackage ../development/python-modules/bundlewrap { };
  
-+  jaraco-net = callPackage ../development/python-modules/jaraco-net { };
++  bx-py-utils = callPackage ../development/python-modules/bx-py-utils { };
 +
-   jaraco_stream = callPackage ../development/python-modules/jaraco_stream { };
+   bx-python = callPackage ../development/python-modules/bx-python { };
  
-   jaraco-test = callPackage ../development/python-modules/jaraco-test { };
+   bwapy = callPackage ../development/python-modules/bwapy { };
