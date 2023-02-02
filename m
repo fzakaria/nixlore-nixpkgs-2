@@ -1,62 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/12]_gvfs:_1.50.2_=E2=86=92_1.50.3?=
-Date: Thu, 02 Feb 2023 10:05:29 +0000
-Message-ID: <214150.patch.25f94780dd64@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/12]_tracker-miners:_3.4.2_=E2=86=92_3.4.3?=
+Date: Thu, 02 Feb 2023 10:05:30 +0000
+Message-ID: <214150.patch.0a1e62c5e057@nixpkgs.nixlore.dev>
 In-Reply-To: <214150@nixpkgs.nixlore.dev>
 References: <214150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/25f94780dd64de08f9d1d7db714e2969d272a4d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214150/commits/0a1e62c5e057e92cfda4bce3e9982026e9c21a05
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The daemon no longer hardcodes ssh path (https://gitlab.gnome.org/GNOME/gvfs/-/issues/465).
-Let’s revert that to make the dependency explicit. Even thought NixOS currently installs `ssh` to system path as required package user services picking it up from there is not guaranteed.
-
-https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.50.2...1.50.3
+https://gitlab.gnome.org/GNOME/tracker-miners/-/compare/3.4.2...3.4.3
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/gvfs/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
-index 37a282c4ccad..c4604a28a41e 100644
---- a/pkgs/development/libraries/gvfs/default.nix
-+++ b/pkgs/development/libraries/gvfs/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchurl
-+, fetchpatch2
- , meson
- , ninja
- , pkg-config
-@@ -44,13 +45,23 @@
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index 32225a7bb0d8..59aa84b9518a 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -46,11 +46,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gvfs";
--  version = "1.50.2";
-+  version = "1.50.3";
+   pname = "tracker-miners";
+-  version = "3.4.2";
++  version = "3.4.3";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "A9crjBXvQ4EQ8M9Fe1ZVJmyLUV0EErMPTVXPoNoGrF4=";
-+    sha256 = "aJcRnpe7FgKdJ3jhpaVKamWSYx+LLzoqHepO8rAYA/0=";
+-    sha256 = "EB42CPHCi/7YriVSL3pyC1WfiJp24oCvvlCk2LBk+Sw=";
++    sha256 = "jk85dkcmQbZI0PjyDeuuGxYpyltWC4YW4RfSnXVvvus=";
    };
  
-+  patches = [
-+    # Hardcode the ssh path again.
-+    # https://gitlab.gnome.org/GNOME/gvfs/-/issues/465
-+    (fetchpatch2 {
-+      url = "https://gitlab.gnome.org/GNOME/gvfs/-/commit/8327383e262e1e7f32750a8a2d3dd708195b0f53.patch";
-+      hash = "sha256-ReD7qkezGeiJHyo9jTqEQNBjECqGhV9nSD+dYYGZWJ8=";
-+      revert = true;
-+    })
-+  ];
-+
-   postPatch = ''
-     # patchShebangs requires executable file
-     chmod +x meson_post_install.py
+   nativeBuildInputs = [
