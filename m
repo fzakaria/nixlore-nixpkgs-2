@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursera-dl: fix api version problems
-Date: Thu, 02 Feb 2023 20:27:26 +0000
-Message-ID: <213835.c1414332616@nixpkgs.nixlore.dev>
-In-Reply-To: <213835@nixpkgs.nixlore.dev>
-References: <213835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nimPackages.eris: init at 20230201
+Date: Thu, 02 Feb 2023 21:11:35 +0000
+Message-ID: <214037.c1414378409@nixpkgs.nixlore.dev>
+In-Reply-To: <214037@nixpkgs.nixlore.dev>
+References: <214037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213835#issuecomment-1414332616
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214037#issuecomment-1414378409
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #214247
+FWIW `nimPackages.getdns` isn't building for LLVM and that is breaking the build for darwin.
