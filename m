@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [WIP]: initrd: Use systemd
-Date: Tue, 31 Jan 2023 16:44:44 +0000
-Message-ID: <120015.rc1092213315@nixpkgs.nixlore.dev>
-In-Reply-To: <120015.rc1091835472@nixpkgs.nixlore.dev>
-References: <120015@nixpkgs.nixlore.dev> <120015.rc1091835472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
+Date: Thu, 02 Feb 2023 09:48:12 +0000
+Message-ID: <119856.c1413438153@nixpkgs.nixlore.dev>
+In-Reply-To: <119856@nixpkgs.nixlore.dev>
+References: <119856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120015#discussion_r1092213315
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#issuecomment-1413438153
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -327,6 +297,29 @@ in
-> [...]
-> +    # IgnoreOnIsolate, the Requires dependency between sysroot.mount
-> +    # and systemd-makefs@dev-vda.service causes the file system to be
-> +    # unmounted when the service is stopped by the isolate command.
-> +    boot.initrd.unitOverrides."systemd-makefs@.service".mke2fs = pkgs.writeText "mke2fs.conf" ''
-> +      [Unit]
-> +      IgnoreOnIsolate=yes
-> +      [Service]
-> +      Environment=PATH=${lib.concatMapStringsSep ":" (p: "${lib.getBin p}/bin") config.system.fsPackages}
-
-@flokli I believe it's covered by the DefaultEnvironment in system.conf
+I've been using the `oci-common.nix` module for a few months now. Working really well!
