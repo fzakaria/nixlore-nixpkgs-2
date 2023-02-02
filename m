@@ -1,74 +1,49 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: support abode component
-Date: Thu, 02 Feb 2023 16:13:09 +0000
-Message-ID: <214108.c1413997826@nixpkgs.nixlore.dev>
-In-Reply-To: <214108@nixpkgs.nixlore.dev>
-References: <214108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] systemd: don't reference build bash & disallowedReferences nativeBuildInputs & cross to passthru.tests
+Date: Thu, 02 Feb 2023 16:13:11 +0000
+Message-ID: <214207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214108#issuecomment-1413997826
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214207
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to successfully install jaraco-abode with the previously missing file events.csv. But now the component tests still fail with
+the .install files retained references to build bash
 ```
-______________________ ERROR at teardown of test_step_mfa ______________________
-[gw3] linux -- Python 3.10.9 /nix/store/sp5x6s8n36gjlwck74xhj1i61p66vcpa-python3-3.10.9/bin/python3.10
-
-event_loop = <_UnixSelectorEventLoop running=False closed=True debug=False>
-
-    @pytest.fixture(autouse=True)
-    def verify_cleanup(event_loop: asyncio.AbstractEventLoop):
-        """Verify that the test has cleaned up resources correctly."""
-        threads_before = frozenset(threading.enumerate())
-        tasks_before = asyncio.all_tasks(event_loop)
-        yield
-
-        event_loop.run_until_complete(event_loop.shutdown_default_executor())
-
-        if len(INSTANCES) >= 2:
-            count = len(INSTANCES)
-            for inst in INSTANCES:
-                inst.stop()
-            pytest.exit(f"Detected non stopped instances ({count}), aborting test run")
-
-        # Warn and clean-up lingering tasks and timers
-        # before moving on to the next test.
-        tasks = asyncio.all_tasks(event_loop) - tasks_before
-        for task in tasks:
-            _LOGGER.warning("Linger task after test %r", task)
-            task.cancel()
-        if tasks:
-            event_loop.run_until_complete(asyncio.wait(tasks))
-
-        for handle in event_loop._scheduled:
-            if not handle.cancelled():
-                _LOGGER.warning("Lingering timer after test %r", handle)
-                handle.cancel()
-
-        # Verify no threads where left behind.
-        threads = frozenset(threading.enumerate()) - threads_before
-        for thread in threads:
->           assert isinstance(thread, threading._DummyThread) or thread.name.startswith(
-                "waitpid-"
-            )
-E           AssertionError: assert (False or False)
-E            +  where False = isinstance(<Thread(SyncWorker_5, started 140736272000576)>, <class 'threading._DummyThread'>)
-E            +    where <class 'threading._DummyThread'> = threading._DummyThread
-E            +  and   False = <built-in method startswith of str object at 0x7fffc4d40bf0>('waitpid-')
-E            +    where <built-in method startswith of str object at 0x7fffc4d40bf0> = 'SyncWorker_5'.startswith
-E            +      where 'SyncWorker_5' = <Thread(SyncWorker_5, started 140736272000576)>.name
-
-event_loop = <_UnixSelectorEventLoop running=False closed=True debug=False>
-handle     = <TimerHandle cancelled when=359094.634692218>
-tasks      = set()
-tasks_before = set()
-thread     = <Thread(SyncWorker_5, started 140736272000576)>
-threads    = frozenset({<Thread(SyncWorker_5, started 140736272000576)>, <Thread(SocketIOThread, started 140736255215168)>})
-threads_before = frozenset({<_MainThread(MainThread, started 140737352562496)>})
-
-tests/conftest.py:256: AssertionError
+$ pwd
+/nix/store/yfzncfa577cbc0r1bm1fjdc1szyy0dif-systemd-aarch64-unknown-linux-gnu-252.4/lib $ tree kernel
+kernel
+├── install.conf
+└── install.d
+    ├── 50-depmod.install
+    └── 90-loaderentry.install
 ```
-@ofborg build home-assistant.tests.components.abode
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214207
+base-commit: 2adc7639fa0c114e44d7ae5d2159e1edadf9b3d7
