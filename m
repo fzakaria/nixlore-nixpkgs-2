@@ -1,60 +1,69 @@
-From: "Slabity" <Slabity@users.noreply.github.com>
+From: "Tyler Slabinski" <tslabinski@slabity.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_testing: remove unused options for 6.2
-Date: Thu, 02 Feb 2023 21:59:33 +0000
-Message-ID: <214272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_testing: remove unused options for 6.2
+Date: Thu, 02 Feb 2023 21:59:34 +0000
+Message-ID: <214272.patch.ad5c8e467ce9@nixpkgs.nixlore.dev>
+In-Reply-To: <214272@nixpkgs.nixlore.dev>
+References: <214272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214272/commits/ad5c8e467ce95e20dfb6649f27ecb1c6c5a2b495
 X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-With Linux 6.2 comes a number of options removed. Compiling this version with the current config leads to a number of errors:
-
-```
-error: builder for '/nix/store/dycr59lccpmsifb0w5ssfjhn0cnzlihh-linux-config-6.2-rc2.drv' failed with exit code 255;
-       last 10 log lines:
-       > GOT: #
-       > GOT: make[1]: Leaving directory '/build/linux-6.2-rc2/build'
-       > GOT: make: Leaving directory '/build/linux-6.2-rc2'
-       > warning: unused option: ANDROID
-       > error: unused option: DRM_VMWGFX_FBCON
-       > error: unused option: EFI_GENERIC_STUB_INITRD_CMDLINE_LOADER
-       > error: unused option: NFSD_V2_ACL
-       > error: unused option: RANDOM_TRUST_BOOTLOADER
-       > error: unused option: RANDOM_TRUST_CPU
-       > error: unused option: SQUASHFS_DECOMP_MULTI_PERCPU
-```
-
-This PR removes these options for version 6.2+
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've successfully compiled the 6.2-rc2 kernel with this change and had no compilation errors.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214272
-base-commit: bfd8c5ee94def4d8e9b813a2df612c54a516435e
+ pkgs/os-specific/linux/kernel/common-config.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2fee060932ed..20679b3c9514 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -283,7 +283,7 @@ let
+       DRM_GMA500             = whenAtLeast "5.12" module;
+       DRM_GMA600             = whenOlder "5.13" yes;
+       DRM_GMA3600            = whenOlder "5.12" yes;
+-      DRM_VMWGFX_FBCON       = yes;
++      DRM_VMWGFX_FBCON       = whenOlder "6.2" yes;
+       # (experimental) amdgpu support for verde and newer chipsets
+       DRM_AMDGPU_SI = yes;
+       # (stable) amdgpu support for bonaire and newer chipsets
+@@ -431,7 +431,7 @@ let
+       F2FS_FS_COMPRESSION = whenAtLeast "5.6" yes;
+       UDF_FS              = module;
+ 
+-      NFSD_V2_ACL            = yes;
++      NFSD_V2_ACL            = whenOlder "6.2" yes;
+       NFSD_V3                = whenOlder "5.18" yes;
+       NFSD_V3_ACL            = yes;
+       NFSD_V4                = yes;
+@@ -457,7 +457,7 @@ let
+       CEPH_FS_POSIX_ACL = yes;
+ 
+       SQUASHFS_FILE_DIRECT         = yes;
+-      SQUASHFS_DECOMP_MULTI_PERCPU = yes;
++      SQUASHFS_DECOMP_MULTI_PERCPU = whenOlder "6.2" yes;
+       SQUASHFS_XATTR               = yes;
+       SQUASHFS_ZLIB                = yes;
+       SQUASHFS_LZO                 = yes;
+@@ -502,8 +502,8 @@ let
+       SECURITY_APPARMOR                = yes;
+       DEFAULT_SECURITY_APPARMOR        = yes;
+ 
+-      RANDOM_TRUST_CPU                 = whenAtLeast "4.19" yes; # allow RDRAND to seed the RNG
+-      RANDOM_TRUST_BOOTLOADER          = whenAtLeast "5.4" yes; # allow the bootloader to seed the RNG
++      RANDOM_TRUST_CPU                 = whenOlder "6.2" (whenAtLeast "4.19" yes); # allow RDRAND to seed the RNG
++      RANDOM_TRUST_BOOTLOADER          = whenOlder "6.2" (whenAtLeast "5.4" yes); # allow the bootloader to seed the RNG
+ 
+       MODULE_SIG            = no; # r13y, generates a random key during build and bakes it in
+       # Depends on MODULE_SIG and only really helps when you sign your modules
+@@ -830,7 +830,7 @@ let
+ 
+       EFI_STUB            = yes; # EFI bootloader in the bzImage itself
+       EFI_GENERIC_STUB_INITRD_CMDLINE_LOADER =
+-          whenAtLeast "5.8" yes; # initrd kernel parameter for EFI
++          whenOlder "6.2" (whenAtLeast "5.8" yes); # initrd kernel parameter for EFI
+       CGROUPS             = yes; # used by systemd
+       FHANDLE             = yes; # used by systemd
+       SECCOMP             = yes; # used by systemd >= 231
