@@ -1,60 +1,34 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libsForQt5.qtsystems: Fix outputs on Darwin, wrap servicefw
-Date: Thu, 02 Feb 2023 13:04:51 +0000
-Message-ID: <214179.patch.dd893bb29027@nixpkgs.nixlore.dev>
-In-Reply-To: <214179@nixpkgs.nixlore.dev>
-References: <214179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anuko-time-tracker: init at 1.22.19.5806
+Date: Thu, 02 Feb 2023 13:04:54 +0000
+Message-ID: <214063.rc1094506069@nixpkgs.nixlore.dev>
+In-Reply-To: <214063.r1281019069@nixpkgs.nixlore.dev>
+References: <214063@nixpkgs.nixlore.dev> <214063.r1281019069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214179/commits/dd893bb290271d714498949fad202c39a407603d
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#discussion_r1094506069
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Neither the tools nor QML plugins are being built on Darwin, so there's nothing to put into the bin output.
+> diff --git a/pkgs/servers/web-apps/anuko/default.nix b/pkgs/servers/web-apps/anuko/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    cp -R * $out/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Simple, easy to use, open source time tracking system";
+> +    homepage = "https://github.com/anuko/timetracker/";
+> +    license = licenses.sspl;
+> +    maintainers = with maintainers; [ michaelshmitty ];
 
-- `servicefw browse` needs Qt's sqlite db plugin, so wrap it.
----
- pkgs/development/libraries/qt-5/modules/qtsystems.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/modules/qtsystems.nix b/pkgs/development/libraries/qt-5/modules/qtsystems.nix
-index 31ffeda98cb1..32974bdecc67 100644
---- a/pkgs/development/libraries/qt-5/modules/qtsystems.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtsystems.nix
-@@ -7,6 +7,7 @@
- , pkg-config
- , qtbase
- , udev
-+, wrapQtAppsHook
- }:
- 
- qtModule {
-@@ -15,6 +16,7 @@ qtModule {
-   outputs = [
-     "out"
-     "dev"
-+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-     "bin"
-   ];
- 
-@@ -24,6 +26,7 @@ qtModule {
- 
-   nativeBuildInputs = [
-     pkg-config
-+    wrapQtAppsHook
-   ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-@@ -41,6 +44,10 @@ qtModule {
-     "CONFIG+=upower"
-   ];
- 
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    wrapQtApp $bin/bin/servicefw
-+  '';
-+
-   meta = {
-     maintainers = with lib.maintainers; [ OPNA2608 ];
-   };
+The with pattern is discouraged, you should try to avoid it and do something like the suggestion bellow, you can read more about it here https://github.com/NixOS/nixpkgs/pull/209325
+``` suggestion
+meta = {
+    description = "Simple, easy to use, open source time tracking system";
+    homepage = "https://github.com/anuko/timetracker/";
+    license = lib.licenses.sspl;
+    maintainers = with lib.maintainers; [ michaelshmitty ];
+```
