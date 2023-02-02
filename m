@@ -1,19 +1,15 @@
-From: "georgefst" <georgefst@users.noreply.github.com>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `systemctl --user` is broken in tests
-Date: Wed, 01 Feb 2023 22:05:41 +0000
-Message-ID: <183629.c1412800065@nixpkgs.nixlore.dev>
-In-Reply-To: <183629@nixpkgs.nixlore.dev>
-References: <183629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 0.16.4 -> 0.18.2
+Date: Thu, 02 Feb 2023 19:29:02 +0000
+Message-ID: <184053.c1414254637@nixpkgs.nixlore.dev>
+In-Reply-To: <184053@nixpkgs.nixlore.dev>
+References: <184053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183629#issuecomment-1412800065
-X-GitHub-Login: georgefst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184053#issuecomment-1414254637
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be great if this could be a nixos option.
-
-Agreed! Your workaround cleared the final hurdle for me to be able to stop running all my services as root, on a headless device where there are often no users logged in.
-
-EDIT: On closer reading, some of my comments may be off-topic for this issue, and belong more on https://github.com/NixOS/nixpkgs/issues/3702.
+To anyone interested in getting this merged, [this](https://github.com/NixOS/nixpkgs/pull/184053#issuecomment-1383260866) is what needs to be done. I don't have the bandwidth to do it right now.
