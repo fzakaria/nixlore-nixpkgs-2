@@ -1,32 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xeus: init at 3.0.5
-Date: Fri, 03 Feb 2023 07:03:02 +0000
-Message-ID: <212112.rc1095418450@nixpkgs.nixlore.dev>
-In-Reply-To: <212112.patch.b74b3cb87088@nixpkgs.nixlore.dev>
-References: <212112@nixpkgs.nixlore.dev> <212112.patch.b74b3cb87088@nixpkgs.nixlore.dev>
+Subject: Re: Bcachefs patches no longer apply on linuxPackages_latest (6.1.6+)
+Date: Fri, 03 Feb 2023 08:27:13 +0000
+Message-ID: <212086.c1415335271@nixpkgs.nixlore.dev>
+In-Reply-To: <212086@nixpkgs.nixlore.dev>
+References: <212086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212112#discussion_r1095418450
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212086#issuecomment-1415335271
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xeus/default.nix b/pkgs/development/libraries/xeus/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    libuuid
-> +    xtl
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DXEUS_BUILD_TESTS=ON"
-> +  ];
-> +  doCheck = true;
+>It used to work that way and it's pretty easy to do but the bcachefs kernel isn't maintained the same way zen and lqx are, it doesn't get any patch updates after the .0 minor release, so any non-bcachefs issues are not patched until the next minor version.
 
-Leave a empty line here as a logical separation between build and check.
-```suggestion
-  ];
-
-  doCheck = true;
-```
+I see your point, but for me the point of this kernel package is to test bcachefs. If you need something unrelated to work, use the regular kernel!
