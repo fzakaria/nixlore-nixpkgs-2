@@ -1,34 +1,15 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "shadaj" <shadaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: msmtp is out of date (1.8.22 -> 1.8.23)
-Date: Fri, 03 Feb 2023 18:45:27 +0000
-Message-ID: <214402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.73.1 -> 1.74.3
+Date: Fri, 03 Feb 2023 18:49:26 +0000
+Message-ID: <214314.c1416265227@nixpkgs.nixlore.dev>
+In-Reply-To: <214314@nixpkgs.nixlore.dev>
+References: <214314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214402
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214314#issuecomment-1416265227
+X-GitHub-Login: shadaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: msmtp
-
-current version: 1.8.22
-desired version: 1.8.23
-
-###### Notify maintainers
-
-maintainers: @peterhoeg
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/214402
+@NickCao fixed!
