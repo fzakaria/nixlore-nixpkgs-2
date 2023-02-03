@@ -1,42 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] shotman: 0.2.0 -> 0.3.0
-Date: Fri, 03 Feb 2023 15:16:06 +0000
-Message-ID: <214378.patch.6a2dd34edf42@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python310Packages.tld: add changelog to meta
+Date: Fri, 03 Feb 2023 15:16:07 +0000
+Message-ID: <214378.patch.3cd742a40860@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/6a2dd34edf421d3497071db67c50652f5df08399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/3cd742a408606f5edb5b44df95a6c6a4124e6a19
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python relases
 ---
- pkgs/tools/wayland/shotman/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/tld/default.nix            | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/wayland/shotman/default.nix b/pkgs/tools/wayland/shotman/default.nix
-index 91742a7c1c28..1b3461912492 100644
---- a/pkgs/tools/wayland/shotman/default.nix
-+++ b/pkgs/tools/wayland/shotman/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
+index 48288a68ab57..2166be051172 100644
+--- a/pkgs/development/python-modules/tld/default.nix
++++ b/pkgs/development/python-modules/tld/default.nix
+@@ -4,34 +4,45 @@
+ , faker
+ , fetchPypi
+ , pytestCheckHook
++, pythonOlder
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "shotman";
--  version = "0.2.0";
-+  version = "0.3.0";
+ buildPythonPackage rec {
+   pname = "tld";
+   version = "0.12.7";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
-   src = fetchFromSourcehut {
-     owner = "~whynothugo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-QNRQInFZcB1nqzESTAqYWwqJ0oiJa6UMCpjY3aHBiyA=";
-+    hash = "sha256-tyIvAe6wQxxHRkD46dYjHYtvv7OWDuurYi6tsdL8BtE=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-tvdynhnODrx3ugpltw1iE665UsAf9gXhKZquX7diHF4=";
++    hash = "sha256-tvdynhnODrx3ugpltw1iE665UsAf9gXhKZquX7diHF4=";
    };
  
--  cargoHash = "sha256-BfH1HhBbgdCA1IqKNdl4/FEzZxHgJmoSKNVMJUrSHCA=";
-+  cargoHash = "sha256-N42dGImQPqa/NXpqhEnMDsG1mrdNh1BM0BDvRS6Oiio=";
+   nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
+     factory_boy
+     faker
+-    pytestCheckHook
+   ];
  
-   nativeBuildInputs = [ pkg-config makeWrapper ];
+-  # these tests require network access, but disabledTestPaths doesn't work.
+-  # the file needs to be `import`ed by another python test file, so it
++  # These tests require network access, but disabledTestPaths doesn't work.
++  # the file needs to be `import`ed by another Python test file, so it
+   # can't simply be removed.
+   preCheck = ''
+     echo > src/tld/tests/test_commands.py
+   '';
+-  pythonImportsCheck = [ "tld" ];
++
++  pythonImportsCheck = [
++    "tld"
++  ];
  
+   meta = with lib; {
+-    homepage = "https://github.com/barseghyanartur/tld";
+     description = "Extracts the top level domain (TLD) from the URL given";
++    homepage = "https://github.com/barseghyanartur/tld";
++    changelog = "https://github.com/barseghyanartur/tld/blob/${version}/CHANGELOG.rst";
+     # https://github.com/barseghyanartur/tld/blob/master/README.rst#license
+     # MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later
+     license = with licenses; [ lgpl21Plus mpl11 gpl2Only ];
