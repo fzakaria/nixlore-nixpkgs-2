@@ -1,27 +1,24 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-ndk: init at 2.12.6
-Date: Fri, 03 Feb 2023 05:32:49 +0000
-Message-ID: <214122.rc1095370504@nixpkgs.nixlore.dev>
-In-Reply-To: <214122.rc1095369559@nixpkgs.nixlore.dev>
-References: <214122@nixpkgs.nixlore.dev> <214122.rc1095369559@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 05:34:02 +0000
+Message-ID: <214122.rc1095371016@nixpkgs.nixlore.dev>
+In-Reply-To: <214122.patch.1db0a84b4cc0@nixpkgs.nixlore.dev>
+References: <214122@nixpkgs.nixlore.dev> <214122.patch.1db0a84b4cc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214122#discussion_r1095370504
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214122#discussion_r1095371016
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/rust/cargo-ndk/default.nix b/pkgs/development/tools/rust/cargo-ndk/default.nix
 > @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "sha256-VGdFIMyZhb7SDWAXgs7kFlblYCO4rLf+3/N7Mashc4o=";
-> +  };
-> +
-> +  cargoHash = "sha256-pv6t9oKj5tdQjpvBgj/Y11uKJIaIWcaA9ib/Id/s+qs=";
-> +
-> +  buildInputs = lib.optionals stdenv.isLinux [ glibc ]
-> +    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks;[ CoreServices Security ]);
-> +  nativeBuildInputs = [ pkg-config ];
+> +{ lib
+> +, stdenv
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, pkg-config
+> +, glibc
 
-I'm not sure if it is, but removing it doesn't break the build, so I don't think it's needed :)
+Remove the no longer needed argument.
