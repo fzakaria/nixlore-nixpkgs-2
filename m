@@ -1,83 +1,41 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] systemd: fix tpm2 driver init
-Date: Fri, 03 Feb 2023 15:52:35 +0000
-Message-ID: <214383.patch.c9101e10b26f@nixpkgs.nixlore.dev>
-In-Reply-To: <214383@nixpkgs.nixlore.dev>
-References: <214383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libgovirt: 0.3.8 -> 0.3.9, virt-viewer: touchups
+Date: Fri, 03 Feb 2023 15:57:29 +0000
+Message-ID: <214384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383/commits/c9101e10b26f81f5cb2ecdc4c87c2f6555e9467f
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214384
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 568d6fca33da46503b3b87ddec33aa5d3efa4894)
----
- ...ontext_init-fix-driver-name-checking.patch | 44 +++++++++++++++++++
- pkgs/os-specific/linux/systemd/default.nix    |  1 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/os-specific/linux/systemd/0019-tpm2_context_init-fix-driver-name-checking.patch
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/systemd/0019-tpm2_context_init-fix-driver-name-checking.patch b/pkgs/os-specific/linux/systemd/0019-tpm2_context_init-fix-driver-name-checking.patch
-new file mode 100644
-index 000000000000..c64fdd8d34c0
---- /dev/null
-+++ b/pkgs/os-specific/linux/systemd/0019-tpm2_context_init-fix-driver-name-checking.patch
-@@ -0,0 +1,44 @@
-+From 236e9281cb158be3191c500524fbc5f397a25e03 Mon Sep 17 00:00:00 2001
-+From: Nick Cao <nickcao@nichi.co>
-+Date: Sun, 15 Jan 2023 20:15:55 +0800
-+Subject: [PATCH] tpm2_context_init: fix driver name checking
-+
-+https://github.com/systemd/systemd/commit/542dbc623e introduced
-+additional checks for tpm2 driver names, namely ensuring the driver
-+name, when concated with "libtss2-tcti-" and ".so.0", generates a valid
-+filename (with no '/' inside).
-+
-+For example, if the driver is name "device", the line
-+  fn = strjoina("libtss2-tcti-", driver, ".so.0")
-+would yield "libtss2-tcti-device.so.0", passing the check. And the
-+filename is then passed to dlopen for loading the driver.
-+
-+Our current approach for systemd to correctly locate these dynamically
-+loaded libraries is to patch the filenames to include their absolute
-+path. Thus the line mentioned above is patched into
-+  fn = strjoina("/nix/store/xxxxxxx-tpm2-tss-3.2.0/lib/libtss2-tcti-", driver, ".so.0")
-+yielding "/nix/store/xxxxxxx-tpm2-tss-3.2.0/lib/libtss2-tcti-device.so.0",
-+tripping the check.
-+
-+This patch relaxes the check to also accept absolute paths, by replacing
-+filename_is_valid with path_is_valid.
-+---
-+ src/shared/tpm2-util.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/shared/tpm2-util.c b/src/shared/tpm2-util.c
-+index ba8dfb041d..7de5d5fc77 100644
-+--- a/src/shared/tpm2-util.c
-++++ b/src/shared/tpm2-util.c
-+@@ -192,7 +192,7 @@ int tpm2_context_init(const char *device, struct tpm2_context *ret) {
-+                 fn = strjoina("libtss2-tcti-", driver, ".so.0");
-+ 
-+                 /* Better safe than sorry, let's refuse strings that cannot possibly be valid driver early, before going to disk. */
-+-                if (!filename_is_valid(fn))
-++                if (!path_is_valid(fn))
-+                         return log_error_errno(SYNTHETIC_ERRNO(EINVAL), "TPM2 driver name '%s' not valid, refusing.", driver);
-+ 
-+                 dl = dlopen(fn, RTLD_NOW);
-+-- 
-+2.39.0
-+
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 22cb8f7cb0a2..171227de9cfc 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -166,6 +166,7 @@ stdenv.mkDerivation {
-     ./0016-pkg-config-derive-prefix-from-prefix.patch
-     ./0017-inherit-systemd-environment-when-calling-generators.patch
-     ./0018-core-don-t-taint-on-unmerged-usr.patch
-+    ./0019-tpm2_context_init-fix-driver-name-checking.patch
-   ] ++ lib.optional stdenv.hostPlatform.isMusl (
-     let
-       oe-core = fetchzip {
+Edit(bobby285271): This closes #201098 @wegank
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214384
+base-commit: 3c6cb991d1375c899d7ac7cedd8eb6b3aadf0896
