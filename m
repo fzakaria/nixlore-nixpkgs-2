@@ -1,29 +1,17 @@
 From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/kubo: unmount on stop
-Date: Fri, 03 Feb 2023 17:27:48 +0000
-Message-ID: <213816.rc1096063004@nixpkgs.nixlore.dev>
-In-Reply-To: <213816.patch.6086d8577737@nixpkgs.nixlore.dev>
-References: <213816@nixpkgs.nixlore.dev> <213816.patch.6086d8577737@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 17:32:43 +0000
+Message-ID: <213816.c1416184832@nixpkgs.nixlore.dev>
+In-Reply-To: <213816@nixpkgs.nixlore.dev>
+References: <213816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213816#discussion_r1096063004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213816#issuecomment-1416184832
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
-> @@ -278,6 +278,11 @@ in
->              } \
->            | ipfs --offline config replace -
->        '';
-> +      postStop = mkIf cfg.autoMount ''
-> +        # After an unclean shutdown the fuse mounts at ${cfg.ipnsMountDir} and ${cfg.ipfsMountDir} are locked
-> +        umount ${cfg.ipnsMountDir} || true
-> +        umount ${cfg.ipfsMountDir} || true
-
-```suggestion
-        umount --quiet '${cfg.ipnsMountDir}' || true
-        umount --quiet '${cfg.ipfsMountDir}' || true
-```
-I suggest adding `--quiet` to suppress "not mounted" error messages and to add quotes in case the paths contain spaces or other weird characters.
+So that means, that the fuse functionality is no longer broken, right?
+In that case you probably want to reenable the test: https://github.com/NixOS/nixpkgs/blob/2430a6c162adb675590244a4ef27f2c12b5910e2/nixos/tests/kubo.nix#L57-L59
+You could also extend the test to kill the daemon process and then restart the systemd unit to see if it succeeds. The test should fail without the changes in this PR and succeed with them.
