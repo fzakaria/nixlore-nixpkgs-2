@@ -1,17 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaffeine: enable v4l support
-Date: Sat, 28 Jan 2023 09:27:24 +0000
-Message-ID: <180963.r1273878815@nixpkgs.nixlore.dev>
-In-Reply-To: <180963@nixpkgs.nixlore.dev>
-References: <180963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: add setup hook for PICO_SDK_PATH variable
+Date: Fri, 03 Feb 2023 00:39:30 +0000
+Message-ID: <180970.rc1095233144@nixpkgs.nixlore.dev>
+In-Reply-To: <180970.patch.8637764d1c3f@nixpkgs.nixlore.dev>
+References: <180970@nixpkgs.nixlore.dev> <180970.patch.8637764d1c3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180963#pullrequestreview-1273878815
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180970#discussion_r1095233144
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/pico-sdk/default.nix b/pkgs/development/libraries/pico-sdk/default.nix
+> @@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ cmake ];
+> +  dontPatchelf = true;
 
-`kaffeine: libv4l dependency added` -> `kaffeine: enable v4l support`
+Why?
