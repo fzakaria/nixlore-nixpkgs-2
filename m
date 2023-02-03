@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.aio-pika: init at 8.3.0
-Date: Fri, 03 Feb 2023 12:44:29 +0000
-Message-ID: <214187.c1415822780@nixpkgs.nixlore.dev>
-In-Reply-To: <214187@nixpkgs.nixlore.dev>
-References: <214187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b4: 0.10.1 -> 0.12.1
+Date: Fri, 03 Feb 2023 12:45:24 +0000
+Message-ID: <214329.r1282908798@nixpkgs.nixlore.dev>
+In-Reply-To: <214329@nixpkgs.nixlore.dev>
+References: <214329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214187#issuecomment-1415822780
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214329#pullrequestreview-1282908798
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.aiormq python3Packages.aio-pika
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
