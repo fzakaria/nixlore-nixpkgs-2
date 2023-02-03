@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.msal: 1.20.0 -> 1.21.0
-Date: Fri, 03 Feb 2023 10:25:21 +0000
-Message-ID: <214345.patch.6d7a6cc671a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.msal: add changelog to meta
+Date: Fri, 03 Feb 2023 10:25:22 +0000
+Message-ID: <214345.patch.7fd022a59ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <214345@nixpkgs.nixlore.dev>
 References: <214345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214345/commits/6d7a6cc671a1cee0b6a83f8993f652d703379a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214345/commits/7fd022a59ca8526986ca74cee537a24f19f9f578
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/msal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
-index b00a7703cf05..ce1202413763 100644
+index ce1202413763..336439824140 100644
 --- a/pkgs/development/python-modules/msal/default.nix
 +++ b/pkgs/development/python-modules/msal/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "msal";
--  version = "1.20.0";
-+  version = "1.21.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-eDRM1MkdYTSlk7Xj5FVB5mbje3R/+KYxbDZo3R5qtrI=";
-+    hash = "sha256-lrXIZ4MP0Rbl99DsjvGyOLTNpNGuqG2P7PUYJg4Tb78=";
+@@ -35,6 +35,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library to access the Microsoft Cloud by supporting authentication of users with Microsoft Azure Active Directory accounts (AAD) and Microsoft Accounts (MSA) using industry standard OAuth2 and OpenID Connect";
+     homepage = "https://github.com/AzureAD/microsoft-authentication-library-for-python";
++    changelog = "https://github.com/AzureAD/microsoft-authentication-library-for-python/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kamadorueda ];
    };
- 
-   propagatedBuildInputs = [
