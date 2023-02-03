@@ -1,39 +1,109 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wapiti: 3.1.3 -> 3.1.6
-Date: Fri, 03 Feb 2023 10:34:04 +0000
-Message-ID: <214349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.arsenic: init at 21.8
+Date: Fri, 03 Feb 2023 10:34:05 +0000
+Message-ID: <214349.patch.ad9a2fa941a2@nixpkgs.nixlore.dev>
+In-Reply-To: <214349@nixpkgs.nixlore.dev>
+References: <214349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214349/commits/ad9a2fa941a23faed448c70556831c35cbbc8d61
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214349
-base-commit: 3bc57a4bdc4953989e34891f180d318588700687
+ .../python-modules/arsenic/default.nix        | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/arsenic/default.nix
+
+diff --git a/pkgs/development/python-modules/arsenic/default.nix b/pkgs/development/python-modules/arsenic/default.nix
+new file mode 100644
+index 000000000000..e2c929b25147
+--- /dev/null
++++ b/pkgs/development/python-modules/arsenic/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, aiohttp
++, attrs
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, poetry-core
++, pytestCheckHook
++, pythonRelaxDepsHook
++, pythonOlder
++, structlog
++}:
++
++buildPythonPackage rec {
++  pname = "arsenic";
++  version = "21.8";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "HENNGE";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-fsLo22PR9WdX2FazPgr8B8dFq6EM1LLTpRFGEm/ymCE=";
++  };
++
++  patches = [
++    # Switch to poetry-core, https://github.com/HENNGE/arsenic/pull/160
++    (fetchpatch {
++      name = "switch-to-poetry-core.patch";
++      url = "https://github.com/HENNGE/arsenic/commit/ca82894a5f1e832ab9283a245258b334bdd48855.patch";
++      hash = "sha256-ECCUaJF4MRmFOKH1C6HowJ+zmbEPPiS7h9DlKw5otZc=";
++    })
++  ];
++
++  pythonRelaxDeps = [
++    "structlog"
++  ];
++
++  nativeBuildInputs = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    attrs
++    structlog
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Depends on asyncio_extras which is not longer maintained
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "arsenic"
++  ];
++
++  meta = with lib; {
++    description = "WebDriver implementation for asyncio and asyncio-compatible frameworks";
++    homepage = "https://github.com/HENNGE/arsenic/";
++    changelog = "https://github.com/HENNGE/arsenic/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 09dbaf7ea32e..30b3867fead2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -600,6 +600,8 @@ self: super: with self; {
+ 
+   arrow = callPackage ../development/python-modules/arrow { };
+ 
++  arsenic = callPackage ../development/python-modules/arsenic { };
++
+   arviz = callPackage ../development/python-modules/arviz { };
+ 
+   arxiv2bib = callPackage ../development/python-modules/arxiv2bib { };
