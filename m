@@ -1,16 +1,15 @@
-From: "rei284" <rei284@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-papirus-folders: init at unstable-2023-02-03
-Date: Fri, 03 Feb 2023 14:26:50 +0000
-Message-ID: <214372.c1415944393@nixpkgs.nixlore.dev>
-In-Reply-To: <214372@nixpkgs.nixlore.dev>
-References: <214372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Fri, 03 Feb 2023 14:30:31 +0000
+Message-ID: <214193.c1415948712@nixpkgs.nixlore.dev>
+In-Reply-To: <214193@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214372#issuecomment-1415944393
-X-GitHub-Login: rei284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#issuecomment-1415948712
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've messed up quite a bit, wow force-pushing is dangerous, how unsurprising.
-My original PR was: #207211
+I've restricted this to `x86_64-linux` for now, as I don't have a way of testing others. I know for sure there will be tweaks needed in the build for `aarch64`.
