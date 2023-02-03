@@ -1,56 +1,18 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.policy-sentry: add changelog to meta
-Date: Fri, 03 Feb 2023 11:20:49 +0000
-Message-ID: <214354.patch.d21f09e370dc@nixpkgs.nixlore.dev>
-In-Reply-To: <214354@nixpkgs.nixlore.dev>
-References: <214354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] anuko-time-tracker: init at 1.22.19.5806
+Date: Fri, 03 Feb 2023 11:28:01 +0000
+Message-ID: <214063.r1282814071@nixpkgs.nixlore.dev>
+In-Reply-To: <214063@nixpkgs.nixlore.dev>
+References: <214063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214354/commits/d21f09e370dcf7977a1370913397e224f770b398
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214063#pullrequestreview-1282814071
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/policy-sentry/default.nix          | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Looks fine so far, but your missing the release note changes, you can look at the release file here nixos/doc/manual/release-notes/[rl-2305.section.md](http://rl-2305.section.md/) and here is the manual describing the contribution steps. https://nixos.org/manual/nixos/unstable/#chap-contributing
 
-diff --git a/pkgs/development/python-modules/policy-sentry/default.nix b/pkgs/development/python-modules/policy-sentry/default.nix
-index 993216a2005e..bfb804911084 100644
---- a/pkgs/development/python-modules/policy-sentry/default.nix
-+++ b/pkgs/development/python-modules/policy-sentry/default.nix
-@@ -13,13 +13,15 @@
- buildPythonPackage rec {
-   pname = "policy-sentry";
-   version = "0.12.6";
--  disabled = pythonOlder "3.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "salesforce";
-     repo = "policy_sentry";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-odtMbPHty3NUqz+4UAw+8dsK6AMZer41/BAX8cK5Rek=";
-+    hash = "sha256-odtMbPHty3NUqz+4UAw+8dsK6AMZer41/BAX8cK5Rek=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -34,11 +36,14 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "policy_sentry" ];
-+  pythonImportsCheck = [
-+    "policy_sentry"
-+  ];
- 
-   meta = with lib; {
-     description = "Python module for generating IAM least privilege policies";
-     homepage = "https://github.com/salesforce/policy_sentry";
-+    changelog = "https://github.com/salesforce/policy_sentry/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-   };
+It would also be nice if you could add a Service, you can find examples for that in nixos/modules/services/
+I would recommand you look at some other php service
