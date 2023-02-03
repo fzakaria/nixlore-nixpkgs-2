@@ -1,15 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "mmisono" <mmisono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emblem: init at 1.1.0
-Date: Fri, 03 Feb 2023 07:45:19 +0000
-Message-ID: <213740.c1415251511@nixpkgs.nixlore.dev>
-In-Reply-To: <213740@nixpkgs.nixlore.dev>
-References: <213740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpftrace: 0.16.0 -> 0.17.0
+Date: Fri, 03 Feb 2023 08:17:44 +0000
+Message-ID: <214001.c1415316102@nixpkgs.nixlore.dev>
+In-Reply-To: <214001@nixpkgs.nixlore.dev>
+References: <214001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213740#issuecomment-1415251511
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214001#issuecomment-1415316102
+X-GitHub-Login: mmisono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The log says it returns an HTTP error of 503. This is most likely due to the GNOME systems outage that happened shortly after at the time of the initial PR.
+Sure, I cherry-pick-ed and also the test passed on my environment.
