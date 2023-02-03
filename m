@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hidapi: 0.12.0 -> 0.13.1
-Date: Fri, 03 Feb 2023 00:19:04 +0000
-Message-ID: <210349.merged.1675383544@nixpkgs.nixlore.dev>
-In-Reply-To: <210349@nixpkgs.nixlore.dev>
-References: <210349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmk: Use pep517 based setuptools build
+Date: Fri, 03 Feb 2023 01:10:34 +0000
+Message-ID: <210235.merged.1675386634@nixpkgs.nixlore.dev>
+In-Reply-To: <210235@nixpkgs.nixlore.dev>
+References: <210235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210349
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210235
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 88536ae11283964e7987e83d59aa93500a1105d6.
+Merged into master as f2cc6232ec6e77b4c16294f29c2cb1ec1f55d286.
