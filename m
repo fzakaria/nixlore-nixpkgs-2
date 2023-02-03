@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flask-babel: 2.0.0 -> 3.0.0
-Date: Fri, 03 Feb 2023 01:02:57 +0000
-Message-ID: <211654.merged.1675386177@nixpkgs.nixlore.dev>
-In-Reply-To: <211654@nixpkgs.nixlore.dev>
-References: <211654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildGoModule: make the vendor fetcher error if it is empty
+Date: Fri, 03 Feb 2023 05:35:17 +0000
+Message-ID: <212024.c1415024424@nixpkgs.nixlore.dev>
+In-Reply-To: <212024@nixpkgs.nixlore.dev>
+References: <212024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211654
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212024#issuecomment-1415024424
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 996e5a71c53481875c9a77aff29e7a0141d96801.
+@ofborg build evmdis lnch phylactery statik vimPlugins.vim-hexokinase
