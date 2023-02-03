@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Fri, 03 Feb 2023 21:37:48 +0000
-Message-ID: <213403.rc1096306049@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 21:44:43 +0000
+Message-ID: <213403.rc1096310588@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.rc1096238747@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.rc1096238747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096306049
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096310588
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Note that these criteria are not incompatible: if you build a python project that has a build script written in python, python will belong to both `buildInputs` and `nativeBuildInputs`.
 
-we've had a quick look around and `inkscape-with-extensions` adds a python env to both. not sure whether that's a good example though :/
+Another possiblity is gdk-pixbuf, which is both a lib and a setup hook. but this one is far from obvious though.
