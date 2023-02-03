@@ -1,13 +1,13 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.lists.ifilter0: init
-Date: Fri, 03 Feb 2023 19:11:25 +0000
-Message-ID: <214021.rc1096179195@nixpkgs.nixlore.dev>
-In-Reply-To: <214021.patch.6861ef7707a5@nixpkgs.nixlore.dev>
-References: <214021@nixpkgs.nixlore.dev> <214021.patch.6861ef7707a5@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 19:19:41 +0000
+Message-ID: <214021.rc1096186535@nixpkgs.nixlore.dev>
+In-Reply-To: <214021.rc1096179195@nixpkgs.nixlore.dev>
+References: <214021@nixpkgs.nixlore.dev> <214021.rc1096179195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1096179195
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1096186535
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        else count
 > +      ) 0 includeList;
 
-If this is indeed more efficient/otherwise preferrable to `length ∘ filter`, maybe we should make it a function as well
+What function are you thinking of here? Because this code here counts the number of `true` elements, I don't think that has a lot of applications
