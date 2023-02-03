@@ -1,17 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] various: unpin openssl_1_1
-Date: Fri, 03 Feb 2023 22:27:07 +0000
-Message-ID: <210458.r1283830714@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 22:27:21 +0000
+Message-ID: <210458.merged.1675463241@nixpkgs.nixlore.dev>
 In-Reply-To: <210458@nixpkgs.nixlore.dev>
 References: <210458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458#pullrequestreview-1283830714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as 95642fb287d3ea743d0401770f0b2043646d0032.
