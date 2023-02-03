@@ -1,23 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s0ix-selftest-tool: init at 2022-11-04
-Date: Fri, 03 Feb 2023 05:19:36 +0000
-Message-ID: <214238.rc1095364841@nixpkgs.nixlore.dev>
-In-Reply-To: <214238.patch.83838cf7b75a@nixpkgs.nixlore.dev>
-References: <214238@nixpkgs.nixlore.dev> <214238.patch.83838cf7b75a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefem: init at unstable-2023-02-27
+Date: Fri, 03 Feb 2023 05:21:32 +0000
+Message-ID: <214155.rc1095365633@nixpkgs.nixlore.dev>
+In-Reply-To: <214155.patch.f8c7fb46d699@nixpkgs.nixlore.dev>
+References: <214155@nixpkgs.nixlore.dev> <214155.patch.f8c7fb46d699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214238#discussion_r1095364841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214155#discussion_r1095365633
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -39006,4 +39006,6 @@ with pkgs;
->    resgate = callPackage ../servers/resgate { };
->  
->    oversteer = callPackage ../applications/misc/oversteer { };
+> diff --git a/pkgs/applications/science/physics/freefem/default.nix b/pkgs/applications/science/physics/freefem/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
 > +
-> +  s0ix-selftest-tool = callPackage ../tools/system/s0ix-selftest-tool { };
+> +  outputs = [ "out" ];
+> +  enableParallelBuilding = true;
+> +
+> +  configureFlags = [ "--enable-optim" ];
+> +
+> +  # Currently this fails with 1 test
+> +  # doCheck = true;
 
-Keep the file roughly alphabetically sorted, don't just add it at bottom.
+Can we disable just that one failing test.
