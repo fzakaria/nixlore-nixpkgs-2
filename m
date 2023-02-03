@@ -1,15 +1,15 @@
-From: "timfenney" <timfenney@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some Manual Section(s) have Contents not in Section Table of Contents
-Date: Fri, 03 Feb 2023 04:40:42 +0000
-Message-ID: <213690.c1414929903@nixpkgs.nixlore.dev>
-In-Reply-To: <213690@nixpkgs.nixlore.dev>
-References: <213690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda: 22.3.5 -> 22.3.11
+Date: Fri, 03 Feb 2023 05:50:40 +0000
+Message-ID: <213674.c1415049139@nixpkgs.nixlore.dev>
+In-Reply-To: <213674@nixpkgs.nixlore.dev>
+References: <213674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213690#issuecomment-1414929903
-X-GitHub-Login: timfenney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213674#issuecomment-1415049139
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk what do you think?
+From the man himself ! Much appreciated ! Best of luck with the amazing product !
