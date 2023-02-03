@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.spacy: 3.4.4 -> 3.5.0
-Date: Fri, 03 Feb 2023 11:00:31 +0000
-Message-ID: <214332.merged.1675422031@nixpkgs.nixlore.dev>
-In-Reply-To: <214332@nixpkgs.nixlore.dev>
-References: <214332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_testing_bcachefs: 6.1.9-unstable-2022-12-29 -> 6.1.3-unstable-2023-02-01
+Date: Fri, 03 Feb 2023 11:06:07 +0000
+Message-ID: <214265.c1415717034@nixpkgs.nixlore.dev>
+In-Reply-To: <214265@nixpkgs.nixlore.dev>
+References: <214265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214332
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214265#issuecomment-1415717034
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fd0c4dbe480683ca2256f66ba330ae2261d08a2.
+> @PedroHLC have you run the `nix-build nixpkgs/ -A nixosTests.bcachefs`? When the test succeeds, it's generally good to merge. That way a version bump is not a lot of effort.
+> 
+> Thanks for helping to maintain the package! sparkles
+
+Yeah, but I also wanted to run nixpkgs-review to easily build the out-of-tree modules. But it was failing due to another user's evaluation issue. Meanwhile, I went to sleep and woke-up with superherointj's results.
