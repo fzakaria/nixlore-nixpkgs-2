@@ -1,56 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgadmin: fix build by override flask-babel with an older version
-Date: Fri, 03 Feb 2023 06:56:07 +0000
-Message-ID: <214310.patch.d8a1576b4742@nixpkgs.nixlore.dev>
-In-Reply-To: <214310@nixpkgs.nixlore.dev>
-References: <214310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgadmin: pin flask-babel to fix build failure
+Date: Fri, 03 Feb 2023 06:56:26 +0000
+Message-ID: <214311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214310/commits/d8a1576b47421ac4b16c950d4aa0e2ac6d0e5672
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214311
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pgadmin/default.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-index 0d0b63711d2c..80bd6c673dfc 100644
---- a/pkgs/tools/admin/pgadmin/default.nix
-+++ b/pkgs/tools/admin/pgadmin/default.nix
-@@ -104,6 +104,33 @@ let
-         final.pythonPackages.pyqrcode
-       ];
-     });
-+
-+    flask-babel = final.buildPythonPackage rec {
-+      pname = "Flask-Babel";
-+      version = "2.0.0";
-+
-+      src = final.fetchPypi {
-+        inherit pname version;
-+        sha256 = "f9faf45cdb2e1a32ea2ec14403587d4295108f35017a7821a2b1acb8cfd9257d";
-+      };
-+
-+      propagatedBuildInputs = with final; [
-+        flask
-+        babel
-+        jinja2
-+        pytz
-+        speaklater
-+      ];
-+
-+      unittestFlagsArray = [ "-s" "tests" ];
-+
-+      meta = with lib; {
-+        description = "Adds i18n/l10n support to Flask applications";
-+        license = licenses.bsd2;
-+        maintainers = [ ];
-+        homepage = "https://github.com/python-babel/flask-babel";
-+      };
-+    };
-   });
- 
- in
+pgadmin needs an older version of flask-security-too, which is incompatible with the update of flask-babel from #211654
+
+This commit pins the version.
+
+Note: `nixpkgs-review` hangs right now.  Will test later (But shouldn't have any impact. No packages depend on `pgadmin`)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214311
+base-commit: 89fae351e4a69b429182e6ffdd348202dd28522e
