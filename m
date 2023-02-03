@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-canary: 0.0.145 -> 0.0.146
-Date: Fri, 03 Feb 2023 18:35:59 +0000
-Message-ID: <214401.patch.a1066c41c43a@nixpkgs.nixlore.dev>
-In-Reply-To: <214401@nixpkgs.nixlore.dev>
-References: <214401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libgovirt: 0.3.8 -> 0.3.9, virt-viewer: touchups
+Date: Fri, 03 Feb 2023 18:37:17 +0000
+Message-ID: <214384.rc1096137536@nixpkgs.nixlore.dev>
+In-Reply-To: <214384.patch.d8ed555748b0@nixpkgs.nixlore.dev>
+References: <214384@nixpkgs.nixlore.dev> <214384.patch.d8ed555748b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214401/commits/a1066c41c43a5f08ff5cb87aba1b2d7ffa878e13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214384#discussion_r1096137536
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
+> @@ -1,46 +1,46 @@
+> [...]
+> +    sha256 = "sha256-sS/DV58tAH5D/vHcwPSz+MEHDC+2o/WLI8U8dmJDIXw=";
+>    };
+>  
+> -  patches = lib.optionals stdenv.isDarwin [
+> -    # The flag breaks the build on darwin and doesn't seem necessary
+> -    ./no-version-script-ld-flag.patch
+> +  # https://gitlab.gnome.org/GNOME/libgovirt/-/issues/9
+> +  patches = [
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index a6d7bf7276e3..fdfb992192b3 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -3,7 +3,7 @@ let
-   versions = if stdenv.isLinux then {
-     stable = "0.0.24";
-     ptb = "0.0.38";
--    canary = "0.0.145";
-+    canary = "0.0.146";
-   } else {
-     stable = "0.0.264";
-     ptb = "0.0.59";
-@@ -22,7 +22,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        sha256 = "sha256-TF+7SnCTsbh+Z8AeEESEFVLSpD3c5HOAwpU1UBuB1BU=";
-+        sha256 = "sha256-5GiG+RGqwHUdIeSVWpbaIw3sTuZbvIQeetXSEvSqTls=";
-       };
-     };
-     x86_64-darwin = {
+Comments should go next to patches so that when another patch is added, they do not get orphaned:
+
+```suggestion
+  patches = [
+    # https://gitlab.gnome.org/GNOME/libgovirt/-/issues/9
+```
