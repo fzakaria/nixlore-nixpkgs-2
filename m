@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.11] wiimms-iso-tools: 3.02a -> 3.05a
-Date: Fri, 03 Feb 2023 01:25:11 +0000
-Message-ID: <214289.merged.1675387511@nixpkgs.nixlore.dev>
-In-Reply-To: <214289@nixpkgs.nixlore.dev>
-References: <214289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ena: 2.8.0 -> 2.8.2
+Date: Fri, 03 Feb 2023 01:30:48 +0000
+Message-ID: <214291.c1414589860@nixpkgs.nixlore.dev>
+In-Reply-To: <214291@nixpkgs.nixlore.dev>
+References: <214291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214289
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214291#issuecomment-1414589860
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as cdbb3c81fb98c546bd5901e5f36024fd961cff37.
+Just noticed the broken notation is outdated.
+
+> broken = kernel.kernelAtLeast "5.17";
+
+It should be removed and re-checked.
