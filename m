@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: add lalrpop
-Date: Fri, 03 Feb 2023 06:09:41 +0000
-Message-ID: <211930.c1415081812@nixpkgs.nixlore.dev>
-In-Reply-To: <211930@nixpkgs.nixlore.dev>
-References: <211930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-cim: init at 5.1
+Date: Fri, 03 Feb 2023 06:10:37 +0000
+Message-ID: <211814.rc1095389557@nixpkgs.nixlore.dev>
+In-Reply-To: <211814.patch.9b3774cc90f4@nixpkgs.nixlore.dev>
+References: <211814@nixpkgs.nixlore.dev> <211814.patch.9b3774cc90f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211930#issuecomment-1415081812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211814#discussion_r1095389557
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message should be `tree-sitter-grammars.tree-sitter-lalrpop: init at <version>`
+> diff --git a/pkgs/development/compilers/gnu-cim/default.nix b/pkgs/development/compilers/gnu-cim/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    for fname in lib/{simulation,simset}.c; do
+> +      substituteInPlace "$fname" \
+> +        --replace \
+> +          '#include "../../lib/cim.h"' \
+> +          '#include "../lib/cim.h"'
+> +    done
+
+Is this an upstream issue?
