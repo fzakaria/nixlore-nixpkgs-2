@@ -1,28 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sylvorg" <sylvorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: macos support
-Date: Fri, 03 Feb 2023 21:21:30 +0000
-Message-ID: <214420.rc1096295102@nixpkgs.nixlore.dev>
-In-Reply-To: <214420.patch.9b9a5b6d5fc6@nixpkgs.nixlore.dev>
-References: <214420@nixpkgs.nixlore.dev> <214420.patch.9b9a5b6d5fc6@nixpkgs.nixlore.dev>
+Subject: Re: `error: cannot coerce a set to a string` when using `makePythonPath` on packages from the `unstable` or `master` channels
+Date: Fri, 03 Feb 2023 21:23:11 +0000
+Message-ID: <214264.c1416417140@nixpkgs.nixlore.dev>
+In-Reply-To: <214264@nixpkgs.nixlore.dev>
+References: <214264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214420#discussion_r1096295102
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214264#issuecomment-1416417140
+X-GitHub-Login: sylvorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/openboardview/default.nix b/pkgs/applications/science/electronics/openboardview/default.nix
-> @@ -24,22 +28,31 @@ stdenv.mkDerivation rec {
-> [...]
->        --replace "SDL2::SDL2main" ""
-> +    substituteInPlace CMakeLists.txt --replace "fixup_bundle" "#fixup_bundle"
->    '';
->  
->    cmakeFlags = [
->      "-DCMAKE_BUILD_TYPE=Release"
->      "-DGLAD_REPRODUCIBLE=On"
-> +    #"-DCMAKE_OSX_SYSROOT="
+ Overriding the `22.11` channel's `callPackage` and `makePythonPath` from `unstable` did not help, unfortunately; I ended up switching entirely to the `unstable` channel. Thanks either way!
 
-```suggestion
-```
+Also, whoops; second account. My bad! 😅
