@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.11] limesurvey: add knownVulnerabilities CVE-2022-48008 & CVE-2022-48010
-Date: Fri, 03 Feb 2023 20:41:38 +0000
-Message-ID: <214415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesurvey: add knownVulnerabilities CVE-2022-48008 & CVE-2022-48010
+Date: Fri, 03 Feb 2023 20:41:39 +0000
+Message-ID: <214415.patch.9cb42118960a@nixpkgs.nixlore.dev>
+In-Reply-To: <214415@nixpkgs.nixlore.dev>
+References: <214415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214415/commits/9cb42118960a0d4b6d5f92c33eb06bc1eb364134
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.11`, triggered by a label in #214406.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7fdbf909208e42bc190ba10972f837682e102526)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214415
-base-commit: 5f78e7b45713a5794cbe114c77583242da3cf875
+ pkgs/servers/limesurvey/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/servers/limesurvey/default.nix b/pkgs/servers/limesurvey/default.nix
+index d74e1a0fab64..2a5a0a2308b6 100644
+--- a/pkgs/servers/limesurvey/default.nix
++++ b/pkgs/servers/limesurvey/default.nix
+@@ -37,5 +37,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.limesurvey.org";
+     maintainers = with maintainers; [offline];
+     platforms = with platforms; unix;
++    knownVulnerabilities = [
++      "CVE-2022-48008"
++      "CVE-2022-48010"
++    ];
+   };
+ }
