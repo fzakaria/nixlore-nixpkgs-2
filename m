@@ -1,17 +1,17 @@
-From: "sylvorg" <sylvorg@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `error: cannot coerce a set to a string` when using `makePythonPath` on packages from the `unstable` or `master` channels
-Date: Fri, 03 Feb 2023 21:23:11 +0000
-Message-ID: <214264.c1416417140@nixpkgs.nixlore.dev>
-In-Reply-To: <214264@nixpkgs.nixlore.dev>
-References: <214264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] discord-canary: 0.0.145 -> 0.0.146
+Date: Fri, 03 Feb 2023 21:24:37 +0000
+Message-ID: <214416.r1283738124@nixpkgs.nixlore.dev>
+In-Reply-To: <214416@nixpkgs.nixlore.dev>
+References: <214416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214264#issuecomment-1416417140
-X-GitHub-Login: sylvorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214416#pullrequestreview-1283738124
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Overriding the `22.11` channel's `callPackage` and `makePythonPath` from `unstable` did not help, unfortunately; I ended up switching entirely to the `unstable` channel. Thanks either way!
+Approved.
 
-Also, whoops; second account. My bad! 😅
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
