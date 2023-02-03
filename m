@@ -1,85 +1,36 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] nixos-render-docs: add a test for running mypy
-Date: Fri, 03 Feb 2023 01:48:50 +0000
-Message-ID: <214292.patch.ea1f80433da1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] nixos/x11: fix some docs links
+Date: Fri, 03 Feb 2023 01:48:51 +0000
+Message-ID: <214292.patch.bbb35ed886f9@nixpkgs.nixlore.dev>
 In-Reply-To: <214292@nixpkgs.nixlore.dev>
 References: <214292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214292/commits/ea1f80433da138299ebfc474a3e0738215d91a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214292/commits/bbb35ed886f933f3c17afd655b41d659a5fba4b1
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pulling mypy into the build closure is unfortunately not reasonable, the
-closure for mypy is rather large and takes a long time to build. if we
-have the type checks hooked into CI we'll get most of the benefit though.
+the docbook stylesheets duplicated the target of these untitled links
+into their label, but we should do that in markdown instead.
 ---
- pkgs/tools/nix/nixos-render-docs/default.nix | 34 ++++++++++++++++----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ nixos/modules/services/x11/extra-layouts.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/nix/nixos-render-docs/default.nix b/pkgs/tools/nix/nixos-render-docs/default.nix
-index 55bbbd9ffa56..312bc8058245 100644
---- a/pkgs/tools/nix/nixos-render-docs/default.nix
-+++ b/pkgs/tools/nix/nixos-render-docs/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , python3
- , python3Minimal
-+, runCommand
- }:
+diff --git a/nixos/modules/services/x11/extra-layouts.nix b/nixos/modules/services/x11/extra-layouts.nix
+index 574657a50c82..9c88d12ca6f2 100644
+--- a/nixos/modules/services/x11/extra-layouts.nix
++++ b/nixos/modules/services/x11/extra-layouts.nix
+@@ -106,9 +106,9 @@ in
+       description = lib.mdDoc ''
+         Extra custom layouts that will be included in the xkb configuration.
+         Information on how to create a new layout can be found here:
+-        [](https://www.x.org/releases/current/doc/xorg-docs/input/XKB-Enhancing.html#Defining_New_Layouts).
++        <https://www.x.org/releases/current/doc/xorg-docs/input/XKB-Enhancing.html#Defining_New_Layouts>.
+         For more examples see
+-        [](https://wiki.archlinux.org/index.php/X_KeyBoard_extension#Basic_examples)
++        <https://wiki.archlinux.org/index.php/X_KeyBoard_extension#Basic_examples>
+       '';
+     };
  
- let
-@@ -21,9 +22,23 @@ let
-     markdown-it-py = markdown-it-py-no-tests;
-     disableTests = true;
-   };
-+
-+  makeDeps = pkgs: small:
-+    [ pkgs.frozendict ]
-+    ++ (
-+      if small
-+      then [
-+        markdown-it-py-no-tests
-+        mdit-py-plugins-no-tests
-+      ]
-+      else [
-+        pkgs.markdown-it-py
-+        pkgs.mdit-py-plugins
-+      ]
-+    );
- in
- 
--python.pkgs.buildPythonApplication {
-+python.pkgs.buildPythonApplication rec {
-   pname = "nixos-render-docs";
-   version = "0.0";
-   format = "pyproject";
-@@ -47,14 +62,21 @@ python.pkgs.buildPythonApplication {
-     python.pkgs.pytestCheckHook
-   ];
- 
--  propagatedBuildInputs = [
--    markdown-it-py-no-tests
--    mdit-py-plugins-no-tests
--    python.pkgs.frozendict
--  ];
-+  propagatedBuildInputs = makeDeps python.pkgs true;
- 
-   pytestFlagsArray = [ "-vvrP" "tests/" ];
- 
-+  # NOTE this is a CI test rather than a build-time test because we want to keep the
-+  # build closures small. mypy has an unreasonably large build closure for docs builds.
-+  passthru.tests.typing = runCommand "${pname}-mypy" {
-+    nativeBuildInputs = [
-+      (python3.withPackages (p: [ p.mypy p.pytest ] ++ makeDeps p false))
-+    ];
-+  } ''
-+    mypy --strict ${src}
-+    touch $out
-+  '';
-+
-   meta = with lib; {
-     description = "Renderer for NixOS manual and option docs";
-     license = licenses.mit;
