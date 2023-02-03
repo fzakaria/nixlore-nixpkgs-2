@@ -1,40 +1,46 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] ngtcp2-gnutls: 0.12.1 -> 0.13.0
-Date: Fri, 03 Feb 2023 15:15:30 +0000
-Message-ID: <214378.patch.7755cf6045ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] trivy: 0.36.1 -> 0.37.1
+Date: Fri, 03 Feb 2023 15:15:31 +0000
+Message-ID: <214378.patch.2c878fc0cc81@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/7755cf6045ef177447adfc79d8b98970ee56c82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/2c878fc0cc8134b3d07dc884bdbdf07df6214bda
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngtcp2/ngtcp2/releases/tag/v0.13.0
-knot-dns-3.2.5 dropped compatibility with older versions.
----
- pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/aquasecurity/trivy/compare/v0.36.1...v0.37.1
 
-diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
-index ac8dec44412d..ef73f06e34a1 100644
---- a/pkgs/development/libraries/ngtcp2/gnutls.nix
-+++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
-@@ -6,13 +6,13 @@
+Changelog: https://github.com/aquasecurity/trivy/releases/tag/v0.37.1
+---
+ pkgs/tools/admin/trivy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index c162521870ba..e68b565d0581 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -5,17 +5,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "ngtcp2";
--  version = "0.12.1";
-+  version = "0.13.0";
+ buildGoModule rec {
+   pname = "trivy";
+-  version = "0.36.1";
++  version = "0.37.1";
  
    src = fetchFromGitHub {
-     owner = "ngtcp2";
-     repo = "ngtcp2";
+     owner = "aquasecurity";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-nUUbGNxr2pGiEoYbArHppNE29rki9SM/3MZWMS9HmqY=";
-+    sha256 = "sha256-rKEF5R1GubgFiblmdTqh26PxTRxIqXUJHxj0Qwd3N00=";
+-    sha256 = "sha256-V6x7xILG2/mg95S3qv8pM6ZVXWmh1iHMvDVEfidHau4=";
++    sha256 = "sha256-4kjsNaiXnmJk88ivVnpTemOOc/asKrcZLGpO8gtV0J8=";
    };
+   # hash missmatch on across linux and darwin
+   proxyVendor = true;
+-  vendorSha256 = "sha256-qTtx8+D288RT3wOdmvUXVeHx4GwIyCyCnO/sQW0blIU=";
++  vendorSha256 = "sha256-qI29Qb8im9Xii83ayG1jZtZsrsAT0JQOcuKOM7VYro0=";
  
-   outputs = [ "out" "dev" ];
+   excludedPackages = "misc";
+ 
