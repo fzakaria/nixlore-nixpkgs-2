@@ -1,17 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/kubo: unmount on stop
-Date: Fri, 03 Feb 2023 17:32:43 +0000
-Message-ID: <213816.c1416184832@nixpkgs.nixlore.dev>
-In-Reply-To: <213816@nixpkgs.nixlore.dev>
-References: <213816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 0.213.0 -> 0.214.0
+Date: Fri, 03 Feb 2023 17:41:38 +0000
+Message-ID: <213808.merged.1675446098@nixpkgs.nixlore.dev>
+In-Reply-To: <213808@nixpkgs.nixlore.dev>
+References: <213808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213816#issuecomment-1416184832
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213808
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that means, that the fuse functionality is no longer broken, right?
-In that case you probably want to reenable the test: https://github.com/NixOS/nixpkgs/blob/2430a6c162adb675590244a4ef27f2c12b5910e2/nixos/tests/kubo.nix#L57-L59
-You could also extend the test to kill the daemon process and then restart the systemd unit to see if it succeeds. The test should fail without the changes in this PR and succeed with them.
+Merged into master as a59fe7abba1be9e515e7333005ff8a36f86876b2.
