@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint-plugins.tflint-ruleset-aws: 0.17.1 -> 0.21.2
-Date: Fri, 03 Feb 2023 10:38:05 +0000
-Message-ID: <214335.merged.1675420685@nixpkgs.nixlore.dev>
-In-Reply-To: <214335@nixpkgs.nixlore.dev>
-References: <214335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-toml: 0.10.8.1 -> 0.10.8.2
+Date: Fri, 03 Feb 2023 10:38:23 +0000
+Message-ID: <214327.c1415664587@nixpkgs.nixlore.dev>
+In-Reply-To: <214327@nixpkgs.nixlore.dev>
+References: <214327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214335
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214327#issuecomment-1415664587
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f21d403f806fe38d57d65db1ea83c243aabdee9.
+Needs to go to `staging`...
