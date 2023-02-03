@@ -1,41 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_031/100]_gnome-builder:_43.4_=E2=86=92_43.5?=
-Date: Fri, 03 Feb 2023 15:15:37 +0000
-Message-ID: <214378.patch.781678b78b92@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] palemoon: allow building with gcc 12
+Date: Fri, 03 Feb 2023 15:15:38 +0000
+Message-ID: <214378.patch.8e517baa88f4@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/781678b78b92f58d1239f964feb242a4a2115415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/8e517baa88f4a0e52e21b5b72b7e7c536a41d151
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/43.4...43.5
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/applications/editors/gnome-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index 337370a6ddb7..2518b6bd7d99 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -41,13 +41,13 @@
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+index 2101306e420f..05e40ae79054 100644
+--- a/pkgs/applications/networking/browsers/palemoon/default.nix
++++ b/pkgs/applications/networking/browsers/palemoon/default.nix
+@@ -40,7 +40,7 @@
+ assert stdenv.cc.isGNU;
+ assert with lib.strings; (
+   versionAtLeast stdenv.cc.version "7.1"
+-  && versionOlder stdenv.cc.version "12"
++  && versionOlder stdenv.cc.version "13"
+ );
  
  stdenv.mkDerivation rec {
-   pname = "gnome-builder";
--  version = "43.4";
-+  version = "43.5";
- 
-   outputs = [ "out" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "Hg1tZ4RcGb7J463VlpX5pTHXKg5UKyA6zJD7OBInwrw=";
-+    sha256 = "Rav15H1s4jzjTXjFcOgeBrIntD6ZoRMlcy7GXhskU+o=";
-   };
- 
-   patches = [
