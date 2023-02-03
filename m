@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] functionalplus: init at 0.2.18-p0
-Date: Fri, 03 Feb 2023 01:09:53 +0000
-Message-ID: <214197.merged.1675386593@nixpkgs.nixlore.dev>
-In-Reply-To: <214197@nixpkgs.nixlore.dev>
-References: <214197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: unstable-2022-06-01 -> unstable-2023-01-01
+Date: Fri, 03 Feb 2023 01:11:35 +0000
+Message-ID: <214256.c1414578343@nixpkgs.nixlore.dev>
+In-Reply-To: <214256@nixpkgs.nixlore.dev>
+References: <214256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214197
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214256#issuecomment-1414578343
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b84fb3002c3776ce01d6836e8e34ea00d71481c.
+> You should have kept the PR template.
+
+I disagree. Just noise.
+Which information you found necessary and wasn't available?
+I was doing batch work. Fixing all kernel modules that were broken.
