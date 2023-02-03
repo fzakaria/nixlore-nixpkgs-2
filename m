@@ -1,39 +1,27 @@
-From: "Matt Melling" <mattmelling@fastmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spacy: 3.4.4 -> 3.5.0
-Date: Fri, 03 Feb 2023 09:13:49 +0000
-Message-ID: <214332.patch.fe49042575ed@nixpkgs.nixlore.dev>
-In-Reply-To: <214332@nixpkgs.nixlore.dev>
-References: <214332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: init at 1.11.0
+Date: Fri, 03 Feb 2023 09:18:02 +0000
+Message-ID: <214193.rc1095535394@nixpkgs.nixlore.dev>
+In-Reply-To: <214193.rc1095110638@nixpkgs.nixlore.dev>
+References: <214193@nixpkgs.nixlore.dev> <214193.rc1095110638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214332/commits/fe49042575edd7970d43b8a5e388d59155fc39ae
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214193#discussion_r1095535394
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spacy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/multipass.nix b/nixos/modules/virtualisation/multipass.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = mdDoc ''
+> +          This option enables multipass, a daemon that manages
+> +          virtualised Ubuntu instances with a simple command
+> +          line interface.
+> +        '';
+> +      };
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index 6dae66a661ba..4fd3594b8826 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "spacy";
--  version = "3.4.4";
-+  version = "3.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5QDPLLXxhJRhp5KPomlwN1YGm9+3FVkGUkCvbQIIsIw=";
-+    hash = "sha256-/iAScBKZJ3iATZP3XOk3DViFcwcmOcODLOw49Uv35KU=";
-   };
- 
-   propagatedBuildInputs = [
+Thanks! Will change this.
