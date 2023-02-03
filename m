@@ -1,19 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell packages with separate bin outputs fail due to a reference cycle on aarch64-darwin
-Date: Fri, 20 Jan 2023 09:55:33 +0000
-Message-ID: <140774.c1398155235@nixpkgs.nixlore.dev>
-In-Reply-To: <140774@nixpkgs.nixlore.dev>
-References: <140774@nixpkgs.nixlore.dev>
+Subject: Re: evolution-ews: Crashes in GNOME
+Date: Fri, 03 Feb 2023 18:31:01 +0000
+Message-ID: <140853.c1416247760@nixpkgs.nixlore.dev>
+In-Reply-To: <140853@nixpkgs.nixlore.dev>
+References: <140853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140774#issuecomment-1398155235
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/140853#issuecomment-1416247760
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On linux this works because dead code elimination takes care of pruning unused constants in `Paths_`
+I was able to add an ews account successfully, but I'm hitting the same crash as soon as I add a Task. (The account didn't have any tasks before, so maybe that's the condition)
+After:
 
-On macOS it's most likely because of not enough DCE, I've only found https://gitlab.haskell.org/ghc/ghc/-/issues/11040 in ghc about this.
+```nix
+{
+  systemd.user.services.evolution-calendar-factory.environment.XDG_DATA_DIRS =
+    pkgs.glib.makeSchemaDataDirPath pkgs.evolution pkgs.evolution.name;
+}
+```
 
-cc @angerman @bgamari for help
+… the crash doesn't happen anymore.
+I can add, delete and sync server additions/deletions without issues so far.
+I'm failing to understand the patching business in https://github.com/NixOS/nixpkgs/pull/190960, so I'm not sure if that work around is wise. @symphorien ?
