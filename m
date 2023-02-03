@@ -1,19 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.findlib: explain how to bypass the dep conflict detection
-Date: Fri, 03 Feb 2023 19:58:47 +0000
-Message-ID: <214239.c1416339609@nixpkgs.nixlore.dev>
-In-Reply-To: <214239@nixpkgs.nixlore.dev>
-References: <214239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: update
+Date: Fri, 03 Feb 2023 19:59:44 +0000
+Message-ID: <214352.c1416340420@nixpkgs.nixlore.dev>
+In-Reply-To: <214352@nixpkgs.nixlore.dev>
+References: <214352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214239#issuecomment-1416339609
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214352#issuecomment-1416340420
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already there, as the last paragraph of https://nixos.org/manual/nixpkgs/unstable/#sec-language-ocaml-user-guide
+> @foolnotion please use grammars from `nvim-treesitter` instead, these should be more compatible
+> 
+> ```nix
+> {
+>   plugin = (nvim-treesitter.withPlugins (ps:
+>     with ps; [
+>       c
+>       cmake
+>       cpp
+>       latex
+>       lua
+>       python
+>     ]));
+> }
+> ```
 
-I thought as you were impacted and yet did not find the info, it would be good to put it in the error message.
-
-About rebuild count, should I target staging instead?
+@figsoda, thanks, using the grammars as you suggested resulted in a functional experience. I guess this PR can be closed then.
