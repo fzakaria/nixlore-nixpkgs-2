@@ -1,93 +1,39 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kind.sigs.k8s.io do not work properly with rootless containers
+Subject: [PATCH 1/1] python310Packages.thinc: 8.1.6 -> 8.1.7
 Date: Fri, 03 Feb 2023 15:50:12 +0000
-Message-ID: <214343.c1416054986@nixpkgs.nixlore.dev>
-In-Reply-To: <214343@nixpkgs.nixlore.dev>
-References: <214343@nixpkgs.nixlore.dev>
+Message-ID: <214382.patch.00ccca201770@nixpkgs.nixlore.dev>
+In-Reply-To: <214382@nixpkgs.nixlore.dev>
+References: <214382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214343#issuecomment-1416054986
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214382/commits/00ccca2017708dbff0f3427dd4a40dc284988845
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've change my configuration to:
-```
-{
-  environment.systemPackages = with pkgs; [
-    kind
-  ];
+---
+ pkgs/development/python-modules/thinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  virtualisation = {
-    docker = {
-      enable = true;
-      storageDriver = "btrfs";
-      rootless = {
-        enable = true;
-        setSocketVariable = true;
-      };
-    };
-    podman = {
-      enable = false;
-      # Create a `docker` alias for podman, to use it as a drop-in replacement
-      dockerCompat = true;
-      # Required for containers under podman-compose to be able to talk to each other.
-      defaultNetwork.dnsname.enable = true;
-    };
-  };
-```
-
-Same results:
-
-```
-$ podman
-The program 'podman' is not in your PATH. It is provided by several packages.
-You can make it available in an ephemeral shell by typing one of the following:
-  nix-shell -p podman
-  nix-shell -p podman-unwrapped
-
-$ docker version
-Client:
- Version:           20.10.21
- API version:       1.41
- Go version:        go1.19.4
- Git commit:        v20.10.21
- Built:             Thu Jan  1 00:00:00 1970
- OS/Arch:           linux/amd64
- Context:           default
- Experimental:      true
-
-Server:
- Engine:
-  Version:          20.10.21
-  API version:      1.41 (minimum version 1.12)
-  Go version:       go1.19.4
-  Git commit:       v20.10.21
-  Built:            Tue Jan  1 00:00:00 1980
-  OS/Arch:          linux/amd64
-  Experimental:     false
- containerd:
-  Version:          v1.6.10
-  GitCommit:        v1.6.10
- runc:
-  Version:          1.1.4
-  GitCommit:
- docker-init:
-  Version:          0.19.0
-  GitCommit:
-
-$ echo $DOCKER_HOST
-unix:///run/user/1000/docker.sock
-
-$ kind create cluster
-ERROR: failed to create cluster: running kind with rootless provider requires setting systemd property "Delegate=yes", see https://kind.sigs.k8s.io/docs/user/rootless/
-
-$ sudo systemctl show user@service.conf | grep Delegate
-Delegate=yes
-DelegateControllers=memory pids
-
-$
-```
-
-So the problem is not podman but the kind configuration.
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index f3c94bbb773a..e415bc17a7b3 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -29,14 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "thinc";
+-  version = "8.1.6";
++  version = "8.1.7";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-kkHDd2HwBP5oTmN9K02Lea3eurxk40OqHLoUT60sm0c=";
++    hash = "sha256-Dwj20fxQ4ovxiBTKKxyAfNTVmpMNcTRZpnXghsR3mvk=";
+   };
+ 
+   buildInputs = [
