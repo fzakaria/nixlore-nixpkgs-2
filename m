@@ -1,24 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.lists.ifilter0: init
-Date: Fri, 03 Feb 2023 18:54:13 +0000
-Message-ID: <214021.c1416269607@nixpkgs.nixlore.dev>
-In-Reply-To: <214021@nixpkgs.nixlore.dev>
-References: <214021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda: 2.6.2.2 -> 2.6.3
+Date: Fri, 03 Feb 2023 19:00:56 +0000
+Message-ID: <213896.c1416276376@nixpkgs.nixlore.dev>
+In-Reply-To: <213896@nixpkgs.nixlore.dev>
+References: <213896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#issuecomment-1416269607
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213896#issuecomment-1416276376
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On PM's @balsoft also asked why not just implement this as
-```nix
-pred: lst: map (a: a.el) (filter ({ idx, el }: pred idx el) (genList (idx: { inherit idx; el = elemAt lst idx; }) (length lst)))
-```
+Thanks a lot!
 
-Arguments against this are:
-- [As noticed](https://github.com/NixOS/nixpkgs/pull/119286#issuecomment-818443608) by @bb010g, The Nix implementation of `filter` _might_ blow the stack for big lists. This should really be fixed in Nix though
-- It's _probably_ slower because it uses more memory, since in addition to two intermediate list allocations (same for this PR), a lot of attribute sets have to be allocated, which is not the case for this PR.
+As described in https://nixos.org/manual/nixpkgs/stable/#maintaining-the-agda-package-set-on-nixpkgs, It's possible to check reverse dependencies of updated packages, or even the whole package set:
 
-Arguably this function should be added as a `builtin` anyways though, it's very useful and can't efficiently be implemented in Nix.
+@ofborg build agda.passthru.tests.allPackages
+
+> This pull request does not contain the required changes to automatically generated files for our Haskell package set, as I believe to be best practice in nixpkgs.
+
+Does that mean that this PR should be targeted against `haskell-updates`?
+
+CC @alexarice
