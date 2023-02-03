@@ -1,36 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python310Packages.tld: 0.12.6 -> 0.12.7
-Date: Fri, 03 Feb 2023 15:16:05 +0000
-Message-ID: <214378.patch.2c7b66f91d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] shotman: 0.2.0 -> 0.3.0
+Date: Fri, 03 Feb 2023 15:16:06 +0000
+Message-ID: <214378.patch.6a2dd34edf42@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/2c7b66f91d811089403b891b174fdd179bc3e448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/6a2dd34edf421d3497071db67c50652f5df08399
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/wayland/shotman/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tld/default.nix b/pkgs/development/python-modules/tld/default.nix
-index a19858c46e7b..48288a68ab57 100644
---- a/pkgs/development/python-modules/tld/default.nix
-+++ b/pkgs/development/python-modules/tld/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/tools/wayland/shotman/default.nix b/pkgs/tools/wayland/shotman/default.nix
+index 91742a7c1c28..1b3461912492 100644
+--- a/pkgs/tools/wayland/shotman/default.nix
++++ b/pkgs/tools/wayland/shotman/default.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage rec {
-   pname = "tld";
--  version = "0.12.6";
-+  version = "0.12.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "shotman";
+-  version = "0.2.0";
++  version = "0.3.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "69fed19d26bb3f715366fb4af66fdeace896c55c052b00e8aaba3a7b63f3e7f0";
-+    sha256 = "sha256-tvdynhnODrx3ugpltw1iE665UsAf9gXhKZquX7diHF4=";
+   src = fetchFromSourcehut {
+     owner = "~whynothugo";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-QNRQInFZcB1nqzESTAqYWwqJ0oiJa6UMCpjY3aHBiyA=";
++    hash = "sha256-tyIvAe6wQxxHRkD46dYjHYtvv7OWDuurYi6tsdL8BtE=";
    };
  
-   nativeCheckInputs = [
+-  cargoHash = "sha256-BfH1HhBbgdCA1IqKNdl4/FEzZxHgJmoSKNVMJUrSHCA=";
++  cargoHash = "sha256-N42dGImQPqa/NXpqhEnMDsG1mrdNh1BM0BDvRS6Oiio=";
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper ];
+ 
