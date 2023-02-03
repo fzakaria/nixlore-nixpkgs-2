@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinycc fails to build on darwin
-Date: Sun, 22 Jan 2023 02:48:23 +0000
-Message-ID: <100749.closed.1674355703@nixpkgs.nixlore.dev>
-In-Reply-To: <100749@nixpkgs.nixlore.dev>
-References: <100749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor gccForLibs so gcc isn't inadvertently compiled
+Date: Fri, 03 Feb 2023 13:14:58 +0000
+Message-ID: <100686.closed.1675430098@nixpkgs.nixlore.dev>
+In-Reply-To: <100686@nixpkgs.nixlore.dev>
+References: <100686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100749
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100686
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
