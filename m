@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/parse: stop considering armv8a able to execute armv7l
-Date: Fri, 03 Feb 2023 19:48:31 +0000
-Message-ID: <211950.c1416329227@nixpkgs.nixlore.dev>
-In-Reply-To: <211950@nixpkgs.nixlore.dev>
-References: <211950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: Allow an "anonymous" module with key in disabledModules
+Date: Fri, 03 Feb 2023 20:52:14 +0000
+Message-ID: <211855.rc1096274711@nixpkgs.nixlore.dev>
+In-Reply-To: <211855.rc1096181309@nixpkgs.nixlore.dev>
+References: <211855@nixpkgs.nixlore.dev> <211855.rc1096181309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211950#issuecomment-1416329227
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211855#discussion_r1096274711
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/tests/modules/disable-module-with-key.nix b/lib/tests/modules/disable-module-with-key.nix
+> @@ -0,0 +1,34 @@
+> +{ lib, ... }:
+> +let
+> +  inherit (lib) mkOption types;
+> +
+> +  moduleWithKey = {
+> +    key = __curPos.file + "#moduleWithKey";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1791
+It's actually not a builtin but a keyword, as a primop wouldn't have enough context, but fair enough.
