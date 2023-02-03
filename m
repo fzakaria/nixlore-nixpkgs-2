@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: don't leak the kernel reference into nvidia-settings
-Date: Fri, 03 Feb 2023 13:07:40 +0000
-Message-ID: <214364.c1415847842@nixpkgs.nixlore.dev>
-In-Reply-To: <214364@nixpkgs.nixlore.dev>
-References: <214364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s0ix-selftest-tool: init at 2022-11-04
+Date: Fri, 03 Feb 2023 13:08:50 +0000
+Message-ID: <214238.c1415849309@nixpkgs.nixlore.dev>
+In-Reply-To: <214238@nixpkgs.nixlore.dev>
+References: <214238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214364#issuecomment-1415847842
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214238#issuecomment-1415849309
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's build time, so no impact on installed size.
+Thanks for your review @NickCao. I addressed all the feedback, minus the question of whether we want to put this in a kernel-specific package.
