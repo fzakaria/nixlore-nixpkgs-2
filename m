@@ -1,38 +1,54 @@
 From: "Tom Wieland" <tom.wieland@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vimPlugins: resolve github repository redirects
-Date: Fri, 03 Feb 2023 15:26:34 +0000
-Message-ID: <214379.patch.b058d663c838@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vimPlugins.vim-smartbw: init at 2015-12-20
+Date: Fri, 03 Feb 2023 15:26:35 +0000
+Message-ID: <214379.patch.35a15c9c9a2d@nixpkgs.nixlore.dev>
 In-Reply-To: <214379@nixpkgs.nixlore.dev>
 References: <214379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214379/commits/b058d663c838ea426e0848b77eb4c0f397e14bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214379/commits/35a15c9c9a2d06cc8c4eacf0ba1c807985189bef
 X-GitHub-Login: Industrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index cb67c18490b7..1e5d7c5ead3e 100644
+index 1e5d7c5ead3e..e4aac68a024c 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5783,12 +5783,12 @@ final: prev:
- 
-   nvim-cmp = buildNeovimPluginFrom2Nix {
-     pname = "nvim-cmp";
--    version = "2023-01-26";
-+    version = "2023-02-03";
-     src = fetchFromGitHub {
-       owner = "hrsh7th";
-       repo = "nvim-cmp";
--      rev = "e7e2ef7031db8e0cfad7ad9916ec766ddd9dbb3b";
--      sha256 = "1jd1x6rg9k5gjwnlfrhmy976xky6sm7335hcz2lpgjapgy7rnyz7";
-+      rev = "cfafe0a1ca8933f7b7968a287d39904156f2c57d";
-+      sha256 = "1qgvlvjwah6581vppsb8racgkfjpjx2xqbk2ji1fmczc3rsk80h6";
-     };
-     meta.homepage = "https://github.com/hrsh7th/nvim-cmp/";
+@@ -12524,6 +12524,18 @@ final: prev:
+     meta.homepage = "https://github.com/t9md/vim-smalls/";
    };
+ 
++  vim-smartbw = buildVimPluginFrom2Nix {
++    pname = "vim-smartbw";
++    version = "2015-12-20";
++    src = fetchFromGitHub {
++      owner = "Industrial";
++      repo = "vim-smartbw";
++      rev = "8091e5e452f63b10d4c9eacf0cc84cba394148f7";
++      sha256 = "08i8qyqahj2jv44pay7bi2dxajhsrx244i44v53y4iiddps6smxn";
++    };
++    meta.homepage = "https://github.com/Industrial/vim-smartbw/";
++  };
++
+   vim-smoothie = buildVimPluginFrom2Nix {
+     pname = "vim-smoothie";
+     version = "2022-06-10";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6df9c0a226c1..ddbaf506b8d7 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1051,6 +1051,7 @@ https://github.com/tpope/vim-sleuth/,,
+ https://github.com/jpalardy/vim-slime/,,
+ https://github.com/mzlogin/vim-smali/,,
+ https://github.com/t9md/vim-smalls/,,
++https://github.com/Industrial/vim-smartbw/,HEAD,
+ https://github.com/psliwka/vim-smoothie/,,
+ https://github.com/bohlender/vim-smt2/,,
+ https://github.com/justinmk/vim-sneak/,,
