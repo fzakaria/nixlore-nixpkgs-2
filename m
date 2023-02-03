@@ -1,22 +1,34 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka: fix Darwin build
-Date: Fri, 03 Feb 2023 13:45:28 +0000
-Message-ID: <214344.rc1095816089@nixpkgs.nixlore.dev>
-In-Reply-To: <214344.patch.6dd324df0dd0@nixpkgs.nixlore.dev>
-References: <214344@nixpkgs.nixlore.dev> <214344.patch.6dd324df0dd0@nixpkgs.nixlore.dev>
+Subject: MEGASync Out Of Date 4.6.7.0 -> 4.8.1
+Date: Fri, 03 Feb 2023 13:50:37 +0000
+Message-ID: <214369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214344#discussion_r1095816089
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214369
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-> @@ -67,7 +66,13 @@ buildNpmPackage rec {
->  
->    npmDepsHash = "sha256-Ncf07ggyOnz/2SpgdmaYS2X/8Bad+J2sz8Yyx9Iri3E=";
->  
-> -  nativeBuildInputs = [ nodejs remarshal ttfautohint-nox ];
+###### Checklist
 
-As the removal of `nodejs` isn't required for fixing Darwin, wonder if it's worth splitting into its own commit...? (cc @wegank, what do you think?)
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `megasync`
+
+current version: `4.6.7.0`
+desired version: `4.8.1-1.1`
+
+###### Notify maintainers
+
+maintainers: @michojel
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214369
