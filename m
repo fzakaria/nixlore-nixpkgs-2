@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8723ds: unstable-2022-10-20 -> unstable-2022-12-01
-Date: Fri, 03 Feb 2023 02:02:27 +0000
-Message-ID: <214248.merged.1675389747@nixpkgs.nixlore.dev>
-In-Reply-To: <214248@nixpkgs.nixlore.dev>
-References: <214248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 6.3.0 -> 6.4.1, signal-desktop-beta: 6.4.0-beta.1 -> 6.5.0-beta.2
+Date: Fri, 03 Feb 2023 02:02:59 +0000
+Message-ID: <214269.merged.1675389779@nixpkgs.nixlore.dev>
+In-Reply-To: <214269@nixpkgs.nixlore.dev>
+References: <214269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214269
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c996c7572d43de80848abd4972324fb7dcdd6b71.
+Merged into master as 080edb2cb40108710fe1411d8227c607c88c39e4.
