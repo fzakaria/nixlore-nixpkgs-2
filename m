@@ -1,15 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pypy3Packages.bootstrapped-pip: fix build
-Date: Thu, 26 Jan 2023 13:10:59 +0000
-Message-ID: <176963.c1404987222@nixpkgs.nixlore.dev>
-In-Reply-To: <176963@nixpkgs.nixlore.dev>
-References: <176963@nixpkgs.nixlore.dev>
+Subject: Re: Nix shell does not provide Alex, Happy to Cabal-Install
+Date: Fri, 03 Feb 2023 01:45:46 +0000
+Message-ID: <176887.c1414604683@nixpkgs.nixlore.dev>
+In-Reply-To: <176887@nixpkgs.nixlore.dev>
+References: <176887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176963#issuecomment-1404987222
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176887#issuecomment-1414604683
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@exarkun I guess it doesn't hurt. Feel free to pick it up.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-use-flake-inputs-instead-of-a-cabal-project/25110/2
