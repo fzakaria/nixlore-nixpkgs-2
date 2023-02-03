@@ -1,19 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otel-cli: 0.0.20 -> 0.1.0
-Date: Fri, 03 Feb 2023 01:01:05 +0000
-Message-ID: <214237.c1414570247@nixpkgs.nixlore.dev>
-In-Reply-To: <214237@nixpkgs.nixlore.dev>
-References: <214237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.11] wiimms-iso-tools: 3.02a -> 3.05a
+Date: Fri, 03 Feb 2023 01:02:07 +0000
+Message-ID: <214289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214237#issuecomment-1414570247
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214289
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214237` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.11`, triggered by a label in #213188.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- otel-cli
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214289
+base-commit: fdb360d5a306fb828b354da451c657b2588bee8c
