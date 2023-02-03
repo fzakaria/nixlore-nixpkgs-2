@@ -1,20 +1,15 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium in container `Fontconfig error: Cannot load default config file: No such file: (null)`
-Date: Wed, 01 Feb 2023 16:30:49 +0000
-Message-ID: <176081.c1412352587@nixpkgs.nixlore.dev>
-In-Reply-To: <176081@nixpkgs.nixlore.dev>
-References: <176081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
+Date: Fri, 03 Feb 2023 14:38:56 +0000
+Message-ID: <176303.c1415959563@nixpkgs.nixlore.dev>
+In-Reply-To: <176303@nixpkgs.nixlore.dev>
+References: <176303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176081#issuecomment-1412352587
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303#issuecomment-1415959563
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If your working with docker tools this should work:
-https://github.com/NixOS/nixpkgs/issues/176081#issuecomment-1145825623
-
-Or you could clone nixpkgs and apply this patch https://github.com/NixOS/nixpkgs/issues/176081#issuecomment-1145903568 to fontconfig and then install whatever package you want to use from your clone.
-
-If not, then you should make sure that those environment variables are set correctly in the context of the binary that you are trying to use.
+This builds and runs. I didn't test if pop-shell can discover it, but that'd probably be a fixup in pop-shell anyways, not here. Let's get this in!
