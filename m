@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_modemmanager:_1.18.12_=E2=86=92_1.20.4?=
-Date: Fri, 03 Feb 2023 13:38:03 +0000
-Message-ID: <214086.merged.1675431483@nixpkgs.nixlore.dev>
-In-Reply-To: <214086@nixpkgs.nixlore.dev>
-References: <214086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sqlmap: 1.7 -> 1.7.2
+Date: Fri, 03 Feb 2023 13:39:24 +0000
+Message-ID: <214358.c1415883319@nixpkgs.nixlore.dev>
+In-Reply-To: <214358@nixpkgs.nixlore.dev>
+References: <214358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214086
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214358#issuecomment-1415883319
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c2b3bb6d6a52a818943f70016f8f3ca69e0601da.
+Result of `nixpkgs-review pr 214358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- sqlmap (python310Packages.sqlmap)
+- python311Packages.sqlmap
