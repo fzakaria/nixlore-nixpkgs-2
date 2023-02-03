@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/virtualbox-image: Make virtualbox OVA generation more generic
-Date: Wed, 01 Feb 2023 12:58:35 +0000
-Message-ID: <196840.r1279060624@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 17:12:39 +0000
+Message-ID: <196840.c1416163076@nixpkgs.nixlore.dev>
 In-Reply-To: <196840@nixpkgs.nixlore.dev>
 References: <196840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196840#pullrequestreview-1279060624
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196840#issuecomment-1416163076
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Can this be merged then?
