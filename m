@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poetryPlugins.poetry-plugin-up: init at 0.2.1
-Date: Fri, 03 Feb 2023 22:41:58 +0000
-Message-ID: <213914.rc1096347146@nixpkgs.nixlore.dev>
-In-Reply-To: <213914.rc1094851346@nixpkgs.nixlore.dev>
-References: <213914@nixpkgs.nixlore.dev> <213914.rc1094851346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpftrace: 0.16.0 -> 0.17.0
+Date: Fri, 03 Feb 2023 22:53:08 +0000
+Message-ID: <214001.r1283876915@nixpkgs.nixlore.dev>
+In-Reply-To: <214001@nixpkgs.nixlore.dev>
+References: <214001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213914#discussion_r1096347146
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214001#pullrequestreview-1283876915
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-> @@ -16,120 +15,28 @@ let
-> [...]
-> +      # Propagating dependencies leaks them through $PYTHONPATH which causes issues
-> +      # when used in nix-shell.
-> +      postFixup = ''
-> +        rm $out/nix-support/propagated-build-inputs
-> +      '';
-> +
-> +      passthru = {
-> +        inherit plugins withPlugins;
+Approved.
 
-Decided to with a top-level attribute `poetryPlugins` instead. That works nicely with nixpkgs-review.
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
