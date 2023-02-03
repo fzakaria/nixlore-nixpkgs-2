@@ -1,18 +1,17 @@
-From: "MGlolenstine" <MGlolenstine@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-ndk: init at 2.12.6
-Date: Fri, 03 Feb 2023 07:20:19 +0000
-Message-ID: <214122.c1415206661@nixpkgs.nixlore.dev>
-In-Reply-To: <214122@nixpkgs.nixlore.dev>
-References: <214122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin: pin flask-babel to fix build failure
+Date: Fri, 03 Feb 2023 07:20:54 +0000
+Message-ID: <214311.c1415207673@nixpkgs.nixlore.dev>
+In-Reply-To: <214311@nixpkgs.nixlore.dev>
+References: <214311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214122#issuecomment-1415206661
-X-GitHub-Login: MGlolenstine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214311#issuecomment-1415207673
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely sure how darwin works.
-I'll try removing the optional requirements and check if it builds without them.
-
-EDIT: I misunderstood the error. I thought a dependency was causing an issue, as the `cargo-ndk` doesn't require GUI, but apparently the build still needs it?
+so `nixpkgs-review` is broken since https://github.com/NixOS/nixpkgs/pull/206969.
+This PR build `pgadmin` and `pgadmin.tests` just fine. 
+@NickCao could you have a look and maybe merge it?
