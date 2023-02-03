@@ -1,25 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "chaoky" <chaoky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: build Intel drivers on i686
-Date: Fri, 03 Feb 2023 21:56:31 +0000
-Message-ID: <214408.rc1096320483@nixpkgs.nixlore.dev>
-In-Reply-To: <214408.rc1096290537@nixpkgs.nixlore.dev>
-References: <214408@nixpkgs.nixlore.dev> <214408.rc1096290537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] activitywatch: init at 0.12.1
+Date: Fri, 03 Feb 2023 22:00:20 +0000
+Message-ID: <214085.c1416454663@nixpkgs.nixlore.dev>
+In-Reply-To: <214085@nixpkgs.nixlore.dev>
+References: <214085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214408#discussion_r1096320483
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214085#issuecomment-1416454663
+X-GitHub-Login: chaoky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -28,9 +28,9 @@
->        "tegra" # Nvidia Tegra SoCs
->        "v3d" # Broadcom VC5 (Raspberry Pi 4)
->        "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
-> -    ] ++ lib.optionals stdenv.isx86_64 [
-> -      "iris" # new Intel, could work on non-x86_64 with PCIe cards, but doesn't build as of 22.3.4
-> -      "crocus" # Intel legacy, x86_64 only
-> +    ] ++ lib.optionals stdenv.isx86 [
+Thanks for taking the time to clarify, so should this just be kept as `activitywatch`?
+~ and updated with a compiled version when (and if) it's ever packaged from source
 
-`stdenv.hostPlatform.isx86` should be easiest, as we want both bit-ness.
+my question came from seeing a lot of `foo-bin` oss packages on nixpkgs
+~aur builds are also [compiled and cache](https://aur.chaotic.cx/)~
