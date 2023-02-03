@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update jetbrains IDEs
-Date: Fri, 03 Feb 2023 01:44:02 +0000
-Message-ID: <213925.merged.1675388642@nixpkgs.nixlore.dev>
-In-Reply-To: <213925@nixpkgs.nixlore.dev>
-References: <213925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-editor: init at 5.10.35
+Date: Fri, 03 Feb 2023 01:51:41 +0000
+Message-ID: <213911.c1414614368@nixpkgs.nixlore.dev>
+In-Reply-To: <213911@nixpkgs.nixlore.dev>
+References: <213911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213911#issuecomment-1414614368
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7afc5668366dc3a7afb86d6bfd504290eae5f214.
+Shall we merge this as-is, or wait for the strictDeps fix to land on master?
