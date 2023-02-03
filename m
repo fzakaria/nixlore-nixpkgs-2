@@ -1,15 +1,25 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-emojicodes: init at 0.1.3
-Date: Fri, 03 Feb 2023 03:54:13 +0000
-Message-ID: <214300.c1414842336@nixpkgs.nixlore.dev>
-In-Reply-To: <214300@nixpkgs.nixlore.dev>
-References: <214300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma5Packages.plasmaMobileGear: 22.11 -> 23.01.0
+Date: Fri, 03 Feb 2023 04:03:04 +0000
+Message-ID: <214284.rc1095333481@nixpkgs.nixlore.dev>
+In-Reply-To: <214284.rc1095276934@nixpkgs.nixlore.dev>
+References: <214284@nixpkgs.nixlore.dev> <214284.rc1095276934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214300#issuecomment-1414842336
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214284#discussion_r1095333481
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs [deps update](https://github.com/blyxyas/mdbook-emojicodes/pull/2) in upstream, first.
+> diff --git a/pkgs/applications/plasma-mobile/tokodon.nix b/pkgs/applications/plasma-mobile/tokodon.nix
+> @@ -34,14 +34,14 @@
+>  libsForQt5.mkDerivation rec {
+>    pname = "tokodon";
+>  
+> -  version = "22.11.2";
+> +  version = "23.01.0";
+
+> we can delay deciding what happens with Tokodon to when Plasma Mobile Gear is torn down
+
+Makes sense to me.
