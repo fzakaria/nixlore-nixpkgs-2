@@ -1,47 +1,20 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seahorse: add gpg 2.4.0 patch from upstream
-Date: Fri, 03 Feb 2023 03:09:46 +0000
-Message-ID: <214299.patch.839b6b5e2072@nixpkgs.nixlore.dev>
-In-Reply-To: <214299@nixpkgs.nixlore.dev>
-References: <214299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dateparser: 1.1.6 -> 1.1.7
+Date: Fri, 03 Feb 2023 03:20:50 +0000
+Message-ID: <214245.r1282232253@nixpkgs.nixlore.dev>
+In-Reply-To: <214245@nixpkgs.nixlore.dev>
+References: <214245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214299/commits/839b6b5e2072967e82ebd347f6d563f4e68ab646
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214245#pullrequestreview-1282232253
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since gpg got upgraded from 2.3.7 to 2.4.0 the build script was failing
+Approved.
 
-Related to 770bf7e2dead29a64f25829939fab141f8ccf5d9
----
- pkgs/desktops/gnome/apps/seahorse/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+reviewed upstream changes.
+ asf-search is failing on master https://hydra.nixos.org/eval/1790042?filter=python310Packages.asf-search&compare=1790042&full=#tabs-still-fail
 
-diff --git a/pkgs/desktops/gnome/apps/seahorse/default.nix b/pkgs/desktops/gnome/apps/seahorse/default.nix
-index 60de418f1e44..bbab612b9c8d 100644
---- a/pkgs/desktops/gnome/apps/seahorse/default.nix
-+++ b/pkgs/desktops/gnome/apps/seahorse/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , lib
-+, fetchpatch
- , fetchurl
- , vala
- , meson
-@@ -36,6 +37,14 @@ stdenv.mkDerivation rec {
-     hash = "sha256-Wx0b+6dPNlgifzyC4pbzMN0PzR70Y2tqIYIo/uXqgy0=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "gpg-2.4.patch";
-+      url = "https://gitlab.gnome.org/GNOME/seahorse/-/commit/9260c74779be3d7a378db0671af862ffa3573d42.patch";
-+      hash = "sha256-4QiFgH4jC1ucmA9fFozUQZ3Mat76SgpYkMpRz80RH64=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
