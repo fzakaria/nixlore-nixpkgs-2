@@ -1,19 +1,15 @@
-From: "ParetoOptimalDev" <ParetoOptimalDev@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix shell does not provide Alex, Happy to Cabal-Install
-Date: Fri, 03 Feb 2023 16:34:28 +0000
-Message-ID: <176887.c1416112836@nixpkgs.nixlore.dev>
-In-Reply-To: <176887@nixpkgs.nixlore.dev>
-References: <176887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add tryEmptyPassphrase option
+Date: Fri, 03 Feb 2023 19:16:03 +0000
+Message-ID: <176828.c1416293448@nixpkgs.nixlore.dev>
+In-Reply-To: <176828@nixpkgs.nixlore.dev>
+References: <176828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176887#issuecomment-1416112836
-X-GitHub-Login: ParetoOptimalDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176828#issuecomment-1416293448
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems unfortunate that cabal-install doesn't know to take build-tools from Nix, although I guess it makes sense that it wouldn't know this.
-
-@cdepillabout There's an upstream issue for it and the maintainers are open to PR's adding support:
-
-https://github.com/haskell/cabal/issues/8434#issuecomment-1246998662
+@ElvishJerricco Finally got around to working on this, I cleaned it up in a similar way to what you suggested. One thing that wasn't clean was handling what to do if the key file was missing so I added the extra else block [here](https://github.com/NixOS/nixpkgs/pull/176828/files#diff-0e36ad76d4195902c9910dea27b7bcfcf390a5af1c811c920a11dea6db668429R240). I also fixed up the assertions as you recommended
