@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnma: 1.10.4 -> 1.10.6
-Date: Fri, 03 Feb 2023 13:42:34 +0000
-Message-ID: <211863.closed.1675431754@nixpkgs.nixlore.dev>
-In-Reply-To: <211863@nixpkgs.nixlore.dev>
-References: <211863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqitch: opt-in powerful templates
+Date: Fri, 03 Feb 2023 13:57:10 +0000
+Message-ID: <211809.rc1095827650@nixpkgs.nixlore.dev>
+In-Reply-To: <211809.patch.24e6cc417e30@nixpkgs.nixlore.dev>
+References: <211809@nixpkgs.nixlore.dev> <211809.patch.24e6cc417e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211863
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211809#discussion_r1095827650
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -26506,10 +26506,10 @@ let
+>  
+>    URIdb = buildPerlModule {
+>      pname = "URI-db";
+> -    version = "0.19";
+> +    version = "0.2";
+
+```suggestion
+    version = "0.20";
+```
