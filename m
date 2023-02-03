@@ -1,29 +1,27 @@
 From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stork: 1.5.0 -> 1.6.0
-Date: Fri, 03 Feb 2023 07:53:14 +0000
-Message-ID: <214313.c1415266140@nixpkgs.nixlore.dev>
-In-Reply-To: <214313@nixpkgs.nixlore.dev>
-References: <214313@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 07:55:04 +0000
+Message-ID: <214313.rc1095451725@nixpkgs.nixlore.dev>
+In-Reply-To: <214313.rc1095441070@nixpkgs.nixlore.dev>
+References: <214313@nixpkgs.nixlore.dev> <214313.rc1095441070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214313#issuecomment-1415266140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214313#discussion_r1095451725
 X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a weird build error for some reason.
+> diff --git a/pkgs/applications/misc/stork/default.nix b/pkgs/applications/misc/stork/default.nix
+> @@ -9,13 +9,13 @@
+> [...]
+>      owner = "jameslittle230";
+>      repo = "stork";
+>      rev = "v${version}";
+> -    sha256 = "sha256-4aNY66y4dY+/MsZZGb5GBIlpZI+bAySff9+BEQUlx9M=";
+> +    sha256 = "sha256-qGcEhoytkCkcaA5eHc8GVgWvbOIyrO6BCp+EHva6wTw=";
+>    };
+>  
+>    cargoSha256 = "sha256-XyFZSQylBetf9tJLaV97oHbpe0aBadEZ60NyyxK8lfo=";
 
-```
-       last 10 log lines:
-       > ', stork-cli/src/pretty_print_search_results.rs:92:9
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       >
-       >
-       > failures:
-       >     pretty_print_search_results::tests::display_pretty_search_results_given_output
-       >
-       > test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-       >
-       > error: test failed, to rerun pass `-p stork-search --bin stork`
-```
+Thank you, just realized that I missed out the `cargoSha256` after opening the PR.
