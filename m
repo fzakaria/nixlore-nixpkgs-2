@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pop-launcher: init at 1.2.1
-Date: Fri, 03 Feb 2023 14:39:02 +0000
-Message-ID: <176303.merged.1675435142@nixpkgs.nixlore.dev>
-In-Reply-To: <176303@nixpkgs.nixlore.dev>
-References: <176303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vvvvvv: init at 2.3.6
+Date: Fri, 03 Feb 2023 17:34:27 +0000
+Message-ID: <176140.merged.1675445667@nixpkgs.nixlore.dev>
+In-Reply-To: <176140@nixpkgs.nixlore.dev>
+References: <176140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176303
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176140
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aeeffdeaa6bd500efa6029ae79e75d0303c2fa9.
+Merged into master as 37c06d8e662f7b7e44509742cf0ed78667e4f3e1.
