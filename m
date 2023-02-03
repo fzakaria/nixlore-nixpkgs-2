@@ -1,44 +1,41 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3b: use cdrecord from cdrtools rather than cdrkit
-Date: Fri, 03 Feb 2023 12:55:54 +0000
-Message-ID: <214363.patch.3364a1c1a1f7@nixpkgs.nixlore.dev>
-In-Reply-To: <214363@nixpkgs.nixlore.dev>
-References: <214363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: don't leak the kernel reference into nvidia-settings
+Date: Fri, 03 Feb 2023 12:57:40 +0000
+Message-ID: <214364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214363/commits/3364a1c1a1f7f394e2de48c424f3e95af71ee3f8
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214364
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes this warning:
+###### Description of changes
 
-cdrecord <= 2.01.01a05 will be run with root privileges on kernel >= 2.6.8
-Since Linux kernel 2.6.8 cdrecord <= 2.01.01a05 will not work when run suid root for security reasons anymore.
+This removes the LTS kernel from the build closure of things that just want libxnvctrl, like MangoHud.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/programs/k3b.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/programs/k3b.nix b/nixos/modules/programs/k3b.nix
-index cdaed3cf70fb..5d19e4f1cc4f 100644
---- a/nixos/modules/programs/k3b.nix
-+++ b/nixos/modules/programs/k3b.nix
-@@ -28,7 +28,7 @@ with lib;
-       k3b
-       dvdplusrwtools
-       cdrdao
--      cdrkit
-+      cdrtools
-     ];
- 
-     security.wrappers = {
-@@ -44,7 +44,7 @@ with lib;
-         owner = "root";
-         group = "cdrom";
-         permissions = "u+wrx,g+x";
--        source = "${pkgs.cdrkit}/bin/cdrecord";
-+        source = "${pkgs.cdrtools}/bin/cdrecord";
-       };
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/214364
+base-commit: 2da2c865150f2da36f09013a37637a860cf400bb
