@@ -1,29 +1,19 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Fri, 03 Feb 2023 20:19:38 +0000
-Message-ID: <213403.rc1096241996@nixpkgs.nixlore.dev>
-In-Reply-To: <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
-References: <213403@nixpkgs.nixlore.dev> <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 20:19:58 +0000
+Message-ID: <213403.r1283639417@nixpkgs.nixlore.dev>
+In-Reply-To: <213403@nixpkgs.nixlore.dev>
+References: <213403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096241996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#pullrequestreview-1283639417
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -116,6 +116,66 @@ On Linux, `stdenv` also includes the `patchelf` utility.
-> [...]
-> +  doCheck = true;
-> +  nativeCheckInputs = [ util-linux qemu ];
-> +  checkPhase = '' [elided] '';
-> +}
-> +```
-> +
-> +`makeWrapper` is a setup hook, i.e. a shell script sourced by the generic builder of `stdenv`. It is thus executed during build and a `nativeBuildInputs`. `pkg-config` is a build tool which the configure script of `solo5` expects to be on `$PATH` during build: it is thus a `nativeBuildInputs`. `libseccomp` is a library referenced by `$out/bin/solo5-elftool`. As it is used at runtime, it is a `buildInputs`. Tests need `qemu` and `getopt` (from `util-linux`) on `$PATH`, these go to `nativeCheckInputs`.
-> +Finally, notice that some dependencies are injected directly in the shell code of phases: `syslinux`, `dosfstools`, `mtools`, and `parted`. This is perfectly fine, and `nix` will detect that they are present in the output `$out` and will mark them as runtime dependencies without the need of putting them in `buildInputs`.
+Approved.
 
-```suggestion
-Finally, notice that some dependencies are injected directly in the shell code of phases: `syslinux`, `dosfstools`, `mtools`, and `parted`. This is perfectly fine. `nix` will detect that they are present in the output `$out` and will mark them as runtime dependencies even if they are not present in `buildInputs`.
-```
+content looks great, we just got a bunch of language nitpicks.
+
+Reviewed-by: pennae <pennae@users.noreply.github.com>
