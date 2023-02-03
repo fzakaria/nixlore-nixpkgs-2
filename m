@@ -1,24 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-emojicodes: init at 0.1.3
-Date: Fri, 03 Feb 2023 03:34:13 +0000
-Message-ID: <214300.rc1095323396@nixpkgs.nixlore.dev>
-In-Reply-To: <214300.patch.21556bbb2a23@nixpkgs.nixlore.dev>
-References: <214300@nixpkgs.nixlore.dev> <214300.patch.21556bbb2a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-02-03
+Date: Fri, 03 Feb 2023 03:34:26 +0000
+Message-ID: <214301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214300#discussion_r1095323396
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214301
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9026,6 +9026,8 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreServices;
->    };
->  
-> +  mdbook-emoji = callPackage ../tools/text/mdbook-emoji { };
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-```suggestion
-  mdbook-emojicodes = callPackage ../tools/text/mdbook-emojicodes { };
+https://github.com/NixOS/nixpkgs/actions/runs/4080717309
+
+Check that all providers build with:
 ```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214301
+base-commit: b7701bfc73d9e4ac06349006c351aacac6b91632
