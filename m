@@ -1,25 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda: 2.6.2.2 -> 2.6.3
-Date: Fri, 03 Feb 2023 19:00:56 +0000
-Message-ID: <213896.c1416276376@nixpkgs.nixlore.dev>
-In-Reply-To: <213896@nixpkgs.nixlore.dev>
-References: <213896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.ifilter0: init
+Date: Fri, 03 Feb 2023 19:11:25 +0000
+Message-ID: <214021.rc1096179195@nixpkgs.nixlore.dev>
+In-Reply-To: <214021.patch.6861ef7707a5@nixpkgs.nixlore.dev>
+References: <214021@nixpkgs.nixlore.dev> <214021.patch.6861ef7707a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213896#issuecomment-1416276376
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214021#discussion_r1096179195
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -116,6 +116,57 @@ rec {
+> [...]
+> +      includeList = imap0 ipred input;
+> +
+> +      # The length of output, calculated by iterating over includeList and counting the true's
+> +      outputLength = foldl' (count: include:
+> +        if include
+> +        then count + 1
+> +        else count
+> +      ) 0 includeList;
 
-As described in https://nixos.org/manual/nixpkgs/stable/#maintaining-the-agda-package-set-on-nixpkgs, It's possible to check reverse dependencies of updated packages, or even the whole package set:
-
-@ofborg build agda.passthru.tests.allPackages
-
-> This pull request does not contain the required changes to automatically generated files for our Haskell package set, as I believe to be best practice in nixpkgs.
-
-Does that mean that this PR should be targeted against `haskell-updates`?
-
-CC @alexarice
+If this is indeed more efficient/otherwise preferrable to `length ∘ filter`, maybe we should make it a function as well
