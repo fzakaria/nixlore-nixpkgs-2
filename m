@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: build with go1.20
-Date: Fri, 03 Feb 2023 13:41:57 +0000
-Message-ID: <214355.c1415886047@nixpkgs.nixlore.dev>
-In-Reply-To: <214355@nixpkgs.nixlore.dev>
-References: <214355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.tld: 0.12.6 -> 0.12.7
+Date: Fri, 03 Feb 2023 13:44:10 +0000
+Message-ID: <214325.merged.1675431850@nixpkgs.nixlore.dev>
+In-Reply-To: <214325@nixpkgs.nixlore.dev>
+References: <214325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214355#issuecomment-1415886047
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see Description of changes.
+Merged into master as 8b10116e8eb937deae6d669c2ca32bad716127e7.
