@@ -1,15 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "saviosg" <saviosg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
-Date: Fri, 03 Feb 2023 17:00:35 +0000
-Message-ID: <214383.c1416147047@nixpkgs.nixlore.dev>
-In-Reply-To: <214383@nixpkgs.nixlore.dev>
-References: <214383@nixpkgs.nixlore.dev>
+Subject: Chromium is unable to load gtk4
+Date: Fri, 03 Feb 2023 17:01:00 +0000
+Message-ID: <214392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1416147047
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214392
+X-GitHub-Login: saviosg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see, the systemd version in [staging-22.11](https://github.com/NixOS/nixpkgs/blob/staging-21.11/pkgs/os-specific/linux/systemd/default.nix#L125) is too old though, not in 21.11 sorry. 🤔 how was that even possible?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install chromium
+2. Launch Chromium with flag "--gtk-version=4"
+3. Chromium is unable to load the library and falls back to GTK 3
+
+### Additional context
+GTK 4 is needed to be able to use fcitx5 on Chromium.
+When the GTK 4 library path is added to LD_LIBRARY_PATH, I am able to use fcitx5 on Chromium.
+
+### Notify maintainers
+@primeos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214392
