@@ -1,19 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Fri, 03 Feb 2023 09:42:06 +0000
-Message-ID: <206559.c1415492913@nixpkgs.nixlore.dev>
-In-Reply-To: <206559@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feedbackd: 0.0.1 -> 0.1.0
+Date: Fri, 03 Feb 2023 10:29:25 +0000
+Message-ID: <206634.rc1095645310@nixpkgs.nixlore.dev>
+In-Reply-To: <206634.rc1051497267@nixpkgs.nixlore.dev>
+References: <206634@nixpkgs.nixlore.dev> <206634.rc1051497267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1415492913
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206634#discussion_r1095645310
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test musescore
+> diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
+> @@ -28,24 +30,23 @@ let
+> [...]
+> -  # Not an actual upstream project release,
+> -  # only a Debian package release that is tagged in the upstream repo
+> -  version = "0.0.1";
+> +  version = "0.0.2";
+>  
+> -  outputs = [ "out" "dev" ]
+> -    # remove if cross-compiling gobject-introspection works
+> -    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
 
-Maybe it's flaky?
-
-It would be great if the test runs through, it makes reviewing much easier.
+thats because gi-docgen docs aren't moved to devdoc automatically
