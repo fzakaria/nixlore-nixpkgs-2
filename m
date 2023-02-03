@@ -1,42 +1,53 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] openjfx17: 17.0.5+1 -> 17.0.6+3
-Date: Fri, 03 Feb 2023 00:28:18 +0000
-Message-ID: <214285.patch.a8c155e0f66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] openjdk19: 19.0.1+10 -> 19.0.2+7
+Date: Fri, 03 Feb 2023 00:28:19 +0000
+Message-ID: <214285.patch.89b1bf06dfed@nixpkgs.nixlore.dev>
 In-Reply-To: <214285@nixpkgs.nixlore.dev>
 References: <214285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214285/commits/a8c155e0f66ec9f11df5e8331480274160b8feff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214285/commits/89b1bf06dfed5c64c2b1df1904440c5707cdc39d
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/openjfx/17.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/openjdk/19.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/17.nix b/pkgs/development/compilers/openjdk/openjfx/17.nix
-index 8d4d47df32e7..618bf7a35f6d 100644
---- a/pkgs/development/compilers/openjdk/openjfx/17.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/17.nix
-@@ -4,8 +4,8 @@
- 
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+index 717bfedcb635..57b18065bca9 100644
+--- a/pkgs/development/compilers/openjdk/19.nix
++++ b/pkgs/development/compilers/openjdk/19.nix
+@@ -14,8 +14,8 @@
  let
-   major = "17";
--  update = ".0.5";
--  build = "+1";
-+  update = ".0.6";
-+  build = "+3";
-   repover = "${major}${update}${build}";
-   gradle_ = (gradle_7.override {
-     java = openjdk17_headless;
-@@ -18,7 +18,7 @@ let
+   version = {
+     feature = "19";
+-    interim = ".0.1";
+-    build = "10";
++    interim = ".0.2";
++    build = "7";
+   };
+ 
+   openjdk = stdenv.mkDerivation {
+@@ -26,7 +26,7 @@ let
        owner = "openjdk";
-       repo = "jfx${major}u";
-       rev = repover;
--      sha256 = "sha256-jzLOlWuhkUS0/4+nXtjd1/IYbAHHnJrusFRTh7aPt8U=";
-+      sha256 = "sha256-9VfXk2EfMebMyVKPohPRP2QXRFf8XemUtfY0JtBCHyw=";
+       repo = "jdk${version.feature}u";
+       rev = "jdk-${version.feature}${version.interim}+${version.build}";
+-      hash = "sha256-IS6ABnVdW1qJ4gu4YSgMVFXBTNdtWFdbNNz+kMaiyk8=";
++      hash = "sha256-pBEHmBtIgG4Czou4C/zpBBYZEDImvXiLoA5CjOzpeyI=";
      };
  
-     buildInputs = [ gtk2 gtk3 libXtst libXxf86vm glib alsa-lib ffmpeg_4-headless icu68 ];
+     nativeBuildInputs = [ pkg-config autoconf unzip ensureNewerSourcesForZipFilesHook ];
+@@ -57,8 +57,8 @@ let
+       # Patch borrowed from Alpine to fix build errors with musl libc and recent gcc.
+       # This is applied anywhere to prevent patchrot.
+       (fetchpatch {
+-        url = "https://git.alpinelinux.org/aports/plain/testing/openjdk19/FixNullPtrCast.patch?id=b93d1fc37fcf106144958d957bb97c7db67bd41f";
+-        hash = "sha256-cnpeYcVoRYjuDgrl2x27frv6KUAnu1+1MVPehPZy/Cg=";
++        url = "https://git.alpinelinux.org/aports/plain/testing/openjdk19/FixNullPtrCast.patch?id=93dc07f97ff716b647c5f57c6224901ea06da560";
++        hash = "sha256-H4X3Yip5bCpXMH7MSu9BgXIOYRVUBMZPZW8EvZSWI5k=";
+       })
+     ] ++ lib.optionals (!headless && enableGnome2) [
+       ./swing-use-gtk-jdk13.patch
