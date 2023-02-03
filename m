@@ -1,44 +1,26 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emscriptenStdenv: Allow overlay style mkDerivation
-Date: Fri, 03 Feb 2023 09:52:41 +0000
-Message-ID: <214340.patch.38442e849807@nixpkgs.nixlore.dev>
-In-Reply-To: <214340@nixpkgs.nixlore.dev>
-References: <214340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meta.pkgConfigModules: Init convention
+Date: Fri, 03 Feb 2023 09:53:23 +0000
+Message-ID: <214304.rc1095598753@nixpkgs.nixlore.dev>
+In-Reply-To: <214304.patch.6e4a1b18d995@nixpkgs.nixlore.dev>
+References: <214304@nixpkgs.nixlore.dev> <214304.patch.6e4a1b18d995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214340/commits/38442e849807920ac27fb8bd44acb0a37c0d4844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214304#discussion_r1095598753
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/em-modules/generic/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -21,7 +22,7 @@ assert shared || static;
+>  
+>  assert splitStaticOutput -> static;
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: rec {
 
-diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
-index 2f8d7d878a8e..eac0fcde53f6 100644
---- a/pkgs/development/em-modules/generic/default.nix
-+++ b/pkgs/development/em-modules/generic/default.nix
-@@ -1,12 +1,20 @@
- { pkgs, lib, emscripten, python3 }:
+This needs
+ - https://github.com/NixOS/nixpkgs/pull/214340
  
-+argsFun:
-+
-+let
-+  wrapDerivation = f:
-+    pkgs.stdenv.mkDerivation (finalAttrs:
-+      f (lib.toFunction argsFun finalAttrs)
-+    );
-+in
-+wrapDerivation (
- { buildInputs ? [], nativeBuildInputs ? []
- 
- , enableParallelBuilding ? true
- 
- , meta ? {}, ... } @ args:
- 
--pkgs.stdenv.mkDerivation (
-   args //
-   {
- 
+ (couldn't push to your branch)
