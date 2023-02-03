@@ -1,57 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vikunja-api: 0.20.1 -> 0.20.2
-Date: Fri, 03 Feb 2023 00:55:25 +0000
-Message-ID: <214288.patch.bf17e9e86692@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vikunja-frontend: 0.20.2 -> 0.20.3
+Date: Fri, 03 Feb 2023 00:55:26 +0000
+Message-ID: <214288.patch.505da9e6370e@nixpkgs.nixlore.dev>
 In-Reply-To: <214288@nixpkgs.nixlore.dev>
 References: <214288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214288/commits/bf17e9e866920121dca4842e02a62851fdc536e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214288/commits/505da9e6370e942e4baa833c40a259cdb917243d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://kolaente.dev/vikunja/api/src/tag/v0.20.2/CHANGELOG.md
+https://kolaente.dev/vikunja/frontend/src/tag/v0.20.3/CHANGELOG.md
 ---
- pkgs/servers/web-apps/vikunja/api.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/vikunja/frontend.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
-index 829ad9442f0c..7dd98c553fc7 100644
---- a/pkgs/servers/web-apps/vikunja/api.nix
-+++ b/pkgs/servers/web-apps/vikunja/api.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
+index 6cbca199ea62..14787835f79f 100644
+--- a/pkgs/servers/web-apps/vikunja/frontend.nix
++++ b/pkgs/servers/web-apps/vikunja/frontend.nix
+@@ -2,10 +2,11 @@
  
- buildGoModule rec {
-   pname = "vikunja-api";
--  version = "0.20.1";
-+  version = "0.20.2";
- 
-   src = fetchFromGitea {
-     domain = "kolaente.dev";
-     owner = "vikunja";
-     repo = "api";
-     rev = "v${version}";
--    sha256 = "sha256-KBUN/vBm2st5mfqmrwUv8w4QcgSKerfY51LQbWRn7To=";
-+    sha256 = "sha256-VSzjP6fC9zxUnY3ZhapRUXUS4V7+BVvXJKrxm71CK4o=";
+ stdenv.mkDerivation rec {
+   pname = "vikunja-frontend";
+-  version = "0.20.2";
++  version = "0.20.3";
++
+   src = fetchurl {
+     url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
+-    sha256 = "sha256-7WvitR40eJPPdqwZm8C7spvEIdFIY3SGc/w4VY7spgk=";
++    sha256 = "sha256-+VtdgbJaXcPlO70Gqsur6osBb7iAvVnPv2iaHbs2Rmk=";
    };
  
-   nativeBuildInputs =
-@@ -24,7 +24,7 @@ buildGoModule rec {
-         '';
-       in [ fakeGit mage ];
- 
--  vendorSha256 = "sha256-ke4jhOhD24zSpQI1nxKoJ05yN/SfCku+wiNuDKr78rw=";
-+  vendorSha256 = "sha256-8qaEMHBZcop1wH3tmNKAAMEYA4qrE6dlwxhRsCDeZaY=";
- 
-   # checks need to be disabled because of needed internet for some checks
-   doCheck = false;
-@@ -48,6 +48,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ unzip ];
+@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
    passthru.tests.vikunja = nixosTests.vikunja;
  
    meta = {
-+    changelog = "https://kolaente.dev/vikunja/api/src/tag/v${version}/CHANGELOG.md";
-     description = "API of the Vikunja to-do list app";
++    changelog = "https://kolaente.dev/vikunja/frontend/src/tag/v${version}/CHANGELOG.md";
+     description = "Frontend of the Vikunja to-do list app";
      homepage = "https://vikunja.io/";
      license = lib.licenses.agpl3Plus;
