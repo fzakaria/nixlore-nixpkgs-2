@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spice: 0.15.0 -> 0.15.1
-Date: Fri, 03 Feb 2023 20:48:01 +0000
-Message-ID: <214385.rc1096270752@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 20:51:04 +0000
+Message-ID: <214385.rc1096273609@nixpkgs.nixlore.dev>
 In-Reply-To: <214385.rc1095980704@nixpkgs.nixlore.dev>
 References: <214385@nixpkgs.nixlore.dev> <214385.rc1095980704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214385#discussion_r1096270752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214385#discussion_r1096273609
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "1xd0xffw0g5vvwbq4ksmm3jjfq45f9dw20xpmi82g1fj9f7wy85k";
 > +  src = fetchFromGitLab {
 
-> What is the `build-aux` error?
-
-`meson.build:11:6: ERROR: Program 'build-aux/meson-dist' not found or not executable`
+`sed -i "/meson-dist/d" meson.build`, c.f. https://github.com/archlinux/svntogit-packages/commit/f7b77097c020738bc9984a21ec4d2159f0692024
