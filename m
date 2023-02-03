@@ -1,95 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.scim2-filter-parser: 0.4.0 -> 0.5.0
-Date: Fri, 03 Feb 2023 12:20:43 +0000
-Message-ID: <214359.patch.40089e9ac133@nixpkgs.nixlore.dev>
-In-Reply-To: <214359@nixpkgs.nixlore.dev>
-References: <214359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiodocker: init at unstable-2022-01-20
+Date: Fri, 03 Feb 2023 12:29:24 +0000
+Message-ID: <214360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214359/commits/40089e9ac13350355fd878cc156c13af4c510bad
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214360
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build with `sly==0.5.0`.
----
- .../scim2-filter-parser/default.nix           | 46 +++++++++++++------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/scim2-filter-parser/default.nix b/pkgs/development/python-modules/scim2-filter-parser/default.nix
-index 821cba986980..9b140ae6fed5 100644
---- a/pkgs/development/python-modules/scim2-filter-parser/default.nix
-+++ b/pkgs/development/python-modules/scim2-filter-parser/default.nix
-@@ -1,38 +1,58 @@
--{ stdenv, lib, fetchFromGitHub, buildPythonPackage, unittestCheckHook
--, pytest-runner, django
--, sly }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, django
-+, sly
-+, mock
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "scim2-filter-parser";
--  version = "0.4.0";
--  format = "setuptools";
-+  version = "0.5.0";
-+  format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "15five";
-     repo = pname;
--    # gets rarely updated, we can then just replace the hash
-     rev = "refs/tags/${version}";
--    hash = "sha256-ZemR5tn+T9WWgNB1FYrPJO6zh8g9zjobFZemi+MHkEE=";
-+    hash = "sha256-QEPTYpWlRPWO6Evyt4zoqUST4ousF67GmiOpD7WUqcI=";
-   };
- 
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
-+
-   propagatedBuildInputs = [
-     sly
-   ];
- 
-+  passthru.optional-dependencies = {
-+    django-query = [
-+      django
-+    ];
-+  };
-+
-   pythonImportsCheck = [
-     "scim2_filter_parser"
-   ];
- 
-   nativeCheckInputs = [
--    django
--    pytest-runner
--    unittestCheckHook
--  ];
-+    mock
-+    pytestCheckHook
-+  ] ++ passthru.optional-dependencies.django-query;
- 
-   meta = with lib; {
-     description = "A customizable parser/transpiler for SCIM2.0 filters";
--    homepage    = "https://github.com/15five/scim2-filter-parser";
--    license     = licenses.mit;
-+    homepage = "https://github.com/15five/scim2-filter-parser";
-+    changelog = "https://github.com/15five/scim2-filter-parser/blob/${version}/CHANGELOG.rst";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ s1341 ];
-   };
- }
+Docker API client for asyncio https://github.com/aio-libs/aiodocker
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214360
+base-commit: ebd2070df8e9721e5b66a9bce1e72e820314aa60
