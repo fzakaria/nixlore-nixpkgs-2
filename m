@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R built with MKL computes incorrect results
-Date: Mon, 16 Jan 2023 05:49:21 +0000
-Message-ID: <104026.closed.1673848161@nixpkgs.nixlore.dev>
-In-Reply-To: <104026@nixpkgs.nixlore.dev>
-References: <104026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkhttpd service: chroot option
+Date: Fri, 03 Feb 2023 14:07:04 +0000
+Message-ID: <103991.closed.1675433224@nixpkgs.nixlore.dev>
+In-Reply-To: <103991@nixpkgs.nixlore.dev>
+References: <103991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104026
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103991
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
