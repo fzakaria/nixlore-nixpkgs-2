@@ -1,40 +1,20 @@
-From: "Tyler Slabinski" <tslabinski@slabity.net>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages_testing: 6.2-rc2 -> 6.2-rc6
-Date: Fri, 03 Feb 2023 01:59:25 +0000
-Message-ID: <214294.patch.731e4508cd74@nixpkgs.nixlore.dev>
-In-Reply-To: <214294@nixpkgs.nixlore.dev>
-References: <214294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 6.3.0 -> 6.4.1, signal-desktop-beta: 6.4.0-beta.1 -> 6.5.0-beta.2
+Date: Fri, 03 Feb 2023 01:59:39 +0000
+Message-ID: <214269.c1414631296@nixpkgs.nixlore.dev>
+In-Reply-To: <214269@nixpkgs.nixlore.dev>
+References: <214269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214294/commits/731e4508cd747e17fb5768b8c4ca2ab229c07580
-X-GitHub-Login: Slabity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214269#issuecomment-1414631296
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 214269` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 244fced25ef6..cef442ad20ca 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.2-rc2";
-+  version = "6.2-rc6";
-   extraMeta.branch = lib.versions.majorMinor version;
- 
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    hash = "sha256-QRmOwtoGG2uNCNcAIAltrCT7zaD2V+RNe3bjHGn5+ts=";
-+    hash = "sha256-rEpJYw5O6OHSwNY8LxlCsw0p9+u9BUjTQ8FsB6+fLbc=";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+  2 packages built:
+
+- signal-desktop
+- signal-desktop-beta
