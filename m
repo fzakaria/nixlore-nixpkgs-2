@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oci: 2.90.3 -> 2.90.4
-Date: Fri, 03 Feb 2023 16:30:18 +0000
-Message-ID: <214390.patch.485351377f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <214390@nixpkgs.nixlore.dev>
-References: <214390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
+Date: Fri, 03 Feb 2023 16:39:41 +0000
+Message-ID: <214383.c1416118813@nixpkgs.nixlore.dev>
+In-Reply-To: <214383@nixpkgs.nixlore.dev>
+References: <214383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214390/commits/485351377f8c1859b61ad20e5c6bc1da163eaf85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1416118813
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hm, this doesn't seem to be sufficient for me. It looks like the systemd patch needs to be updated:
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 5d6b1511f16f..3c3c43c7ed98 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.90.3";
-+  version = "2.90.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mh4wLRNZzLU7sWvaVQWF6fexNrXIo8FMJ1u2RtMpE/E=";
-+    hash = "sha256-alJ0FMh2bZLHG3pUfBJDpnihreSkswQ4BizIMIXKcFc=";
-   };
- 
-   propagatedBuildInputs = [
+```
+machine # [    6.126209] systemd-cryptsetup[531]: Assertion '(_error) != 0' failed at src/cryptsetup/cryptsetup.c:1327, function attach_luks_or_plain_or_bitlk_by_tpm2(). Aborting.
+```
+
+ping @ElvishJerricco @RaitoBezarius @blitz @ymatsiuk @NickCao 
+
+Full build log: https://gist.github.com/flokli/9cdeddd1108eff0c268f3b511fae2a50
