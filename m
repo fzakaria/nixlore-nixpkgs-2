@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: pin flask-babel to fix build failure
-Date: Fri, 03 Feb 2023 10:46:20 +0000
-Message-ID: <214311.r1282759689@nixpkgs.nixlore.dev>
-In-Reply-To: <214311@nixpkgs.nixlore.dev>
-References: <214311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openjdk{8,11,17},openjfx{11,17,19}: bumps
+Date: Fri, 03 Feb 2023 10:47:57 +0000
+Message-ID: <214285.c1415684015@nixpkgs.nixlore.dev>
+In-Reply-To: <214285@nixpkgs.nixlore.dev>
+References: <214285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214311#pullrequestreview-1282759689
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214285#issuecomment-1415684015
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Cherry-picked https://github.com/NixOS/nixpkgs/pull/212322 so we can merge all of them in one PR.
