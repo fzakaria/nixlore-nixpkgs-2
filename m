@@ -1,17 +1,15 @@
-From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: forward prePatch, postPatch and postBuild to vendoring
-Date: Fri, 03 Feb 2023 13:10:57 +0000
-Message-ID: <212800.c1415851770@nixpkgs.nixlore.dev>
-In-Reply-To: <212800@nixpkgs.nixlore.dev>
-References: <212800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frink: init at 2023-01-05
+Date: Fri, 03 Feb 2023 15:53:56 +0000
+Message-ID: <212801.merged.1675439636@nixpkgs.nixlore.dev>
+In-Reply-To: <212801@nixpkgs.nixlore.dev>
+References: <212801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212800#issuecomment-1415851770
-X-GitHub-Login: AmandaCameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212801
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also breaks the woodpecker-ci packages, as common has [this postBuild](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/continuous-integration/woodpecker/common.nix#L17-L23)
-  
-Rather, it will break them, once the 0.15 branch is done with, because they stoped manually vendoring their deps.
+Merged into master as 3a102154fd97b67e67d5d6fd6f49d7648ec05199.
