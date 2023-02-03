@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fixes for overrideAttrs (split from #201734)
-Date: Fri, 03 Feb 2023 10:49:08 +0000
-Message-ID: <211685.merged.1675421348@nixpkgs.nixlore.dev>
-In-Reply-To: <211685@nixpkgs.nixlore.dev>
-References: <211685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqitch: opt-in powerful templates
+Date: Fri, 03 Feb 2023 13:14:00 +0000
+Message-ID: <211809.rc1095786556@nixpkgs.nixlore.dev>
+In-Reply-To: <211809.rc1082967835@nixpkgs.nixlore.dev>
+References: <211809@nixpkgs.nixlore.dev> <211809.rc1082967835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211685
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211809#discussion_r1095786556
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dcc7df7fe6e74ac3b2895a1f2c6873b00278c83a.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -914,12 +914,12 @@ let
+> [...]
+>  
+> -  AppSqitch = buildPerlModule {
+> -    version = "1.1.0";
+> +  AppSqitch = buildPerlModule rec {
+> +    version = "1.3.1";
+>      pname = "App-Sqitch";
+>      src = fetchurl {
+> -      url = "mirror://cpan/authors/id/D/DW/DWHEELER/App-Sqitch-v1.1.0.tar.gz";
+
+@stigtsp Are you satisfied with the changes that have transpired since your review?
