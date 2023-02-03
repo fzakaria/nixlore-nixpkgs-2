@@ -1,17 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xrootd: provide fuse support (xrootdfs) for Darwin and fix the tests
-Date: Fri, 03 Feb 2023 08:44:48 +0000
-Message-ID: <206969.c1415369385@nixpkgs.nixlore.dev>
-In-Reply-To: <206969@nixpkgs.nixlore.dev>
-References: <206969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Fri, 03 Feb 2023 09:42:06 +0000
+Message-ID: <206559.c1415492913@nixpkgs.nixlore.dev>
+In-Reply-To: <206559@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969#issuecomment-1415369385
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1415492913
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador Sorry for the trouble.
+@ofborg test musescore
 
-I guess it would be better to test it on a real Darwing setup (either bare-metal or virtual) instead of relying on OfBorg.
+Maybe it's flaky?
+
+It would be great if the test runs through, it makes reviewing much easier.
