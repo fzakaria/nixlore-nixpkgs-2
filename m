@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE partition manager does not work
-Date: Thu, 02 Feb 2023 16:40:06 +0000
-Message-ID: <196280.c1414037656@nixpkgs.nixlore.dev>
-In-Reply-To: <196280@nixpkgs.nixlore.dev>
-References: <196280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.evdi: 1.12.0 -> 2022-10-13
+Date: Fri, 03 Feb 2023 01:05:22 +0000
+Message-ID: <196198.rc1095245591@nixpkgs.nixlore.dev>
+In-Reply-To: <196198.patch.f6779d2211c5@nixpkgs.nixlore.dev>
+References: <196198@nixpkgs.nixlore.dev> <196198.patch.f6779d2211c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196280#issuecomment-1414037656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196198#discussion_r1095245591
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> end user expectation is if a package installs it's going to work
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "evdi";
+> -  version = "1.12.0";
+> +  version = "2022-10-13";
 
-Then we must better document that if there is a options under programs, you most likely want to use that instead. Unfortunately I don't know where the best place would be to put this or how to tackle this problem.
-
-There is probably already an issue that tracks that we want to have those information in the metadata.
+```suggestion
+  version = "unstable-2022-10-13";
+```
