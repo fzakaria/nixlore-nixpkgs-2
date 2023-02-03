@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.aio-pika: init at 8.3.0
-Date: Fri, 03 Feb 2023 04:17:56 +0000
-Message-ID: <214187.c1414885753@nixpkgs.nixlore.dev>
-In-Reply-To: <214187@nixpkgs.nixlore.dev>
-References: <214187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform-providers: update 2023-02-03
+Date: Fri, 03 Feb 2023 04:26:13 +0000
+Message-ID: <214301.merged.1675398373@nixpkgs.nixlore.dev>
+In-Reply-To: <214301@nixpkgs.nixlore.dev>
+References: <214301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214187#issuecomment-1414885753
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214301
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.aio-pika
+Merged into master as 619872977785608733f85ff4bfef209eaab6621c.
