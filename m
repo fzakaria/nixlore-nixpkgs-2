@@ -1,44 +1,35 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] emscriptenStdenv: Allow overlay style mkDerivation
-Date: Fri, 03 Feb 2023 15:16:14 +0000
-Message-ID: <214378.patch.38442e849807@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] knot-resolver: avoid a flaky test
+Date: Fri, 03 Feb 2023 15:16:15 +0000
+Message-ID: <214378.patch.50c0e3188c00@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/38442e849807920ac27fb8bd44acb0a37c0d4844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/50c0e3188c0082e4197d903dc2f8992f374f6f48
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The test is relatively sensitive on timing, so it can fail in case
+a builder is heavily loaded.  In practice we occasionally see that
+on *-darwin.  In distro such tests are more trouble than worth;
+and we keep running these upstream anyway.
 ---
- pkgs/development/em-modules/generic/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/servers/dns/knot-resolver/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/em-modules/generic/default.nix b/pkgs/development/em-modules/generic/default.nix
-index 2f8d7d878a8e..eac0fcde53f6 100644
---- a/pkgs/development/em-modules/generic/default.nix
-+++ b/pkgs/development/em-modules/generic/default.nix
-@@ -1,12 +1,20 @@
- { pkgs, lib, emscripten, python3 }:
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index aee57689308f..ed64f6b791f4 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -90,7 +90,7 @@ unwrapped = stdenv.mkDerivation rec {
+   doInstallCheck = with stdenv; hostPlatform == buildPlatform;
+   nativeInstallCheckInputs = [ cmocka which cacert lua.cqueues lua.basexx lua.http ];
+   installCheckPhase = ''
+-    meson test --print-errorlogs
++    meson test --print-errorlogs --no-suite snowflake
+   '';
  
-+argsFun:
-+
-+let
-+  wrapDerivation = f:
-+    pkgs.stdenv.mkDerivation (finalAttrs:
-+      f (lib.toFunction argsFun finalAttrs)
-+    );
-+in
-+wrapDerivation (
- { buildInputs ? [], nativeBuildInputs ? []
- 
- , enableParallelBuilding ? true
- 
- , meta ? {}, ... } @ args:
- 
--pkgs.stdenv.mkDerivation (
-   args //
-   {
- 
+   meta = with lib; {
