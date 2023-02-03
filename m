@@ -1,12 +1,12 @@
 From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Fri, 03 Feb 2023 20:01:54 +0000
-Message-ID: <213403.rc1096226008@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 20:10:43 +0000
+Message-ID: <213403.rc1096234389@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096226008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096234389
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,10 @@ Content-Transfer-Encoding: 8bit
 >  ## Specifying dependencies {#ssec-stdenv-dependencies}
 >  
 > +Build systems often require more dependencies than just what `stdenv` provide. This section describes attributes that `stdenv.mkDerivation` accepts and which can be used to make these dependencies available to the build system.
+> +
+> +### Simplified overview
+> +A full reference of the many kinds of dependencies needed to cover all possible cases is provided in the next section, but here is a simplified overview of the most common kinds. It should cover usual cases.
 
 ```suggestion
-Build systems often require more dependencies than just what `stdenv` provides. This section describes attributes accepted by `stdenv.mkDerivation` that can be used to make these dependencies available to the build system.
+A full reference of the many kinds of dependencies needed to cover all possible cases is provided in the next section, but here is a simplified overview of the most common kinds. It should cover most derivations.
 ```
