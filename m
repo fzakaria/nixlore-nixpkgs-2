@@ -1,33 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.20
-Date: Fri, 03 Feb 2023 03:16:42 +0000
-Message-ID: <208706.c1414778203@nixpkgs.nixlore.dev>
-In-Reply-To: <208706@nixpkgs.nixlore.dev>
-References: <208706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.ossfs: 2021.8.0 -> 2023.1.0
+Date: Fri, 03 Feb 2023 08:38:12 +0000
+Message-ID: <208736.c1415356289@nixpkgs.nixlore.dev>
+In-Reply-To: <208736@nixpkgs.nixlore.dev>
+References: <208736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208706#issuecomment-1414778203
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208736#issuecomment-1415356289
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Do they just need an updated hash?
+Result of `nixpkgs-review pr 208736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Probably not, the build needs to be adjusted and then the vendor hash doesn't change. e.g.
-```diff
-diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-index a4cdcaa6121..54e39c3be63 100644
---- a/pkgs/tools/text/shfmt/default.nix
-+++ b/pkgs/tools/text/shfmt/default.nix
-@@ -19,7 +19,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles scdoc ];
- 
--  postBuild = ''
-+  preInstall = ''
-     scdoc < cmd/shfmt/shfmt.1.scd > shfmt.1
-     installManPage shfmt.1
-   '';
+  2 packages built:
 
-```
+- python310Packages.ossfs
+- python311Packages.ossfs
