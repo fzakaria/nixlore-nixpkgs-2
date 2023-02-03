@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bcachefs patches no longer apply on linuxPackages_latest (6.1.6+)
-Date: Fri, 03 Feb 2023 08:45:51 +0000
-Message-ID: <212086.c1415371368@nixpkgs.nixlore.dev>
-In-Reply-To: <212086@nixpkgs.nixlore.dev>
-References: <212086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] miriway: init at unstable-2022-12-18
+Date: Fri, 03 Feb 2023 11:50:08 +0000
+Message-ID: <212199.rc1095716539@nixpkgs.nixlore.dev>
+In-Reply-To: <212199.rc1095376432@nixpkgs.nixlore.dev>
+References: <212199@nixpkgs.nixlore.dev> <212199.rc1095376432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212086#issuecomment-1415371368
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212199#discussion_r1095716539
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I think I got it. We could use Kent's tree and put it behind the insecure flag, just like Python 2.
+> diff --git a/nixos/modules/programs/miriway.nix b/nixos/modules/programs/miriway.nix
+> @@ -0,0 +1,62 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+
+I do agree with you, but I think this might need a treewide fix. That part was copied verbatim from Sway's module for consistency, and most modules I checked unfortunately use a global `with lib`.
