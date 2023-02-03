@@ -1,40 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emattiza" <emattiza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tokodon: 22.11.2 -> 23.01.0
-Date: Fri, 03 Feb 2023 00:20:15 +0000
-Message-ID: <214284.patch.008469a60095@nixpkgs.nixlore.dev>
-In-Reply-To: <214284@nixpkgs.nixlore.dev>
-References: <214284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otel-cli: 0.0.20 -> 0.1.0
+Date: Fri, 03 Feb 2023 00:25:47 +0000
+Message-ID: <214237.rc1095226208@nixpkgs.nixlore.dev>
+In-Reply-To: <214237.rc1095150275@nixpkgs.nixlore.dev>
+References: <214237@nixpkgs.nixlore.dev> <214237.rc1095150275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214284/commits/008469a60095f493d12f529ac60098dde0532758
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214237#discussion_r1095226208
+X-GitHub-Login: emattiza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://invent.kde.org/network/tokodon/-/compare/v22.11.2...v23.01.0
----
- pkgs/applications/plasma-mobile/tokodon.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/otel-cli/default.nix b/pkgs/tools/misc/otel-cli/default.nix
+> @@ -1,24 +1,28 @@
+> [...]
+> +  preCheck =
+> +    ''
+> +      ln -s $GOPATH/bin/otel-cli .
+> +    ''
+> +    + lib.optionalString (!stdenv.isDarwin) ''
+> +      substituteInPlace main_test.go \
+> +        --replace 'const minimumPath = `/bin:/usr/bin`' 'const minimumPath = `${lib.makeBinPath [getent]}`'
+> +    '';
 
-diff --git a/pkgs/applications/plasma-mobile/tokodon.nix b/pkgs/applications/plasma-mobile/tokodon.nix
-index a412835c8ccd..f93336d40fa8 100644
---- a/pkgs/applications/plasma-mobile/tokodon.nix
-+++ b/pkgs/applications/plasma-mobile/tokodon.nix
-@@ -34,14 +34,14 @@
- libsForQt5.mkDerivation rec {
-   pname = "tokodon";
- 
--  version = "22.11.2";
-+  version = "23.01.0";
-   # NOTE: the tokodon point release was not uploaded to the Plasma Mobile gear repo.
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "network";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-uE9iHZDfpn1NTCeJPgsp2WBe0curdguTUbMTrkrmJ6M=";
-+    hash = "sha256-iJRyKEFdoWtZLZ/nkMvy2S7EF+JRHXi3O0DswfrClDU=";
-   };
- 
-   nativeBuildInputs = [
+alejandra strikes again! apologies yall, had to do some hunk resets and `:noa w`
