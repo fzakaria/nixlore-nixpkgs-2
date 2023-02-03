@@ -1,22 +1,28 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otel-cli: 0.0.20 -> 0.1.0
-Date: Fri, 03 Feb 2023 00:33:41 +0000
-Message-ID: <214237.rc1095229864@nixpkgs.nixlore.dev>
-In-Reply-To: <214237.rc1095227359@nixpkgs.nixlore.dev>
-References: <214237@nixpkgs.nixlore.dev> <214237.rc1095227359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.robotframework-pythonlibcore: 4.0.0 -> 4.1.0
+Date: Fri, 03 Feb 2023 00:33:42 +0000
+Message-ID: <214267.c1414553172@nixpkgs.nixlore.dev>
+In-Reply-To: <214267@nixpkgs.nixlore.dev>
+References: <214267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214237#discussion_r1095229864
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214267#issuecomment-1414553172
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/otel-cli/default.nix b/pkgs/tools/misc/otel-cli/default.nix
-> @@ -20,6 +20,8 @@ buildGoModule rec {
->        --replace 'const minimumPath = `/bin:/usr/bin`' 'const minimumPath = `${lib.makeBinPath [ getent ]}`'
->    '';
->  
-> +  passthru.updateScript = nix-update-script {};
+Result of `nixpkgs-review pr 214267` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-no push back at all, just curious what it did; thanks for the pointer
+  10 packages built:
+
+- python310Packages.approval-utilities
+- python310Packages.approvaltests
+- python310Packages.robotframework-pythonlibcore
+- python310Packages.robotframework-selenium2library
+- python310Packages.robotframework-seleniumlibrary
+- python311Packages.approval-utilities
+- python311Packages.approvaltests
+- python311Packages.robotframework-pythonlibcore
+- python311Packages.robotframework-selenium2library
+- python311Packages.robotframework-seleniumlibrary
