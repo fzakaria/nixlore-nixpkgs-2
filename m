@@ -1,43 +1,69 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python310Packages.whois: 0.9.25 -> 0.9.26
-Date: Fri, 03 Feb 2023 15:15:20 +0000
-Message-ID: <214378.patch.f8808f937829@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_015/100]_libchamplain:_0.12.20_=E2=86=92_0.12.21?=
+Date: Fri, 03 Feb 2023 15:15:21 +0000
+Message-ID: <214378.patch.3411da7c2f10@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/f8808f937829f99bb98d1ac86f0382d14d60be18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/3411da7c2f1091ab203e4bc3ae90fcd21c2f6fd9
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DannyCork/python-whois/compare/refs/tags/0.9.25...0.9.26
+https://gitlab.gnome.org/GNOME/libchamplain/-/compare/LIBCHAMPLAIN_0_12_20...0.12.21
 
-Changelog: https://github.com/DannyCork/python-whois/releases/tag/0.9.26
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/python-modules/whois/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/libchamplain/default.nix        | 20 +++++--------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/whois/default.nix b/pkgs/development/python-modules/whois/default.nix
-index 7c8ce7492e19..a89645d0ba77 100644
---- a/pkgs/development/python-modules/whois/default.nix
-+++ b/pkgs/development/python-modules/whois/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
+index 34440d67818d..1eda49ad3f97 100644
+--- a/pkgs/development/libraries/libchamplain/default.nix
++++ b/pkgs/development/libraries/libchamplain/default.nix
+@@ -1,5 +1,4 @@
+ { fetchurl
+-, fetchpatch
+ , lib
+ , stdenv
+ , meson
+@@ -23,25 +22,15 @@
  
- buildPythonPackage rec {
-   pname = "whois";
--  version = "0.9.25";
-+  version = "0.9.26";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "libchamplain";
+-  version = "0.12.20";
++  version = "0.12.21";
++
++  outputs = [ "out" "dev" "devdoc" ];
  
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "DannyCork";
-     repo = "python-whois";
-     rev = "refs/tags/${version}";
--    hash = "sha256-h4s0cJbzc5uorT9yPtXIgVDwUExUe3cNMSHCWRhN1Q4=";
-+    hash = "sha256-AnKzn3GScy9jgnb7vmQ2x73n5C/5VxJr+lR03HqVwMU=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0rihpb0npqpihqcdz4w03rq6xl7jdckfqskvv9diq2hkrnzv8ch2";
++    sha256 = "qRXNFyoMUpRMVXn8tGg/ioeMVxv16SglS12v78cn5ac=";
    };
  
-   propagatedBuildInputs = [
+-  patches = lib.optionals withLibsoup3 [
+-    # Port to libsoup3
+-    # https://gitlab.gnome.org/GNOME/libchamplain/-/merge_requests/13
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/libchamplain/-/commit/1cbaf3193c2b38e447fbc383d4c455c3dcac6db8.patch";
+-      excludes = [ ".gitlab-ci.yml" ];
+-      sha256 = "uk38gExnUgeUKwhDsqRU77hGWhJ+8fG5dSiV2MAWLFk=";
+-    })
+-  ];
+-
+-  outputs = [ "out" "dev" "devdoc" ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -68,6 +57,7 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dgtk_doc=true"
+     "-Dvapi=true"
++    (lib.mesonBool "libsoup3" withLibsoup3)
+   ];
+ 
+   passthru = {
