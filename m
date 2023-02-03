@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: Use pep517 based setuptools build
-Date: Fri, 03 Feb 2023 01:10:34 +0000
-Message-ID: <210235.merged.1675386634@nixpkgs.nixlore.dev>
-In-Reply-To: <210235@nixpkgs.nixlore.dev>
-References: <210235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: unpin openssl_1_1
+Date: Fri, 03 Feb 2023 22:27:07 +0000
+Message-ID: <210458.r1283830714@nixpkgs.nixlore.dev>
+In-Reply-To: <210458@nixpkgs.nixlore.dev>
+References: <210458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210458#pullrequestreview-1283830714
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2cc6232ec6e77b4c16294f29c2cb1ec1f55d286.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
