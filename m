@@ -1,15 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] limesurvey: add knownVulnerabilities CVE-2022-48008 & CVE-2022-48010
-Date: Fri, 03 Feb 2023 20:44:15 +0000
-Message-ID: <214415.merged.1675457055@nixpkgs.nixlore.dev>
-In-Reply-To: <214415@nixpkgs.nixlore.dev>
-References: <214415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice: 0.15.0 -> 0.15.1
+Date: Fri, 03 Feb 2023 20:48:01 +0000
+Message-ID: <214385.rc1096270752@nixpkgs.nixlore.dev>
+In-Reply-To: <214385.rc1095980704@nixpkgs.nixlore.dev>
+References: <214385@nixpkgs.nixlore.dev> <214385.rc1095980704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214415
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214385#discussion_r1096270752
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 5af4033e2273f25f790a821005b748933a5d1f14.
+> diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
+> @@ -37,11 +38,15 @@ in
+> [...]
+>    pname = "spice";
+> -  version = "0.15.0";
+> +  version = "0.15.1";
+>  
+> -  src = fetchurl {
+> -    url = "https://www.spice-space.org/download/releases/spice-server/${pname}-${version}.tar.bz2";
+> -    sha256 = "1xd0xffw0g5vvwbq4ksmm3jjfq45f9dw20xpmi82g1fj9f7wy85k";
+> +  src = fetchFromGitLab {
+
+> What is the `build-aux` error?
+
+`meson.build:11:6: ERROR: Program 'build-aux/meson-dist' not found or not executable`
