@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emblem: init at 1.1.0
-Date: Fri, 03 Feb 2023 12:06:39 +0000
-Message-ID: <213740.merged.1675425999@nixpkgs.nixlore.dev>
-In-Reply-To: <213740@nixpkgs.nixlore.dev>
-References: <213740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qpageview: init at 0.6.2
+Date: Fri, 03 Feb 2023 12:40:27 +0000
+Message-ID: <214007.r1282902611@nixpkgs.nixlore.dev>
+In-Reply-To: <214007@nixpkgs.nixlore.dev>
+References: <214007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214007#pullrequestreview-1282902611
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc68d092b363eed16712d2997a853296da4afb0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
