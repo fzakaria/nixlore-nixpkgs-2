@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Outdated package: jetbrains.idea-ultimate
-Date: Fri, 03 Feb 2023 21:23:44 +0000
-Message-ID: <212996.c1416417652@nixpkgs.nixlore.dev>
-In-Reply-To: <212996@nixpkgs.nixlore.dev>
-References: <212996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayrbar: Init at 0.3.4
+Date: Fri, 03 Feb 2023 21:26:58 +0000
+Message-ID: <212877.c1416420127@nixpkgs.nixlore.dev>
+In-Reply-To: <212877@nixpkgs.nixlore.dev>
+References: <212877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212996#issuecomment-1416417652
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212877#issuecomment-1416420127
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be there a long time ago (4 days at least)
+> Please mark platforms as linux only, build is failing on darwin.
+
+Done or do I need badPlatform as well?
