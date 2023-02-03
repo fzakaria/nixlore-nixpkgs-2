@@ -1,43 +1,41 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evolutionWithPlugins: wrap with evolution schema
-Date: Fri, 03 Feb 2023 20:33:09 +0000
-Message-ID: <214413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evolutionWithPlugins: wrap with evolution schema
+Date: Fri, 03 Feb 2023 20:33:10 +0000
+Message-ID: <214413.patch.7dc8f2ab9fc7@nixpkgs.nixlore.dev>
+In-Reply-To: <214413@nixpkgs.nixlore.dev>
+References: <214413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214413/commits/7dc8f2ab9fc712a6cde1ac4b12f9e4677d225e1b
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/NixOS/nixpkgs/issues/140853#issuecomment-1416247760
-
-@pschyska can you try if it works
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214413
-base-commit: 1f4212c50e5a1803adbfa88a938d12391dc0f9ed
+ .../mailreaders/evolution/evolution/wrapper.nix           | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix
+index 7837393926f6..0a4a4a9d7797 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix
+@@ -7,10 +7,16 @@ symlinkJoin {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postBuild = ''
++    declare -a schemas;
++    for plugin in ${toString plugins}; do
++      for schema in $plugin/share/gsettings-schemas/*; do
++        schemas+=($schema);
++      done
++    done
+     for i in $out/bin/* $out/libexec/**; do
+     if [ ! -d $i ]; then
+       echo wrapping $i
+-      wrapProgram $i --set EDS_EXTRA_PREFIXES "${lib.concatStringsSep ":" plugins}"
++      wrapProgram $i --set EDS_EXTRA_PREFIXES "${lib.concatStringsSep ":" plugins}" --prefix XDG_DATA_DIRS : "''${schemas[@]}"
+     fi
+     done
+ 
