@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python310Packages.python-fsutil: 0.9.3 -> 0.10.0
-Date: Fri, 03 Feb 2023 15:15:24 +0000
-Message-ID: <214378.patch.05ff41580750@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_019/100]_libhandy:_1.8.0_=E2=86=92_1.8.1?=
+Date: Fri, 03 Feb 2023 15:15:25 +0000
+Message-ID: <214378.patch.e4d6bad7120e@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/05ff41580750605b194598dc8fc19ef66f45c2d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/e4d6bad7120e218111c70fc8475b75edae59aad7
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fabiocaccamo/python-fsutil/compare/refs/tags/0.9.3...0.10.0
+https://gitlab.gnome.org/GNOME/libhandy/-/compare/1.8.0...1.8.1
 
-Changelog: https://github.com/fabiocaccamo/python-fsutil/blob/0.10.0/CHANGELOG.md
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/python-modules/python-fsutil/default.nix | 4 ++--
+ pkgs/development/libraries/libhandy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-fsutil/default.nix b/pkgs/development/python-modules/python-fsutil/default.nix
-index 37877610178f..fedf919c7ea8 100644
---- a/pkgs/development/python-modules/python-fsutil/default.nix
-+++ b/pkgs/development/python-modules/python-fsutil/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
+index 0af6a910a5a2..ced064e70f82 100644
+--- a/pkgs/development/libraries/libhandy/default.nix
++++ b/pkgs/development/libraries/libhandy/default.nix
+@@ -26,7 +26,7 @@
  
- buildPythonPackage rec {
-   pname = "python-fsutil";
--  version = "0.9.3";
-+  version = "0.10.0";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "libhandy";
+-  version = "1.8.0";
++  version = "1.8.1";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "fabiocaccamo";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-fXfLXr8Zf3rQOkmfGx5SrbsFtw9AthohoV1NiRCOBM8=";
-+    hash = "sha256-bHnCa7laDYi424czCGCPZuomqEOAeihjDTTW35ZTiac=";
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-bCVCwFeJJLDCm3rmy0TrJt846wHW1e89fQsIJXYyMOg=";
++    sha256 = "sha256-N2a5qIH+BljMYIBFOiIZCGw/bb2CBp3kCbirP1mUinA=";
    };
  
-   propagatedBuildInputs = [
+   depsBuildBuild = [
