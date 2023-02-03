@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xgboost: R Package Support
-Date: Thu, 02 Feb 2023 13:21:56 +0000
-Message-ID: <208446.c1413738919@nixpkgs.nixlore.dev>
-In-Reply-To: <208446@nixpkgs.nixlore.dev>
-References: <208446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmtoy: unstable-2021-12-24 -> unstable-2022-12-23
+Date: Fri, 03 Feb 2023 00:21:11 +0000
+Message-ID: <208551.merged.1675383671@nixpkgs.nixlore.dev>
+In-Reply-To: <208551@nixpkgs.nixlore.dev>
+References: <208551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208446#issuecomment-1413738919
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208551
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback @trivialfis and @jbedo. This branch solves the primary use case for enabling CUDA for xgboost on x86_64-linux, so I think is ready for to merge.
+Merged into master as 0d813c863b6b0e1e464d747ba55b5980eb020f43.
