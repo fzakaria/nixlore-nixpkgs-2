@@ -1,29 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Industrial" <Industrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: update
-Date: Fri, 03 Feb 2023 15:48:50 +0000
-Message-ID: <214352.c1416053275@nixpkgs.nixlore.dev>
-In-Reply-To: <214352@nixpkgs.nixlore.dev>
-References: <214352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] added (my) two plugins to the list
+Date: Fri, 03 Feb 2023 15:49:52 +0000
+Message-ID: <214379.c1416054583@nixpkgs.nixlore.dev>
+In-Reply-To: <214379@nixpkgs.nixlore.dev>
+References: <214379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214352#issuecomment-1416053275
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214379#issuecomment-1416054583
+X-GitHub-Login: Industrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@foolnotion please use grammars from `nvim-treesitter` instead, these should be more compatible
-
-```nix
-{
-  plugin = (nvim-treesitter.withPlugins (ps:
-    with ps; [
-      c
-      cmake
-      cpp
-      latex
-      lua
-      python
-    ]));
-}
-```
+Okay. I tried running it but got `HTTP Error 429: too many requests, Retrying in 3 seconds...` pretty quickly. and it kept increasing the timeout so I think the script is trying to update faster then the timeout allows.
