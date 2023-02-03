@@ -1,54 +1,33 @@
-From: "ocfox" <i@ocfox.me>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.smart-splits-nvim: init at 2022-12-21
-Date: Fri, 03 Feb 2023 03:50:53 +0000
-Message-ID: <214303.patch.f4661137e480@nixpkgs.nixlore.dev>
-In-Reply-To: <214303@nixpkgs.nixlore.dev>
-References: <214303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma5Packages.plasmaMobileGear: 22.11 -> 23.01.0
+Date: Fri, 03 Feb 2023 03:53:12 +0000
+Message-ID: <214284.rc1095329822@nixpkgs.nixlore.dev>
+In-Reply-To: <214284.rc1095276934@nixpkgs.nixlore.dev>
+References: <214284@nixpkgs.nixlore.dev> <214284.rc1095276934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214303/commits/f4661137e480066b8b6c8f1757856e9664f6dde2
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214284#discussion_r1095329822
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+> diff --git a/pkgs/applications/plasma-mobile/tokodon.nix b/pkgs/applications/plasma-mobile/tokodon.nix
+> @@ -34,14 +34,14 @@
+>  libsForQt5.mkDerivation rec {
+>    pname = "tokodon";
+>  
+> -  version = "22.11.2";
+> +  version = "23.01.0";
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 2f59f9dfca5e..5610f40b61ec 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -7512,6 +7512,18 @@ final: prev:
-     meta.homepage = "https://github.com/gorkunov/smartpairs.vim/";
-   };
- 
-+  smart-splits-nvim = buildVimPluginFrom2Nix {
-+    pname = "smart-splits.nvim";
-+    version = "2022-12-21";
-+    src = fetchFromGitHub {
-+      owner = "mrjones2014";
-+      repo = "smart-splits.nvim";
-+      rev = "fdd158ce7554dc830fb86e0fe952cd9476cdf726";
-+      sha256 = "17xjcfjfzmy4crs6ks8drdjcygdnri776gf3vmnssjyvmzab3mdl";
-+    };
-+    meta.homepage = "https://github.com/mrjones2014/smart-splits.nvim/";
-+  };
-+
-   snap = buildVimPluginFrom2Nix {
-     pname = "snap";
-     version = "2022-08-03";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index abd06638868a..6df9c0a226c1 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -630,6 +630,7 @@ https://github.com/AndrewRadev/sideways.vim/,,
- https://github.com/lotabout/skim.vim/,,
- https://github.com/mopp/sky-color-clock.vim/,,
- https://github.com/kovisoft/slimv/,,
-+https://github.com/mrjones2014/smart-splits.nvim/,,
- https://github.com/gorkunov/smartpairs.vim/,,
- https://github.com/camspiers/snap/,,
- https://github.com/norcalli/snippets.nvim/,,
+> Whose policy?
+
+Nixpkgs, NixOS.
+
+> > Maybe we ignore the problem for now and wait for KDE Gear 23.04, since **anyway** the whole future of the package set needs to be reconsidered?
+> 
+> I doubt it would be added to KDE Gear if it wasn't even part of Plasma Mobile Gear. 
+
+[It was part of Plasma Mobile Gear 22.11](https://download.kde.org/stable/plasma-mobile/22.11/), and it started being included in 21.06. What was missing was the `.2` upgrade, which fixed major issues.
+
+Though really what I meant wasn't that 23.04 would change the status of Tokodon being part of a Gear package, but that we can delay deciding what happens with Tokodon to when Plasma Mobile Gear is torn down.
