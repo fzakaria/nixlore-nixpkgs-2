@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.qt5integration: 5.6.3 -> 5.6.4
-Date: Fri, 03 Feb 2023 20:41:54 +0000
-Message-ID: <214341.merged.1675456914@nixpkgs.nixlore.dev>
-In-Reply-To: <214341@nixpkgs.nixlore.dev>
-References: <214341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.145 -> 0.0.146
+Date: Fri, 03 Feb 2023 20:42:12 +0000
+Message-ID: <214401.merged.1675456932@nixpkgs.nixlore.dev>
+In-Reply-To: <214401@nixpkgs.nixlore.dev>
+References: <214401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214341
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214401
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04df784f4b607c78a03b5dd5bf64570b499cc6e6.
+Merged into master as f53691967377257a84fb89b9d482af83addd0df8.
