@@ -1,39 +1,43 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.pony: disable on python 3.11 or later
-Date: Fri, 03 Feb 2023 15:15:56 +0000
-Message-ID: <214378.patch.bff2a5a3178b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] aardvark-dns: 1.4.0 -> 1.5.0
+Date: Fri, 03 Feb 2023 15:15:57 +0000
+Message-ID: <214378.patch.bc881e3ae8d2@nixpkgs.nixlore.dev>
 In-Reply-To: <214378@nixpkgs.nixlore.dev>
 References: <214378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/bff2a5a3178b3737ffcba574a430adbfcebc4bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214378/commits/bc881e3ae8d2007466cf37e04bc6d69fe87c2da6
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/containers/aardvark-dns/releases/tag/v1.5.0
 ---
- pkgs/development/python-modules/pony/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/aardvark-dns/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pony/default.nix b/pkgs/development/python-modules/pony/default.nix
-index 704e8f7d2671..46cef2597522 100644
---- a/pkgs/development/python-modules/pony/default.nix
-+++ b/pkgs/development/python-modules/pony/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
-+, pythonAtLeast
- }:
+diff --git a/pkgs/tools/networking/aardvark-dns/default.nix b/pkgs/tools/networking/aardvark-dns/default.nix
+index 4f4576dfe297..439af060fa19 100644
+--- a/pkgs/tools/networking/aardvark-dns/default.nix
++++ b/pkgs/tools/networking/aardvark-dns/default.nix
+@@ -6,16 +6,16 @@
  
- buildPythonPackage rec {
-@@ -10,7 +11,7 @@ buildPythonPackage rec {
-   version = "0.7.16";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.7" || pythonAtLeast "3.11";
+ rustPlatform.buildRustPackage rec {
+   pname = "aardvark-dns";
+-  version = "1.4.0";
++  version = "1.5.0";
  
    src = fetchFromGitHub {
-     owner = "ponyorm";
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tQTa/iIo7kpcQq1p2romoOG2qNOiSDH7DHx3iZYLY8w=";
++    hash = "sha256-N439ubEayoyfGrzkXE7+TeJQkddy8PZn5Lhmc/X5VxU=";
+   };
+ 
+-  cargoHash = "sha256-naWkSXQHfImd6R+RHKkmTe8UiqxknZEFYoJ0g/URCVY=";
++  cargoHash = "sha256-cIHz672jd8NKLyLvwsZInLerdA9MXRgWdpJFgMSgs9Q=";
+ 
+   passthru.tests = { inherit (nixosTests) podman; };
+ 
