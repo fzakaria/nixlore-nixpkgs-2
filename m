@@ -1,31 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: allow building with gcc 12
-Date: Fri, 03 Feb 2023 02:51:02 +0000
-Message-ID: <214297.patch.8e517baa88f4@nixpkgs.nixlore.dev>
-In-Reply-To: <214297@nixpkgs.nixlore.dev>
-References: <214297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aardvark-dns, netavark: 1.4.0 -> 1.5.0
+Date: Fri, 03 Feb 2023 02:57:40 +0000
+Message-ID: <214293.r1282219360@nixpkgs.nixlore.dev>
+In-Reply-To: <214293@nixpkgs.nixlore.dev>
+References: <214293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214297/commits/8e517baa88f4a0e52e21b5b72b7e7c536a41d151
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214293#pullrequestreview-1282219360
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 2101306e420f..05e40ae79054 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -40,7 +40,7 @@
- assert stdenv.cc.isGNU;
- assert with lib.strings; (
-   versionAtLeast stdenv.cc.version "7.1"
--  && versionOlder stdenv.cc.version "12"
-+  && versionOlder stdenv.cc.version "13"
- );
- 
- stdenv.mkDerivation rec {
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
