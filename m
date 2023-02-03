@@ -1,41 +1,72 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <me@angus.ws>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiodocker: init at unstable-2022-01-20
-Date: Fri, 03 Feb 2023 12:29:24 +0000
-Message-ID: <214360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiodocker: init at unstable-2022-01-20
+Date: Fri, 03 Feb 2023 12:29:25 +0000
+Message-ID: <214360.patch.20d02d7bfb04@nixpkgs.nixlore.dev>
+In-Reply-To: <214360@nixpkgs.nixlore.dev>
+References: <214360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214360/commits/20d02d7bfb04789af2287f5890494249120cb5a1
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Docker API client for asyncio https://github.com/aio-libs/aiodocker
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214360
-base-commit: ebd2070df8e9721e5b66a9bce1e72e820314aa60
+ .../python-modules/aiodocker/default.nix      | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiodocker/default.nix
+
+diff --git a/pkgs/development/python-modules/aiodocker/default.nix b/pkgs/development/python-modules/aiodocker/default.nix
+new file mode 100644
+index 000000000000..b6cc55d7fd84
+--- /dev/null
++++ b/pkgs/development/python-modules/aiodocker/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, aiohttp
++}:
++
++buildPythonPackage rec {
++  pname = "aiodocker";
++  # unstable includes support for python 3.10+
++  version = "unstable-2022-01-20";
++
++  src = fetchFromGitHub {
++    owner = "aio-libs";
++    repo = pname;
++    rev = "f1dbdc3d42147f4c2ab5e6802acf6f7d0f885be4";
++    sha256 = "RL5Ck4wsBZO88afmoojeFKbdIeCjDo/SwNqUcERH6Ls=";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # tests require docker daemon
++  doCheck = false;
++  pythonImportsCheck = [ "aiodocker" ];
++
++  meta = with lib; {
++    description = "Docker API client for asyncio";
++    homepage = "https://github.com/aio-libs/aiodocker";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ emilytrau ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bac9f1031b0d..d433edfab924 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -160,6 +160,8 @@ self: super: with self; {
+ 
+   aiodns = callPackage ../development/python-modules/aiodns { };
+ 
++  aiodocker = callPackage ../development/python-modules/aiodocker { };
++
+   aioeafm = callPackage ../development/python-modules/aioeafm { };
+ 
+   aioeagle = callPackage ../development/python-modules/aioeagle { };
