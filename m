@@ -1,16 +1,15 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
-Date: Fri, 03 Feb 2023 17:33:56 +0000
-Message-ID: <214383.c1416186184@nixpkgs.nixlore.dev>
-In-Reply-To: <214383@nixpkgs.nixlore.dev>
-References: <214383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.19.0 -> 1.20.0
+Date: Fri, 03 Feb 2023 17:35:21 +0000
+Message-ID: <214389.merged.1675445721@nixpkgs.nixlore.dev>
+In-Reply-To: <214389@nixpkgs.nixlore.dev>
+References: <214389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1416186184
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214389
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for misleading
-I'm a blind fool, confused 21.11 and 22.11 🤦🏻
+Merged into master as 81041becce34013d476cf387675ef5cd32145fbc.
