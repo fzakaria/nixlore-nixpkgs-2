@@ -1,40 +1,60 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fava: support flask-babel 3
-Date: Fri, 03 Feb 2023 09:29:50 +0000
-Message-ID: <214336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fava: support flask-babel 3
+Date: Fri, 03 Feb 2023 09:29:51 +0000
+Message-ID: <214336.patch.5545f930a2c3@nixpkgs.nixlore.dev>
+In-Reply-To: <214336@nixpkgs.nixlore.dev>
+References: <214336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214336/commits/5545f930a2c328aea3e59e8b403167e8d0eea966
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The webui lauches and works.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214336
-base-commit: b2e3a85446bb72caa528c33b9e1914f073a358f3
+ pkgs/applications/office/fava/default.nix       |  9 ++++++++-
+ pkgs/applications/office/fava/flask-babel.patch | 14 ++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/office/fava/flask-babel.patch
+
+diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
+index 822ef3da2216..ce6988e6e61b 100644
+--- a/pkgs/applications/office/fava/default.nix
++++ b/pkgs/applications/office/fava/default.nix
+@@ -10,7 +10,14 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "sha256-Uw8UIJa+Dtsy+o31I1ynLyhZrFNX42NFRXu1O2ISbzU=";
+   };
+ 
+-  pythonRelaxDeps = [ "cheroot" ];
++  patches = [
++    ./flask-babel.patch
++  ];
++
++  pythonRelaxDeps = [
++    "cheroot"
++    "Flask-Babel"
++  ];
+ 
+   nativeBuildInputs = with python3.pkgs; [ setuptools-scm pythonRelaxDepsHook ];
+ 
+diff --git a/pkgs/applications/office/fava/flask-babel.patch b/pkgs/applications/office/fava/flask-babel.patch
+new file mode 100644
+index 000000000000..739be6327ca8
+--- /dev/null
++++ b/pkgs/applications/office/fava/flask-babel.patch
+@@ -0,0 +1,14 @@
++diff --git a/src/fava/application.py b/src/fava/application.py
++index 811c1de4..19de051a 100644
++--- a/src/fava/application.py
+++++ b/src/fava/application.py
++@@ -148,8 +148,7 @@ def get_locale() -> str | None:
++     return request.accept_languages.best_match(["en"] + LANGUAGES)
++ 
++ 
++-BABEL = Babel(app)
++-BABEL.localeselector(get_locale)
+++BABEL = Babel(app, locale_selector=get_locale)
++ 
++ 
++ for function in template_filters.FILTERS:
