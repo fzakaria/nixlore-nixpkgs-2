@@ -1,41 +1,15 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evolutionWithPlugins: wrap with evolution schema
-Date: Fri, 03 Feb 2023 20:33:10 +0000
-Message-ID: <214413.patch.7dc8f2ab9fc7@nixpkgs.nixlore.dev>
-In-Reply-To: <214413@nixpkgs.nixlore.dev>
-References: <214413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: 6.1 -> 6.3
+Date: Fri, 03 Feb 2023 20:33:20 +0000
+Message-ID: <214393.merged.1675456400@nixpkgs.nixlore.dev>
+In-Reply-To: <214393@nixpkgs.nixlore.dev>
+References: <214393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214413/commits/7dc8f2ab9fc712a6cde1ac4b12f9e4677d225e1b
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214393
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/140853#issuecomment-1416247760
----
- .../mailreaders/evolution/evolution/wrapper.nix           | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix
-index 7837393926f6..0a4a4a9d7797 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/wrapper.nix
-@@ -7,10 +7,16 @@ symlinkJoin {
-   nativeBuildInputs = [ makeWrapper ];
- 
-   postBuild = ''
-+    declare -a schemas;
-+    for plugin in ${toString plugins}; do
-+      for schema in $plugin/share/gsettings-schemas/*; do
-+        schemas+=($schema);
-+      done
-+    done
-     for i in $out/bin/* $out/libexec/**; do
-     if [ ! -d $i ]; then
-       echo wrapping $i
--      wrapProgram $i --set EDS_EXTRA_PREFIXES "${lib.concatStringsSep ":" plugins}"
-+      wrapProgram $i --set EDS_EXTRA_PREFIXES "${lib.concatStringsSep ":" plugins}" --prefix XDG_DATA_DIRS : "''${schemas[@]}"
-     fi
-     done
- 
+Merged into master as 6195b782de95ad4cf870374d7f70f599d7722af0.
