@@ -1,44 +1,41 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "phijor" <phijor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] openjdk{8,11,17},openjfx{11,17,19}: bumps
-Date: Fri, 03 Feb 2023 20:13:59 +0000
-Message-ID: <214285.c1416354471@nixpkgs.nixlore.dev>
-In-Reply-To: <214285@nixpkgs.nixlore.dev>
-References: <214285@nixpkgs.nixlore.dev>
+Subject: Packaging request: `idris2-lsp` - Idris 2 Language Server
+Date: Fri, 03 Feb 2023 20:14:15 +0000
+Message-ID: <214412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214285#issuecomment-1416354471
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214412
+X-GitHub-Login: phijor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine from quick testing (I locally rebased this branch from `master` just to not have to compile `staging`), so opening this PR to review:
+**Project description**
 
+`idris2-lsp` is a [Language Server](https://microsoft.github.io/language-server-protocol/) for [Idris 2](https://www.idris-lang.org/), the dependently typed functional programming language.
+
+I have attempted to package the language server [here](https://gist.github.com/phijor/57c9a0a0ab233b8da54992b41001a475), but have run into an issue: The current Nix package for Idris2 does not install the _Compiler API_ (Idris) package, `idris2api`. This package is require to build the language server. Currently, I "fix" this issue by installing it in `postInstall`:
+
+```nix
+  idris2 = pkgs.idris2.overrideAttrs (attrs: {
+    postInstall =
+      ''
+        $out/bin/idris2 --install idris2api.ipkg
+      ''
+      + (attrs.postInstall or "");
+  });
 ```
-~/Projects/nixpkgs bump-openjdk-test
-❯ nix build .#legacyPackages.x86_64-linux.{openjdk8,openjdk11,openjdk17,openjdk19,openjfx11,openjfx17,javaPackages.openjfx19}
 
-~/Projects/nixpkgs bump-openjdk-test 26m 4s
-❯ ./result/bin/java -version
-openjdk version "11.0.18" 2023-01-17
-OpenJDK Runtime Environment (build 11.0.18+0-adhoc..source)
-OpenJDK 64-Bit Server VM (build 11.0.18+0-adhoc..source, mixed mode)
+I'd like to know what the proper way of patching `idris2` would be.
 
-~/Projects/nixpkgs bump-openjdk-test
-❯ ./result-1/bin/java -version
-openjdk version "17.0.6" 2023-01-17
-OpenJDK Runtime Environment (build 17.0.6+10-nixos)
-OpenJDK 64-Bit Server VM (build 17.0.6+10-nixos, mixed mode, sharing)
+Pinging @wchresta @fabianhjr who are listed as maintainers of Idris in nixpkgs.
 
-~/Projects/nixpkgs bump-openjdk-test
-❯ ./result-2/bin/java -version
-openjdk version "19.0.2" 2023-01-17
-OpenJDK Runtime Environment (build 19.0.2+7-nixos)
-OpenJDK 64-Bit Server VM (build 19.0.2+7-nixos, mixed mode, sharing)
+**Metadata**
 
-~/Projects/nixpkgs bump-openjdk-test
-❯ ./result-3/bin/java -version
-openjdk version "1.8.0_362"
-OpenJDK Runtime Environment (build 1.8.0_362-ga)
-OpenJDK 64-Bit Server VM (build 25.362-bga, mixed mode)
-````
+* homepage URL: https://github.com/idris-community/idris2-lsp
+* source URL: https://github.com/idris-community/idris2-lsp
+* license: BSD-3-Clause license
+* platforms: Anything that runs Idris 2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214412
