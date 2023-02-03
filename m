@@ -1,17 +1,24 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agda: 2.6.2.2 -> 2.6.3
-Date: Fri, 03 Feb 2023 14:42:44 +0000
-Message-ID: <213896.c1415967157@nixpkgs.nixlore.dev>
-In-Reply-To: <213896@nixpkgs.nixlore.dev>
-References: <213896@nixpkgs.nixlore.dev>
+Date: Fri, 03 Feb 2023 14:50:16 +0000
+Message-ID: <213896.rc1095886423@nixpkgs.nixlore.dev>
+In-Reply-To: <213896.patch.84bde7965476@nixpkgs.nixlore.dev>
+References: <213896@nixpkgs.nixlore.dev> <213896.patch.84bde7965476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213896#issuecomment-1415967157
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213896#discussion_r1095886423
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thank you @sternenseemann for tending to this PR. :-)
+> diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
+> @@ -81,6 +81,9 @@ let
+>            runHook postInstall
+>          '';
+>  
+> +        # see issue #172752
 
-In the force-push I upgraded stdlib from 1.7.2-rc1 to the now-released 1.7.2, and cubical-pre-whatever to the now-current HEAD, thereby no longer requiring to pull in a then-not-yet-merged cubical PR.
+```suggestion
+        # see https://github.com/NixOS/nixpkgs/issues/172752
+```
