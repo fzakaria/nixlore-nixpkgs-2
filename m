@@ -1,27 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s0ix-selftest-tool: init at 2022-11-04
-Date: Fri, 03 Feb 2023 13:05:05 +0000
-Message-ID: <214238.rc1095778123@nixpkgs.nixlore.dev>
-In-Reply-To: <214238.rc1095364246@nixpkgs.nixlore.dev>
-References: <214238@nixpkgs.nixlore.dev> <214238.rc1095364246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: don't leak the kernel reference into nvidia-settings
+Date: Fri, 03 Feb 2023 13:05:48 +0000
+Message-ID: <214364.c1415845546@nixpkgs.nixlore.dev>
+In-Reply-To: <214364@nixpkgs.nixlore.dev>
+References: <214364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214238#discussion_r1095778123
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214364#issuecomment-1415845546
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/s0ix-selftest-tool/default.nix b/pkgs/tools/system/s0ix-selftest-tool/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +      inputs = [
-> +        acpica-tools
-> +        bc
-> +        coreutils
-> +        gawk
-> +        gnugrep
-> +        gnused
-> +        linuxPackages.turbostat
+Before:
 
-I considered following that pattern, and can still move it there if necessary. Upstream is bundling their own turbostat which is being used across all kernel versions, which implies to me the specific kernel version doesn't matter.
+```
+nixpkgs master  
+❯ nix why-depends --derivation '.#mangohud' '.#linux_5_15'
+/nix/store/xib7lqqxbiazipwg63gaa6pqv7md2ik7-mangohud-0.6.8.drv
+└───/nix/store/nm2yv5y560jyasi5kgxkhdr61vlii9w6-libXNVCtrl-525.85.05.drv
+    └───/nix/store/5nxvgwr99n2v1aw0dpvsbdq8nn8big3v-linux-5.15.91.drv
+```
+
+After:
+
+```
+nixpkgs nvidia-kernel-deps-leak
+❯ nix why-depends --derivation '.#mangohud' '.#linux_5_15'
+'git+file:///home/k900/nixpkgs#mangohud' does not depend on 'git+file:///home/k900/nixpkgs#linux_5_15'
+```
