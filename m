@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethtool: 6.0 -> 6.1
-Date: Wed, 01 Feb 2023 09:47:57 +0000
-Message-ID: <207873.merged.1675244877@nixpkgs.nixlore.dev>
-In-Reply-To: <207873@nixpkgs.nixlore.dev>
-References: <207873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmedge: darwin support
+Date: Fri, 03 Feb 2023 00:02:28 +0000
+Message-ID: <207890.c1414529298@nixpkgs.nixlore.dev>
+In-Reply-To: <207890@nixpkgs.nixlore.dev>
+References: <207890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207873
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207890#issuecomment-1414529298
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e9211ef1843a07e2d8b750c078bfdf7da7763e79.
+Would you please mark the package as broken on x86_64-darwin? Thank you!
