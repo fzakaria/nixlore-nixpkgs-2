@@ -1,27 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ton: init at 2023.01
-Date: Fri, 03 Feb 2023 06:19:41 +0000
-Message-ID: <211294.rc1095394281@nixpkgs.nixlore.dev>
-In-Reply-To: <211294.patch.56ef7f8e5f88@nixpkgs.nixlore.dev>
-References: <211294@nixpkgs.nixlore.dev> <211294.patch.56ef7f8e5f88@nixpkgs.nixlore.dev>
+Subject: Re: handbrake: cant build its ffmpeg
+Date: Fri, 03 Feb 2023 08:50:54 +0000
+Message-ID: <211297.c1415381186@nixpkgs.nixlore.dev>
+In-Reply-To: <211297@nixpkgs.nixlore.dev>
+References: <211297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211294#discussion_r1095394281
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211297#issuecomment-1415381186
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  };
-> +
-> +  postPatch = ''
-> +    # do not set TON_ARCH or it will use wrong -mcpu/-march
-> +    substituteInPlace CMakeLists.txt \
-> +      --replace 'set(TON_ARCH "native" CACHE STRING "Architecture, will be passed to -march=")' "" \
-> +      --replace 'set(TON_ARCH "apple-m1")' ""
-> +  '';
+```nix
+_: prev: let
+  inherit (prev) lib;
+in {
+  handbrake = prev.handbrake.overrideAttrs (old: let
+    version = "1.6.1";
 
-Isn't our cc-wrapper filter these flags out?
+    src = prev.fetchFromGitHub {
+      owner = "HandBrake";
+      repo = "HandBrake";
+      rev = version;
+      sha256 = "sha256-0MJ1inMNA6s8l2S0wnpM2c7FxOoOHxs9u4E/rgKfjJo=";
+    };
+
+    ffmpegVersion = "5.1.1";
+    ffmpegPatchesDir = "${src}/contrib/ffmpeg";
+    ffmpegCustom = prev.ffmpeg_5-full.overrideAttrs (old: {
+      version = ffmpegVersion;
+      src = prev.fetchurl {
+        url = "https://www.ffmpeg.org/releases/ffmpeg-${ffmpegVersion}.tar.bz2";
+        hash = "sha256-zQ4W+QNCEmbVzN3t97g7nldUrvS596fwbOnkyALwVFs=";
+      };
+      patches = lib.pipe ffmpegPatchesDir [
+        builtins.readDir
+        (lib.filterAttrs (
+          name: type:
+            type == "regular" && builtins.match ".+\\.patch" name != null
+        ))
+        (lib.mapAttrsToList (name: _: "${ffmpegPatchesDir}/${name}"))
+        (patches: old.patches or [] ++ patches)
+      ];
+    });
+
+    ffmpegOldName = "ffmpeg-full-4.4.1";
+    ffmpegOld = lib.findSingle (p: p.name == ffmpegOldName) null null old.buildInputs;
+
+    buildInputs = (lib.remove ffmpegOld old.buildInputs) ++ [ffmpegCustom prev.svt-av1];
+  in {
+    inherit version src buildInputs;
+  });
+}
+```
