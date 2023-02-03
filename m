@@ -1,15 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: cleanup after https://github.com/NixOS/nixpkgs/pull/214046
-Date: Fri, 03 Feb 2023 21:06:23 +0000
-Message-ID: <214295.merged.1675458383@nixpkgs.nixlore.dev>
-In-Reply-To: <214295@nixpkgs.nixlore.dev>
-References: <214295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: build Intel drivers on i686
+Date: Fri, 03 Feb 2023 21:15:29 +0000
+Message-ID: <214408.rc1096290537@nixpkgs.nixlore.dev>
+In-Reply-To: <214408.patch.9bccea539c4a@nixpkgs.nixlore.dev>
+References: <214408@nixpkgs.nixlore.dev> <214408.patch.9bccea539c4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214295
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214408#discussion_r1096290537
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1e72ba7b9a147250ae7cabeaf24b95f00d66111d.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -28,9 +28,9 @@
+>        "tegra" # Nvidia Tegra SoCs
+>        "v3d" # Broadcom VC5 (Raspberry Pi 4)
+>        "vc4" # Broadcom VC4 (Raspberry Pi 0-3)
+> -    ] ++ lib.optionals stdenv.isx86_64 [
+> -      "iris" # new Intel, could work on non-x86_64 with PCIe cards, but doesn't build as of 22.3.4
+> -      "crocus" # Intel legacy, x86_64 only
+> +    ] ++ lib.optionals stdenv.isx86 [
+
+Fails eval. `stdenv.hostPlatform.isx86` perhaps?
