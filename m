@@ -1,25 +1,49 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka: fix Darwin build
-Date: Fri, 03 Feb 2023 13:19:05 +0000
-Message-ID: <214344.c1415861530@nixpkgs.nixlore.dev>
-In-Reply-To: <214344@nixpkgs.nixlore.dev>
-References: <214344@nixpkgs.nixlore.dev>
+Subject: Upgrading timescaledb plugin causes issues with ensureDatabases/ensureUsers
+Date: Fri, 03 Feb 2023 13:20:59 +0000
+Message-ID: <214367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214344#issuecomment-1415861530
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214367
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a (network?) error on x86_64-linux:
+### Describe the bug
+
+If you have `ensureDatabases` in your `postgresql` nixos config and you're using timescaledb _and_ timescale has been updated then postgresql will fail to start because it won't be able to ensureDatabases, since it can't find the plugin. This can be fixed with `sudo -u postgres psql postgres -c 'ALTER EXTENSION timescaledb UPDATE;'`, but you need to first remove ensureDatabases from your config because you can't start postgresql otherwise...
+
+### Steps To Reproduce
+
+```nix
+{
+  services.postgresql = {
+    enable = true;
+    package = pkgs.postgresql_14;
+    extraPlugins = [ pkgs.postgresql14Packages.timescaledb ];
+    settings.shared_preload_libraries = "timescaledb";
+    ensureDatabases = [ "exampledb" ];
+  };
+}
+```
+
+And then deploy again after updating nixpkgs after timescaledb was updated. This gives this error:
 
 ```
-trying https://nodejs.org/dist/v18.14.0/node-v18.14.0.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
- 18 39.5M   18 7496k    0     0  64584      0  0:10:41  0:01:58  0:08:43 85388
-curl: (92) HTTP/2 stream 0 was not closed cleanly: INTERNAL_ERROR (err 2)
-error: cannot download node-v18.14.0.tar.xz from any mirror
-error: builder for '/nix/store/65vfq3q9abawhq1q59ay4asg7v1kipq2-node-v18.14.0.tar.xz.drv' failed with exit code 1;
+LOG:  background worker "TimescaleDB Background Worker Scheduler" (PID 217019) exited...
+ERROR:  could not access file "$libdir/timescaledb-2.9.1": No such file or directory
 ```
+
+This causes the `ExecStartPost` of the postgresql service to fail.
+
+### Expected behavior
+
+It upgrades cleanly, or at least doesn't cause postgresql.service to fail to start
+
+### Notify maintainers
+
+@marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214367
