@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-dns: 3.2.4 -> 3.2.5
-Date: Fri, 03 Feb 2023 12:04:27 +0000
-Message-ID: <214167.c1415779693@nixpkgs.nixlore.dev>
-In-Reply-To: <214167@nixpkgs.nixlore.dev>
-References: <214167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.aio-pika: init at 8.3.0
+Date: Fri, 03 Feb 2023 12:08:35 +0000
+Message-ID: <214187.rc1095731285@nixpkgs.nixlore.dev>
+In-Reply-To: <214187.rc1095361360@nixpkgs.nixlore.dev>
+References: <214187@nixpkgs.nixlore.dev> <214187.rc1095361360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214167#issuecomment-1415779693
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214187#discussion_r1095731285
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    aiormq
+> +    yarl
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.11
-git worktree add -d .worktree/backport-214167-to-release-22.11 origin/release-22.11
-cd .worktree/backport-214167-to-release-22.11
-git checkout -b backport-214167-to-release-22.11
-ancref=$(git merge-base aed87b7a46b2f8025771da80c20d05221354be47 50c0e3188c0082e4197d903dc2f8992f374f6f48)
-git cherry-pick -x $ancref..50c0e3188c0082e4197d903dc2f8992f374f6f48
-```
+ty
