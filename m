@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feedbackd: 0.0.1 -> 0.1.0
-Date: Fri, 03 Feb 2023 10:35:56 +0000
-Message-ID: <206634.c1415659618@nixpkgs.nixlore.dev>
-In-Reply-To: <206634@nixpkgs.nixlore.dev>
-References: <206634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xrootd: provide fuse support (xrootdfs) for Darwin and fix the tests
+Date: Fri, 03 Feb 2023 15:02:50 +0000
+Message-ID: <206969.c1415995363@nixpkgs.nixlore.dev>
+In-Reply-To: <206969@nixpkgs.nixlore.dev>
+References: <206969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206634#issuecomment-1415659618
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969#issuecomment-1415995363
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and fixed cross-compilation 
-
-could you test on your pinephone?
+@wegank Just curious, how does revert and redo solves the problem? The code seems the same.
