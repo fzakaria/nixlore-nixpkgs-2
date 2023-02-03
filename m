@@ -1,36 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.sqlmap: 1.7 -> 1.7.2
-Date: Fri, 03 Feb 2023 12:12:19 +0000
-Message-ID: <214358.patch.e5224f21ba26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.sqlmap: disable on unsupported Python releases
+Date: Fri, 03 Feb 2023 12:12:20 +0000
+Message-ID: <214358.patch.fd71dab20511@nixpkgs.nixlore.dev>
 In-Reply-To: <214358@nixpkgs.nixlore.dev>
 References: <214358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214358/commits/e5224f21ba2645fe2d644b7898bd717ebd7eb5c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214358/commits/fd71dab20511594264141ef8cb0cdf7c185266de
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlmap/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 338112f8d7f7..6b7e47052c2d 100644
+index 6b7e47052c2d..80e82d353e98 100644
 --- a/pkgs/development/python-modules/sqlmap/default.nix
 +++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -7,11 +7,11 @@
+@@ -1,17 +1,21 @@
+ { lib
++, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , file
+-, stdenv
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "sqlmap";
--  version = "1.7";
-+  version = "1.7.2";
+   version = "1.7.2";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-EQ7kdX14WkmH4b40W2sXplZdJw9SICYBpy6lPbMx8WY=";
-+    sha256 = "sha256-XTLDdfNZXzqTreRan2kb0tGygdhdAW4JG3rZPKvkDfM=";
+-    sha256 = "sha256-XTLDdfNZXzqTreRan2kb0tGygdhdAW4JG3rZPKvkDfM=";
++    hash = "sha256-XTLDdfNZXzqTreRan2kb0tGygdhdAW4JG3rZPKvkDfM=";
    };
  
    postPatch = ''
+@@ -26,7 +30,9 @@ buildPythonPackage rec {
+   # No tests in archive
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "sqlmap" ];
++  pythonImportsCheck = [
++    "sqlmap"
++  ];
+ 
+   meta = with lib; {
+     description = "Automatic SQL injection and database takeover tool";
