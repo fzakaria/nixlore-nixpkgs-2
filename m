@@ -1,19 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.spacy-transformers: 1.1.9 -> 1.2.2
-Date: Sat, 04 Feb 2023 22:57:23 +0000
-Message-ID: <214555.c1416869871@nixpkgs.nixlore.dev>
-In-Reply-To: <214555@nixpkgs.nixlore.dev>
-References: <214555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redhat-official-fonts: 4.0.2 -> 4.0.3
+Date: Sat, 04 Feb 2023 23:01:30 +0000
+Message-ID: <214505.merged.1675551690@nixpkgs.nixlore.dev>
+In-Reply-To: <214505@nixpkgs.nixlore.dev>
+References: <214505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214555#issuecomment-1416869871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214505
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-ERROR: Could not find a version that satisfies the requirement spacy-transformers<1.2.0,>=1.1.2 (from en-core-web-trf) (from versions: none)
-ERROR: No matching distribution found for spacy-transformers<1.2.0,>=1.1.2
-error: builder for '/nix/store/ghhci97qfssc9f034lmzihshak0kifn5-python3.10-en_core_web_trf-3.3.0.drv' failed with exit code 1;
-```
+Merged into master as 031102569969f4392de7c94bb4aeb7b0ac41b682.
