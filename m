@@ -1,16 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
-Date: Sat, 04 Feb 2023 05:46:02 +0000
-Message-ID: <214383.c1416670465@nixpkgs.nixlore.dev>
-In-Reply-To: <214383@nixpkgs.nixlore.dev>
-References: <214383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] pantheon.elementary-files: Backport upstream fix for bookmark icon
+Date: Sat, 04 Feb 2023 05:49:38 +0000
+Message-ID: <214491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1416670465
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214491
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange that the commit (https://github.com/systemd/systemd-stable/commit/542dbc623e00d55224db30280d90f48d51cdf8f8) is only in systemd v252.2 or later. How could the tpm2 init patch apply.
-Edit: I was mislead by github, it is here: https://github.com/systemd/systemd-stable/blob/v251.11/src/shared/tpm2-util.c
+Bot-based backport to `release-22.11`, triggered by a label in #207245.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214491
+base-commit: ce093ce6efb6f53f6d6d4766831796a783195c84
