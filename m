@@ -1,86 +1,16 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apr: 1.7.0 -> 1.7.2
-Date: Sat, 04 Feb 2023 21:19:02 +0000
-Message-ID: <214608.patch.513a2d1e9a03@nixpkgs.nixlore.dev>
-In-Reply-To: <214608@nixpkgs.nixlore.dev>
-References: <214608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocfft: split base outputs for hydra
+Date: Sat, 04 Feb 2023 21:19:45 +0000
+Message-ID: <214606.c1416852560@nixpkgs.nixlore.dev>
+In-Reply-To: <214606@nixpkgs.nixlore.dev>
+References: <214606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214608/commits/513a2d1e9a03690ca4d40de97677f7c2e66acdb9
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214606#issuecomment-1416852560
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../apr/cross-assume-dev-zero-mmappable.patch | 14 +++++++++
- pkgs/development/libraries/apr/default.nix    | 29 ++-----------------
- 2 files changed, 17 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/libraries/apr/cross-assume-dev-zero-mmappable.patch
-
-diff --git a/pkgs/development/libraries/apr/cross-assume-dev-zero-mmappable.patch b/pkgs/development/libraries/apr/cross-assume-dev-zero-mmappable.patch
-new file mode 100644
-index 000000000000..4bacb891f221
---- /dev/null
-+++ b/pkgs/development/libraries/apr/cross-assume-dev-zero-mmappable.patch
-@@ -0,0 +1,14 @@
-+based onhttps://830833.bugs.gentoo.org/attachment.cgi?id=761676,
-+adjusted for 1.7.2
-+
-+--- a/configure.in	2022-01-09 00:31:05.552582255 -0800
-++++ b/configure.in	2022-01-09 00:31:19.824582533 -0800
-+@@ -1329,7 +1329,7 @@
-+             return 3;
-+         }
-+         return 0;
-+-    }], [], [ac_cv_file__dev_zero=no], [ac_cv_file__dev_zero=no])])
-++    }], [], [ac_cv_file__dev_zero=no], [:])])
-+ fi
-+ 
-+ # Now we determine which one is our anonymous shmem preference.
-diff --git a/pkgs/development/libraries/apr/default.nix b/pkgs/development/libraries/apr/default.nix
-index 0d980db9b5a8..36a82afcf860 100644
---- a/pkgs/development/libraries/apr/default.nix
-+++ b/pkgs/development/libraries/apr/default.nix
-@@ -2,38 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apr";
--  version = "1.7.0";
-+  version = "1.7.2";
- 
-   src = fetchurl {
-     url = "mirror://apache/apr/${pname}-${version}.tar.bz2";
--    sha256 = "1spp6r2a3xcl5yajm9safhzyilsdzgagc2dadif8x6z9nbq4iqg2";
-+    sha256 = "sha256-ded8yGd2wDDApcQI370L8qC3Xu1TUeUtVDn6HlUJpD4=";
-   };
- 
-   patches = [
--    (fetchpatch {
--      name = "CVE-2021-35940.patch";
--      url = "https://dist.apache.org/repos/dist/release/apr/patches/apr-1.7.0-CVE-2021-35940.patch";
--      sha256 = "1qd511dyqa1b7bj89iihrlbaavbzl6yyblqginghmcnhw8adymbs";
--      # convince fetchpatch to restore missing `a/`, `b/` to paths
--      extraPrefix = "";
--    })
--
--    # Fix cross.
--    (fetchpatch {
--      url = "https://github.com/apache/apr/commit/374210c50ee9f4dbf265f0172dcf2d45b97d0550.patch";
--      sha256 = "04k62c5dh043jhkgs5qma6yqkq4q7nh0zswr81il4l7q1zil581y";
--    })
--    (fetchpatch {
--      url = "https://github.com/apache/apr/commit/866e1df66be6704a584feaf5c3d241e3d631d03a.patch";
--      sha256 = "0hhm5v5wx985c28dq6d9ngnyqihpsphq4mw7rwylk39k2p90ppcm";
--    })
--
--    # Cross fix. Patch the /dev/zero mmapable detection logic. https://bugs.gentoo.org/show_bug.cgi?id=830833
--    (fetchpatch {
--      url = "https://830833.bugs.gentoo.org/attachment.cgi?id=761676";
--      name = "cross-assume-dev-zero-mmappable.patch";
--      sha256 = "sha256-rsouJp1o7p0d+AJ5KvyhUU79vAJOcVHEuwSEKaCEGa8=";
--    })
-+    ./cross-assume-dev-zero-mmappable.patch
-   ];
- 
-   # This test needs the net
+~~It built hipfft and I'm not rebuilding torch again, so consider nixpkgs-review checked please.~~
+Ended up having to build torch for different reasons, upcoming post will cover ``nixpkgs-review``.
