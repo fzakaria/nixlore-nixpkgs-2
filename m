@@ -1,29 +1,22 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] freeswitch: mark as broken on darwin
-Date: Sat, 04 Feb 2023 11:04:02 +0000
-Message-ID: <214527.patch.0e3da35852bd@nixpkgs.nixlore.dev>
-In-Reply-To: <214527@nixpkgs.nixlore.dev>
-References: <214527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libgovirt: 0.3.8 -> 0.3.9, virt-viewer: touchups
+Date: Sat, 04 Feb 2023 11:05:58 +0000
+Message-ID: <214384.rc1096519206@nixpkgs.nixlore.dev>
+In-Reply-To: <214384.rc1096113488@nixpkgs.nixlore.dev>
+References: <214384@nixpkgs.nixlore.dev> <214384.rc1096113488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214527/commits/0e3da35852bd235d5a609a46c887537a4fae933f
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214384#discussion_r1096519206
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sip/freeswitch/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
+> @@ -54,6 +60,10 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  mesonFlags = [
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index 7b52d3557f38..b43d31a33f22 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -153,5 +153,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.mpl11;
-     maintainers = with lib.maintainers; [ misuzu ];
-     platforms = with lib.platforms; unix;
-+    broken = stdenv.isDarwin;
-   };
- }
+It is only an empirical observation of the most common of several attribute orderings used in Nixpkgs. But setting it formally would require an RFC, for which we lack bandwidth at the moment. So until that is done, us GNOME maintainers decided to enforce it in GNOME-adjacent packages.
