@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncdu fails to build on darwin
-Date: Sat, 04 Feb 2023 18:24:59 +0000
-Message-ID: <214545.c1416819015@nixpkgs.nixlore.dev>
-In-Reply-To: <214545@nixpkgs.nixlore.dev>
-References: <214545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add JPEG XL support
+Date: Sat, 04 Feb 2023 19:14:36 +0000
+Message-ID: <214520.c1416829385@nixpkgs.nixlore.dev>
+In-Reply-To: <214520@nixpkgs.nixlore.dev>
+References: <214520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214545#issuecomment-1416819015
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214520#issuecomment-1416829385
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't assign people to issues without talking to them first. I am not that into Darwin to be a help here.
+diff looks reasonable. can you adjust the commit message to match contributing.md?
+
+also, (how) did you test this?
