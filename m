@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Added neogen plugin
-Date: Sat, 04 Feb 2023 22:53:25 +0000
-Message-ID: <214610.merged.1675551205@nixpkgs.nixlore.dev>
-In-Reply-To: <214610@nixpkgs.nixlore.dev>
-References: <214610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook-kroki-preprocessor: init at v0.1.2
+Date: Sat, 04 Feb 2023 22:54:10 +0000
+Message-ID: <214631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214610
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214631
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a69de7b9d0c515b336996dfe4a3ef6208a86a9ac.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214631
+base-commit: cfd83834ad79e2b65d9a41105d457aa1958534a4
