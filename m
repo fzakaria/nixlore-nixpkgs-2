@@ -1,40 +1,43 @@
-From: "Christoph Cullmann" <cullmann@kde.org>
+From: "timfenney" <timfenney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: enable JPEG XL
-Date: Sat, 04 Feb 2023 21:45:02 +0000
-Message-ID: <214615.patch.ba7e76bbf6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <214615@nixpkgs.nixlore.dev>
-References: <214615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] doc/nixos: prefer the verb 'log in'
+Date: Sat, 04 Feb 2023 21:47:25 +0000
+Message-ID: <214616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214615/commits/ba7e76bbf6d2dec866f6313eeaed1a107da41a28
-X-GitHub-Login: christoph-cullmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214616
+X-GitHub-Login: timfenney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change "re-log" to "login again."
 
-diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index a9b000184718..86d8de46f992 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -2,7 +2,7 @@
- , karchive, kconfig, kwidgetsaddons, kcompletion, kcoreaddons
- , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
- , kio, kcrash, breeze-icons
--, boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib
-+, boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib, libjxl
- , openjpeg, opencolorio_1, xsimd, poppler, curl, ilmbase, libmypaint, libwebp
- , qtmultimedia, qtx11extras, quazip
- , python3Packages
-@@ -26,7 +26,7 @@ mkDerivation rec {
-   buildInputs = [
-     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
-     ki18n kitemmodels kitemviews kwindowsystem kio kcrash breeze-icons
--    boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib
-+    boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib libjxl
-     openjpeg opencolorio_1 poppler curl ilmbase libmypaint libwebp
-     qtmultimedia qtx11extras quazip
-     python3Packages.pyqt5
+###### Description of changes
+
+Just a simple change of manual text.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214616
+base-commit: 8304c7138e62d3223c5cbc9429806fc6eb04e210
