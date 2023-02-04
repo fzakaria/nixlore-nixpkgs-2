@@ -1,27 +1,17 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: v2rayA should start after nftables
-Date: Fri, 03 Feb 2023 01:28:10 +0000
-Message-ID: <205784.rc1095255611@nixpkgs.nixlore.dev>
-In-Reply-To: <205784.rc1094026017@nixpkgs.nixlore.dev>
-References: <205784@nixpkgs.nixlore.dev> <205784.rc1094026017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exempi: 2.6.2 -> 2.6.3
+Date: Sat, 04 Feb 2023 02:04:41 +0000
+Message-ID: <205761.r1283991479@nixpkgs.nixlore.dev>
+In-Reply-To: <205761@nixpkgs.nixlore.dev>
+References: <205761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205784#discussion_r1095255611
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205761#pullrequestreview-1283991479
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
-> @@ -12,27 +12,38 @@ with lib;
-> [...]
-> +          Type = "simple";
-> +        };
->  
-> -      wantedBy = [ "multi-user.target" ];
-> -      path = with pkgs; [ iptables bash iproute2 ]; # required by v2rayA TProxy functionality
-> -    };
-> +        wantedBy = [ "multi-user.target" ];
-> +        path = with pkgs; [ iptables bash iproute2 ]; # required by v2rayA TProxy functionality
+Changes requested.
 
-It seems that nftables is not currently supported https://github.com/v2rayA/v2rayA/issues/293
+This needs a maintainer.
