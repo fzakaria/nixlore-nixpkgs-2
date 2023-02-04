@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwltool: 3.1.20230127121939 -> 3.1.20230201130431
-Date: Sat, 04 Feb 2023 20:24:03 +0000
-Message-ID: <214410.merged.1675542243@nixpkgs.nixlore.dev>
-In-Reply-To: <214410@nixpkgs.nixlore.dev>
-References: <214410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-cli: Install shell completion files
+Date: Sat, 04 Feb 2023 20:30:38 +0000
+Message-ID: <214386.merged.1675542638@nixpkgs.nixlore.dev>
+In-Reply-To: <214386@nixpkgs.nixlore.dev>
+References: <214386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214410
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214386
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a6b558d0023c6a5551b4fac6d811be3c8837309.
+Merged into master as 491dd41d7855bf2b3d350eb04118ed49741fffb5.
