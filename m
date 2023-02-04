@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arduino-cli: Install shell completion files
-Date: Sat, 04 Feb 2023 09:49:43 +0000
-Message-ID: <214386.r1284043465@nixpkgs.nixlore.dev>
-In-Reply-To: <214386@nixpkgs.nixlore.dev>
-References: <214386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
+Date: Sat, 04 Feb 2023 09:57:14 +0000
+Message-ID: <214383.c1416712120@nixpkgs.nixlore.dev>
+In-Reply-To: <214383@nixpkgs.nixlore.dev>
+References: <214383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214386#pullrequestreview-1284043465
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1416712120
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+I mean, we could reflow this patch manually to make sure, and see if it still regresses. Or peek at the patched file during build, by inserting a `cat` in the build commands...
