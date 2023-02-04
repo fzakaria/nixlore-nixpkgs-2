@@ -1,51 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python310Packages.wand: 0.6.10 -> 0.6.11
-Date: Sat, 04 Feb 2023 19:46:31 +0000
-Message-ID: <214591.patch.18a9e1a7fbda@nixpkgs.nixlore.dev>
-In-Reply-To: <214591@nixpkgs.nixlore.dev>
-References: <214591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.jaraco-abode: use MANIFEST.in to include events.csv
+Date: Sat, 04 Feb 2023 20:01:40 +0000
+Message-ID: <214592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214591/commits/18a9e1a7fbda9100b3485ffa0209bde4c401b1fb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214592
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.wand-py.org/en/0.6.11/changes.html
-(cherry picked from commit 2cc36838edf6d4230c53ef90c03f73fd5849e06a)
----
- pkgs/development/python-modules/wand/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/wand/default.nix b/pkgs/development/python-modules/wand/default.nix
-index 396642b0c13a..36ec1ecdee29 100644
---- a/pkgs/development/python-modules/wand/default.nix
-+++ b/pkgs/development/python-modules/wand/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "wand";
--  version = "0.6.10";
-+  version = "0.6.11";
- 
-   src = fetchPypi {
-     pname = "Wand";
-     inherit version;
--    sha256 = "sha256-Nz9KfyhmyGjDHOkQ4fmzapLRMmQKIAaOwXzqMoT+3Fc=";
-+    sha256 = "sha256-tmFwDan48ekx5Scm5PxkOlZblRT1iD1Bt3Pjw3yfqZU=";
-   };
- 
-   postPatch = ''
-@@ -36,9 +36,10 @@ buildPythonPackage rec {
-   passthru.imagemagick = imagemagickBig;
- 
-   meta = with lib; {
-+    changelog = "https://docs.wand-py.org/en/${version}/changes.html";
-     description = "Ctypes-based simple MagickWand API binding for Python";
-     homepage = "http://wand-py.org/";
-     license = [ licenses.mit ];
--    maintainers = with maintainers; [ infinisil ];
-+    maintainers = with maintainers; [ infinisil dotlambda ];
-   };
- }
+Since `include_package_data = True` all files listed in MANIFEST.in are automatically installed. Doing so based on a GitHub tarball is unproblematic because it only contains files tracked by a VCS and thus also installed automatically when using setuptools-scm. See https://setuptools.pypa.io/en/latest/userguide/datafiles.html#include-package-data
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214592
+base-commit: b9599db6591a9b0b6ee972687758d168187d322d
