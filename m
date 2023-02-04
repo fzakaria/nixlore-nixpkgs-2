@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] dump_syms: 2.1.1 -> 2.2.0
-Date: Sat, 04 Feb 2023 21:27:33 +0000
-Message-ID: <214602.merged.1675546053@nixpkgs.nixlore.dev>
-In-Reply-To: <214602@nixpkgs.nixlore.dev>
-References: <214602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiosomecomfort: 0.0.6 -> 0.0.7
+Date: Sat, 04 Feb 2023 21:30:30 +0000
+Message-ID: <214584.c1416854531@nixpkgs.nixlore.dev>
+In-Reply-To: <214584@nixpkgs.nixlore.dev>
+References: <214584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214602
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214584#issuecomment-1416854531
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as b372d5f424a71860caa386e5229c6d643d92c71a.
+Result of `nixpkgs-review pr 214584` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.honeywell
+- python310Packages.aiosomecomfort
+- python311Packages.aiosomecomfort
