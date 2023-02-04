@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Fri, 03 Feb 2023 22:54:53 +0000
-Message-ID: <213403.rc1096353764@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2023 00:41:47 +0000
+Message-ID: <213403.rc1096412175@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.rc1096238747@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.rc1096238747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096353764
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096412175
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Note that these criteria are not incompatible: if you build a python project that has a build script written in python, python will belong to both `buildInputs` and `nativeBuildInputs`.
 
-wayland has to go in both often for wayland-scanner (a program used at build time) and libwayland (linked against; used at runtime).  We _sort of_ hide that by doing `wayland-scanner = wayland.bin` in all-packages.nix.
+`glib` is a very common example it contains both a library and code generation tools (e.g. `glib-mkenums`).
