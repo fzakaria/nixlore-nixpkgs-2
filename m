@@ -1,15 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix impurities for Zig compiler and Zig outputs
-Date: Sat, 04 Feb 2023 11:26:46 +0000
-Message-ID: <214440.c1416727436@nixpkgs.nixlore.dev>
-In-Reply-To: <214440@nixpkgs.nixlore.dev>
-References: <214440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [22.11] argocd: 2.5.2 -> 2.5.8
+Date: Sat, 04 Feb 2023 11:32:07 +0000
+Message-ID: <214423.c1416728325@nixpkgs.nixlore.dev>
+In-Reply-To: <214423@nixpkgs.nixlore.dev>
+References: <214423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214440#issuecomment-1416727436
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214423#issuecomment-1416728325
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the nature of discussion, I will put this in draft mode.
+> Are the changes backward compatible?
+
+Based on releases changelog and https://argo-cd.readthedocs.io/en/stable/operator-manual/upgrading/overview/, yes.
+
+```
+The patch release does not introduce any breaking changes. So if you are upgrading from v1.5.1 to v1.5.3 there should be no special instructions to follow.
+```
