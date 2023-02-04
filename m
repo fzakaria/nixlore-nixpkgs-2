@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Sat, 04 Feb 2023 21:45:09 +0000
-Message-ID: <213403.rc1096589795@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2023 21:45:35 +0000
+Message-ID: <213403.rc1096589856@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096589795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096589856
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
 > @@ -116,6 +116,66 @@ On Linux, `stdenv` also includes the `patchelf` utility.
 > [...]
-> +- interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for build scripts (with the `--build` flag), which can be the case for e.g. `perl`
+> +  doCheck = true;
+> +  nativeCheckInputs = [ util-linux qemu ];
+> +  checkPhase = '' [elided] '';
+> +}
+> +```
 > +
-> +Add dependencies to `buildInputs` if they will end up copied or linked into the final output or otherwise used at runtime:
-> +- libraries used by compilers, for example `zlib`,
-> +- interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for scripts which are installed, which can be the case for e.g. `perl`
-> +- runtime dependencies added with [`makeWrapper`](#fun-makeWrapper)
-> +
-> +Note that these criteria are not incompatible: for example software using wayland usually needs the wayland library at runtime (so `wayland` should be added to `buildInputs`) but also executes the `wayland-scanner` executable as part of the build to generate code (so `wayland` should also be added to `nativeBuildInputs`).
+> +`makeWrapper` is a setup hook, i.e. a shell script sourced by the generic builder of `stdenv`. It is thus executed during build and must be added to `nativeBuildInputs`. `pkg-config` is a build tool which the configure script of `solo5` expects to be on `$PATH` during build: therefore, it must be added to `nativeBuildInputs`. `libseccomp` is a library referenced by `$out/bin/solo5-elftool`. As it is used at runtime, it must be added to `buildInputs`. Tests need `qemu` and `getopt` (from `util-linux`) on `$PATH`, these must be added to `nativeCheckInputs`.
+> +Finally, notice that some dependencies are injected directly in the shell code of phases: `syslinux`, `dosfstools`, `mtools`, and `parted`. This is perfectly fine. `nix` will detect that they are present in the output `$out` and will mark them as runtime dependencies even if they are not present in `buildInputs`.
 
 ```suggestion
-Note that these criteria are not incompatible: for example software using Wayland usually needs the `wayland` library at runtime (so `wayland` should be added to `buildInputs`) but also executes the `wayland-scanner` program as part of the build to generate code (so `wayland` should also be added to `nativeBuildInputs`).
+Finally, notice that some dependencies are injected directly in the shell code of phases: `syslinux`, `dosfstools`, `mtools`, and `parted`. This is perfectly fine. Nix will detect that they are present in the output `$out` and will mark them as runtime dependencies even if they are not present in `buildInputs`.
 ```
