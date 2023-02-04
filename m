@@ -1,15 +1,17 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
-Date: Fri, 03 Feb 2023 12:19:31 +0000
-Message-ID: <186276.c1415797694@nixpkgs.nixlore.dev>
-In-Reply-To: <186276@nixpkgs.nixlore.dev>
-References: <186276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather-wallet: init at 2.1.0
+Date: Sat, 04 Feb 2023 19:50:16 +0000
+Message-ID: <186382.c1416835965@nixpkgs.nixlore.dev>
+In-Reply-To: <186382@nixpkgs.nixlore.dev>
+References: <186382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#issuecomment-1415797694
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186382#issuecomment-1416835965
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi everyone, wondering if there are any blockers here preventing the merge? Thanks.
+> I don't see where they are pinned?
+
+It should be pinned by git, somewhere inside `.git` I guess.
