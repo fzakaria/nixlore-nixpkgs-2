@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] terraform-providers.baiducloud: drop deleteVendor
-Date: Sat, 04 Feb 2023 03:20:19 +0000
-Message-ID: <214471.patch.b70fbc2e845c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] terraform-providers.lxd: drop proxyVendor
+Date: Sat, 04 Feb 2023 03:20:20 +0000
+Message-ID: <214471.patch.11fb096b5ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <214471@nixpkgs.nixlore.dev>
 References: <214471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214471/commits/b70fbc2e845c0554167524f1a9935a60b91b8df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214471/commits/11fb096b5ba24000de8c89e5fbe23d84172882aa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 33965d08b041..f083c79c8376 100644
+index f083c79c8376..c4e95f811896 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -146,14 +146,13 @@
-     "vendorHash": null
-   },
-   "baiducloud": {
--    "deleteVendor": true,
-     "hash": "sha256-CYU8PI/gMVC9lMiQaPd/M1SKjvZ6vaj5iBfLDTieZR4=",
-     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
-     "owner": "baidubce",
-     "repo": "terraform-provider-baiducloud",
-     "rev": "v1.19.4",
+@@ -697,11 +697,10 @@
+     "hash": "sha256-2YqziG5HZbD/Io/vKYZFZK1PFYVYHOjzHah7s3xEtR0=",
+     "homepage": "https://registry.terraform.io/providers/terraform-lxd/lxd",
+     "owner": "terraform-lxd",
+-    "proxyVendor": true,
+     "repo": "terraform-provider-lxd",
+     "rev": "v1.9.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-3PLBs8LSE5JPtrhmdx+jQsnCrfZQQEUGA7wnf9M72yY="
-+    "vendorHash": null
+-    "vendorHash": "sha256-omaslX89hMAdIppBfILsGO6133Q3UgihgiJcy/Gn83M="
++    "vendorHash": "sha256-CLr28g/uI9ZU4xIcA76v/BX6gJV91elvFIlYFoSxkfw="
    },
-   "bigip": {
-     "hash": "sha256-nlk3ckrLNtPQ9s8uQ2jvARinPVF+A2T0IUY2rBcUFDk=",
+   "mailgun": {
+     "hash": "sha256-r1E2Y5JRu77T29ebUNTXUEypnrsfYYbBhvpKZGt5T9w=",
