@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: build Intel drivers on i686
-Date: Sat, 04 Feb 2023 16:27:53 +0000
-Message-ID: <214408.r1284089268@nixpkgs.nixlore.dev>
-In-Reply-To: <214408@nixpkgs.nixlore.dev>
-References: <214408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.geojson: 2.5.0 -> 3.0.0
+Date: Sat, 04 Feb 2023 16:38:34 +0000
+Message-ID: <214533.c1416796308@nixpkgs.nixlore.dev>
+In-Reply-To: <214533@nixpkgs.nixlore.dev>
+References: <214533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214408#pullrequestreview-1284089268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214533#issuecomment-1416796308
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for running `nixpkgs-review`, @mattmelling.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I have only tested `python3`, not `python311` which is currently Python 3.11.1.
+Due to a bug (?) in the project's `setup.py`, this version was not supported which I fixed through https://github.com/jazzband/geojson/pull/198.
+I have just added a patch to this PR including this fix.
+
+Now `python311packages.geojson` builds and I have just launched a `nixpkgs-review` job myself.
