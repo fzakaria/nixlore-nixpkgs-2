@@ -1,41 +1,66 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Vincent Desjardins" <vdesjardins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wasmedge: add darwin support
-Date: Sat, 04 Feb 2023 01:14:25 +0000
-Message-ID: <214448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasmedge: add darwin support
+Date: Sat, 04 Feb 2023 01:14:26 +0000
+Message-ID: <214448.patch.e6bbd9115363@nixpkgs.nixlore.dev>
+In-Reply-To: <214448@nixpkgs.nixlore.dev>
+References: <214448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214448/commits/e6bbd9115363cac49dec0a8de2db6c53743850f1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #207890.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214448
-base-commit: ce310d1e4a614d7d0b24c9cc1ef172214a637d37
+ pkgs/development/tools/wasmedge/default.nix | 10 +++++++++-
+ pkgs/top-level/all-packages.nix             |  1 +
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
+index 6f5d9162c5b7..edcdf0d8c1e1 100644
+--- a/pkgs/development/tools/wasmedge/default.nix
++++ b/pkgs/development/tools/wasmedge/default.nix
+@@ -5,6 +5,9 @@
+ , cmake
+ , gtest
+ , spdlog
++, Foundation
++, libxml2
++, libffi
+ }:
+ 
+ llvmPackages.stdenv.mkDerivation rec {
+@@ -18,6 +21,11 @@ llvmPackages.stdenv.mkDerivation rec {
+     sha256 = "sha256-P2Y2WK6G8aEK1Q4hjrS9X+2WbOfy4brclB/+SWP5LTM=";
+   };
+ 
++  nativeBuildInputs = [
++    cmake
++    llvmPackages.lld
++  ] ++ lib.optionals llvmPackages.stdenv.isDarwin [ Foundation ];
++
+   buildInputs = [
+     boost
+     spdlog
+@@ -31,7 +39,7 @@ llvmPackages.stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DWASMEDGE_BUILD_TESTS=OFF" # Tests are downloaded using git
+-  ];
++  ] ++ lib.optional llvmPackages.stdenv.isDarwin "-DWASMEDGE_FORCE_DISABLE_LTO=ON";
+ 
+   meta = with lib; {
+     homepage = "https://wasmedge.org/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a2c26c8dddda..70a72b0395d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13074,6 +13074,7 @@ with pkgs;
+ 
+   wasmedge = callPackage ../development/tools/wasmedge {
+     llvmPackages = llvmPackages_12;
++    inherit (darwin.apple_sdk.frameworks) Foundation;
+   };
+ 
+   welkin = callPackage ../tools/graphics/welkin {};
