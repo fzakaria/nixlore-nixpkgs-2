@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-icon-theme: 2022-11-30 -> 2023-02-01
-Date: Sat, 04 Feb 2023 17:04:22 +0000
-Message-ID: <214576.patch.73cb4f732472@nixpkgs.nixlore.dev>
-In-Reply-To: <214576@nixpkgs.nixlore.dev>
-References: <214576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
+Date: Sat, 04 Feb 2023 17:08:25 +0000
+Message-ID: <214563.rc1096561732@nixpkgs.nixlore.dev>
+In-Reply-To: <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
+References: <214563@nixpkgs.nixlore.dev> <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214576/commits/73cb4f732472ce8f21af7f8bbb87278416f6cde8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1096561732
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/fluent-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/flaresolverr/default.nix b/pkgs/servers/flaresolverr/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    --replace "NIX_STORE_DRIVER_PATH" "${pkgs.chromedriver}/bin/chromedriver"
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share
+> +    cp -r src $out/share
+> +    cp package.json $out/share
+> +  '';
 
-diff --git a/pkgs/data/icons/fluent-icon-theme/default.nix b/pkgs/data/icons/fluent-icon-theme/default.nix
-index e7553b4b74d4..50c11d7b3a8c 100644
---- a/pkgs/data/icons/fluent-icon-theme/default.nix
-+++ b/pkgs/data/icons/fluent-icon-theme/default.nix
-@@ -16,13 +16,13 @@ lib.checkListOfEnum "${pname}: available color variants" [ "standard" "green" "g
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2022-11-30";
-+  version = "2023-02-01";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-sxs2GrPuUoitZtiIU7SWFSLGXOTitS41MGt17TeuICE=";
-+    hash = "sha256-Plm05+5r6p9MabLmmh8kWitALGFalruBbhAgBhPCjRo=";
-   };
- 
-   nativeBuildInputs = [ gtk3 jdupes ];
+this should contain `runHook preInstall` and `runHook postInstall` if I’m not mistaken
