@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Sat, 04 Feb 2023 21:46:34 +0000
-Message-ID: <213403.rc1096589954@nixpkgs.nixlore.dev>
-In-Reply-To: <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
-References: <213403@nixpkgs.nixlore.dev> <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: add package-option
+Date: Sat, 04 Feb 2023 21:50:57 +0000
+Message-ID: <213482.rc1096590334@nixpkgs.nixlore.dev>
+In-Reply-To: <213482.rc1096446664@nixpkgs.nixlore.dev>
+References: <213482@nixpkgs.nixlore.dev> <213482.rc1096446664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096589954
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213482#discussion_r1096590334
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -116,6 +116,66 @@ On Linux, `stdenv` also includes the `patchelf` utility.
-> [...]
-> +```
-> +
-> +`makeWrapper` is a setup hook, i.e. a shell script sourced by the generic builder of `stdenv`. It is thus executed during build and must be added to `nativeBuildInputs`. `pkg-config` is a build tool which the configure script of `solo5` expects to be on `$PATH` during build: therefore, it must be added to `nativeBuildInputs`. `libseccomp` is a library referenced by `$out/bin/solo5-elftool`. As it is used at runtime, it must be added to `buildInputs`. Tests need `qemu` and `getopt` (from `util-linux`) on `$PATH`, these must be added to `nativeCheckInputs`.
-> +Finally, notice that some dependencies are injected directly in the shell code of phases: `syslinux`, `dosfstools`, `mtools`, and `parted`. This is perfectly fine. `nix` will detect that they are present in the output `$out` and will mark them as runtime dependencies even if they are not present in `buildInputs`.
-> +
-> +For more complex cases, like libraries linked into an executable which is then executed as part of the build system, read on the next section.
-> +
-> +### Reference
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -139,7 +153,7 @@ in {
+>      fonts.enableDefaultFonts = mkDefault true;
+>      programs.dconf.enable = mkDefault true;
+>      # To make a Sway session available if a display manager like SDDM is enabled:
+> -    services.xserver.displayManager.sessionPackages = [ swayPackage ];
+> +    services.xserver.displayManager.sessionPackages = optional (cfg.package != null) [ cfg.package ];
 
-This should have an anchor too.
+Fixed sorry, run the tests and should be it now ✌🏻
