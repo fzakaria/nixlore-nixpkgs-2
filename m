@@ -1,29 +1,39 @@
-From: "agbrooks" <agbrooks@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools.buildImage: Handle base images w/ duplicate rootfs diffs
-Date: Sat, 04 Feb 2023 00:07:31 +0000
-Message-ID: <214438.rc1096396008@nixpkgs.nixlore.dev>
-In-Reply-To: <214438.patch.298c543e5528@nixpkgs.nixlore.dev>
-References: <214438@nixpkgs.nixlore.dev> <214438.patch.298c543e5528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdsh: 0.6.0 -> 0.7.0
+Date: Sat, 04 Feb 2023 00:08:47 +0000
+Message-ID: <214439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214438#discussion_r1096396008
-X-GitHub-Login: agbrooks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214439
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-> @@ -1,6 +1,49 @@
-> [...]
-> -import ./make-test-python.nix ({ pkgs, ... }: {
-> +import ./make-test-python.nix ({ pkgs, ... }:
-> +let
-> +  # nixpkgs#214434: dockerTools.buildImage fails to unpack base images
-> +  # containing duplicate rootfs diffs when those duplicate tarballs
-> +  # appear under the manifest's 'Layers'. Docker can generate images
-> +  # like this even though dockerTools does not.
-> +  repeatedLayerTestImage =
+###### Description of changes
 
-It looks like all other images involved in our tests come from `dockerTools`' `examples.nix`. I decided to define the image here instead because it's awkward and seems like a poor example.
+###### Things done
 
-If there's a better place for this to go, I'd be happy to move it.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214439
+base-commit: 235c54cf44a24e599775818807b5d1c5cb6ecf83
