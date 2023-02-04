@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.19.0 -> 0.20.0
-Date: Sat, 04 Feb 2023 22:14:33 +0000
-Message-ID: <214331.merged.1675548873@nixpkgs.nixlore.dev>
-In-Reply-To: <214331@nixpkgs.nixlore.dev>
-References: <214331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinocchio: 2.6.15 -> 2.6.16
+Date: Sat, 04 Feb 2023 22:32:55 +0000
+Message-ID: <214546.r1284122033@nixpkgs.nixlore.dev>
+In-Reply-To: <214546@nixpkgs.nixlore.dev>
+References: <214546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214331
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214546#pullrequestreview-1284122033
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e2818fb95e6d6ef5e2ac4333db67fd4487bed3e.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
