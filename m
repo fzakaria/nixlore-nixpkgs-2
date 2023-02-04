@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: backport tpm fixes
-Date: Sat, 04 Feb 2023 09:57:14 +0000
-Message-ID: <214383.c1416712120@nixpkgs.nixlore.dev>
-In-Reply-To: <214383@nixpkgs.nixlore.dev>
-References: <214383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2023.0 -> 1.2023.1
+Date: Sat, 04 Feb 2023 10:17:48 +0000
+Message-ID: <214517.r1284046026@nixpkgs.nixlore.dev>
+In-Reply-To: <214517@nixpkgs.nixlore.dev>
+References: <214517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214383#issuecomment-1416712120
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214517#pullrequestreview-1284046026
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, we could reflow this patch manually to make sure, and see if it still regresses. Or peek at the patched file during build, by inserting a `cat` in the build commands...
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
