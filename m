@@ -1,41 +1,117 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wtfis: init at 0.5.1
-Date: Sat, 04 Feb 2023 13:21:41 +0000
-Message-ID: <214551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wtfis: init at 0.5.1
+Date: Sat, 04 Feb 2023 13:21:42 +0000
+Message-ID: <214551.patch.4a1640af349c@nixpkgs.nixlore.dev>
+In-Reply-To: <214551@nixpkgs.nixlore.dev>
+References: <214551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214551/commits/4a1640af349c57c0b0889767d9d49b2d3d6a1c41
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/214159 hopefully
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214551
-base-commit: 09cc5058c4b5916e761d5ac502a302d4664fa3f7
+ .../wtfis/000-pyproject-remove-versions.diff  | 29 +++++++++++++
+ pkgs/tools/networking/wtfis/default.nix       | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 72 insertions(+)
+ create mode 100644 pkgs/tools/networking/wtfis/000-pyproject-remove-versions.diff
+ create mode 100644 pkgs/tools/networking/wtfis/default.nix
+
+diff --git a/pkgs/tools/networking/wtfis/000-pyproject-remove-versions.diff b/pkgs/tools/networking/wtfis/000-pyproject-remove-versions.diff
+new file mode 100644
+index 000000000000..b94ca03bb317
+--- /dev/null
++++ b/pkgs/tools/networking/wtfis/000-pyproject-remove-versions.diff
+@@ -0,0 +1,29 @@
++diff -Naur source-old/pyproject.toml source-new/pyproject.toml
++--- source-old/pyproject.toml	1980-01-02 00:00:00.000000000 -0300
+++++ source-new/pyproject.toml	2023-02-04 10:09:48.087418202 -0300
++@@ -29,11 +29,11 @@
++     "Topic :: Security",
++ ]
++ dependencies = [
++-    "pydantic~=1.10.2",
++-    "python-dotenv~=0.21.0",
++-    "requests~=2.28.1",
++-    "rich~=12.6.0",
++-    "shodan~=1.28.0",
+++    "pydantic",
+++    "python-dotenv",
+++    "requests",
+++    "rich",
+++    "shodan",
++ ]
++ dynamic = ["version"]
++ 
++@@ -63,7 +63,7 @@
++     "mypy",
++     "pytest",
++     "pytest-cov",
++-    "types-requests~=2.28.1",
+++    "types-requests",
++ ]
++ [tool.hatch.envs.default.scripts]
++ typecheck = "mypy -p {args:wtfis}"
+diff --git a/pkgs/tools/networking/wtfis/default.nix b/pkgs/tools/networking/wtfis/default.nix
+new file mode 100644
+index 000000000000..30c2eda8eda0
+--- /dev/null
++++ b/pkgs/tools/networking/wtfis/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++}:
++
++let
++  pname = "wtfis";
++  version = "0.5.1";
++in python3.pkgs.buildPythonApplication {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "pirxthepilot";
++    repo = "wtfis";
++    rev = "v${version}";
++    hash = "sha256-XoQ/iJTdZoekA5guxI8POG4NEhN8Up3OuIz344G75ao=";
++  };
++
++  patches = [
++    # TODO: get rid of that newbie patch
++    ./000-pyproject-remove-versions.diff
++  ];
++
++  format = "pyproject";
++
++  propagatedBuildInputs = [
++    python3.pkgs.hatchling
++    python3.pkgs.pydantic
++    python3.pkgs.rich
++    python3.pkgs.shodan
++    python3.pkgs.python-dotenv
++  ];
++
++  meta = {
++    homepage = "https://github.com/pirxthepilot/wtfis";
++    description = "Passive hostname, domain and IP lookup tool for non-robots";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ca442444ac9..f07275afe56f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38796,6 +38796,8 @@ with pkgs;
+ 
+   undaemonize = callPackage ../tools/system/undaemonize {};
+ 
++  wtfis = callPackage ../tools/networking/wtfis { };
++
+   houdini = callPackage ../applications/misc/houdini {};
+ 
+   openfst = callPackage ../development/libraries/openfst {};
