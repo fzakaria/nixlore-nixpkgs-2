@@ -1,46 +1,20 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgformatter: 5.4 -> 5.5
-Date: Sat, 04 Feb 2023 23:11:43 +0000
-Message-ID: <214637.patch.f944fa86eae2@nixpkgs.nixlore.dev>
-In-Reply-To: <214637@nixpkgs.nixlore.dev>
-References: <214637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] xosview: 1.23 -> 1.24
+Date: Sat, 04 Feb 2023 23:12:13 +0000
+Message-ID: <214638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214637/commits/f944fa86eae260f18f3fb6d746c23b168d102211
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214638
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/darold/pgFormatter/releases/tag/v5.5
----
- pkgs/development/tools/pgformatter/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #214613.
 
-diff --git a/pkgs/development/tools/pgformatter/default.nix b/pkgs/development/tools/pgformatter/default.nix
-index 9e792a49733b..9704788141c7 100644
---- a/pkgs/development/tools/pgformatter/default.nix
-+++ b/pkgs/development/tools/pgformatter/default.nix
-@@ -2,13 +2,13 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "pgformatter";
--  version = "5.4";
-+  version = "5.5";
- 
-   src = fetchFromGitHub {
-     owner = "darold";
-     repo = "pgFormatter";
-     rev = "v${version}";
--    sha256 = "sha256-z90V4aKp5gIZMWQha3gHpTMtpYVsGhFtPWHiJuFt3qA=";
-+    hash = "sha256-4KtrsckO9Q9H0yIM0877YvWaDW02CQVAQiOKD919e9w=";
-   };
- 
-   outputs = [ "out" ];
-@@ -40,5 +40,6 @@ perlPackages.buildPerlPackage rec {
-     changelog = "https://github.com/darold/pgFormatter/releases/tag/v${version}";
-     maintainers = [ maintainers.marsam ];
-     license = [ licenses.postgresql licenses.artistic2 ];
-+    mainProgram = "pg_format";
-   };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214638
+base-commit: 4b356ce80fec38b937ba4dd396f209812eac4ef4
