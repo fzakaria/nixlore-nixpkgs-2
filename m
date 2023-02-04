@@ -1,31 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "LGFae" <LGFae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] swww: init at 0.7.2
-Date: Sat, 04 Feb 2023 17:18:05 +0000
-Message-ID: <202280.rc1096562800@nixpkgs.nixlore.dev>
-In-Reply-To: <202280.rc1096543842@nixpkgs.nixlore.dev>
-References: <202280@nixpkgs.nixlore.dev> <202280.rc1096543842@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2023 17:25:27 +0000
+Message-ID: <202280.c1416806144@nixpkgs.nixlore.dev>
+In-Reply-To: <202280@nixpkgs.nixlore.dev>
+References: <202280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280#discussion_r1096562800
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280#issuecomment-1416806144
+X-GitHub-Login: LGFae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/swww/default.nix b/pkgs/tools/wayland/swww/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    owner = "Horus645";
-> +    repo = pname;
-> +    rev = "v0.7.0";
-> +    sha256 = "ofJTL+9izMmwENaEVYQ7rjpoEFR1J2szkJxzYb09N7g=";
-> +  };
-> +  cargoSha256 = "sha256-ntulNQUQZ42CGvwnnQSMQsr/MDSNY/5/Aq2Ew9QItn8=";
-> +  buildInputs = [ lz4 libxkbcommon ];
-> +  doCheck = false; # Integration tests do not work in sandbox enviroment
+> This should be fixed with release v0.7.1 (which, according to @Horus645, should be fairly soon). Should I wait for it or change the version to v0.6.0 and use the commit hash for rev?
 
-It also looks like the tests check for a functioning wayland environment, so probably best to disable them as you did here.
-
-```
-thread \'main\' panicked at \'Failed to connect to wayland environment: NoCompositorListening\', daemon/src/wayland.rs:51:45
-```
+I am planning the new release for tomorrow, so you might want to wait one more day
