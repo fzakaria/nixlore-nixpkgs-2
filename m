@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 5.1.0 -> 5.1.1
-Date: Sat, 04 Feb 2023 01:22:49 +0000
-Message-ID: <214444.merged.1675473769@nixpkgs.nixlore.dev>
-In-Reply-To: <214444@nixpkgs.nixlore.dev>
-References: <214444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filtron: 0.2.0 -> 0.2.1
+Date: Sat, 04 Feb 2023 01:23:12 +0000
+Message-ID: <214450.closed.1675473792@nixpkgs.nixlore.dev>
+In-Reply-To: <214450@nixpkgs.nixlore.dev>
+References: <214450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214444
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214450
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd4a8714246702880269224271b83b4961331f5a.
+Closed without merging.
