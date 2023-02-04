@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumictl: 0.0.41 -> 0.0.42
-Date: Sat, 04 Feb 2023 12:58:23 +0000
-Message-ID: <214544.patch.861b973d583a@nixpkgs.nixlore.dev>
-In-Reply-To: <214544@nixpkgs.nixlore.dev>
-References: <214544@nixpkgs.nixlore.dev>
+Subject: ncdu fails to build on darwin
+Date: Sat, 04 Feb 2023 12:58:49 +0000
+Message-ID: <214545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214544/commits/861b973d583a1341beb286eaffef671057fb009b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214545
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pulumictl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nixpkgs a13e71c8e6e95c2c8d53302a13b92727caf3ab16
 
-diff --git a/pkgs/development/tools/pulumictl/default.nix b/pkgs/development/tools/pulumictl/default.nix
-index 948115c332ed..e65ae273b262 100644
---- a/pkgs/development/tools/pulumictl/default.nix
-+++ b/pkgs/development/tools/pulumictl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pulumictl";
--  version = "0.0.41";
-+  version = "0.0.42";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "pulumictl";
-     rev = "v${version}";
--    sha256 = "sha256-6QBE6+wJ9MQXey9nXaJn69uVUhIVlWMdH9ROiMi7bZk=";
-+    sha256 = "sha256-fs+etB/tzqzV3QbQKa4xqsAjtUkr1BdKtTNvRylnKaY=";
-   };
- 
-   vendorHash = "sha256-WzfTS68YIpoZYbm6i0USxXyEyR4px+hrNRbsCTXdJsk=";
+```
+error: builder for '/nix/store/2rbv1ig09fr15iqxm3jzsmq785ycj89k-ncdu-2.2.2.drv' failed with exit code 2;
+       last 10 log lines:
+       >
+       > /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/src/ncurses_refs.c:1:1: error: unable to build C object: clang exited with code 1
+       > /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/src/model.zig:39:37: error: expected '{', found '('
+       >     pub const Packed = packed struct(u64) {
+       >                                     ^
+       > ncdu...The following command exited with error code 1:
+       > /nix/store/vfz2c7lgk9bb6ysadrd7wpz8qf3kln3a-zig-0.9.1/bin/zig build-exe /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/src/main.zig /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/src/ncurses_refs.c -lc -lncursesw -OReleaseSafe --cache-dir /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/zig-cache --global-cache-dir /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/Cache/zig --name ncdu -target native-native -mcpu x86_64 --enable-cache
+       > error: the following build command failed with exit code 1:
+       > /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/zig-cache/o/474d0dfff458481b99da3016f54c952e/build /nix/store/vfz2c7lgk9bb6ysadrd7wpz8qf3kln3a-zig-0.9.1/bin/zig /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2 /private/tmp/nix-build-ncdu-2.2.2.drv-0/ncdu-2.2.2/zig-cache Cache/zig -Drelease-safe -Dcpu=baseline
+       > make: *** [Makefile:15: release] Error 1
+       For full logs, run 'nix log /nix/store/2rbv1ig09fr15iqxm3jzsmq785ycj89k-ncdu-2.2.2.drv'.
+error: 1 dependencies of derivation '/nix/store/xi33vkwmibfh9ckpd986m9nwzvrab1k1-system-applications.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/a72yyrdq1mxynl5sm8sxm3qsh7h1sy8q-darwin-system-23.05.20230204.a13e71c+darwin4.87b9d09.drv' failed to build
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214545
