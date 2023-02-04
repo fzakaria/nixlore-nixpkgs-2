@@ -1,43 +1,27 @@
-From: "Mica Semrick" <mica@silentumbrella.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkdt: 0.5.3 -> 0.5.4
-Date: Sat, 04 Feb 2023 18:16:19 +0000
-Message-ID: <214585.patch.f2a664958a3a@nixpkgs.nixlore.dev>
-In-Reply-To: <214585@nixpkgs.nixlore.dev>
-References: <214585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
+Date: Sat, 04 Feb 2023 18:31:38 +0000
+Message-ID: <214563.rc1096571002@nixpkgs.nixlore.dev>
+In-Reply-To: <214563.rc1096561732@nixpkgs.nixlore.dev>
+References: <214563@nixpkgs.nixlore.dev> <214563.rc1096561732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214585/commits/f2a664958a3a8a108b25c2c2b2d73645b3216dd0
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1096571002
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/vkdt/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/flaresolverr/default.nix b/pkgs/servers/flaresolverr/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    --replace "NIX_STORE_DRIVER_PATH" "${pkgs.chromedriver}/bin/chromedriver"
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share
+> +    cp -r src $out/share
+> +    cp package.json $out/share
+> +  '';
 
-diff --git a/pkgs/applications/graphics/vkdt/default.nix b/pkgs/applications/graphics/vkdt/default.nix
-index c6acd02a541c..e9b24e4c61f1 100644
---- a/pkgs/applications/graphics/vkdt/default.nix
-+++ b/pkgs/applications/graphics/vkdt/default.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vkdt";
--  version = "0.5.3";
-+  version = "0.5.4";
- 
-   src = fetchurl {
-     url = "https://github.com/hanatos/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-7b9mowMOdA4holdb5zUIqOGkB0/xB6AvJOfxA6IIfRc=";
-+    sha256 = "sha256-lyljfJ4RZETEED4bofC/Rq88PMNhoHO1kgHmmaXPuhM=";
-   };
- 
-   strictDeps = true;
-@@ -67,6 +67,5 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ paperdigits ];
-     platforms = platforms.linux;
--    broken = stdenv.isAarch64;
-   };
- }
+Thanks, done :)
