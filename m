@@ -1,15 +1,21 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solc: init at 0.8.11
-Date: Tue, 24 Jan 2023 05:46:02 +0000
-Message-ID: <188987.c1401425145@nixpkgs.nixlore.dev>
-In-Reply-To: <188987@nixpkgs.nixlore.dev>
-References: <188987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rust-motd: init
+Date: Sat, 04 Feb 2023 12:24:58 +0000
+Message-ID: <188812.c1416738932@nixpkgs.nixlore.dev>
+In-Reply-To: <188812@nixpkgs.nixlore.dev>
+References: <188812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188987#issuecomment-1401425145
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188812#issuecomment-1416738932
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was created because in #188655 move-cli's test suite doesn't work with latest solc version. Now this PR should not be needed anymore?
+Is one of the service settings restricting filesystem access in `/var`? The following results in a permission error, even though the service is running as root.
+
+```nix
+{
+  programs.rust-motd.s_s_l_certs."My domain" = "${config.security.acme.certs.my-domain.directory}/cert.pem";
+}
+```
