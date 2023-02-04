@@ -1,40 +1,71 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Dave Nicponski" <dave.nicponski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.unison: init at 2023-02-03
-Date: Sat, 04 Feb 2023 18:52:43 +0000
-Message-ID: <214587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.unison: init at 2023-02-03
+Date: Sat, 04 Feb 2023 18:52:44 +0000
+Message-ID: <214587.patch.ade88e374d38@nixpkgs.nixlore.dev>
+In-Reply-To: <214587@nixpkgs.nixlore.dev>
+References: <214587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214587/commits/ade88e374d388aa2e6f216cf13c3ba3e1e0ff8f8
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-VIM editor support for unison language.
-
-Compliant version of https://github.com/NixOS/nixpkgs/pull/67229
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214587
-base-commit: 524b2a65251dad3018f168af2049f5a29b7d5da8
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 79c937e0e6b0..2ce41e70f789 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8765,6 +8765,18 @@ final: prev:
+     meta.homepage = "https://github.com/chrisbra/unicode.vim/";
+   };
+ 
++  unison = buildVimPluginFrom2Nix {
++    pname = "unison";
++    version = "2023-02-03";
++    src = fetchFromGitHub {
++      owner = "unisonweb";
++      repo = "unison";
++      rev = "59acc0cbe429492a99bfebf2b783fc2fa3967f75";
++      sha256 = "1nrpxprq1f2pp269nrx18avv7ghngqlr7rjahib91rgkvhw6k1x7";
++    };
++    meta.homepage = "https://github.com/unisonweb/unison/";
++  };
++
+   unite-vim = buildVimPluginFrom2Nix {
+     pname = "unite.vim";
+     version = "2021-02-06";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 4f28c4bde69d..1a036dee23f0 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -991,6 +991,11 @@ self: super: {
+       '';
+     });
+ 
++  unison = super.unison.overrideAttrs (old: {
++    # Editor stuff isn't at top level
++    postPatch = "cd editor-support/vim";
++  });
++
+   vCoolor-vim = super.vCoolor-vim.overrideAttrs (old: {
+     # on linux can use either Zenity or Yad.
+     propagatedBuildInputs = [ gnome.zenity ];
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 842afd6d5006..3e4363497736 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -735,6 +735,7 @@ https://github.com/leafgarland/typescript-vim/,,
+ https://github.com/SirVer/ultisnips/,,
+ https://github.com/mbbill/undotree/,,
+ https://github.com/chrisbra/unicode.vim/,,
++https://github.com/unisonweb/unison/,,
+ https://github.com/Shougo/unite.vim/,,
+ https://github.com/axieax/urlview.nvim/,,
+ https://github.com/vim-scripts/utl.vim/,,
