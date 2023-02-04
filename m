@@ -1,31 +1,15 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] warp: add foo-dogsquared to maintainers
-Date: Sat, 04 Feb 2023 08:09:19 +0000
-Message-ID: <214507.patch.9042ba5f7e54@nixpkgs.nixlore.dev>
-In-Reply-To: <214507@nixpkgs.nixlore.dev>
-References: <214507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: support postgresql by default
+Date: Sat, 04 Feb 2023 08:15:59 +0000
+Message-ID: <214305.merged.1675498559@nixpkgs.nixlore.dev>
+In-Reply-To: <214305@nixpkgs.nixlore.dev>
+References: <214305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214507/commits/9042ba5f7e543c888b4c7ff5c2a7a1a65b390155
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214305
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/warp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/warp/default.nix b/pkgs/applications/networking/warp/default.nix
-index d523848b5315..23c7916354fd 100644
---- a/pkgs/applications/networking/warp/default.nix
-+++ b/pkgs/applications/networking/warp/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-     description = "Fast and secure file transfer";
-     homepage = "https://apps.gnome.org/app/app.drey.Warp";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ dotlambda ];
-+    maintainers = with lib.maintainers; [ dotlambda foo-dogsquared ];
-     platforms = lib.platforms.linux;
-   };
- }
+Merged into master as e1a454d6a24cabc986c193bc6bc8969340504131.
