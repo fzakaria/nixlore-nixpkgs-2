@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qxmpp: 1.4.0 -> 1.5.1
-Date: Sat, 04 Feb 2023 17:34:04 +0000
-Message-ID: <214581.patch.1be2dc04e76d@nixpkgs.nixlore.dev>
-In-Reply-To: <214581@nixpkgs.nixlore.dev>
-References: <214581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvino: 2021.2 -> 2022.3.0
+Date: Sat, 04 Feb 2023 17:51:55 +0000
+Message-ID: <214574.c1416811602@nixpkgs.nixlore.dev>
+In-Reply-To: <214574@nixpkgs.nixlore.dev>
+References: <214574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214581/commits/1be2dc04e76d3b529e83c63c7e521a4b881e6b2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214574#issuecomment-1416811602
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qxmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When trying to build openvino with `-DWITH_SYSTEMPROTOBUF:BOOL=ON` I'm getting
 
-diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
-index 4867c67277d8..aede57810aa2 100644
---- a/pkgs/development/libraries/qxmpp/default.nix
-+++ b/pkgs/development/libraries/qxmpp/default.nix
-@@ -9,13 +9,13 @@
- 
- mkDerivation rec {
-   pname = "qxmpp";
--  version = "1.4.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "qxmpp-project";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1knpq1jkwk0lxdwczbmzf7qrjvlxba9yr40nbq9s5nqkcx6q1c3i";
-+    sha256 = "sha256-6iI+s+iSKK8TeocvyOxou7cF9ZXlWr5prUbPhoHOoSM=";
-   };
- 
-   nativeBuildInputs = [
+```
+openvino> -- Found Protobuf: /nix/store/qnnpqln7cx726mfnx8348yil8jbk4l2k-protobuf-3.21.12/lib/libprotobuf.so (found suitable version "3.21.12", minimum required is "3.18.2") 
+openvino> CMake Error at thirdparty/CMakeLists.txt:261 (set_property):
+openvino>   set_property could not find TARGET protobuf::libprotobuf.  Perhaps it has
+openvino>   not yet been created.
+openvino> 
+openvino> 
+openvino> CMake Error at thirdparty/CMakeLists.txt:261 (set_property):
+openvino>   set_property could not find TARGET protobuf::libprotobuf-lite.  Perhaps it
+openvino>   has not yet been created.
+openvino> 
+openvino> 
+openvino> CMake Error at thirdparty/CMakeLists.txt:282 (target_compile_options):
+openvino>   Cannot specify compile options for target "protobuf::libprotobuf-lite"
+openvino>   which is not built by this project.
+openvino> 
+openvino> 
+openvino> CMake Error at thirdparty/CMakeLists.txt:282 (target_compile_options):
+openvino>   Cannot specify compile options for target "protobuf::libprotobuf" which is
+openvino>   not built by this project.
+```
+
+But even then it is an improvement over a broken package. :shrug:
