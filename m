@@ -1,19 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storrent: 2021-10-10 -> 2023-01-14
-Date: Sat, 04 Feb 2023 03:02:17 +0000
-Message-ID: <214458.r1284006063@nixpkgs.nixlore.dev>
-In-Reply-To: <214458@nixpkgs.nixlore.dev>
-References: <214458@nixpkgs.nixlore.dev>
+Subject: Re: zig 0.10.1: SIGILL on SSE4a instruction insertq
+Date: Sat, 04 Feb 2023 03:02:23 +0000
+Message-ID: <214356.c1416643076@nixpkgs.nixlore.dev>
+In-Reply-To: <214356@nixpkgs.nixlore.dev>
+References: <214356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214458#pullrequestreview-1284006063
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214356#issuecomment-1416643076
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think I hit this too. I'm on NixOS Unstable and I keep getting `Illegal instruction     (core dumped)` when trying to compile Zig projects with 0.10.1.
 
-Changes: https://github.com/jech/storrent/compare/681733cf74de08bea251ada672ea8c666eb1b679...86270ee777a19a521f8898a179485e0347f90ce0
+On my laptop with an Intel processor (i5-1135G7), `lscpu | grep sse4` doesn't seem to show matches for `sse4a`.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Trying to build a package like ` (river.override { xwaylandSupport = false; })` gives me the following build log:
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/5qlxxp9vmfi64bwc3xbk57mzg90yzwy2-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+no Makefile or custom buildPhase, doing nothing
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+/nix/store/3yfs41f4b60jya2gk6xikx4s97zsxjr0-stdenv-linux/setup: line 1574:    22 Illegal instruction     (core dumped) zig build -Drelease-safe -Dcpu=baseline -Dman-pages --prefix $out install
+```
+The substitute from the repo works fine.
