@@ -1,34 +1,19 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "christoph-cullmann" <christoph-cullmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdbgui fails to start: KeyError: WERKZEUG_SERVER_FD
-Date: Sat, 04 Feb 2023 21:43:27 +0000
-Message-ID: <214614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krita: enable JPEG XL
+Date: Sat, 04 Feb 2023 21:45:01 +0000
+Message-ID: <214615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214614
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214615
+X-GitHub-Login: christoph-cullmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-gdbgui fails to start
-
-### Steps To Reproduce
-
-```
-gdbgui /bin/sh
-```
-
-### Notify maintainers
-
-@yrashk @jollheef (dump_stack)
-
-### Metadata
-
-nixpkgs 3aafe6adf55993abab29f513a9d93d20d29a50b4
-
-similar #182750
+Analog to https://github.com/NixOS/nixpkgs/pull/214520 => allow Krita to use JPEG XL
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/214614
+GitHub: https://github.com/NixOS/nixpkgs/pull/214615
+base-commit: 2c77d453e3f7bb8db753b1d4c18912634eb26435
