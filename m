@@ -1,16 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.112.0 -> 0.112.1
+Subject: [PATCH 1/1] evcc: 0.112.0 -> 0.112.1
 Date: Sat, 04 Feb 2023 02:48:23 +0000
-Message-ID: <214427.c1416639881@nixpkgs.nixlore.dev>
-In-Reply-To: <214427@nixpkgs.nixlore.dev>
-References: <214427@nixpkgs.nixlore.dev>
+Message-ID: <214464.patch.a408a1d9ad4f@nixpkgs.nixlore.dev>
+In-Reply-To: <214464@nixpkgs.nixlore.dev>
+References: <214464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214427#issuecomment-1416639881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214464/commits/a408a1d9ad4f3aa979a27cdd0487bd82e0a675fd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #214464
+Diff: https://github.com/evcc-io/evcc/compare/0.112.0...0.112.1
+
+Changelog: https://github.com/andig/evcc/releases/tag/0.112.1
+(cherry picked from commit 93238163e4692cc5c0e2ea7d86310edceb36ef58)
+---
+ pkgs/servers/home-automation/evcc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
+index edc689930252..cdbd5067e684 100644
+--- a/pkgs/servers/home-automation/evcc/default.nix
++++ b/pkgs/servers/home-automation/evcc/default.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule rec {
+   pname = "evcc";
+-  version = "0.112.0";
++  version = "0.112.1";
+ 
+   src = fetchFromGitHub {
+     owner = "evcc-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-v8qYQLYBZJSXENJXqwxp0JeA1wuWMLCs8kOK6FOoa9c=";
++    hash = "sha256-Y/Py7WTv8tiPdbPswpVhqpBW5l2XJB7T3KDm+xWfl8s=";
+   };
+ 
+   vendorHash = "sha256-sfASvLsNUp+7T0ib87HkLNBDp5fbk3hEV0LIKK46O4g=";
