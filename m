@@ -1,24 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] openjdk*: disable JavaFX by default; openjfx*: add with{Media,Webkit} options and remove gtk2
-Date: Sat, 04 Feb 2023 12:17:36 +0000
-Message-ID: <206643.rc1096529450@nixpkgs.nixlore.dev>
-In-Reply-To: <206643.rc1096527527@nixpkgs.nixlore.dev>
-References: <206643@nixpkgs.nixlore.dev> <206643.rc1096527527@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2023 12:26:17 +0000
+Message-ID: <206643.r1284063730@nixpkgs.nixlore.dev>
+In-Reply-To: <206643@nixpkgs.nixlore.dev>
+References: <206643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206643#discussion_r1096529450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206643#pullrequestreview-1284063730
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-> @@ -81,8 +83,8 @@ in makePackage {
->    pname = "openjfx-modular-sdk";
->  
->    gradleProperties = ''
-> -    COMPILE_MEDIA = true
-> -    COMPILE_WEBKIT = false
-> +    COMPILE_MEDIA = ${if withMedia then "true" else "false"}
+Fixed the issues.
 
-Yes this works.
+CC @AndersonTorres.
