@@ -1,15 +1,17 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: build with go1.20
-Date: Sat, 04 Feb 2023 01:01:57 +0000
-Message-ID: <214355.c1416570320@nixpkgs.nixlore.dev>
-In-Reply-To: <214355@nixpkgs.nixlore.dev>
-References: <214355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.73.1 -> 1.74.3
+Date: Sat, 04 Feb 2023 01:07:06 +0000
+Message-ID: <214314.r1283981060@nixpkgs.nixlore.dev>
+In-Reply-To: <214314@nixpkgs.nixlore.dev>
+References: <214314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214355#issuecomment-1416570320
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214314#pullrequestreview-1283981060
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-golangci-lint-1.51.0 built with go1.19 does not work on go1.20.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
