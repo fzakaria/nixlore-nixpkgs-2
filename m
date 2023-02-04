@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.73.1 -> 1.74.3
-Date: Sat, 04 Feb 2023 01:07:22 +0000
-Message-ID: <214314.merged.1675472842@nixpkgs.nixlore.dev>
-In-Reply-To: <214314@nixpkgs.nixlore.dev>
-References: <214314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: build with go1.20
+Date: Sat, 04 Feb 2023 01:10:44 +0000
+Message-ID: <214355.c1416574498@nixpkgs.nixlore.dev>
+In-Reply-To: <214355@nixpkgs.nixlore.dev>
+References: <214355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214314
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214355#issuecomment-1416574498
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2b4c7944c215c7320d76b7ae3da6b8db4408227.
+My bad. It turns out I tested with old version of golangci-lint accidentally. golangci-lint-1.51.0 built with go1.19 works fine.
