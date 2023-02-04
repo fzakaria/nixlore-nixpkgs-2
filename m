@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] pkgsMusl.cdrkit: fix build
-Date: Sun, 29 Jan 2023 17:31:37 +0000
-Message-ID: <204196.merged.1675013497@nixpkgs.nixlore.dev>
-In-Reply-To: <204196@nixpkgs.nixlore.dev>
-References: <204196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openvpn: restart client after suspend
+Date: Sat, 04 Feb 2023 03:57:14 +0000
+Message-ID: <204390.c1416652585@nixpkgs.nixlore.dev>
+In-Reply-To: <204390@nixpkgs.nixlore.dev>
+References: <204390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204196
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204390#issuecomment-1416652585
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as e59ec5472bc4d855cbf0db99d732c66a91deb369.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/823
