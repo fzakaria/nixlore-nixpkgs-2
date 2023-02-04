@@ -1,15 +1,15 @@
-From: "bergey" <bergey@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] League of Moveable Type fonts: update
-Date: Sat, 04 Feb 2023 16:23:07 +0000
-Message-ID: <211936.c1416793236@nixpkgs.nixlore.dev>
-In-Reply-To: <211936@nixpkgs.nixlore.dev>
-References: <211936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Plasma 5.27
+Date: Sat, 04 Feb 2023 22:42:17 +0000
+Message-ID: <211767.c1416866582@nixpkgs.nixlore.dev>
+In-Reply-To: <211767@nixpkgs.nixlore.dev>
+References: <211767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936#issuecomment-1416793236
-X-GitHub-Login: bergey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767#issuecomment-1416866582
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tag. As you can see, I have been maintainer in name only. Probably best therefore not to add me to any new packages. Thank you for this excellent work!
+I've been using this (rebased to nixos-unstable) for some days and it's working fine on wayland. The new fractional scaling support also works well with `alacritty` master.
