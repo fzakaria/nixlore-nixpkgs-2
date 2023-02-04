@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lldb_14: fix broken python3 site-packages and lua5_3
-Date: Sat, 04 Feb 2023 08:22:09 +0000
-Message-ID: <207863.merged.1675498929@nixpkgs.nixlore.dev>
-In-Reply-To: <207863@nixpkgs.nixlore.dev>
-References: <207863@nixpkgs.nixlore.dev>
+Subject: Re: Add updater script for `xorg.*` packages
+Date: Sat, 04 Feb 2023 12:54:01 +0000
+Message-ID: <207978.c1416744534@nixpkgs.nixlore.dev>
+In-Reply-To: <207978@nixpkgs.nixlore.dev>
+References: <207978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207863
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207978#issuecomment-1416744534
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01b91d15f202c450f459d88de302a264d99d771c.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-is-it-that-nixpkgs-freshness-isnt-closer-to-its-maximum/25168/11
