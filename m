@@ -1,21 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "guillermofbriceno" <guillermofbriceno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rust-motd: init
-Date: Sat, 04 Feb 2023 12:24:58 +0000
-Message-ID: <188812.c1416738932@nixpkgs.nixlore.dev>
-In-Reply-To: <188812@nixpkgs.nixlore.dev>
-References: <188812@nixpkgs.nixlore.dev>
+Subject: Re: [Package request] gmusicbrowser
+Date: Sat, 04 Feb 2023 17:41:22 +0000
+Message-ID: <188928.c1416809534@nixpkgs.nixlore.dev>
+In-Reply-To: <188928@nixpkgs.nixlore.dev>
+References: <188928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188812#issuecomment-1416738932
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188928#issuecomment-1416809534
+X-GitHub-Login: guillermofbriceno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is one of the service settings restricting filesystem access in `/var`? The following results in a permission error, even though the service is running as root.
-
-```nix
-{
-  programs.rust-motd.s_s_l_certs."My domain" = "${config.security.acme.certs.my-domain.directory}/cert.pem";
-}
-```
+I was able to get it working by adding a few more packages [here](https://gist.github.com/guillermofbriceno/abef9f1357329778897ea8dbac17b9db).
