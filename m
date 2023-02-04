@@ -1,19 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 23.01.0 -> 23.02.0
-Date: Sat, 04 Feb 2023 15:40:19 +0000
-Message-ID: <214516.r1284081526@nixpkgs.nixlore.dev>
-In-Reply-To: <214516@nixpkgs.nixlore.dev>
-References: <214516@nixpkgs.nixlore.dev>
+Subject: Re: opencv 4.7.0 in nixpkgs master has link errors
+Date: Sat, 04 Feb 2023 15:58:07 +0000
+Message-ID: <214124.c1416788026@nixpkgs.nixlore.dev>
+In-Reply-To: <214124@nixpkgs.nixlore.dev>
+References: <214124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214516#pullrequestreview-1284081526
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214124#issuecomment-1416788026
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Also, I'm not very knowledgeable how c++ linking/compiling works, but from the look of this error messages it seems that dependencies of opencv - such as openmp, gstreamer, opencl, etc are missing from the environment. What if you add them explicitly, probably through opencv4.buildInputs?
 
-Tested on x86_64-linux
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+With dynamic linking, this should never be necessary. If it works with explicit linking against these deps, I would still consider this a bug.
