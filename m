@@ -1,20 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] imagemagick: 7.1.0-57 -> 7.1.0-60
-Date: Fri, 03 Feb 2023 23:49:28 +0000
-Message-ID: <212205.c1416537146@nixpkgs.nixlore.dev>
-In-Reply-To: <212205@nixpkgs.nixlore.dev>
-References: <212205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] miriway: init at unstable-2022-12-18
+Date: Sat, 04 Feb 2023 00:19:25 +0000
+Message-ID: <212199.c1416551803@nixpkgs.nixlore.dev>
+In-Reply-To: <212199@nixpkgs.nixlore.dev>
+References: <212199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212205#issuecomment-1416537146
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212199#issuecomment-1416551803
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out this was fixed upstream in https://github.com/ImageMagick/ImageMagick/commit/6192ed29eb8db563a09093b0529933f2b09645f2. I think we should build `perPackages.ImageMagick` from the same source as `imagemagick`, e.g. using the configure flag `--with-perl`. I've pushed a commit but it fails with
-```
-ERROR: Can't create '/nix/store/4r62651pfraj819rpyvmbq8pg2bq6k71-perl-5.36.0/lib/perl5/site_perl/5.36.0/x86_64-linux-thread-multi/Image'
-mkdir /nix/store/4r62651pfraj819rpyvmbq8pg2bq6k71-perl-5.36.0/lib/perl5/site_perl/5.36.0/x86_64-linux-thread-multi/Image: Permission denied at /nix/store/4r62651pfraj819rpyvmbq8pg2bq6k71-perl-5.36.0/lib/perl5/5.36.0/ExtUtils/Install.pm line 470.
-```
-Can someone help me?
+I've checked by running the test interactively on my aarch64-linux hardware: On the tty keyboard works fine, the moment Miriway is launched it stops being accepted. Not sure what's going wrong there or how to fix it, but since it still works fine on x86_64-linux *and* natively on my aarch64-linux hardware, I've just marked the test broken on ARM for now.
+
+It's not ideal, but I daily-drive Miriway on my ARM laptop so it should hopefully be fine?
