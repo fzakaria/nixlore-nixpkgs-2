@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Sat, 04 Feb 2023 21:30:40 +0000
-Message-ID: <213403.rc1096588517@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2023 21:36:14 +0000
+Message-ID: <213403.rc1096589005@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.rc1096413649@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.rc1096413649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096588517
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1096589005
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +- interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for scripts which are installed, which can be the case for e.g. `perl`
 > +- runtime dependencies added with [`makeWrapper`](#fun-makeWrapper)
 
-Yeah, I do not think that it would splice the interpolated variables so I am wondering why would one add them to `buildInputs`. I mean the redundancy does not hurt anything but it feels pointless.
+ah I misunderstood you comment. I was thinking about the design pattern of adding stuff in inputs and the use make wrapper as follows: ` --prefix PYTHONPATH : $PYTHONPATH`
