@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] miriway: init at unstable-2022-12-18
-Date: Sat, 04 Feb 2023 01:21:32 +0000
-Message-ID: <212199.rc1096438877@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2023 01:23:46 +0000
+Message-ID: <212199.rc1096439915@nixpkgs.nixlore.dev>
 In-Reply-To: <212199.rc1096413861@nixpkgs.nixlore.dev>
 References: <212199@nixpkgs.nixlore.dev> <212199.rc1096413861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212199#discussion_r1096438877
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212199#discussion_r1096439915
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    providedSessions = [ "miriway" ];
 > +    tests.vm = nixosTests.miriway;
 
-I forgot the surrounding `tests = {}` in the initial comment.
+Whoops, should be correct now.
