@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "joelkoen" <joelkoen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.ossfs: 2021.8.0 -> 2023.1.0
-Date: Fri, 03 Feb 2023 10:27:54 +0000
-Message-ID: <208736.merged.1675420074@nixpkgs.nixlore.dev>
-In-Reply-To: <208736@nixpkgs.nixlore.dev>
-References: <208736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pygments: 2.13.0 -> 2.14.0
+Date: Sat, 04 Feb 2023 00:47:31 +0000
+Message-ID: <208594.r1283969836@nixpkgs.nixlore.dev>
+In-Reply-To: <208594@nixpkgs.nixlore.dev>
+References: <208594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208736
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208594#pullrequestreview-1283969836
+X-GitHub-Login: joelkoen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c8f3f230aa894c43dd52dbc9a24a195290fbf96.
+Approved.
+
+Reviewed-by: joelkoen <joelkoen@users.noreply.github.com>
