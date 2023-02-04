@@ -1,15 +1,23 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Plasma 5.27
-Date: Sat, 04 Feb 2023 22:42:17 +0000
-Message-ID: <211767.c1416866582@nixpkgs.nixlore.dev>
-In-Reply-To: <211767@nixpkgs.nixlore.dev>
-References: <211767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] buildGoModule: make the vendor fetcher error if it is empty
+Date: Sat, 04 Feb 2023 22:50:55 +0000
+Message-ID: <212024.rc1096595879@nixpkgs.nixlore.dev>
+In-Reply-To: <212024.rc1096531319@nixpkgs.nixlore.dev>
+References: <212024@nixpkgs.nixlore.dev> <212024.rc1096531319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211767#issuecomment-1416866582
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212024#discussion_r1096595879
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using this (rebased to nixos-unstable) for some days and it's working fine on wayland. The new fractional scaling support also works well with `alacritty` master.
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -145,6 +145,11 @@ let
+>        cp -r --reflink=auto vendor $out
+>      ''}
+>  
+> +      if ! [ "$(ls -A $out)" ]; then
+> +        echo "vendor folder is not needed, please set 'vendorHash = null;' or 'vendorSha256 = null;' in your expression"
+
+I'll switch to empty as it is more consistent with the other vendor error messages.
