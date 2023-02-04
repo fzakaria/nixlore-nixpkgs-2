@@ -1,27 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmedge: add darwin support
-Date: Sat, 04 Feb 2023 03:27:08 +0000
-Message-ID: <214448.rc1096473605@nixpkgs.nixlore.dev>
-In-Reply-To: <214448.patch.f3c7172a2d13@nixpkgs.nixlore.dev>
-References: <214448@nixpkgs.nixlore.dev> <214448.patch.f3c7172a2d13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdsh: 0.6.0 -> 0.7.0
+Date: Sat, 04 Feb 2023 03:28:12 +0000
+Message-ID: <214439.r1284008939@nixpkgs.nixlore.dev>
+In-Reply-To: <214439@nixpkgs.nixlore.dev>
+References: <214439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214448#discussion_r1096473605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214439#pullrequestreview-1284008939
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-> @@ -18,25 +24,38 @@ llvmPackages.stdenv.mkDerivation rec {
-> [...]
-> +    Foundation
->    ];
->  
-> -  nativeBuildInputs = [ cmake llvmPackages.lld ];
-> -
-> -  nativeCheckInputs = [ gtest ];
-> +  nativeCheckInputs = [
-> +    gtest
+Approved.
 
-Or `checkInputs`? `gtest` is linked against at test time.
+Changes: https://github.com/zimbatm/mdsh/compare/v0.6.0...v0.7.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
