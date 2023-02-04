@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "koiuo" <koiuo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-functions-core-tools: 3.0.3785 -> 4.0.4829
-Date: Sat, 14 Jan 2023 00:47:24 +0000
-Message-ID: <148835.closed.1673657244@nixpkgs.nixlore.dev>
-In-Reply-To: <148835@nixpkgs.nixlore.dev>
-References: <148835@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop crashes in rlottie with existing .local/share/TelegramDesktop/tdata
+Date: Sat, 04 Feb 2023 21:08:09 +0000
+Message-ID: <148769.c1416850562@nixpkgs.nixlore.dev>
+In-Reply-To: <148769@nixpkgs.nixlore.dev>
+References: <148769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148835
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148769#issuecomment-1416850562
+X-GitHub-Login: koiuo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+no longer relevant
