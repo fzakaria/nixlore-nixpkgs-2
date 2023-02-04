@@ -1,15 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] openjdk*: disable JavaFX by default; openjfx*: add with{Media,Webkit} options and remove gtk2
-Date: Sat, 04 Feb 2023 12:01:37 +0000
-Message-ID: <206643.r1284061097@nixpkgs.nixlore.dev>
-In-Reply-To: <206643@nixpkgs.nixlore.dev>
-References: <206643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Sat, 04 Feb 2023 12:04:52 +0000
+Message-ID: <206559.rc1096528113@nixpkgs.nixlore.dev>
+In-Reply-To: <206559.patch.3917d0235029@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev> <206559.patch.3917d0235029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206643#pullrequestreview-1284061097
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#discussion_r1096528113
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -412,7 +412,9 @@ in {
+>    mpv = handleTest ./mpv.nix {};
+>    mtp = handleTest ./mtp.nix {};
+>    mumble = handleTest ./mumble.nix {};
+> -  musescore = handleTest ./musescore.nix {};
+> +  # Fails on aarch64-linux at the PDF creation step - need to debug this on an
+> +  # aarch64 machine..
+> +  musescore = handleTestOn ["x86_64-linux"] ./musescore.nix {};
+
+But we can test on darwin as well, right?
