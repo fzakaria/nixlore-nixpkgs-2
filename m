@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfpm: 2.24.0 -> 2.25.0
-Date: Sun, 05 Feb 2023 19:58:36 +0000
-Message-ID: <214810.patch.f820d8b4ebef@nixpkgs.nixlore.dev>
-In-Reply-To: <214810@nixpkgs.nixlore.dev>
-References: <214810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: move jpylizer to nativeCheckInputs
+Date: Sun, 05 Feb 2023 20:03:05 +0000
+Message-ID: <214789.c1418251665@nixpkgs.nixlore.dev>
+In-Reply-To: <214789@nixpkgs.nixlore.dev>
+References: <214789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214810/commits/f820d8b4ebef17581e25c760ca5c3ca34891a6ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214789#issuecomment-1418251665
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nfpm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bisect says 3404d6b0f764b640d0c5a3d59a496039e914f8c3 `openjpeg: move jpylizer to nativeCheckInputs` broke `openjpeg` tests in `staging` as:
 
-diff --git a/pkgs/tools/package-management/nfpm/default.nix b/pkgs/tools/package-management/nfpm/default.nix
-index b42144762b34..2d028a0e631e 100644
---- a/pkgs/tools/package-management/nfpm/default.nix
-+++ b/pkgs/tools/package-management/nfpm/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "nfpm";
--  version = "2.24.0";
-+  version = "2.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ZbKkyRCzfnX8TPBeUYZk2b5M//g1cyiksUMBg0z7nlQ=";
-+    sha256 = "sha256-Mu0/mWkdrhaybI0iAB/MuD7UTbDDC73ZMxr8kU7R23I=";
-   };
- 
--  vendorHash = "sha256-TrJtuFzreIjq7fCw/XT1jniw9Ey9k6xmXotby6A651g=";
-+  vendorHash = "sha256-YDV816jTLAqbSjiKXvbkwPbPCLPplH+NFN1SCVjWcbk=";
- 
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
+```
+$ nix build -f. openjpeg -L
+...
+openjpeg> running testsable to find executable: /build/source/build/build/jpylyzer
+...
+openjpeg>     ..................................................  Size: 799K
+openjpeg>     ............................................. Size of output: 845K
+openjpeg> Unable to find executable: /build/source/build/build/jpylyzer
+openjpeg> Unable to find executable: /build/source/build/build/jpylyzer
+...
+```
