@@ -1,15 +1,20 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.15.1 -> 2.15.2
-Date: Sun, 05 Feb 2023 10:21:51 +0000
-Message-ID: <214723.c1417351559@nixpkgs.nixlore.dev>
-In-Reply-To: <214723@nixpkgs.nixlore.dev>
-References: <214723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] outline: fix mail notifications
+Date: Sun, 05 Feb 2023 10:28:17 +0000
+Message-ID: <214726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214723#issuecomment-1417351559
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214726
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sage
+Bot-based backport to `release-22.11`, triggered by a label in #211417.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214726
+base-commit: e011d7dc81ac4b569d863d156e05c24d45dc398f
