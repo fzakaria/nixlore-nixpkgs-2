@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] act: 0.2.41 -> 0.2.42
-Date: Sun, 05 Feb 2023 13:46:25 +0000
-Message-ID: <214752.patch.a08fa5c988bf@nixpkgs.nixlore.dev>
-In-Reply-To: <214752@nixpkgs.nixlore.dev>
-References: <214752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.gensim: mark broken
+Date: Sun, 05 Feb 2023 13:46:47 +0000
+Message-ID: <214753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214752/commits/a08fa5c988bf507b9a1524fccdbada3e7a1cf692
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214753
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/act/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* python310Packages.gensim: mark broken
+  - ERROR: No matching distribution found for FuzzyTM>=0.4.0
+    FuzzyTM does not **seem** to exist in nixpkgs.
+  - Full logs: https://termbin.com/q7z7 
+* python311Packages.gensim: mark broken
+  - fatal error: longintrepr.h: No such file or directory
+  - Full logs: https://termbin.com/aikm 
 
-diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-index 1c6fa49d7c1a..a8fd24ebd6a3 100644
---- a/pkgs/development/tools/misc/act/default.nix
-+++ b/pkgs/development/tools/misc/act/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "act";
--  version = "0.2.41";
-+  version = "0.2.42";
- 
-   src = fetchFromGitHub {
-     owner = "nektos";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nfMLw3fjEex1XV+Vhi84xR+ghBLrmKDtuFIIeNhP/yQ=";
-+    hash = "sha256-+1ciEHBMl78aFDu/NzIAdsGtAZJOfHZRDDZCR1+YuEM=";
-   };
- 
-   vendorHash = "sha256-qXjDeR0VZyyhASpt6zv6OyltEZDoguILhhD1ejpd0F4=";
+No attempt has been made to fix it. I'm reporting it's broken.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214753
+base-commit: 6de7b51edd2f868dc0eb05724ea148fd0efcb3a0
