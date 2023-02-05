@@ -1,46 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackerel-agent: 0.74.1 -> 0.75.0
-Date: Sun, 05 Feb 2023 01:34:51 +0000
-Message-ID: <214653.patch.cbd37fea6e14@nixpkgs.nixlore.dev>
-In-Reply-To: <214653@nixpkgs.nixlore.dev>
-References: <214653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmerfem: 9.0 -> unstable-2023-02-03
+Date: Sun, 05 Feb 2023 01:35:44 +0000
+Message-ID: <214654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214653/commits/cbd37fea6e1425dccf42786e4bb07bd8fc1bf578
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214654
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/mackerel-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+vtk_8_withQt5 -> vtkWithQt5
 
-diff --git a/pkgs/servers/monitoring/mackerel-agent/default.nix b/pkgs/servers/monitoring/mackerel-agent/default.nix
-index 70ac2f3ab9fd..812bd159a5f2 100644
---- a/pkgs/servers/monitoring/mackerel-agent/default.nix
-+++ b/pkgs/servers/monitoring/mackerel-agent/default.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "mackerel-agent";
--  version = "0.74.1";
-+  version = "0.75.0";
- 
-   src = fetchFromGitHub {
-     owner = "mackerelio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-c1CywtgvVORkDewFB9iz99aUT5gFi5vXWddGZGLFu7o=";
-+    sha256 = "sha256-XwyBHCx3MngLItgCZfil5k/h6DfQTO+0LN3brldceXI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-   nativeCheckInputs = lib.optionals (!stdenv.isDarwin) [ nettools ];
-   buildInputs = lib.optionals (!stdenv.isDarwin) [ iproute2 ];
- 
--  vendorHash = "sha256-281Qz57n5qAOoqLofTFv5UcLs0xVz8iyV9yxDdsuljE=";
-+  vendorHash = "sha256-cSWyNGR1J2kk4XcaJXFEsMGx5OtyKyBoxY2FCa62x9c=";
- 
-   subPackages = [ "." ];
- 
+###### Description of changes
+
+Unpinning remaining packages using vtk_8.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214654
+base-commit: c19cb02867c86a56e8321f04a453579980c3de3a
