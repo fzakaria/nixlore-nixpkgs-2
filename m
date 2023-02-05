@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pdoc: 12.0.2 -> 12.3.1
-Date: Sun, 05 Feb 2023 14:54:36 +0000
-Message-ID: <214695.r1284237192@nixpkgs.nixlore.dev>
-In-Reply-To: <214695@nixpkgs.nixlore.dev>
-References: <214695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: 1.0.4 -> 1.2.0
+Date: Sun, 05 Feb 2023 15:01:43 +0000
+Message-ID: <214764.c1418010747@nixpkgs.nixlore.dev>
+In-Reply-To: <214764@nixpkgs.nixlore.dev>
+References: <214764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214695#pullrequestreview-1284237192
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214764#issuecomment-1418010747
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Thanks @happysalada! I had just opened https://github.com/NixOS/nixpkgs/pull/214751 an hour ago and now incorporated the patch file change from this PR. Do you mind if that one gets merged instead of this one? I am fine with merging this one as well, but that one already has a review.
