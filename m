@@ -1,27 +1,27 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] colima: use lima-bin on darwin for native macOS virtualization support
-Date: Sun, 05 Feb 2023 12:57:13 +0000
-Message-ID: <212980.rc1096682792@nixpkgs.nixlore.dev>
-In-Reply-To: <212980.rc1095696632@nixpkgs.nixlore.dev>
-References: <212980@nixpkgs.nixlore.dev> <212980.rc1095696632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailman: 3.3.5 -> 3.3.8
+Date: Sun, 05 Feb 2023 17:55:42 +0000
+Message-ID: <212926.rc1096768291@nixpkgs.nixlore.dev>
+In-Reply-To: <212926.rc1096647353@nixpkgs.nixlore.dev>
+References: <212926@nixpkgs.nixlore.dev> <212926.rc1096647353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212980#discussion_r1096682792
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212926#discussion_r1096768291
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-> @@ -1,14 +1,20 @@
+> diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
+> @@ -55,18 +64,6 @@ buildPythonPackage rec {
 > [...]
->  , testers
->  , colima
->  }:
->  
-> +# use lima-bin on darwin to support native macOS virtualization
-> +# https://github.com/NixOS/nixpkgs/pull/209171
-> +let lima-drv = if stdenv.isDarwin then lima-bin else lima;
-> +in
+> -  # Mailman assumes that those scripts in $out/bin are Python scripts. Wrapping
+> -  # them in shell code breaks this assumption. Use the wrapped version (see
+> -  # wrapped.nix) if you need the CLI (rather than the Python library).
+> -  #
+> -  # This gives a properly wrapped 'mailman' command plus an interpreter that
+> -  # has all the necessary search paths to execute unwrapped 'master' and
+> -  # 'runner' scripts.
+> -  dontWrapPythonPrograms = true;
 
-Great suggestion. Thanks!
+Did you test whether the NixOS module still works?
