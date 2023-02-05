@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] unvanquished: 0.53.2 -> 0.54.0
-Date: Sun, 05 Feb 2023 18:16:46 +0000
-Message-ID: <214769.merged.1675621006@nixpkgs.nixlore.dev>
-In-Reply-To: <214769@nixpkgs.nixlore.dev>
-References: <214769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.accelerate: init at 0.16.0
+Date: Sun, 05 Feb 2023 18:17:27 +0000
+Message-ID: <214694.c1418206019@nixpkgs.nixlore.dev>
+In-Reply-To: <214694@nixpkgs.nixlore.dev>
+References: <214694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214769
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214694#issuecomment-1418206019
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 02170abea55324117eb1d5a96a5efa3417d3c785.
+If you call your commit `python310Packages.accelerate: init at 0.16.0` then ofborg will automatically build the package for you.
