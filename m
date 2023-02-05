@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python-updates - major updates - 2022-12-29
-Date: Sun, 05 Feb 2023 00:53:32 +0000
-Message-ID: <208232.c1416889306@nixpkgs.nixlore.dev>
-In-Reply-To: <208232@nixpkgs.nixlore.dev>
-References: <208232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nebula: don't run as root; add relay support
+Date: Sun, 05 Feb 2023 01:00:54 +0000
+Message-ID: <208189.c1416890180@nixpkgs.nixlore.dev>
+In-Reply-To: <208189@nixpkgs.nixlore.dev>
+References: <208189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208232#issuecomment-1416889306
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208189#issuecomment-1416890180
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I _think_ this PR broke mailman-web according to [Hydra](https://hydra.nixos.org/build/205412309):
-
-Please review https://github.com/NixOS/nixpkgs/pull/212926 which fixes mailman-web.
+Fixed the tests; there was an address collision happening because we did not mkForce the VM addresses in the tests.
