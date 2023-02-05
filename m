@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.typer: improve build reliability
-Date: Sat, 04 Feb 2023 13:45:08 +0000
-Message-ID: <207067.c1416755978@nixpkgs.nixlore.dev>
-In-Reply-To: <207067@nixpkgs.nixlore.dev>
-References: <207067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Octave packages: auto update script and fixes
+Date: Sun, 05 Feb 2023 10:03:19 +0000
+Message-ID: <207359.rc1096656376@nixpkgs.nixlore.dev>
+In-Reply-To: <207359.rc1059641887@nixpkgs.nixlore.dev>
+References: <207359@nixpkgs.nixlore.dev> <207359.rc1059641887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207067#issuecomment-1416755978
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207359#discussion_r1096656376
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for #214010
+> diff --git a/pkgs/development/interpreters/octave/build-octave-package.nix b/pkgs/development/interpreters/octave/build-octave-package.nix
+> @@ -62,13 +62,18 @@ let
+>    ]
+>    ++ nativeBuildInputs;
+>  
+> +  passthru' = {
+> +    updateScript = ../../../../maintainers/scripts/update-octave-packages;
+> +  }
+> +  ++ passthru;
+
+Friendly ping @KarlJoad
