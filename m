@@ -1,15 +1,29 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nativeCheckInputs
-Date: Sun, 05 Feb 2023 02:00:21 +0000
-Message-ID: <206742.c1416899103@nixpkgs.nixlore.dev>
-In-Reply-To: <206742@nixpkgs.nixlore.dev>
-References: <206742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Sun, 05 Feb 2023 09:59:13 +0000
+Message-ID: <206559.rc1096655843@nixpkgs.nixlore.dev>
+In-Reply-To: <206559.rc1096528113@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev> <206559.rc1096528113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206742#issuecomment-1416899103
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#discussion_r1096655843
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien For downstream package sets which aim to target both the `nixos-unstable` and latest NixOS release channels (`nixos-22.11`), this means that for the time being, neither `checkInputs` or `nativeCheckInputs` works reliably on both (either resulting in an infinite recursion error, or no longer propagating check dependencies as it used to). Is there any reliable way to detect which one to use?
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -412,7 +412,9 @@ in {
+>    mpv = handleTest ./mpv.nix {};
+>    mtp = handleTest ./mtp.nix {};
+>    mumble = handleTest ./mumble.nix {};
+> -  musescore = handleTest ./musescore.nix {};
+> +  # Fails on aarch64-linux at the PDF creation step - need to debug this on an
+> +  # aarch64 machine..
+> +  musescore = handleTestOn ["x86_64-linux"] ./musescore.nix {};
+
+If I understand correctly, according to this file:
+
+https://github.com/NixOS/nixpkgs/blob/31968e86eddf260716458ee9ede65691f6e1987f/nixos/release.nix#L5-L27
+
+only `{x86_64,aarch64}-linux` tests are performed on Hydra, meaning that the current exclusion with `handleTestOn` should be OK.
