@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 10.3.0 -> 10.3.1
-Date: Sun, 05 Feb 2023 12:28:56 +0000
-Message-ID: <214708.merged.1675600136@nixpkgs.nixlore.dev>
-In-Reply-To: <214708@nixpkgs.nixlore.dev>
-References: <214708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] wallabag: fix source file for 2.5.3
+Date: Sun, 05 Feb 2023 12:29:02 +0000
+Message-ID: <214739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214708
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214739
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1149d022a3a209f08ae7a41c7c726dc30773c28.
+Bot-based backport to `release-22.11`, triggered by a label in #214706.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214739
+base-commit: dc9e35c34e1a4d0af91a7bb76eaf0b140f10662d
