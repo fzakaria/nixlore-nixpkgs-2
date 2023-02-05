@@ -1,41 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Remove lots more obsolete gobject-introspection build inputs
-Date: Sun, 05 Feb 2023 16:45:37 +0000
-Message-ID: <214782@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] genxword: remove obsolete gobject-introspection build input
+Date: Sun, 05 Feb 2023 16:45:38 +0000
+Message-ID: <214782.patch.5de3af2d1d12@nixpkgs.nixlore.dev>
+In-Reply-To: <214782@nixpkgs.nixlore.dev>
+References: <214782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/5de3af2d1d12fc18ba00de515a21bdf13958efb2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Since b2f9cd34e75 ("gobject-introspection: use wrapper.nix for the
+native package too so we can propagate the dev output"),
+gobject-introspection doesn't need to be included in buildInputs when
+it's in nativeBuildInputs, as it's propagated from the setup hook.
 
-Continuation of https://github.com/NixOS/nixpkgs/pull/208945.  For each package I've tested the normal version, the `pkgsCross.ghcjs.buildPackages` version, and the `pkgsCross.aarch64-multiplatform` version.
+Removing the build input fixes evaluation in buildPackages when
+cross-compiling to platforms that gobject-introspection is unsupported
+on, like ghcjs.
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Tested building natively on x86_64-linux, in
+pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214782
-base-commit: e580519465e156d262ffebd32dd9ce421200be66
+ pkgs/applications/misc/genxword/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/genxword/default.nix b/pkgs/applications/misc/genxword/default.nix
+index f443618c685a..5ba67ecddcdb 100644
+--- a/pkgs/applications/misc/genxword/default.nix
++++ b/pkgs/applications/misc/genxword/default.nix
+@@ -26,7 +26,6 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   buildInputs = [
+-    gobject-introspection
+     pango
+     gtksourceview3
+   ];
