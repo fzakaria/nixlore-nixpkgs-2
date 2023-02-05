@@ -1,19 +1,18 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 1.18.2-1 -> 1.18.3-0
-Date: Sun, 05 Feb 2023 23:19:08 +0000
-Message-ID: <214298.r1284368028@nixpkgs.nixlore.dev>
-In-Reply-To: <214298@nixpkgs.nixlore.dev>
-References: <214298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.bpf: disable kfunc test on aarch64
+Date: Sun, 05 Feb 2023 23:26:18 +0000
+Message-ID: <214485.c1418295591@nixpkgs.nixlore.dev>
+In-Reply-To: <214485@nixpkgs.nixlore.dev>
+References: <214485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214298#pullrequestreview-1284368028
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214485#issuecomment-1418295591
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Can't depend on the host environment, that is true in general but I had hoped...
 
-several nits and readability changes to the new `updateScript`, but the contents of the upgrade to the derivation are sane
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Here goes take 2; works for me on both archs and doesn't depend on host anymore:
+@ofborg build nixosTests.bpf
