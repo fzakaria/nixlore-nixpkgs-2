@@ -1,17 +1,21 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/firefox-syncserver: enable recommendedProxySettings
-Date: Sun, 05 Feb 2023 22:36:07 +0000
-Message-ID: <214826.c1418283835@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 22:40:31 +0000
+Message-ID: <214826.c1418284691@nixpkgs.nixlore.dev>
 In-Reply-To: <214826@nixpkgs.nixlore.dev>
 References: <214826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214826#issuecomment-1418283835
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214826#issuecomment-1418284691
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if anything we should indeed enable `recommendedProxySettings`, not just parts of it. kind of wondering why other existing setups worked fine without (we know of at least ours, and probably a couple others). did you get any errors?
+> kind of wondering why other existing setups worked fine without (we know of at least ours, and probably a couple others).
 
-that aside, this looks fine. tested on our system and haven't seen problems (yet).
+Maybe you've enabled recommendedProxySettings globally (`services.nginx.recommendedProxySettings`)?
+
+> did you get any errors?
+
+Firefox kept getting 401 on its requests to `/1.5/4/info/collections`. It then took me a surprisingly large amount of time to coax the actual error from `syncserver-rs` (because it's normally built with any logging above the level of `info` not compiled in at all).
