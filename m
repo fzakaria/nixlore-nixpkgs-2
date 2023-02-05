@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
-Date: Sun, 05 Feb 2023 12:44:32 +0000
-Message-ID: <213845.r1284198686@nixpkgs.nixlore.dev>
-In-Reply-To: <213845@nixpkgs.nixlore.dev>
-References: <213845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add neofetch
+Date: Sun, 05 Feb 2023 16:03:23 +0000
+Message-ID: <213785.r1284255984@nixpkgs.nixlore.dev>
+In-Reply-To: <213785@nixpkgs.nixlore.dev>
+References: <213785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#pullrequestreview-1284198686
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213785#pullrequestreview-1284255984
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, could you please update the docs https://github.com/NixOS/nixpkgs/blob/6de7b51edd2f868dc0eb05724ea148fd0efcb3a0/doc/hooks/meson.section.md and https://github.com/NixOS/nixpkgs/blob/6de7b51edd2f868dc0eb05724ea148fd0efcb3a0/doc/hooks/ninja.section.md
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
