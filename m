@@ -1,38 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openttd-jgrpp: 0.47.1 -> 0.50.3
-Date: Sun, 05 Feb 2023 22:22:16 +0000
-Message-ID: <214827.patch.a1abd931fe62@nixpkgs.nixlore.dev>
-In-Reply-To: <214827@nixpkgs.nixlore.dev>
-References: <214827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joystickwake: 0.3 -> 0.4
+Date: Sun, 05 Feb 2023 22:22:29 +0000
+Message-ID: <214825.r1284362589@nixpkgs.nixlore.dev>
+In-Reply-To: <214825@nixpkgs.nixlore.dev>
+References: <214825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214827/commits/a1abd931fe62d40bf65d9192e43128c248dd37ea
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214825#pullrequestreview-1284362589
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/jgrpp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/openttd/jgrpp.nix b/pkgs/games/openttd/jgrpp.nix
-index a0c70e463b20..12f4660ba3d4 100644
---- a/pkgs/games/openttd/jgrpp.nix
-+++ b/pkgs/games/openttd/jgrpp.nix
-@@ -2,13 +2,13 @@
- 
- openttd.overrideAttrs (oldAttrs: rec {
-   pname = "openttd-jgrpp";
--  version = "0.47.1";
-+  version = "0.50.3";
- 
-   src = fetchFromGitHub rec {
-     owner = "JGRennison";
-     repo = "OpenTTD-patches";
-     rev = "jgrpp-${version}";
--    hash = "sha256-AMd2KXy/ODByeV9CkEd51KbE/+fZ8Us3WzsWCnn7nh0=";
-+    hash = "sha256-VJ8Qd4wiFbX/aY8pEWlh9wEjML0c7P8yrOC1fiQD7ts=";
-   };
- 
-   buildInputs = oldAttrs.buildInputs ++ [ zstd ];
+Update ok. Tested on x86_64-linux
+
+Reviewed-by: bertof <bertof@users.noreply.github.com>
