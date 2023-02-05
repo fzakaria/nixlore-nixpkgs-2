@@ -1,15 +1,16 @@
-From: "mateodd25" <mateodd25@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] swww: init at 0.7.2
-Date: Sun, 05 Feb 2023 03:41:21 +0000
-Message-ID: <202280.c1416914122@nixpkgs.nixlore.dev>
-In-Reply-To: <202280@nixpkgs.nixlore.dev>
-References: <202280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 2.10.1 -> 2.14.0
+Date: Sun, 05 Feb 2023 15:57:24 +0000
+Message-ID: <202080.c1418079448@nixpkgs.nixlore.dev>
+In-Reply-To: <202080@nixpkgs.nixlore.dev>
+References: <202080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280#issuecomment-1416914122
-X-GitHub-Login: mateodd25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202080#issuecomment-1418079448
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good. I don't have a computer with aarch64, so I cannot try it. But I am happy to wait if it means swww will reach more users.
+The lunar client has now been updated to 2.15.1, this pr is no longer needed.
+https://github.com/NixOS/nixpkgs/pull/214690
