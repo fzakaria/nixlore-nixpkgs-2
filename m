@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.azure-*: update
-Date: Sun, 05 Feb 2023 11:38:08 +0000
-Message-ID: <211553.c1417558850@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 12:05:48 +0000
+Message-ID: <211553.c1417634996@nixpkgs.nixlore.dev>
 In-Reply-To: <211553@nixpkgs.nixlore.dev>
 References: <211553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211553#issuecomment-1417558850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211553#issuecomment-1417634996
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 211553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages failed to build:
+  6 packages failed to build:
 
-- azure-cli
 - dvc
 - dvc-with-remotes
-- paperless-ngx
-- python310Packages.azure-cosmos
 - python310Packages.dalle-mini
 - python310Packages.gensim
-- python311Packages.azure-cosmos
 - python311Packages.gensim
 - python311Packages.parsedmarc
 
-  267 packages built:
+  269 packages built:
 
 - appdaemon
+- azure-cli
 - barman
 - baserow
 - home-assistant-component-tests.azure_event_hub
+- paperless-ngx
 - parsedmarc (python310Packages.parsedmarc)
 - pgadmin4
 - python310Packages.adlfs
