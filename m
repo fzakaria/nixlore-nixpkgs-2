@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pari: 2.15.1 -> 2.15.2
-Date: Sun, 05 Feb 2023 10:16:23 +0000
-Message-ID: <214723.patch.44b7b37b7347@nixpkgs.nixlore.dev>
-In-Reply-To: <214723@nixpkgs.nixlore.dev>
-References: <214723@nixpkgs.nixlore.dev>
+Subject: auto-multiple-choice seems broken
+Date: Sun, 05 Feb 2023 10:19:40 +0000
+Message-ID: <214724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214723/commits/44b7b37b73476061c1358de5bbfca23c36f94277
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214724
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/pari/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
-index 91cf4ae4f389..4c0032e6c8b3 100644
---- a/pkgs/applications/science/math/pari/default.nix
-+++ b/pkgs/applications/science/math/pari/default.nix
-@@ -14,7 +14,7 @@ assert withThread -> libpthreadstubs != null;
- 
- stdenv.mkDerivation rec {
-   pname = "pari";
--  version = "2.15.1";
-+  version = "2.15.2";
- 
-   src = fetchurl {
-     urls = [
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-       # old versions are at the url below
-       "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz"
-     ];
--    hash = "sha256-RUGdt3xmhb7mfkLg7LeOGe9WK+eq/GN8ikGXDy6Qnj0=";
-+    hash = "sha256-sEYoER7iKHZRmksc2vsy/rqjTq+iT56B9Y+NBX++4N0=";
-   };
- 
-   buildInputs = [
+The auto-multiple-choice program does not start, on NixOS 22.11 :
+
+```
+$ auto-multiple-choice
+Unknown action gui at /nix/store/xwx2q2052rg2nnpppwy60h2jg6y2181x-auto-multiple-choice-1.5.2/bin/.auto-multiple-choice-wrapped line 88.
+$ nix-env -q auto-multiple-choice
+auto-multiple-choice-1.5.2
+```
+Steps to reproduce the behavior:
+1. Install auto-multiple-choice
+2. Launch auto-multiple-choice
+3. Observe that it's not really working
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Notify maintainers
+
+@thblt 
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.90, NixOS, 22.11 (Raccoon), 22.11.2203.285b3ff0660`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11, nixos-unstable"`
+ - channels(remy): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214724
