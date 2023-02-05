@@ -1,32 +1,17 @@
-From: "Morgan Jones" <me@numin.it>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] .editorconfig: exempt test OVA files packaged with ovftool
-Date: Sun, 05 Feb 2023 02:45:04 +0000
-Message-ID: <214663.patch.5e6a7aab54dc@nixpkgs.nixlore.dev>
-In-Reply-To: <214663@nixpkgs.nixlore.dev>
-References: <214663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 7.5.2 -> 7.7.1
+Date: Sun, 05 Feb 2023 02:46:45 +0000
+Message-ID: <214652.c1416907269@nixpkgs.nixlore.dev>
+In-Reply-To: <214652@nixpkgs.nixlore.dev>
+References: <214652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214663/commits/5e6a7aab54dc26cfc8f2c14867f04972eb3b6fe5
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214652#issuecomment-1416907269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .editorconfig | 6 ++++++
- 1 file changed, 6 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/.editorconfig b/.editorconfig
-index 3ff05f9a7fa0..c9711d519408 100644
---- a/.editorconfig
-+++ b/.editorconfig
-@@ -95,3 +95,9 @@ trim_trailing_whitespace = unset
- 
- [pkgs/tools/misc/timidity/timidity.cfg]
- trim_trailing_whitespace = unset
-+
-+[pkgs/tools/virtualization/ovftool/*.ova]
-+end_of_line = unset
-+insert_final_newline = unset
-+trim_trailing_whitespace = unset
-+charset = unset
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1795
