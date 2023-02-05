@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] polkit: remove obsolete gobject-introspection build input
-Date: Sun, 05 Feb 2023 16:45:52 +0000
-Message-ID: <214782.patch.c4dc6ca63561@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] umockdev: remove obsolete gobject-introspection build input
+Date: Sun, 05 Feb 2023 16:45:53 +0000
+Message-ID: <214782.patch.583a3c8b2a76@nixpkgs.nixlore.dev>
 In-Reply-To: <214782@nixpkgs.nixlore.dev>
 References: <214782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/c4dc6ca63561e6d9b70ab093e5cd685dfe0c97e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/583a3c8b2a764247101495d3ecf7427314850bc8
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,18 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/development/libraries/polkit/default.nix | 1 -
+ pkgs/development/libraries/umockdev/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 5c67eb1b65db..ec05f890f779 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -90,7 +90,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+index 6b7f58bcd6da..a6d2a9ea00cd 100644
+--- a/pkgs/development/libraries/umockdev/default.nix
++++ b/pkgs/development/libraries/umockdev/default.nix
+@@ -48,7 +48,6 @@ stdenv.mkDerivation rec {
    ];
  
    buildInputs = [
 -    gobject-introspection
-     expat
-     pam
-     dbus
+     glib
+     systemd
+     libgudev
