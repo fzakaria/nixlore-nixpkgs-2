@@ -1,16 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-02-01
-Date: Sun, 05 Feb 2023 21:02:03 +0000
-Message-ID: <214010.c1418263732@nixpkgs.nixlore.dev>
-In-Reply-To: <214010@nixpkgs.nixlore.dev>
-References: <214010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
+Date: Sun, 05 Feb 2023 21:06:49 +0000
+Message-ID: <213832.rc1096807359@nixpkgs.nixlore.dev>
+In-Reply-To: <213832.rc1096671763@nixpkgs.nixlore.dev>
+References: <213832@nixpkgs.nixlore.dev> <213832.rc1096671763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010#issuecomment-1418263732
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1096807359
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still not ideal &ndash; a few hundred builds regressed since `master`: 
-https://hydra.nixos.org/eval/1790235?compare=1790229#tabs-now-fail
+> diff --git a/pkgs/development/python-modules/riscof/gitpython-version.patch b/pkgs/development/python-modules/riscof/gitpython-version.patch
+> @@ -0,0 +1,10 @@
+> [...]
+> +--- a/riscof/requirements.txt
+> ++++ b/riscof/requirements.txt
+> +@@ -1,4 +1,4 @@
+> +-GitPython==3.1.17
+> ++GitPython
+> + click>=7.1.2
+> + Jinja2>=2.10.1
+> + pytz>=2019.1
+
+Am I missing something or does it not work with test dependencies?
