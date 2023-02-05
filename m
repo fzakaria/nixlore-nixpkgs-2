@@ -1,15 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rome: init at 12.1.0
-Date: Sun, 05 Feb 2023 13:16:16 +0000
-Message-ID: <205414.c1417812846@nixpkgs.nixlore.dev>
-In-Reply-To: <205414@nixpkgs.nixlore.dev>
-References: <205414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swc: init at 0.91.19
+Date: Sun, 05 Feb 2023 14:39:26 +0000
+Message-ID: <205420.r1284234873@nixpkgs.nixlore.dev>
+In-Reply-To: <205420@nixpkgs.nixlore.dev>
+References: <205420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205414#issuecomment-1417812846
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205420#pullrequestreview-1284234873
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think ofborg is simply timing out on x86_64-darwin otherwise it is ready for review.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
