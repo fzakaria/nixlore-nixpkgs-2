@@ -1,15 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update sunshine to 0.18.0
-Date: Sun, 05 Feb 2023 19:04:23 +0000
-Message-ID: <213769.c1418240183@nixpkgs.nixlore.dev>
-In-Reply-To: <213769@nixpkgs.nixlore.dev>
-References: <213769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] PHP: February 2023 bumps
+Date: Sun, 05 Feb 2023 19:06:25 +0000
+Message-ID: <214034.c1418240579@nixpkgs.nixlore.dev>
+In-Reply-To: <214034@nixpkgs.nixlore.dev>
+References: <214034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213769#issuecomment-1418240183
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214034#issuecomment-1418240579
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a draft PR to upgrade to 0.18.1 https://github.com/NixOS/nixpkgs/pull/214799, but still having trouble finding the issue with NVFBC -- should work otherwise, but holding off (or will just remove `cudaSupport` for now). Haven't had any luck -- appreciate any input.
+@GrahamcOfBorg  build php80 php81 php82
