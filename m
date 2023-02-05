@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libreoffice Version: 7.3.7.2 not building on unstable
-Date: Sun, 05 Feb 2023 04:16:21 +0000
-Message-ID: <213502.c1416918437@nixpkgs.nixlore.dev>
-In-Reply-To: <213502@nixpkgs.nixlore.dev>
-References: <213502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nextcloud26: init at 26.0.0beta1"
+Date: Sun, 05 Feb 2023 13:55:07 +0000
+Message-ID: <213227.r1284225106@nixpkgs.nixlore.dev>
+In-Reply-To: <213227@nixpkgs.nixlore.dev>
+References: <213227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213502#issuecomment-1416918437
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213227#pullrequestreview-1284225106
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ### Libreoffice not building on unstable (23/02/05).
+Approved.
 
-Please update your nix channels.
+There are several approaches to customize your package-set to use unstable software. I think that Nextcloud is something that we should be extremely careful about and shouldn't just add pre-releases.
 
-https://hydra.nixos.org/eval/1790195?filter=libreoffice&compare=1790182&full=
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
