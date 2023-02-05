@@ -1,27 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.flax: mark broken
-Date: Sun, 05 Feb 2023 14:16:01 +0000
-Message-ID: <214758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.flax: mark broken
+Date: Sun, 05 Feb 2023 14:16:02 +0000
+Message-ID: <214758.patch.b200b3f2d713@nixpkgs.nixlore.dev>
+In-Reply-To: <214758@nixpkgs.nixlore.dev>
+References: <214758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214758/commits/b200b3f2d7130e8002551509e3345891d080ca86
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python310Packages.flax: mark broken
-
-* python310Packages.flax
-  ERROR: No matching distribution found for orbax
-  (not packaged yet)
-  Full logs: https://termbin.com/19eqc
-
-* python311Packages.flax
-  error: tensorboard-2.11.0 not supported for interpreter python3.11
-
-ping @NickCao @ndl
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214758
-base-commit: c2166eea486b228862f627b5dc83b2c0d92b7910
+ pkgs/development/python-modules/flax/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index f19030782827..304b567170fa 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -87,5 +87,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/google/flax";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ndl ];
++    # Py3.10 requires orbax, tensorstore which needs packaging
++    # Py3.11 requires tensorboard, which is unsupported at py3.11 atm
++    broken = true; # At 2023-02-05
+   };
+ }
