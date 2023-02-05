@@ -1,44 +1,41 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clang++ --print-file-name is no longer functional
-Date: Sun, 05 Feb 2023 02:10:25 +0000
-Message-ID: <214651.c1416901926@nixpkgs.nixlore.dev>
-In-Reply-To: <214651@nixpkgs.nixlore.dev>
-References: <214651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: fix go runtime dependency
+Date: Sun, 05 Feb 2023 02:25:53 +0000
+Message-ID: <214659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214651#issuecomment-1416901926
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214659
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, the commit that breaks it is:
-```console
-commit e4957a85c9db87ed5124310dfbb5f4c9886c1b75
-Merge: 7f299adbdd1 66bb8338fc1
-Author: Vladimír Čunát <v@cunat.cz>
-Date:   Tue Jan 31 09:42:28 2023 +0100
+###### Description of changes
 
-    Merge #211923: staging-next 2023-01-21
-```
-```console
-[red@blimpofevil:~/projects/nixpkgs]$ git checkout 7f299adbdd1cb798a3639350c8cba6bdeab7ab53
-Previous HEAD position was e4957a85c9d Merge #211923: staging-next 2023-01-21
-HEAD is now at 7f299adbdd1 Merge pull request #213689 from r-ryantm/auto-update/azure-storage-azcopy
+#213978 introduced a go dependency which is leaking into the runtime dependencies. Fix the typo in `GOFLAGS` to resolve this.
 
-[red@blimpofevil:~/projects/nixpkgs]$ nix-shell -I nixpkgs=. -p clang_11
+###### Things done
 
-[nix-shell:~/projects/nixpkgs]$ clang++ --print-file-name='libstdc++.a'
-/nix/store/z1yw9cw97bcdfmxz5wk7j1bycw42r1mw-gcc-11.3.0/lib64/gcc/x86_64-unknown-linux-gnu/11.3.0/../../../../lib64/libstdc++.a
-[nix-shell:~/projects/nixpkgs]$ git checkout e4957a85c9db87ed5124310dfbb5f4c9886c1b75
-Previous HEAD position was 7f299adbdd1 Merge pull request #213689 from r-ryantm/auto-update/azure-storage-azcopy
-HEAD is now at e4957a85c9d Merge #211923: staging-next 2023-01-21
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[nix-shell:~/projects/nixpkgs]$ 
-exit
-
-[red@blimpofevil:~/projects/nixpkgs]$ nix-shell -I nixpkgs=. -p clang_11
-
-[nix-shell:~/projects/nixpkgs]$ clang++ --print-file-name='libstdc++.a'
-libstdc++.a
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214659
+base-commit: 73a27a5d83de8ea672887b623fecef3883146fc5
