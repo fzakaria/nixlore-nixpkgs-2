@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: init at 0.3.11
-Date: Sun, 05 Feb 2023 00:44:34 +0000
-Message-ID: <214014.c1416888177@nixpkgs.nixlore.dev>
-In-Reply-To: <214014@nixpkgs.nixlore.dev>
-References: <214014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] androidenv: Fix avdmanager create avd
+Date: Sun, 05 Feb 2023 01:02:34 +0000
+Message-ID: <213871.r1284132276@nixpkgs.nixlore.dev>
+In-Reply-To: <213871@nixpkgs.nixlore.dev>
+References: <213871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214014#issuecomment-1416888177
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213871#pullrequestreview-1284132276
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build is failing on darwin.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
