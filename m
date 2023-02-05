@@ -1,42 +1,41 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.dvc-objects: 0.19.0 -> 0.19.3
-Date: Sun, 05 Feb 2023 14:00:43 +0000
-Message-ID: <214755.patch.099a60d04e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <214755@nixpkgs.nixlore.dev>
-References: <214755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/malvo: update information
+Date: Sun, 05 Feb 2023 14:07:35 +0000
+Message-ID: <214756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214755/commits/099a60d04e4fb75297c8013257cd2bd813445a60
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214756
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/iterative/dvc-objects/releases/tag/0.19.3
-Diff: https://github.com/iterative/dvc-objects/compare/0.19.0...0.19.3
----
- pkgs/development/python-modules/dvc-objects/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/dvc-objects/default.nix b/pkgs/development/python-modules/dvc-objects/default.nix
-index c20540b8eeb3..a0ab592eaa90 100644
---- a/pkgs/development/python-modules/dvc-objects/default.nix
-+++ b/pkgs/development/python-modules/dvc-objects/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc-objects";
--  version = "0.19.0";
-+  version = "0.19.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-jwjhRY1SMqiTZ5UJmoZb4odg3g8uC9ehPmxRU2VsH8U=";
-+    hash = "sha256-oKK+BhOgdRPZZAACgxgmr9rlzEH9yWmvbmx09d42u/Y=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Got a new email address. Also changed my maintainer handle to reflect my GitHub username.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214756
+base-commit: 47611e4acccf919a6f3ea7aaeeef18da7970e4ae
