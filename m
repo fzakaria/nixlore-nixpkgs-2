@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flightgear: 2020.3.13 -> 2020.3.17
-Date: Sun, 05 Feb 2023 12:37:02 +0000
-Message-ID: <214713.c1417717410@nixpkgs.nixlore.dev>
-In-Reply-To: <214713@nixpkgs.nixlore.dev>
-References: <214713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-22.11] freeswitch: 1.10.8 -> 1.10.9
+Date: Sun, 05 Feb 2023 12:37:34 +0000
+Message-ID: <214738.merged.1675600654@nixpkgs.nixlore.dev>
+In-Reply-To: <214738@nixpkgs.nixlore.dev>
+References: <214738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214713#issuecomment-1417717410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214738
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flightgear
+Merged into release-22.11 as cff83d5032a21aad4f69bf284e95b5f564f4a54e.
