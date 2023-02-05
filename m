@@ -1,25 +1,15 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6.qtbase: qmake looking for lrelease in wrong package
-Date: Sun, 05 Feb 2023 18:15:58 +0000
-Message-ID: <214765.c1418205724@nixpkgs.nixlore.dev>
-In-Reply-To: <214765@nixpkgs.nixlore.dev>
-References: <214765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] unvanquished: 0.53.2 -> 0.54.0
+Date: Sun, 05 Feb 2023 18:16:46 +0000
+Message-ID: <214769.merged.1675621006@nixpkgs.nixlore.dev>
+In-Reply-To: <214769@nixpkgs.nixlore.dev>
+References: <214769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214765#issuecomment-1418205724
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214769
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-workaround:
-pkgs/desktops/lumina/lumina/default.nix
-
-```nix
-{
-  qmakeFlags = [
-    "LINUX_DISTRO=NixOS"
-    "CONFIG+=WITH_I18N"
-    "LRELEASE=${lib.getDev qttools}/bin/lrelease"
-  ];
-```
+Merged into release-22.11 as 02170abea55324117eb1d5a96a5efa3417d3c785.
