@@ -1,43 +1,67 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/yggdrasil: fix yggdrasil local peering documentation and test
-Date: Sun, 05 Feb 2023 11:45:41 +0000
-Message-ID: <214735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/yggdrasil: fix yggdrasil local peering documentation and test
+Date: Sun, 05 Feb 2023 11:45:42 +0000
+Message-ID: <214735.patch.6f160b436a56@nixpkgs.nixlore.dev>
+In-Reply-To: <214735@nixpkgs.nixlore.dev>
+References: <214735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214735/commits/6f160b436a5679a0455d81b88de5e0fd73160c77
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-It’s a change introduced in the 4.0.0 series (or sometime near). 4.0.7 include those changes.
-
-The test now work. It didn’t previously.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214735
-base-commit: 746a47bea03c707dc55ae2fe87d64f1b6ed70b7f
+ nixos/modules/services/networking/yggdrasil.nix |  2 +-
+ nixos/tests/yggdrasil.nix                       | 17 +++++++++++++----
+ 2 files changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+index fd7193154c6c..560e1aafea04 100644
+--- a/nixos/modules/services/networking/yggdrasil.nix
++++ b/nixos/modules/services/networking/yggdrasil.nix
+@@ -80,7 +80,7 @@ in {
+           Whether to open the UDP port used for multicast peer
+           discovery. The NixOS firewall blocks link-local
+           communication, so in order to make local peering work you
+-          will also need to set `LinkLocalTCPPort` in your
++          will also need to set `port` of `MulticastInterfaces` in your
+           yggdrasil configuration ({option}`settings` or
+           {option}`configFile`) to a port number other than 0,
+           and then add that port to
+diff --git a/nixos/tests/yggdrasil.nix b/nixos/tests/yggdrasil.nix
+index b60a0e6b06cc..eaf14e29acb0 100644
+--- a/nixos/tests/yggdrasil.nix
++++ b/nixos/tests/yggdrasil.nix
+@@ -10,8 +10,13 @@ let
+     InterfacePeers = {
+       eth1 = [ "tcp://192.168.1.200:12345" ];
+     };
+-    MulticastInterfaces = [ "eth1" ];
+-    LinkLocalTCPPort = 54321;
++    MulticastInterfaces = [ {
++      Regex = ".*";
++      Beacon = true;
++      Listen = true;
++      Port = 54321;
++      Priority = 0;
++    } ];
+     PublicKey = "2b6f918b6c1a4b54d6bcde86cf74e074fb32ead4ee439b7930df2aa60c825186";
+     PrivateKey = "0c4a24acd3402722ce9277ed179f4a04b895b49586493c25fbaed60653d857d62b6f918b6c1a4b54d6bcde86cf74e074fb32ead4ee439b7930df2aa60c825186";
+   };
+@@ -115,8 +120,12 @@ in import ./make-test-python.nix ({ pkgs, ...} : {
+           settings = {
+             IfTAPMode = true;
+             IfName = "ygg0";
+-            MulticastInterfaces = [ "eth1" ];
+-            LinkLocalTCPPort = 43210;
++            MulticastInterfaces = [
++              {
++                Port = 43210;
++              }
++            ];
++            openMulticastPort = true;
+           };
+           persistentKeys = true;
+         };
