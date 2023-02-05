@@ -1,40 +1,62 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/no-x-libs: add mc
-Date: Sun, 05 Feb 2023 08:52:27 +0000
-Message-ID: <214705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mc: add x11Support option
+Date: Sun, 05 Feb 2023 08:52:28 +0000
+Message-ID: <214705.patch.7e0126da2cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <214705@nixpkgs.nixlore.dev>
+References: <214705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214705/commits/7e0126da2cb15258fa2ba0f6056948a30ead56dc
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add override `mc` package.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214705
-base-commit: f58d92fa4bea78f29691ca5e4c29b68d664d5a53
+ pkgs/applications/file-managers/mc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/file-managers/mc/default.nix b/pkgs/applications/file-managers/mc/default.nix
+index 8b54d79622a4..a03a1addb437 100644
+--- a/pkgs/applications/file-managers/mc/default.nix
++++ b/pkgs/applications/file-managers/mc/default.nix
+@@ -6,7 +6,6 @@
+ , gpm
+ , file
+ , e2fsprogs
+-, libX11
+ , libICE
+ , perl
+ , zip
+@@ -17,6 +16,7 @@
+ , openssl
+ , coreutils
+ , autoSignDarwinBinariesHook
++, x11Support ? true, libX11
+ 
+ # updater only
+ , writeScript
+@@ -43,12 +43,12 @@ stdenv.mkDerivation rec {
+     gettext
+     glib
+     libICE
+-    libX11
+     libssh2
+     openssl
+     slang
+     zip
+-  ] ++ lib.optionals (!stdenv.isDarwin) [ e2fsprogs gpm ];
++  ] ++ lib.optional x11Support [ libX11 ]
++    ++ lib.optionals (!stdenv.isDarwin) [ e2fsprogs gpm ];
+ 
+   enableParallelBuilding = true;
+ 
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+       --replace /bin/cat ${coreutils}/bin/cat
+   '';
+ 
+-  postFixup = lib.optionalString (!stdenv.isDarwin) ''
++  postFixup = lib.optionalString ((!stdenv.isDarwin) && x11Support) ''
+     # libX11.so is loaded dynamically so autopatch doesn't detect it
+     patchelf \
+       --add-needed ${libX11}/lib/libX11.so \
