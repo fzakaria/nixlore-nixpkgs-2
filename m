@@ -1,180 +1,87 @@
 From: "Mateen Ulhaq" <mulhaq2005@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python310Packages.evaluate: init at 0.4.0
-Date: Sun, 05 Feb 2023 06:48:40 +0000
-Message-ID: <214694.patch.c560e29ec050@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.accelerate: init at 0.16.0
+Date: Sun, 05 Feb 2023 06:48:41 +0000
+Message-ID: <214694.patch.b447ddeec57f@nixpkgs.nixlore.dev>
 In-Reply-To: <214694@nixpkgs.nixlore.dev>
 References: <214694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214694/commits/c560e29ec0507fd16a5e1dc0e6b9256993d9e1cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214694/commits/b447ddeec57fccc85b6a065499a39d7a1bcf8698
 X-GitHub-Login: YodaEmbedding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/evaluate/default.nix       | 141 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 143 insertions(+)
- create mode 100644 pkgs/development/python-modules/evaluate/default.nix
+ .../python-modules/accelerate/default.nix     | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/accelerate/default.nix
 
-diff --git a/pkgs/development/python-modules/evaluate/default.nix b/pkgs/development/python-modules/evaluate/default.nix
+diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
 new file mode 100644
-index 000000000000..6173501cc42a
+index 000000000000..6a95dee50ed4
 --- /dev/null
-+++ b/pkgs/development/python-modules/evaluate/default.nix
-@@ -0,0 +1,141 @@
++++ b/pkgs/development/python-modules/accelerate/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+
-+  # REQUIRED DEPENDENCIES:
 +, datasets
-+, dill
-+, fsspec
-+, huggingface-hub
-+, importlib-metadata
-+, multiprocess
++, evaluate
 +, numpy
 +, packaging
-+, pandas
-+, requests
-+, responses
-+, tqdm
-+, xxhash
-+
-+  # EVERYTHING THAT FOLLOWS ARE CHECK DEPENDENCIES:
++, psutil
++, pyyaml
 +, pytestCheckHook
-+
-+  # test dependencies
-+, absl-py
-+, cer # for characTER
-+, charcut # for charcut_mt
-+, nltk # for NIST and probably others
-+, pytest-datadir
-+, pytest-xdist
-+
-+  # optional dependencies
-+, tensorflow
 +, torch
-+
-+  # metrics dependencies
-+  # , bert_score
-+  # , jiwer
-+  # , mauve-text
-+  # , rouge_score
-+  # , sacrebleu
-+, sacremoses
-+, scikit-learn
-+, scipy
-+, sentencepiece # for bleurt
-+, seqeval
-+, transformers # for evaluator
-+, trectools
-+
-+  # to speed up pip backtracking
-+, requests-file
-+, six
-+, texttable
-+, tldextract
-+, toml
-+, unidecode
-+, werkzeug
 +}:
 +
-+buildPythonPackage
-+rec {
-+  pname = "evaluate";
-+  version = "0.4.0";
++buildPythonPackage rec {
++  pname = "accelerate";
++  version = "0.16.0";
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-vWpZh5vprhO2gWhOVq4+bqZXBzxEE7MDNenvqYVuT0Q=";
++    hash = "sha256-0T4w8+bev7Rsrae5Ma+FVgYZtqaoOdDK/uq27XxqSY0=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    datasets
-+    dill
-+    fsspec
-+    huggingface-hub
-+    importlib-metadata
-+    multiprocess
 +    numpy
 +    packaging
-+    pandas
-+    requests
-+    responses
-+    tqdm
-+    xxhash
++    psutil
++    pyyaml
++    torch
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+
-+    # test dependencies
-+    absl-py
-+    cer # for characTER
-+    charcut # for charcut_mt
-+    nltk # for NIST and probably others
-+    pytest-datadir
-+    pytest-xdist
-+
-+    # optional dependencies
-+    tensorflow
-+    torch
-+
-+    # metrics dependencies
-+    # bert_score
-+    # jiwer
-+    # mauve-text
-+    # rouge_score
-+    # sacrebleu
-+    sacremoses
-+    scikit-learn
-+    scipy
-+    sentencepiece # for bleurt
-+    seqeval
-+    transformers # for evaluator
-+    trectools
-+
-+    # to speed up pip backtracking
-+    requests-file
-+    six
-+    texttable
-+    tldextract
-+    toml
-+    unidecode
-+    werkzeug
++    datasets
++    evaluate
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "responses<0.19" "responses"
-+      # As of 2023-02-05, nixpkgs responses==0.22.0
-+  '';
-+
 +  pythonImportsCheck = [
-+    "evaluate"
++    "accelerate"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A library for easily evaluating machine learning models and datasets";
-+    homepage = "https://github.com/huggingface/evaluate";
++    description = "A simple way to train and use PyTorch models with multi-GPU, TPU, mixed-precision";
++    homepage = "https://github.com/huggingface/accelerate";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ YodaEmbedding ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c565bb90f3b3..46e0bed48eb9 100644
+index 46e0bed48eb9..87ec0344b067 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3123,6 +3123,8 @@ self: super: with self; {
+@@ -20,6 +20,8 @@ self: super: with self; {
  
-   ev3dev2 = callPackage ../development/python-modules/ev3dev2 { };
+   absl-py = callPackage ../development/python-modules/absl-py { };
  
-+  evaluate = callPackage ../development/python-modules/evaluate { };
++  accelerate = callPackage ../development/python-modules/accelerate { };
 +
-   evdev = callPackage ../development/python-modules/evdev { };
+   accuweather = callPackage ../development/python-modules/accuweather { };
  
-   eve = callPackage ../development/python-modules/eve { };
+   accupy = callPackage ../development/python-modules/accupy { };
