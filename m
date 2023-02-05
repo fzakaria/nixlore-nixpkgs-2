@@ -1,27 +1,27 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: build from source
-Date: Sun, 05 Feb 2023 17:48:22 +0000
-Message-ID: <214678.rc1096764866@nixpkgs.nixlore.dev>
-In-Reply-To: <214678.rc1096627571@nixpkgs.nixlore.dev>
-References: <214678@nixpkgs.nixlore.dev> <214678.rc1096627571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.deepdiff: 6.2.1 -> 6.2.3
+Date: Sun, 05 Feb 2023 17:52:11 +0000
+Message-ID: <214681.rc1096766622@nixpkgs.nixlore.dev>
+In-Reply-To: <214681.patch.3a0046c12be4@nixpkgs.nixlore.dev>
+References: <214681@nixpkgs.nixlore.dev> <214681.patch.3a0046c12be4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214678#discussion_r1096764866
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214681#discussion_r1096766622
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pocket-casts/default.nix b/pkgs/applications/audio/pocket-casts/default.nix
-> @@ -1,55 +1,57 @@
+> diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
+> @@ -14,16 +15,14 @@
 > [...]
+>    disabled = pythonOlder "3.7";
 >  
->    meta = with lib; {
->      description = "Pocket Casts webapp, packaged for the Linux Desktop";
->      homepage = "https://github.com/felicianotech/pocket-casts-desktop-app";
-> -    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
->      license = licenses.mit;
->      maintainers = with maintainers; [ wolfangaukang ];
->      platforms = [ "x86_64-linux" ];
+> -  src = fetchFromGitHub {
+> -    owner = "seperman";
+> -    repo = "deepdiff";
+> -    rev = "refs/tags/${version}";
+> -    hash = "sha256-AKah3A9srKm/cFWM7IiZ7JxQ8s0KTuh8VLKOymsDgnA=";
+> +  src = fetchPypi {
 
-Done, I never tested this outside of that platform.
+Why not stick with `fetchFromGitHub`?
