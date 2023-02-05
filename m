@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chipsec: 1.8.1 -> 1.10.2
-Date: Wed, 25 Jan 2023 23:26:40 +0000
-Message-ID: <170170.c1404355190@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 10:43:08 +0000
+Message-ID: <170170.c1417409563@nixpkgs.nixlore.dev>
 In-Reply-To: <170170@nixpkgs.nixlore.dev>
 References: <170170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170170#issuecomment-1404355190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170170#issuecomment-1417409563
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,8 +30,8 @@ meta.homepage for chipsec is: https://github.com/chipsec/chipsec
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.10.1 with grep in /nix/store/49qxvnyc2lfn9y6lkr7vcn8p9xixqhs4-chipsec-1.10.1
-- found 1.10.1 in filename of file in /nix/store/49qxvnyc2lfn9y6lkr7vcn8p9xixqhs4-chipsec-1.10.1
+- found 1.10.2 with grep in /nix/store/8qdxcf5759q1v81albhml1k9qb46phi0-chipsec-1.10.2
+- found 1.10.2 in filename of file in /nix/store/8qdxcf5759q1v81albhml1k9qb46phi0-chipsec-1.10.2
 
 ---
 
@@ -87,7 +87,7 @@ linuxPackages_zen.chipsec
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/49qxvnyc2lfn9y6lkr7vcn8p9xixqhs4-chipsec-1.10.1 \
+nix-store -r /nix/store/8qdxcf5759q1v81albhml1k9qb46phi0-chipsec-1.10.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -99,12 +99,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A chipsec https://github.com/r-ryantm/nixpkgs/archive/9e9ba66d69d9393acbda8a9b949345cbbcf431f5.tar.gz
+nix-build -A chipsec https://github.com/r-ryantm/nixpkgs/archive/e6f9e58021251c3ede91b2e2a3d58d6f922b0e67.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/49qxvnyc2lfn9y6lkr7vcn8p9xixqhs4-chipsec-1.10.1
-ls -la /nix/store/49qxvnyc2lfn9y6lkr7vcn8p9xixqhs4-chipsec-1.10.1/bin
+ls -la /nix/store/8qdxcf5759q1v81albhml1k9qb46phi0-chipsec-1.10.2
+ls -la /nix/store/8qdxcf5759q1v81albhml1k9qb46phi0-chipsec-1.10.2/bin
 ```
 ---
 
@@ -117,7 +117,32 @@ This gives evidence on whether the upgrade will break dependent packages.
 Note sometimes packages show up as _failed to build_ independent of the
 change, simply because they are already broken on the target branch.
 
-nixpkgs-review took longer than 45m and timed out
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages failed to build:
+
+- linuxKernel.packages.linux_4_14.chipsec
+- linuxKernel.packages.linux_4_14_hardened.chipsec
+- linuxKernel.packages.linux_4_19.chipsec
+- linuxKernel.packages.linux_4_19_hardened.chipsec
+- linuxKernel.packages.linux_5_10.chipsec
+- linuxKernel.packages.linux_5_10_hardened.chipsec
+- linuxKernel.packages.linux_5_15.chipsec
+- linuxKernel.packages.linux_hardened.chipsec (linuxKernel.packages.linux_5_15_hardened.chipsec)
+- linuxKernel.packages.linux_5_4.chipsec
+- linuxKernel.packages.linux_6_1.chipsec
+- linuxKernel.packages.linux_6_1_hardened.chipsec
+- linuxKernel.packages.linux_latest_libre.chipsec
+- linuxKernel.packages.linux_libre.chipsec
+- linuxKernel.packages.linux_lqx.chipsec
+- linuxKernel.packages.linux_testing_bcachefs.chipsec
+- linuxKernel.packages.linux_xanmod.chipsec
+- linuxKernel.packages.linux_xanmod_latest.chipsec (linuxKernel.packages.linux_xanmod_stable.chipsec)
+- linuxKernel.packages.linux_zen.chipsec
+
+  1 package built:
+
+- chipsec
 
 ---
 
