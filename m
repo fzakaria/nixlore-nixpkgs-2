@@ -1,30 +1,22 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "miallo" <miallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Verible: compile on Linux and Darwin.
-Date: Sun, 05 Feb 2023 23:10:24 +0000
-Message-ID: <214797.rc1096826120@nixpkgs.nixlore.dev>
-In-Reply-To: <214797.rc1096815084@nixpkgs.nixlore.dev>
-References: <214797@nixpkgs.nixlore.dev> <214797.rc1096815084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/manual/manpages: add description on previewing manpage files
+Date: Sun, 05 Feb 2023 23:11:20 +0000
+Message-ID: <214833.rc1096826263@nixpkgs.nixlore.dev>
+In-Reply-To: <214833.rc1096825163@nixpkgs.nixlore.dev>
+References: <214833@nixpkgs.nixlore.dev> <214833.rc1096825163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214797#discussion_r1096826120
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214833#discussion_r1096826263
+X-GitHub-Login: miallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
-> @@ -49,7 +49,9 @@ buildBazelPackage rec {
->      # of the output derivation ? Is there a more robust way to do this ?
->      # (Hashes extracted from the ofborg build logs)
->      sha256 = {
-> +      aarch64-darwin = "sha256-dYJoae3+u+gpULHS8nteFzzL974cVJ+cJzeG/Dz2HaQ=";
->        aarch64-linux = "sha256-dYJoae3+u+gpULHS8nteFzzL974cVJ+cJzeG/Dz2HaQ=";
-> +      x86_64-darwin = "sha256-Jd99+nhqgZ2Gwd78eyXfnSSfbl8C3hoWkiUnzJG1jqM=";
->        x86_64-linux = "sha256-Jd99+nhqgZ2Gwd78eyXfnSSfbl8C3hoWkiUnzJG1jqM=";
+> diff --git a/nixos/doc/manual/manpages/README.md b/nixos/doc/manual/manpages/README.md
+> @@ -4,6 +4,8 @@ This is the collection of NixOS manpages, excluding `configuration.nix(5)`.
+>  
+>  Man pages are written in [`mdoc(7)` format](https://mandoc.bsd.lv/man/mdoc.7.html) and should be portable between mandoc and groff for rendering (though minor differences may occur, mandoc and groff seem to have slightly different spacing rules.)
+>  
+> +For previewing edited files, you can just run `man path/to/file.8` and you will see it rendered.
 
-Something like:
-```
-if stdenv.isx86_64 then ...
-else if stdenv.isAarch64 then ...
-else throw "Unsupported architecture";
-```
+Good point :) Thank you!
