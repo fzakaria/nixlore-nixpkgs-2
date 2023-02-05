@@ -1,32 +1,43 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Verible: compile on Linux and Darwin.
-Date: Sun, 05 Feb 2023 22:44:24 +0000
-Message-ID: <214797.rc1096822303@nixpkgs.nixlore.dev>
-In-Reply-To: <214797.rc1096815084@nixpkgs.nixlore.dev>
-References: <214797@nixpkgs.nixlore.dev> <214797.rc1096815084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] changie: 1.11.0 -> 1.11.1
+Date: Sun, 05 Feb 2023 22:44:45 +0000
+Message-ID: <214831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214797#discussion_r1096822303
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214831
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
-> @@ -49,7 +49,9 @@ buildBazelPackage rec {
->      # of the output derivation ? Is there a more robust way to do this ?
->      # (Hashes extracted from the ofborg build logs)
->      sha256 = {
-> +      aarch64-darwin = "sha256-dYJoae3+u+gpULHS8nteFzzL974cVJ+cJzeG/Dz2HaQ=";
->        aarch64-linux = "sha256-dYJoae3+u+gpULHS8nteFzzL974cVJ+cJzeG/Dz2HaQ=";
-> +      x86_64-darwin = "sha256-Jd99+nhqgZ2Gwd78eyXfnSSfbl8C3hoWkiUnzJG1jqM=";
->        x86_64-linux = "sha256-Jd99+nhqgZ2Gwd78eyXfnSSfbl8C3hoWkiUnzJG1jqM=";
+Diff: https://github.com/miniscruff/changie/compare/v1.11.0...v1.11.1
 
-I am not sure, but you're right, it does look like only the architecture is influencing the hash as the derivation worked up to that point (the compile failed afterwards).
+Changelog: https://github.com/miniscruff/changie/blob/v1.11.1/CHANGELOG.md
 
-The objective of this change is foremost to get Darwin to compile (which it does not quite yet, which seems to be a bazel issue), then I might simplify that to extract the arch first and make the hashes depend on the arch. One step at a time: Initially I only want to change the minimum to introduce Darwin.
+###### Description of changes
 
-What is the best way to get the architecture ? I am thinking of something like
-```
-  arch = lib.elemAt (lib.splitString "-" stdenv.hostPlatform.system) 0;
-```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214831
+base-commit: 28116031e25579216521f7b091160cb0f355e058
