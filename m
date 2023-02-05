@@ -1,39 +1,25 @@
-From: "squalus" <squalus@squalus.net>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: 109.0-1 -> 109.0.1-2
-Date: Sun, 05 Feb 2023 19:29:09 +0000
-Message-ID: <214803.patch.3aa430222305@nixpkgs.nixlore.dev>
-In-Reply-To: <214803@nixpkgs.nixlore.dev>
-References: <214803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] textadept:11.4 -> 12.0
+Date: Sun, 05 Feb 2023 19:35:17 +0000
+Message-ID: <214780.c1418246444@nixpkgs.nixlore.dev>
+In-Reply-To: <214780@nixpkgs.nixlore.dev>
+References: <214780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214803/commits/3aa43022230548e9c8d99d238ddbe1c04edf2d8f
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214780#issuecomment-1418246444
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> This needs to be split up into more descriptive comments, it seems like you're doing a lot more than the comment additions :)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index fe510c7fb9d4..0a60dc720720 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "109.0-1",
-+  "packageVersion": "109.0.1-2",
-   "source": {
--    "rev": "109.0-1",
--    "sha256": "18nd0shx1r2y2gn42sa2jlckcymmnx3fkm4fp58c80gcppslh1fs"
-+    "rev": "109.0.1-2",
-+    "sha256": "1b5572i7aqad0pmjw88d3mhmhhhacp505z0d9l4l89r7gadssbwb"
-   },
-   "firefox": {
--    "version": "109.0",
--    "sha512": "9e2b6e20353e414da3d2eb9dcd3d77757664a98a4438a8e84f19a1c7c203e40136b08bf96a458fac05ddc627347217d32f1f6337980c5ca918874993657a58e7"
-+    "version": "109.0.1",
-+    "sha512": "58b21449a16a794152888f50e7fe9488c28739a7e067729acdc1de9f2e8384e6316cffdfe89f690f0d211189668d940825b4f8a26b8100468ae120772df99d72"
-   }
- }
+Sorry, the commit message is just from my most recent commit to my repo, which only affected comments.
+
+Here's a summary of the changes I made:
+
+1. I modified `default.nix` to use CMAKE instead of Make. This is required for the new version of Textadept.
+2. I also removed the support for a curses version of Textadept from `default.nix`.
+3. I updated `deps.nix` with the new dependencies.
+4. Since the new version of Textadept uses QT instead of GTK, I modified `all-packages.nix` to use `libsForQt5.callPackage` instead of `callPackage`.
+5. I added an alias to `aliases.nix`, but seems that should be removed.
