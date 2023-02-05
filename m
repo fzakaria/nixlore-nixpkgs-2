@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 6.2.1 -> 6.3.0
-Date: Sun, 05 Feb 2023 04:02:40 +0000
-Message-ID: <214641.merged.1675569760@nixpkgs.nixlore.dev>
-In-Reply-To: <214641@nixpkgs.nixlore.dev>
-References: <214641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix go runtime dependency
+Date: Sun, 05 Feb 2023 04:13:23 +0000
+Message-ID: <214659.merged.1675570403@nixpkgs.nixlore.dev>
+In-Reply-To: <214659@nixpkgs.nixlore.dev>
+References: <214659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214641
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214659
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02c756f02b6148f035a3a18aa5b431c05d530e55.
+Merged into master as 527831c1e34ae43db6d2df8fe28ded1d68ed201d.
