@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja: fix cross compilation
-Date: Sat, 04 Feb 2023 20:34:21 +0000
-Message-ID: <210149.merged.1675542861@nixpkgs.nixlore.dev>
-In-Reply-To: <210149@nixpkgs.nixlore.dev>
-References: <210149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update darwin sdk hashes
+Date: Sun, 05 Feb 2023 22:10:46 +0000
+Message-ID: <210449.c1418278559@nixpkgs.nixlore.dev>
+In-Reply-To: <210449@nixpkgs.nixlore.dev>
+References: <210449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210149
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210449#issuecomment-1418278559
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 65f4af1c15ff891e07cbaccd1437117cd58b3b38.
+Is this blocked on anything? Are you trying to update the `fetch` to `fetchFromGithub`?
