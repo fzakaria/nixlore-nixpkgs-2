@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Sun, 05 Feb 2023 09:59:46 +0000
-Message-ID: <206559.c1417291881@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 10:00:07 +0000
+Message-ID: <206559.merged.1675591207@nixpkgs.nixlore.dev>
 In-Reply-To: <206559@nixpkgs.nixlore.dev>
 References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1417291881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for helping and contributing! Merging.
+Merged into master as 42b3a6354fde25436733f56eebcd17d3fdf857a3.
