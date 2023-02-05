@@ -1,42 +1,58 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: use mkDerivation with finalAttrs
-Date: Sun, 05 Feb 2023 23:18:00 +0000
-Message-ID: <214836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: use mkDerivation with finalAttrs
+Date: Sun, 05 Feb 2023 23:18:01 +0000
+Message-ID: <214836.patch.6bb4f0f10318@nixpkgs.nixlore.dev>
+In-Reply-To: <214836@nixpkgs.nixlore.dev>
+References: <214836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214836/commits/6bb4f0f10318be2111625f3d880a969cde97d1ed
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-This will help the emacs overlays to correctly apply the native compilation patch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will help the emacs overlays to correctly apply the native
+compilation patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214836
-base-commit: a496bbedc5639d379b94649da0e9eda0020c0953
+ pkgs/applications/editors/emacs/generic.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index feed7ba5b41e..499da2a8f93e 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -60,7 +60,7 @@ assert withPgtk -> withGTK3 && !withX && gtk3 != null;
+ assert withXwidgets -> withGTK3 && webkitgtk != null;
+ 
+ 
+-let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation (lib.optionalAttrs nativeComp {
++(if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation (finalAttrs: (lib.optionalAttrs nativeComp {
+   NATIVE_FULL_AOT = "1";
+   LIBRARY_PATH = "${lib.getLib stdenv.cc.libc}/lib";
+ } // {
+@@ -69,7 +69,7 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+ 
+   patches = patches fetchpatch ++ lib.optionals nativeComp [
+     (substituteAll {
+-      src = if lib.versionOlder version "29"
++      src = if lib.versionOlder finalAttrs.version "29"
+             then ./native-comp-driver-options-28.patch
+             else ./native-comp-driver-options.patch;
+       backendPath = (lib.concatStringsSep " "
+@@ -241,7 +241,7 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+ 
+   passthru = {
+     inherit nativeComp;
+-    pkgs = recurseIntoAttrs (emacsPackagesFor emacs);
++    pkgs = recurseIntoAttrs (emacsPackagesFor finalAttrs.finalPackage);
+     tests = { inherit (nixosTests) emacs-daemon; };
+   };
+ 
+@@ -269,5 +269,4 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+       separately.
+     '';
+   };
+-});
+-in emacs
++}))
