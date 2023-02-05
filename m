@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rflink: fix build
-Date: Sun, 05 Feb 2023 21:05:41 +0000
-Message-ID: <214798.merged.1675631141@nixpkgs.nixlore.dev>
-In-Reply-To: <214798@nixpkgs.nixlore.dev>
-References: <214798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: move jpylizer to nativeCheckInputs
+Date: Sun, 05 Feb 2023 21:11:10 +0000
+Message-ID: <214789.c1418265903@nixpkgs.nixlore.dev>
+In-Reply-To: <214789@nixpkgs.nixlore.dev>
+References: <214789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214798
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214789#issuecomment-1418265903
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04795bedd56074d797e93c70b7efe2e607f39d53.
+Ugh, what? I'm sure I tested that, although I rebased so maybe something changed.
+
+Edit: shouldn't have been that sure. I had indeed forgotten to test that.
