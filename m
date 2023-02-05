@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] librsvg: remove obsolete gobject-introspection build input
-Date: Sun, 05 Feb 2023 16:45:49 +0000
-Message-ID: <214782.patch.883eeac4ec71@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] libsecret: remove obsolete gobject-introspection build input
+Date: Sun, 05 Feb 2023 16:45:50 +0000
+Message-ID: <214782.patch.f7af17693e6c@nixpkgs.nixlore.dev>
 In-Reply-To: <214782@nixpkgs.nixlore.dev>
 References: <214782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/883eeac4ec71880766f9bfacc042e3d910b95820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/f7af17693e6cc56ec59d9ef771b855d87cb0aeec
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,19 +24,18 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/development/libraries/librsvg/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/libsecret/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index a60da602e070..a78bf86a18c3 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -71,8 +71,6 @@ stdenv.mkDerivation rec {
-     bzip2
-     pango
-     libintl
--  ] ++ lib.optionals withIntrospection [
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index fd2cadf1602d..364503b5b10c 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -52,7 +52,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libgcrypt
 -    gobject-introspection
-   ] ++ lib.optionals stdenv.isDarwin [
-     ApplicationServices
-     Foundation
+   ];
+ 
+   propagatedBuildInputs = [
