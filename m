@@ -1,32 +1,30 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mc: update postPatch phase
-Date: Sun, 05 Feb 2023 08:52:29 +0000
-Message-ID: <214705.patch.0556ca0f88a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/no-x-libs: add mc
+Date: Sun, 05 Feb 2023 08:52:30 +0000
+Message-ID: <214705.patch.686eda481722@nixpkgs.nixlore.dev>
 In-Reply-To: <214705@nixpkgs.nixlore.dev>
 References: <214705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214705/commits/0556ca0f88a30006a3833c3c675db4677c978d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214705/commits/686eda481722be84eabea3fc9c72cb9dea39e6a0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/file-managers/mc/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ nixos/modules/config/no-x-libs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/file-managers/mc/default.nix b/pkgs/applications/file-managers/mc/default.nix
-index a03a1addb437..d45e6a699aeb 100644
---- a/pkgs/applications/file-managers/mc/default.nix
-+++ b/pkgs/applications/file-managers/mc/default.nix
-@@ -66,9 +66,6 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace src/filemanager/ext.c \
-       --replace /bin/rm ${coreutils}/bin/rm
--
--    substituteInPlace misc/ext.d/misc.sh.in \
--      --replace /bin/cat ${coreutils}/bin/cat
-   '';
- 
-   postFixup = lib.optionalString ((!stdenv.isDarwin) && x11Support) ''
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index 1d0bc73cac2a..f2d4df85e0ea 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -46,6 +46,7 @@ with lib;
+       libextractor = super.libextractor.override { gtkSupport = false; };
+       libva = super.libva-minimal;
+       limesuite = super.limesuite.override { withGui = false; };
++      mc = super.mc.override { x11Support = false; };
+       mpv-unwrapped = super.mpv-unwrapped.override { sdl2Support = false; x11Support = false; };
+       msmtp = super.msmtp.override { withKeyring = false; };
+       networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
