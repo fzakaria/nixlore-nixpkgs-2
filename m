@@ -1,13 +1,13 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] textadept:11.4 -> 12.0
-Date: Sun, 05 Feb 2023 18:47:22 +0000
-Message-ID: <214780.rc1096788562@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 18:53:18 +0000
+Message-ID: <214780.rc1096789300@nixpkgs.nixlore.dev>
 In-Reply-To: <214780.rc1096751887@nixpkgs.nixlore.dev>
 References: <214780@nixpkgs.nixlore.dev> <214780.rc1096751887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214780#discussion_r1096788562
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214780#discussion_r1096789300
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  textadept11 = throw "textadept11 has been removed. Please use textadept12 instead"; # Added 2022-12-23 TODO: UPDATE THE DATE
 > +  textadept12 = textadept; # Added 2022-12-23 TODO: UPDATE THE DATE
 
-Thank you for the feedback. So I should remove line 1491. What about line 1490 -- should I put that back the way it was?
+I think it's fine to replace it with a throw (as we will have no TA 11 afterwards) with advice to use `textadept` the non-version-pinned.
