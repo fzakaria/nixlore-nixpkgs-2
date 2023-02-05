@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: 0.0.26-14637-c471120a8 -> 0.0.26-14684-8652b7d35
-Date: Sun, 05 Feb 2023 19:43:17 +0000
-Message-ID: <214804.patch.72bce6efa49d@nixpkgs.nixlore.dev>
-In-Reply-To: <214804@nixpkgs.nixlore.dev>
-References: <214804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] textadept:11.4 -> 12.0
+Date: Sun, 05 Feb 2023 19:43:38 +0000
+Message-ID: <214780.rc1096796201@nixpkgs.nixlore.dev>
+In-Reply-To: <214780.rc1096751887@nixpkgs.nixlore.dev>
+References: <214780@nixpkgs.nixlore.dev> <214780.rc1096751887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214804/commits/72bce6efa49d09988f61fa804cb2fc418e569b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214780#discussion_r1096796201
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/rpcs3/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1487,7 +1487,8 @@ mapAliases ({
+>    tex-gyre-pagella-math = throw "'tex-gyre-pagella-math' has been renamed to/replaced by 'tex-gyre-math.pagella'"; # Converted to throw 2022-02-22
+>    tex-gyre-schola-math = throw "'tex-gyre-schola-math' has been renamed to/replaced by 'tex-gyre-math.schola'"; # Converted to throw 2022-02-22
+>    tex-gyre-termes-math = throw "'tex-gyre-termes-math' has been renamed to/replaced by 'tex-gyre-math.termes'"; # Converted to throw 2022-02-22
+> -  textadept11 = textadept; # Added 2022-06-07
+> +  textadept11 = throw "textadept11 has been removed. Please use textadept12 instead"; # Added 2022-12-23 TODO: UPDATE THE DATE
+> +  textadept12 = textadept; # Added 2022-12-23 TODO: UPDATE THE DATE
 
-diff --git a/pkgs/applications/emulators/rpcs3/default.nix b/pkgs/applications/emulators/rpcs3/default.nix
-index a97114a07a57..d3d5f1e11f5f 100644
---- a/pkgs/applications/emulators/rpcs3/default.nix
-+++ b/pkgs/applications/emulators/rpcs3/default.nix
-@@ -9,10 +9,10 @@
- 
- let
-   # Keep these separate so the update script can regex them
--  rpcs3GitVersion = "14637-c471120a8";
--  rpcs3Version = "0.0.26-14637-c471120a8";
--  rpcs3Revision = "c471120a80ec6f12cd4489e1a9be073d7d9c96f2";
--  rpcs3Sha256 = "1fl7zarxbjaz6mi3lqv55kdwpvjfz8d02qfl0655zihwm6zzdny5";
-+  rpcs3GitVersion = "14684-8652b7d35";
-+  rpcs3Version = "0.0.26-14684-8652b7d35";
-+  rpcs3Revision = "8652b7d358fe975242dd2c51c91fd2968e6bcb82";
-+  rpcs3Sha256 = "08cd082cih9pcppipkhid1x1s7bq4grsz0zfa1rlxkzw3lajxnrf";
- 
-   ittapi = fetchFromGitHub {
-     owner = "intel";
+done!
