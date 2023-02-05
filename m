@@ -1,41 +1,35 @@
-From: "YodaEmbedding" <YodaEmbedding@users.noreply.github.com>
+From: "Mateen Ulhaq" <mulhaq2005@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python310Packages.accelerate: init at 0.16.0
-Date: Sun, 05 Feb 2023 06:48:36 +0000
-Message-ID: <214694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add YodaEmbedding
+Date: Sun, 05 Feb 2023 06:48:37 +0000
+Message-ID: <214694.patch.b7b0cf4b0da2@nixpkgs.nixlore.dev>
+In-Reply-To: <214694@nixpkgs.nixlore.dev>
+References: <214694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214694/commits/b7b0cf4b0da2eceef2c4901ad98ef42dcbd3598a
 X-GitHub-Login: YodaEmbedding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Initialize `python3Packages.accelerate`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214694
-base-commit: 81d5532048b396a38dc51757fa83e3e3dffd5c4f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ca32acb5933a..d4c893cabfcb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16187,6 +16187,12 @@
+     githubId = 40352765;
+     name = "Yoctocell";
+   };
++  YodaEmbedding = {
++    email = "mulhaq2005@gmail.com";
++    github = "YodaEmbedding";
++    githubId = 721196;
++    name = "Mateen Ulhaq";
++  };
+   yorickvp = {
+     email = "yorickvanpelt@gmail.com";
+     matrix = "@yorickvp:matrix.org";
