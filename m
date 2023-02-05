@@ -1,37 +1,43 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjpeg: move jpylizer to nativeCheckInputs
-Date: Sun, 05 Feb 2023 17:07:31 +0000
-Message-ID: <214789.patch.3404d6b0f764@nixpkgs.nixlore.dev>
-In-Reply-To: <214789@nixpkgs.nixlore.dev>
-References: <214789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: fix build for FreeBSD
+Date: Sun, 05 Feb 2023 17:09:42 +0000
+Message-ID: <214790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214789/commits/3404d6b0f764b640d0c5a3d59a496039e914f8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214790
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful when cross-compiling to platforms that we can't build
-Python for (and also just more semantically correct).
----
- pkgs/development/libraries/openjpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
-index ad4206eedfbb..e0229f3ed9d6 100644
---- a/pkgs/development/libraries/openjpeg/default.nix
-+++ b/pkgs/development/libraries/openjpeg/default.nix
-@@ -55,10 +55,10 @@ stdenv.mkDerivation rec {
-     ++ lib.optional (jpipLibSupport) jdk;
- 
-   doCheck = (!stdenv.isAarch64 && !stdenv.hostPlatform.isPower64); # tests fail on aarch64-linux and powerpc64
--
-+  nativeCheckInputs = [ jpylyzer ];
-   checkPhase = ''
-     substituteInPlace ../tools/ctest_scripts/travis-ci.cmake \
--      --replace "JPYLYZER_EXECUTABLE=" "JPYLYZER_EXECUTABLE=\"${jpylyzer}/bin/jpylyzer\" # "
-+      --replace "JPYLYZER_EXECUTABLE=" "JPYLYZER_EXECUTABLE=\"jpylyzer\" # "
-     OPJ_SOURCE_DIR=.. ctest -S ../tools/ctest_scripts/travis-ci.cmake
-   '';
- 
+I've changed etnaviv from being explicitly enabled on ARM to using its auto value, as it is now enabled by default on appropriate architectures (including ARM).
+
+Make omap and etnaviv Linux-only as they both include Linux headers. They're disabled in FreeBSD Ports too.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214790
+base-commit: e580519465e156d262ffebd32dd9ce421200be66
