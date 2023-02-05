@@ -1,54 +1,38 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.geojson: 2.5.0 -> 3.0.0
-Date: Sun, 05 Feb 2023 10:19:45 +0000
-Message-ID: <214533.c1417345801@nixpkgs.nixlore.dev>
-In-Reply-To: <214533@nixpkgs.nixlore.dev>
-References: <214533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 29.0.0 -> 29.0.1
+Date: Sun, 05 Feb 2023 10:26:53 +0000
+Message-ID: <214500.c1417365141@nixpkgs.nixlore.dev>
+In-Reply-To: <214500@nixpkgs.nixlore.dev>
+References: <214500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214533#issuecomment-1417345801
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214500#issuecomment-1417365141
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Quick test looks good here. 29.0.2 is out with a hotfix so may want to move directly to that one.
 
-  7 packages failed to build:
+Result of `nixpkgs-review pr 214500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- home-assistant-component-tests.geo_json_events
-- home-assistant-component-tests.openweathermap
-- python310Packages.aio-geojson-generic-client
-- python310Packages.pyowm
-- python311Packages.aio-geojson-generic-client
-- python311Packages.labelbox
-- python311Packages.pyowm
+  1 package marked as broken and skipped:
 
-  26 packages built:
+- obs-studio-plugins.obs-hyperion
 
-- csvkit
-- home-assistant-component-tests.geonetnz_quakes
-- home-assistant-component-tests.geonetnz_volcano
-- home-assistant-component-tests.nsw_rural_fire_service_feed
-- home-assistant-component-tests.usgs_earthquakes_feed
-- python310Packages.agate-sql
-- python310Packages.aio-geojson-client
-- python310Packages.aio-geojson-geonetnz-quakes
-- python310Packages.aio-geojson-geonetnz-volcano
-- python310Packages.aio-geojson-nsw-rfs-incidents
-- python310Packages.aio-geojson-usgs-earthquakes
-- python310Packages.crate
-- python310Packages.geojson
-- python310Packages.geojson-client
-- python310Packages.labelbox
-- python310Packages.osmpythontools
-- python311Packages.agate-sql
-- python311Packages.aio-geojson-client
-- python311Packages.aio-geojson-geonetnz-quakes
-- python311Packages.aio-geojson-geonetnz-volcano
-- python311Packages.aio-geojson-nsw-rfs-incidents
-- python311Packages.aio-geojson-usgs-earthquakes
-- python311Packages.crate
-- python311Packages.geojson
-- python311Packages.geojson-client
-- python311Packages.osmpythontools
+  14 packages built:
+
+- obs-studio
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.wlrobs
