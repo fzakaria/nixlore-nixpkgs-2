@@ -1,50 +1,21 @@
-From: "yswtrue" <yswtrue@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Android Studio can't run emulators
-Date: Sun, 05 Feb 2023 20:53:48 +0000
-Message-ID: <214817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rflink: fix build
+Date: Sun, 05 Feb 2023 21:04:34 +0000
+Message-ID: <214798.c1418264414@nixpkgs.nixlore.dev>
+In-Reply-To: <214798@nixpkgs.nixlore.dev>
+References: <214798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214817
-X-GitHub-Login: yswtrue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214798#issuecomment-1418264414
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Android Studio can't run emulators, display: `Not enough memory to run HAXM`
+Result of `nixpkgs-review pr 214798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install `android-studio` in `environment.systemPackages`
-2. run `android-studio`
-3. create an emulator
-4. run the emulator
-5. display `Not enough memory to run HAXM`
+  3 packages built:
 
-### Expected behavior
-Emulator can run
-
-### Screenshots
-![image](https://user-images.githubusercontent.com/1270490/216845103-5f091cc7-0c6c-432e-b4da-6b2ad9459544.png)
-
-### Additional context
-
-### Notify maintainers
-
-@alapshin
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- ~/C/nixos-config   *~  nix-shell -p nix-info --run "nix-info -m"                                                                                                                       
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.9-zen1, NixOS, 23.05 (Stoat), 23.05.20230204.0591d6b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"home-manager, nixos-22.11"`
- - nixpkgs: `/nix/store/n14283gcxp1l2qj0h53lngw4rl4y9xkd-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/214817
+- home-assistant-component-tests.rflink
+- python310Packages.rflink
+- python311Packages.rflink
