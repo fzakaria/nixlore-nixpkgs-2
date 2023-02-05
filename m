@@ -1,42 +1,27 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-discord-rpc: 1.5.3 -> 1.5.4b
-Date: Sun, 05 Feb 2023 14:11:07 +0000
-Message-ID: <214757.patch.aa5ccc2b2f4a@nixpkgs.nixlore.dev>
-In-Reply-To: <214757@nixpkgs.nixlore.dev>
-References: <214757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.flax: mark broken
+Date: Sun, 05 Feb 2023 14:16:01 +0000
+Message-ID: <214758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214757/commits/aa5ccc2b2f4a23d892a2e29f98aa5dec65c8abe5
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214758
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/mpd-discord-rpc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+python310Packages.flax: mark broken
 
-diff --git a/pkgs/tools/audio/mpd-discord-rpc/default.nix b/pkgs/tools/audio/mpd-discord-rpc/default.nix
-index 9318b22aaf8c..53261bc6b56f 100644
---- a/pkgs/tools/audio/mpd-discord-rpc/default.nix
-+++ b/pkgs/tools/audio/mpd-discord-rpc/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mpd-discord-rpc";
--  version = "1.5.3";
-+  version = "1.5.4b";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Iw4n3xcc+589/42SfnAklEWTkgwZKAk84dS8fXXLcvs=";
-+    sha256 = "sha256-SMAllqxfae8bNLBkxsY4OmjoIzxFZ0dwIRYconlNZ18=";
-   };
- 
--  cargoSha256 = "sha256-Ss6UUznt9g3XWdeCuMG0y9NxWpGOmHbKsQqOMGOK2jo=";
-+  cargoSha256 = "sha256-vqKKv8eNXkDqcgjlybisSmNBijpvHEKsFAENYjD8zQI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+* python310Packages.flax
+  ERROR: No matching distribution found for orbax
+  (not packaged yet)
+  Full logs: https://termbin.com/19eqc
+
+* python311Packages.flax
+  error: tensorboard-2.11.0 not supported for interpreter python3.11
+
+ping @NickCao @ndl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214758
+base-commit: c2166eea486b228862f627b5dc83b2c0d92b7910
