@@ -1,38 +1,42 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] knot-dns: 3.2.4 -> 3.2.5
-Date: Sun, 05 Feb 2023 18:32:07 +0000
-Message-ID: <214796.patch.17786b965fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ngtcp2-gnutls: 0.10.0 -> 0.11.0
+Date: Sun, 05 Feb 2023 18:32:08 +0000
+Message-ID: <214796.patch.61c563d78b49@nixpkgs.nixlore.dev>
 In-Reply-To: <214796@nixpkgs.nixlore.dev>
 References: <214796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214796/commits/17786b965fc1995d492fba4b3bab3915e72b4f74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214796/commits/61c563d78b4952da08b6aac4a80ef9fb45c24753
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.2.5
-(cherry picked from commit 5bcee3f299c6894e595b29ab7dff37a133000d8c)
+https://github.com/ngtcp2/ngtcp2/releases/tag/v0.11.0
+I somehow forgot this one; it's sufficiently compatible.
+
+(cherry picked from commit 5ab0a8d16aae2746603dd566f5f686d63eab6d74)
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 9407a6a109d9..ff0cfb6f0c78 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+index 6d623a308f0c..c65b0c0eabf2 100644
+--- a/pkgs/development/libraries/ngtcp2/gnutls.nix
++++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.2.4";
-+  version = "3.2.5";
+   pname = "ngtcp2";
+-  version = "0.10.0";
++  version = "0.11.0";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "299e8de918f9fc7ecbe625b41cb085e47cdda542612efbd51cd5ec60deb9dd13";
-+    sha256 = "c6b122e92baa179d09ba4c8ce5b0d42fb7475805f4ff9c81d5036acfaa161820";
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = "ngtcp2";
+     rev = "v${version}";
+-    sha256 = "sha256-zDiJlwcDTLCU+WpJ6Jz6tve4oV+XMRYOtppC2fj/HgU=";
++    sha256 = "sha256-u6orYF/VzXpcUdCitPawoet3KAhXlTQ2giR5eTQkrLY=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   outputs = [ "out" "dev" ];
