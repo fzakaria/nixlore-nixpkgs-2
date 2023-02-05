@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-toml: 0.10.8.1 -> 0.10.8.2
-Date: Sun, 05 Feb 2023 13:01:03 +0000
-Message-ID: <214327.merged.1675602063@nixpkgs.nixlore.dev>
-In-Reply-To: <214327@nixpkgs.nixlore.dev>
-References: <214327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haguichi: 1.4.5 -> 1.146.0
+Date: Sun, 05 Feb 2023 14:15:13 +0000
+Message-ID: <214488.closed.1675606513@nixpkgs.nixlore.dev>
+In-Reply-To: <214488@nixpkgs.nixlore.dev>
+References: <214488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214327
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214488
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e580519465e156d262ffebd32dd9ce421200be66.
+Closed without merging.
