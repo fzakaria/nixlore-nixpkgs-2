@@ -1,30 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openai-whisper-cpp: 1.0.4 -> 1.2.0
-Date: Sun, 05 Feb 2023 14:29:05 +0000
-Message-ID: <214751.rc1096711325@nixpkgs.nixlore.dev>
-In-Reply-To: <214751.patch.e0be32cc778b@nixpkgs.nixlore.dev>
-References: <214751@nixpkgs.nixlore.dev> <214751.patch.e0be32cc778b@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 14:31:46 +0000
+Message-ID: <214751.c1417973492@nixpkgs.nixlore.dev>
+In-Reply-To: <214751@nixpkgs.nixlore.dev>
+References: <214751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214751#discussion_r1096711325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214751#issuecomment-1417973492
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-> @@ -11,13 +11,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "ggerganov";
->      repo = "whisper.cpp";
-> -    rev = version;
-> -    sha256 = "sha256-lw+POI47bW66NlmMPJKAkqAYhOnyGaFqcS2cX5LRBbk=";
-> +    rev = "v${version}" ;
-> +    sha256 = "sha256-7/10t1yE7Gbs+cyj8I9vJoDeaxEz9Azc2j3f6QCjDGM=";
+> whisper-cpp> /nix/store/v1nxrwb4ls09sbbrwlkgxs7dlw8paksh-gcc-11.3.0/lib/gcc/x86_64-unknown-linux-gnu/11.3.0/include/f16cintrin.h:52:1: error: inlining failed in call to 'always_inline' '_mm256_cvtph_ps': target specific option mismatch
 
-```suggestion
-    rev = "refs/tags/v${version}" ;
-    hash = "sha256-7/10t1yE7Gbs+cyj8I9vJoDeaxEz9Azc2j3f6QCjDGM=";
-```
+Fails to build on machines older than Intel 3rd gen. Coincidentally one of my builders is a 2nd gen machine. But I think there is nothing we can do about that.
