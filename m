@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-pgx: 0.6.1 -> 0.7.1
-Date: Sun, 05 Feb 2023 06:10:49 +0000
-Message-ID: <214689.patch.588084a8aa31@nixpkgs.nixlore.dev>
-In-Reply-To: <214689@nixpkgs.nixlore.dev>
-References: <214689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdevremapkeys: 0.1.0 -> unstable-2021-05-04
+Date: Sun, 05 Feb 2023 06:11:25 +0000
+Message-ID: <214688.r1284152413@nixpkgs.nixlore.dev>
+In-Reply-To: <214688@nixpkgs.nixlore.dev>
+References: <214688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214689/commits/588084a8aa312ac59ba06226f27788499c720192
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214688#pullrequestreview-1284152413
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-pgx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/cargo-pgx/default.nix b/pkgs/development/tools/rust/cargo-pgx/default.nix
-index 004b6ed27543..2054b9ea5611 100644
---- a/pkgs/development/tools/rust/cargo-pgx/default.nix
-+++ b/pkgs/development/tools/rust/cargo-pgx/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-pgx";
--  version = "0.6.1";
-+  version = "0.7.1";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-O4eHVbJBudybsPab+zr2eXnfheREMqLAHAKm2GDbfrs=";
-+    sha256 = "sha256-t/gdlrBeP6KFkBFJiZUa8KKVJVYMf6753vQGKJdytss=";
-   };
- 
--  cargoSha256 = "sha256-MucGrA3qXgJOcT2LMNmoNOhQi8QA3LuqgZEHKycLCCo=";
-+  cargoHash = "sha256-muce9wT4LAJmfNLWWEShARnpZgglXe/KrfxlitmGgXk=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Reviewed-by: wegank <wegank@users.noreply.github.com>
