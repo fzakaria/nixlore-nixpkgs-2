@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: set zig to zig_0_10
-Date: Sun, 05 Feb 2023 02:57:09 +0000
-Message-ID: <214630.c1416908368@nixpkgs.nixlore.dev>
-In-Reply-To: <214630@nixpkgs.nixlore.dev>
-References: <214630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix go runtime dependency
+Date: Sun, 05 Feb 2023 02:57:49 +0000
+Message-ID: <214659.c1416908448@nixpkgs.nixlore.dev>
+In-Reply-To: <214659@nixpkgs.nixlore.dev>
+References: <214659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214630#issuecomment-1416908368
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214659#issuecomment-1416908448
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zig 1.10 is marked broken on darwin, so this changes nothing.
+> I also took the opportunity to sort the growing dependency packages.
 
-db76c9e04a75599c094d6ffccfcbf40c17004207
+https://github.com/NixOS/nixpkgs/blob/644498bcf92ef13b73784b1964da054be758a013/doc/contributing/coding-conventions.chapter.md?plain=1#L199
+
+I'd drop the sort commit so goflags can be fixed quickly.
