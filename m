@@ -1,23 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buildGoModule: make the vendor fetcher error if it is empty
-Date: Sat, 04 Feb 2023 22:50:55 +0000
-Message-ID: <212024.rc1096595879@nixpkgs.nixlore.dev>
-In-Reply-To: <212024.rc1096531319@nixpkgs.nixlore.dev>
-References: <212024@nixpkgs.nixlore.dev> <212024.rc1096531319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] League of Moveable Type fonts: update
+Date: Sun, 05 Feb 2023 00:37:28 +0000
+Message-ID: <211936.r1284130840@nixpkgs.nixlore.dev>
+In-Reply-To: <211936@nixpkgs.nixlore.dev>
+References: <211936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212024#discussion_r1096595879
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211936#pullrequestreview-1284130840
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -145,6 +145,11 @@ let
->        cp -r --reflink=auto vendor $out
->      ''}
->  
-> +      if ! [ "$(ls -A $out)" ]; then
-> +        echo "vendor folder is not needed, please set 'vendorHash = null;' or 'vendorSha256 = null;' in your expression"
+Approved.
 
-I'll switch to empty as it is more consistent with the other vendor error messages.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
