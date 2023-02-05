@@ -1,141 +1,60 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python2Packages.wheel: keep 0.37.1 for python2 since 0.38 dropped support
-Date: Sun, 05 Feb 2023 09:57:36 +0000
-Message-ID: <214721.patch.5446684baa72@nixpkgs.nixlore.dev>
-In-Reply-To: <214721@nixpkgs.nixlore.dev>
-References: <214721@nixpkgs.nixlore.dev>
+Subject: Jellyfin unable to find `ffprobe`
+Date: Sun, 05 Feb 2023 09:57:55 +0000
+Message-ID: <214722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214721/commits/5446684baa7210ba83a8245835778a42c4ffde16
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214722
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-tests-Rename-a-a-o-_-.py-_-.py.patch | 37 ++++++++++++
- .../python2-modules/wheel/default.nix         | 57 +++++++++++++++++++
- pkgs/top-level/python2-packages.nix           |  2 +
- 3 files changed, 96 insertions(+)
- create mode 100644 pkgs/development/python2-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch
- create mode 100644 pkgs/development/python2-modules/wheel/default.nix
+### Describe the bug
+During Jellyfin media library scan, music is not properly recognized due ffprobe not being found
 
-diff --git a/pkgs/development/python2-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch b/pkgs/development/python2-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch
-new file mode 100644
-index 000000000000..93db54b0c6e6
---- /dev/null
-+++ b/pkgs/development/python2-modules/wheel/0001-tests-Rename-a-a-o-_-.py-_-.py.patch
-@@ -0,0 +1,37 @@
-+From 5879a4bbc34d1eb25e160b15b2f5a4f10eac6bd2 Mon Sep 17 00:00:00 2001
-+From: toonn <toonn@toonn.io>
-+Date: Mon, 13 Sep 2021 18:07:26 +0200
-+Subject: [PATCH] =?UTF-8?q?tests:=20Rename=20a=CC=8Aa=CC=88o=CC=88=5F?=
-+ =?UTF-8?q?=E6=97=A5=E6=9C=AC=E8=AA=9E.py=20=3D>=20=C3=A6=C9=90=C3=B8=5F?=
-+ =?UTF-8?q?=E6=97=A5=E6=9C=AC=E5=83=B9.py?=
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+`åäö_日本語.py` normalizes differently in NFC and NFD normal forms. This
-+means a hash generated for the source directory can differ depending on
-+whether or not the filesystem is normalizing and which normal form it
-+uses.
-+
-+By renaming the file to `æɐø_日本價.py` we avoid this issue by using a
-+name that has the same encoding in each normal form.
-+---
-+ tests/test_bdist_wheel.py | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/tests/test_bdist_wheel.py b/tests/test_bdist_wheel.py
-+index 651c034..9b94ac8 100644
-+--- a/tests/test_bdist_wheel.py
-++++ b/tests/test_bdist_wheel.py
-+@@ -58,7 +58,7 @@ def test_unicode_record(wheel_paths):
-+     with ZipFile(path) as zf:
-+         record = zf.read('unicode.dist-0.1.dist-info/RECORD')
-+ 
-+-    assert u'åäö_日本語.py'.encode('utf-8') in record
-++    assert u'æɐø_日本價.py'.encode('utf-8') in record
-+ 
-+ 
-+ def test_licenses_default(dummy_dist, monkeypatch, tmpdir):
-+-- 
-+2.17.2 (Apple Git-113)
-+
-diff --git a/pkgs/development/python2-modules/wheel/default.nix b/pkgs/development/python2-modules/wheel/default.nix
-new file mode 100644
-index 000000000000..8735a37b21ff
---- /dev/null
-+++ b/pkgs/development/python2-modules/wheel/default.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, bootstrapped-pip
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "wheel";
-+  version = "0.37.1";
-+  format = "other";
-+
-+  src = fetchFromGitHub {
-+    owner = "pypa";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-JlTmUPY3yo/uROyd3nW1dJa23zbLhgQTwcmqZkPOrHs=";
-+    name = "${pname}-${version}-source";
-+    postFetch = ''
-+      cd $out
-+      mv tests/testdata/unicode.dist/unicodedist/åäö_日本語.py \
-+        tests/testdata/unicode.dist/unicodedist/æɐø_日本價.py
-+      patch -p1 < ${./0001-tests-Rename-a-a-o-_-.py-_-.py.patch}
-+    '';
-+  };
-+
-+  nativeBuildInputs = [
-+    bootstrapped-pip
-+    setuptools
-+  ];
-+
-+  # No tests in archive
-+  doCheck = false;
-+  pythonImportsCheck = [ "wheel" ];
-+
-+  # We add this flag to ignore the copy installed by bootstrapped-pip
-+  pipInstallFlags = [ "--ignore-installed" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/pypa/wheel";
-+    description = "A built-package format for Python";
-+    longDescription = ''
-+      This library is the reference implementation of the Python wheel packaging standard,
-+      as defined in PEP 427.
-+
-+      It has two different roles:
-+
-+      - A setuptools extension for building wheels that provides the bdist_wheel setuptools command
-+      - A command line tool for working with wheel files
-+
-+      It should be noted that wheel is not intended to be used as a library,
-+      and as such there is no stable, public API.
-+    '';
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ siriobalmelli ];
-+  };
-+}
-diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index 83a90a2a5e6d..a79dc31ed9dd 100644
---- a/pkgs/top-level/python2-packages.nix
-+++ b/pkgs/top-level/python2-packages.nix
-@@ -83,6 +83,8 @@ with self; with super; {
-     doCheck = false;  # circular dependency with pytest
-   });
- 
-+  wheel = callPackage ../development/python2-modules/wheel { };
-+
-   zeek = disabled super.zeek;
- 
-   zipp = callPackage ../development/python2-modules/zipp { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable Jellyfin server
+2. Scan music / media files
+3. See Jellyfin logs
+
+### Expected behavior
+`ffprobe` should be found and used to recognize media files
+
+### Additional context
+
+Snippet of the Jellyfin logs
+```
+Feb 05 10:35:19 picloud jellyfin[985]: [10:35:19] [ERR] [77] MediaBrowser.Providers.Music.AudioMetadataService: Error in ffprobe
+Feb 05 10:35:19 picloud jellyfin[985]: System.InvalidOperationException: Cannot start process because a file name has not been provided.
+Feb 05 10:35:19 picloud jellyfin[985]:    at System.Diagnostics.Process.Start()
+Feb 05 10:35:19 picloud jellyfin[985]:    at MediaBrowser.MediaEncoding.Encoder.MediaEncoder.StartProcess(ProcessWrapper process) in /build/source/MediaBrowser.MediaEncoding/Encoder/MediaEncoder.cs:line 753
+Feb 05 10:35:19 picloud jellyfin[985]:    at MediaBrowser.MediaEncoding.Encoder.MediaEncoder.GetMediaInfoInternal(String inputPath, String primaryPath, MediaProtocol protocol, Boolean extractChapters, String probeSizeArgument, Boolean isAudio, Nullable`1 videoType, Boolean forceEnableLogging, CancellationToken cancellationToken) in /build/source/MediaBrowser.MediaEncoding/Encoder/MediaEncoder.cs:line 493
+Feb 05 10:35:19 picloud jellyfin[985]:    at MediaBrowser.MediaEncoding.Encoder.MediaEncoder.GetMediaInfoInternal(String inputPath, String primaryPath, MediaProtocol protocol, Boolean extractChapters, String probeSizeArgument, Boolean isAudio, Nullable`1 videoType, Boolean forceEnableLogging, CancellationToken cancellationToken) in /build/source/MediaBrowser.MediaEncoding/Encoder/MediaEncoder.cs:line 533
+Feb 05 10:35:19 picloud jellyfin[985]:    at MediaBrowser.Providers.MediaInfo.FFProbeAudioInfo.Probe[T](T item, MetadataRefreshOptions options, CancellationToken cancellationToken) in /build/source/MediaBrowser.Providers/MediaInfo/FFProbeAudioInfo.cs:line 77
+Feb 05 10:35:19 picloud jellyfin[985]:    at MediaBrowser.Providers.Manager.MetadataService`2.RunCustomProvider(ICustomMetadataProvider`1 provider, TItemType item, String logName, MetadataRefreshOptions options, RefreshResult refreshResult, CancellationToken cancellationToken) in /build/source/MediaBrowser.Providers/Manager/MetadataService.cs:line 800
+```
+
+Setting the static full path to the Ffmpeg binary in the Jellyfin-Web settings fixes this problem. My guess is that probably Jellyfin isn't able to resolve the `ffprobe` path by using the nix-store path to the `ffmpeg` binary supplied as a command line flag by the wrapper ( possible function in the Jellyfin source https://github.com/ploughpuff/jellyfin/blob/c59cfc42b1e9a327fa2dcca858b78b49e5771962/MediaBrowser.MediaEncoding/Encoder/MediaEncoder.cs#L354 ).
+
+### Notify maintainers
+@minijackson
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.8, NixOS, 22.11 (Raccoon), 22.11.20230203.f7543a7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixos-22.11"`
+ - channels(onny): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214722
