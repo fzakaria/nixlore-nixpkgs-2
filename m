@@ -1,44 +1,42 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.sqltrie: 0.0.27 -> 0.0.28
-Date: Sun, 05 Feb 2023 14:00:42 +0000
-Message-ID: <214755.patch.73c0fd813b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.dvc-objects: 0.19.0 -> 0.19.3
+Date: Sun, 05 Feb 2023 14:00:43 +0000
+Message-ID: <214755.patch.099a60d04e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <214755@nixpkgs.nixlore.dev>
 References: <214755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214755/commits/73c0fd813b6449a8ab73483c4c7f06fa4c3f07cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214755/commits/099a60d04e4fb75297c8013257cd2bd813445a60
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/iterative/sqltrie/releases/tag/0.0.28
-Diff: https://github.com/iterative/sqltrie/compare/0.0.27...0.0.28
-
-Co-authored-by: @fabaff
+Release: https://github.com/iterative/dvc-objects/releases/tag/0.19.3
+Diff: https://github.com/iterative/dvc-objects/compare/0.19.0...0.19.3
 ---
- pkgs/development/python-modules/sqltrie/default.nix | 4 ++--
+ pkgs/development/python-modules/dvc-objects/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqltrie/default.nix b/pkgs/development/python-modules/sqltrie/default.nix
-index 76c1eb22b2dc..da465eb0ccb3 100644
---- a/pkgs/development/python-modules/sqltrie/default.nix
-+++ b/pkgs/development/python-modules/sqltrie/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dvc-objects/default.nix b/pkgs/development/python-modules/dvc-objects/default.nix
+index c20540b8eeb3..a0ab592eaa90 100644
+--- a/pkgs/development/python-modules/dvc-objects/default.nix
++++ b/pkgs/development/python-modules/dvc-objects/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "sqltrie";
--  version = "0.0.27";
-+  version = "0.0.28";
+   pname = "dvc-objects";
+-  version = "0.19.0";
++  version = "0.19.3";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
      owner = "iterative";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-8ymTdbJgRUf9BBNMEVF1lm29qA+N1629cekEohaxt0c=";
-+    hash = "sha256-i1IFkibQ7VHrkD8KzeInBE4ZbjxAw8nQIeE6O4iYmbw=";
+-    hash = "sha256-jwjhRY1SMqiTZ5UJmoZb4odg3g8uC9ehPmxRU2VsH8U=";
++    hash = "sha256-oKK+BhOgdRPZZAACgxgmr9rlzEH9yWmvbmx09d42u/Y=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
