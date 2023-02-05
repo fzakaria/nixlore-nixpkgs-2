@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: unstable-2023-01-23 -> unstable-2023-01-31
-Date: Sun, 05 Feb 2023 01:13:44 +0000
-Message-ID: <214650.patch.f2fb4117aaff@nixpkgs.nixlore.dev>
-In-Reply-To: <214650@nixpkgs.nixlore.dev>
-References: <214650@nixpkgs.nixlore.dev>
+Subject: clang++ --print-file-name is no longer functional
+Date: Sun, 05 Feb 2023 01:15:43 +0000
+Message-ID: <214651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214650/commits/f2fb4117aaff58576601a08028d157cad18a5c02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214651
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+The command-line flag '--print-file-name` should return the full path to the wanted file.
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index 5566906919a8..17b4089ed702 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "unstable-2023-01-23";
-+  version = "unstable-2023-01-31";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "f676cba7f9749825744ec705ee58b9fbea47db51";
--    sha256 = "Zx1fGicCuX+HJm2QFSYQhcd9Ibg3qj5h9NPlSNNVLag=";
-+    rev = "44206849d03c8983e41d2aeca70a06e04365d88d";
-+    sha256 = "bUyM0zWVO7HWBiWi0mhkDlVxgqMHoFiR78XpiG8q/V4=";
-   };
- 
-   nativeBuildInputs = [
+Working example:
+```
+[nix-shell:~]$ clang++ --print-file-name='libstdc++.a'
+/nix/store/sxdx80lmk4zkhb51f4x5dgqvxgmx55wl-gcc-11.3.0/lib64/gcc/x86_64-unknown-linux-gnu/11.3.0/../../../../lib64/libstdc++.a
+```
+
+This is used in some build systems (including ponyc which is broken and I am currently trying to fix).
+
+### Steps To Reproduce
+On master, note no path provided:
+```
+[nix-shell:~/projects]$ clang++ --print-file-name=libstdc++.a
+libstdc++.a
+```
+
+### Expected behavior
+The correct path should be returned:
+```
+[nix-shell:~]$ clang++ --print-file-name='libstdc++.a'
+/nix/store/sxdx80lmk4zkhb51f4x5dgqvxgmx55wl-gcc-11.3.0/lib64/gcc/x86_64-unknown-linux-gnu/11.3.0/../../../../lib64/libstdc++.a
+```
+
+### Notify maintainers
+llvm team:  @Ericson2314 @sternenseemann @lovek323 @dtzWill @primeos 
+
+### Metadata
+```console
+[red@blimpofevil:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.91, NixOS, 23.05 (Stoat), 23.05pre451105.06999209d7a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+I have a machine that was last updated from master on Jan 2nd (3302bc3ddda) which is functional.  I'm starting to bisect, I'll update if/when I find the commit that broke it.
+
+Thanks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214651
