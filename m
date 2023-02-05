@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: set zig to zig_0_10
-Date: Sun, 05 Feb 2023 03:03:53 +0000
-Message-ID: <214630.merged.1675566233@nixpkgs.nixlore.dev>
-In-Reply-To: <214630@nixpkgs.nixlore.dev>
-References: <214630@nixpkgs.nixlore.dev>
+Subject: Re: clang++ --print-file-name is no longer functional
+Date: Sun, 05 Feb 2023 03:11:00 +0000
+Message-ID: <214651.c1416910660@nixpkgs.nixlore.dev>
+In-Reply-To: <214651@nixpkgs.nixlore.dev>
+References: <214651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214630
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214651#issuecomment-1416910660
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6c5b79a39213d7661c339a26fe80e412f35f242.
+Looks like it will be fixed after this hits master:
+
+https://github.com/NixOS/nixpkgs/pull/213185
