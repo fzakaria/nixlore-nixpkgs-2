@@ -1,143 +1,43 @@
-From: "Tom Hubrecht" <tom@hubrecht.ovh>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgmatic: Allow defining multiple configurations
-Date: Sun, 05 Feb 2023 14:18:09 +0000
-Message-ID: <214759.patch.919f2b2b6292@nixpkgs.nixlore.dev>
-In-Reply-To: <214759@nixpkgs.nixlore.dev>
-References: <214759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.17.4 -> 4.17.5
+Date: Sun, 05 Feb 2023 14:19:08 +0000
+Message-ID: <214760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214759/commits/919f2b2b6292436570613e7f7166eb992b12255f
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214760
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2305.section.md   |  2 +
- nixos/modules/services/backup/borgmatic.nix   | 86 +++++++++++--------
- 2 files changed, 54 insertions(+), 34 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index c81cbc69f94e..5437a4ab6521 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -148,6 +148,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - NixOS now defaults to using nsncd (a non-caching reimplementation in Rust) as NSS lookup dispatcher, instead of the buggy and deprecated glibc-provided nscd. If you need to switch back, set `services.nscd.enableNsncd = false`, but please open an issue in nixpkgs so your issue can be fixed.
- 
-+- `services.borgmatic` now allows for multiple configurations, placed in `/etc/borgmatic.d/`, you can define them with `services.borgmatic.configurations`.
-+
- - The `dnsmasq` service now takes configuration via the
-   `services.dnsmasq.settings` attribute set. The option
-   `services.dnsmasq.extraConfig` will be deprecated when NixOS 22.11 reaches
-diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
-index 73c4acda3936..e7cd6ae4bb57 100644
---- a/nixos/modules/services/backup/borgmatic.nix
-+++ b/nixos/modules/services/backup/borgmatic.nix
-@@ -5,44 +5,58 @@ with lib;
- let
-   cfg = config.services.borgmatic;
-   settingsFormat = pkgs.formats.yaml { };
-+
-+  cfgType = with types; submodule {
-+    freeformType = settingsFormat.type;
-+    options.location = {
-+      source_directories = mkOption {
-+        type = listOf str;
-+        description = mdDoc ''
-+          List of source directories to backup (required). Globs and
-+          tildes are expanded.
-+        '';
-+        example = [ "/home" "/etc" "/var/log/syslog*" ];
-+      };
-+      repositories = mkOption {
-+        type = listOf str;
-+        description = mdDoc ''
-+          Paths to local or remote repositories (required). Tildes are
-+          expanded. Multiple repositories are backed up to in
-+          sequence. Borg placeholders can be used. See the output of
-+          "borg help placeholders" for details. See ssh_command for
-+          SSH options like identity file or port. If systemd service
-+          is used, then add local repository paths in the systemd
-+          service file to the ReadWritePaths list.
-+        '';
-+        example = [
-+          "ssh://user@backupserver/./sourcehostname.borg"
-+          "ssh://user@backupserver/./{fqdn}"
-+          "/var/local/backups/local.borg"
-+        ];
-+      };
-+    };
-+  };
-+
-   cfgfile = settingsFormat.generate "config.yaml" cfg.settings;
--in {
-+in
-+{
-   options.services.borgmatic = {
--    enable = mkEnableOption (lib.mdDoc "borgmatic");
-+    enable = mkEnableOption (mdDoc "borgmatic");
- 
-     settings = mkOption {
--      description = lib.mdDoc ''
-+      description = mdDoc ''
-         See https://torsion.org/borgmatic/docs/reference/configuration/
-       '';
--      type = types.submodule {
--        freeformType = settingsFormat.type;
--        options.location = {
--          source_directories = mkOption {
--            type = types.listOf types.str;
--            description = lib.mdDoc ''
--              List of source directories to backup (required). Globs and
--              tildes are expanded.
--            '';
--            example = [ "/home" "/etc" "/var/log/syslog*" ];
--          };
--          repositories = mkOption {
--            type = types.listOf types.str;
--            description = lib.mdDoc ''
--              Paths to local or remote repositories (required). Tildes are
--              expanded. Multiple repositories are backed up to in
--              sequence. Borg placeholders can be used. See the output of
--              "borg help placeholders" for details. See ssh_command for
--              SSH options like identity file or port. If systemd service
--              is used, then add local repository paths in the systemd
--              service file to the ReadWritePaths list.
--            '';
--            example = [
--              "user@backupserver:sourcehostname.borg"
--              "user@backupserver:{fqdn}"
--            ];
--          };
--        };
--      };
-+      default = null;
-+      type = types.nullOr cfgType;
-+    };
-+
-+    configurations = mkOption {
-+      description = mdDoc ''
-+        Set of borgmatic configurations, see https://torsion.org/borgmatic/docs/reference/configuration/
-+      '';
-+      default = { };
-+      type = types.attrsOf cfgType;
-     };
-   };
- 
-@@ -50,9 +64,13 @@ in {
- 
-     environment.systemPackages = [ pkgs.borgmatic ];
- 
--    environment.etc."borgmatic/config.yaml".source = cfgfile;
-+    environment.etc = (optionalAttrs (cfg.settings != null) { "borgmatic/config.yaml".source = cfgfile; }) //
-+      mapAttrs'
-+        (name: value: nameValuePair
-+          "borgmatic.d/${name}.yaml"
-+          { source = settingsFormat.generate "${name}.yaml" value; })
-+        cfg.configurations;
- 
-     systemd.packages = [ pkgs.borgmatic ];
--
-   };
- }
+https://www.samba.org/samba/history/samba-4.17.5.html
+
+Tested by running it on my local machine for a few hours.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214760
+base-commit: c2166eea486b228862f627b5dc83b2c0d92b7910
