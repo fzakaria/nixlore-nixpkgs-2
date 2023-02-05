@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] libical: remove obsolete gobject-introspection build input
-Date: Sun, 05 Feb 2023 16:45:45 +0000
-Message-ID: <214782.patch.71a5e14eb3c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] libmanette: remove obsolete gobject-introspection build input
+Date: Sun, 05 Feb 2023 16:45:46 +0000
+Message-ID: <214782.patch.8f8a6ebd1465@nixpkgs.nixlore.dev>
 In-Reply-To: <214782@nixpkgs.nixlore.dev>
 References: <214782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/71a5e14eb3c9afaa60248990a01ca8f413d8ff85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/8f8a6ebd1465c5495bc6a932cb3f2df2a07132bb
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,18 +24,18 @@ on, like ghcjs.
 Tested building natively on x86_64-linux, in
 pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
 ---
- pkgs/development/libraries/libical/default.nix | 1 -
+ pkgs/development/libraries/libmanette/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libical/default.nix b/pkgs/development/libraries/libical/default.nix
-index 230cd3fc9196..f85181d376a9 100644
---- a/pkgs/development/libraries/libical/default.nix
-+++ b/pkgs/development/libraries/libical/default.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
-     glib
-     libxml2
-     icu
--    gobject-introspection
+diff --git a/pkgs/development/libraries/libmanette/default.nix b/pkgs/development/libraries/libmanette/default.nix
+index 2320aa78bba7..7629dd8a6f1a 100644
+--- a/pkgs/development/libraries/libmanette/default.nix
++++ b/pkgs/development/libraries/libmanette/default.nix
+@@ -40,7 +40,6 @@ stdenv.mkDerivation rec {
    ];
  
-   cmakeFlags = [
+   buildInputs = [
+-    gobject-introspection
+     glib
+     libgudev
+     libevdev
