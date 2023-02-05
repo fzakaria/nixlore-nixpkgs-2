@@ -1,31 +1,16 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.heystone: fix darwin dylibs
-Date: Sun, 05 Feb 2023 05:18:34 +0000
-Message-ID: <214680.patch.32eecc6cc96b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.heystone: fix darwin dylibs
+Date: Sun, 05 Feb 2023 05:19:58 +0000
+Message-ID: <214680.c1416925953@nixpkgs.nixlore.dev>
 In-Reply-To: <214680@nixpkgs.nixlore.dev>
 References: <214680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214680/commits/32eecc6cc96ba426cda9a8e7ab66d931eb141cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214680#issuecomment-1416925953
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-darwin.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 2c40ee7711ee..2ea7f41ed79f 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -311,6 +311,8 @@ self: super: ({
-   # https://github.com/NixOS/nixpkgs/issues/149692
-   Agda = removeConfigureFlag "-foptimise-heavily" super.Agda;
- 
-+  heystone = addBuildTool pkgs.fixDarwinDylibNames super.heystone;
-+
- } // lib.optionalAttrs pkgs.stdenv.isx86_64 {  # x86_64-darwin
- 
-   # tests appear to be failing to link or something:
+@ofborg build haskellPackages.heystone
+@ofborg build haskellPackages.bytepatch
