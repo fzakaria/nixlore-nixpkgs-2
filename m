@@ -1,17 +1,23 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] services.openssh: rename several settings
-Date: Sun, 05 Feb 2023 22:07:40 +0000
-Message-ID: <211991.c1418277762@nixpkgs.nixlore.dev>
-In-Reply-To: <211991@nixpkgs.nixlore.dev>
-References: <211991@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 22:08:02 +0000
+Message-ID: <211991.rc1096817026@nixpkgs.nixlore.dev>
+In-Reply-To: <211991.rc1096800539@nixpkgs.nixlore.dev>
+References: <211991@nixpkgs.nixlore.dev> <211991.rc1096800539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211991#issuecomment-1418277762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211991#discussion_r1096817026
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is no reason to seek equality between them. One is a server/daemon, other is a client. They are different programs to different (albeit related) purposes.
+> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+> @@ -124,7 +124,17 @@ In addition to numerous new and upgraded packages, this release has the followin
+>  
+>  - The module `usbmuxd` now has the ability to change the package used by the daemon. In case you're experiencing issues with `usbmuxd` you can try an alternative program like `usbmuxd2`. Available as [services.usbmuxd.package](#opt-services.usbmuxd.package)
+>  
+> -- A few openssh options have been moved from extraConfig to the new freeform option `settings` and renamed as follow: `services.openssh.kbdInteractiveAuthentication` to `services.openssh.settings.KbdInteractiveAuthentication`, `services.openssh.passwordAuthentication` to `services.openssh.settings.PasswordAuthentication`, `services.openssh.useDns` to `services.openssh.settings.UseDns`, `services.openssh.permitRootLogin` to `services.openssh.settings.PermitRootLogin`, `services.openssh.logLevel` to `services.openssh.settings.LogLevel`.
+> +- A few openssh options have been moved from extraConfig to the new freeform option `settings` and renamed as follow:
 
-except they are both using openssh aka the same program ? Hence most options have similar names. True for forwardX11 and X11Forwarding though ! anyway it's not like I want to do the work, it's just sthg I wanted to mention. This MR is ready from my point of view so far.
+dome
