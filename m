@@ -1,48 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pikepdf: 6.2.9 -> 7.0.0
-Date: Sun, 05 Feb 2023 05:08:10 +0000
-Message-ID: <214672.c1416924533@nixpkgs.nixlore.dev>
-In-Reply-To: <214672@nixpkgs.nixlore.dev>
-References: <214672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.snowflake-connector-python: 2.9.0 -> 3.0.0
+Date: Sun, 05 Feb 2023 05:11:02 +0000
+Message-ID: <214623.c1416924897@nixpkgs.nixlore.dev>
+In-Reply-To: <214623@nixpkgs.nixlore.dev>
+References: <214623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214672#issuecomment-1416924533
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214623#issuecomment-1416924897
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- python311Packages.graphite-web
-
-  26 packages built:
-
-- glaxnimate
-- img2pdf (python310Packages.img2pdf)
-- manga-cli
-- mirage-im
-- ocrmypdf (python310Packages.ocrmypdf)
-- paperless-ngx
-- pdfarranger
-- python310Packages.Nikola
-- python310Packages.cairocffi
-- python310Packages.cairosvg
-- python310Packages.graphite-web
-- python310Packages.pikepdf
-- python310Packages.pygal
-- python310Packages.wavedrom
-- python311Packages.Nikola
-- python311Packages.cairocffi
-- python311Packages.cairosvg
-- python311Packages.img2pdf
-- python311Packages.ocrmypdf
-- python311Packages.pikepdf
-- python311Packages.pygal
-- python311Packages.wavedrom
-- qtile
-- skytemple
-- streamdeck-ui
-- xsser
+```
+Requirement already satisfied: sqlalchemy<2.0.0,>=1.4.0 in /nix/store/22zyg56741pzh40mly5civwnyq74x2j4-python3.11-SQLAlchemy-1.4.46/lib/python3.11/site-packages (from snowflake-sqlalchemy==1.4.5) (1.4.46)
+ERROR: Could not find a version that satisfies the requirement snowflake-connector-python<3.0.0 (from snowflake-sqlalchemy) (from versions: none)
+ERROR: No matching distribution found for snowflake-connector-python<3.0.0
+```
