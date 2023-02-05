@@ -1,30 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.img2pdf: skip failing tests
-Date: Sun, 05 Feb 2023 03:27:00 +0000
-Message-ID: <214665.patch.44c544f3dc1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] imagemagick: add img2pdf to passthru.tests
+Date: Sun, 05 Feb 2023 03:27:01 +0000
+Message-ID: <214665.patch.22a71e2ab698@nixpkgs.nixlore.dev>
 In-Reply-To: <214665@nixpkgs.nixlore.dev>
 References: <214665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214665/commits/44c544f3dc1f09e87315e8f38f85210179a38bed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214665/commits/22a71e2ab698e3898f06054e003370e90771d081
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/img2pdf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/graphics/ImageMagick/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index 93cc6453f978..0450dee30b46 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -61,6 +61,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 021426b25113..7b820c0e98a4 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -30,6 +30,7 @@
+ , Foundation
+ , testers
+ , imagemagick
++, python3
+ }:
  
-   disabledTests = [
-     "test_tiff_rgb"
-+    "test_png_gray1"  # https://gitlab.mister-muffin.de/josch/img2pdf/issues/154
-   ];
+ assert libXtSupport -> libX11Support;
+@@ -122,8 +123,10 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
-   pythonImportsCheck = [ "img2pdf" ];
+-  passthru.tests.version =
+-    testers.testVersion { package = imagemagick; };
++  passthru.tests = {
++    version = testers.testVersion { package = imagemagick; };
++    inherit (python3.pkgs) img2pdf;
++  };
+ 
+   meta = with lib; {
+     homepage = "http://www.imagemagick.org/";
