@@ -1,43 +1,34 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "wallabag: Drop swiftmailer patch"
-Date: Sun, 05 Feb 2023 16:12:44 +0000
-Message-ID: <214775.patch.a4764363a2d2@nixpkgs.nixlore.dev>
-In-Reply-To: <214775@nixpkgs.nixlore.dev>
-References: <214775@nixpkgs.nixlore.dev>
+Subject: textadept-12.0
+Date: Sun, 05 Feb 2023 16:15:18 +0000
+Message-ID: <214776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214775/commits/a4764363a2d256669c2fce2c9a202eba66d6a387
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214776
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is still needed in 2.5.3.
-It was removed because it did not apply to previous tarball,
-which was accidentally generated from wrong branch.
-It applies again after 2692bb8570e09a255a2e81a6f2f911df9d6b9ef4.
+_Note: At the time of opening this issue, the new release isn't available yet. I've started working on the new package, but since there are some significant changes, I wanted to get some feedback. I thought the best way to do that was to create a pull request for people to comment on. (If there's a better way to do this, let me know.)_
 
-This reverts commit 91391118c7a19c11f9cf2b95f6d0b84dfe04794e.
+###### Checklist
+
+- [x ] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [ x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: textadept
+current version: 11.4
+desired version: 12.0
+
+###### Notify maintainers
+
+maintainers: @raskin @mirrexagon @patricksjackson
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
 ---
- pkgs/servers/web-apps/wallabag/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-index fda8dda9891a..956f33ca7404 100644
---- a/pkgs/servers/web-apps/wallabag/default.nix
-+++ b/pkgs/servers/web-apps/wallabag/default.nix
-@@ -32,6 +32,14 @@ stdenv.mkDerivation {
- 
-   patches = [
-     ./wallabag-data.patch # exposes $WALLABAG_DATA
-+
-+    # Use sendmail from php.ini instead of FHS path.
-+    (fetchpatch {
-+      url = "https://github.com/symfony/swiftmailer-bundle/commit/31a4fed8f621f141ba70cb42ffb8f73184995f4c.patch";
-+      stripLen = 1;
-+      extraPrefix = "vendor/symfony/swiftmailer-bundle/";
-+      sha256 = "rxHiGhKFd/ZWnIfTt6omFLLoNFlyxOYNCHIv/UtxCho=";
-+    })
-   ];
- 
-   dontBuild = true;
+GitHub: https://github.com/NixOS/nixpkgs/issues/214776
