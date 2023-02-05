@@ -1,28 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Sun, 05 Feb 2023 12:02:23 +0000
-Message-ID: <213832.rc1096672927@nixpkgs.nixlore.dev>
-In-Reply-To: <213832.patch.6d3840a67f7a@nixpkgs.nixlore.dev>
-References: <213832@nixpkgs.nixlore.dev> <213832.patch.6d3840a67f7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson.setupHook: prefer meson commands over ninja
+Date: Sun, 05 Feb 2023 12:43:04 +0000
+Message-ID: <213845.rc1096678948@nixpkgs.nixlore.dev>
+In-Reply-To: <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
+References: <213845@nixpkgs.nixlore.dev> <213845.patch.3dea1c240461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1096672927
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213845#discussion_r1096678948
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typepy/default.nix b/pkgs/development/python-modules/typepy/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +, fetchFromGitHub
-> +, lib
-> +
-> +, mbstrdecoder
-> +, python-dateutil
-> +, pytz
-> +, packaging
-> +
+> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+> @@ -28,9 +28,39 @@ mesonConfigurePhase() {
+>          echo "meson: enabled parallel building"
+>      fi
+>  
+> +    if [[ ${checkPhase-ninjaCheckPhase} = ninjaCheckPhase && -z $dontUseMesonCheck ]]; then
+> +        checkPhase=mesonCheckPhase
+> +    fi
 
-```suggestion
-```
+Having this in `configurePhase` will only work when it is not overridden. But I probably would not bother with this too much until someone comes up with an use case.
