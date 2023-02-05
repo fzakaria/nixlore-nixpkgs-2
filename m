@@ -1,17 +1,28 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytelegrambotapi: 4.9.0 -> 4.10.0
-Date: Sun, 05 Feb 2023 18:07:00 +0000
-Message-ID: <214784.r1284322456@nixpkgs.nixlore.dev>
-In-Reply-To: <214784@nixpkgs.nixlore.dev>
-References: <214784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.accelerate: init at 0.16.0
+Date: Sun, 05 Feb 2023 18:14:13 +0000
+Message-ID: <214694.rc1096777010@nixpkgs.nixlore.dev>
+In-Reply-To: <214694.patch.b447ddeec57f@nixpkgs.nixlore.dev>
+References: <214694@nixpkgs.nixlore.dev> <214694.patch.b447ddeec57f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214784#pullrequestreview-1284322456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214694#discussion_r1096777010
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
+> +, numpy
+> +, packaging
+> +, psutil
+> +, pytorch
 
-Fails to build on Darwin.
+```suggestion
+, torch
+```
+`pytorch` is just an alias
