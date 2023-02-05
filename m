@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: 2021.2 -> 2022.3.0
-Date: Sun, 05 Feb 2023 15:32:53 +0000
-Message-ID: <214574.c1418049137@nixpkgs.nixlore.dev>
-In-Reply-To: <214574@nixpkgs.nixlore.dev>
-References: <214574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchers: document requireFile
+Date: Sun, 05 Feb 2023 15:35:51 +0000
+Message-ID: <214763.rc1096725035@nixpkgs.nixlore.dev>
+In-Reply-To: <214763.rc1096719022@nixpkgs.nixlore.dev>
+References: <214763@nixpkgs.nixlore.dev> <214763.rc1096719022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214574#issuecomment-1418049137
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214763#discussion_r1096725035
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing hash mismatches between different machines and ofborg, likely due to `leaveDotGit`. Retrying a build without it.
+> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
+> @@ -163,3 +163,30 @@ or "hg"), `domain` and `fetchSubmodules`.
+> [...]
+> +```
+> +***
+> +Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.
+> +Please go to https://www.oracle.com/java/technologies/javase-jdk11-downloads.html to download it yourself, and add it to the Nix store
+> +using either
+> +  nix-store --add-fixed sha256 jdk-11.0.10_linux-x64_bin.tar.gz
+> +or
+> +  nix-prefetch-url --type sha256 file:///path/to/jdk-11.0.10_linux-x64_bin.tar.gz
+
+This isn't an innovation of mine, this is just example output from it :sweat_smile: 
+`nix-prefetch-url` is part of Nix :)
