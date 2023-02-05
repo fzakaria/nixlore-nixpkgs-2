@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptsd: 0.5.1 -> 1.0.0
-Date: Sun, 05 Feb 2023 15:11:55 +0000
-Message-ID: <214084.rc1096719206@nixpkgs.nixlore.dev>
-In-Reply-To: <214084.rc1096675322@nixpkgs.nixlore.dev>
-References: <214084@nixpkgs.nixlore.dev> <214084.rc1096675322@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.38.3_=E2=86=92_2.38.4?=
+Date: Sun, 05 Feb 2023 15:30:54 +0000
+Message-ID: <214290.merged.1675611054@nixpkgs.nixlore.dev>
+In-Reply-To: <214290@nixpkgs.nixlore.dev>
+References: <214290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214084#discussion_r1096719206
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214290
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
-> @@ -1,37 +1,67 @@
-> [...]
-> +      #--replace "install_dir: rulesdir" "install_dir: datadir" \
->    '';
-> +
->    mesonFlags = [
->      "-Dservice_manager=systemd"
->      "-Dsample_config=false"
-> -    "-Ddebug_tool=false"
-> +    "-Ddebug_tools="
-
-No, it's an empty list.
+Merged into master as 5c15dff5959f3d09c0892c97d5e705980bbf91d8.
