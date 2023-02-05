@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nebula: don't run as root; add relay support
-Date: Sun, 05 Feb 2023 02:46:44 +0000
-Message-ID: <208189.c1416907263@nixpkgs.nixlore.dev>
-In-Reply-To: <208189@nixpkgs.nixlore.dev>
-References: <208189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] privacyidea: 3.7.4 -> 3.8
+Date: Sun, 05 Feb 2023 14:07:47 +0000
+Message-ID: <208289.c1417943598@nixpkgs.nixlore.dev>
+In-Reply-To: <208289@nixpkgs.nixlore.dev>
+References: <208289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208189#issuecomment-1416907263
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208289#issuecomment-1417943598
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1795
+DB migration problem is fixed, should be fine now.
