@@ -1,49 +1,41 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "b-eyselein" <b-eyselein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flightgear: 2020.3.13 -> 2020.3.17
-Date: Sun, 05 Feb 2023 09:28:09 +0000
-Message-ID: <214713.patch.ca9285e5f0bd@nixpkgs.nixlore.dev>
-In-Reply-To: <214713@nixpkgs.nixlore.dev>
-References: <214713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv 1.17.2 -> 1.17.3
+Date: Sun, 05 Feb 2023 09:32:53 +0000
+Message-ID: <214714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214713/commits/ca9285e5f0bd89b41ca21d175fe3044b36c98fa1
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214714
+X-GitHub-Login: b-eyselein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/flightgear/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index bf94dfa067f6..eb39b3e19a71 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "2020.3.13";
-+  version = "2020.3.17";
-   shortVersion = builtins.substring 0 6 version;
-   data = stdenv.mkDerivation rec {
-     pname = "flightgear-data";
-@@ -14,7 +14,7 @@ let
- 
-     src = fetchurl {
-       url = "mirror://sourceforge/flightgear/release-${shortVersion}/FlightGear-${version}-data.txz";
--      sha256 = "sha256-C3iUVA7IJQ77OdXcaBnSpDphMFjmFZmn0nozQvdxSJM=";
-+      sha256 = "sha256-Kl66K5rmejaRKFgzps4/a73z8gIp9YcdfJQOFR1U2Og=";
-     };
- 
-     dontUnpack = true;
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/flightgear/release-${shortVersion}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-Zhq/r0davIz9G6tXVZRp76ZivG0D9Y6Nl3OFAD/lqow=";
-+    sha256 = "sha256-ZnDe3qyiaDrKd/nwa/nR2AYq4yoqVFnd3IqgmJxfGFQ=";
-   };
- 
-   # Of all the files in the source and data archives, there doesn't seem to be
+Update MakeMKV from 1.17.2 to 1.17.3 since older versions stop working as soon as new version is released.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214714
+base-commit: ecf734051b1cebadabc32c3454198b2bd9365575
