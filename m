@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailman: 3.3.5 -> 3.3.8
-Date: Sun, 05 Feb 2023 17:55:42 +0000
-Message-ID: <212926.rc1096768291@nixpkgs.nixlore.dev>
+Date: Sun, 05 Feb 2023 19:13:54 +0000
+Message-ID: <212926.rc1096792414@nixpkgs.nixlore.dev>
 In-Reply-To: <212926.rc1096647353@nixpkgs.nixlore.dev>
 References: <212926@nixpkgs.nixlore.dev> <212926.rc1096647353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212926#discussion_r1096768291
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212926#discussion_r1096792414
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  # 'runner' scripts.
 > -  dontWrapPythonPrograms = true;
 
-Did you test whether the NixOS module still works?
+I couldnt find any nixos tests for mailman
