@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fakeredis: 2.6.0 -> 2.7.1
-Date: Sun, 05 Feb 2023 16:01:57 +0000
-Message-ID: <214772.patch.199418b9f807@nixpkgs.nixlore.dev>
-In-Reply-To: <214772@nixpkgs.nixlore.dev>
-References: <214772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initool: init at 0.10.0
+Date: Sun, 05 Feb 2023 16:02:05 +0000
+Message-ID: <214575.merged.1675612925@nixpkgs.nixlore.dev>
+In-Reply-To: <214575@nixpkgs.nixlore.dev>
+References: <214575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214772/commits/199418b9f80743a7d55fa8315758bd74b2a67e6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214575
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fakeredis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
-index d4a878b6a15f..f23269a3b28e 100644
---- a/pkgs/development/python-modules/fakeredis/default.nix
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "fakeredis";
--  version = "2.6.0";
-+  version = "2.7.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "dsoftwareinc";
-     repo = "fakeredis-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-COGzi/zK6ss47Qi2ll2e92V5WzzxdM5Z5cNmX3b1EH0=";
-+    hash = "sha256-4g97cqMwtSLhDOVwBrunsq+JQ33BfeKcP0fJP4N48d8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 217838ce4754cd709550a9b268d6959c65e1b2e6.
