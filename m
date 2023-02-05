@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.deepdiff: 6.2.1 -> 6.2.3
-Date: Sun, 05 Feb 2023 17:52:11 +0000
-Message-ID: <214681.rc1096766622@nixpkgs.nixlore.dev>
-In-Reply-To: <214681.patch.3a0046c12be4@nixpkgs.nixlore.dev>
-References: <214681@nixpkgs.nixlore.dev> <214681.patch.3a0046c12be4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanboard: remove
+Date: Sun, 05 Feb 2023 17:53:06 +0000
+Message-ID: <214791.r1284320261@nixpkgs.nixlore.dev>
+In-Reply-To: <214791@nixpkgs.nixlore.dev>
+References: <214791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214681#discussion_r1096766622
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214791#pullrequestreview-1284320261
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deepdiff/default.nix b/pkgs/development/python-modules/deepdiff/default.nix
-> @@ -14,16 +15,14 @@
-> [...]
->    disabled = pythonOlder "3.7";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "seperman";
-> -    repo = "deepdiff";
-> -    rev = "refs/tags/${version}";
-> -    hash = "sha256-AKah3A9srKm/cFWM7IiZ7JxQ8s0KTuh8VLKOymsDgnA=";
-> +  src = fetchPypi {
+Approved.
 
-Why not stick with `fetchFromGitHub`?
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
