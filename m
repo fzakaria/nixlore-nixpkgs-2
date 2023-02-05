@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbmc: 5.74.0 -> 5.76.1
-Date: Sun, 05 Feb 2023 14:00:15 +0000
-Message-ID: <214754.patch.eed37a84270d@nixpkgs.nixlore.dev>
-In-Reply-To: <214754@nixpkgs.nixlore.dev>
-References: <214754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.dvc-data: 0.36.2 -> 0.38.1
+Date: Sun, 05 Feb 2023 14:00:40 +0000
+Message-ID: <214755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214754/commits/eed37a84270d43e9b619f5dd46745f08380b96db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214755
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/cbmc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* python311Packages.dvc-data: 0.36.2 -> 0.38.1
+* python311Packages.dvc-objects: 0.19.0 -> 0.19.3
+* python311Packages.sqltrie: 0.0.27 -> 0.0.28
 
-diff --git a/pkgs/applications/science/logic/cbmc/default.nix b/pkgs/applications/science/logic/cbmc/default.nix
-index 4009761e8dc3..ba5719012ed6 100644
---- a/pkgs/applications/science/logic/cbmc/default.nix
-+++ b/pkgs/applications/science/logic/cbmc/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cbmc";
--  version = "5.74.0";
-+  version = "5.76.1";
- 
-   src = fetchFromGitHub {
-     owner = "diffblue";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-n4a/0Ak2psHDCXykVSPYavuIl22uq2ZP7LUcdSzg1ow=";
-+    sha256 = "sha256-OVOoAfoqev33c7pIzBGK9HD+zgji/+BWKD33RYJaSDc=";
-   };
- 
-   nativeBuildInputs = [
+fixes #215100
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214755
+base-commit: dea686d37fb4843e6b98e401b87d36fd719b64fe
