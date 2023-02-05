@@ -1,43 +1,21 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] python3.pkgs.pygobject: remove obsolete gobject-introspection build input
-Date: Sun, 05 Feb 2023 16:45:55 +0000
-Message-ID: <214782.patch.309e4dc8b99f@nixpkgs.nixlore.dev>
-In-Reply-To: <214782@nixpkgs.nixlore.dev>
-References: <214782@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtbase: qmake looking for lrelease in wrong package
+Date: Sun, 05 Feb 2023 16:47:58 +0000
+Message-ID: <214765.c1418141818@nixpkgs.nixlore.dev>
+In-Reply-To: <214765@nixpkgs.nixlore.dev>
+References: <214765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214782/commits/309e4dc8b99f9648c125ffde1430578674602c11
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214765#issuecomment-1418141818
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since b2f9cd34e75 ("gobject-introspection: use wrapper.nix for the
-native package too so we can propagate the dev output"),
-gobject-introspection doesn't need to be included in buildInputs when
-it's in nativeBuildInputs, as it's propagated from the setup hook.
+`QMAKE_LRELEASE` is determined by QMake itself.
 
-Removing the build input fixes evaluation in buildPackages when
-cross-compiling to platforms that gobject-introspection is unsupported
-on, like ghcjs.
+`/nix/store/axbwbk9697fzj4akqajbh1sw653c72yl-qtbase-6.4.2-dev/mkspecs/features/lrelease.prf:10:qtPrepareTool(QMAKE_LRELEASE, lrelease)`
+`/nix/store/axbwbk9697fzj4akqajbh1sw653c72yl-qtbase-6.4.2-dev/mkspecs/features/qt_functions.prf:90:defineTest(qtPrepareTool) {`
 
-Tested building natively on x86_64-linux, in
-pkgsCross.aarch64-multiplatform, and in pkgsCross.ghcjs.buildPackages.
----
- pkgs/development/python-modules/pygobject/3.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pygobject/3.nix b/pkgs/development/python-modules/pygobject/3.nix
-index 20c45462d9ed..893fd1e64564 100644
---- a/pkgs/development/python-modules/pygobject/3.nix
-+++ b/pkgs/development/python-modules/pygobject/3.nix
-@@ -42,8 +42,7 @@ buildPythonPackage rec {
-   ];
- 
-   buildInputs = [
--    # # .so files link to these
--    gobject-introspection
-+    # # .so files link to this
-     glib
-   ] ++ lib.optionals stdenv.isDarwin [
-     ncurses
+Qt5's `qtPrepareTool` is patched to deal with the binary fragmentation, is Qt6 perhaps missing that patching?
+[pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0003-qtbase-mkspecs.patch](https://github.com/NixOS/nixpkgs/blob/216fbe09999764469066b1ccf05dcff45cf078e7/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/0003-qtbase-mkspecs.patch#L371-L409)
