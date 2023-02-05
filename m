@@ -1,25 +1,111 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] services.openssh: rename several settings
-Date: Sun, 05 Feb 2023 20:14:59 +0000
-Message-ID: <211991.rc1096800539@nixpkgs.nixlore.dev>
-In-Reply-To: <211991.patch.e3713941a75a@nixpkgs.nixlore.dev>
-References: <211991@nixpkgs.nixlore.dev> <211991.patch.e3713941a75a@nixpkgs.nixlore.dev>
+Subject: Re: dosbox-staging fails to build at final linking stage
+Date: Sun, 05 Feb 2023 20:22:52 +0000
+Message-ID: <211676.c1418256033@nixpkgs.nixlore.dev>
+In-Reply-To: <211676@nixpkgs.nixlore.dev>
+References: <211676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211991#discussion_r1096800539
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211676#issuecomment-1418256033
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -124,7 +124,17 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - The module `usbmuxd` now has the ability to change the package used by the daemon. In case you're experiencing issues with `usbmuxd` you can try an alternative program like `usbmuxd2`. Available as [services.usbmuxd.package](#opt-services.usbmuxd.package)
->  
-> -- A few openssh options have been moved from extraConfig to the new freeform option `settings` and renamed as follow: `services.openssh.kbdInteractiveAuthentication` to `services.openssh.settings.KbdInteractiveAuthentication`, `services.openssh.passwordAuthentication` to `services.openssh.settings.PasswordAuthentication`, `services.openssh.useDns` to `services.openssh.settings.UseDns`, `services.openssh.permitRootLogin` to `services.openssh.settings.PermitRootLogin`, `services.openssh.logLevel` to `services.openssh.settings.LogLevel`.
-> +- A few openssh options have been moved from extraConfig to the new freeform option `settings` and renamed as follow:
+In the meantime I have a custom package of a newer dosbox-staging version that builds properly:
 
-```suggestion
-- A few openssh options have been moved from extraConfig to the new freeform option `settings` and renamed as follows:
+`pkgs/dosbox-staging/default.nix`:
+```
+{ stdenv
+, fetchFromGitHub
+, gtest
+, makeWrapper
+, meson
+, ninja
+, pkg-config
+, alsa-lib
+, fluidsynth
+, glib
+, libmt32emu
+, libogg
+, libpng
+, libslirp
+, opusfile
+, SDL2
+, SDL2_image
+, SDL2_net
+, speexdsp
+, my
+}:
+
+stdenv.mkDerivation rec {
+  pname = "dosbox-staging";
+  version = "0.80.1";
+
+  src = fetchFromGitHub {
+    owner = pname;
+    repo = pname;
+    rev = "v${version}";
+    hash = "sha256-I90poBeLSq1c8PXyjrx7/UcbfqFNnnNiXfJdWhLPGMc=";
+  };
+
+  nativeBuildInputs = [
+    gtest
+    makeWrapper
+    meson
+    ninja
+    pkg-config
+  ];
+
+  buildInputs = [
+    alsa-lib
+    fluidsynth
+    glib
+    libmt32emu
+    libogg
+    libpng
+    libslirp
+    opusfile
+    SDL2
+    SDL2_image
+    SDL2_net
+    speexdsp
+    my.iir1
+  ];
+
+  NIX_CFLAGS_COMPILE = [
+    "-I${SDL2_image}/include/SDL2"
+    "-I${SDL2_net}/include/SDL2"
+  ];
+
+  enableParallelBuilding = true;
+
+  postFixup = ''
+    mv $out/bin/dosbox $out/bin/${pname}
+    makeWrapper $out/bin/dosbox-staging $out/bin/dosbox
+  '';
+}
+```
+`pkgs/iir1/default.nix`:
+```
+{ stdenv
+, fetchFromGitHub
+, cmake
+}:
+
+stdenv.mkDerivation rec {
+  pname = "iir1";
+  version = "1.9.4";
+
+  src = fetchFromGitHub {
+    owner = "berndporr";
+    repo = pname;
+    rev = "${version}";
+    hash = "sha256-T8gl51IkZIGq+6D5ge4Kb3wm5aw7Rhphmnf6TTGwHbs=";
+  };
+
+  nativeBuildInputs = [
+    cmake
+  ];
+}
 ```
