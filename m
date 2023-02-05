@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages: don't depend on contextlib2
-Date: Sun, 05 Feb 2023 18:17:59 +0000
-Message-ID: <214700.rc1096778676@nixpkgs.nixlore.dev>
-In-Reply-To: <214700.rc1096662817@nixpkgs.nixlore.dev>
-References: <214700@nixpkgs.nixlore.dev> <214700.rc1096662817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanboard: remove
+Date: Sun, 05 Feb 2023 18:21:42 +0000
+Message-ID: <214791.merged.1675621302@nixpkgs.nixlore.dev>
+In-Reply-To: <214791@nixpkgs.nixlore.dev>
+References: <214791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214700#discussion_r1096778676
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214791
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/schema/default.nix b/pkgs/development/python-modules/schema/default.nix
-> @@ -19,8 +19,12 @@ buildPythonPackage rec {
-> [...]
-> -  propagatedBuildInputs = [
-> -    contextlib2
-> +  nativeBuildInputs = [
-> +    pythonRelaxDepsHook
-> +  ];
-> +
-> +  pythonRemoveDeps = [
-> +    "contextlib2"
-
-Feel free to make a PR.
+Merged into master as 547f6ab7a24d4a6bb2793b573911188c7f8056e4.
