@@ -1,41 +1,47 @@
-From: "b-eyselein" <b-eyselein@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B6rn_Eyselein?= <bjoern.eyselein@uni-wuerzburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv 1.17.2 -> 1.17.3
-Date: Sun, 05 Feb 2023 09:32:53 +0000
-Message-ID: <214714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv 1.17.2 -> 1.17.3
+Date: Sun, 05 Feb 2023 09:32:54 +0000
+Message-ID: <214714.patch.85a8663d5cf6@nixpkgs.nixlore.dev>
+In-Reply-To: <214714@nixpkgs.nixlore.dev>
+References: <214714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214714/commits/85a8663d5cf661b7a0a36912130c6cefb2504171
 X-GitHub-Login: b-eyselein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update MakeMKV from 1.17.2 to 1.17.3 since older versions stop working as soon as new version is released.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214714
-base-commit: ecf734051b1cebadabc32c3454198b2bd9365575
+ pkgs/applications/video/makemkv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+index d083f1eda20a..110c48c1e4ab 100644
+--- a/pkgs/applications/video/makemkv/default.nix
++++ b/pkgs/applications/video/makemkv/default.nix
+@@ -14,21 +14,21 @@
+ }:
+ 
+ let
+-  version = "1.17.2";
++  version = "1.17.3";
+   # Using two URLs as the first one will break as soon as a new version is released
+   src_bin = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
+     ];
+-    sha256 = "sha256-gACMzJ7oZCk/INSeJaV7GnF9hy/6F9d0QDLp5jPiF4k=";
++    sha256 = "1cd633bfb381faa4f22ab57f6b75053c1b18997c223ed7988896c8c15cd1bee0";
+   };
+   src_oss = fetchurl {
+     urls = [
+       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
+       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
+     ];
+-    sha256 = "sha256-qD+Kuz8j3vDch4PlNQYqdbffL3YSKRqKg6IfkLk/LaQ=";
++    sha256 = "16be3ee29c1dd3d5292f793e9f5efbcd30a59bf035de79586e9afbfa98a6a4cb";
+   };
+ 
+ in mkDerivation {
