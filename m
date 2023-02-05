@@ -1,38 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.rflink: fix build
-Date: Sun, 05 Feb 2023 18:56:45 +0000
-Message-ID: <214798.patch.9413ef6725d1@nixpkgs.nixlore.dev>
-In-Reply-To: <214798@nixpkgs.nixlore.dev>
-References: <214798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: depend on libiconv unconditionally
+Date: Sun, 05 Feb 2023 18:59:05 +0000
+Message-ID: <214785.merged.1675623545@nixpkgs.nixlore.dev>
+In-Reply-To: <214785@nixpkgs.nixlore.dev>
+References: <214785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214798/commits/9413ef6725d167989bdb014eb712b120ab12dee5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214785
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rflink/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/development/python-modules/rflink/default.nix b/pkgs/development/python-modules/rflink/default.nix
-index a751ef1d4c0e..8c02dd5393ed 100644
---- a/pkgs/development/python-modules/rflink/default.nix
-+++ b/pkgs/development/python-modules/rflink/default.nix
-@@ -23,6 +23,15 @@ buildPythonPackage rec {
-     sha256 = "sha256-BNKcXtsBB90KQe4HXmfJ7H3yepk1dEkozSEy5v8KSAA=";
-   };
- 
-+  patches = [
-+    # https://github.com/aequitas/python-rflink/pull/70
-+    (fetchpatch {
-+      name = "python311-compat.patch";
-+      url = "https://github.com/aequitas/python-rflink/commit/ba807ddd2fde823b8d50bc50bb500a691d9e331f.patch";
-+      hash = "sha256-4Wh7b7j8qsvzYKdFwaY+B5Jd8EkyjAe1awlY0BDu2YA=";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     async-timeout
-     docopt
+Merged into staging as 617742df4eda1c6dea80f54fcb0d179b1e2c314e.
