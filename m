@@ -1,43 +1,41 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "Tom Hubrecht" <tom@hubrecht.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/onlyoffice: Fix initial permissions for the documentserver data
-Date: Sun, 05 Feb 2023 08:23:48 +0000
-Message-ID: <214702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/onlyoffice: Fix initial permissions for the documentserver data
+Date: Sun, 05 Feb 2023 08:23:49 +0000
+Message-ID: <214702.patch.405984ac1329@nixpkgs.nixlore.dev>
+In-Reply-To: <214702@nixpkgs.nixlore.dev>
+References: <214702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214702/commits/405984ac1329482fd1bab2840fcd7d5be2ffbc26
 X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Change the permissions of `/var/lib/onlyoffice/documentserver` from `rwx------` to `rwx--x---` so that nginx can access files under `/var/lib/onlyoffice/documentserver/App_Data` and that onlyoffice works out of the box.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @SuperSandro2000
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214702
-base-commit: db4c7e83212fa291bdb86a8cb6a5b42eebcd7b70
+ nixos/modules/services/web-apps/onlyoffice.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+index 79ed3e43dd18..6a8a28185b5b 100644
+--- a/nixos/modules/services/web-apps/onlyoffice.nix
++++ b/nixos/modules/services/web-apps/onlyoffice.nix
+@@ -229,6 +229,9 @@ in
+             cp -r ${cfg.package}/etc/onlyoffice/documentserver/* /run/onlyoffice/config/
+             chmod u+w /run/onlyoffice/config/default.json
+ 
++            # Allow members of the onlyoffice group to serve files under /var/lib/onlyoffice/documentserver/App_Data
++            chmod g+x /var/lib/onlyoffice/documentserver
++
+             cp /run/onlyoffice/config/default.json{,.orig}
+ 
+             # for a mapping of environment variables from the docker container to json options see
+@@ -284,6 +287,8 @@ in
+         group = "onlyoffice";
+         isSystemUser = true;
+       };
++
++      nginx.extraGroups = [ "onlyoffice" ];
+     };
+ 
+     users.groups.onlyoffice = { };
