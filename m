@@ -1,28 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchers: document requireFile
-Date: Sun, 05 Feb 2023 15:35:51 +0000
-Message-ID: <214763.rc1096725035@nixpkgs.nixlore.dev>
-In-Reply-To: <214763.rc1096719022@nixpkgs.nixlore.dev>
-References: <214763@nixpkgs.nixlore.dev> <214763.rc1096719022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 22.05.7.1 -> 22.05.8.1
+Date: Sun, 05 Feb 2023 15:36:23 +0000
+Message-ID: <214741.merged.1675611383@nixpkgs.nixlore.dev>
+In-Reply-To: <214741@nixpkgs.nixlore.dev>
+References: <214741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214763#discussion_r1096725035
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214741
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-> @@ -163,3 +163,30 @@ or "hg"), `domain` and `fetchSubmodules`.
-> [...]
-> +```
-> +***
-> +Unfortunately, we cannot download file jdk-11.0.10_linux-x64_bin.tar.gz automatically.
-> +Please go to https://www.oracle.com/java/technologies/javase-jdk11-downloads.html to download it yourself, and add it to the Nix store
-> +using either
-> +  nix-store --add-fixed sha256 jdk-11.0.10_linux-x64_bin.tar.gz
-> +or
-> +  nix-prefetch-url --type sha256 file:///path/to/jdk-11.0.10_linux-x64_bin.tar.gz
-
-This isn't an innovation of mine, this is just example output from it :sweat_smile: 
-`nix-prefetch-url` is part of Nix :)
+Merged into master as 3ebb3918635e4660d947a3cbf74e84110c01183a.
