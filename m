@@ -1,69 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] changie: 1.11.0 -> 1.11.1
-Date: Sun, 05 Feb 2023 22:44:46 +0000
-Message-ID: <214831.patch.9401837d22a7@nixpkgs.nixlore.dev>
-In-Reply-To: <214831@nixpkgs.nixlore.dev>
-References: <214831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox-syncserver: enable recommendedProxySettings
+Date: Sun, 05 Feb 2023 22:47:09 +0000
+Message-ID: <214826.c1418285999@nixpkgs.nixlore.dev>
+In-Reply-To: <214826@nixpkgs.nixlore.dev>
+References: <214826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214831/commits/9401837d22a77468fab610d2c441bb77ee340f60
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214826#issuecomment-1418285999
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/miniscruff/changie/compare/v1.11.0...v1.11.1
+> Maybe you've enabled recommendedProxySettings globally (`services.nginx.recommendedProxySettings`)?
 
-Changelog: https://github.com/miniscruff/changie/blob/v1.11.1/CHANGELOG.md
----
- pkgs/development/tools/changie/default.nix | 23 ++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/changie/default.nix b/pkgs/development/tools/changie/default.nix
-index d108422919f9..79d105128ba9 100644
---- a/pkgs/development/tools/changie/default.nix
-+++ b/pkgs/development/tools/changie/default.nix
-@@ -1,24 +1,39 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+}:
- 
- buildGoModule rec {
-   pname = "changie";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "miniscruff";
-     repo = pname;
--    sha256 = "sha256-hnRK9pj5NruSRvo2oetyRMVwhO7T/wSEZjcbYHb7ZUY=";
-+    sha256 = "sha256-IZiGNmVEOJf7sqJHXCXxptfy79mSnyyyiqf+oS41MgI=";
-   };
- 
-   vendorSha256 = "sha256-0/3Ou8z6yLWhc81hdN2gkaFLLlKQWUGcIdvRHVLTrjQ=";
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-   ldflags = [ "-s" "-w" "-X=main.version=${version}" ];
- 
-+  postInstall = ''
-+    installShellCompletion --cmd changie \
-+      --bash <($out/bin/changie completion bash) \
-+      --fish <($out/bin/changie completion fish) \
-+      --zsh <($out/bin/changie completion zsh)
-+  '';
-+
-   meta = with lib; {
-+    description = "Automated changelog tool for preparing releases with lots of customization options";
-     homepage = "https://changie.dev";
-     changelog = "https://github.com/miniscruff/changie/blob/v${version}/CHANGELOG.md";
--    description = "Automated changelog tool for preparing releases with lots of customization options";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda matthiasbeyer ];
-   };
+indeed we have! so naturally we wouldn't see a change. :sweat_smile:
