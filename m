@@ -1,30 +1,17 @@
-From: "Thesola10" <Thesola10@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: allow mostly-static builds targeting Darwin
-Date: Sun, 05 Feb 2023 20:19:11 +0000
-Message-ID: <214611.c1418255169@nixpkgs.nixlore.dev>
-In-Reply-To: <214611@nixpkgs.nixlore.dev>
-References: <214611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-guest-oslogin: 20220721.00 -> 20230202.00
+Date: Sun, 05 Feb 2023 20:19:27 +0000
+Message-ID: <214697.c1418255228@nixpkgs.nixlore.dev>
+In-Reply-To: <214697@nixpkgs.nixlore.dev>
+References: <214697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214611#issuecomment-1418255169
-X-GitHub-Login: Thesola10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214697#issuecomment-1418255228
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently attempting to override builds on the basis that gcc actually discards `--static` on Darwin and thus produces dynamic binaries with static libraries, but I'm running into a bunch of infinite recursion errors.
+The `google-oslogin` VM test currently fails, which is fixed by https://github.com/NixOS/nixpkgs/pull/214811.
 
-My overlay for reference:
-```nix
-self: super:
-{ stdenv = super.stdenv //
-  { hostPlatform = super.stdenv.hostPlatform // { isStatic = true; };
-    targetPlatform = super.stdenv.targetPlatform // { isStatic = true; };
-  };
-  targetPackages = super.targetPackages //
-  { darwin = super.targetPackages.darwin //
-    { LibsystemCross = super.targetPackages.darwin.Libsystem;
-    };
-  };
-}
-```
+I cherry-picked both together and it succeeds with it, and as https://github.com/NixOS/nixpkgs/pull/214811 only fixes our mock server, we can merge this.
