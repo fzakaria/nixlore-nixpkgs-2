@@ -1,36 +1,45 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mininet is completely broken
-Date: Sun, 05 Feb 2023 10:53:04 +0000
-Message-ID: <214730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages: don't depend on contextlib2
+Date: Sun, 05 Feb 2023 10:53:42 +0000
+Message-ID: <214700.c1417438221@nixpkgs.nixlore.dev>
+In-Reply-To: <214700@nixpkgs.nixlore.dev>
+References: <214700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214730
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214700#issuecomment-1417438221
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In its current state, Mininet is unusable. The wrapper does not work correctly - the `mn` executable can't find the `mininet` modules. Moreover, it seems that the version of openswitch in nixpkgs is not compatible: it calls the `dpctl` command, and even symlinking `ovs-dpctl` to `dpctl` does not work, as the they use e.g. `deldp` instead of the current `del-dp`. Going through Mininet sources and install scripts, it looks like they use v1.4?
+Result of `nixpkgs-review pr 214700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set `programs.mininet.enable = true`
-2. run `sudo mn`
+  4 packages failed to build:
 
-### Notify maintainers
-@teto
+- checkov
+- python311Packages.cloudsplaining
+- python311Packages.emborg
+- python311Packages.quantiphy
 
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.2, NixOS, 22.11 (Raccoon)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"home-manager-21.11, nixos-21.11.334934.8a053bc2255, nixos-unstable-22.05pre342264.5b091d4fbe3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+  20 packages built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/214730
+- datalad
+- emborg (python310Packages.emborg)
+- internetarchive (python310Packages.internetarchive)
+- python310Packages.cloudsplaining
+- python310Packages.django_silk
+- python310Packages.duecredit
+- python310Packages.llfuse
+- python310Packages.parametrize-from-file
+- python310Packages.policy-sentry
+- python310Packages.quantiphy
+- python310Packages.schema
+- python310Packages.tubeup
+- python311Packages.django_silk
+- python311Packages.duecredit
+- python311Packages.internetarchive
+- python311Packages.llfuse
+- python311Packages.parametrize-from-file
+- python311Packages.policy-sentry
+- python311Packages.schema
+- python311Packages.tubeup
