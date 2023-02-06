@@ -1,70 +1,42 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simple-mtpfs: init at 0.4.0
-Date: Mon, 06 Feb 2023 13:07:46 +0000
-Message-ID: <214933.patch.7c193be7f389@nixpkgs.nixlore.dev>
-In-Reply-To: <214933@nixpkgs.nixlore.dev>
-References: <214933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-multiple-choice: make /nonexistent the default lib dir (fix #214724)
+Date: Mon, 06 Feb 2023 13:08:35 +0000
+Message-ID: <214934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214933/commits/7c193be7f389474514be260fe7b2f8077cc22df5
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214934
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filesystems/simple-mtpfs/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/filesystems/simple-mtpfs/default.nix
 
-diff --git a/pkgs/tools/filesystems/simple-mtpfs/default.nix b/pkgs/tools/filesystems/simple-mtpfs/default.nix
-new file mode 100644
-index 000000000000..3cb2aa97007b
---- /dev/null
-+++ b/pkgs/tools/filesystems/simple-mtpfs/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, autoreconfHook
-+, autoconf-archive
-+, pkg-config
-+, fuse
-+, libmtp
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "simple-mtpfs";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "phatina";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-vAqi2owa4LJK7y7S7TwkPAqDxzyHrZZBTu0MBwMT0gI=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config ];
-+  buildInputs = [ fuse libmtp ];
-+
-+  meta = with lib; {
-+    description = "Simple MTP fuse filesystem driver";
-+    homepage = "https://github.com/phatina/simple-mtpfs";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ laalsaas ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c56245676b56..a8c50b8dc949 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11868,6 +11868,8 @@ with pkgs;
- 
-   silver-searcher = callPackage ../tools/text/silver-searcher { };
- 
-+  simple-mtpfs = callPackage ../tools/filesystems/simple-mtpfs { };
-+
-   simpleproxy = callPackage ../tools/networking/simpleproxy { };
- 
-   simplescreenrecorder = libsForQt5.callPackage ../applications/video/simplescreenrecorder { };
+AMC will look for its libraries on the nix store path if and only iff its default lib dir doesn't exist.  The value for this variable was /lib/, which exists on some systems.  This commit changes it to /nonexistent, the "canonical non-existent home directory" per Debian policy, which probably won't exist anywhere.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214934
+base-commit: 2a595c9628608928c8fd9820d394c85f524a8f39
