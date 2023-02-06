@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/54] plasma5Packages.kguiaddons: depend on wayland-scanner
-Date: Mon, 06 Feb 2023 10:16:14 +0000
-Message-ID: <214906.patch.abea49c97730@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/54] plasma5Packages.kidletime: depend on wayland-scanner
+Date: Mon, 06 Feb 2023 10:16:15 +0000
+Message-ID: <214906.patch.3040aa615c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <214906@nixpkgs.nixlore.dev>
 References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/abea49c97730cac3a38e0bb23d814503a9dd1642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/3040aa615c1b8f69bf52313ccdba40712799b35a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,29 @@ Otherwise, wayland-scanner would be picked up from the wayland in
 buildInputs, which isn't cross-friendly and will stop working when we
 split wayland-scanner into a separate package.
 ---
- pkgs/development/libraries/kde-frameworks/kguiaddons.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/kde-frameworks/kidletime.nix            | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
-index 9254043117ae..61ccde59a7e8 100644
---- a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
-@@ -1,12 +1,12 @@
- { mkDerivation
--, extra-cmake-modules
+diff --git a/pkgs/development/libraries/kde-frameworks/kidletime.nix b/pkgs/development/libraries/kde-frameworks/kidletime.nix
+index 522e3a2a5de3..cbc94c1bd472 100644
+--- a/pkgs/development/libraries/kde-frameworks/kidletime.nix
++++ b/pkgs/development/libraries/kde-frameworks/kidletime.nix
+@@ -1,13 +1,12 @@
+-{
+-  mkDerivation,
+-  extra-cmake-modules,
+-  qtbase, qtx11extras,
+-  wayland, wayland-protocols, plasma-wayland-protocols
++{ mkDerivation
 +, extra-cmake-modules, wayland-scanner
- , qtbase, qtx11extras, wayland, plasma-wayland-protocols
++, qtbase, qtx11extras
++, wayland, wayland-protocols, plasma-wayland-protocols
  }:
  
  mkDerivation {
-   pname = "kguiaddons";
- 
+   pname = "kidletime";
 -  nativeBuildInputs = [ extra-cmake-modules ];
 +  nativeBuildInputs = [ extra-cmake-modules wayland-scanner ];
-   buildInputs = [ qtx11extras wayland plasma-wayland-protocols ];
+   buildInputs = [ qtx11extras wayland wayland-protocols plasma-wayland-protocols ];
    propagatedBuildInputs = [ qtbase ];
- 
+ }
