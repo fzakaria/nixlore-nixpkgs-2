@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "wayland: mark as broken on darwin""
-Date: Mon, 06 Feb 2023 09:10:44 +0000
-Message-ID: <214895.c1418746149@nixpkgs.nixlore.dev>
-In-Reply-To: <214895@nixpkgs.nixlore.dev>
-References: <214895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: `pihole-exporter` NixOS module
+Date: Mon, 06 Feb 2023 09:13:12 +0000
+Message-ID: <214809.rc1097116102@nixpkgs.nixlore.dev>
+In-Reply-To: <214809.rc1097091602@nixpkgs.nixlore.dev>
+References: <214809@nixpkgs.nixlore.dev> <214809.rc1097091602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214895#issuecomment-1418746149
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214809#discussion_r1097116102
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm also happy to go through and fix any incorrect occurrences on `wayland.meta.platforms` or similar — there seem to be a few but not that many.  But I'd leave it for a few days, because I'm about to PR full FreeBSD support for our Wayland package, including the libraries, and that'll make it easier to test what the actually supported platforms for each compositor are: just Linux, or Linux+FreeBSD.)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/pihole.nix b/nixos/modules/services/monitoring/prometheus/exporters/pihole.nix
+> @@ -6,68 +6,72 @@ let
+>    cfg = config.services.prometheus.exporters.pihole;
+>  in
+>  {
+> +  imports = [
+> +    (mkRemovedOptionModule [ "interval"] "This option has been removed.")
+> +     ({ options.warnings = options.warnings; options.assertions = options.assertions; })
+
+The way below is correct, I believe. And there's no need to do that options.warnings thing.
+```
+mkRemovedOptionModule [ "prometheus" "exporters" "pihole" "interval" ] "This option has been removed."
+```
