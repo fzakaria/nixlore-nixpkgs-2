@@ -1,54 +1,41 @@
-From: "hxtmdev" <hxtmdev@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: graalvm 22.2.0+ breaks lib-only buildGraalvmNativeImage dependencies
-Date: Mon, 06 Feb 2023 12:26:22 +0000
-Message-ID: <214922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix backwards smart apostrophes
+Date: Mon, 06 Feb 2023 12:27:31 +0000
+Message-ID: <214923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214922
-X-GitHub-Login: hxtmdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214923
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Ever since dae7b421f7fd122dc5ce807be40ae9bd20ee78c1 (bisected) the optimized lib-only dependency mechanism from `buildGraalvmNativeImage` (see https://github.com/NixOS/nixpkgs/pull/147136) is not working anymore, resulting in huge closure sizes for `babashka` which make it unsuitable for inclusion in `streamLayeredImage`.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use `nixpkgs-unstable`
-2. `nix-build '<nixpkgs>' -A babashka && nix path-info -S ./result -h`
-3. Observe `/nix/store/4y5lr208saw6lk4yn2f4g5pkfg22b0h8-babashka-1.1.172       1.1G`
+[According to the Unicode Standard, you should use U+2019 RIGHT SINGLE QUOTATION MARK for apostrophes.](https://www.unicode.org/versions/Unicode15.0.0/ch06.pdf#G12411) Before this change, some of the text in this repo would use U+2018 LEFT SINGLE QUOTATION MARKs instead.
 
-### Expected behavior
-The mechanism from https://github.com/NixOS/nixpkgs/pull/147136 should continue to work.
-```
-$ cd nixpkgs
-$ git checkout dae7b421f7fd122dc5ce807be40ae9bd20ee78c1~
-$ nix-build . -A babashka && nix path-info -S ./result -h
-/nix/store/8509cqvgkp1dh1vi3wy6fxvza0yj30kr-babashka-0.8.157     110.5M
-```
-### Additional context
-`ldd` outputs
-```
-libpthread.so.0 => /nix/store/l7vp7c9z03dspbmss3gq5wdwx5c6ifcq-graalvm11-ce-22.3.0/lib/svm/clibraries/linux-amd64/libpthread.so.0 (0x000074a23d31e000)
-```
-instead of the previously working
-```
-libpthread.so.0 => /nix/store/5h3k50dcplzc4hpalhl61ih581la43dn-graalvm11-ce-22.1.0-lib/lib/libpthread.so.0 (0x0000794b70126000)
-```
-Attempts to insert `svm/clibraries/linux-amd64/` around https://github.com/NixOS/nixpkgs/blob/b5cff429fa31ac5a2e1d22fc1d3c164bf09a3330/pkgs/development/compilers/graalvm/community-edition/mkGraal.nix#L200 and https://github.com/NixOS/nixpkgs/blob/b5cff429fa31ac5a2e1d22fc1d3c164bf09a3330/pkgs/build-support/build-graalvm-native-image/default.nix#L13 were unsuccessful so far. Someone more familiar with those things should have a look at it.
+###### Things done
 
-### Notify maintainers
-@thiagokokada
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.81-1.fc32.qubes.x86_64, Debian GNU/Linux, 11 (bullseye), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.12.0`
- - channels(user): `"nixpkgs"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/214922
+GitHub: https://github.com/NixOS/nixpkgs/pull/214923
+base-commit: 3371560da86fecbefae15268d60e33768b465362
