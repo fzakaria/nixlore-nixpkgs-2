@@ -1,41 +1,59 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meilisearch: 0.30.5 -> 1.0.0
-Date: Mon, 06 Feb 2023 18:26:41 +0000
-Message-ID: <214976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: 0.30.5 -> 1.0.0
+Date: Mon, 06 Feb 2023 18:26:42 +0000
+Message-ID: <214976.patch.9e722bbf70bf@nixpkgs.nixlore.dev>
+In-Reply-To: <214976@nixpkgs.nixlore.dev>
+References: <214976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214976/commits/9e722bbf70bf8984321407500585f0062b2d400c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/meilisearch/meilisearch/releases/tag/v1.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214976
-base-commit: f6b2d49d65788173888deaf0b4fcc173f923635b
+ nixos/modules/services/search/meilisearch.nix | 2 +-
+ pkgs/servers/search/meilisearch/default.nix   | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+index 73567ca0bc98..7c9fa62ae954 100644
+--- a/nixos/modules/services/search/meilisearch.nix
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -115,7 +115,7 @@ in
+         MEILI_HTTP_ADDR = "${cfg.listenAddress}:${toString cfg.listenPort}";
+         MEILI_NO_ANALYTICS = toString cfg.noAnalytics;
+         MEILI_ENV = cfg.environment;
+-        MEILI_DUMPS_DIR = "/var/lib/meilisearch/dumps";
++        MEILI_DUMP_DIR = "/var/lib/meilisearch/dumps";
+         MEILI_LOG_LEVEL = cfg.logLevel;
+         MEILI_MAX_INDEX_SIZE = cfg.maxIndexSize;
+       };
+diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
+index c6878df1e04a..3b568df12b53 100644
+--- a/pkgs/servers/search/meilisearch/default.nix
++++ b/pkgs/servers/search/meilisearch/default.nix
+@@ -8,7 +8,7 @@
+ , nixosTests
+ }:
+ 
+-let version = "0.30.5";
++let version = "1.0.0";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "meilisearch";
+@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage {
+     owner = "meilisearch";
+     repo = "MeiliSearch";
+     rev = "v${version}";
+-    hash = "sha256-DvMMBF5Z2VdV3ObuD/gquZeimglyzFFVzgUq+/ra+Hc=";
++    hash = "sha256-XWPJldWxe8iply7XtmDem1gfbNuuaWuFdMfuCbcU6tc=";
+   };
+ 
+-  cargoHash = "sha256-vA3DhGc0EuSdUeXYyG5iuuy7yK+22xPJjI67+/ctUFA=";
++  cargoHash = "sha256-v8P4pbTJ/t9TgB07tyhn3y8q65xILFTbBgziw5kuxUQ=";
+ 
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
