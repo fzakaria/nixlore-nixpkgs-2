@@ -1,15 +1,17 @@
-From: "madelynnblue" <madelynnblue@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode: cannot open terminal (posix_spawn failed: Permission denied)
-Date: Mon, 06 Feb 2023 19:49:54 +0000
-Message-ID: <214617.c1419656859@nixpkgs.nixlore.dev>
-In-Reply-To: <214617@nixpkgs.nixlore.dev>
-References: <214617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpv: enable swift support
+Date: Mon, 06 Feb 2023 20:03:37 +0000
+Message-ID: <214944.c1419672490@nixpkgs.nixlore.dev>
+In-Reply-To: <214944@nixpkgs.nixlore.dev>
+References: <214944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214617#issuecomment-1419656859
-X-GitHub-Login: madelynnblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214944#issuecomment-1419672490
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One workaround: run a 1.74.X client.
+Thanks for point out the closure size! It's something I'll make a PR for separately.
+
+I'm seeing the same build failure as ofBorg on `x86_64-darwin`, but I don't understand it yet.
