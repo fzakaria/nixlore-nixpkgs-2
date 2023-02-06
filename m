@@ -1,57 +1,35 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] signalbackup-tools: fix build on Darwin systems
-Date: Mon, 06 Feb 2023 21:53:06 +0000
-Message-ID: <215006.patch.2fbc73fa6378@nixpkgs.nixlore.dev>
-In-Reply-To: <215006@nixpkgs.nixlore.dev>
-References: <215006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: 4.0.0 -> 5.0.0
+Date: Mon, 06 Feb 2023 21:53:34 +0000
+Message-ID: <215007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215006/commits/2fbc73fa63788a557108f8a0c5404e39d107228e
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215007
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../signalbackup-tools/default.nix                 | 14 ++++++++++++--
- pkgs/top-level/all-packages.nix                    |  4 +++-
- 2 files changed, 15 insertions(+), 3 deletions(-)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 007573185558..72ebbbf8f0ac 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -1,6 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, openssl, sqlite }:
-+{ lib, stdenv, overrideCC, clang_14, Libsystem, fetchFromGitHub, openssl, sqlite }:
- 
--stdenv.mkDerivation rec {
-+let
-+  # Package requires newer version of Clang than the one provided in `stdenv`.
-+  # Override is taken from `../../../../os-specific/darwin/apple-sdk-11.0/default.nix` and is
-+  # required for package to build on `x86_64-darwin`.
-+  clang = clang_14.override {
-+    bintools = stdenv.cc.bintools.override { libc = Libsystem; };
-+    libc = Libsystem;
-+  };
-+in
-+
-+(if stdenv.isDarwin then overrideCC stdenv clang else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
-   version = "20230206";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87e276ffbf1c..a391a6b28ede 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11836,7 +11836,9 @@ with pkgs;
- 
-   sigil = libsForQt5.callPackage ../applications/editors/sigil { };
- 
--  signalbackup-tools = darwin.apple_sdk_11_0.callPackage ../applications/networking/instant-messengers/signalbackup-tools { };
-+  signalbackup-tools = darwin.apple_sdk_11_0.callPackage
-+    ../applications/networking/instant-messengers/signalbackup-tools
-+    { inherit (darwin.apple_sdk_11_0) Libsystem; };
- 
-   signald = callPackage ../applications/networking/instant-messengers/signald { };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215007
+base-commit: 55116a49b68e4328802a6a8f3a4bbd4345068ac6
