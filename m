@@ -1,25 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkNextcloudDerivation: expose generic as function
-Date: Mon, 06 Feb 2023 10:06:58 +0000
-Message-ID: <214840.rc1097175673@nixpkgs.nixlore.dev>
-In-Reply-To: <214840.patch.75b28a6d3778@nixpkgs.nixlore.dev>
-References: <214840@nixpkgs.nixlore.dev> <214840.patch.75b28a6d3778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotNet: don't pin openssl_1_1
+Date: Mon, 06 Feb 2023 10:07:12 +0000
+Message-ID: <214843.rc1097175903@nixpkgs.nixlore.dev>
+In-Reply-To: <214843.patch.47e7025ad08f@nixpkgs.nixlore.dev>
+References: <214843@nixpkgs.nixlore.dev> <214843.patch.47e7025ad08f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214840#discussion_r1097175673
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214843#discussion_r1097175903
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10041,7 +10041,7 @@ with pkgs;
->    grocy = callPackage ../servers/grocy { };
->  
->    inherit (callPackage ../servers/nextcloud {})
-> -    nextcloud23 nextcloud24 nextcloud25;
-> +    nextcloud nextcloud23 nextcloud24 nextcloud25;
+> diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+> @@ -15,7 +15,7 @@ assert if type == "sdk" then packages != null else true;
+>  , autoPatchelfHook
+>  , makeWrapper
+>  , libunwind
+> -, openssl_1_1
+> +, openssl
 
-This won't evaluate properly because of this safety-check in the module: https://github.com/NixOS/nixpkgs/blob/0a6e6cf7e698a6a08a62d8863e2c66b36d5db0d9/nixos/modules/services/web-apps/nextcloud.nix#L721-L729
-
-Also, `pkgs.nextcloud` seems pretty misleading to me, this really sounds like a package-name to me. Can't we call it `mkNextcloudPackage` or something like that?
+```suggestion
+```
+This argument is now unused.
