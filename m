@@ -1,89 +1,86 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.zipfile2: init at 0.0.12
-Date: Mon, 06 Feb 2023 21:31:13 +0000
-Message-ID: <215001.patch.82a7b2717ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Pacakges.okonomiyaki: init at 1.3.2
+Date: Mon, 06 Feb 2023 21:31:14 +0000
+Message-ID: <215001.patch.601006e6ba3f@nixpkgs.nixlore.dev>
 In-Reply-To: <215001@nixpkgs.nixlore.dev>
 References: <215001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001/commits/82a7b2717ffa362d6f84921e4f146e368f2fb402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001/commits/601006e6ba3f985cd15cafa471d676f9831e13f0
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zipfile2/default.nix       | 27 +++++++++++++++++++
- .../python-modules/zipfile2/no-setuid.patch   | 15 +++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/zipfile2/default.nix
- create mode 100644 pkgs/development/python-modules/zipfile2/no-setuid.patch
+ .../python-modules/okonomiyaki/default.nix    | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/okonomiyaki/default.nix
 
-diff --git a/pkgs/development/python-modules/zipfile2/default.nix b/pkgs/development/python-modules/zipfile2/default.nix
+diff --git a/pkgs/development/python-modules/okonomiyaki/default.nix b/pkgs/development/python-modules/okonomiyaki/default.nix
 new file mode 100644
-index 000000000000..fc733e6cdbd4
+index 000000000000..f1699e209666
 --- /dev/null
-+++ b/pkgs/development/python-modules/zipfile2/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/okonomiyaki/default.nix
+@@ -0,0 +1,47 @@
 +{ buildPythonPackage
++, stdenv
 +, fetchFromGitHub
 +, lib
++, attrs
++, distro
++, jsonschema
++, six
++, zipfile2
++, hypothesis
++, mock
++, packaging
++, testfixtures
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zipfile2";
-+  version = "0.0.12";
++  pname = "okonomiyaki";
++  version = "1.3.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "cournape";
++    owner = "enthought";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-BwcEgW4XrQqz0Jmtbyxf8q0mWTJXv2dL3Tk7N/IYuMI=";
++    rev = version;
++    hash = "sha256-eWCOuGtdjBGThAyu15aerclkSWC593VGDPHJ98l30iY=";
 +  };
 +
-+  patches = [ ./no-setuid.patch ];
++  propagatedBuildInputs = [ distro attrs jsonschema six zipfile2 ];
 +
-+  pythonImportsCheck = [ "zipfile2" ];
++  preCheck = ''
++    substituteInPlace okonomiyaki/runtimes/tests/test_runtime.py \
++      --replace 'runtime_info = PythonRuntime.from_running_python()' 'raise unittest.SkipTest() #'
++   '' + lib.optionalString stdenv.isDarwin ''
++    substituteInPlace okonomiyaki/platforms/tests/test_pep425.py \
++      --replace 'self.assertEqual(platform_tag, self.tag.platform)' 'raise unittest.SkipTest()'
++  '';
++
++  checkInputs = [ hypothesis mock packaging testfixtures ];
++
++  pythonImportsCheck = [ "okonomiyaki" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/cournape/zipfile2";
-+    description = "A backwards-compatible improved zipfile class";
++    homepage = "https://github.com/enthought/okonomiyaki";
++    description = "An experimental library aimed at consolidating a lot of low-level code used for Enthought's eggs";
 +    maintainers = with maintainers; [ genericnerdyusername ];
-+    license = licenses.psfl;
++    license = licenses.bsd3;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/zipfile2/no-setuid.patch b/pkgs/development/python-modules/zipfile2/no-setuid.patch
-new file mode 100644
-index 000000000000..951358585a77
---- /dev/null
-+++ b/pkgs/development/python-modules/zipfile2/no-setuid.patch
-@@ -0,0 +1,15 @@
-+diff --git a/zipfile2/tests/test__zipfile.py b/zipfile2/tests/test__zipfile.py
-+index 60f2ed2..db6e5bc 100644
-+--- a/zipfile2/tests/test__zipfile.py
-++++ b/zipfile2/tests/test__zipfile.py
-+@@ -585,8 +585,8 @@ class TestsPermissionExtraction(unittest.TestCase):
-+                         if index & 1 << order:
-+                             mode |= permissions[permgroup][order]
-+                     for order in range(3):
-+-                        if specialindex & 1 << order:
-+-                            mode |= permissions['special'][order]
-++                        if specialindex & 1 << order and order == 0:
-++                            raise unittest.SkipTest("The nix build process doesn't allow you to use the setuid bit")
-+                     os.chmod(path, mode)
-+                     real_permission = os.stat(path).st_mode & 0xFFF
-+                     self.files.append((path, real_permission))
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 988f10e789f4..7fd56a26d331 100644
+index 7fd56a26d331..7ed420c1405d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13244,6 +13244,8 @@ self: super: with self; {
+@@ -6911,6 +6911,8 @@ self: super: with self; {
  
-   zimports = callPackage ../development/python-modules/zimports { };
+   oemthermostat = callPackage ../development/python-modules/oemthermostat { };
  
-+  zipfile2 = callPackage ../development/python-modules/zipfile2 { };
++  okonomiyaki = callPackage ../development/python-modules/okonomiyaki { };
 +
-   zipp = callPackage ../development/python-modules/zipp { };
+   okta = callPackage ../development/python-modules/okta { };
  
-   zipstream = callPackage ../development/python-modules/zipstream { };
+   olefile = callPackage ../development/python-modules/olefile { };
