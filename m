@@ -1,30 +1,32 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rlwrap: remove me as maintainer
-Date: Mon, 06 Feb 2023 22:58:30 +0000
-Message-ID: <215018.patch.6ec591652048@nixpkgs.nixlore.dev>
-In-Reply-To: <215018@nixpkgs.nixlore.dev>
-References: <215018@nixpkgs.nixlore.dev>
+Subject: Re: graalvm 22.2.0+ breaks lib-only buildGraalvmNativeImage dependencies
+Date: Mon, 06 Feb 2023 22:58:51 +0000
+Message-ID: <214922.c1419902168@nixpkgs.nixlore.dev>
+In-Reply-To: <214922@nixpkgs.nixlore.dev>
+References: <214922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215018/commits/6ec591652048ca89a17822ee4c0bcb1ec2d2745c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214922#issuecomment-1419902168
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rlwrap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It seems GraalVM is linking to its internal libraries again:
 
-diff --git a/pkgs/tools/misc/rlwrap/default.nix b/pkgs/tools/misc/rlwrap/default.nix
-index e21842e3604e..d5d86c198516 100644
---- a/pkgs/tools/misc/rlwrap/default.nix
-+++ b/pkgs/tools/misc/rlwrap/default.nix
-@@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/hanslub42/rlwrap";
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ SuperSandro2000 srapenne ];
-+    maintainers = with maintainers; [ srapenne ];
-   };
- }
+```
+$ ldd ./result/bin/bb
+	linux-vdso.so.1 (0x00007fff2669b000)
+	libstdc++.so.6 => /nix/store/qbgfsaviwqi2p6jr7an1g2754sv3xqhn-gcc-11.3.0-lib/lib/libstdc++.so.6 (0x00007f77fc0cf000)
+	libm.so.6 => /nix/store/l7vp7c9z03dspbmss3gq5wdwx5c6ifcq-graalvm11-ce-22.3.0/lib/svm/clibraries/linux-amd64/libm.so.6 (0x00007f77fbfef000)
+	libpthread.so.0 => /nix/store/l7vp7c9z03dspbmss3gq5wdwx5c6ifcq-graalvm11-ce-22.3.0/lib/svm/clibraries/linux-amd64/libpthread.so.0 (0x00007f77fbfea000)
+	libdl.so.2 => /nix/store/l7vp7c9z03dspbmss3gq5wdwx5c6ifcq-graalvm11-ce-22.3.0/lib/svm/clibraries/linux-amd64/libdl.so.2 (0x00007f77fbfe5000)
+	librt.so.1 => /nix/store/l7vp7c9z03dspbmss3gq5wdwx5c6ifcq-graalvm11-ce-22.3.0/lib/svm/clibraries/linux-amd64/librt.so.1 (0x00007f77fbfde000)
+	libc.so.6 => /nix/store/l7vp7c9z03dspbmss3gq5wdwx5c6ifcq-graalvm11-ce-22.3.0/lib/svm/clibraries/linux-amd64/libc.so.6 (0x00007f77fbdd5000)
+	/nix/store/c35hf8g5b9vksadym9dbjrd6p2y11m8h-glibc-2.35-224/lib/ld-linux-x86-64.so.2 => /nix/store/9xfad3b5z4y00mzmk2wnn4900q0qmxns-glibc-2.35-224/lib64/ld-linux-x86-64.so.2 (0x00007f77fc2e7000)
+	libgcc_s.so.1 => /nix/store/qbgfsaviwqi2p6jr7an1g2754sv3xqhn-gcc-11.3.0-lib/lib/libgcc_s.so.1 (0x00007f77fbdbb000)
+```
+
+I have a few ideas on how to possible workaround this issue, but this will probably need a full refactor of how we build the GraalVM Native Images and I don't exactly have time right now.
+
+BTW, is this not a bug upstream? Because it looks like it is. Maybe we should report to them first.
