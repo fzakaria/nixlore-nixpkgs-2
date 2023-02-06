@@ -1,19 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/setup.sh: Allow `NIX_ATTRS_{JSON,SH}_FILE` to be set correctly by Nix
-Date: Mon, 06 Feb 2023 14:24:35 +0000
-Message-ID: <214937.r1285289691@nixpkgs.nixlore.dev>
-In-Reply-To: <214937@nixpkgs.nixlore.dev>
-References: <214937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2020.3 -> 2021.8.0
+Date: Mon, 06 Feb 2023 14:29:14 +0000
+Message-ID: <214762.c1419173265@nixpkgs.nixlore.dev>
+In-Reply-To: <214762@nixpkgs.nixlore.dev>
+References: <214762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214937#pullrequestreview-1285289691
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214762#issuecomment-1419173265
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+See also https://github.com/NixOS/nixpkgs/pull/195401 and https://github.com/NixOS/nixpkgs/pull/109113, there has been a lot of breakage in Nixpkgs and also https://github.com/lopsided98/nix-ros-overlay (e.g. https://github.com/osrf/gazebo/issues/2867).
