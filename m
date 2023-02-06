@@ -1,23 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildYarnPackage: init
-Date: Sun, 05 Feb 2023 23:58:53 +0000
-Message-ID: <210814.c1418302714@nixpkgs.nixlore.dev>
+Date: Mon, 06 Feb 2023 00:14:22 +0000
+Message-ID: <210814.c1418309496@nixpkgs.nixlore.dev>
 In-Reply-To: <210814@nixpkgs.nixlore.dev>
 References: <210814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210814#issuecomment-1418302714
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210814#issuecomment-1418309496
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It removes the warnings
+Got it, thanks.
 
-```
-++ npm prune --omit dev --no-save --legacy-peer-deps
-npm ERR! code EAI_AGAINdealTree buildDeps1ms[0m
-npm ERR! syscall getaddrinfo
-npm ERR! errno EAI_AGAIN
-npm ERR! request to https://gitlab.matrix.org/api/v4/projects/27/packages/npm/@matrix-org/olm/-/@matrix-org/olm-3.2.8.tgz failed, reason: getaddrinfo EAI_AGAIN gitlab.matrix.org
-```
+I'll take a look at this when I get back to this PR (have a fix in mind but need to test it) -- thank you for the information! I'll ping you once I push a fix :)
