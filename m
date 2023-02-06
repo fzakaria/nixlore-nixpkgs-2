@@ -1,39 +1,70 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ecwolf: add darwin support
-Date: Mon, 06 Feb 2023 15:05:30 +0000
-Message-ID: <214949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ecwolf: add darwin support
+Date: Mon, 06 Feb 2023 15:05:31 +0000
+Message-ID: <214949.patch.8fd3e5e33174@nixpkgs.nixlore.dev>
+In-Reply-To: <214949@nixpkgs.nixlore.dev>
+References: <214949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214949/commits/8fd3e5e331741955901e29f98fdf50015e1f6ae7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214949
-base-commit: 763193e3748b3534d770d287d0c8cdd8244db56f
+ pkgs/games/ecwolf/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/games/ecwolf/default.nix b/pkgs/games/ecwolf/default.nix
+index 43745a87f868..542b414d8a45 100644
+--- a/pkgs/games/ecwolf/default.nix
++++ b/pkgs/games/ecwolf/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv
+ , lib
+ , fetchFromBitbucket
+-, makeDesktopItem
+-, copyDesktopItems
+ , cmake
++, copyDesktopItems
+ , pkg-config
++, makeWrapper
+ , zlib
+ , bzip2
+ , libjpeg
+@@ -25,18 +25,20 @@ stdenv.mkDerivation rec {
+     sha256 = "V2pSP8i20zB50WtUMujzij+ISSupdQQ/oCYYrOaTU1g=";
+   };
+ 
+-  nativeBuildInputs = [ cmake copyDesktopItems pkg-config ];
++  nativeBuildInputs = [ cmake copyDesktopItems pkg-config ]
++    ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
+   buildInputs = [ zlib bzip2 libjpeg SDL2 SDL2_net SDL2_mixer gtk3 ];
+ 
+-  # Disable app bundle creation on Darwin. It fails, and it is not needed to run it from the Nix store
+-  preConfigure = lib.optionalString stdenv.isDarwin ''
+-    sed -i -e "s|include(\''${CMAKE_CURRENT_SOURCE_DIR}/macosx/install.txt)||" src/CMakeLists.txt
+-  '';
++  NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework AppKit";
+ 
+   # ECWolf installs its binary to the games/ directory, but Nix only adds bin/
+   # directories to the PATH.
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.isLinux ''
+     mv "$out/games" "$out/bin"
++  '' + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/{Applications,bin}
++    cp -R ecwolf.app $out/Applications
++    makeWrapper $out/{Applications/ecwolf.app/Contents/MacOS,bin}/ecwolf
+   '';
+ 
+   meta = with lib; {
+@@ -45,7 +47,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ jayman2000 sander ];
+     platforms = platforms.all;
+-    # On Darwin, the linker fails to find a bunch of symbols.
+-    broken = stdenv.isDarwin;
+   };
+ }
