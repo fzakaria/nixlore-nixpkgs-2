@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/no-x-libs: add neofetch
-Date: Mon, 06 Feb 2023 02:13:07 +0000
-Message-ID: <213785.merged.1675649587@nixpkgs.nixlore.dev>
-In-Reply-To: <213785@nixpkgs.nixlore.dev>
-References: <213785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
+Date: Mon, 06 Feb 2023 02:27:48 +0000
+Message-ID: <213832.rc1096889698@nixpkgs.nixlore.dev>
+In-Reply-To: <213832.rc1096671763@nixpkgs.nixlore.dev>
+References: <213832@nixpkgs.nixlore.dev> <213832.rc1096671763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213785
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1096889698
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f06b88d6d0911d31c75a2324522b4ff5a04826df.
+> diff --git a/pkgs/development/python-modules/riscof/gitpython-version.patch b/pkgs/development/python-modules/riscof/gitpython-version.patch
+> @@ -0,0 +1,10 @@
+> [...]
+> +--- a/riscof/requirements.txt
+> ++++ b/riscof/requirements.txt
+> +@@ -1,4 +1,4 @@
+> +-GitPython==3.1.17
+> ++GitPython
+> + click>=7.1.2
+> + Jinja2>=2.10.1
+> + pytz>=2019.1
+
+What do you mean?
