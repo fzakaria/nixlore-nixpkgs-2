@@ -1,46 +1,61 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zq: merge into zed
-Date: Mon, 06 Feb 2023 01:38:33 +0000
-Message-ID: <214855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zed: set version, clean up
+Date: Mon, 06 Feb 2023 01:38:34 +0000
+Message-ID: <214855.patch.0cb9271b71ea@nixpkgs.nixlore.dev>
+In-Reply-To: <214855@nixpkgs.nixlore.dev>
+References: <214855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214855/commits/0cb9271b71eaf27354dc5879c5d5601357d7fc25
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-zq was added in https://github.com/NixOS/nixpkgs/pull/170764
-zed was added in https://github.com/NixOS/nixpkgs/pull/186118
-
-zed is kept instead of zq since zed is the name of the repository, and the zed pull request was merged first (despite zq being opened first)
-
-closes #214821
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214855
-base-commit: 2c3907a8a0b98f1667d60cb9e9c7424d23586163
+ pkgs/development/tools/zed/default.nix | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/zed/default.nix b/pkgs/development/tools/zed/default.nix
+index 5441946052b3..1635f4d0cf94 100644
+--- a/pkgs/development/tools/zed/default.nix
++++ b/pkgs/development/tools/zed/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, testers
++, zed
+ }:
+ 
+ buildGoModule rec {
+@@ -18,11 +20,27 @@ buildGoModule rec {
+ 
+   subPackages = [ "cmd/zed" "cmd/zq" ];
+ 
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/brimdata/zed/cli.Version=${version}"
++  ];
++
++  passthru.tests = {
++    zed-version = testers.testVersion {
++      package = zed;
++    };
++    zq-version = testers.testVersion {
++      package = zed;
++      command = "zq --version";
++    };
++  };
++
+   meta = with lib; {
+     description = "A novel data lake based on super-structured data";
+-    homepage = "https://github.com/brimdata/zed";
++    homepage = "https://zed.brimdata.io";
++    changelog = "https://github.com/brimdata/zed/blob/v${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ dit7ya ];
+-    changelog = "https://github.com/brimdata/zed/blob/v${version}/CHANGELOG.md";
+   };
+ }
