@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_stdenv:_let_aarch64_use_gcc_=E2=89=A510?=
-Date: Wed, 01 Feb 2023 19:36:59 +0000
-Message-ID: <108305.c1412617916@nixpkgs.nixlore.dev>
-In-Reply-To: <108305@nixpkgs.nixlore.dev>
-References: <108305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: updates from nix-community/yarn2nix
+Date: Mon, 06 Feb 2023 10:45:51 +0000
+Message-ID: <108138.c1418877168@nixpkgs.nixlore.dev>
+In-Reply-To: <108138@nixpkgs.nixlore.dev>
+References: <108138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108305#issuecomment-1412617916
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108138#issuecomment-1418877168
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potential solution:
- - https://github.com/NixOS/nixpkgs/pull/209870
- 
-(If I may summarize what can be inferred from the issue page)
+For anyone falling there in the future, check out the manual https://nixos.org/manual/nixpkgs/stable/#javascript-yarn2nix
