@@ -1,31 +1,44 @@
-From: "Vanilla" <osu_Vanilla@126.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pykms: rename systemd deprecated `MemoryLimit` to `MemoryMax`.
-Date: Mon, 06 Feb 2023 03:30:18 +0000
-Message-ID: <214868.patch.0b426cd8e235@nixpkgs.nixlore.dev>
-In-Reply-To: <214868@nixpkgs.nixlore.dev>
-References: <214868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailwindcss-bin: init at 3.2.4
+Date: Mon, 06 Feb 2023 03:40:02 +0000
+Message-ID: <214869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214868/commits/0b426cd8e235f1e3ab1261ed5c064f766fca24db
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214869
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/pykms.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/misc/pykms.nix b/nixos/modules/services/misc/pykms.nix
-index 314388e0152e..be3accc0d7e5 100644
---- a/nixos/modules/services/misc/pykms.nix
-+++ b/nixos/modules/services/misc/pykms.nix
-@@ -85,7 +85,7 @@ in
-         WorkingDirectory = libDir;
-         SyslogIdentifier = "pykms";
-         Restart = "on-failure";
--        MemoryLimit = cfg.memoryLimit;
-+        MemoryMax = cfg.memoryLimit;
-       };
-     };
-   };
+The Tailwindcss project provides a pre-packed binary so that users don't have to use NPM to use this great CSS framework.
+
+I was able to check if all the downloads for different architectures work, but not if they actually execute.
+I added a passthru test so hopefully the CI can test the executability.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214869
+base-commit: 29cfcee1049894536321db87b8974e8fc2c33836
