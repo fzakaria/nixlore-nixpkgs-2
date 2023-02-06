@@ -1,15 +1,25 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "kevin-stuart" <kevin-stuart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmsd: init at 1.5.1
-Date: Mon, 06 Feb 2023 15:06:37 +0000
-Message-ID: <214936.merged.1675695997@nixpkgs.nixlore.dev>
-In-Reply-To: <214936@nixpkgs.nixlore.dev>
-References: <214936@nixpkgs.nixlore.dev>
+Subject: Packaging request: SiriKali
+Date: Mon, 06 Feb 2023 15:07:05 +0000
+Message-ID: <214950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214936
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214950
+X-GitHub-Login: kevin-stuart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6377dcb573ee356e2a350f5f9bde937f2fde0ec7.
+**Project description**
+
+SiriKali is a Qt/C++ GUI application that manages ecryptfs, cryfs, encfs, gocryptfs, fscrypt and securefs based encrypted folders
+
+**Metadata**
+
+* homepage URL: https://mhogomchungu.github.io/sirikali/
+* source URL: https://github.com/mhogomchungu/sirikali
+* license: gpl2+
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214950
