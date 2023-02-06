@@ -1,84 +1,64 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxmacmolplt: init at 7.7.2
-Date: Mon, 06 Feb 2023 13:02:30 +0000
-Message-ID: <214931.patch.f1b553de8e22@nixpkgs.nixlore.dev>
-In-Reply-To: <214931@nixpkgs.nixlore.dev>
-References: <214931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _9base: init at unstable-2019-09-11
+Date: Mon, 06 Feb 2023 13:04:09 +0000
+Message-ID: <214932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214931/commits/f1b553de8e22610c61838c6206df68d783ef81f5
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214932
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wxmacmolplt: restrict evaluation to linux
+###### Description of changes
 
+The configuration is a bit of a pain and I've not really looked at the concequenses of putting troff stuff in a different output (since it's pretty huge), also I don't like this "/yacc" dir. but `rc` & `ls` works well
+Thoughts welcome around those issues mentioned
+```sh
+λ nix bundle --bundler github:NixOS/bundlers#toDockerImage .#pkgsStatic._9base
 
-wxmacmolplt: move into chemistry section in all-packages
+λ docker load < 9base-static-x86_64-unknown-linux-musl-unstable-2019-09-11.tar.gz
+41bf90e092c2: Loading layer [==================================================>]  10.24kB/10.24kB
+7a88d4804328: Loading layer [==================================================>]  6.093MB/6.093MB
+78a2a254bd17: Loading layer [==================================================>]  102.4kB/102.4kB
+Loaded image: 9base-static-x86_64-unknown-linux-musl-unstable-2019-09-11:latest
+
+λ docker run -it 9base-static-x86_64-unknown-linux-musl-unstable-2019-09-11 rc
+; ls
+.dockerenv
+bin
+dev
+etc
+lib
+nix
+nix-support
+proc
+sys
+yacc
+;
+```
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../science/chemistry/wxmacmolplt/default.nix | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/wxmacmolplt/default.nix
-
-diff --git a/pkgs/applications/science/chemistry/wxmacmolplt/default.nix b/pkgs/applications/science/chemistry/wxmacmolplt/default.nix
-new file mode 100644
-index 000000000000..455588ee17d1
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/wxmacmolplt/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, wxGTK32
-+, libGL
-+, libGLU
-+, pkg-config
-+, xorg
-+, autoreconfHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "wxmacmolplt";
-+  version = "7.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "brettbode";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-sNxCjIEJUrDWtcUqBQqvanNfgNQ7T4cabYy+x9D1U+Q=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+  buildInputs = [
-+    wxGTK32
-+    libGL
-+    libGLU
-+    xorg.libX11
-+    xorg.libX11.dev
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Graphical user inteface for GAMESS-US";
-+    homepage = "https://brettbode.github.io/wxmacmolplt/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ sheepforce markuskowa ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3fd46c92d9d..530cd9c8c9cd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36043,6 +36043,8 @@ with pkgs;
- 
-   siesta-mpi = callPackage ../applications/science/chemistry/siesta { useMpi = true; };
- 
-+  wxmacmolplt = callPackage ../applications/science/chemistry/wxmacmolplt { };
-+
-   ### SCIENCE/GEOMETRY
- 
-   antiprism = callPackage ../applications/science/geometry/antiprism { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/214932
+base-commit: bd9b686c0168041aea600222be0805a0de6e6ab8
