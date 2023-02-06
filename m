@@ -1,17 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildYarnPackage: init
-Date: Mon, 06 Feb 2023 00:14:22 +0000
-Message-ID: <210814.c1418309496@nixpkgs.nixlore.dev>
-In-Reply-To: <210814@nixpkgs.nixlore.dev>
-References: <210814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuro: init at 9.0.0
+Date: Mon, 06 Feb 2023 10:52:47 +0000
+Message-ID: <211022.rc1097224712@nixpkgs.nixlore.dev>
+In-Reply-To: <211022.patch.76fc5cb1e421@nixpkgs.nixlore.dev>
+References: <211022@nixpkgs.nixlore.dev> <211022.patch.76fc5cb1e421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210814#issuecomment-1418309496
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211022#discussion_r1097224712
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it, thanks.
+> diff --git a/pkgs/applications/misc/kuro/default.nix b/pkgs/applications/misc/kuro/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    };
+> +
+> +  meta = with lib; {
+> +    description = ''
+> +      kuro is an unofficial, featureful, open source,
+> +      community-driven, free Microsoft To-Do app,
+> +      used by people in more than 120 countries.
+> +    '';
 
-I'll take a look at this when I get back to this PR (have a fix in mind but need to test it) -- thank you for the information! I'll ping you once I push a fix :)
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?plain=1#L40
