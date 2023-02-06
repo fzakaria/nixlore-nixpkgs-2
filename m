@@ -1,27 +1,25 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windmill: init at 1.60.0
-Date: Sun, 05 Feb 2023 13:19:14 +0000
-Message-ID: <186810.rc1096693777@nixpkgs.nixlore.dev>
-In-Reply-To: <186810.rc1092037875@nixpkgs.nixlore.dev>
-References: <186810@nixpkgs.nixlore.dev> <186810.rc1092037875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: don't set phases
+Date: Mon, 06 Feb 2023 14:45:21 +0000
+Message-ID: <186899.rc1097475669@nixpkgs.nixlore.dev>
+In-Reply-To: <186899.patch.0f337f82a97d@nixpkgs.nixlore.dev>
+References: <186899@nixpkgs.nixlore.dev> <186899.patch.0f337f82a97d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186810#discussion_r1096693777
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186899#discussion_r1097475669
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/windmill/default.nix b/pkgs/servers/windmill/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +      version = "0.49.0";
-> +      shas = {
-> +        x86_64-linux = "sha256-l6+NdMzYI9r2aHU7/OUhbgmc/LmAZjEFL8y8GrJ+EX8=";
-> +        aarch64-linux = "sha256-uo+/Wsrlkm+xotoIr8xlQWoiWzMz02TKFW+olfXtpz8=";
-> +        x86_64-darwin = "sha256-gWxljTgt6aXUzwex2zu46B9YzTvhN0Pi9C1Ll1eiohg=";
-> +        aarch64-darwin = "sha256-/UnBIQ/wA/0biIG9vIDKylhqFJ8QCoqjKH7xiePZ/eg=";
-> +      };
-> +    };
+> diff --git a/maintainers/scripts/nix-generate-from-cpan.nix b/maintainers/scripts/nix-generate-from-cpan.nix
+> @@ -7,9 +7,7 @@ stdenv.mkDerivation {
+>      makeWrapper perl GetoptLongDescriptive CPANPLUS Readonly LogLog4perl
+>    ];
+>  
+> -  phases = [ "installPhase" ];
+> -
+> -  installPhase =
+> +  buildCommand =
 
-Shouldn't the `meta.platforms` field suffice?
+buildCommand should be discouraged too.
