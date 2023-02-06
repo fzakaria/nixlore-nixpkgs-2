@@ -1,115 +1,96 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deepin-album: init at 5.10.9
-Date: Mon, 06 Feb 2023 05:15:15 +0000
-Message-ID: <214879.patch.98d5b0c319df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deepin-picker: init at 5.0.28
+Date: Mon, 06 Feb 2023 05:15:16 +0000
+Message-ID: <214879.patch.2cf940e66cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <214879@nixpkgs.nixlore.dev>
 References: <214879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214879/commits/98d5b0c319df294115d92c4e70c7d3d3ae8de407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214879/commits/2cf940e66cf6b5be9fabb28358506b47dcf590cc
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/apps/deepin-album/default.nix      | 77 +++++++++++++++++++
+ .../deepin/apps/deepin-picker/default.nix     | 58 +++++++++++++++++++
  pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/desktops/deepin/apps/deepin-album/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/apps/deepin-picker/default.nix
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-album/default.nix b/pkgs/desktops/deepin/apps/deepin-album/default.nix
+diff --git a/pkgs/desktops/deepin/apps/deepin-picker/default.nix b/pkgs/desktops/deepin/apps/deepin-picker/default.nix
 new file mode 100644
-index 000000000000..44cafeb6fb1a
+index 000000000000..0d710652e389
 --- /dev/null
-+++ b/pkgs/desktops/deepin/apps/deepin-album/default.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/desktops/deepin/apps/deepin-picker/default.nix
+@@ -0,0 +1,58 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
-+, cmake
-+, pkg-config
++, qmake
 +, qttools
++, pkg-config
 +, wrapQtAppsHook
 +, dtkwidget
-+, qt5integration
-+, qt5platform-plugins
-+, udisks2-qt5
-+, gio-qt
-+, image-editor
-+, glibmm
-+, freeimage
-+, opencv
-+, ffmpeg
-+, ffmpegthumbnailer
++, qtsvg
++, xorg
 +, qtbase
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "deepin-album";
-+  version = "5.10.9";
++  pname = "deepin-picker";
++  version = "5.0.28";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-S/oVRD72dtpnvfGV6YfN5/syrmWA44H/1BbmAe0xjAY=";
++    sha256 = "sha256-b463PqrCpt/DQqint5Xb0cRT66iHNPavj0lsTMv801k=";
 +  };
 +
-+  # This patch should be removed after upgrading to 6.0.0
-+  postPatch = ''
-+    substituteInPlace libUnionImage/CMakeLists.txt \
-+      --replace "/usr" "$out"
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace "set(PREFIX /usr)" "set(PREFIX $out)" \
-+      --replace "/usr/bin" "$out/bin" \
-+      --replace "/usr/share/deepin-manual/manual-assets/application/)" "share/deepin-manual/manual-assets/application/)"
-+  '';
-+
 +  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++    qmake
 +    qttools
++    pkg-config
 +    wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
 +    dtkwidget
-+    qt5platform-plugins
-+    udisks2-qt5
-+    gio-qt
-+    image-editor
-+    glibmm
-+    freeimage
-+    opencv
-+    ffmpeg
-+    ffmpegthumbnailer
++    qtsvg
++    xorg.libXtst
 +  ];
 +
-+  # qt5integration must be placed before qtsvg in QT_PLUGIN_PATH
-+  qtWrapperArgs = [
-+    "--prefix QT_PLUGIN_PATH : ${qt5integration}/${qtbase.qtPluginPrefix}"
-+  ];
++  postPatch = ''
++    substituteInPlace com.deepin.Picker.service \
++      --replace "/usr/bin/deepin-picker" "$out/bin/deepin-picker"
++  '';
 +
-+  cmakeFlags = [ "-DVERSION=${version}" ];
++  qmakeFlags = [
++    "BINDIR=${placeholder "out"}/bin"
++    "ICONDIR=${placeholder "out"}/share/icons/hicolor/scalable/apps"
++    "APPDIR=${placeholder "out"}/share/applications"
++    "DSRDIR=${placeholder "out"}/share/deepin-picker"
++    "DOCDIR=${placeholder "out"}/share/dman/deepin-picker"
++  ];
 +
 +  meta = with lib; {
-+    description = "A fashion photo manager for viewing and organizing pictures";
-+    homepage = "https://github.com/linuxdeepin/deepin-album";
++    description = "Color picker application";
++    homepage = "https://github.com/linuxdeepin/deepin-picker";
 +    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 4268032f8413..509c0fd15808 100644
+index 509c0fd15808..7392b9ad9fa4 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -21,6 +21,7 @@ let
-     udisks2-qt5 = callPackage ./library/udisks2-qt5 { };
- 
-     #### Dtk Application
-+    deepin-album = callPackage ./apps/deepin-album { };
-     deepin-calculator = callPackage ./apps/deepin-calculator { };
-     deepin-compressor = callPackage ./apps/deepin-compressor { };
+@@ -27,6 +27,7 @@ let
      deepin-draw = callPackage ./apps/deepin-draw { };
+     deepin-editor = callPackage ./apps/deepin-editor { };
+     deepin-image-viewer = callPackage ./apps/deepin-image-viewer { };
++    deepin-picker = callPackage ./apps/deepin-picker { };
+     deepin-terminal = callPackage ./apps/deepin-terminal { };
+ 
+     #### ARTWORK
