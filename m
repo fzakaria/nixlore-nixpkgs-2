@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: 2020.3 -> 2021.8.0
-Date: Mon, 06 Feb 2023 00:35:13 +0000
-Message-ID: <214762.rc1096844275@nixpkgs.nixlore.dev>
-In-Reply-To: <214762.rc1096839540@nixpkgs.nixlore.dev>
-References: <214762@nixpkgs.nixlore.dev> <214762.rc1096839540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-beta-bin-unwrapped: 110.0b8 -> 110.0b9
+Date: Mon, 06 Feb 2023 00:36:29 +0000
+Message-ID: <214783.r1284396532@nixpkgs.nixlore.dev>
+In-Reply-To: <214783@nixpkgs.nixlore.dev>
+References: <214783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214762#discussion_r1096844275
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214783#pullrequestreview-1284396532
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -1,90 +1,40 @@
-> [...]
-> -  nativeBuildInputs = lib.optionals stdenv.isDarwin [
-> -    fixDarwinDylibNames
-> +  patches = [
-> +    # Fix musl build
-> +    (fetchpatch {
-> +      url = "https://github.com/oneapi-src/oneTBB/pull/899/commits/493774eb57f9c424fc8907d137665e687861ad94.patch";
-> +      hash = "sha256-kU6RRX+sde0NrQMKlNtW3jXav6J4QiVIUmD50asmBPU=";
-> +    })
+Approved.
 
-I didn't either, that's why I went looking on their PR tracker.
+launches and renders webpage.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
