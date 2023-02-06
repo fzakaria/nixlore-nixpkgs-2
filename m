@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-js: 2.5.295 -> 2.5.296
-Date: Mon, 06 Feb 2023 16:37:50 +0000
-Message-ID: <214926.merged.1675701470@nixpkgs.nixlore.dev>
-In-Reply-To: <214926@nixpkgs.nixlore.dev>
-References: <214926@nixpkgs.nixlore.dev>
+Subject: Re: Jellyfin unable to find `ffprobe`
+Date: Mon, 06 Feb 2023 16:38:00 +0000
+Message-ID: <214722.c1419382722@nixpkgs.nixlore.dev>
+In-Reply-To: <214722@nixpkgs.nixlore.dev>
+References: <214722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214926
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214722#issuecomment-1419382722
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 943a4bb8a226606bdfe222559d0f64148873b8da.
+Thank you @puppe this worked! Wasn't able to figure this out :) Since this will hopefully not affect any new installations in the future I guess this issue is solved :)
