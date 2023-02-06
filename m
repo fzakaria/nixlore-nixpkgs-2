@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-square: 23.01.29 -> 23.02.05
-Date: Mon, 06 Feb 2023 07:32:11 +0000
-Message-ID: <214889.patch.4c0adb982862@nixpkgs.nixlore.dev>
-In-Reply-To: <214889@nixpkgs.nixlore.dev>
-References: <214889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-cli: init at 0.0.3
+Date: Mon, 06 Feb 2023 07:33:41 +0000
+Message-ID: <214844.rc1097026730@nixpkgs.nixlore.dev>
+In-Reply-To: <214844.rc1096957706@nixpkgs.nixlore.dev>
+References: <214844@nixpkgs.nixlore.dev> <214844.rc1096957706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214889/commits/4c0adb982862d1b6c398ebf2d36d488044e6e001
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214844#discussion_r1097026730
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/rime-cli/default.nix b/pkgs/applications/office/rime-cli/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = null;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/puddinging/rime-cli";
+> +    changelog = "https://github.com/puddinging/rime-cli/releases/tag/v${version}";
+> +    description = "关于小狼毫输入法的一个小工具";
 
-diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
-index b7074b814239..b1a90ba1085f 100644
---- a/pkgs/data/icons/numix-icon-theme-square/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-square";
--  version = "23.01.29";
-+  version = "23.02.05";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-uHy1HXCRlPQh9t9bsvClTmP4FW/sP91hYKUXxtdBmdw=";
-+    sha256 = "sha256-FZt/3RugPHjanlxKjITSpaIb5RoKzI9mJvmPn7CNqS4=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+I suggest describing it as “A command line tool to add customized vocabulary for Rime IME”
