@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickable: 7.4.0 -> 7.11.0
-Date: Mon, 06 Feb 2023 02:26:33 +0000
-Message-ID: <214717.merged.1675650393@nixpkgs.nixlore.dev>
-In-Reply-To: <214717@nixpkgs.nixlore.dev>
-References: <214717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varscan: 2.4.4 -> 2.4.5
+Date: Mon, 06 Feb 2023 02:26:54 +0000
+Message-ID: <214749.r1284462832@nixpkgs.nixlore.dev>
+In-Reply-To: <214749@nixpkgs.nixlore.dev>
+References: <214749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214717
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214749#pullrequestreview-1284462832
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44e19e7cf82bdb86b896e91dad9c79a99c43607b.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
