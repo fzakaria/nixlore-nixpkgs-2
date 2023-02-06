@@ -1,15 +1,15 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickable: 7.4.0 -> 7.7.2
-Date: Sun, 05 Feb 2023 09:35:25 +0000
-Message-ID: <204624.closed.1675589725@nixpkgs.nixlore.dev>
-In-Reply-To: <204624@nixpkgs.nixlore.dev>
-References: <204624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: prepare for swift on darwin
+Date: Mon, 06 Feb 2023 15:06:39 +0000
+Message-ID: <204979.c1419231303@nixpkgs.nixlore.dev>
+In-Reply-To: <204979@nixpkgs.nixlore.dev>
+References: <204979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204624
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204979#issuecomment-1419231303
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #214944.
