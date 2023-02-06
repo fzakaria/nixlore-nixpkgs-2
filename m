@@ -1,40 +1,40 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/54] cagebreak: depend on wayland-scanner
-Date: Mon, 06 Feb 2023 10:15:52 +0000
-Message-ID: <214906.patch.8d00b653a55a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/54] cardboard: depend on wayland-scanner
+Date: Mon, 06 Feb 2023 10:15:53 +0000
+Message-ID: <214906.patch.ec9e0c6dc8de@nixpkgs.nixlore.dev>
 In-Reply-To: <214906@nixpkgs.nixlore.dev>
 References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/8d00b653a55a38dba05017d34f4447f8b95020d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/ec9e0c6dc8debea603d612a3b76586d2a2750faf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently wayland-scanner is defined to be wayland.bin, but we want to
+Otherwise, wayland-scanner would be picked up from the wayland in
+buildInputs, which isn't cross-friendly and will stop working when we
 split wayland-scanner into a separate package.
 ---
- pkgs/applications/window-managers/cagebreak/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ca/cardboard/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
-index c897e3f66d8f..13618f6afb33 100644
---- a/pkgs/applications/window-managers/cagebreak/default.nix
-+++ b/pkgs/applications/window-managers/cagebreak/default.nix
-@@ -19,6 +19,7 @@
- , systemd
+diff --git a/pkgs/by-name/ca/cardboard/package.nix b/pkgs/by-name/ca/cardboard/package.nix
+index 42f3ade1655f..6c859002114a 100644
+--- a/pkgs/by-name/ca/cardboard/package.nix
++++ b/pkgs/by-name/ca/cardboard/package.nix
+@@ -21,6 +21,7 @@
+ , unzip
  , wayland
  , wayland-protocols
 +, wayland-scanner
- , withXwayland ? true , xwayland
- , wlroots
- }:
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
-     ninja
+ , xcbutilerrors
+ , xcbutilimage
+ , xcbutilwm
+@@ -79,6 +80,7 @@ stdenv.mkDerivation {
+     pandoc
      pkg-config
-     scdoc
--    wayland
+     unzip
 +    wayland-scanner
    ];
  
