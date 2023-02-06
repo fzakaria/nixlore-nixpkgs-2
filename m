@@ -1,15 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 1.18.2-1 -> 1.18.3-0
-Date: Mon, 06 Feb 2023 07:22:45 +0000
-Message-ID: <214298.merged.1675668165@nixpkgs.nixlore.dev>
-In-Reply-To: <214298@nixpkgs.nixlore.dev>
-References: <214298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 4.3.1 -> 4.4.0
+Date: Mon, 06 Feb 2023 08:21:45 +0000
+Message-ID: <214072.r1284728470@nixpkgs.nixlore.dev>
+In-Reply-To: <214072@nixpkgs.nixlore.dev>
+References: <214072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214298
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214072#pullrequestreview-1284728470
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e72e3101421567821b0ad300efa31658e8a41907.
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
