@@ -1,23 +1,48 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkNextcloudDerivation: expose generic as function
-Date: Mon, 06 Feb 2023 12:01:27 +0000
-Message-ID: <214840.rc1097290531@nixpkgs.nixlore.dev>
-In-Reply-To: <214840.rc1097175673@nixpkgs.nixlore.dev>
-References: <214840@nixpkgs.nixlore.dev> <214840.rc1097175673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serf: unpin openssl_1_1
+Date: Mon, 06 Feb 2023 12:01:47 +0000
+Message-ID: <214917.c1418969936@nixpkgs.nixlore.dev>
+In-Reply-To: <214917@nixpkgs.nixlore.dev>
+References: <214917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214840#discussion_r1097290531
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214917#issuecomment-1418969936
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10041,7 +10041,7 @@ with pkgs;
->    grocy = callPackage ../servers/grocy { };
->  
->    inherit (callPackage ../servers/nextcloud {})
-> -    nextcloud23 nextcloud24 nextcloud25;
-> +    nextcloud nextcloud23 nextcloud24 nextcloud25;
+Result of `nixpkgs-review pr 214917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have some concern about discoverability of `pkgs.mkNextcloudDerivation`, but I agree with your concerns around `pkgs.nextcloud`
+  26 packages failed to build:
+
+- apacheHttpdPackages.subversion
+- cabal2nix
+- dep2nix
+- git-doc
+- gitFull
+- gitSVN
+- hydra_unstable
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-update-source
+- patroni
+- perl534Packages.SVNSimple
+- perl536Packages.SVNSimple
+- python310Packages.pysvn
+- ydiff (python310Packages.ydiff)
+- python311Packages.pysvn
+- python311Packages.ydiff
+- rabbitvcs
+- rapidsvn
+- subversion
+- subversionClient
+- svn-all-fast-export
+- svn2git
+- svnfs
+- vcstool
+- wp4nix
+
+  1 package built:
+
+- serf
