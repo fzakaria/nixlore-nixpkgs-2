@@ -1,50 +1,28 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "timfenney" <timfenney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: install completion
-Date: Mon, 06 Feb 2023 19:05:26 +0000
-Message-ID: <214988.patch.3e6d021bd988@nixpkgs.nixlore.dev>
-In-Reply-To: <214988@nixpkgs.nixlore.dev>
-References: <214988@nixpkgs.nixlore.dev>
+Subject: Changing Manual text is awkward
+Date: Mon, 06 Feb 2023 19:18:15 +0000
+Message-ID: <214989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214988/commits/3e6d021bd988149fa3a5b22bcfd1037c5c77be66
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214989
+X-GitHub-Login: timfenney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/util-linux/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Issue description
+The Manual text is present in 2 places. This presents friction:
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index eeecc655aef9..3c8b7f6663f1 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -11,6 +11,7 @@
- , nlsSupport ? true
- , translateManpages ? true
- , po4a
-+, installShellFiles
- }:
- 
- stdenv.mkDerivation rec {
-@@ -66,7 +67,7 @@ stdenv.mkDerivation rec {
-     "usrsbin_execdir=${placeholder "bin"}/sbin"
-   ];
- 
--  nativeBuildInputs = [ pkg-config ]
-+  nativeBuildInputs = [ pkg-config installShellFiles ]
-     ++ lib.optionals translateManpages [ po4a ];
- 
-   buildInputs = [ zlib libxcrypt ]
-@@ -79,6 +80,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    installShellCompletion --bash bash-completion/*
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://www.kernel.org/pub/linux/utils/util-linux/";
-     description = "A set of system utilities for Linux";
+- a dev must update the text in 2 places, perhaps by a build step
+- if a code reviewer suggests text changes, they must be suggested in 2 places, and accepted in 2 places (my last code review had suggestions in 1 place, for which I made corresponding changes in the 2nd)
+
+## Technical details
+
+For example, the Manual sources can be edited in a file such as: `nixos/doc/manual/configuration/config-file.section.md`.
+For CI to succeed, corresponding updates must be performed in: `nixos/doc/manual/from_md/configuration/config-file.section.xml`.
+
+## Proposal
+CI already builds the xml to sanity check the xml checked in by developers. I propose the CI builds the relevant xml, instead of the developers. The file path to the built xml files can be added to a `.gitignore` so they are not checked in.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/214989
