@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickable: 7.4.0 -> 7.11.0
-Date: Mon, 06 Feb 2023 02:18:33 +0000
-Message-ID: <214717.c1418400584@nixpkgs.nixlore.dev>
-In-Reply-To: <214717@nixpkgs.nixlore.dev>
-References: <214717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-compressor: init at 5.12.9
+Date: Mon, 06 Feb 2023 02:18:59 +0000
+Message-ID: <214771.r1284458598@nixpkgs.nixlore.dev>
+In-Reply-To: <214771@nixpkgs.nixlore.dev>
+References: <214771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214717#issuecomment-1418400584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214771#pullrequestreview-1284458598
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build clickable
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
