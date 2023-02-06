@@ -1,40 +1,47 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvscode-server: 1.74.3 -> 1.75.0
-Date: Mon, 06 Feb 2023 18:58:57 +0000
-Message-ID: <214985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvscode-server: 1.74.3 -> 1.75.0
+Date: Mon, 06 Feb 2023 18:58:58 +0000
+Message-ID: <214985.patch.aa5b7e457161@nixpkgs.nixlore.dev>
+In-Reply-To: <214985@nixpkgs.nixlore.dev>
+References: <214985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214985/commits/aa5b7e4571619199510e0d86c1a02562bf6e493b
 X-GitHub-Login: shadaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest release
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214985
-base-commit: c960567bb51e73dd023df5303aeb88fb51cd6140
+ pkgs/servers/openvscode-server/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
+index 1253a6ef8fc3..47ca62c6d01e 100644
+--- a/pkgs/servers/openvscode-server/default.nix
++++ b/pkgs/servers/openvscode-server/default.nix
+@@ -40,13 +40,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "openvscode-server";
+-  version = "1.74.3";
++  version = "1.75.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gitpod-io";
+     repo = "openvscode-server";
+     rev = "openvscode-server-v${version}";
+-    sha256 = "2+/5I0dpQsmoWA7Q0dCgPO85dkOKQWHeO34cueH4sjQ=";
++    sha256 = "ZR4gEE+bLVjcGxhoRYQqfxDjk0ulPmdb5IV041qf954=";
+   };
+ 
+   yarnCache = stdenv.mkDerivation {
+@@ -69,7 +69,7 @@ in stdenv.mkDerivation rec {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-4B/ESi4lM2p+pY0dfUKWgwmYkwqPYaNuCLJ99ByjwWE=";
++    outputHash = "sha256-KcGhHFglBJDyircYUxpsMLRtQblYx3u/BMQq35A0qhE=";
+   };
+ 
+   nativeBuildInputs = [
