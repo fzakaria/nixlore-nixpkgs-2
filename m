@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/gnupg: init
-Date: Mon, 06 Feb 2023 10:48:43 +0000
-Message-ID: <214910.c1418880348@nixpkgs.nixlore.dev>
-In-Reply-To: <214910@nixpkgs.nixlore.dev>
-References: <214910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-square: 23.01.29 -> 23.02.05
+Date: Mon, 06 Feb 2023 10:52:28 +0000
+Message-ID: <214889.merged.1675680748@nixpkgs.nixlore.dev>
+In-Reply-To: <214889@nixpkgs.nixlore.dev>
+References: <214889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214910#issuecomment-1418880348
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214889
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to remove a commit from the branch.
+Merged into master as f961dba45cc4105f464a3295512bf01c6f5ad7c2.
