@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.0.0 -> 1.14.0
-Date: Mon, 06 Feb 2023 21:16:16 +0000
-Message-ID: <213792.c1419766581@nixpkgs.nixlore.dev>
-In-Reply-To: <213792@nixpkgs.nixlore.dev>
-References: <213792@nixpkgs.nixlore.dev>
+Subject: Re: Chromium maintenance
+Date: Mon, 06 Feb 2023 22:13:48 +0000
+Message-ID: <213862.c1419850904@nixpkgs.nixlore.dev>
+In-Reply-To: <213862@nixpkgs.nixlore.dev>
+References: <213862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213792#issuecomment-1419766581
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1419850904
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't built the changes yet, but this draft LGTM.
+@DavidCromp yes, thanks :) We already discovered this issue and possible solutions in the past but I decided to stick with using Wayland from Nixpkgs back then. I already fixed it locally but forgot / didn't get around to submit the change.
