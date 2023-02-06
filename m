@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkNextcloudDerivation: expose generic as function
-Date: Mon, 06 Feb 2023 22:26:02 +0000
-Message-ID: <214840.c1419868785@nixpkgs.nixlore.dev>
-In-Reply-To: <214840@nixpkgs.nixlore.dev>
-References: <214840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.002 -> 5.006
+Date: Mon, 06 Feb 2023 22:34:07 +0000
+Message-ID: <214958.rc1097989337@nixpkgs.nixlore.dev>
+In-Reply-To: <214958.patch.c37fedf985c2@nixpkgs.nixlore.dev>
+References: <214958@nixpkgs.nixlore.dev> <214958.patch.c37fedf985c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214840#issuecomment-1419868785
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214958#discussion_r1097989337
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or we move everything under nextcloud have a structure like:
+> diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
+> @@ -1,37 +1,31 @@
+> [...]
+> -    patchShebangs \
+> -      src/flexfix \
+> -      src/vlcovgen \
+> -      bin/verilator \
+> -      bin/verilator_coverage \
+> -      test_regress/driver.pl \
+> -      test_regress/t/*.pl
+> +  preBuild = ''
 
-```nix
-pkgs.nextcloud = {
-  mkNextcloudPackage = { ... };
-  nextcloud26 = { ... };
-  nextcloud25 = { ... };
-  nextcloud24 = { ... };
-}
-```
-
-also makes aliases super easy.
-
-@Ma27 what do you think?
+postPatch
