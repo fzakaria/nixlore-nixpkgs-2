@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/54] plasma5Packages.kidletime: depend on wayland-scanner
-Date: Mon, 06 Feb 2023 10:16:15 +0000
-Message-ID: <214906.patch.3040aa615c1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/54] plasma5Packages.krfb: depend on wayland-scanner
+Date: Mon, 06 Feb 2023 10:16:16 +0000
+Message-ID: <214906.patch.b96f111a7189@nixpkgs.nixlore.dev>
 In-Reply-To: <214906@nixpkgs.nixlore.dev>
 References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/3040aa615c1b8f69bf52313ccdba40712799b35a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/b96f111a718915eea17ad57f194bc1ff8a2cf252
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,26 @@ Otherwise, wayland-scanner would be picked up from the wayland in
 buildInputs, which isn't cross-friendly and will stop working when we
 split wayland-scanner into a separate package.
 ---
- .../libraries/kde-frameworks/kidletime.nix            | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/applications/kde/krfb.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kidletime.nix b/pkgs/development/libraries/kde-frameworks/kidletime.nix
-index 522e3a2a5de3..cbc94c1bd472 100644
---- a/pkgs/development/libraries/kde-frameworks/kidletime.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kidletime.nix
-@@ -1,13 +1,12 @@
--{
--  mkDerivation,
--  extra-cmake-modules,
--  qtbase, qtx11extras,
--  wayland, wayland-protocols, plasma-wayland-protocols
-+{ mkDerivation
-+, extra-cmake-modules, wayland-scanner
-+, qtbase, qtx11extras
-+, wayland, wayland-protocols, plasma-wayland-protocols
- }:
- 
- mkDerivation {
-   pname = "kidletime";
--  nativeBuildInputs = [ extra-cmake-modules ];
-+  nativeBuildInputs = [ extra-cmake-modules wayland-scanner ];
-   buildInputs = [ qtx11extras wayland wayland-protocols plasma-wayland-protocols ];
-   propagatedBuildInputs = [ qtbase ];
- }
+diff --git a/pkgs/applications/kde/krfb.nix b/pkgs/applications/kde/krfb.nix
+index 367e9ab01081..c1294e1f1e3b 100644
+--- a/pkgs/applications/kde/krfb.nix
++++ b/pkgs/applications/kde/krfb.nix
+@@ -1,5 +1,5 @@
+ { mkDerivation, lib
+-, extra-cmake-modules, kdoctools
++, extra-cmake-modules, kdoctools, wayland-scanner
+ , kconfig, kcoreaddons, kcrash, kdbusaddons, kdnssd, knotifications, kwallet
+ , kwidgetsaddons, kwindowsystem, kxmlgui, kwayland, kpipewire
+ , libvncserver, libXtst, libXdamage
+@@ -14,7 +14,7 @@ mkDerivation {
+     license = with lib.licenses; [ gpl2Plus fdl12Plus ];
+     maintainers = with lib.maintainers; [ jerith666 ];
+   };
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  nativeBuildInputs = [ extra-cmake-modules kdoctools wayland-scanner ];
+   buildInputs = [
+     libvncserver libXtst libXdamage
+     kconfig kcoreaddons kcrash kdbusaddons knotifications kwallet kwidgetsaddons
