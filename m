@@ -1,62 +1,45 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mpv: enable swift support
-Date: Mon, 06 Feb 2023 14:30:56 +0000
-Message-ID: <214944.patch.f0a6216eebb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mpv: Switch to apple_sdk_11_0 for darwin
+Date: Mon, 06 Feb 2023 14:30:57 +0000
+Message-ID: <214944.patch.5b8e896dbadd@nixpkgs.nixlore.dev>
 In-Reply-To: <214944@nixpkgs.nixlore.dev>
 References: <214944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214944/commits/f0a6216eebb3a6693b111e2927e10f520f6c479a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214944/commits/5b8e896dbadd36fecc96dc77216517599c260ca7
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 28e0d1d469a0..59f7729b38a9 100644
+index 59f7729b38a9..61680daf051e 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -66,7 +66,7 @@
- , sdl2Support        ? true,           SDL2
- , sixelSupport       ? false,          libsixel
- , speexSupport       ? true,           speex
--, swiftSupport       ? false,          swift
-+, swiftSupport       ? stdenv.isDarwin, swift
- , theoraSupport      ? true,           libtheora
- , vaapiSupport       ? stdenv.isLinux, libva
- , vapoursynthSupport ? false,          vapoursynth
 @@ -78,7 +78,7 @@
  }:
  
  let
--  inherit (darwin.apple_sdk.frameworks) CoreFoundation Cocoa CoreAudio MediaPlayer;
-+  inherit (darwin.apple_sdk.frameworks) AVFoundation CoreFoundation CoreMedia Cocoa CoreAudio MediaPlayer;
+-  inherit (darwin.apple_sdk.frameworks) AVFoundation CoreFoundation CoreMedia Cocoa CoreAudio MediaPlayer;
++  inherit (darwin.apple_sdk_11_0.frameworks) AVFoundation CoreFoundation CoreMedia Cocoa CoreAudio MediaPlayer;
    luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
  in stdenv.mkDerivation (self: {
    pname = "mpv";
-@@ -99,6 +99,11 @@ in stdenv.mkDerivation (self: {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d3fd46c92d9d..64097e8fd150 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31402,7 +31402,7 @@ with pkgs;
+     libdvdnav = libdvdnav_4_2_1;
+   } // (config.mplayer or {}));
  
-   NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
+-  mpv-unwrapped = callPackage ../applications/video/mpv {
++  mpv-unwrapped = darwin.apple_sdk_11_0.callPackage ../applications/video/mpv {
+     inherit lua;
+   };
  
-+  preConfigure = lib.optionalString swiftSupport ''
-+    # Ensure we reference 'lib' (not 'out') of Swift.
-+    export SWIFT_LIB_DYNAMIC=${lib.getLib swift.swift}/lib/swift/macosx
-+  '';
-+
-   mesonFlags = [
-     (lib.mesonOption "default_library" "shared")
-     (lib.mesonBool "libmpv" true)
-@@ -167,7 +172,8 @@ in stdenv.mkDerivation (self: {
-     ++ lib.optionals zimgSupport        [ zimg ]
-     ++ lib.optionals stdenv.isLinux     [ nv-codec-headers ]
-     ++ lib.optionals stdenv.isDarwin    [ libiconv ]
--    ++ lib.optionals stdenv.isDarwin    [ CoreFoundation Cocoa CoreAudio MediaPlayer ];
-+    ++ lib.optionals stdenv.isDarwin    [ CoreFoundation Cocoa CoreAudio MediaPlayer ]
-+    ++ lib.optionals (stdenv.isDarwin && swiftSupport) [ AVFoundation CoreMedia ];
- 
-   postBuild = lib.optionalString stdenv.isDarwin ''
-     pushd .. # Must be run from the source dir because it uses relative paths
