@@ -1,25 +1,31 @@
-From: "kevin-stuart" <kevin-stuart@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: SiriKali
-Date: Mon, 06 Feb 2023 15:07:05 +0000
-Message-ID: <214950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxmacmolplt: init at 7.7.2
+Date: Mon, 06 Feb 2023 15:10:55 +0000
+Message-ID: <214931.rc1097512944@nixpkgs.nixlore.dev>
+In-Reply-To: <214931.patch.f1b553de8e22@nixpkgs.nixlore.dev>
+References: <214931@nixpkgs.nixlore.dev> <214931.patch.f1b553de8e22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214950
-X-GitHub-Login: kevin-stuart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214931#discussion_r1097512944
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/science/chemistry/wxmacmolplt/default.nix b/pkgs/applications/science/chemistry/wxmacmolplt/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
+> +    description = "Graphical user inteface for GAMESS-US";
+> +    homepage = "https://brettbode.github.io/wxmacmolplt/";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ sheepforce markuskowa ];
 
-SiriKali is a Qt/C++ GUI application that manages ecryptfs, cryfs, encfs, gocryptfs, fscrypt and securefs based encrypted folders
-
-**Metadata**
-
-* homepage URL: https://mhogomchungu.github.io/sirikali/
-* source URL: https://github.com/mhogomchungu/sirikali
-* license: gpl2+
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/214950
+The build fails on darwin. 
+```suggestion
+    maintainers = with maintainers; [ sheepforce markuskowa ];
+    platforms = platforms.linux;
+```
