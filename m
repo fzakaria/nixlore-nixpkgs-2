@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.apycula: 0.6.2 -> 0.7
-Date: Mon, 06 Feb 2023 06:12:46 +0000
-Message-ID: <214864.merged.1675663966@nixpkgs.nixlore.dev>
-In-Reply-To: <214864@nixpkgs.nixlore.dev>
-References: <214864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circt: init at 1.29.0
+Date: Mon, 06 Feb 2023 06:18:24 +0000
+Message-ID: <214870.c1418574383@nixpkgs.nixlore.dev>
+In-Reply-To: <214870@nixpkgs.nixlore.dev>
+References: <214870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214864
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214870#issuecomment-1418574383
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bbc46b29169af6529f7d27f264d68023a582dfd.
+Result of `nixpkgs-review pr 214870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- circt
