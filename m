@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ShivanshuKantPrasad" <ShivanshuKantPrasad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bitwarden: build from source
-Date: Mon, 06 Feb 2023 01:47:35 +0000
-Message-ID: <212712.c1418374863@nixpkgs.nixlore.dev>
-In-Reply-To: <212712@nixpkgs.nixlore.dev>
-References: <212712@nixpkgs.nixlore.dev>
+Subject: Re: Fix gmic-qt 3.2.0 build
+Date: Mon, 06 Feb 2023 05:33:00 +0000
+Message-ID: <212563.c1418543583@nixpkgs.nixlore.dev>
+In-Reply-To: <212563@nixpkgs.nixlore.dev>
+References: <212563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#issuecomment-1418374863
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212563#issuecomment-1418543583
+X-GitHub-Login: ShivanshuKantPrasad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The binary build keeps resource files under opt, makes it look cleaner. Can we do the same with the source build?
+@PowerUser64 Install the build from an older version of nixpkgs where the package you want still builds properly. The version in `22.11` branch should be building properly.
+
+For Flakes: https://nixos.wiki/wiki/Flakes#Importing_packages_from_multiple_channels
+For Non-Flake: https://lazamar.co.uk/nix-versions/
