@@ -1,16 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overlay for redistributable + relocatable packages
-Date: Mon, 06 Feb 2023 00:24:24 +0000
-Message-ID: <214832.c1418316108@nixpkgs.nixlore.dev>
-In-Reply-To: <214832@nixpkgs.nixlore.dev>
-References: <214832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2020.3 -> 2021.8.0
+Date: Mon, 06 Feb 2023 00:25:01 +0000
+Message-ID: <214762.rc1096840827@nixpkgs.nixlore.dev>
+In-Reply-To: <214762.rc1096839540@nixpkgs.nixlore.dev>
+References: <214762@nixpkgs.nixlore.dev> <214762.rc1096839540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214832#issuecomment-1418316108
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214762#discussion_r1096840827
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So you propose to get rid of using absolute paths ever?
-That would remove a need for having https://github.com/NixOS/nix/issues/1971. See also https://github.com/NixOS/nix/issues/7224.
+> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
+> @@ -1,90 +1,40 @@
+> [...]
+> -  nativeBuildInputs = lib.optionals stdenv.isDarwin [
+> -    fixDarwinDylibNames
+> +  patches = [
+> +    # Fix musl build
+> +    (fetchpatch {
+> +      url = "https://github.com/oneapi-src/oneTBB/pull/899/commits/493774eb57f9c424fc8907d137665e687861ad94.patch";
+> +      hash = "sha256-kU6RRX+sde0NrQMKlNtW3jXav6J4QiVIUmD50asmBPU=";
+> +    })
+
+Vendored.
