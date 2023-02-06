@@ -1,24 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: `pihole-exporter` NixOS module
-Date: Mon, 06 Feb 2023 09:08:02 +0000
-Message-ID: <214809.rc1097110638@nixpkgs.nixlore.dev>
-In-Reply-To: <214809.rc1097091602@nixpkgs.nixlore.dev>
-References: <214809@nixpkgs.nixlore.dev> <214809.rc1097091602@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtbase: qmake looking for lrelease in wrong package
+Date: Mon, 06 Feb 2023 09:08:31 +0000
+Message-ID: <214765.c1418742907@nixpkgs.nixlore.dev>
+In-Reply-To: <214765@nixpkgs.nixlore.dev>
+References: <214765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214809#discussion_r1097110638
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214765#issuecomment-1418742907
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/pihole.nix b/nixos/modules/services/monitoring/prometheus/exporters/pihole.nix
-> @@ -6,68 +6,72 @@ let
->    cfg = config.services.prometheus.exporters.pihole;
->  in
->  {
-> +  imports = [
-> +    (mkRemovedOptionModule [ "interval"] "This option has been removed.")
-> +     ({ options.warnings = options.warnings; options.assertions = options.assertions; })
-
-Apparently, this is how to do to add `mkRemovedOptionModule`. There are other examples in the same directory.
+I'm thinking of another possibility: move all the mkspecs files to their own output, then craft a passthru derivation with fixed mkspecs. That way we work around the cyclic dependencies, and there's no need to move them around.
