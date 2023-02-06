@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vieb: 9.5.0 -> 9.5.1
-Date: Mon, 06 Feb 2023 10:36:34 +0000
-Message-ID: <214876.r1284940461@nixpkgs.nixlore.dev>
-In-Reply-To: <214876@nixpkgs.nixlore.dev>
-References: <214876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: `pihole-exporter` NixOS module
+Date: Mon, 06 Feb 2023 10:36:58 +0000
+Message-ID: <214809.r1284941097@nixpkgs.nixlore.dev>
+In-Reply-To: <214809@nixpkgs.nixlore.dev>
+References: <214809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214876#pullrequestreview-1284940461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214809#pullrequestreview-1284941097
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
