@@ -1,51 +1,39 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/54] river: depend on wayland-scanner
-Date: Mon, 06 Feb 2023 10:16:25 +0000
-Message-ID: <214906.patch.e2c1352232b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/54] river-tag-overlay: depend on wayland-scanner
+Date: Mon, 06 Feb 2023 10:16:26 +0000
+Message-ID: <214906.patch.4fad15058d88@nixpkgs.nixlore.dev>
 In-Reply-To: <214906@nixpkgs.nixlore.dev>
 References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/e2c1352232b6c076b0008c99f5c8712ab4f529a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/4fad15058d88b9bd77159829ae6667f2f4ac1b77
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently wayland-scanner is defined to be wayland.bin, but we want to
+Otherwise, wayland-scanner would be picked up from the wayland in
+buildInputs, which isn't cross-friendly and will stop working when we
 split wayland-scanner into a separate package.
-
-River also needs `wayland` itself in `buildInputs`.
 ---
- pkgs/by-name/ri/river/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/river-tag-overlay/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
-index 2291defb0c2e..2f3ed61976af 100644
---- a/pkgs/by-name/ri/river/package.nix
-+++ b/pkgs/by-name/ri/river/package.nix
-@@ -13,6 +13,7 @@
- , udev
- , wayland
- , wayland-protocols
+diff --git a/pkgs/applications/misc/river-tag-overlay/default.nix b/pkgs/applications/misc/river-tag-overlay/default.nix
+index 63092e3586f9..af78bab02eac 100644
+--- a/pkgs/applications/misc/river-tag-overlay/default.nix
++++ b/pkgs/applications/misc/river-tag-overlay/default.nix
+@@ -1,5 +1,11 @@
+-{ lib, stdenv, fetchFromSourcehut, fetchpatch
+-, wayland, pixman, pkg-config, wayland-scanner
++{ lib
++, stdenv
++, fetchFromSourcehut
++, fetchpatch
++, wayland
++, pixman
++, pkg-config
 +, wayland-scanner
- , wlroots_0_18
- , xwayland
- , zig_0_13
-@@ -39,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+ }:
  
-   nativeBuildInputs = [
-     pkg-config
--    wayland
-+    wayland-scanner
-     xwayland
-     zig_0_13.hook
-   ]
-@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxkbcommon
-     pixman
-     udev
-+    wayland
-     wayland-protocols
-     wlroots_0_18
-   ] ++ lib.optional xwaylandSupport libX11;
+ stdenv.mkDerivation rec {
