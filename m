@@ -1,87 +1,78 @@
 From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.simplesat: init at 0.8.2
-Date: Mon, 06 Feb 2023 21:31:15 +0000
-Message-ID: <215001.patch.286e27c139ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fusesoc: init at 2.2.1
+Date: Mon, 06 Feb 2023 21:31:16 +0000
+Message-ID: <215001.patch.1ff224888583@nixpkgs.nixlore.dev>
 In-Reply-To: <215001@nixpkgs.nixlore.dev>
 References: <215001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001/commits/286e27c139acae6d3d6bd723fa17203fad50cf3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215001/commits/1ff2248885837a712a931dc00f6380ccef832ae0
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/simplesat/default.nix      | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/simplesat/default.nix
+ .../package-management/fusesoc/default.nix    | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/package-management/fusesoc/default.nix
 
-diff --git a/pkgs/development/python-modules/simplesat/default.nix b/pkgs/development/python-modules/simplesat/default.nix
+diff --git a/pkgs/tools/package-management/fusesoc/default.nix b/pkgs/tools/package-management/fusesoc/default.nix
 new file mode 100644
-index 000000000000..406283fc8b09
+index 000000000000..92a8dc1807b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/simplesat/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/tools/package-management/fusesoc/default.nix
+@@ -0,0 +1,39 @@
 +{ buildPythonPackage
-+, fetchFromGitHub
-+, writeText
++, fetchPypi
 +, lib
-+, attrs
-+, six
-+, okonomiyaki
++, verilog
++, verilator
++, gnumake
++, gcc
++, edalize
++, fastjsonschema
++, pyparsing
++, pyyaml
++, simplesat
++, ipyxact
++, setuptools-scm
 +}:
++buildPythonPackage rec {
++  pname = "fusesoc";
++  version = "2.2.1";
 +
-+let
-+  version = "0.8.2";
-+
-+  versionFile = writeText "simplesat_ver" ''
-+    version = '${version}'
-+    full_version = '${version}'
-+    git_revision = '0000000000000000000000000000000000000000'
-+    is_released = True
-+    msi_version = '${version}.000'
-+    version_info = (${lib.versions.major version}, ${lib.versions.minor version}, ${lib.versions.patch version}, 'final', 0)
-+  '';
-+
-+in buildPythonPackage rec {
-+  pname = "simplesat";
-+  inherit version;
-+
-+  propagatedBuildInputs = [ attrs six okonomiyaki ];
-+
-+  src = fetchFromGitHub {
-+    owner = "enthought";
-+    repo = "sat-solver";
-+    rev = "v${version}";
-+    hash = "sha256-6BQn1W2JGrMmNqgxi+sXx06XzNMcvwqYGMkpD0SSpT8=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-M36bXBgY8hR33AVDlHoH8PZJG2Bi0KOEI07IMns7R4w=";
 +  };
 +
-+  preConfigure = ''
-+    cp ${versionFile} simplesat/_version.py
-+  '';
-+  dontUseSetuptoolsCheck = true;
++  nativeBuildInputs = [ setuptools-scm ];
 +
-+  pythonImportsCheck = [ "simplesat" ];
++  propagatedBuildInputs = [ edalize fastjsonschema pyparsing pyyaml simplesat ipyxact ];
++
++  pythonImportsCheck = [ "fusesoc" ];
++
++  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ verilog verilator gnumake ]}"];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/enthought/sat-solver";
-+    description = "Prototype for SAT-based dependency handling";
++    homepage = "https://github.com/olofk/fusesoc";
++    description = "A package manager and build tools for HDL code";
 +    maintainers = with maintainers; [ genericnerdyusername ];
 +    license = licenses.bsd3;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ed420c1405d..ec18d1dfd37c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11039,6 +11039,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab50b431497e..8342c8544698 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2256,6 +2256,8 @@ with pkgs;
  
-   simplenote = callPackage ../development/python-modules/simplenote { };
+   fuse-emulator = callPackage ../applications/emulators/fuse-emulator { };
  
-+  simplesat = callPackage ../development/python-modules/simplesat { };
++  fusesoc = python3Packages.callPackage ../tools/package-management/fusesoc { };
 +
-   simple-di = callPackage ../development/python-modules/simple-di { };
- 
-   simple-rest-client = callPackage ../development/python-modules/simple-rest-client { };
+   fw = callPackage ../tools/misc/fw {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
