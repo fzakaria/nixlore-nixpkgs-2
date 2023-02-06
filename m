@@ -1,35 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 110.0.5481.52 -> 110.0.5481.77
-Date: Mon, 06 Feb 2023 23:03:53 +0000
-Message-ID: <215020.patch.3b25f6d75d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <215020@nixpkgs.nixlore.dev>
-References: <215020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkNextcloudDerivation: expose generic as function
+Date: Mon, 06 Feb 2023 23:04:47 +0000
+Message-ID: <214840.c1419907700@nixpkgs.nixlore.dev>
+In-Reply-To: <214840@nixpkgs.nixlore.dev>
+References: <214840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215020/commits/3b25f6d75d2d00988e82beaf95abd82bd4b9b8e9
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214840#issuecomment-1419907700
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+the stutter, `pkgs.nextcloud.nextcloud26`, certainly irks me, but I am not fundamentally opposed; would you want to setup all the new symbols, or just slowly create new ones and remove deprecated ones?
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e12667c94f78..1430e82bffab 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "110.0.5481.52",
--    "sha256": "09khb67xl1b2caw0j9lmv6a9iyms9sprn2r7wsgqzjn9dzd9wwcq",
--    "sha256bin64": "0dv9fxwqn50hl06y7zfqby8hd9lwqwk2q3856fygbn82qppkbl4r",
-+    "version": "110.0.5481.77",
-+    "sha256": "1kl1k29sr5qw8pg7shvizw4b37fxjlgah56p57kq641iqhnsnj73",
-+    "sha256bin64": "0wnzgvwbpmb5ja4ba5mjk4bk0aaxzbw4zi509vw96q6mbqmr4iwr",
-     "deps": {
-       "gn": {
-         "version": "2022-12-12",
+EDIT: should `pkgs.nextcloud` track the stable/latest release, or just be an attrset?
