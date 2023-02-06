@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvisual: pull upstream fix for pkg-config SDL1 discovery
-Date: Mon, 06 Feb 2023 19:25:38 +0000
-Message-ID: <214991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvisual: pull upstream fix for pkg-config SDL1 discovery
+Date: Mon, 06 Feb 2023 19:25:39 +0000
+Message-ID: <214991.patch.f53b0c8bf119@nixpkgs.nixlore.dev>
+In-Reply-To: <214991@nixpkgs.nixlore.dev>
+References: <214991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214991/commits/f53b0c8bf119f6c45d15cf21afc5a01211a980ce
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,30 +19,60 @@ Without the change cross-compilation fails in `staging-next` as:
     > checking for riscv64-unknown-linux-gnu-sdl-config... no
     > checking for sdl-config... no
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While at it added `strictDeps = true;`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214991
-base-commit: 421acf1022541abcbc167c17a38b4cf2e9bd26e3
+ .../libraries/libvisual/default.nix           | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libvisual/default.nix b/pkgs/development/libraries/libvisual/default.nix
+index f32ee433694c..ea62117951ee 100644
+--- a/pkgs/development/libraries/libvisual/default.nix
++++ b/pkgs/development/libraries/libvisual/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , SDL
++, autoreconfHook
+ , glib
+ , pkg-config
+ }:
+@@ -15,12 +17,36 @@ stdenv.mkDerivation rec {
+     hash = "sha256-qhKHdBf3bTZC2fTHIzAjgNgzF1Y51jpVZB0Bkopd230=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  patches = [
++    # pull upstream fix for SDL1 cross-compilation.
++    #   https://github.com/Libvisual/libvisual/pull/238
++    (fetchpatch {
++      name = "sdl-cross-prereq.patch";
++      url = "https://github.com/Libvisual/libvisual/commit/7902d24aa1a552619a5738339b3823e90dd3b865.patch";
++      hash = "sha256-84u8klHDAw/q4d+9L4ROAr7XsbXItHrhaEKkTEMSPcc=";
++      # remove extra libvisual prefix
++      stripLen = 1;
++      # pull in only useful configure.ac changes.
++      excludes = [ "Makefile.am" ];
++    })
++    (fetchpatch {
++      name = "sdl-cross-pc.patch";
++      url = "https://github.com/Libvisual/libvisual/commit/f79a2e8d21ad1d7fe26e2aa83cea4c9f48f9e392.patch";
++      hash = "sha256-8c7SdLxXC8K9BAwj7DzozsZAcbs5l1xuBqky9LJ1MfM=";
++      # remove extra libvisual prefix
++      stripLen = 1;
++    })
++  ];
++
++  strictDeps = true;
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ SDL glib ];
+ 
+   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "ac_cv_func_malloc_0_nonnull=yes"
+     "ac_cv_func_realloc_0_nonnull=yes"
++    # Remove once "sdl-cross-prereq.patch" patch above is removed.
++    "--disable-lv-tool"
+   ];
+ 
+   meta = {
