@@ -1,44 +1,98 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailwindcss-bin: init at 3.2.4
-Date: Mon, 06 Feb 2023 03:40:02 +0000
-Message-ID: <214869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailwindcss-bin: init at 3.2.4
+Date: Mon, 06 Feb 2023 03:40:03 +0000
+Message-ID: <214869.patch.540252d00ee1@nixpkgs.nixlore.dev>
+In-Reply-To: <214869@nixpkgs.nixlore.dev>
+References: <214869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214869/commits/540252d00ee1631e5619dcff129ce72bb1e9cde5
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The Tailwindcss project provides a pre-packed binary so that users don't have to use NPM to use this great CSS framework.
-
-I was able to check if all the downloads for different architectures work, but not if they actually execute.
-I added a passthru test so hopefully the CI can test the executability.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214869
-base-commit: 29cfcee1049894536321db87b8974e8fc2c33836
+ .../development/tools/tailwindcss/default.nix | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/tools/tailwindcss/default.nix
+
+diff --git a/pkgs/development/tools/tailwindcss/default.nix b/pkgs/development/tools/tailwindcss/default.nix
+new file mode 100644
+index 000000000000..c43239444649
+--- /dev/null
++++ b/pkgs/development/tools/tailwindcss/default.nix
+@@ -0,0 +1,59 @@
++{ lib, fetchurl, system, stdenv, runCommand, tailwindcss-bin }:
++
++let
++  pname = "tailwindcss";
++  version = "3.2.4";
++
++  archs = {
++    x86_64-linux = {
++      archStr = "linux-x64";
++      sha256 = "15hj95qdx7z3gdmhb3826h98296rk18j2yi0y0w55l8brdbyflnd";
++    };
++    aarch64-linux = {
++      archStr = "linux-arm64";
++      sha256 = "14icqfc5s3dalxa0pp481aj4i1nvcv0rnxhpv92k7mlfldrf80vk";
++    };
++    aarch64-darwin = {
++      archStr = "macos-arm64";
++      sha256 = "1p6gqpj718dfkgz6l6carrca65zlfyj8dayjnbdbh59mblqs6q86";
++    };
++    x86_64-darwin = {
++      archStr = "macos-x64";
++      sha256 = "02xc6q6pjkqc5vq6wby1sv3bnjjkjycg64khidccwx595dl95gzy";
++    };
++  };
++  srcFor = urlpart: fetchurl {
++    url = "https://github.com/tailwindlabs/tailwindcss/releases/download/v${version}/tailwindcss-${urlpart.archStr}";
++    inherit (urlpart) sha256;
++  };
++
++  src = srcFor archs.${system} or (throw "tailwind has not been packaged for ${system} yet.");
++in
++
++stdenv.mkDerivation {
++  inherit pname version src;
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++  dontFixup = true;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ${src} $out/bin/tailwindcss
++    chmod 755 $out/bin/tailwindcss
++  '';
++
++  passthru.tests.helptext = runCommand "tailwindcss-test-helptext" { } ''
++    ${tailwindcss-bin}/bin/tailwindcss --help > $out
++  '';
++
++  meta = with lib; {
++    description = "Command-line tool for the CSS framework with composable CSS classes";
++    homepage = "https://tailwindcss.com/blog/standalone-cli";
++    license = licenses.mit;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ tfc ];
++    platforms = builtins.attrNames archs;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7abb7840b4c..83f5aba38d01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1553,6 +1553,8 @@ with pkgs;
+ 
+   systeroid = callPackage ../tools/system/systeroid { };
+ 
++  tailwindcss-bin = callPackage ../development/tools/tailwindcss { };
++
+   tauon = callPackage ../applications/audio/tauon { };
+ 
+   tere = callPackage ../tools/misc/tere { };
