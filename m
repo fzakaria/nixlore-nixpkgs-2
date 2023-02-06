@@ -1,81 +1,71 @@
 From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] harminv: init at 1.4.2
-Date: Mon, 06 Feb 2023 12:33:07 +0000
-Message-ID: <214924.patch.09d1372cb900@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libGDSII: init at 0.21
+Date: Mon, 06 Feb 2023 12:33:08 +0000
+Message-ID: <214924.patch.4c45a5f874b5@nixpkgs.nixlore.dev>
 In-Reply-To: <214924@nixpkgs.nixlore.dev>
 References: <214924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214924/commits/09d1372cb900186ac865132b1ac6f0125c4026fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214924/commits/4c45a5f874b50df05ae812afea91e0c7311c5b85
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/chemistry/harminv/default.nix     | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/libraries/science/chemistry/harminv/default.nix
+ .../science/chemistry/libGDSII/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/chemistry/libGDSII/default.nix
 
-diff --git a/pkgs/development/libraries/science/chemistry/harminv/default.nix b/pkgs/development/libraries/science/chemistry/harminv/default.nix
+diff --git a/pkgs/development/libraries/science/chemistry/libGDSII/default.nix b/pkgs/development/libraries/science/chemistry/libGDSII/default.nix
 new file mode 100644
-index 000000000000..54c0d03979ab
+index 000000000000..c3257bad3e26
 --- /dev/null
-+++ b/pkgs/development/libraries/science/chemistry/harminv/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/libraries/science/chemistry/libGDSII/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, autoreconfHook
-+, gfortran
-+, blas
-+, lapack
 +}:
 +
-+assert !blas.isILP64;
-+assert !lapack.isILP64;
-+
 +stdenv.mkDerivation rec {
-+  pname = "harminv";
-+  version = "1.4.2";
++  pname = "libGDSII";
++  version = "0.21";
 +
 +  src = fetchFromGitHub {
-+    owner = "NanoComp";
++    owner = "HomerReid";
 +    repo = pname;
 +    rev = "v${version}";
 +    hash = "sha256-EXEt7l69etcBdDdEDlD1ODOdhTBZCVjgY1jhRUDd/W0=";
 +  };
 +
-+  # File is missing in the git checkout but required by autotools
++  # File is missing in the repo but automake requires it
 +  postPatch = ''
 +    touch ChangeLog
 +  '';
 +
-+  nativeBuildInputs = [ autoreconfHook gfortran ];
-+
-+  buildInputs = [ blas lapack ];
-+
-+  configureFlags = [ "--enable-shared" ];
++  nativeBuildInputs = [ autoreconfHook ];
 +
 +  meta = with lib; {
-+    description = "Harmonic inversion algorithm of Mandelshtam: decompose signal into sum of decaying sinusoids";
-+    homepage = "https://github.com/NanoComp/harminv";
-+    license = with licenses; [ gpl2Only ];
++    description = "Library and command-line utility for reading GDSII geometry files";
++    homepage = "https://github.com/HomerReid/libGDSII";
++    license = [ licenses.gpl2Only ];
 +    maintainers = with maintainers; [ sheepforce markuskowa ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a2404b7e402..226314f9f199 100644
+index 226314f9f199..af044d10f32b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7899,6 +7899,8 @@ with pkgs;
+@@ -27322,6 +27322,8 @@ with pkgs;
  
-   gyb = callPackage ../tools/backup/gyb { };
+   ledger-udev-rules = callPackage ../os-specific/linux/ledger-udev-rules {};
  
-+  harminv = callPackage ../development/libraries/science/chemistry/harminv { };
++  libGDSII = callPackage ../development/libraries/science/chemistry/libGDSII { };
 +
-   igrep = callPackage ../tools/text/igrep {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+   inherit (callPackages ../data/fonts/liberation-fonts { })
+     liberation_ttf_v1
+     liberation_ttf_v2
