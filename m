@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bibtex-tidy: init at 1.8.5
-Date: Mon, 06 Feb 2023 12:39:51 +0000
-Message-ID: <213590.c1419018577@nixpkgs.nixlore.dev>
+Date: Mon, 06 Feb 2023 12:43:05 +0000
+Message-ID: <213590.c1419022495@nixpkgs.nixlore.dev>
 In-Reply-To: <213590@nixpkgs.nixlore.dev>
 References: <213590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213590#issuecomment-1419018577
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213590#issuecomment-1419022495
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, this should have been (attempted to be) packaged with `buildNpmPackage` before being added to the set, as this project uses npm.
-
-Can you try to do so? Docs are [here](https://nixos.org/manual/nixpkgs/unstable/#javascript-buildNpmPackage).
+It was originally done with `buildNpmPackage`, only later added to the set.
