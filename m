@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix: `pihole-exporter` NixOS module
-Date: Mon, 06 Feb 2023 01:40:02 +0000
-Message-ID: <214809.rc1096870608@nixpkgs.nixlore.dev>
-In-Reply-To: <214809.patch.4e7f20ade9b0@nixpkgs.nixlore.dev>
-References: <214809@nixpkgs.nixlore.dev> <214809.patch.4e7f20ade9b0@nixpkgs.nixlore.dev>
+Date: Mon, 06 Feb 2023 01:40:18 +0000
+Message-ID: <214809.rc1096870700@nixpkgs.nixlore.dev>
+In-Reply-To: <214809.rc1096870608@nixpkgs.nixlore.dev>
+References: <214809@nixpkgs.nixlore.dev> <214809.rc1096870608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214809#discussion_r1096870608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214809#discussion_r1096870700
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      };
 > -    interval = mkOption {
 
-Use `lib.mkRemovedOptionModule` to mark the removal.
+Also this is release note worthy.
