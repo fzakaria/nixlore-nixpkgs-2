@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bambootracker: 0.6.0 -> 0.6.1
-Date: Mon, 06 Feb 2023 17:11:39 +0000
-Message-ID: <214913.c1419432232@nixpkgs.nixlore.dev>
-In-Reply-To: <214913@nixpkgs.nixlore.dev>
-References: <214913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix backwards smart apostrophes
+Date: Mon, 06 Feb 2023 17:11:40 +0000
+Message-ID: <214923.c1419432250@nixpkgs.nixlore.dev>
+In-Reply-To: <214923@nixpkgs.nixlore.dev>
+References: <214923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214913#issuecomment-1419432232
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214923#issuecomment-1419432250
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have several commits on master overwritten by the last staging-next merge, so qmake is currently broken again on Qt 6. I'll try to fix that now, and I'll come back to you soon.
+> My font is usually too small to see the difference.
+
+Yeah, most fonts make those two symbols look way too similar. I started using [the Source Code Pro font](https://fonts.adobe.com/fonts/source-code-pro) so that I could see the difference more easily.
