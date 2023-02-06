@@ -1,46 +1,64 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mycli: skip broken test
-Date: Mon, 06 Feb 2023 17:48:26 +0000
-Message-ID: <214972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mycli: skip broken test
+Date: Mon, 06 Feb 2023 17:48:27 +0000
+Message-ID: <214972.patch.fd6c52733b95@nixpkgs.nixlore.dev>
+In-Reply-To: <214972@nixpkgs.nixlore.dev>
+References: <214972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214972/commits/fd6c52733b95ee8aff5cc6f18e1c8df17a5ea809
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+While I was in here, I ported this code to use `pytestCheckHook`.
 
-This fixes https://github.com/NixOS/nixpkgs/issues/211415 (maybe this is more of a workaround?).
+This fixes https://github.com/NixOS/nixpkgs/issues/211415 (maybe this is
+more of a workaround?).
 
-This build was failing due to a broken test upstream. I've instructed nix to skip that test for now.
+This build was failing due to a broken test upstream. I've instructed
+nix to skip that test for now.
 
-I also changed the `py.test` to plain `pytest`. I'm not familiar with the difference, but according to [this SO
-answer](https://stackoverflow.com/a/41893170/1739415), it sounds like `pytest` is the new hotness and should be used wherever possible.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I also changed the `py.test` to plain `pytest`. I'm not familiar with
+the difference, but according to [this SO
+answer](https://stackoverflow.com/a/41893170/1739415), it sounds like
+`pytest` is the new hotness and should be used wherever possible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/214972
-base-commit: 49b61336534b60897539e3526af9147e23f1e015
+ pkgs/tools/admin/mycli/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
+index bf1ad3cfe47b..c1753fe1a563 100644
+--- a/pkgs/tools/admin/mycli/default.nix
++++ b/pkgs/tools/admin/mycli/default.nix
+@@ -30,16 +30,24 @@ buildPythonApplication rec {
+     sqlparse
+   ];
+ 
+-  nativeCheckInputs = [ pytest glibcLocales ];
++  nativeCheckInputs = [ pytestCheckHook glibcLocales ];
+ 
+-  checkPhase = ''
++  preCheck = ''
+     export HOME=.
+     export LC_ALL="en_US.UTF-8"
+-
+-    py.test \
+-      --ignore=mycli/packages/paramiko_stub/__init__.py
+   '';
+ 
++  disabledTestPaths = [
++    "mycli/packages/paramiko_stub/__init__.py"
++  ];
++
++  disabledTests = [
++    # Note: test_auto_escaped_col_names is currently failing due to a bug upstream.
++    # TODO: re-enable this test once there is a fix upstream. See
++    # https://github.com/dbcli/mycli/issues/1103 for details.
++    "test_auto_escaped_col_names"
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "cryptography == 36.0.2" "cryptography"
