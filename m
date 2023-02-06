@@ -1,152 +1,46 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.onnx: use github source & enable many more tests
-Date: Mon, 06 Feb 2023 19:21:08 +0000
-Message-ID: <214990.patch.1a6b5135e8f9@nixpkgs.nixlore.dev>
-In-Reply-To: <214990@nixpkgs.nixlore.dev>
-References: <214990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libvisual: pull upstream fix for pkg-config SDL1 discovery
+Date: Mon, 06 Feb 2023 19:25:38 +0000
+Message-ID: <214991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214990/commits/1a6b5135e8f91c14aa86892d85dfd1f67208e27d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214991
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/onnx/default.nix           | 70 +++++++++++++++----
- 1 file changed, 56 insertions(+), 14 deletions(-)
+Without the change cross-compilation fails in `staging-next` as:
 
-diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-index b21f343db32a..e3cd5bb09239 100644
---- a/pkgs/development/python-modules/onnx/default.nix
-+++ b/pkgs/development/python-modules/onnx/default.nix
-@@ -1,35 +1,42 @@
- { lib
- , buildPythonPackage
-+, python3
- , bash
- , cmake
--, fetchPypi
-+, fetchFromGitHub
-+, gtest
- , isPy27
- , nbval
- , numpy
- , protobuf
-+, pybind11
- , pytestCheckHook
- , six
- , tabulate
- , typing-extensions
- , pythonRelaxDepsHook
--, pytest-runner
- }:
- 
--buildPythonPackage rec {
-+let
-+  gtestStatic = gtest.override { static = true; };
-+in buildPythonPackage rec {
-   pname = "onnx";
-   version = "1.13.0";
-   format = "setuptools";
- 
-   disabled = isPy27;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-QQs5lQNnhX+XtlCTaB/iSVouI9Y3d6is6vlsVqFtFm4=";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-D8POBAkZVr0O5i4qsSuYRkDfL8WsDTqzgNACmmkFwGs=";
-   };
- 
-   nativeBuildInputs = [
-     cmake
-     pythonRelaxDepsHook
-+    pybind11
-   ];
- 
-   pythonRelaxDeps = [ "protobuf" ];
-@@ -44,30 +51,36 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     nbval
-     pytestCheckHook
--    pytest-runner
-     tabulate
-   ];
- 
-   postPatch = ''
-     chmod +x tools/protoc-gen-mypy.sh.in
-     patchShebangs tools/protoc-gen-mypy.sh.in
-+
-+    substituteInPlace setup.py \
-+      --replace 'setup_requires.append("pytest-runner")' ""
-+
-+    # prevent from fetching & building own gtest
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'include(googletest)' ""
-+    substituteInPlace cmake/unittest.cmake \
-+      --replace 'googletest)' ')'
-   '';
- 
--  # Set CMAKE_INSTALL_LIBDIR to lib explicitly, because otherwise it gets set
--  # to lib64 and cmake incorrectly looks for the protobuf library in lib64
-   preConfigure = ''
-+    # Set CMAKE_INSTALL_LIBDIR to lib explicitly, because otherwise it gets set
-+    # to lib64 and cmake incorrectly looks for the protobuf library in lib64
-     export CMAKE_ARGS="-DCMAKE_INSTALL_LIBDIR=lib -DONNX_USE_PROTOBUF_SHARED_LIBS=ON"
-+  '' + lib.optionalString doCheck ''
-+    export CMAKE_ARGS+=" -Dgoogletest_STATIC_LIBRARIES=${gtestStatic}/lib/libgtest.a -Dgoogletest_INCLUDE_DIRS=${lib.getDev gtestStatic}/include"
-+    export ONNX_BUILD_TESTS=1
-   '';
- 
-   preBuild = ''
-     export MAX_JOBS=$NIX_BUILD_CORES
-   '';
- 
--  disabledTestPaths = [
--    # Unexpected output fields from running code: {'stderr'}
--    "onnx/examples/np_array_tensorproto.ipynb"
--  ];
--
-   # The executables are just utility scripts that aren't too important
-   postInstall = ''
-     rm -r $out/bin
-@@ -76,6 +89,35 @@ buildPythonPackage rec {
-   # The setup.py does all the configuration
-   dontUseCmakeConfigure = true;
- 
-+  doCheck = true;
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+
-+    # detecting source dir as a python package confuses pytest
-+    mv onnx/__init__.py onnx/__init__.py.hidden
-+  '';
-+  pytestFlagsArray = [ "onnx/test" "onnx/examples" ];
-+  disabledTests = [
-+    # attempts to fetch data from web
-+    "test_bvlc_alexnet_cpu"
-+    "test_densenet121_cpu"
-+    "test_inception_v1_cpu"
-+    "test_inception_v2_cpu"
-+    "test_resnet50_cpu"
-+    "test_shufflenet_cpu"
-+    "test_squeezenet_cpu"
-+    "test_vgg19_cpu"
-+    "test_zfnet512_cpu"
-+  ];
-+  disabledTestPaths = [
-+    # Unexpected output fields from running code: {'stderr'}
-+    "onnx/examples/np_array_tensorproto.ipynb"
-+  ];
-+  postCheck = ''
-+    # run "cpp" tests
-+    .setuptools-cmake-build/onnx_gtests
-+  '';
-+
-   pythonImportsCheck = [
-     "onnx"
-   ];
+    $ nix build --no-link -f. pkgsCross.riscv64.libvisual
+    ...
+    > checking for riscv64-unknown-linux-gnu-sdl-config... no
+    > checking for sdl-config... no
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214991
+base-commit: 421acf1022541abcbc167c17a38b4cf2e9bd26e3
