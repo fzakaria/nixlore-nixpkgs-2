@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/54] looking-glass-client: depend on wayland-scanner
-Date: Mon, 06 Feb 2023 10:16:09 +0000
-Message-ID: <214906.patch.158cce9f41d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/54] maliit-framework: depend on wayland-scanner
+Date: Mon, 06 Feb 2023 10:16:10 +0000
+Message-ID: <214906.patch.2bc828695e40@nixpkgs.nixlore.dev>
 In-Reply-To: <214906@nixpkgs.nixlore.dev>
 References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/158cce9f41d6ef5e4ea2685939f44a84bcc70039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/2bc828695e40156109eda0ec20f8a4d163f64677
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,26 @@ Otherwise, wayland-scanner would be picked up from the wayland in
 buildInputs, which isn't cross-friendly and will stop working when we
 split wayland-scanner into a separate package.
 ---
- .../virtualization/looking-glass-client/default.nix            | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/maliit-framework/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-index bfc8d2177ce9..6adb2ebcc163 100644
---- a/pkgs/applications/virtualization/looking-glass-client/default.nix
-+++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
-@@ -26,6 +26,7 @@
- 
- , wayland
+diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+index 3407af8df3d7..7093524fc04d 100644
+--- a/pkgs/applications/misc/maliit-framework/default.nix
++++ b/pkgs/applications/misc/maliit-framework/default.nix
+@@ -20,6 +20,7 @@
+ , doxygen
+ , pkg-config
  , wayland-protocols
 +, wayland-scanner
+ }:
  
- , pipewire
- , pulseaudio
-@@ -64,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0001-client-cmake-move-X11-config-directives-to-displayse.patch
+ mkDerivation rec {
+@@ -62,6 +63,7 @@ mkDerivation rec {
+     doxygen
+     pkg-config
+     wayland-protocols
++    wayland-scanner
    ];
  
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake pkg-config wayland-scanner ];
- 
-   buildInputs = [ libX11 libGL freefont_ttf spice-protocol expat libbfd nettle fontconfig libffi ]
-     ++ lib.optionals xorgSupport [ libxkbcommon libXi libXScrnSaver libXinerama libXcursor libXpresent libXext libXrandr libXdmcp ]
+   preConfigure = ''
