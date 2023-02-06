@@ -1,45 +1,22 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cmsis-pack-manager: 0.5.1 -> 0.4.0
-Date: Mon, 06 Feb 2023 15:54:11 +0000
-Message-ID: <214954.patch.d61286201d37@nixpkgs.nixlore.dev>
-In-Reply-To: <214954@nixpkgs.nixlore.dev>
-References: <214954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopac: init at 22.0.6
+Date: Mon, 06 Feb 2023 15:54:54 +0000
+Message-ID: <214935.rc1097578927@nixpkgs.nixlore.dev>
+In-Reply-To: <214935.rc1097504725@nixpkgs.nixlore.dev>
+References: <214935@nixpkgs.nixlore.dev> <214935.rc1097504725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214954/commits/d61286201d37c7b2d44be7745d6dae241ccc95b9
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214935#discussion_r1097578927
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cmsis-pack-manager/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9116,6 +9116,8 @@ with pkgs;
+>  
+>    mob = callPackage ../applications/misc/mob {};
+>  
+> +  mopac = callPackage ../applications/science/chemistry/mopac { };
 
-diff --git a/pkgs/development/python-modules/cmsis-pack-manager/default.nix b/pkgs/development/python-modules/cmsis-pack-manager/default.nix
-index e3ca8380c659..92ed4362ece8 100644
---- a/pkgs/development/python-modules/cmsis-pack-manager/default.nix
-+++ b/pkgs/development/python-modules/cmsis-pack-manager/default.nix
-@@ -16,12 +16,11 @@
- }:
- let
-   pname = "cmsis-pack-manager";
--  version = "0.5.1";
-+  version = "0.4.0";
- 
-   src = fetchPypi {
--    pname = "cmsis_pack_manager";
--    inherit version;
--    sha256 = "sha256-2pKGJlPubR+C4UhdCuMDR9GG2wQOaP6YkMXxeAcaRkk=";
-+    inherit pname version;
-+    hash = "sha256-NeUG6PFI2eTwq5SNtAB6ZMA1M3z1JmMND29V9/O5sgw=";
-   };
- 
-   native = rustPlatform.buildRustPackage {
-@@ -74,5 +73,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pyocd/cmsis-pack-manager";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ frogamic sbruder ];
-+    broken = stdenv.isDarwin;
-   };
- }
+Uh, nice. Completely missed it. `all-packages.nix` is crazy :)
