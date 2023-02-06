@@ -1,25 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: add libiconv to darwin builds
-Date: Mon, 06 Feb 2023 15:15:39 +0000
-Message-ID: <214866.c1419246507@nixpkgs.nixlore.dev>
-In-Reply-To: <214866@nixpkgs.nixlore.dev>
-References: <214866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwchem: init at 7.0.2
+Date: Mon, 06 Feb 2023 15:16:21 +0000
+Message-ID: <214930.rc1097520522@nixpkgs.nixlore.dev>
+In-Reply-To: <214930.patch.0079d4327586@nixpkgs.nixlore.dev>
+References: <214930@nixpkgs.nixlore.dev> <214930.patch.0079d4327586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214866#issuecomment-1419246507
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214930#discussion_r1097520522
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214866` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/chemistry/nwchem/default.nix b/pkgs/applications/science/chemistry/nwchem/default.nix
+> @@ -0,0 +1,205 @@
+> [...]
+> +    amber_4 $out/share/nwchem/data/amber_u/
+> +    spce    $out/share/nwchem/data/solvents/spce.rst
+> +    charmm_s $out/share/nwchem/data/charmm_s/
+> +    charmm_x $out/share/nwchem/data/charmm_x/
+> +    EOF
+> +  '';
+> +
+> +  checkPhase = ''
 
-  2 packages marked as broken and skipped:
-
-- python310Packages.cnvkit
-- python311Packages.cnvkit
-
-  2 packages built:
-
-- python310Packages.rpy2
-- python311Packages.rpy2
+I think we should remove that. doCheck is set to false anyway.
