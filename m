@@ -1,22 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: package all supported versions
-Date: Mon, 06 Feb 2023 09:47:39 +0000
-Message-ID: <213943.c1418798536@nixpkgs.nixlore.dev>
-In-Reply-To: <213943@nixpkgs.nixlore.dev>
-References: <213943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-02-01
+Date: Mon, 06 Feb 2023 11:46:13 +0000
+Message-ID: <214010.c1418953151@nixpkgs.nixlore.dev>
+In-Reply-To: <214010@nixpkgs.nixlore.dev>
+References: <214010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/213943#issuecomment-1418798536
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010#issuecomment-1418953151
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After #214026 is merged, I think we should structure it like this:
-
-- For older packages, the copy-paste done there is just enough.
-- When 1.27 comes out, we could try to "abstract" its derivation with 1.26 into a function, to keep it DRY.
-- When 1.23-1.25 fade away, just remove them.
-- If somebody still wants to update 1.23-1.25 before they lose upstream support, they can send a separate PR as usual. FWIW I'm planning to do it.
-
-It seems a simple approach to keep the older derivations available, while focusing maintenance efforts in newer ones.
+Thanks.  I did try to fix both of these (just briefly) and failed.
