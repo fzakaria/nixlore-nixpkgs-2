@@ -1,13 +1,13 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sharing: init at 1.2.2
-Date: Sun, 05 Feb 2023 22:17:50 +0000
-Message-ID: <209632.rc1096818328@nixpkgs.nixlore.dev>
-In-Reply-To: <209632.patch.ef48eb2dd065@nixpkgs.nixlore.dev>
-References: <209632@nixpkgs.nixlore.dev> <209632.patch.ef48eb2dd065@nixpkgs.nixlore.dev>
+Date: Mon, 06 Feb 2023 06:33:09 +0000
+Message-ID: <209632.rc1096988746@nixpkgs.nixlore.dev>
+In-Reply-To: <209632.rc1096818328@nixpkgs.nixlore.dev>
+References: <209632@nixpkgs.nixlore.dev> <209632.rc1096818328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209632#discussion_r1096818328
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209632#discussion_r1096988746
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      Note that it will opens the 7478 port for TCP in the firewall, which is needed for it to function properly.
 > +    '');
 
-that will still not render correctly because of the trailing `.\n`, to which mkEnableOption appends *another* `.`. probably better to `mkEnableOption "" // { description = lib.mdDoc ...; }` with the full text from before
+I would like to ask how I should preview the generated manual
