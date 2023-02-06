@@ -1,27 +1,19 @@
-From: "agbrooks" <agbrooks@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dockerTools.buildImage: Handle base images w/ duplicate rootfs diffs
-Date: Mon, 06 Feb 2023 17:14:59 +0000
-Message-ID: <214438.rc1097677473@nixpkgs.nixlore.dev>
-In-Reply-To: <214438.rc1096539967@nixpkgs.nixlore.dev>
-References: <214438@nixpkgs.nixlore.dev> <214438.rc1096539967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: 0.8.22 -> 0.8.24
+Date: Mon, 06 Feb 2023 17:42:02 +0000
+Message-ID: <214547.r1285695373@nixpkgs.nixlore.dev>
+In-Reply-To: <214547@nixpkgs.nixlore.dev>
+References: <214547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214438#discussion_r1097677473
-X-GitHub-Login: agbrooks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214547#pullrequestreview-1285695373
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-> @@ -1,6 +1,49 @@
->  # this test creates a simple GNU image with docker tools and sees if it executes
->  
-> -import ./make-test-python.nix ({ pkgs, ... }: {
-> +import ./make-test-python.nix ({ pkgs, ... }:
-> +let
-> +  # nixpkgs#214434: dockerTools.buildImage fails to unpack base images
-> +  # containing duplicate rootfs diffs when those duplicate tarballs
+Approved.
 
-I'd been thinking of a "layer" as the combination of a rootfs diff along with some associated metadata that sets up things like environment variables, the entrypoint, etc. (ie, the subdirectories inside the image tarball).
+Builds, passes tests, and communicates with a real life USB3Vision camera on `x86_64-linux` and `aarch64-darwin`.
 
-AFAIK, the two get used kind of interchangeably (the `"Layers"` list in the manifest JSON actually seems to contain only the rootfs diffs), so I don't think there's any harm in just calling this "layers." Thanks for the suggestion!
+Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
