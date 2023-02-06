@@ -1,27 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: 2020.3 -> 2021.8.0
-Date: Mon, 06 Feb 2023 00:25:01 +0000
-Message-ID: <214762.rc1096840827@nixpkgs.nixlore.dev>
-In-Reply-To: <214762.rc1096839540@nixpkgs.nixlore.dev>
-References: <214762@nixpkgs.nixlore.dev> <214762.rc1096839540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickable: 7.4.0 -> 7.11.0
+Date: Mon, 06 Feb 2023 00:25:03 +0000
+Message-ID: <214717.rc1096840831@nixpkgs.nixlore.dev>
+In-Reply-To: <214717.patch.7a0b564c30bd@nixpkgs.nixlore.dev>
+References: <214717@nixpkgs.nixlore.dev> <214717.patch.7a0b564c30bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214762#discussion_r1096840827
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214717#discussion_r1096840831
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -1,90 +1,40 @@
+> diff --git a/pkgs/development/tools/clickable/default.nix b/pkgs/development/tools/clickable/default.nix
+> @@ -1,43 +1,62 @@
 > [...]
-> -  nativeBuildInputs = lib.optionals stdenv.isDarwin [
-> -    fixDarwinDylibNames
-> +  patches = [
-> +    # Fix musl build
-> +    (fetchpatch {
-> +      url = "https://github.com/oneapi-src/oneTBB/pull/899/commits/493774eb57f9c424fc8907d137665e687861ad94.patch";
-> +      hash = "sha256-kU6RRX+sde0NrQMKlNtW3jXav6J4QiVIUmD50asmBPU=";
-> +    })
+> +    "test_launch"
+> +    "test_devices"
+> +    "test_install"
+> +    "test_skip_container_mode"
+> +  ] ++
+> +    # There are no docker images available for the aarch64 architecutre
+> +    # which are required for tests.
+> +    lib.optionals (stdenv.isAarch64 == "aarch64-darwin") [
 
-Vendored.
+```suggestion
+    lib.optionals stdenv.isAarch64 [
+```
