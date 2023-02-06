@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: helvum broken on unstable
-Date: Sun, 05 Feb 2023 22:25:39 +0000
-Message-ID: <211610.c1418281707@nixpkgs.nixlore.dev>
-In-Reply-To: <211610@nixpkgs.nixlore.dev>
-References: <211610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 0.4.0 -> 0.5.5
+Date: Mon, 06 Feb 2023 00:20:48 +0000
+Message-ID: <211810.r1284389440@nixpkgs.nixlore.dev>
+In-Reply-To: <211810@nixpkgs.nixlore.dev>
+References: <211810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211610#issuecomment-1418281707
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211810#pullrequestreview-1284389440
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC this should solve it.  It will just take a few days to reach master/unstable: https://github.com/NixOS/nixpkgs/pull/214387
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
