@@ -1,15 +1,15 @@
-From: "nviets" <nviets@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: add libiconv to darwin builds
-Date: Mon, 06 Feb 2023 17:12:45 +0000
-Message-ID: <214866.c1419433893@nixpkgs.nixlore.dev>
-In-Reply-To: <214866@nixpkgs.nixlore.dev>
-References: <214866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zq: merge into zed
+Date: Mon, 06 Feb 2023 17:13:27 +0000
+Message-ID: <214855.merged.1675703607@nixpkgs.nixlore.dev>
+In-Reply-To: <214855@nixpkgs.nixlore.dev>
+References: <214855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214866#issuecomment-1419433893
-X-GitHub-Login: nviets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214855
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank - thanks for sharing the review. To confirm, am I reading correctly that the cnvkit was already broken and not something my commit did? This is a small change to the R package builder on darwin systems, so the python issue seems unrelated.
+Merged into master as 659d0ec9b891e501a25294857c59fedd3acc695a.
