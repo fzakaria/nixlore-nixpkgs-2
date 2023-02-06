@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bellows: 0.34.7 -> 0.34.8
-Date: Mon, 06 Feb 2023 15:49:06 +0000
-Message-ID: <214938.merged.1675698546@nixpkgs.nixlore.dev>
-In-Reply-To: <214938@nixpkgs.nixlore.dev>
-References: <214938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopac: init at 22.0.6
+Date: Mon, 06 Feb 2023 15:52:56 +0000
+Message-ID: <214935.rc1097576333@nixpkgs.nixlore.dev>
+In-Reply-To: <214935.rc1097504088@nixpkgs.nixlore.dev>
+References: <214935@nixpkgs.nixlore.dev> <214935.rc1097504088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214938
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214935#discussion_r1097576333
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2863b0bf5078f0e366c0bcc04a8f4cf71ae62087.
+> diff --git a/pkgs/applications/science/chemistry/mopac/default.nix b/pkgs/applications/science/chemistry/mopac/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, fetchFromGitHub
+> +, cmake
+> +, blas
+> +, lapack
+> +, python3Packages
+> +}:
+> +
+> +assert blas.isILP64 == lapack.isILP64;
+
+It actually seems to do, yes. We already figured this out in NixOS-QChem: https://github.com/markuskowa/NixOS-QChem/pull/217#discussion_r989067288
