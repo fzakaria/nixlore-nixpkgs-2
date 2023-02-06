@@ -1,19 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] python3Packages.torch: fix build with gcc 12
-Date: Mon, 06 Feb 2023 09:45:27 +0000
-Message-ID: <214887.c1418795704@nixpkgs.nixlore.dev>
-In-Reply-To: <214887@nixpkgs.nixlore.dev>
-References: <214887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fakeredis: 2.6.0 -> 2.7.1
+Date: Mon, 06 Feb 2023 09:46:14 +0000
+Message-ID: <214772.r1284860062@nixpkgs.nixlore.dev>
+In-Reply-To: <214772@nixpkgs.nixlore.dev>
+References: <214772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214887#issuecomment-1418795704
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214772#pullrequestreview-1284860062
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently clang does not recognize these flags: 
-```
-warning: unknown warning option '-Werror=maybe-uninitialized'; did you mean '-Werror=uninitialized'? [-Wunknown-warning-option]
-```
-It might be tripping over the AVX512 detection.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
