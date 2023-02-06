@@ -1,15 +1,15 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libredirect: fix build on musl libc
-Date: Mon, 06 Feb 2023 01:50:13 +0000
-Message-ID: <214854.c1418376749@nixpkgs.nixlore.dev>
-In-Reply-To: <214854@nixpkgs.nixlore.dev>
-References: <214854@nixpkgs.nixlore.dev>
+Subject: Re: qt6.qtbase: qmake looking for lrelease in wrong package
+Date: Mon, 06 Feb 2023 01:59:02 +0000
+Message-ID: <214765.c1418383547@nixpkgs.nixlore.dev>
+In-Reply-To: <214765@nixpkgs.nixlore.dev>
+References: <214765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214854#issuecomment-1418376749
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214765#issuecomment-1418383547
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, please let me know if this PR should target staging-next instead and I'll be happy to rebase it.
+So the fix is either porting the qt-5 patch, or patch `mkspecs/features/lrelease.prf`?
