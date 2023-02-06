@@ -1,54 +1,47 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/54] waffle: depend on wayland-scanner
-Date: Mon, 06 Feb 2023 10:16:34 +0000
-Message-ID: <214906.patch.d474d6efe28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/54] way-displays: depend on wayland-scanner
+Date: Mon, 06 Feb 2023 10:16:35 +0000
+Message-ID: <214906.patch.f043fe4abb79@nixpkgs.nixlore.dev>
 In-Reply-To: <214906@nixpkgs.nixlore.dev>
 References: <214906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/d474d6efe28a0805f9b63a5deeb1f5177f13207c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214906/commits/f043fe4abb790c9ecaed3e784304b3f8fab78b17
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, wayland-scanner would be picked up from the wayland in
-buildInputs, which isn't cross-friendly and will stop working when we
+Currently wayland-scanner is defined to be wayland.bin, but we want to
 split wayland-scanner into a separate package.
-
-Also, add pkg-config to depsBuildBuild to fix cross.
 ---
- pkgs/development/libraries/waffle/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/wayland/way-displays/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/waffle/default.nix b/pkgs/development/libraries/waffle/default.nix
-index 361c1e17336a..9dccdb9dded3 100644
---- a/pkgs/development/libraries/waffle/default.nix
-+++ b/pkgs/development/libraries/waffle/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/tools/wayland/way-displays/default.nix b/pkgs/tools/wayland/way-displays/default.nix
+index 62f4e3e62b25..0d694bc5029a 100644
+--- a/pkgs/tools/wayland/way-displays/default.nix
++++ b/pkgs/tools/wayland/way-displays/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
  , pkg-config
- , python3
- , x11Support ? true, libxcb, libX11
--, waylandSupport ? true, wayland, wayland-protocols
-+, waylandSupport ? true, wayland, wayland-protocols, wayland-scanner
- , useGbm ? true, mesa, udev
- }:
++, wayland-scanner
+ , wayland
+ , libinput
+ , yaml-cpp
+@@ -20,9 +21,13 @@ stdenv.mkDerivation rec {
  
-@@ -43,6 +43,8 @@ stdenv.mkDerivation rec {
-     mesa
-   ];
+   strictDeps = true;
  
-+  depsBuildBuild = [ pkg-config ];
++  depsBuildBuild = [
++    pkg-config
++  ];
 +
-   dontUseCmakeConfigure = true;
- 
    nativeBuildInputs = [
-@@ -52,6 +54,8 @@ stdenv.mkDerivation rec {
-     ninja
      pkg-config
-     python3
-+  ] ++ lib.optionals waylandSupport [
+-    wayland
 +    wayland-scanner
    ];
  
-   PKG_CONFIG_BASH_COMPLETION_COMPLETIONSDIR= "${placeholder "out"}/share/bash-completion/completions";
+   buildInputs = [
