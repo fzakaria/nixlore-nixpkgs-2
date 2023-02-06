@@ -1,44 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] dvc: 2.17.0 -> 2.43.1
-Date: Mon, 06 Feb 2023 01:25:21 +0000
-Message-ID: <213038.c1418357950@nixpkgs.nixlore.dev>
-In-Reply-To: <213038@nixpkgs.nixlore.dev>
-References: <213038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: 2.39.1 -> 2.41.0
+Date: Mon, 06 Feb 2023 05:49:33 +0000
+Message-ID: <212810.rc1096967726@nixpkgs.nixlore.dev>
+In-Reply-To: <212810.patch.59d055ba9719@nixpkgs.nixlore.dev>
+References: <212810@nixpkgs.nixlore.dev> <212810.patch.59d055ba9719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213038#issuecomment-1418357950
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212810#discussion_r1096967726
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 213038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
+> @@ -26,13 +26,13 @@
+> [...]
+> +  version = "2.40.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "commitizen-tools";
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-QQIYyg2zwV7cfFxGHVsLiTRBgTGs3O7OJcmURvfY3LQ=";
+> +    hash = "sha256-Qo5n4hZYu0c28N3XUc9XzEbc4wcn4Wd4VsHXKcdlT4Q=";
 
-  8 packages failed to build:
+```suggestion
+    hash = "sha256-wNbH5iXNLNgsiWsjC2u2eyg0f8gHM5q3HGOxhB/E+vM=";
+```
 
-- dvc
-- dvc-with-remotes
-- python310Packages.dvc-gs
-- python310Packages.dvc-s3
-- python310Packages.dvc-task
-- python310Packages.gcsfs
-- python311Packages.dvc-gs
-- python311Packages.gcsfs
-
-  15 packages built:
-
-- python310Packages.dvc-azure
-- python310Packages.dvc-http
-- python310Packages.dvc-ssh
-- python310Packages.dvc-studio-client
-- python310Packages.dvclive
-- python310Packages.iterative-telemetry
-- python310Packages.sshfs
-- python311Packages.dvc-azure
-- python311Packages.dvc-http
-- python311Packages.dvc-s3
-- python311Packages.dvc-ssh
-- python311Packages.dvc-studio-client
-- python311Packages.dvclive
-- python311Packages.iterative-telemetry
-- python311Packages.sshfs
+looks like it is a resolution for the failing build.
