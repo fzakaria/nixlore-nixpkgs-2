@@ -1,34 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "wayland: mark as broken on darwin""
-Date: Mon, 06 Feb 2023 09:27:13 +0000
-Message-ID: <214895.c1418771529@nixpkgs.nixlore.dev>
-In-Reply-To: <214895@nixpkgs.nixlore.dev>
-References: <214895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] invidious: unstable-2023-01-26 -> unstable-2023-02-02
+Date: Mon, 06 Feb 2023 09:27:26 +0000
+Message-ID: <214901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214895#issuecomment-1418771529
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214901
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed `wayland.meta.platforms` does include Darwin, but this is correct, as the package does build for Darwin and contain useful functionality. It does not include _all_ functionality, but that's not something that `meta.platforms` can encode.
+###### Description of changes
 
-I'm having an unofficial full-fledged Wayland package on macOS [in my repo](https://github.com/wegank/nur-packages/blob/main/pkgs/development/libraries/wayland/default.nix), so doing a simple comparison, I don't agree if what betweens _useful_ and _all_ functionality includes the non-existence of headers in `wayland.dev` and libraries in `wayland`:
+Update to the latest nightly of invidous.
 
-```bash
-$ find result-dev/
-result-dev/
-result-dev//nix-support
-result-dev//nix-support/propagated-build-inputs
-result-dev//lib
-result-dev//lib/pkgconfig
-result-dev//lib/pkgconfig/wayland-scanner.pc
-result-dev//share
-result-dev//share/aclocal
-result-dev//share/aclocal/wayland-scanner.m4
-```
+###### Things done
 
-> (I'm also happy to go through and fix any incorrect occurrences on `wayland.meta.platforms` or similar — there seem to be a few but not that many. But I'd leave it for a few days, because I'm about to PR full FreeBSD support for our Wayland package, including the libraries, and that'll make it easier to test what the actually supported platforms for each compositor are: just Linux, or Linux+FreeBSD.)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I'll be happy to test `epoll-shim` on macOS, if you decide to use the latest git version.
+@infinisil
+@sbruder
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214901
+base-commit: 5a350a8f31bb7ef0c6e79aea3795a890cf7743d4
