@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/cups-pdf: fix test with socket-activated cups
-Date: Mon, 06 Feb 2023 22:10:12 +0000
-Message-ID: <211824.merged.1675721412@nixpkgs.nixlore.dev>
-In-Reply-To: <211824@nixpkgs.nixlore.dev>
-References: <211824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] services.openssh: rename several settings
+Date: Mon, 06 Feb 2023 23:11:19 +0000
+Message-ID: <211991.merged.1675725079@nixpkgs.nixlore.dev>
+In-Reply-To: <211991@nixpkgs.nixlore.dev>
+References: <211991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211991
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4397a266371a15b029df5bd43b80d43643be39fc.
+Merged into master as ef5da70d669321d482523ba64d331e7b09d6933b.
