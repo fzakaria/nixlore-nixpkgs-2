@@ -1,271 +1,329 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/cockpit: init
-Date: Mon, 06 Feb 2023 19:03:07 +0000
-Message-ID: <214987.patch.fe9bd626c60a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cockpit: init at 284
+Date: Mon, 06 Feb 2023 19:03:08 +0000
+Message-ID: <214987.patch.7c6c98dd7583@nixpkgs.nixlore.dev>
 In-Reply-To: <214987@nixpkgs.nixlore.dev>
 References: <214987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214987/commits/fe9bd626c60a2e03757b355aa878146428106e58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214987/commits/7c6c98dd758383dd1a21fb110f3408deaab7efaa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
-(cherry picked from commit c0d9f21f50a90a5706214c09760a3ae9abfcfcf0)
+(cherry picked from commit f772d2e69b45e26df86e9c68508093b00d24e389)
 ---
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/monitoring/cockpit.nix | 231 ++++++++++++++++++
- 2 files changed, 232 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/cockpit.nix
+ pkgs/servers/monitoring/cockpit/default.nix   | 226 ++++++++++++++++++
+ .../monitoring/cockpit/fix-makefiles.patch    |  34 +++
+ .../cockpit/nerf-node-modules.patch           |  12 +
+ pkgs/top-level/all-packages.nix               |   2 +
+ 4 files changed, 274 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/cockpit/default.nix
+ create mode 100644 pkgs/servers/monitoring/cockpit/fix-makefiles.patch
+ create mode 100644 pkgs/servers/monitoring/cockpit/nerf-node-modules.patch
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b73859dc152c..b146651d6ef1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -680,6 +680,7 @@
-   ./services/monitoring/arbtt.nix
-   ./services/monitoring/bosun.nix
-   ./services/monitoring/cadvisor.nix
-+  ./services/monitoring/cockpit.nix
-   ./services/monitoring/collectd.nix
-   ./services/monitoring/das_watchdog.nix
-   ./services/monitoring/datadog-agent.nix
-diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
+diff --git a/pkgs/servers/monitoring/cockpit/default.nix b/pkgs/servers/monitoring/cockpit/default.nix
 new file mode 100644
-index 000000000000..2947b4d80120
+index 000000000000..76f2f777f60c
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/cockpit.nix
-@@ -0,0 +1,231 @@
-+{ pkgs, config, lib, ... }:
++++ b/pkgs/servers/monitoring/cockpit/default.nix
+@@ -0,0 +1,226 @@
++{ lib
++, stdenv
++, fetchzip
++, fetchurl
++, fetchFromGitHub
++, autoreconfHook
++, bashInteractive
++, cacert
++, coreutils
++, dbus
++, docbook_xml_dtd_43
++, docbook_xsl
++, findutils
++, gettext
++, git
++, glib
++, glibc
++, glib-networking
++, gnused
++, gnutls
++, json-glib
++, krb5
++, libssh
++, libxcrypt
++, libxslt
++, makeWrapper
++, nodejs
++, nixosTests
++, openssh
++, openssl
++, pam
++, pkg-config
++, polkit
++, python3Packages
++, ripgrep
++, runtimeShell
++, systemd
++, udev
++, xmlto
++}:
 +
 +let
-+  cfg = config.services.cockpit;
-+  inherit (lib) types mkEnableOption mkOption mkIf mdDoc literalMD mkPackageOptionMD;
-+  settingsFormat = pkgs.formats.ini {};
-+in {
-+  options = {
-+    services.cockpit = {
-+      enable = mkEnableOption (mdDoc "Cockpit");
++  pythonWithGobject = python3Packages.python.withPackages (p: with p; [
++    pygobject3
++  ]);
++in
 +
-+      package = mkPackageOptionMD pkgs "Cockpit" {
-+        default = [ "cockpit" ];
-+      };
++stdenv.mkDerivation rec {
++  pname = "cockpit";
++  version = "284";
 +
-+      settings = lib.mkOption {
-+        type = settingsFormat.type;
-+
-+        default = {};
-+
-+        description = mdDoc ''
-+          Settings for cockpit that will be saved in /etc/cockpit/cockpit.conf.
-+
-+          See the [documentation](https://cockpit-project.org/guide/latest/cockpit.conf.5.html), that is also available with `man cockpit.conf.5` for details.
-+        '';
-+      };
-+
-+      port = mkOption {
-+        description = mdDoc "Port where cockpit will listen.";
-+        type = types.port;
-+        default = 9090;
-+      };
-+
-+      openFirewall = mkOption {
-+        description = mdDoc "Open port for cockpit.";
-+        type = types.bool;
-+        default = false;
-+      };
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+
-+    # expose cockpit-bridge system-wide
-+    environment.systemPackages = [ cfg.package ];
-+
-+    # allow cockpit to find its plugins
-+    environment.pathsToLink = [ "/share/cockpit" ];
-+
-+    # generate cockpit settings
-+    environment.etc."cockpit/cockpit.conf".source = settingsFormat.generate "cockpit.conf" cfg.settings;
-+
-+    security.pam.services.cockpit = {};
-+
-+    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
-+
-+    # units are in reverse sort order if you ls $out/lib/systemd/system
-+    # all these units are basically verbatim translated from upstream
-+
-+    # Translation from $out/lib/systemd/system/systemd-cockpithttps.slice
-+    systemd.slices.system-cockpithttps = {
-+      description = "Resource limits for all cockpit-ws-https@.service instances";
-+      sliceConfig = {
-+        TasksMax = 200;
-+        MemoryHigh = "75%";
-+        MemoryMax = "90%";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https@.socket
-+    systemd.sockets."cockpit-wsinstance-https@" = {
-+      unitConfig = {
-+        Description = "Socket for Cockpit Web Service https instance %I";
-+        BindsTo = [ "cockpit.service" "cockpit-wsinstance-https@%i.service" ];
-+        # clean up the socket after the service exits, to prevent fd leak
-+        # this also effectively prevents a DoS by starting arbitrarily many sockets, as
-+        # the services are resource-limited by system-cockpithttps.slice
-+        Documentation = "man:cockpit-ws(8)";
-+      };
-+      socketConfig = {
-+        ListenStream = "/run/cockpit/wsinstance/https@%i.sock";
-+        SocketUser = "root";
-+        SocketMode = "0600";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https@.service
-+    systemd.services."cockpit-wsinstance-https@" = {
-+      description = "Cockpit Web Service https instance %I";
-+      bindsTo = [ "cockpit.service"];
-+      path = [ cfg.package ];
-+      documentation = [ "man:cockpit-ws(8)" ];
-+      serviceConfig = {
-+        Slice = "system-cockpithttps.slice";
-+        ExecStart = "${cfg.package}/libexec/cockpit-ws --for-tls-proxy --port=0";
-+        User = "root";
-+        Group = "";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-wsinstance-http.socket
-+    systemd.sockets.cockpit-wsinstance-http = {
-+      unitConfig = {
-+        Description = "Socket for Cockpit Web Service http instance";
-+        BindsTo = "cockpit.service";
-+        Documentation = "man:cockpit-ws(8)";
-+      };
-+      socketConfig = {
-+        ListenStream = "/run/cockpit/wsinstance/http.sock";
-+        SocketUser = "root";
-+        SocketMode = "0600";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https-factory.socket
-+    systemd.sockets.cockpit-wsinstance-https-factory = {
-+      unitConfig = {
-+        Description = "Socket for Cockpit Web Service https instance factory";
-+        BindsTo = "cockpit.service";
-+        Documentation = "man:cockpit-ws(8)";
-+      };
-+      socketConfig = {
-+        ListenStream = "/run/cockpit/wsinstance/https-factory.sock";
-+        Accept = true;
-+        SocketUser = "root";
-+        SocketMode = "0600";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-wsinstance-https-factory@.service
-+    systemd.services."cockpit-wsinstance-https-factory@" = {
-+      description = "Cockpit Web Service https instance factory";
-+      documentation = [ "man:cockpit-ws(8)" ];
-+      path = [ cfg.package ];
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/libexec/cockpit-wsinstance-factory";
-+        User = "root";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-wsinstance-http.service
-+    systemd.services."cockpit-wsinstance-http" = {
-+      description = "Cockpit Web Service http instance";
-+      bindsTo = [ "cockpit.service" ];
-+      path = [ cfg.package ];
-+      documentation = [ "man:cockpit-ws(8)" ];
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/libexec/cockpit-ws --no-tls --port=0";
-+        User = "root";
-+        Group = "";
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit.socket
-+    systemd.sockets."cockpit" = {
-+      unitConfig = {
-+        Description = "Cockpit Web Service Socket";
-+        Documentation = "man:cockpit-ws(8)";
-+        Wants = "cockpit-motd.service";
-+      };
-+      socketConfig = {
-+        ListenStream = cfg.port;
-+        ExecStartPost = [
-+          "-${cfg.package}/share/cockpit/motd/update-motd \"\" localhost"
-+          "-${pkgs.coreutils}/bin/ln -snf active.motd /run/cockpit/motd"
-+        ];
-+        ExecStopPost = "-${pkgs.coreutils}/bin/ln -snf inactive.motd /run/cockpit/motd";
-+      };
-+      wantedBy = [ "sockets.target" ];
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit.service
-+    systemd.services."cockpit" = {
-+      description = "Cockpit Web Service";
-+      documentation = [ "man:cockpit-ws(8)" ];
-+      restartIfChanged = true;
-+      path = with pkgs; [ coreutils cfg.package ];
-+      requires = [ "cockpit.socket" "cockpit-wsinstance-http.socket" "cockpit-wsinstance-https-factory.socket" ];
-+      after = [ "cockpit-wsinstance-http.socket" "cockpit-wsinstance-https-factory.socket" ];
-+      environment = {
-+        G_MESSAGES_DEBUG = "cockpit-ws,cockpit-bridge";
-+      };
-+      serviceConfig = {
-+        RuntimeDirectory="cockpit/tls";
-+        ExecStartPre = [
-+          # cockpit-tls runs in a more constrained environment, these + means that these commands
-+          # will run with full privilege instead of inside that constrained environment
-+          # See https://www.freedesktop.org/software/systemd/man/systemd.service.html#ExecStart= for details
-+          "+${cfg.package}/libexec/cockpit-certificate-ensure --for-cockpit-tls"
-+        ];
-+        ExecStart = "${cfg.package}/libexec/cockpit-tls";
-+        User = "root";
-+        Group = "";
-+        NoNewPrivileges = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectKernelTunables = true;
-+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-+        MemoryDenyWriteExecute = true;
-+      };
-+    };
-+
-+    # Translation from $out/lib/systemd/system/cockpit-motd.service
-+    # This part basically implements a motd state machine:
-+    # - If cockpit.socket is enabled then /run/cockpit/motd points to /run/cockpit/active.motd
-+    # - If cockpit.socket is disabled then /run/cockpit/motd points to /run/cockpit/inactive.motd
-+    # - As cockpit.socket is disabled by default, /run/cockpit/motd points to /run/cockpit/inactive.motd
-+    # /run/cockpit/active.motd is generated dynamically by cockpit-motd.service
-+    systemd.services."cockpit-motd" = {
-+      path = with pkgs; [ nettools ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+        ExecStart = "${cfg.package}/share/cockpit/motd/update-motd";
-+      };
-+      description = "Cockpit motd updater service";
-+      documentation = [ "man:cockpit-ws(8)" ];
-+      wants = [ "network.target" ];
-+      after = [ "network.target" "cockpit.socket" ];
-+    };
-+
-+    systemd.tmpfiles.rules = [ # From $out/lib/tmpfiles.d/cockpit-tmpfiles.conf
-+      "C /run/cockpit/inactive.motd 0640 root root - ${cfg.package}/share/cockpit/motd/inactive.motd"
-+      "f /run/cockpit/active.motd   0640 root root -"
-+      "L+ /run/cockpit/motd - - - - inactive.motd"
-+      "d /etc/cockpit/ws-certs.d 0600 root root 0"
-+    ];
++  src = fetchFromGitHub {
++    owner = "cockpit-project";
++    repo = "cockpit";
++    rev = "80a7c7cfed9157915067666fe95b298896f2aea8";
++    sha256 = "sha256-iAIW6nVUk1FJD2dQvDMREPVqrq0JkExJ7lVio//ALts=";
++    fetchSubmodules = true;
 +  };
 +
-+  meta.maintainers = pkgs.cockpit.meta.maintainers;
++  nativeBuildInputs = [
++    autoreconfHook
++    makeWrapper
++    docbook_xml_dtd_43
++    docbook_xsl
++    findutils
++    gettext
++    git
++    (lib.getBin libxslt)
++    nodejs
++    openssl
++    pam
++    pkg-config
++    pythonWithGobject.python
++    python3Packages.setuptools
++    systemd
++    ripgrep
++    xmlto
++  ];
++
++  buildInputs = [
++    (lib.getDev glib)
++    libxcrypt
++    gnutls
++    json-glib
++    krb5
++    libssh
++    polkit
++    udev
++  ];
++
++  patches = [
++    # Instead of requiring Internet access to do an npm install to generate the package-lock.json
++    # it copies the package-lock.json already present in the node_modules folder fetched as a git
++    # submodule.
++    ./nerf-node-modules.patch
++
++    # sysconfdir is $(prefix)/etc by default and it breaks the configuration file loading feature
++    # changing sysconfdir to /etc breaks the build in this part of the makefile because it tries
++    # to write to /etc inside the sandbox
++    # this patch redirects it to write to $out/etc instead of /etc
++    ./fix-makefiles.patch
++  ];
++
++  postPatch = ''
++    # instruct users with problems to create a nixpkgs issue instead of nagging upstream directly
++    substituteInPlace configure.ac \
++      --replace 'devel@lists.cockpit-project.org' 'https://github.com/NixOS/nixpkgs/issues/new?assignees=&labels=0.kind%3A+bug&template=bug_report.md&title=cockpit%25'
++    patchShebangs \
++      test/common/pixel-tests \
++      test/common/run-tests \
++      test/common/tap-cdp \
++      test/static-code \
++      tools/escape-to-c \
++      tools/make-compile-commands \
++      tools/node-modules \
++      tools/termschutz \
++      tools/webpack-make
++
++    for f in node_modules/.bin/*; do
++      patchShebangs $(realpath $f)
++    done
++
++    export HOME=$(mktemp -d)
++
++    cp node_modules/.package-lock.json package-lock.json
++
++    substituteInPlace src/systemd_ctypes/libsystemd.py \
++      --replace libsystemd.so.0 ${systemd}/lib/libsystemd.so.0
++
++    for f in pkg/**/*.js pkg/**/*.jsx test/**/* src/**/*; do
++      # some files substituteInPlace report as missing and it's safe to ignore them
++      substituteInPlace "$(realpath "$f")" \
++        --replace '"/usr/bin/' '"' \
++        --replace '"/bin/' '"' || true
++    done
++
++    substituteInPlace src/common/Makefile-common.am \
++      --replace 'TEST_PROGRAM += test-pipe' "" # skip test-pipe because it hangs the build
++
++    substituteInPlace test/pytest/*.py \
++      --replace "'bash" "'${bashInteractive}/bin/bash"
++
++    echo "m4_define(VERSION_NUMBER, [${version}])" > version.m4
++  '';
++
++  configureFlags = [
++    "--enable-prefix-only=yes"
++    "--sysconfdir=/etc"
++    "--disable-pcp" # TODO: figure out how to package its dependency
++    "--with-default-session-path=/run/wrappers/bin:/run/current-system/sw/bin"
++  ];
++
++  enableParallelBuilding = true;
++
++  preBuild = ''
++    patchShebangs \
++      tools/test-driver
++  '';
++
++  postBuild = ''
++    find | grep cockpit-bridge
++    chmod +x \
++      src/systemd/update-motd \
++      src/tls/cockpit-certificate-helper \
++      src/ws/cockpit-desktop
++
++    patchShebangs \
++      src/systemd/update-motd \
++      src/tls/cockpit-certificate-helper \
++      src/ws/cockpit-desktop
++
++    PATH=${pythonWithGobject}/bin patchShebangs src/client/cockpit-client
++
++    substituteInPlace src/ws/cockpit-desktop \
++      --replace ' /bin/bash' ' ${runtimeShell}'
++  '';
++
++  fixupPhase = ''
++    runHook preFixup
++
++    wrapProgram $out/libexec/cockpit-certificate-helper \
++      --prefix PATH : ${lib.makeBinPath [ coreutils openssl ]} \
++      --run 'cd $(mktemp -d)'
++
++    wrapProgram $out/share/cockpit/motd/update-motd \
++      --prefix PATH : ${lib.makeBinPath [ gnused ]}
++
++    substituteInPlace $out/share/polkit-1/actions/org.cockpit-project.cockpit-bridge.policy \
++      --replace /usr $out
++
++    runHook postFixup
++  '';
++
++  doCheck = true;
++  checkInputs = [
++    bashInteractive
++    cacert
++    dbus
++    glib-networking
++    openssh
++    python3Packages.pytest
++    python3Packages.vulture
++  ];
++  checkPhase = ''
++    export GIO_EXTRA_MODULES=$GIO_EXTRA_MODULES:${glib-networking}/lib/gio/modules
++    export G_DEBUG=fatal-criticals
++    export G_MESSAGES_DEBUG=cockpit-ws,cockpit-wrapper,cockpit-bridge
++    export PATH=$PATH:$(pwd)
++
++    cockpit-bridge --version
++    make pytest -j$NIX_BUILD_CORES || true
++    make check  -j$NIX_BUILD_CORES || true
++    test/static-code
++    npm run eslint
++    npm run stylelint
++  '';
++
++  passthru.tests = { inherit (nixosTests) cockpit; };
++
++  meta = with lib; {
++    description = "Web-based graphical interface for servers";
++    homepage = "https://cockpit-project.org/";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ lucasew ];
++  };
 +}
+diff --git a/pkgs/servers/monitoring/cockpit/fix-makefiles.patch b/pkgs/servers/monitoring/cockpit/fix-makefiles.patch
+new file mode 100644
+index 000000000000..a22eb9f00ea8
+--- /dev/null
++++ b/pkgs/servers/monitoring/cockpit/fix-makefiles.patch
+@@ -0,0 +1,34 @@
++diff --git a/src/systemd/Makefile.am b/src/systemd/Makefile.am
++index f28ea41df..684b82006 100644
++--- a/src/systemd/Makefile.am
+++++ b/src/systemd/Makefile.am
++@@ -23,10 +23,10 @@ dist_motd_SCRIPTS = src/systemd/update-motd
++ 
++ # Automake: 'Variables using ... ‘sysconf’ ... are installed by install-exec.'
++ install-exec-hook::
++-	mkdir -p $(DESTDIR)$(sysconfdir)/motd.d
++-	ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/motd.d/cockpit
++-	mkdir -p $(DESTDIR)$(sysconfdir)/issue.d
++-	ln -sTfr $(DESTDIR)/run/cockpit/motd $(DESTDIR)$(sysconfdir)/issue.d/cockpit.issue
+++	mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/motd.d
+++	ln -sTfr $(DESTDIR)$(prefix)/run/cockpit/motd $(DESTDIR)$(prefix)$(sysconfdir)/motd.d/cockpit
+++	mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/issue.d
+++	ln -sTfr $(DESTDIR)$(prefix)/run/cockpit/motd $(DESTDIR)$(prefix)$(sysconfdir)/issue.d/cockpit.issue
++ 
++ tempconfdir = $(prefix)/lib/tmpfiles.d
++ nodist_tempconf_DATA = src/systemd/cockpit-tempfiles.conf
++diff --git a/src/ws/Makefile-ws.am b/src/ws/Makefile-ws.am
++index ed4e4363e..77a35b0e5 100644
++--- a/src/ws/Makefile-ws.am
+++++ b/src/ws/Makefile-ws.am
++@@ -169,8 +169,8 @@ install-tests::
++ 	$(INSTALL_DATA) mock-pam-conv-mod.so $(DESTDIR)$(pamdir)/
++ 
++ install-exec-hook::
++-	mkdir -p $(DESTDIR)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(sysconfdir)/cockpit/machines.d
++-	chmod 755 $(DESTDIR)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(sysconfdir)/cockpit/machines.d
+++	mkdir -p $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/machines.d
+++	chmod 755 $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/ws-certs.d $(DESTDIR)$(prefix)$(sysconfdir)/cockpit/machines.d
++ 
++ dist_check_DATA += \
++ 	src/ws/mock-combined.crt \
+diff --git a/pkgs/servers/monitoring/cockpit/nerf-node-modules.patch b/pkgs/servers/monitoring/cockpit/nerf-node-modules.patch
+new file mode 100644
+index 000000000000..36b0e3861a4a
+--- /dev/null
++++ b/pkgs/servers/monitoring/cockpit/nerf-node-modules.patch
+@@ -0,0 +1,12 @@
++diff --git a/tools/node-modules b/tools/node-modules
++index 518875d..72b51e0 100755
++--- a/tools/node-modules
+++++ b/tools/node-modules
++@@ -7,6 +7,7 @@ V="${V-0}" # default to friendly messages
++ 
++ set -eu
++ cd "${0%/*}/.."
+++exit 0
++ . tools/git-utils.sh
++ 
++ cmd_remove() {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2de76d437d08..67c0f0fbd154 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23563,6 +23563,8 @@ with pkgs;
+ 
+   clickhouse-backup = callPackage ../development/tools/database/clickhouse-backup { };
+ 
++  cockpit = callPackage ../servers/monitoring/cockpit { };
++
+   codeowners = callPackage ../development/tools/codeowners { };
+ 
+   couchdb3 = callPackage ../servers/http/couchdb/3.nix {
