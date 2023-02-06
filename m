@@ -1,62 +1,41 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libptytty: fix musl and static
-Date: Mon, 06 Feb 2023 12:51:23 +0000
-Message-ID: <214929.patch.476d2bc651b7@nixpkgs.nixlore.dev>
-In-Reply-To: <214929@nixpkgs.nixlore.dev>
-References: <214929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nwchem: init at 7.0.2
+Date: Mon, 06 Feb 2023 12:51:24 +0000
+Message-ID: <214930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214929/commits/476d2bc651b7b565fd6cfe872159c300acbb2d03
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214930
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Fixes Cross Compilation, Musl Dynamic and Static.
-* Marks broken Musl Static.
----
- .../libraries/libptytty/default.nix            | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libptytty/default.nix b/pkgs/development/libraries/libptytty/default.nix
-index 63f50de287c6..3ed0cf6a39d0 100644
---- a/pkgs/development/libraries/libptytty/default.nix
-+++ b/pkgs/development/libraries/libptytty/default.nix
-@@ -4,6 +4,12 @@
- , cmake
- }:
- 
-+let
-+  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  isStatic = stdenv.hostPlatform.isStatic;
-+  isMusl = stdenv.hostPlatform.isMusl;
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "libptytty";
-   version = "2.0";
-@@ -15,12 +21,24 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = lib.optional isStatic "-DBUILD_SHARED_LIBS=OFF"
-+    ++ lib.optional (isCross || isStatic) "-DTTY_GID_SUPPORT=OFF"
-+    # Musl lacks UTMP/WTMP built-in support
-+    ++ lib.optionals isMusl [
-+      "-DUTMP_SUPPORT=OFF"
-+      "-DWTMP_SUPPORT=OFF"
-+      "-DLASTLOG_SUPPORT=OFF"
-+    ];
-+
-   meta = with lib; {
-     description = "OS independent and secure pty/tty and utmp/wtmp/lastlog";
-     homepage = "http://dist.schmorp.de/libptytty";
-     maintainers = with maintainers; [ rnhmjoj ];
-     platforms = platforms.unix;
-     license = licenses.gpl2;
-+    # pkgsMusl.pkgsStatic errors as:
-+    #   ln: failed to create symbolic link './include': File exists
-+    broken = isStatic && isMusl;
-   };
- 
- }
+Adds the NWChem quantum chemistry programme for large scale calculations on HPC systems. Part of the ongoing effort to upstream packages from NixOS-QChem, see https://github.com/markuskowa/NixOS-QChem/issues/146
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/214930
+base-commit: bf68f997facd2eaea47e848aef700c490ea7c4be
