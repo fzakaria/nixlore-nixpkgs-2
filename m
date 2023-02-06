@@ -1,19 +1,15 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aravis: 0.8.22 -> 0.8.24
-Date: Mon, 06 Feb 2023 17:42:02 +0000
-Message-ID: <214547.r1285695373@nixpkgs.nixlore.dev>
-In-Reply-To: <214547@nixpkgs.nixlore.dev>
-References: <214547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.openwith: init at unstable-2022-10-28
+Date: Mon, 06 Feb 2023 20:22:07 +0000
+Message-ID: <214109.merged.1675714927@nixpkgs.nixlore.dev>
+In-Reply-To: <214109@nixpkgs.nixlore.dev>
+References: <214109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214547#pullrequestreview-1285695373
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214109
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds, passes tests, and communicates with a real life USB3Vision camera on `x86_64-linux` and `aarch64-darwin`.
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+Merged into master as eceae845cdd56e064195475fa21abf6592ebd95a.
