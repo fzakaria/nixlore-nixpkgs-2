@@ -1,27 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwchem: init at 7.0.2
-Date: Tue, 07 Feb 2023 09:40:39 +0000
-Message-ID: <214930.rc1098414832@nixpkgs.nixlore.dev>
-In-Reply-To: <214930.rc1098239702@nixpkgs.nixlore.dev>
-References: <214930@nixpkgs.nixlore.dev> <214930.rc1098239702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.opcache: fix test environment for darwin
+Date: Tue, 07 Feb 2023 09:46:07 +0000
+Message-ID: <215004.c1420481226@nixpkgs.nixlore.dev>
+In-Reply-To: <215004@nixpkgs.nixlore.dev>
+References: <215004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214930#discussion_r1098414832
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215004#issuecomment-1420481226
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/nwchem/default.nix b/pkgs/applications/science/chemistry/nwchem/default.nix
-> @@ -0,0 +1,195 @@
-> [...]
-> +    libtool
-> +    makeWrapper
-> +    gfortran
-> +  ];
-> +  buildInputs = [
-> +    tcsh
-> +    openssh
-> +    which
-
-Oh yes, good spot!
+https://github.com/ofborg build php80Extensions.opcache php82Extensions.opcache
