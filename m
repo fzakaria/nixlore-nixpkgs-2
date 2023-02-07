@@ -1,22 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multiple windows of nemo closing together, turns out to be crashed
-Date: Tue, 07 Feb 2023 14:36:04 +0000
-Message-ID: <212740.c1420879572@nixpkgs.nixlore.dev>
-In-Reply-To: <212740@nixpkgs.nixlore.dev>
-References: <212740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwarden: build from source
+Date: Tue, 07 Feb 2023 14:38:28 +0000
+Message-ID: <212712.c1420883093@nixpkgs.nixlore.dev>
+In-Reply-To: <212712@nixpkgs.nixlore.dev>
+References: <212712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212740#issuecomment-1420879572
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212712#issuecomment-1420883093
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> #1  0x000000000050639d in destroy ()
-> No symbol table info available.
-> ```
-> 
-> Weird, did you trigger the crash after rebuilding nemo? 🤔
-
-Yes, by the same killactive sended by hyprland
+@NickCao Please avoid merging for the moment, I’ve realized something awry with the desktop_native tests. Will update soon.
