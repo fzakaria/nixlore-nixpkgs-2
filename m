@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgadmin4-desktopmode: init at 6.19, pgadmin4: simplify tests
-Date: Tue, 07 Feb 2023 11:57:07 +0000
-Message-ID: <215110.rc1098563990@nixpkgs.nixlore.dev>
-In-Reply-To: <215110.patch.a380674d85f4@nixpkgs.nixlore.dev>
-References: <215110@nixpkgs.nixlore.dev> <215110.patch.a380674d85f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.12.1 -> 2.13.0
+Date: Tue, 07 Feb 2023 11:58:31 +0000
+Message-ID: <215089.merged.1675771111@nixpkgs.nixlore.dev>
+In-Reply-To: <215089@nixpkgs.nixlore.dev>
+References: <215089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215110#discussion_r1098563990
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215089
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pgadmin4.nix b/nixos/tests/pgadmin4.nix
-> @@ -65,75 +25,48 @@ in
-> [...]
-> -       machine.succeed(
-> -           'cd ${pgadmin4SrcDir}/pgadmin4-${pkgs.pgadmin4.version}/web \
-> -            && export FONTCONFIG_FILE=${pkgs.makeFontsConf { fontDirectories = [];}} \
-> -            && sed -i \'s|builtins.SERVER_MODE = False|builtins.SERVER_MODE = True|\' regression/runtests.py \
-> -            && python regression/runtests.py --pkg feature_tests'
-> -       )
-> +  testScript = ''
-> +    start_all()
-
-not required as machines are automatically started when needed.
+Merged into master as 3d3180f2efae09663237b29f61bd8e094af1afe7.
