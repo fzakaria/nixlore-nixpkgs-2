@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SharzyL" <SharzyL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotman: 0.3.0 -> 0.4.0
-Date: Tue, 07 Feb 2023 05:25:21 +0000
-Message-ID: <215015.merged.1675747521@nixpkgs.nixlore.dev>
-In-Reply-To: <215015@nixpkgs.nixlore.dev>
-References: <215015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: fix darwin build
+Date: Tue, 07 Feb 2023 05:28:42 +0000
+Message-ID: <215041.c1420222475@nixpkgs.nixlore.dev>
+In-Reply-To: <215041@nixpkgs.nixlore.dev>
+References: <215041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215015
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215041#issuecomment-1420222475
+X-GitHub-Login: SharzyL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a508dad993dae076530672e36ab65c27da6d2b5.
+Oh, ofborg timeout on darwin.
