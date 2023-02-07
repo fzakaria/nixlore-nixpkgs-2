@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cryptography: 38.0.4 -> 39.0.0
-Date: Mon, 06 Feb 2023 23:01:16 +0000
-Message-ID: <212312.merged.1675724476@nixpkgs.nixlore.dev>
-In-Reply-To: <212312@nixpkgs.nixlore.dev>
-References: <212312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ujson: 5.6.0 -> 5.7.0
+Date: Tue, 07 Feb 2023 00:46:28 +0000
+Message-ID: <212258.c1419999003@nixpkgs.nixlore.dev>
+In-Reply-To: <212258@nixpkgs.nixlore.dev>
+References: <212258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212312
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212258#issuecomment-1419999003
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1faf1ea8ebd998edb7b9d182ef3d31ced5804af6.
+Fixed the eval in e1739b19ca8c7170bf12358e8bba832dd5f93fa4.
+
+@ofborg eval
