@@ -1,42 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vips: 8.13.3 -> 8.14.1
-Date: Tue, 07 Feb 2023 07:30:10 +0000
-Message-ID: <215074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vips: Switch to Meson
+Date: Tue, 07 Feb 2023 07:30:11 +0000
+Message-ID: <215074.patch.3fb9672b71c6@nixpkgs.nixlore.dev>
+In-Reply-To: <215074@nixpkgs.nixlore.dev>
+References: <215074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215074/commits/3fb9672b71c61854fbdddfc8be9c7159d1c1ea55
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Diff: https://github.com/libvips/libvips/compare/v8.13.3...v8.14.1
-
-Changelog: https://github.com/libvips/libvips/blob/v8.14.1/ChangeLog
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Meson is the preferred build system since 8.13.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215074
-base-commit: 4f185da445d3494ab53b5b554c34c6429fd824d2
+ pkgs/tools/graphics/vips/default.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index 14831c70b047..35d00a97a84a 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -9,8 +9,10 @@
+ , python3
+ , fetchFromGitHub
+ , fetchpatch
+-, autoreconfHook
++, meson
++, ninja
+ , gtk-doc
++, docbook-xsl-nons
+ , gobject-introspection
+   # Optional dependencies
+ , libjpeg
+@@ -40,7 +42,7 @@ stdenv.mkDerivation rec {
+   pname = "vips";
+   version = "8.13.3";
+ 
+-  outputs = [ "bin" "out" "man" "dev" ];
++  outputs = [ "bin" "out" "man" "dev" "devdoc" ];
+ 
+   src = fetchFromGitHub {
+     owner = "libvips";
+@@ -56,8 +58,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    autoreconfHook
++    meson
++    ninja
+     gtk-doc
++    docbook-xsl-nons
+     gobject-introspection
+   ];
+ 
+@@ -95,9 +99,13 @@ stdenv.mkDerivation rec {
+     glib
+   ];
+ 
+-  autoreconfPhase = ''
+-    NOCONFIGURE=1 ./autogen.sh
+-  '';
++  mesonFlags = [
++    "-Dgtk_doc=true"
++    "-Dcgif=disabled"
++    "-Dspng=disabled"
++    "-Dpdfium=disabled"
++    "-Dnifti=disabled"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://libvips.github.io/libvips/";
