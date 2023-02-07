@@ -1,17 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos/manual: optionally render configuration.nix.5 directly from MD
-Date: Tue, 07 Feb 2023 15:07:08 +0000
-Message-ID: <214292.r1287294970@nixpkgs.nixlore.dev>
-In-Reply-To: <214292@nixpkgs.nixlore.dev>
-References: <214292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: 0.8.22 -> 0.8.24
+Date: Tue, 07 Feb 2023 15:59:29 +0000
+Message-ID: <214547.r1287404487@nixpkgs.nixlore.dev>
+In-Reply-To: <214547@nixpkgs.nixlore.dev>
+References: <214547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214292#pullrequestreview-1287294970
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214547#pullrequestreview-1287404487
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Checked again and it still builds, passes tests, and communicates with a real life USB3Vision camera on `x86_64-linux` and `aarch64-darwin`.
+
+Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
