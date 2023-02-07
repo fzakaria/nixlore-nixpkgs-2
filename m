@@ -1,27 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "simensen" <simensen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cmaes: init at 0.9.1
+Subject: [PATCH 032/100] Merge pull request #214700 from dotlambda/contextlib2-remove
 Date: Tue, 07 Feb 2023 15:34:16 +0000
-Message-ID: <215069.rc1098825054@nixpkgs.nixlore.dev>
-In-Reply-To: <215069.rc1098288537@nixpkgs.nixlore.dev>
-References: <215069@nixpkgs.nixlore.dev> <215069.rc1098288537@nixpkgs.nixlore.dev>
+Message-ID: <215140.patch.977c06339c40@nixpkgs.nixlore.dev>
+In-Reply-To: <215140@nixpkgs.nixlore.dev>
+References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215069#discussion_r1098825054
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/977c06339c40c917e31478e91eece8195cf59b4b
+X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cmaes/default.nix b/pkgs/development/python-modules/cmaes/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  nativeCheckInputs = [ pytestCheckHook hypothesis ];
-> +
-> +  pythonImportsCheck = [ "cmaes" ];
-> +
-> +  meta = with lib; {
-> +    description = "Python library for CMA evolution strategy";
-> +    homepage = "https://pypi.org/project/cmaes";
-
-`format` added and changed the homepage.
+[nixlore: commit 977c06339c40c917e31478e91eece8195cf59b4b is a merge and has no patch of its own.]
