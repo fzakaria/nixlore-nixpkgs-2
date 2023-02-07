@@ -1,38 +1,35 @@
 From: "Hugh O'Brien" <git@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] moolicute: 1.00.1 -> 1.01.0
-Date: Tue, 07 Feb 2023 01:40:41 +0000
-Message-ID: <215034.patch.61eaaa6b556f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add hughobrien
+Date: Tue, 07 Feb 2023 01:40:42 +0000
+Message-ID: <215034.patch.b61b079b880a@nixpkgs.nixlore.dev>
 In-Reply-To: <215034@nixpkgs.nixlore.dev>
 References: <215034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215034/commits/61eaaa6b556fa2f19333221b05e79156dfddf565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215034/commits/b61b079b880a4bf4da6c4ef56f68cfb086c1e558
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/moolticute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/misc/moolticute/default.nix b/pkgs/applications/misc/moolticute/default.nix
-index 1525fb86f828..b692efc16390 100644
---- a/pkgs/applications/misc/moolticute/default.nix
-+++ b/pkgs/applications/misc/moolticute/default.nix
-@@ -9,13 +9,13 @@
- 
- mkDerivation rec {
-   pname = "moolticute";
--  version = "1.00.1";
-+  version = "1.01.0";
- 
-   src = fetchFromGitHub {
-     owner = "mooltipass";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-oENMr3d2vFisEFl7gYBQQ0XRBeogAYOfBE5th463laI=";
-+    sha256 = "sha256-6vqYyAJ9p0ey49kc2Tp/HZVv0mePARX2dcmcIG4bcNQ=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a0f7a5c9b000..6431ef96fc59 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6071,6 +6071,12 @@
+     githubId = 1592375;
+     name = "Walter Huf";
    };
- 
-   outputs = [ "out" "udev" ];
++  hughobrien = {
++    email = "github@hughobrien.ie";
++    github = "hughobrien";
++    githubId = 3400690;
++    name = "Hugh O'Brien";
++  };
+   hugolgst = {
+     email = "hugo.lageneste@pm.me";
+     github = "hugolgst";
