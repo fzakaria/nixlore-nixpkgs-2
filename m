@@ -1,15 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos/manual: optionally render configuration.nix.5 directly from MD
-Date: Tue, 07 Feb 2023 07:33:48 +0000
-Message-ID: <214292.c1420316551@nixpkgs.nixlore.dev>
-In-Reply-To: <214292@nixpkgs.nixlore.dev>
-References: <214292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.11] tarball: add --show-trace to nix-env command
+Date: Tue, 07 Feb 2023 08:08:04 +0000
+Message-ID: <214499.merged.1675757284@nixpkgs.nixlore.dev>
+In-Reply-To: <214499@nixpkgs.nixlore.dev>
+References: <214499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214292#issuecomment-1420316551
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214499
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be just about done with the refinements now. in the meantime we've also figured out how to speed up md parsing and rendering with python's multiprocessing module, so once this and the inevitable follow-up pr with multiprocessing support are merged we reasonably expect to build manpages from scratch in three seconds walltime.
+Merged into release-22.11 as af96094e9b8eb162d70a84fa3b39f4b7a8b264d2.
