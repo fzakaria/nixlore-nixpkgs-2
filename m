@@ -1,27 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
-Date: Tue, 07 Feb 2023 02:44:44 +0000
-Message-ID: <214943.rc1098118475@nixpkgs.nixlore.dev>
-In-Reply-To: <214943@nixpkgs.nixlore.dev>
-References: <214943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.elementpath: 3.0.2 -> 4.0.1
+Date: Tue, 07 Feb 2023 02:45:34 +0000
+Message-ID: <214894.c1420117115@nixpkgs.nixlore.dev>
+In-Reply-To: <214894@nixpkgs.nixlore.dev>
+References: <214894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#discussion_r1098118475
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214894#issuecomment-1420117115
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/functions/broken-mkspecs-files-restore.sh b/pkgs/development/libraries/qt-6/functions/broken-mkspecs-files-restore.sh
-> @@ -0,0 +1,65 @@
-> [...]
-> +  local dryrun=${DRYRUN:-false}
-> +  local dryrun_cmd=
-> +  if $dryrun; then dryrun_cmd=echo; fi
-> +  while read -r file_match_line; do
-> +    # note: mkspecs_file_bak != mkspecs_file
-> +    IFS=, read -r mkspecs_file_bak funcname variable \
-> +      default_tool suffix prepare instloc \
-> +      < <(sed -E -e 's/\)$//' -e 's/, /,/g' -e 's/[:(]/,/g' <<<"$file_match_line")
+Result of `nixpkgs-review pr 214894` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Is it possible to de-duplicate some of these logic? We can keep them in the same .sh file. (Ideally it should be under the hooks directory, why functions)
+  3 packages failed to build:
+
+- banking
+- python310Packages.fints
+- python311Packages.fints
+
+  10 packages built:
+
+- cve-bin-tool
+- cyclonedx-python
+- python310Packages.elementpath
+- python310Packages.pysaml2
+- python310Packages.sepaxml
+- python310Packages.xmlschema
+- python311Packages.elementpath
+- python311Packages.pysaml2
+- python311Packages.sepaxml
+- python311Packages.xmlschema
