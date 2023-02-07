@@ -1,31 +1,45 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xcaddy: 0.3.1 -> 0.3.2, add indeednotjames as maintainer
-Date: Tue, 07 Feb 2023 15:39:32 +0000
-Message-ID: <215133.c1420982820@nixpkgs.nixlore.dev>
-In-Reply-To: <215133@nixpkgs.nixlore.dev>
-References: <215133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: 3.0.7 -> 3.0.8
+Date: Tue, 07 Feb 2023 15:41:05 +0000
+Message-ID: <215141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215133#issuecomment-1420982820
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215141
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we typically include links to changelogs in bumps
+###### Description of changes
 
-I linked to the changelog in my original PR body:
- 
-> upstream: https://github.com/caddyserver/xcaddy/releases/tag/v0.3.2
+https://github.com/openssl/openssl/blob/openssl-3.0.8/NEWS.md#major-changes-between-openssl-307-and-openssl-308-7-feb-2023
 
-(that release description has an auto-generated section called *Changelog*)
+Fixes: CVE-2023-0401, CVE-2023-0286, CVE-2023-0217, CVE-2023=0216,
+       CVE-2023-0215, CVE-2022-4450, CVE-2022-4304, CVE=2022-4203,
+       CVE-2022-3996
 
-I just prefixed it with *upstream:* instead of *changelog:*, because I wanted to differentiate between *changelog* (as in summary, including nixpkgs-patch-stuff) and *upstream changelog* 
+###### Things done
 
-> upstream: https://github.com/caddyserver/xcaddy/releases/tag/v0.3.2
-> 
-> nixpkgs: Patches the version reporting when running `xcaddy version` to return the proper version, instead of go's default "(devel)"
-> 
-> note: the `vendorHash` did not change, because the project's `go.sum` didn't change either
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Or did you mean the commit body? :eyes:
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215141
+base-commit: 6bfd49ed80adb85e377aa26e1f13c94d25575b1f
