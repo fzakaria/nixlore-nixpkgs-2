@@ -1,15 +1,27 @@
-From: "simensen" <simensen@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_031/100]_Merge_pull_request_#209851_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python310Package=E2=80=A6?=
-Date: Tue, 07 Feb 2023 15:34:15 +0000
-Message-ID: <215140.patch.5c2421ad554b@nixpkgs.nixlore.dev>
-In-Reply-To: <215140@nixpkgs.nixlore.dev>
-References: <215140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cmaes: init at 0.9.1
+Date: Tue, 07 Feb 2023 15:34:16 +0000
+Message-ID: <215069.rc1098825054@nixpkgs.nixlore.dev>
+In-Reply-To: <215069.rc1098288537@nixpkgs.nixlore.dev>
+References: <215069@nixpkgs.nixlore.dev> <215069.rc1098288537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/5c2421ad554b7702370255e5efa645d47907c30d
-X-GitHub-Login: simensen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215069#discussion_r1098825054
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5c2421ad554b7702370255e5efa645d47907c30d is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/python-modules/cmaes/default.nix b/pkgs/development/python-modules/cmaes/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ pytestCheckHook hypothesis ];
+> +
+> +  pythonImportsCheck = [ "cmaes" ];
+> +
+> +  meta = with lib; {
+> +    description = "Python library for CMA evolution strategy";
+> +    homepage = "https://pypi.org/project/cmaes";
+
+`format` added and changed the homepage.
