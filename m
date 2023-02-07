@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: argocd-vault-plugin (CLI for ArgoCD Vault Plugin)
-Date: Tue, 07 Feb 2023 00:50:11 +0000
-Message-ID: <214629.closed.1675731011@nixpkgs.nixlore.dev>
-In-Reply-To: <214629@nixpkgs.nixlore.dev>
-References: <214629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-gvm: 22.9.1 -> 23.2.0
+Date: Tue, 07 Feb 2023 00:53:20 +0000
+Message-ID: <215024.merged.1675731200@nixpkgs.nixlore.dev>
+In-Reply-To: <215024@nixpkgs.nixlore.dev>
+References: <215024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215024
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8fc4541515f2734c38bb062874ba6c84219924e1.
