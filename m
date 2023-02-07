@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.isort: 5.11.2 -> 5.11.4
-Date: Mon, 06 Feb 2023 23:01:57 +0000
-Message-ID: <208178.closed.1675724517@nixpkgs.nixlore.dev>
-In-Reply-To: <208178@nixpkgs.nixlore.dev>
-References: <208178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alice-tools: init at 0.12.1
+Date: Tue, 07 Feb 2023 00:03:42 +0000
+Message-ID: <208433.merged.1675728222@nixpkgs.nixlore.dev>
+In-Reply-To: <208433@nixpkgs.nixlore.dev>
+References: <208433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208433
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 935e19528e2aaf634bd862cf2733a76a9fd78ccc.
