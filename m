@@ -1,41 +1,36 @@
-From: "1sixth" <1sixth@users.noreply.github.com>
+From: "1sixth" <1sixth@shinta.ro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nitter: add replaceReddit option
-Date: Tue, 07 Feb 2023 13:36:50 +0000
-Message-ID: <215130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nitter: add replaceReddit option
+Date: Tue, 07 Feb 2023 13:36:51 +0000
+Message-ID: <215130.patch.ca29e5b8eb4c@nixpkgs.nixlore.dev>
+In-Reply-To: <215130@nixpkgs.nixlore.dev>
+References: <215130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215130/commits/ca29e5b8eb4c850e9e5b25a4e10d12344f36772f
 X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upstream added this feature in <https://github.com/zedeus/nitter/commit/3c45630062dca8b749097929b034cfc8c1174fd7>.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215130
-base-commit: e521a883757b06720d28d4a303e0b4f7f0d7fcfc
+ nixos/modules/services/misc/nitter.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
+index f0cb5cc15138..2d0d91f95985 100644
+--- a/nixos/modules/services/misc/nitter.nix
++++ b/nixos/modules/services/misc/nitter.nix
+@@ -185,6 +185,13 @@ in
+           description = lib.mdDoc "Replace YouTube links with links to this instance (blank to disable).";
+         };
+ 
++        replaceReddit = mkOption {
++          type = types.str;
++          default = "";
++          example = "teddit.net";
++          description = lib.mdDoc "Replace Reddit links with links to this instance (blank to disable).";
++        };
++
+         replaceInstagram = mkOption {
+           type = types.str;
+           default = "";
