@@ -1,20 +1,29 @@
-From: "msm-code" <msm-code@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yaramod: init at 3.12.2
-Date: Tue, 07 Feb 2023 19:40:46 +0000
-Message-ID: <211504.c1421344198@nixpkgs.nixlore.dev>
-In-Reply-To: <211504@nixpkgs.nixlore.dev>
-References: <211504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] aflplusplus: 2.64c -> 4.05c
+Date: Tue, 07 Feb 2023 21:01:38 +0000
+Message-ID: <211189.c1421443769@nixpkgs.nixlore.dev>
+In-Reply-To: <211189@nixpkgs.nixlore.dev>
+References: <211189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211504#issuecomment-1421344198
-X-GitHub-Login: msm-code
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211189#issuecomment-1421443769
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 211504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Been hacking at this at https://github.com/Mindavi/nixpkgs/tree/aflplusplus/4.05c and made some nice progress. But still a lot is not working yet.
 
-  2 packages built:
+Test indicates this:
 
-- python310Packages.yaramod
-- python311Packages.yaramod
+```
+aflplusplus> [*] Testing: qemu_mode                                                                                 
+aflplusplus> [-] qemu_mode is not compiled, cannot test                                                             
+aflplusplus> [*] Testing: frida_mode                                                                                
+aflplusplus> [-] frida_mode is not compiled, cannot test                                                            
+aflplusplus> [*] Testing: unicorn_mode                                                                              
+aflplusplus> [-] unicorn_mode is not compiled, cannot test                                                          
+aflplusplus> [*] Testing: custom mutator                                                                            
+```
+
+LTO is now working though :)
