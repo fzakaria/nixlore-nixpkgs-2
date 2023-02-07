@@ -1,69 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python310Packages.pdoc: 12.0.2 -> 12.3.1
-Date: Tue, 07 Feb 2023 15:34:17 +0000
-Message-ID: <215140.patch.d6778203deba@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] jackett: 0.20.2782 -> 0.20.2916
+Date: Tue, 07 Feb 2023 15:34:18 +0000
+Message-ID: <215140.patch.2d9ce2b132c8@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/d6778203deba459c477a43bc0d5501b332fe7daf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/2d9ce2b132c83c329b207ddc28f0611b7cbd6bd9
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitmproxy/pdoc/compare/v12.0.2...v12.3.1
-
-Changelog: https://github.com/mitmproxy/pdoc/blob/v12.3.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/pdoc/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
-index c8813208d5e8..a096973a9367 100644
---- a/pkgs/development/python-modules/pdoc/default.nix
-+++ b/pkgs/development/python-modules/pdoc/default.nix
-@@ -2,8 +2,8 @@
- , stdenv
- , buildPythonPackage
- , pythonOlder
--, fetchPypi
- , fetchFromGitHub
-+, setuptools
- , jinja2
- , pygments
- , markupsafe
-@@ -14,17 +14,23 @@
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index ba6e1cdcc7a7..5ef1b2326044 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -9,13 +9,13 @@
  
- buildPythonPackage rec {
-   pname = "pdoc";
--  version = "12.0.2";
-+  version = "12.3.1";
-   disabled = pythonOlder "3.7";
+ buildDotnetModule rec {
+   pname = "jackett";
+-  version = "0.20.2782";
++  version = "0.20.2916";
  
-+  format = "pyproject";
-+
-   # the Pypi version does not include tests
    src = fetchFromGitHub {
-     owner = "mitmproxy";
-     repo = "pdoc";
+     owner = pname;
+     repo = pname;
      rev = "v${version}";
--    sha256 = "FVfPO/QoHQQqg7QU05GMrrad0CbRR5AQVYUpBhZoRi0=";
-+    sha256 = "sha256-SaLrE/eHxKnlm6BZYbcZZrbrUZMeHJ4eCcqMsFvyZ7I=";
+-    hash = "sha512-qBstaZfBts2EfYVt+iU9QqIEVRfPIqt122NAMlS42yoV7iLqeXfK989Wm6FoYtTvvgtNpVJ9rLPNMSSH3AX3TQ==";
++    hash = "sha512-tYIPpEAqN+ENYN/NJcGWnk3NpJm0MeTBwAp7nu21QWED88sKkHatM/z+puibWxM46WMb7kyPtCmyA//aP08mJQ==";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     jinja2
-     pygments
-@@ -48,6 +54,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "pdoc" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/mitmproxy/pdoc/blob/${src.rev}/CHANGELOG.md";
-     homepage = "https://pdoc.dev/";
-     description = "API Documentation for Python Projects";
-     license = licenses.unlicense;
+   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
