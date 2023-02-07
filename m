@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lsp-bridge: init at 20230104
-Date: Mon, 06 Feb 2023 21:44:39 +0000
-Message-ID: <209652.rc1097952939@nixpkgs.nixlore.dev>
-In-Reply-To: <209652.patch.dd285ece26cf@nixpkgs.nixlore.dev>
-References: <209652@nixpkgs.nixlore.dev> <209652.patch.dd285ece26cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
+Date: Tue, 07 Feb 2023 17:37:51 +0000
+Message-ID: <209733.rc1098994894@nixpkgs.nixlore.dev>
+In-Reply-To: <209733.patch.68e10c242b23@nixpkgs.nixlore.dev>
+References: <209733@nixpkgs.nixlore.dev> <209733.patch.68e10c242b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209652#discussion_r1097952939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1098994894
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/nixos/modules/programs/qdmr.nix b/nixos/modules/programs/qdmr.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +}:
+> +      package = lib.mkPackageOptionMD pkgs "qdmr" { };
+> +    };
+> +  };
 > +
-> +let
-> +  rev = "7dfeeb640d14697755e2ac7997af0ec6c413197f";
-> +  python = python3.withPackages (ps: with ps; [ epc orjson sexpdata six ]);
-> +in trivialBuild {
-> +  pname = "lsp-bridge";
-> +  version = "20230104";
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +    services.udev.packages = [ cfg.package ];
+> +    users.groups.wireshark = {};
 
-```suggestion
-  version = "unstable-2023-01-04";
-```
+It really requires a wireshark group but no one gets the member of it?
