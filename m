@@ -1,15 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touchegg: 2.0.15 -> 2.0.16
-Date: Tue, 07 Feb 2023 06:55:53 +0000
-Message-ID: <215038.merged.1675752953@nixpkgs.nixlore.dev>
-In-Reply-To: <215038@nixpkgs.nixlore.dev>
-References: <215038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pbpctrl: init at unstable-2023-02-07
+Date: Tue, 07 Feb 2023 06:58:32 +0000
+Message-ID: <215048.rc1098244462@nixpkgs.nixlore.dev>
+In-Reply-To: <215048.patch.f1d41d287484@nixpkgs.nixlore.dev>
+References: <215048@nixpkgs.nixlore.dev> <215048.patch.f1d41d287484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215038
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215048#discussion_r1098244462
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49b61336534b60897539e3526af9147e23f1e015.
+> diff --git a/pkgs/applications/audio/pbpctrl/default.nix b/pkgs/applications/audio/pbpctrl/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +, dbus
+> +, protobuf
+> +, lib
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "pbpctrl";
+> +  version = "v0.1.1-2";
+
+```suggestion
+  version = "unstable-YYYY-MM-DD";
+```
