@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devbox: 0.3.2 -> 0.3.3
-Date: Tue, 07 Feb 2023 03:25:14 +0000
-Message-ID: <215051.patch.31f57de7dd85@nixpkgs.nixlore.dev>
-In-Reply-To: <215051@nixpkgs.nixlore.dev>
-References: <215051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-image-viewer: fix build with libraw 0.21.1
+Date: Tue, 07 Feb 2023 03:25:20 +0000
+Message-ID: <215040.rc1098136320@nixpkgs.nixlore.dev>
+In-Reply-To: <215040.rc1098130404@nixpkgs.nixlore.dev>
+References: <215040@nixpkgs.nixlore.dev> <215040.rc1098130404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215051/commits/31f57de7dd85b7575a01e20b0be2ae7b7fbd70df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215040#discussion_r1098136320
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/devbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix b/pkgs/desktops/deepin/apps/deepin-image-viewer/default.nix
+> @@ -35,6 +35,11 @@ stdenv.mkDerivation rec {
+>        url = "https://github.com/linuxdeepin/deepin-image-viewer/commit/4a046e6207fea306e592fddc33c1285cf719a63d.patch";
+>        sha256 = "sha256-aIgYmq6WDfCE+ZcD0GshxM+QmBWZGjh9MzZcTMrhBJ0=";
+>      })
+> +    (fetchpatch {
+> +      name = "fix build with libraw 0.21";
+> +      url = "https://raw.githubusercontent.com/archlinux/svntogit-community/packages/deepin-image-viewer/trunk/libraw-0.21.patch";
 
-diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
-index 43e6e33606bd..0b82242fa810 100644
---- a/pkgs/development/tools/devbox/default.nix
-+++ b/pkgs/development/tools/devbox/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "devbox";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "jetpack-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-RYuSreMdXnWJ47lBCuz7Ub6jlLlmEI6ZGt3vSg4B3zs=";
-+    hash = "sha256-T1laFLVDtDYOA5x3zWcBU7ae1uN1cQUqLHtY36uEXOI=";
-   };
- 
-   ldflags = [
+Commit has PKGBUILD changes，Changed to directly submit this patch file
