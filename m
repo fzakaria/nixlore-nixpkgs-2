@@ -1,31 +1,29 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python310Packages.gensim: mark broken
-Date: Tue, 07 Feb 2023 15:34:03 +0000
-Message-ID: <215140.patch.2424197be294@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] musescore: meta.mainProgram = "mscore"
+Date: Tue, 07 Feb 2023 15:34:04 +0000
+Message-ID: <215140.patch.cdab1c285072@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/2424197be29411c485c1a5ecd507d8c5b08e5002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/cdab1c28507209332cc064ddfa724e7b418c1ba1
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gensim/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/audio/musescore/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/gensim/default.nix b/pkgs/development/python-modules/gensim/default.nix
-index 406beae748b6..183454dac89d 100644
---- a/pkgs/development/python-modules/gensim/default.nix
-+++ b/pkgs/development/python-modules/gensim/default.nix
-@@ -56,5 +56,8 @@ buildPythonPackage rec {
-     homepage = "https://radimrehurek.com/gensim/";
-     license = licenses.lgpl21Only;
-     maintainers = with maintainers; [ jyp ];
-+    # python310 errors as: No matching distribution found for FuzzyTM>=0.4.0
-+    # python311 errors as: longintrepr.h: No such file or directory
-+    broken = true; # At 2023-02-05
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+index 531ed8569d5d..97f71a1b48f8 100644
+--- a/pkgs/applications/audio/musescore/default.nix
++++ b/pkgs/applications/audio/musescore/default.nix
+@@ -60,5 +60,6 @@ mkDerivation rec {
+     # Darwin requires CoreMIDI from SDK 11.3, we use the upstream built .dmg
+     # file in ./darwin.nix in the meantime.
+     platforms = platforms.linux;
++    mainProgram = "mscore";
    };
  }
