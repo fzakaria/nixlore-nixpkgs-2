@@ -1,65 +1,36 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] chromiumBeta: Fix the build
-Date: Tue, 07 Feb 2023 22:20:10 +0000
-Message-ID: <215191.patch.90b0ad42433c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] chromiumBeta: 110.0.5481.52 -> 110.0.5481.77
+Date: Tue, 07 Feb 2023 22:20:11 +0000
+Message-ID: <215191.patch.b63e4a4ebb6f@nixpkgs.nixlore.dev>
 In-Reply-To: <215191@nixpkgs.nixlore.dev>
 References: <215191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215191/commits/90b0ad42433ce5820122f00ca5cced2e8ecc04f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215191/commits/b63e4a4ebb6f6be217d7a572a13f93f9a4d927dc
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change (dynamically linking against libffi from Nixpkgs) is
-required since we switched to third_party/wayland instead of linking
-against Wayland from Nixpkgs (26aadca7c61). See also f9d9864cb62 and
-d932886d6ea for more details.
-
-We could alternatively provide libffi_pic.a for static linking but due
-to our immutable dependency model / pure builds the dynamic linking
-shouldn't cause any issues.
-
-This fixes the build error shown in [0].
-
-[0]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1412519998
-
-(cherry picked from commit 06eb99ffa2a9933651b5116f888dec20a74b7b12)
+(cherry picked from commit 3b25f6d75d2d00988e82beaf95abd82bd4b9b8e9)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index c704015d6fdc..c94ac89d0f24 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -34,6 +34,7 @@
- , libva
- , libdrm, wayland, libxkbcommon # Ozone
- , curl
-+, libffi
- , libepoxy
- # postPatch:
- , glibc # gconv + locale
-@@ -153,7 +154,8 @@ let
-       libepoxy
-     ] ++ optional systemdSupport systemd
-       ++ optionals cupsSupport [ libgcrypt cups ]
--      ++ optional pulseSupport libpulseaudio;
-+      ++ optional pulseSupport libpulseaudio
-+      ++ lib.optional (chromiumVersionAtLeast "110") libffi;
- 
-     patches = [
-       # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed):
-@@ -301,6 +303,10 @@ let
-       use_system_libwayland = true;
-       # The default value is hardcoded instead of using pkg-config:
-       system_wayland_scanner_path = "${wayland.bin}/bin/wayland-scanner";
-+    } // lib.optionalAttrs (chromiumVersionAtLeast "110") {
-+      # To fix the build as we don't provide libffi_pic.a
-+      # (ld.lld: error: unable to find library -l:libffi_pic.a):
-+      use_system_libffi = true;
-     } // lib.optionalAttrs proprietaryCodecs {
-       # enable support for the H.264 codec
-       proprietary_codecs = true;
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index e12667c94f78..1430e82bffab 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "110.0.5481.52",
+-    "sha256": "09khb67xl1b2caw0j9lmv6a9iyms9sprn2r7wsgqzjn9dzd9wwcq",
+-    "sha256bin64": "0dv9fxwqn50hl06y7zfqby8hd9lwqwk2q3856fygbn82qppkbl4r",
++    "version": "110.0.5481.77",
++    "sha256": "1kl1k29sr5qw8pg7shvizw4b37fxjlgah56p57kq641iqhnsnj73",
++    "sha256bin64": "0wnzgvwbpmb5ja4ba5mjk4bk0aaxzbw4zi509vw96q6mbqmr4iwr",
+     "deps": {
+       "gn": {
+         "version": "2022-12-12",
