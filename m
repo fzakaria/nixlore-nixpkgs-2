@@ -1,15 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xcaddy: 0.3.1 -> 0.3.2, add indeednotjames as maintainer
-Date: Tue, 07 Feb 2023 17:49:27 +0000
-Message-ID: <215133.c1421200796@nixpkgs.nixlore.dev>
-In-Reply-To: <215133@nixpkgs.nixlore.dev>
-References: <215133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.asserts.assertAll: init
+Date: Tue, 07 Feb 2023 17:52:44 +0000
+Message-ID: <215166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215133#issuecomment-1421200796
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215166
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tjni Think we should backport this? I'm indifferent -- don't see why not, but figured I'd ask your opinion on it as well.
+###### Description of changes
+
+Split off from https://github.com/NixOS/nixpkgs/pull/209099 where this function is useful. It can also be used for https://github.com/NixOS/nixpkgs/pull/209375
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+###### Things done
+
+- [ ] Decided on the design
+- [x] Wrote docs
+- [x] Wrote tests
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215166
+base-commit: 12053de9e5279dcf9d444a99871db7a2615c27d8
