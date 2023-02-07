@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hip: 5.4.2 -> 5.4.3
-Date: Tue, 07 Feb 2023 22:34:12 +0000
-Message-ID: <215195.patch.c3f96ef36267@nixpkgs.nixlore.dev>
-In-Reply-To: <215195@nixpkgs.nixlore.dev>
-References: <215195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 109.0.5414.119 -> 110.0.5481.77
+Date: Tue, 07 Feb 2023 22:35:45 +0000
+Message-ID: <215190.c1421565135@nixpkgs.nixlore.dev>
+In-Reply-To: <215190@nixpkgs.nixlore.dev>
+References: <215190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215195/commits/c3f96ef36267386263f4fc72a4b39a92e6db9eca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215190#issuecomment-1421565135
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/hip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
-index 610fffa03879..5aa423bbf84b 100644
---- a/pkgs/development/compilers/hip/default.nix
-+++ b/pkgs/development/compilers/hip/default.nix
-@@ -49,7 +49,7 @@ let
-   ];
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "hip-${hipPlatform}";
--  version = "5.4.2";
-+  version = "5.4.3";
- 
-   outputs = [
-     "out"
+Because https://github.com/NixOS/nixpkgs/pull/215191 should be merged before before the bot creates the backport - otherwise the CI build will fail (so I only temporarily removed it to avoid having to "fix" the backport in case someone else merges this PR before the other PR is merged (plus this PR shouldn't have to wait for the other one)). Maybe I should reference this PR in the other one to make it more clear (I'm just to lazy to write a comment for every major update :o :D).
