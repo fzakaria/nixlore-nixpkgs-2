@@ -1,13 +1,13 @@
-From: "ejgallego" <ejgallego@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coqPackages_8_16.coq-lsp: init at 0.1.6+8.16
-Date: Tue, 07 Feb 2023 12:10:54 +0000
-Message-ID: <213397.rc1098577880@nixpkgs.nixlore.dev>
+Date: Tue, 07 Feb 2023 12:19:18 +0000
+Message-ID: <213397.rc1098586046@nixpkgs.nixlore.dev>
 In-Reply-To: <213397.rc1094305644@nixpkgs.nixlore.dev>
 References: <213397@nixpkgs.nixlore.dev> <213397.rc1094305644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397#discussion_r1098577880
-X-GitHub-Login: ejgallego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397#discussion_r1098586046
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    { case = range "8.16" "8.17"; out = "0.1.4+v8.16"; }
 > +  ] null;
 
-It should yes! Something that has been brought to my attention is whether the branch names should be `+v8.16` or `+8.16`, it seems the lastest scheme is the standard (including in some of my packages) so I'm unsure if I should tweak the tag names for the upcoming releases (and add the corresponding aliases back)
-
-Any advice you folks have here as to easy packaging is most welcome.
+It would be preferable, as I think the v messes up the reverse package name parser (e.g. when doing `nix-env -e coq-lsp` it tries to strip the version suffix)
