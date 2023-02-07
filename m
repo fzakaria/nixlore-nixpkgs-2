@@ -1,109 +1,41 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.asserts.assertAll: init
-Date: Tue, 07 Feb 2023 17:52:45 +0000
-Message-ID: <215166.patch.e5a794b77d98@nixpkgs.nixlore.dev>
-In-Reply-To: <215166@nixpkgs.nixlore.dev>
-References: <215166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages: add standard
+Date: Tue, 07 Feb 2023 17:53:01 +0000
+Message-ID: <215167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215166/commits/e5a794b77d9878fb8c6566b56f0958af16ba3a20
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215167
+X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/asserts.nix    | 39 +++++++++++++++++++++++++++++++++++++++
- lib/default.nix    |  2 +-
- lib/tests/misc.nix | 11 +++++++++++
- 3 files changed, 51 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/lib/asserts.nix b/lib/asserts.nix
-index 98e0b490acf2..fc325c7080b5 100644
---- a/lib/asserts.nix
-+++ b/lib/asserts.nix
-@@ -1,5 +1,12 @@
- { lib }:
- 
-+let
-+  inherit (lib.lists)
-+    all
-+    foldl'
-+    ;
-+in
-+
- rec {
- 
-   /* Throw if pred is false, else return pred.
-@@ -50,4 +57,36 @@ rec {
-       lib.generators.toPretty {} xs}, but is: ${
-         lib.generators.toPretty {} val}";
- 
-+  /*
-+  Assert that a condition holds for all elements of a list. If it doesn't,
-+  the first element violating the condition and its index will be given to
-+  construct an error message.
-+
-+  Type:
-+    assertAll :: (a -> Bool) -> [a] -> (Int -> a -> String) -> Bool
-+
-+  Example:
-+    assert assertAll (n: n != 2) [ 1 3 5 ] (i: n: "Number ${toString n} at index ${toString i} is two!")
-+    => true
-+    assert assertAll (n: n != 2) [ 1 2 3 ] (i: n: "Number ${toString n} at index ${toString i} is two!")
-+    => error: Number 2 at index 1 is two!
-+  */
-+  assertAll =
-+    # The condition to check on the list elements
-+    cond:
-+    # The list whose elements to check the condition on
-+    list:
-+    # In case an element violates the condition, this function gets called
-+    # with the element index and value, it should return an error message string
-+    msg:
-+    # Fast successful path
-+    if all cond list
-+    then true
-+    # Slower unsuccessful path
-+    else foldl' (i: elem:
-+      if cond elem
-+      then i + 1
-+      else throw (msg i elem)
-+    ) 0 list;
-+
- }
-diff --git a/lib/default.nix b/lib/default.nix
-index dc4df9575418..f4556679116b 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -144,7 +144,7 @@ let
-     inherit (self.types) isType setType defaultTypeMerge defaultFunctor
-       isOptionType mkOptionType;
-     inherit (self.asserts)
--      assertMsg assertOneOf;
-+      assertMsg assertOneOf assertAll;
-     inherit (self.debug) addErrorContextToAttrs traceIf traceVal traceValFn
-       traceXMLVal traceXMLValMarked traceSeq traceSeqN traceValSeq
-       traceValSeqFn traceValSeqN traceValSeqNFn traceFnSeqN traceShowVal
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 406656dac1a9..d40263e1e2d5 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -504,6 +504,17 @@ runTests {
-     expected = false;
-   };
- 
-+# ASSERTS
-+
-+  testAssertAllExample1 = {
-+    expr = asserts.assertAll (n: n != 2) [ 1 3 5 ] (abort "unused");
-+    expected = true;
-+  };
-+  testAssertAllExample2 = {
-+    expr = (builtins.tryEval (asserts.assertAll (n: n != 2) [ 1 2 3 ] (i: n:
-+      throw "Number ${toString n} at index ${toString i} is two!"))).success;
-+    expected = false;
-+  };
- 
- # ATTRSETS
- 
+This adds the standard gem : https://rubygems.org/gems/standard/, as described in the manual: https://nixos.org/manual/nixpkgs/stable/#adding-a-gem-to-the-default-gemset.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215167
+base-commit: 52518ccfd240eb4a0e99d9482b57cecfce283b64
