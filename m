@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.bluemaestro-ble: 0.2.1 -> 0.2.3
-Date: Tue, 07 Feb 2023 12:35:45 +0000
-Message-ID: <215092.merged.1675773345@nixpkgs.nixlore.dev>
-In-Reply-To: <215092@nixpkgs.nixlore.dev>
-References: <215092@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.python-zbar:_fix_build_since_?= =?utf-8?q?Py=5FSIZE_is_turned_into=E2=80=A6?=
+Date: Tue, 07 Feb 2023 12:40:40 +0000
+Message-ID: <215083.c1420708414@nixpkgs.nixlore.dev>
+In-Reply-To: <215083@nixpkgs.nixlore.dev>
+References: <215083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215083#issuecomment-1420708414
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea686d37fb4843e6b98e401b87d36fd719b64fe.
+Result of `nixpkgs-review pr 215083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- cobang
+- python310Packages.python-zbar
+- python311Packages.python-zbar
