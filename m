@@ -1,33 +1,47 @@
-From: "K900" <me@0upti.me>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/89] pipewire: build with readline 8.1
-Date: Tue, 07 Feb 2023 16:52:19 +0000
-Message-ID: <215157.patch.bfd0aaaa6b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/89] opusfile: apply patch for CVE-2022-47021
+Date: Tue, 07 Feb 2023 16:52:20 +0000
+Message-ID: <215157.patch.31af78c0bbd4@nixpkgs.nixlore.dev>
 In-Reply-To: <215157@nixpkgs.nixlore.dev>
 References: <215157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215157/commits/bfd0aaaa6b93ab3e4d6b3892bb9e77b0aed64d16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215157/commits/31af78c0bbd481a589e5eafb257060794f121df2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Upstream issue: https://github.com/xiph/opusfile/issues/36
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 761424d53b54..abc423b1321d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15954,6 +15954,10 @@ with pkgs;
-         pipewireSupport = false;
-       };
-     };
-+
-+    # the default readline is too old to be found by pkg-config,
-+    # and thus meson, and thus pipewire
-+    readline = readline81;
-   };
+(cherry picked from commit 6515a7acd54d71b5a1272564d01699a9aa754cf2)
+---
+ pkgs/applications/audio/opusfile/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/opusfile/default.nix b/pkgs/applications/audio/opusfile/default.nix
+index f86595361b65..47d7a64e3c20 100644
+--- a/pkgs/applications/audio/opusfile/default.nix
++++ b/pkgs/applications/audio/opusfile/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, openssl, libogg, libopus }:
++{ lib, stdenv, fetchurl, pkg-config, openssl, libogg, libopus, fetchpatch }:
  
-   pipewire-media-session = callPackage ../development/libraries/pipewire/media-session.nix {};
+ stdenv.mkDerivation rec {
+   pname = "opusfile";
+@@ -12,7 +12,14 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl libogg ];
+   propagatedBuildInputs = [ libopus ];
+   outputs = [ "out" "dev" ];
+-  patches = [ ./include-multistream.patch ]
++  patches = [
++    ./include-multistream.patch
++    (fetchpatch {
++      name = "CVE-2022-47021.patch";
++      url = "https://github.com/xiph/opusfile/commit/0a4cd796df5b030cb866f3f4a5e41a4b92caddf5.patch";
++      sha256 = "sha256-XThI/ys5caB+OncFVfxm5IsvQPy1MbLQKwIlYjPvTJQ=";
++    })
++  ]
+     # fixes problem with openssl 1.1 dependency
+     # see https://github.com/xiph/opusfile/issues/13
+     ++ lib.optionals stdenv.hostPlatform.isWindows [ ./disable-cert-store.patch ];
