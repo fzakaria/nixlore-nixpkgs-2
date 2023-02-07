@@ -1,17 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnm: init at 4.0.9
-Date: Tue, 07 Feb 2023 16:43:54 +0000
-Message-ID: <215131.r1287402641@nixpkgs.nixlore.dev>
-In-Reply-To: <215131@nixpkgs.nixlore.dev>
-References: <215131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.11] openssl: 3.0.7 -> 3.0.8
+Date: Tue, 07 Feb 2023 16:45:09 +0000
+Message-ID: <215152.merged.1675788309@nixpkgs.nixlore.dev>
+In-Reply-To: <215152@nixpkgs.nixlore.dev>
+References: <215152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215131#pullrequestreview-1287402641
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215152
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM
+Merged into staging-22.11 as 89a530bf21c9a007736c71b1d2a113610570f125.
