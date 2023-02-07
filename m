@@ -1,30 +1,30 @@
 From: "Aaron Arinder" <aaronarinder@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rover: 0.5.1 -> 0.11.0
-Date: Tue, 07 Feb 2023 19:09:53 +0000
-Message-ID: <215180.patch.64a2ee45ea50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rover: adding aaronarinder as maintainer
+Date: Tue, 07 Feb 2023 19:09:54 +0000
+Message-ID: <215180.patch.db8170d30796@nixpkgs.nixlore.dev>
 In-Reply-To: <215180@nixpkgs.nixlore.dev>
 References: <215180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180/commits/64a2ee45ea50ecf50761e02d5c6badac6ea501d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215180/commits/db8170d30796d3492971f01d41a939117bd39ab3
 X-GitHub-Login: aaronArinder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rover/default.nix      |   31 +-
- pkgs/development/tools/rover/schema/etag.id   |    2 +-
- pkgs/development/tools/rover/schema/hash.id   |    1 +
- .../tools/rover/schema/schema.graphql         | 2108 +++++++++++++++--
- 4 files changed, 1982 insertions(+), 160 deletions(-)
- create mode 100644 pkgs/development/tools/rover/schema/hash.id
-
-[nixlore: this patch is 338518 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/development/tools/rover/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/rover/default.nix b/pkgs/development/tools/rover/default.nix
-diff --git a/pkgs/development/tools/rover/schema/etag.id b/pkgs/development/tools/rover/schema/etag.id
-diff --git a/pkgs/development/tools/rover/schema/hash.id b/pkgs/development/tools/rover/schema/hash.id
-diff --git a/pkgs/development/tools/rover/schema/schema.graphql b/pkgs/development/tools/rover/schema/schema.graphql
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/64a2ee45ea50ecf50761e02d5c6badac6ea501d6.patch
+index 3099b2e72619..91852f751662 100644
+--- a/pkgs/development/tools/rover/default.nix
++++ b/pkgs/development/tools/rover/default.nix
+@@ -58,6 +58,6 @@ rustPlatform.buildRustPackage rec {
+     description = "A CLI for interacting with ApolloGraphQL's developer tooling, including managing self-hosted and GraphOS graphs.";
+     homepage = "https://www.apollographql.com/docs/rover";
+     license = licenses.mit;
+-    maintainers = [ maintainers.ivanbrennan ];
++    maintainers = [ maintainers.ivanbrennan maintainers.aaronarinder ];
+   };
+ }
