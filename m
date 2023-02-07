@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.desktop-notifier: 3.4.2 -> 3.4.3
-Date: Tue, 07 Feb 2023 04:00:43 +0000
-Message-ID: <215055.patch.527539fd2d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <215055@nixpkgs.nixlore.dev>
-References: <215055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] nushell0_75: init at 0.75.0
+Date: Tue, 07 Feb 2023 04:02:58 +0000
+Message-ID: <214904.c1420166667@nixpkgs.nixlore.dev>
+In-Reply-To: <214904@nixpkgs.nixlore.dev>
+References: <214904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215055/commits/527539fd2d6a9bef8922b35069912391fd84a103
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214904#issuecomment-1420166667
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/desktop-notifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The current state does seem less than ideal, but I don't personally think a backport of a specific version is a proper solution. The stable release by design is a point in time snapshot of versions. Unfortunately, nushell has a fast release cadence, while still introducing breaking changes during that cadence. 
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index 840fbda9231b..29e5f915ccca 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "desktop-notifier";
--  version = "3.4.2";
-+  version = "3.4.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "SamSchott";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OujBpq3SBDKw9Jgb9MD200Rp0fD0OJRw90flxS22I2s=";
-+    hash = "sha256-V5CggWp9G0/XoQhArrY3LCvfkF2SymORDWdJGjsr7yI=";
-   };
- 
-   nativeBuildInputs = [
+I would not expect such a package to receive a backport, and I don't think it appropriate to add an arbitrary version package for it. What happens when 0.76.0 is released in a week? And then the week after that?
+
+Unstable already has 0.74.0 and will soon have 0.75.0. You can consume nushell from unstable if you want a build cache, and keep the rest of your system on 22.11 if desired.
