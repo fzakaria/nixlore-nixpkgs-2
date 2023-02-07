@@ -1,27 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iptsd: 1.0.0 -> 1.0.1
-Date: Tue, 07 Feb 2023 00:06:12 +0000
-Message-ID: <215016.rc1098043485@nixpkgs.nixlore.dev>
-In-Reply-To: <215016.rc1098040295@nixpkgs.nixlore.dev>
-References: <215016@nixpkgs.nixlore.dev> <215016.rc1098040295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flaresolverr: init at 3.0.2
+Date: Tue, 07 Feb 2023 00:09:40 +0000
+Message-ID: <214563.rc1098045194@nixpkgs.nixlore.dev>
+In-Reply-To: <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
+References: <214563@nixpkgs.nixlore.dev> <214563.patch.4f755346aa67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215016#discussion_r1098043485
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214563#discussion_r1098045194
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
-> @@ -45,8 +45,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/servers/flaresolverr/default.nix b/pkgs/servers/flaresolverr/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
->    postPatch = ''
->      substituteInPlace etc/meson.build \
-> -      --replace "install_dir: unitdir" "install_dir: datadir" \
-> -      --replace "install_dir: rulesdir" "install_dir: datadir" \
-> +      --replace "install_dir: unitdir" "install_dir: '$out/etc/systemd/system'" \
-> +      --replace "install_dir: rulesdir" "install_dir: '$out/etc/udev/rules.d'"
-> +    substituteInPlace etc/udev/50-ipts.rules \
-> +      --replace "/bin/systemd-escape" "${systemd}/bin/systemd-escape"
+> +    description = "Proxy server to bypass Cloudflare protection";
+> +    homepage = "https://github.com/FlareSolverr/FlareSolverr";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ julienmalka ];
+> +    platforms = [ "x86_64-linux" ];
+> +  };
+> +
+> +}
 
-Honestly I cannot predict if that is an issue or not.
+```suggestion
+  };
+}
+```
