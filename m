@@ -1,21 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xcaddy: 0.3.1 -> 0.3.2, add indeednotjames as maintainer
-Date: Tue, 07 Feb 2023 15:28:41 +0000
-Message-ID: <215133.r1287324283@nixpkgs.nixlore.dev>
-In-Reply-To: <215133@nixpkgs.nixlore.dev>
-References: <215133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.27.0 -> 0.27.1
+Date: Tue, 07 Feb 2023 15:28:57 +0000
+Message-ID: <215129.r1287339619@nixpkgs.nixlore.dev>
+In-Reply-To: <215129@nixpkgs.nixlore.dev>
+References: <215129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215133#pullrequestreview-1287324283
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215129#pullrequestreview-1287339619
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-There's two nits that I won't have you go back and change (because it feels somewhat cruel due to the whole no guidelines thing), but we typically include links to changelogs in bumps.
-
-(waiting on @tjni's approval before merging)
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Reviewed-by: wegank <wegank@users.noreply.github.com>
