@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.6.5 -> 2.6.6
-Date: Tue, 07 Feb 2023 01:40:45 +0000
-Message-ID: <215028.merged.1675734045@nixpkgs.nixlore.dev>
-In-Reply-To: <215028@nixpkgs.nixlore.dev>
-References: <215028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-init: 0.1.0 -> 0.1.1
+Date: Tue, 07 Feb 2023 01:46:43 +0000
+Message-ID: <214998.r1286264248@nixpkgs.nixlore.dev>
+In-Reply-To: <214998@nixpkgs.nixlore.dev>
+References: <214998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215028
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214998#pullrequestreview-1286264248
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85d3c2f7608b94c74f203c62cc87bdedb5951613.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
