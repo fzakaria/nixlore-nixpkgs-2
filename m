@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: Add `meta.pkgConfigModules` to a few packages
-Date: Tue, 07 Feb 2023 13:49:00 +0000
-Message-ID: <215056.rc1098683933@nixpkgs.nixlore.dev>
-In-Reply-To: <215056.rc1098581087@nixpkgs.nixlore.dev>
-References: <215056@nixpkgs.nixlore.dev> <215056.rc1098581087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.20.2916 -> 0.20.2986
+Date: Tue, 07 Feb 2023 13:52:30 +0000
+Message-ID: <215105.merged.1675777950@nixpkgs.nixlore.dev>
+In-Reply-To: <215105@nixpkgs.nixlore.dev>
+References: <215105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215056#discussion_r1098683933
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215105
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
-> @@ -54,11 +55,17 @@ stdenv.mkDerivation {
-> [...]
->    meta = with lib; {
->      description = "A library to allow applications to export a menu into the Unity Menu bar";
->      homepage = "https://launchpad.net/libappindicator";
->      license = with licenses; [ lgpl21 lgpl3 ];
-> +    pkgConfigModules = {
-> +      "2" = [ "appindicator-0.1" ];
-> +      "3" = [ "appindicator3-0.1" ];
-> +    }.${gtkVersion};
-
-I fixed that in a second commit.
+Merged into master as 20b56434fc12ab3e548c2eb8d9391a9ccf29a2c1.
