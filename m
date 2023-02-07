@@ -1,13 +1,13 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pocket-casts: build from source
-Date: Tue, 07 Feb 2023 19:32:53 +0000
-Message-ID: <214678.rc1099110581@nixpkgs.nixlore.dev>
+Date: Tue, 07 Feb 2023 19:45:46 +0000
+Message-ID: <214678.rc1099126423@nixpkgs.nixlore.dev>
 In-Reply-To: <214678.rc1099061605@nixpkgs.nixlore.dev>
 References: <214678@nixpkgs.nixlore.dev> <214678.rc1099061605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214678#discussion_r1099110581
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214678#discussion_r1099126423
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = [ "x86_64-linux" ];
 > +    platforms = [ platforms.unix ];
 
-> While this package does build a functional darwin executable, I would expect there to be an actual MacOS Application output instead.
-
-Wouldn't it be a better idea to set it as `platforms.linux` instead? I don't really want to ensure an application works in a platform I can't test.
+That's up to you. I could test darwin for you, but if you only want to support linux then set it to that and let someone else worry about darwin if they care.
