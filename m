@@ -1,50 +1,15 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: install completion
-Date: Tue, 07 Feb 2023 15:23:59 +0000
-Message-ID: <215138.patch.7d9ab620deba@nixpkgs.nixlore.dev>
-In-Reply-To: <215138@nixpkgs.nixlore.dev>
-References: <215138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: fixup #212642
+Date: Tue, 07 Feb 2023 15:25:27 +0000
+Message-ID: <215114.merged.1675783527@nixpkgs.nixlore.dev>
+In-Reply-To: <215114@nixpkgs.nixlore.dev>
+References: <215114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215138/commits/7d9ab620deba7c976951501dac07c213e58dee70
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215114
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/util-linux/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index eeecc655aef9..3c8b7f6663f1 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -11,6 +11,7 @@
- , nlsSupport ? true
- , translateManpages ? true
- , po4a
-+, installShellFiles
- }:
- 
- stdenv.mkDerivation rec {
-@@ -66,7 +67,7 @@ stdenv.mkDerivation rec {
-     "usrsbin_execdir=${placeholder "bin"}/sbin"
-   ];
- 
--  nativeBuildInputs = [ pkg-config ]
-+  nativeBuildInputs = [ pkg-config installShellFiles ]
-     ++ lib.optionals translateManpages [ po4a ];
- 
-   buildInputs = [ zlib libxcrypt ]
-@@ -79,6 +80,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  postInstall = ''
-+    installShellCompletion --bash bash-completion/*
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://www.kernel.org/pub/linux/utils/util-linux/";
-     description = "A set of system utilities for Linux";
+Merged into master as abef26ab3f5c9ae121ff44d7d5a9cde4e379fc1c.
