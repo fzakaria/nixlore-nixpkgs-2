@@ -1,19 +1,340 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbpctrl: init at unstable-2023-02-07
-Date: Tue, 07 Feb 2023 08:59:06 +0000
-Message-ID: <215048.r1286666358@nixpkgs.nixlore.dev>
-In-Reply-To: <215048@nixpkgs.nixlore.dev>
-References: <215048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.0-60 -> 7.1.0-61
+Date: Tue, 07 Feb 2023 09:00:51 +0000
+Message-ID: <215031.c1420419004@nixpkgs.nixlore.dev>
+In-Reply-To: <215031@nixpkgs.nixlore.dev>
+References: <215031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215048#pullrequestreview-1286666358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215031#issuecomment-1420419004
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 215031` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff LGTM
+  6 packages marked as broken and skipped:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+- autotrace
+- calligra
+- gimpPlugins.exposureBlend
+- hackneyed
+- invoice2data
+- xmonad_log_applet
+
+  2 packages blacklisted:
+
+- tests.php.overrideAttrs-preserves-enabled-extensions
+- tests.php.withExtensions-enables-previously-disabled-extensions
+
+  9 packages failed to build:
+
+- authenticator
+- fluffychat
+- gimp-with-plugins
+- gimpPlugins.gmic
+- gnome-decoder
+- python310Packages.dm-sonnet
+- python310Packages.tensorflow-datasets
+- python311Packages.python-zbar
+- utsushi
+
+  296 packages built:
+
+- abiword
+- adapta-gtk-theme
+- aether
+- almanah
+- arc-theme
+- arx-libertatis
+- asc-key-to-qr-code-gif
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asymptote
+- auto-multiple-choice
+- awesome
+- ayu-theme-gtk
+- ballerburg
+- beets (beetsPackages.beets ,beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- betterlockscreen
+- bisq-desktop
+- blockhash
+- bombono
+- bottles
+- bottles-unwrapped
+- brasero
+- brasero-original
+- calibre
+- calibre-web
+- capitaine-cursors
+- cd-hit
+- chafa
+- ciano
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- clevis
+- cobang
+- coreboot-configurator
+- crypto-org-wallet
+- cuneiform
+- cyan
+- dblatexFull
+- deliantra-arch
+- deliantra-maps
+- deliantra-server
+- deltachat-desktop
+- denemo
+- desktopToDarwinBundle
+- devede
+- diffoscope
+- digikam
+- discourse
+- discourseAllPlugins
+- disorderfs
+- dmtx-utils
+- docbook2odf
+- dvd-slideshow
+- dvdauthor
+- dvdbackup
+- dvdstyler
+- electrum
+- electrum-grs
+- electrum-ltc
+- emojione
+- enigma
+- evolution
+- evolution-ews
+- evolutionWithPlugins
+- exactaudiocopy
+- faircamp
+- fbida
+- ffcast
+- fgallery
+- fim
+- findimagedupes
+- fontpreview
+- foxtrotgps
+- fped
+- freedroid
+- frescobaldi
+- geeqie
+- gimp (gimpPlugins.gimp)
+- gimpPlugins.bimp
+- gimpPlugins.farbfeld
+- gimpPlugins.fourier
+- gimpPlugins.gap
+- gimpPlugins.gimplensfun
+- gimpPlugins.lightning
+- gimpPlugins.lqrPlugin
+- gimpPlugins.resynthesizer
+- gimpPlugins.texturize
+- gimpPlugins.waveletSharpen
+- gnome-browser-connector
+- gnome-frog
+- gnome-keysign
+- gnome.gdm
+- gnome.gnome-applets
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- goattracker
+- goattracker-stereo
+- gopro
+- grafana-image-renderer
+- grandorgue
+- gscan2pdf
+- haskellPackages.gi-vips
+- haskellPackages.zbar
+- healthchecks
+- hello-wayland
+- hikounomizu
+- i3lock-fancy
+- i3lock-pixeled
+- ikiwiki
+- imagemagick
+- imagemagickBig
+- imagemagick_light
+- imaginary
+- img2pdf (python310Packages.img2pdf)
+- imgproxy
+- inkscape
+- inkscape-extensions.applytransforms
+- inkscape-with-extensions
+- iso-flags
+- joplin
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- kitty
+- ledger-live-desktop
+- libpst
+- libsForQt5.libopenshot (plasma5Packages.libopenshot)
+- libvisio2svg
+- libwmf
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- linux-doc
+- lsix
+- luksmeta
+- manga-cli
+- mars-mips
+- mastodon
+- mate.caja-extensions
+- mate.caja-with-extensions
+- mate.mate-utils
+- mediainfo-gui
+- megapixels
+- mendeley
+- mgba
+- mojave-gtk-theme
+- multilockscreen
+- netbeans
+- nip2
+- nixos-icons
+- noteshrink
+- noto-fonts-emoji
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- numworks-epsilon
+- ocrmypdf (python310Packages.ocrmypdf)
+- openshot-qt
+- openspades
+- optar
+- otpclient
+- pantheon.elementary-session-settings
+- paperless-ngx
+- paperwork
+- pcb
+- pdf2odt
+- pdfarranger
+- pdfmixtool
+- pdfsandwich
+- perl534Packages.BarcodeZBar
+- perl534Packages.Gtk3ImageView
+- perl534Packages.PerlMagick (perl534Packages.ImageMagick)
+- perl534Packages.ImageOCRTesseract
+- perl534Packages.LaTeXML
+- perl536Packages.BarcodeZBar
+- perl536Packages.Gtk3ImageView
+- perl536Packages.PerlMagick (perl536Packages.ImageMagick)
+- perl536Packages.ImageOCRTesseract
+- perl536Packages.LaTeXML
+- phash
+- phosh
+- phosh-mobile-settings
+- photoflow
+- php80Extensions.imagick
+- php81Extensions.imagick
+- php82Extensions.imagick
+- pict-rs
+- plata-theme
+- playonlinux
+- pop-gtk-theme
+- portmod
+- pqiv
+- privacyidea
+- protonvpn-gui
+- pstoedit
+- purple-discord
+- python310Packages.diagrams
+- python310Packages.inkex
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+- python310Packages.pyocr
+- python310Packages.python-zbar
+- python310Packages.pyvips
+- python310Packages.pyvista
+- pywal (python310Packages.pywal)
+- python310Packages.pyzbar
+- python310Packages.scooby
+- python310Packages.segno
+- python310Packages.sfepy
+- python310Packages.wand
+- python311Packages.diagrams
+- python311Packages.img2pdf
+- python311Packages.inkex
+- python311Packages.ocrmypdf
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-shell
+- python311Packages.pyocr
+- python311Packages.pyvips
+- python311Packages.pywal
+- python311Packages.pyzbar
+- python311Packages.scooby
+- python311Packages.segno
+- python311Packages.wand
+- recoverjpeg
+- rhythmbox
+- ripcord
+- ripgrep-all
+- rubyPackages.rmagick (rubyPackages_2_7.rmagick)
+- rubyPackages.ruby-vips (rubyPackages_2_7.ruby-vips)
+- rubyPackages_3_0.rmagick
+- rubyPackages_3_0.ruby-vips
+- rubyPackages_3_1.rmagick
+- rubyPackages_3_1.ruby-vips
+- sgtpuzzles
+- sgtpuzzles-mobile
+- shutter
+- skribilo
+- solfege
+- soulseekqt
+- sound-juicer
+- sparrow
+- spring
+- springLobby
+- stm32cubemx
+- swaylock-fancy
+- synfigstudio
+- systeroid
+- t-rec
+- tang
+- tango-icon-theme
+- tests.pkg-config.defaultPkgConfigPackages.ImageMagick
+- tests.pkg-config.defaultPkgConfigPackages.MagickWand
+- tidal-hifi
+- timelapse-deflicker
+- tiv
+- toppler
+- ttygif
+- tuxpaint
+- twitter-color-emoji
+- unigine-heaven
+- unigine-sanctuary
+- unigine-tropics
+- unigine-valley
+- urn-timer
+- variety
+- vcs
+- vcv-rack
+- vimix-gtk-themes
+- vips
+- vipsdisp
+- whitesur-gtk-theme
+- windowmaker
+- winhelpcgi
+- wl-color-picker
+- wpa_supplicant_gui
+- wpgtk
+- wv
+- xfce.xfce4-icon-theme
+- xfce.xfce4-windowck-plugin
+- xfig
+- xscast
+- yubikey-manager-qt
+- yubikey-personalization-gui
+- zbar
