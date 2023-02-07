@@ -1,13 +1,13 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pbpctrl: init at unstable-2023-02-07
-Date: Tue, 07 Feb 2023 07:04:07 +0000
-Message-ID: <215048.rc1098248254@nixpkgs.nixlore.dev>
+Date: Tue, 07 Feb 2023 07:04:42 +0000
+Message-ID: <215048.rc1098248623@nixpkgs.nixlore.dev>
 In-Reply-To: <215048.rc1098244892@nixpkgs.nixlore.dev>
 References: <215048@nixpkgs.nixlore.dev> <215048.rc1098244892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215048#discussion_r1098248254
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215048#discussion_r1098248623
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ pkg-config ];
 
-No package named `protoc` : (
+typo, `protobuf`
