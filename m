@@ -1,39 +1,69 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paraview: fix Python shell
-Date: Tue, 07 Feb 2023 17:32:04 +0000
-Message-ID: <215163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paraview: fix Python shell
+Date: Tue, 07 Feb 2023 17:32:05 +0000
+Message-ID: <215163.patch.b97b0438dcc3@nixpkgs.nixlore.dev>
+In-Reply-To: <215163@nixpkgs.nixlore.dev>
+References: <215163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215163/commits/b97b0438dcc3bb272d468aff4d17b377d20d1f8f
 X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These changes fix #215144 and implement `mkDerivation` recommendations from #180841.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes `paraview` module import error in pvpython/pvbatch (#215144) by
+building with Python 3.9. Also implements `mkDerivation` recommendations
+from #180841.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215163
-base-commit: e3141c4a8bc64a6b67120996e83d8beb7ed265e9
+ pkgs/applications/graphics/paraview/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
+index b1c4f2258f0b..7a05114a1e98 100644
+--- a/pkgs/applications/graphics/paraview/default.nix
++++ b/pkgs/applications/graphics/paraview/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, fetchFromGitLab, fetchurl
+-, boost, cmake, ffmpeg, qtbase, qtx11extras
++{ lib, stdenv, fetchFromGitLab, fetchurl
++, boost, cmake, ffmpeg, wrapQtAppsHook, qtbase, qtx11extras
+ , qttools, qtxmlpatterns, qtsvg, gdal, gfortran, libXt, makeWrapper
+-, mkDerivation, ninja, mpi, python3, tbb, libGLU, libGL
++, ninja, mpi, python3, tbb, libGLU, libGL
+ , withDocs ? true
+ }:
+ 
+@@ -26,7 +26,7 @@ let
+     })
+   ];
+ 
+-in mkDerivation rec {
++in stdenv.mkDerivation rec {
+   pname = "paraview";
+   inherit version;
+ 
+@@ -68,6 +68,7 @@ in mkDerivation rec {
+     makeWrapper
+     ninja
+     gfortran
++    wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2ff22c0ad24..6f7813c1215c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32057,7 +32057,9 @@ with pkgs;
+ 
+   pavucontrol = callPackage ../applications/audio/pavucontrol { };
+ 
+-  paraview = libsForQt5.callPackage ../applications/graphics/paraview { };
++  paraview = libsForQt5.callPackage ../applications/graphics/paraview {
++    python3 = python39;
++  };
+ 
+   parlatype = callPackage ../applications/audio/parlatype { };
+ 
