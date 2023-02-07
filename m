@@ -1,19 +1,15 @@
 From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] perlPackages.Zonemaster*: update
-Date: Tue, 07 Feb 2023 08:17:27 +0000
-Message-ID: <214925.r1286595049@nixpkgs.nixlore.dev>
+Date: Tue, 07 Feb 2023 08:17:52 +0000
+Message-ID: <214925.merged.1675757872@nixpkgs.nixlore.dev>
 In-Reply-To: <214925@nixpkgs.nixlore.dev>
 References: <214925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214925#pullrequestreview-1286595049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214925
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Merged into master as 2349540875effcd87e0eb47fef2fb983410e5e66.
