@@ -1,71 +1,165 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] Hardcode hash
-Date: Tue, 07 Feb 2023 17:08:19 +0000
-Message-ID: <215158.patch.4c810756db5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] Use attrset instead of if-else
+Date: Tue, 07 Feb 2023 17:08:20 +0000
+Message-ID: <215158.patch.fd42228c7b67@nixpkgs.nixlore.dev>
 In-Reply-To: <215158@nixpkgs.nixlore.dev>
 References: <215158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215158/commits/4c810756db5eb4ae7138e2ba683c41fb145f0a3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215158/commits/fd42228c7b676a0c8fcca6ece3a0e5d5a1f28f84
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/opensmalltalk-vm/default.nix    | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ .../compilers/opensmalltalk-vm/default.nix    | 136 +++++++++---------
+ 1 file changed, 70 insertions(+), 66 deletions(-)
 
 diff --git a/pkgs/development/compilers/opensmalltalk-vm/default.nix b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-index ecd4ed07a82d..98cd7c6b6214 100644
+index 98cd7c6b6214..8e7e7bad8b7e 100644
 --- a/pkgs/development/compilers/opensmalltalk-vm/default.nix
 +++ b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-@@ -26,23 +26,18 @@ let
-     , configureFlags
-     }:
-     let
--      owner = "OpenSmalltalk";
--      repo = "opensmalltalk-vm";
--      version = "202206021410";
--      commitHash = "c9fd36530d2c4030649e33020b7b91272a465e31";
--      srcHash = "sha256-QqElPiJuqD5svFjWrLz1zL0Tf+pHxQ2fPvkVRn2lyBI=";
--
-       src = fetchFromGitHub {
--        inherit owner repo;
--        rev = version;
--        hash = srcHash;
-+        owner = "OpenSmalltalk";
-+        repo = "opensmalltalk-vm";
-+        rev = "202206021410";
-+        hash = "sha256-QqElPiJuqD5svFjWrLz1zL0Tf+pHxQ2fPvkVRn2lyBI=";
+@@ -112,72 +112,76 @@ let
        };
-     in
-     stdenv.mkDerivation {
-       pname =
-         let vmNameNoDots = builtins.replaceStrings [ "." ] [ "-" ] vmName;
-         in "opensmalltalk-vm-${platformDir}-${vmNameNoDots}";
--      inherit version;
-+      version = src.rev;
+     };
  
-       inherit src;
- 
-@@ -53,8 +48,8 @@ let
-             substituteInPlace "$vmVersionFile" \
-               --replace "\$Date\$" "\$Date: Thu Jan 1 00:00:00 1970 +0000 \$" \
-               --replace "\$URL\$" "\$URL: ${src.url} \$" \
--              --replace "\$Rev\$" "\$Rev: ${version} \$" \
--              --replace "\$CommitHash\$" "\$CommitHash: ${builtins.substring 0 12 commitHash} \$"
-+              --replace "\$Rev\$" "\$Rev: ${src.rev} \$" \
-+              --replace "\$CommitHash\$" "\$CommitHash: 000000000000 \$"
-           done
-           patchShebangs --build ./building/${platformDir} scripts
-           substituteInPlace ./platforms/unix/config/mkmf \
-@@ -74,7 +69,7 @@ let
- 
-       configureScript = "../../../../platforms/unix/config/configure";
- 
--      configureFlags = ["--with-scriptname=${scriptName}" ] ++ configureFlags;
-+      configureFlags = [ "--with-scriptname=${scriptName}" ] ++ configureFlags;
- 
-       buildFlags = "all";
- 
+-in
+-if stdenv.targetPlatform.system == "aarch64-linux" then
+-  {
+-    "squeak-cog-spur" = buildVM rec {
+-      platformDir = "linux64ARMv8";
+-      vmName = "squeak.cog.spur";
+-      scriptName = "squeak";
+-      configureFlagsArray = ''(
+-        CFLAGS="-march=armv8-a -mtune=cortex-a72 -g -O2 -DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -DCOGMTVM=0 -DDUAL_MAPPED_CODE_ZONE=1"
+-        LIBS="-lrt"
+-      )'';
+-      configureFlags = [
+-        "--with-vmversion=5.0"
+-        "--with-src=src/spur64.cog"
+-        "--without-npsqueak"
+-        "--enable-fast-bitblt"
+-      ];
++  vmsByPlatform = {
++    "aarch64-linux" = {
++      "squeak-cog-spur" = buildVM {
++        platformDir = "linux64ARMv8";
++        vmName = "squeak.cog.spur";
++        scriptName = "squeak";
++        configureFlagsArray = ''(
++          CFLAGS="-march=armv8-a -mtune=cortex-a72 -g -O2 -DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -DCOGMTVM=0 -DDUAL_MAPPED_CODE_ZONE=1"
++          LIBS="-lrt"
++        )'';
++        configureFlags = [
++          "--with-vmversion=5.0"
++          "--with-src=src/spur64.cog"
++          "--without-npsqueak"
++          "--enable-fast-bitblt"
++        ];
++      };
++
++      "squeak-stack-spur" = buildVM {
++        platformDir = "linux64ARMv8";
++        vmName = "squeak.stack.spur";
++        scriptName = "squeak";
++        configureFlagsArray = ''(
++          CFLAGS="-g -O2 -DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -D__ARM_ARCH_ISA_A64 -DARM64 -D__arm__ -D__arm64__ -D__aarch64__"
++          TARGET_ARCH="-march=armv8-a"
++        )'';
++        configureFlags = [
++          "--with-vmversion=5.0"
++          "--with-src=src/spur64.stack"
++          "--disable-cogit"
++          "--without-npsqueak"
++        ];
++      };
+     };
+-    "squeak-stack-spur" = buildVM {
+-      platformDir = "linux64ARMv8";
+-      vmName = "squeak.stack.spur";
+-      scriptName = "squeak";
+-      configureFlagsArray = ''(
+-        CFLAGS="-g -O2 -DNDEBUG -DDEBUGVM=0 -DMUSL -D_GNU_SOURCE -DUSEEVDEV -D__ARM_ARCH_ISA_A64 -DARM64 -D__arm__ -D__arm64__ -D__aarch64__"
+-        TARGET_ARCH="-march=armv8-a"
+-      )'';
+-      configureFlags = [
+-        "--with-vmversion=5.0"
+-        "--with-src=src/spur64.stack"
+-        "--disable-cogit"
+-        "--without-npsqueak"
+-      ];
++
++    "x86_64-linux" = {
++      "newspeak-cog-spur" = buildVM {
++        platformDir = "linux64x64";
++        vmName = "newspeak.cog.spur";
++        scriptName = "newspeak";
++        configureFlagsArray = ''(
++          CFLAGS="-g -O2 -DNDEBUG -DDEBUGVM=0 -msse2"
++          TARGET_ARCH="-m64"
++        )'';
++        configureFlags = [
++          "--with-vmversion=5.0"
++          "--with-src=src/spur64.cog.newspeak"
++          "--without-vm-display-fbdev"
++          "--without-npsqueak"
++        ];
++      };
++
++      "squeak.cog.spur" = buildVM {
++        platformDir = "linux64x64";
++        vmName = "squeak.cog.spur";
++        scriptName = "squeak";
++        configureFlagsArray = ''(
++          CFLAGS="-g -O2 -DNDEBUG -DDEBUGVM=0 -msse2 -DCOGMTVM=0"
++          TARGET_ARCH="-m64"
++        )'';
++        configureFlags = [
++          "--with-vmversion=5.0"
++          "--with-src=src/spur64.cog"
++          "--without-npsqueak"
++        ];
++      };
+     };
+-  }
+-else if stdenv.targetPlatform.system == "x86_64-linux" then {
+-  "newspeak-cog-spur" = buildVM {
+-    platformDir = "linux64x64";
+-    vmName = "newspeak.cog.spur";
+-    scriptName = "newspeak";
+-    configureFlagsArray = ''(
+-        CFLAGS="-g -O2 -DNDEBUG -DDEBUGVM=0 -msse2"
+-        TARGET_ARCH="-m64"
+-      )'';
+-    configureFlags = [
+-      "--with-vmversion=5.0"
+-      "--with-src=src/spur64.cog.newspeak"
+-      "--without-vm-display-fbdev"
+-      "--without-npsqueak"
+-    ];
+   };
+-  "squeak.cog.spur" = buildVM {
+-    platformDir = "linux64x64";
+-    vmName = "squeak.cog.spur";
+-    scriptName = "squeak";
+-    configureFlagsArray = ''(
+-        CFLAGS="-g -O2 -DNDEBUG -DDEBUGVM=0 -msse2 -DCOGMTVM=0"
+-        TARGET_ARCH="-m64"
+-      )'';
+-    configureFlags = [
+-      "--with-vmversion=5.0"
+-      "--with-src=src/spur64.cog"
+-      "--without-npsqueak"
+-    ];
+-  };
+-} else
+-  throw "Unsupported platform: only the following platforms are supported.
+-    - aarch64-linux
+-    - x86_64-linux
+-  "
++
++  platform = stdenv.targetPlatform.system;
++in
++  vmsByPlatform.${platform} or
++    (throw "Unsupported platform ${platform}: only the following platforms are supported: ${builtins.attrNames vmsByPlatform}")
