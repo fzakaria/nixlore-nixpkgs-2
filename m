@@ -1,49 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] ocamlPackages.ounit2: fix tests with OCaml < 4.07
-Date: Tue, 07 Feb 2023 15:34:53 +0000
-Message-ID: <215140.patch.b126f231af93@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] standardnotes: 3.142.1 -> 3.144.3
+Date: Tue, 07 Feb 2023 15:34:54 +0000
+Message-ID: <215140.patch.cc5e3266d09b@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/b126f231af93fe87ef67df265470a1b7860e3ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/cc5e3266d09bb94e502bc73ea47f74e4c5d53740
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ounit2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/standardnotes/src.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ounit2/default.nix b/pkgs/development/ocaml-modules/ounit2/default.nix
-index 7872edca5922..3b75428d0efb 100644
---- a/pkgs/development/ocaml-modules/ounit2/default.nix
-+++ b/pkgs/development/ocaml-modules/ounit2/default.nix
-@@ -1,22 +1,22 @@
- { lib, ocaml, buildDunePackage, fetchurl, seq, stdlib-shims, ncurses }:
- 
- buildDunePackage rec {
--  minimumOCamlVersion = "4.04";
-+  minimalOCamlVersion = "4.04";
- 
-   pname = "ounit2";
-   version = "2.2.6";
- 
--  useDune2 = lib.versionAtLeast ocaml.version "4.08";
-+  duneVersion = if lib.versionAtLeast ocaml.version "4.08" then "2" else "1";
- 
-   src = fetchurl {
-     url = "https://github.com/gildor478/ounit/releases/download/v${version}/ounit-${version}.tbz";
--    sha256 = "sha256-BpD7Hg6QoY7tXDVms8wYJdmLDox9UbtrhGyVxFphWRM=";
-+    hash = "sha256-BpD7Hg6QoY7tXDVms8wYJdmLDox9UbtrhGyVxFphWRM=";
-   };
- 
-   propagatedBuildInputs = [ seq stdlib-shims ];
- 
-   doCheck = true;
--  nativeCheckInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
-+  checkInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
- 
-   meta = with lib; {
-     homepage = "https://github.com/gildor478/ounit";
+diff --git a/pkgs/applications/editors/standardnotes/src.json b/pkgs/applications/editors/standardnotes/src.json
+index 09b5a7665d32..0e0eb4b22d3b 100644
+--- a/pkgs/applications/editors/standardnotes/src.json
++++ b/pkgs/applications/editors/standardnotes/src.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "3.142.1",
++  "version": "3.144.3",
+   "appimage": {
+     "x86_64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.142.1/standard-notes-3.142.1-linux-x86_64.AppImage",
+-      "hash": "sha512-tf6vk108RMnxk7ZCFIAbWnlTvQqCkU6NtG+JCmMK/oR+/N3T5TDaHyufNJ9yVIh9pZrmaKMHjDUdCUgGc7lIRA=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.144.3/standard-notes-3.144.3-linux-x86_64.AppImage",
++      "hash": "sha512-NHuabqi8pjCnSI6EwhPLgWjyytW/ZnGvGCjb/hXscRVcJgJiQZ7FNZnnepFtZ3c0z0F4bM6AYcH+eWmt0ySgXw=="
+     },
+     "aarch64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.142.1/standard-notes-3.142.1-linux-arm64.AppImage",
+-      "hash": "sha512-wQYeWUDLbthgcWPWcz5TbqR1rk3OkdISr/SsdbbrLIyroAaXppg+7FA/FbPW7wlrksiMKowJ/hAPQz1NIxSRZg=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.144.3/standard-notes-3.144.3-linux-arm64.AppImage",
++      "hash": "sha512-EaCq/0IgrSPWCkWtOBzMISfuajgGZKborPO4SoWi2QgMmwZXgLc/RBCVzVBT9C2EQLmc506IVrjOdAzkuQM5TQ=="
+     }
+   }
+ }
