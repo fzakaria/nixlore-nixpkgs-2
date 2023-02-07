@@ -1,27 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
-Date: Tue, 07 Feb 2023 17:45:35 +0000
-Message-ID: <209099.rc1099003160@nixpkgs.nixlore.dev>
-In-Reply-To: <209099.patch.1a2c2846b093@nixpkgs.nixlore.dev>
-References: <209099@nixpkgs.nixlore.dev> <209099.patch.1a2c2846b093@nixpkgs.nixlore.dev>
+Subject: Re: (complicated) GUI applications running through Rosetta segfault
+Date: Tue, 07 Feb 2023 18:03:45 +0000
+Message-ID: <209242.c1421225573@nixpkgs.nixlore.dev>
+In-Reply-To: <209242@nixpkgs.nixlore.dev>
+References: <209242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1099003160
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/209242#issuecomment-1421225573
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/default.nix b/lib/path/default.nix
-> @@ -190,6 +195,70 @@ in /* No rec! Add dependencies on this file at the top. */ {
-> [...]
-> +      => <error>
-> +  */
-> +  subpath.join =
-> +    # The list of subpaths to join together
-> +    subpaths:
-> +    assert assertAll isValid subpaths (i: path: ''
-> +      lib.path.subpath.join: Element at index ${toString i} is not a valid subpath string:
-> +          ${subpathInvalidReason path}'');
+Discovered something interesting:
 
-I simplified this assertion a lot by introducing `lib.asserts.assertAll`, now included in this PR. https://github.com/NixOS/nixpkgs/pull/209375 will also be able to make use of that.
+```
+$ nix build nixpkgs#legacyPackages.x86_64-linux.rust.packages.prebuilt.cargo
+$ /run/rosetta/rosetta $(patchelf --print-interpreter result/bin/.cargo-wrapped) result/bin/.cargo-wrapped --version
+cargo 1.65.0 (4bc8f24d3 2022-10-20)
+
+$ /run/rosetta/rosetta result/bin/.cargo-wrapped --version
+Segmentation fault (core dumped)
+```
+
+It seems rosetta can't handle the interpreter being patched for dynamic libraries. Perhaps it doesn't use the `PT_INTERP` at all?
+
+We could work around this by changing the binfmt. @flokli can you try the above commands for your programs and see if that resolves things?
