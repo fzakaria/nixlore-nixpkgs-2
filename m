@@ -1,42 +1,35 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/89] gtk3: add missing libXdamage, explicitly add libXfixes
-Date: Tue, 07 Feb 2023 16:52:59 +0000
-Message-ID: <215157.patch.e41c40098bed@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/89] libuv: expand the steaming pile of unsandboxable tests
+Date: Tue, 07 Feb 2023 16:53:00 +0000
+Message-ID: <215157.patch.0069aa16d492@nixpkgs.nixlore.dev>
 In-Reply-To: <215157@nixpkgs.nixlore.dev>
 References: <215157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215157/commits/e41c40098bedd09d22fd10bf957370f3473474d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215157/commits/0069aa16d492cb3f3ed42f1aa88e5f022a209218
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libXdamage is an optional dependency, however this is needed for XEmbed
-tray icons on MATE to work properly. This is already enabled in gtk4.
-
-https://gitlab.gnome.org/GNOME/gtk/-/blob/3.24.36/meson.build#L583
-https://gitlab.gnome.org/search?search=xdamage&project_id=665&group_id=8&search_code=true&repository_ref=gtk-3-24
-
-Also explicitly add libXfixes since gtk3 also optionally directly depends
-on it.
-
-https://gitlab.gnome.org/GNOME/gtk/-/blob/3.24.36/meson.build#L577
-(cherry picked from commit 6257a5ae5d24bbb23e37c65902875a65ae438f15)
+https://logs.nix.ci/?key=nixos/nixpkgs.209870&attempt_id=0d5c4dad-7738-4204-ad65-25f6ab51a5cf
+(cherry picked from commit c040a98a33b29ba58571702e606c322c22dd15ad)
 ---
- pkgs/development/libraries/gtk/3.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/libuv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 282486dc88d5..112158a47276 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -145,6 +145,8 @@ stdenv.mkDerivation rec {
-     libSM
-     libXcomposite
-     libXcursor
-+    libXdamage
-+    libXfixes
-     libXi
-     libXrandr
-     libXrender
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index a350cd378bce..ec5a90cec87f 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+       "get_passwd" # passed on NixOS but failed on other Linuxes
+       "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" # times out sometimes
+       "fs_fstat" # https://github.com/libuv/libuv/issues/2235#issuecomment-1012086927
++
++      # Assertion failed in test/test-tcp-bind6-error.c on line 60: r == UV_EADDRINUSE
++      # Assertion failed in test/test-tcp-bind-error.c on line 99: r == UV_EADDRINUSE
++      "tcp_bind6_error_addrinuse" "tcp_bind_error_addrinuse_listen"
+     ] ++ lib.optionals stdenv.isDarwin [
+         # Sometimes: timeout (no output), failed uv_listen. Someone
+         # should report these failures to libuv team. There tests should
