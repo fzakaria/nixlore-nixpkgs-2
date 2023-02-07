@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.defaultPkgConfigPackages: Test `meta.pkgConfigModules`
-Date: Tue, 07 Feb 2023 22:41:25 +0000
-Message-ID: <215198.c1421570278@nixpkgs.nixlore.dev>
-In-Reply-To: <215198@nixpkgs.nixlore.dev>
-References: <215198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.26.4 -> 0.26.5
+Date: Tue, 07 Feb 2023 22:41:55 +0000
+Message-ID: <215196.c1421570750@nixpkgs.nixlore.dev>
+In-Reply-To: <215196@nixpkgs.nixlore.dev>
+References: <215196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215198#issuecomment-1421570278
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215196#issuecomment-1421570750
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 215196` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/adding-pkg-config-metadata-to-nixpkgs-packages/25281/1
+  2 packages built:
+
+- openai (python310Packages.openai)
+- python311Packages.openai
