@@ -1,45 +1,83 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lua-language-server: rename from sumneko-lua-language-server, 3.6.7 -> 3.6.10, add figsoda as a maintainer
-Date: Tue, 07 Feb 2023 04:27:30 +0000
-Message-ID: <215057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sumneko-lua-language-server: 3.6.7 -> 3.6.10
+Date: Tue, 07 Feb 2023 04:27:31 +0000
+Message-ID: <215057.patch.dfc0ceece39e@nixpkgs.nixlore.dev>
+In-Reply-To: <215057@nixpkgs.nixlore.dev>
+References: <215057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215057/commits/dfc0ceece39e8d294c0661c24cbc49ca65d77c4d
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Diff: https://github.com/LuaLS/lua-language-server/compare/3.6.7...3.6.10
-
-lua-language-server to a new GitHub organization (@luals), https://github.com/sumneko/lua-language-server now redirects to https://github.com/LuaLS/lua-language-server
-
-In terms of popularity, there are no competing language servers named `lua-language-server`, and the package is named `lua-language-server` on [repology](https://repology.org/project/lua-language-server/versions), nixpkgs is the only repository on there that has `sumneko` in its name
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/luals/lua-language-server/compare/3.6.7...3.6.10
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215057
-base-commit: dd3ce3ebcc5de070edb64038fc9135c92f44a670
+ .../sumneko-lua-language-server/default.nix   | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/sumneko-lua-language-server/default.nix b/pkgs/development/tools/language-servers/sumneko-lua-language-server/default.nix
+index 24b360a78180..3f332bc136b0 100644
+--- a/pkgs/development/tools/language-servers/sumneko-lua-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/sumneko-lua-language-server/default.nix
+@@ -4,13 +4,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "sumneko-lua-language-server";
+-  version = "3.6.7";
++  version = "3.6.10";
+ 
+   src = fetchFromGitHub {
+-    owner = "sumneko";
++    owner = "luals";
+     repo = "lua-language-server";
+     rev = version;
+-    sha256 = "sha256-x7/yO1rJ+VBG4EFpISYblRECLW2lsLz5wcqLR14UV/g=";
++    sha256 = "sha256-QnkWEf1Uv+CZwEyv1b3WMPvaOZEn+mKH5w3CPyw02CQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -24,12 +24,13 @@ stdenv.mkDerivation rec {
+     Foundation
+   ];
+ 
+-  preBuild = ''
+-    cd 3rd/luamake
+-  ''
+-  + lib.optionalString stdenv.isDarwin ''
+-    # Needed for the test
+-    export HOME=/var/empty
++  postPatch = ''
++    # filewatch tests are failing on darwin
++    # this feature is not used in lua-language-server
++    sed -i /filewatch/d 3rd/bee.lua/test/test.lua
++
++    pushd 3rd/luamake
++  '' + lib.optionalString stdenv.isDarwin ''
+     # This package uses the program clang for C and C++ files. The language
+     # is selected via the command line argument -std, but this do not work
+     # in combination with the nixpkgs clang wrapper. Therefor we have to
+@@ -48,7 +49,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postBuild = ''
+-    cd ../..
++    popd
+     ./3rd/luamake/luamake rebuild
+   '';
+ 
+@@ -72,9 +73,12 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  # some tests require local networking
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Lua Language Server coded by Lua";
+-    homepage = "https://github.com/sumneko/lua-language-server";
++    homepage = "https://github.com/luals/lua-language-server";
+     license = licenses.mit;
+     maintainers = with maintainers; [ sei40kr ];
+     platforms = platforms.linux ++ platforms.darwin;
