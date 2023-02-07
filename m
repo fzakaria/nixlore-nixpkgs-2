@@ -1,45 +1,41 @@
-From: "amesgen" <amesgen@amesgen.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wizer: add version test
-Date: Tue, 07 Feb 2023 20:53:55 +0000
-Message-ID: <215184.patch.79375858dd75@nixpkgs.nixlore.dev>
-In-Reply-To: <215184@nixpkgs.nixlore.dev>
-References: <215184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcfflasher: init at 4.0.3-beta
+Date: Tue, 07 Feb 2023 21:03:03 +0000
+Message-ID: <215149.rc1099236652@nixpkgs.nixlore.dev>
+In-Reply-To: <215149.patch.a5b2cf49b93a@nixpkgs.nixlore.dev>
+References: <215149@nixpkgs.nixlore.dev> <215149.patch.a5b2cf49b93a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215184/commits/79375858dd758bef33ddb59ca349a966fe660fcf
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215149#discussion_r1099236652
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wizer/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/gcfflasher/default.nix b/pkgs/applications/misc/gcfflasher/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "dresden-elektronik";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-m+iDBfsHo+PLYd3K8JaKwhIXcnj+Q8w7gIgmHp+0plk=";
+> +  };
+> +
+> +  nativeBuildInputs = with pkgs; [ gcc pkg-config libgpiod ];
 
-diff --git a/pkgs/development/tools/wizer/default.nix b/pkgs/development/tools/wizer/default.nix
-index 727b3f256d43..5f84e1e01ff0 100644
---- a/pkgs/development/tools/wizer/default.nix
-+++ b/pkgs/development/tools/wizer/default.nix
-@@ -1,4 +1,10 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub }:
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, testers
-+, wizer
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wizer";
-@@ -26,6 +32,10 @@ rustPlatform.buildRustPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
-+  passthru.tests = {
-+    version = testers.testVersion { package = wizer; };
-+  };
-+
-   meta = with lib; {
-     description = "The WebAssembly pre-initializer";
-     homepage = "https://github.com/bytecodealliance/wizer";
+```suggestion
+  nativeBuildInputs = [
+    pkg-config
+  ];
+  
+  buildInputs = [
+    libgpiod
+  ];
+```
+
+Here are my thoughts about this suggestion:
+- the compiler is always part of the stdenv you are consuming
+- libraries are likely needed at runtime, so they should be in `buildInputs` instead
+- don't import dependencies from `pkgs`, mention them as explicit function arguments
+- expand lists to one item per line, so future changes will less noisy
