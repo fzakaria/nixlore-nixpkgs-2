@@ -1,39 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python310Packages.tilt-ble: add changelog to meta
-Date: Tue, 07 Feb 2023 12:42:14 +0000
-Message-ID: <215115.patch.f903066b4ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <215115@nixpkgs.nixlore.dev>
-References: <215115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: Add `meta.pkgConfigModules` to a few packages
+Date: Tue, 07 Feb 2023 12:48:27 +0000
+Message-ID: <215056.rc1098615620@nixpkgs.nixlore.dev>
+In-Reply-To: <215056.rc1098338593@nixpkgs.nixlore.dev>
+References: <215056@nixpkgs.nixlore.dev> <215056.rc1098338593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215115/commits/f903066b4ea7dedde544f6674a8135f96a777558
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215056#discussion_r1098615620
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tilt-ble/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
+> @@ -31,6 +32,8 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>  
+> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
-diff --git a/pkgs/development/python-modules/tilt-ble/default.nix b/pkgs/development/python-modules/tilt-ble/default.nix
-index 4b9f751f2d60..1be167f9a88a 100644
---- a/pkgs/development/python-modules/tilt-ble/default.nix
-+++ b/pkgs/development/python-modules/tilt-ble/default.nix
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-ok9XWx47hcke535480NORfS1pSagaOJvMR48lYTa/Tg=";
-   };
- 
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for Tilt BLE devices";
-     homepage = "https://github.com/Bluetooth-Devices/tilt-ble";
-+    changelog = "https://github.com/Bluetooth-Devices/tilt-ble/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+I rather repeat this boilerplate than make mkDerivation more anti-modular. The former will get fixed while the latter will cause problems without enough people noticing or caring.
