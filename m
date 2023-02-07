@@ -1,17 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
-Date: Tue, 07 Feb 2023 12:25:47 +0000
-Message-ID: <215109.c1420690806@nixpkgs.nixlore.dev>
-In-Reply-To: <215109@nixpkgs.nixlore.dev>
-References: <215109@nixpkgs.nixlore.dev>
+Subject: Re: `graph-cli` crashes at runtime
+Date: Tue, 07 Feb 2023 12:26:53 +0000
+Message-ID: <215079.c1420692075@nixpkgs.nixlore.dev>
+In-Reply-To: <215079@nixpkgs.nixlore.dev>
+References: <215079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#issuecomment-1420690806
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215079#issuecomment-1420692075
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your comment, @peti. Delighted to hear you are for it 🙂 
-
-Would you happen to have any additional context you could share on the state of the patches as mentioned in the **👋 Call for help** [above](https://github.com/NixOS/nixpkgs/pull/215109#issue-1574185783) by any chance?
+The error appears to be caused by `matplotlib`. Replacing it with `matplotlib.override{enableQt = true;}` resolves the error, but results in the following messages:
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+```
+It seems to be a wrapping issue in `matplotlib`.
