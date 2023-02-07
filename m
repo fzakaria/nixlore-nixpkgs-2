@@ -1,49 +1,56 @@
-From: "Mahmoud Ayman" <mahmoudk1000@gmail.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki-bin: 2.1.56 -> 2.1.57
-Date: Tue, 07 Feb 2023 07:17:44 +0000
-Message-ID: <215072.patch.5381c53ab12b@nixpkgs.nixlore.dev>
-In-Reply-To: <215072@nixpkgs.nixlore.dev>
-References: <215072@nixpkgs.nixlore.dev>
+Subject: Package haskellPackages.liquid-fixpoint is marked as broken
+Date: Tue, 07 Feb 2023 07:19:22 +0000
+Message-ID: <215073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215072/commits/5381c53ab12bd6adcef94b9829422b52e3d8de9e
-X-GitHub-Login: mahmoudk1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215073
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build *haskellPackages.liquid-fixpoint*
 
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 9523a228f878..ef2f0c69ae60 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -3,22 +3,22 @@
- let
-   pname = "anki-bin";
-   # Update hashes for both Linux and Darwin!
--  version = "2.1.56";
-+  version = "2.1.57";
- 
-   sources = {
-     linux = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-qt6.tar.zst";
--      sha256 = "sha256-bois8+W/Jvte0HqC6Vi8WcXzrc8y8fKoW3ttbPb/v14=";
-+      sha256 = "sha256-W8EQxvdOQRYHVKoYGu+6LNAHJZGsVQgdvNsRXOBVUKM=";
-     };
- 
-     # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
-     darwin-x86_64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel-qt6.dmg";
--      sha256 = "sha256-xd96wG+dElf6kSJ3jtdwfDhxJIv2r/o/JF2RcIwaZkg=";
-+      sha256 = "sha256-NhCMmXuZj+Il/hhZZhbk7eLsmbfnqYlSRgw33xIbv8M=";
-     };
-     darwin-aarch64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple-qt6.dmg";
--      sha256 = "sha256-dYYgKEN6ytZ1CIH2+hK7H7xs3ISMbZGDv3w+Ie+ISlw=";
-+      sha256 = "sha256-8gLtFoqJVvh1NfaSpNeH8+YecMln+A7UyqeSXWVEtmo=";
-     };
-   };
- 
+### Build log
+```
+error: Package ‘rest-rewrite-0.4.0’ in /nix/store/714kd9iay1f89hspfp62f6xhch67n733-source/pkgs/development/haskell-modules/hackage-packages.nix:243524 is marked as broken, refusing to evaluate.
+
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_BROKEN=1
+
+        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+        (Flake) command, `--impure` must be passed in order to read this
+        environment variable.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
+(use '--show-trace' to show detailed location information)
+```
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.7, NixOS, 23.05 (Stoat), 23.05.20230125.9b97ad7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.1`
+ - channels(root): `"nixos"`
+ - channels(suhr): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215073
