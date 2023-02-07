@@ -1,44 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nearcore: 1.30.0 -> 1.30.1
-Date: Tue, 07 Feb 2023 03:32:46 +0000
-Message-ID: <215053.patch.3c7e81d4254a@nixpkgs.nixlore.dev>
-In-Reply-To: <215053@nixpkgs.nixlore.dev>
-References: <215053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.11] nushell0_75: init at 0.75.0
+Date: Tue, 07 Feb 2023 03:37:11 +0000
+Message-ID: <214904.c1420151916@nixpkgs.nixlore.dev>
+In-Reply-To: <214904@nixpkgs.nixlore.dev>
+References: <214904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215053/commits/3c7e81d4254aa84f634fffd9052f9338c2aaa48b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214904#issuecomment-1420151916
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/nearcore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+my understanding is that they do not have a notion of backports or "supported releases"; they do have bugfixes, e.g. `0.72.1`, but I cannot find one of these coming after the next minor release.
 
-diff --git a/pkgs/applications/blockchains/nearcore/default.nix b/pkgs/applications/blockchains/nearcore/default.nix
-index 4931ec51078c..b58c6bddafa0 100644
---- a/pkgs/applications/blockchains/nearcore/default.nix
-+++ b/pkgs/applications/blockchains/nearcore/default.nix
-@@ -4,7 +4,7 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "nearcore";
--  version = "1.30.0";
-+  version = "1.30.1";
- 
-   # https://github.com/near/nearcore/tags
-   src = fetchFromGitHub {
-@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage rec {
-     # there is also a branch for this version number, so we need to be explicit
-     rev = "refs/tags/${version}";
- 
--    sha256 = "sha256-Co8896RojUf/R8ZiRn7zSO1AWH7x5rYom6TbGohH1KM=";
-+    sha256 = "sha256-VjvHCiWjsx5Y7xxqck/O9gSNrL8mxCTosLwLqC85ywY=";
-   };
- 
--  cargoSha256 = "sha256-M+vhLBXsd+R97Sh5s6jFzon/47XohJeQKh//9QP6PXw=";
-+  cargoHash = "sha256-5Gs1sAzjuUO3IkwMX1NeA/Sbax0qtwvulyT66AQaNjs=";
-   cargoPatches = [ ./0001-make-near-test-contracts-optional.patch ];
- 
-   postPatch = ''
+I am uncomfortable with the current state of stable, since we are pinning to a relatively old and unsupported version. I understand that just upgrading to `0.75.0` is not in line with our stability guarantee, and am open to other options, but think we must do something.
+
+> If you need this newer version on 22.11, why not just overrideAttrs in your configurations?
+
+building nushell is pretty slow and painful, so I am quite keen to get this into the build cache.
