@@ -1,24 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
-Date: Tue, 07 Feb 2023 01:28:00 +0000
-Message-ID: <214943.rc1098083432@nixpkgs.nixlore.dev>
-In-Reply-To: <214943.rc1097417764@nixpkgs.nixlore.dev>
-References: <214943@nixpkgs.nixlore.dev> <214943.rc1097417764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signalbackup-tools: 20230203 -> 20230206
+Date: Tue, 07 Feb 2023 01:28:20 +0000
+Message-ID: <215006.rc1098083592@nixpkgs.nixlore.dev>
+In-Reply-To: <215006.rc1098017823@nixpkgs.nixlore.dev>
+References: <215006@nixpkgs.nixlore.dev> <215006.rc1098017823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#discussion_r1098083432
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215006#discussion_r1098083592
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/functions/brokenMkspecsFilesDisable.sh b/pkgs/development/libraries/qt-6/functions/brokenMkspecsFilesDisable.sh
-> @@ -0,0 +1,53 @@
-> +# https://github.com/NixOS/nixpkgs/issues/214765
+> diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+> @@ -1,14 +1,24 @@
+> [...]
+> +  # required for package to build on `x86_64-darwin`.
+> +  clang = clang_14.override {
+> +    bintools = stdenv.cc.bintools.override { libc = Libsystem; };
+> +    libc = Libsystem;
+> +  };
+> +in
 > +
-> +# the functions qtPrepareTool and qtPrepareLibExecTool are defined in
-> +# qtbase-dev/mkspecs/features/qt_functions.prf
-> +
-> +brokenMkspecsFilesDisable() {
+> +(if stdenv.isDarwin then overrideCC stdenv clang else stdenv).mkDerivation rec {
 
-the nixpkgs naming convention seems to be `broken-mkspecs-files-disable.sh`
+cc @reckenrode as well.
