@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] act: 0.2.41 -> 0.2.42
-Date: Tue, 07 Feb 2023 15:34:05 +0000
-Message-ID: <215140.patch.a08fa5c988bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cbmc: 5.74.0 -> 5.76.1
+Date: Tue, 07 Feb 2023 15:34:06 +0000
+Message-ID: <215140.patch.eed37a84270d@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/a08fa5c988bf507b9a1524fccdbada3e7a1cf692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/eed37a84270d43e9b619f5dd46745f08380b96db
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/act/default.nix | 4 ++--
+ pkgs/applications/science/logic/cbmc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-index 1c6fa49d7c1a..a8fd24ebd6a3 100644
---- a/pkgs/development/tools/misc/act/default.nix
-+++ b/pkgs/development/tools/misc/act/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/science/logic/cbmc/default.nix b/pkgs/applications/science/logic/cbmc/default.nix
+index 4009761e8dc3..ba5719012ed6 100644
+--- a/pkgs/applications/science/logic/cbmc/default.nix
++++ b/pkgs/applications/science/logic/cbmc/default.nix
+@@ -13,13 +13,13 @@
  
- buildGoModule rec {
-   pname = "act";
--  version = "0.2.41";
-+  version = "0.2.42";
+ stdenv.mkDerivation rec {
+   pname = "cbmc";
+-  version = "5.74.0";
++  version = "5.76.1";
  
    src = fetchFromGitHub {
-     owner = "nektos";
+     owner = "diffblue";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nfMLw3fjEex1XV+Vhi84xR+ghBLrmKDtuFIIeNhP/yQ=";
-+    hash = "sha256-+1ciEHBMl78aFDu/NzIAdsGtAZJOfHZRDDZCR1+YuEM=";
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-n4a/0Ak2psHDCXykVSPYavuIl22uq2ZP7LUcdSzg1ow=";
++    sha256 = "sha256-OVOoAfoqev33c7pIzBGK9HD+zgji/+BWKD33RYJaSDc=";
    };
  
-   vendorHash = "sha256-qXjDeR0VZyyhASpt6zv6OyltEZDoguILhhD1ejpd0F4=";
+   nativeBuildInputs = [
