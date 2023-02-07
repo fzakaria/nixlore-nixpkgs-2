@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] nixos/manual: optionally render configuration.nix.5 directly from MD
-Date: Tue, 07 Feb 2023 12:49:11 +0000
-Message-ID: <214292.rc1098616348@nixpkgs.nixlore.dev>
-In-Reply-To: <214292.patch.9856d9acc690@nixpkgs.nixlore.dev>
-References: <214292@nixpkgs.nixlore.dev> <214292.patch.9856d9acc690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meta.pkgConfigModules: Init convention
+Date: Tue, 07 Feb 2023 12:50:56 +0000
+Message-ID: <214304.rc1098618188@nixpkgs.nixlore.dev>
+In-Reply-To: <214304.rc1098577468@nixpkgs.nixlore.dev>
+References: <214304@nixpkgs.nixlore.dev> <214304.rc1098577468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214292#discussion_r1098616348
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214304#discussion_r1098618188
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/options.py
-> @@ -120,23 +122,28 @@ def _convert_one(self, option: dict[str, Any]) -> list[str]:
->          result = []
+> diff --git a/doc/languages-frameworks/pkg-config.section.md b/doc/languages-frameworks/pkg-config.section.md
+> @@ -4,6 +4,48 @@
+> [...]
+> +
+> +```
+> +{ pkg-config, testers, ... }:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  ...
+> +
+> +  nativeBuildInputs = [ pkg-config validatePkgConfig ];
 
-Since this is not directly returned maybe something like:
-
-```suggestion
-        blocks: list[list[str]] = []
-```
+That hook predates this work. We were just documenting it.
