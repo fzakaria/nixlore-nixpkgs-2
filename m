@@ -1,55 +1,43 @@
-From: "ajs124" <git@ajs124.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/89] ruby_3_0: 3.0.4 -> 3.0.5
-Date: Tue, 07 Feb 2023 16:52:46 +0000
-Message-ID: <215157.patch.ea5a0d52797d@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/89] python3Packages.django_3: 3.2.16 -> 3.2.17
+Date: Tue, 07 Feb 2023 16:52:47 +0000
+Message-ID: <215157.patch.a14fed38737a@nixpkgs.nixlore.dev>
 In-Reply-To: <215157@nixpkgs.nixlore.dev>
 References: <215157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215157/commits/ea5a0d52797d6fd664344a3569b4c1b0a719bd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215157/commits/a14fed38737a6a8b7e4b5d3aa79becc5b92a6e17
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-33621
+https://docs.djangoproject.com/en/dev/releases/3.2.17/
 
-(cherry picked from commit 0f9f669328ca2dbda36b96746f41f58f9be90aa6)
+Fixes: CVE-2023-23969
+(cherry picked from commit d3e48e9f1bfa05080a00156e8ea709e0cfc11f72)
 ---
- pkgs/development/interpreters/ruby/default.nix   | 4 ++--
- pkgs/development/interpreters/ruby/patchsets.nix | 7 +++----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/django/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 461e22d6d881..03bfa63a0702 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -265,8 +265,8 @@ in {
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index f881ed5221ae..f54562742b15 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "3.2.16";
++  version = "3.2.17";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Django";
+     inherit version;
+-    hash = "sha256-OtwoUSQkRySjlPqbmDnMjNEW+vfRWVVMQ+zaqM3wuU0=";
++    hash = "sha256-ZEKINB8G6+STjuxoAba9WaZTSnjkrt3ioVMHXREUOJQ=";
    };
  
-   ruby_3_0 = generic {
--    version = rubyVersion "3" "0" "4" "";
--    sha256 = "0avj4g3s2839b2y4m6pk8kid74r8nj7k0qm2rsdcwjzhg8h7rd3h";
-+    version = rubyVersion "3" "0" "5" "";
-+    sha256 = "sha256-mvxjgKAnpP4a4aPi7MtrSXucWsBjHBLKVvm3vrSEh3Y=";
-   };
- 
-   ruby_3_1 = generic {
-diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 569c04da5839..2bf5bc7296c6 100644
---- a/pkgs/development/interpreters/ruby/patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -7,10 +7,9 @@
-     "${patchSet}/patches/ruby/2.7/head/railsexpress/03-more-detailed-stacktrace.patch"
-     "${patchSet}/patches/ruby/2.7/head/railsexpress/04-malloc-trim.patch"
-   ];
--  "3.0.4" = ops useRailsExpress [
--    "${patchSet}/patches/ruby/3.0/head/railsexpress/01-fix-with-openssl-dir-option.patch"
--    "${patchSet}/patches/ruby/3.0/head/railsexpress/02-improve-gc-stats.patch"
--    "${patchSet}/patches/ruby/3.0/head/railsexpress/03-malloc-trim.patch"
-+  "3.0.5" = ops useRailsExpress [
-+    "${patchSet}/patches/ruby/3.0/head/railsexpress/01-improve-gc-stats.patch"
-+    "${patchSet}/patches/ruby/3.0/head/railsexpress/02-malloc-trim.patch"
-   ];
-   "3.1.2" = ops useRailsExpress [
-     "${patchSet}/patches/ruby/3.1/head/railsexpress/01-improve-gc-stats.patch"
+   patches = [
