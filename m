@@ -1,69 +1,20 @@
-From: "Alexander Kiselyov" <aleksandr.kiselyov@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paraview: fix Python shell
-Date: Tue, 07 Feb 2023 17:32:05 +0000
-Message-ID: <215163.patch.b97b0438dcc3@nixpkgs.nixlore.dev>
-In-Reply-To: <215163@nixpkgs.nixlore.dev>
-References: <215163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xcaddy: 0.3.1 -> 0.3.2, add indeednotjames as maintainer
+Date: Tue, 07 Feb 2023 17:33:46 +0000
+Message-ID: <215133.c1421170320@nixpkgs.nixlore.dev>
+In-Reply-To: <215133@nixpkgs.nixlore.dev>
+References: <215133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215163/commits/b97b0438dcc3bb272d468aff4d17b377d20d1f8f
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215133#issuecomment-1421170320
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `paraview` module import error in pvpython/pvbatch (#215144) by
-building with Python 3.9. Also implements `mkDerivation` recommendations
-from #180841.
----
- pkgs/applications/graphics/paraview/default.nix | 9 +++++----
- pkgs/top-level/all-packages.nix                 | 4 +++-
- 2 files changed, 8 insertions(+), 5 deletions(-)
+IMO from my interpretation of the contributing guide we don't need to split each change into such a small commit especially for such small, uncontroversial and straight forward changes.
+Also regarding that we would need to explain this to a lot of people and it causes a lot back and forth. 
 
-diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
-index b1c4f2258f0b..7a05114a1e98 100644
---- a/pkgs/applications/graphics/paraview/default.nix
-+++ b/pkgs/applications/graphics/paraview/default.nix
-@@ -1,7 +1,7 @@
--{ lib, fetchFromGitLab, fetchurl
--, boost, cmake, ffmpeg, qtbase, qtx11extras
-+{ lib, stdenv, fetchFromGitLab, fetchurl
-+, boost, cmake, ffmpeg, wrapQtAppsHook, qtbase, qtx11extras
- , qttools, qtxmlpatterns, qtsvg, gdal, gfortran, libXt, makeWrapper
--, mkDerivation, ninja, mpi, python3, tbb, libGLU, libGL
-+, ninja, mpi, python3, tbb, libGLU, libGL
- , withDocs ? true
- }:
- 
-@@ -26,7 +26,7 @@ let
-     })
-   ];
- 
--in mkDerivation rec {
-+in stdenv.mkDerivation rec {
-   pname = "paraview";
-   inherit version;
- 
-@@ -68,6 +68,7 @@ in mkDerivation rec {
-     makeWrapper
-     ninja
-     gfortran
-+    wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2ff22c0ad24..6f7813c1215c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32057,7 +32057,9 @@ with pkgs;
- 
-   pavucontrol = callPackage ../applications/audio/pavucontrol { };
- 
--  paraview = libsForQt5.callPackage ../applications/graphics/paraview { };
-+  paraview = libsForQt5.callPackage ../applications/graphics/paraview {
-+    python3 = python39;
-+  };
- 
-   parlatype = callPackage ../applications/audio/parlatype { };
- 
+> but we typically include links to changelogs in bumps.
+
+It is nice to have and people should add it but blocking a merge because of that is petty.
