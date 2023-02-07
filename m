@@ -1,43 +1,42 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groff: Add enableIconv and enableLibuchardet option
-Date: Tue, 07 Feb 2023 10:39:08 +0000
-Message-ID: <215101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff: Add enableIconv and enableLibuchardet option
+Date: Tue, 07 Feb 2023 10:39:09 +0000
+Message-ID: <215101.patch.c7fbd40fd152@nixpkgs.nixlore.dev>
+In-Reply-To: <215101@nixpkgs.nixlore.dev>
+References: <215101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215101/commits/c7fbd40fd152506057d84e3e656dd564164168d2
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Groff's `preconv(1)` command can use iconv and libuchardet for encoding conversion and detection. Adding optional support for those seems like a useful addition.
-
-What are your thoughts on this?
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215101
-base-commit: 9a0728c784d5173eb8fbc3c744cd522f69a7a15a
+ pkgs/tools/text/groff/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+index a38251557c09..9a6c5fcc5660 100644
+--- a/pkgs/tools/text/groff/default.nix
++++ b/pkgs/tools/text/groff/default.nix
+@@ -1,6 +1,8 @@
+ { lib, stdenv, fetchurl, fetchpatch, perl
+ , enableGhostscript ? false, ghostscript # for postscript and html output
+ , enableHtml ? false, psutils, netpbm # for html output
++, enableIconv ? false, iconv
++, enableLibuchardet ? false, libuchardet # for detecting input file encoding in preconv(1)
+ , buildPackages
+ , autoreconfHook
+ , pkg-config
+@@ -54,7 +56,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
+   buildInputs = [ perl bash ]
+     ++ lib.optionals enableGhostscript [ ghostscript ]
+-    ++ lib.optionals enableHtml [ psutils netpbm ];
++    ++ lib.optionals enableHtml [ psutils netpbm ]
++    ++ lib.optionals enableIconv [ iconv ]
++    ++ lib.optionals enableLibuchardet [ libuchardet ];
+ 
+   # Builds running without a chroot environment may detect the presence
+   # of /usr/X11 in the host system, leading to an impure build of the
