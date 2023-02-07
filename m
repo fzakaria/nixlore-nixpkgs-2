@@ -1,35 +1,15 @@
-From: "SharzyL" <me@sharzy.in>
+From: "simensen" <simensen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] maintainers: add sharzy
-Date: Tue, 07 Feb 2023 15:34:44 +0000
-Message-ID: <215140.patch.65ef7b3f80ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] Merge pull request #214744 from r-ryantm/auto-update/variety
+Date: Tue, 07 Feb 2023 15:34:45 +0000
+Message-ID: <215140.patch.45873838a724@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/65ef7b3f80ab432dfdd0abee727e2986a2f4a350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/45873838a724c1f57ee520e96408750049f19ba3
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 82916749f9a4..e5e020de80fe 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13338,6 +13338,12 @@
-     githubId = 16765155;
-     name = "Shardul Baral";
-   };
-+  sharzy = {
-+    email = "me@sharzy.in";
-+    github = "SharzyL";
-+    githubId = 46294732;
-+    name = "Sharzy";
-+  };
-   shawndellysse = {
-     email = "sdellysse@gmail.com";
-     github = "sdellysse";
+[nixlore: commit 45873838a724c1f57ee520e96408750049f19ba3 is a merge and has no patch of its own.]
