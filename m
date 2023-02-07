@@ -1,20 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vips: 8.13.3 -> 8.14.1
-Date: Tue, 07 Feb 2023 13:26:22 +0000
-Message-ID: <215074.c1420774165@nixpkgs.nixlore.dev>
-In-Reply-To: <215074@nixpkgs.nixlore.dev>
-References: <215074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: Add `meta.pkgConfigModules` to a few packages
+Date: Tue, 07 Feb 2023 13:31:16 +0000
+Message-ID: <215056.rc1098663093@nixpkgs.nixlore.dev>
+In-Reply-To: <215056.rc1098581087@nixpkgs.nixlore.dev>
+References: <215056@nixpkgs.nixlore.dev> <215056.rc1098581087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215074#issuecomment-1420774165
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215056#discussion_r1098663093
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am assuming tests are not passing on darwin without `__darwinAllowLocalNetworking = true;`? assuming it is required, I do not oppose it, but I have not tested it with and without myself.
-> 
-> also, are we sure that the imaginary change should not be a separate pr?
+> diff --git a/pkgs/development/libraries/libappindicator/default.nix b/pkgs/development/libraries/libappindicator/default.nix
+> @@ -54,11 +55,17 @@ stdenv.mkDerivation {
+> [...]
+>    meta = with lib; {
+>      description = "A library to allow applications to export a menu into the Unity Menu bar";
+>      homepage = "https://launchpad.net/libappindicator";
+>      license = with licenses; [ lgpl21 lgpl3 ];
+> +    pkgConfigModules = {
+> +      "2" = [ "appindicator-0.1" ];
+> +      "3" = [ "appindicator3-0.1" ];
+> +    }.${gtkVersion};
 
-No. It is a separate commit, that is fine.
-But ideally it should be one commit per package for an upgrade with details being part of commit message.
+See the `if gtkVersion == "2"` above. That is not correct if there are other options.
