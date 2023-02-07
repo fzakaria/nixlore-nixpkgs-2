@@ -1,39 +1,256 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gcc: add common/dependencies.nix
-Date: Tue, 07 Feb 2023 16:50:19 +0000
-Message-ID: <215156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gcc: add common/dependencies.nix
+Date: Tue, 07 Feb 2023 16:50:20 +0000
+Message-ID: <215156.patch.5564beebfe37@nixpkgs.nixlore.dev>
+In-Reply-To: <215156@nixpkgs.nixlore.dev>
+References: <215156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215156/commits/5564beebfe378e42c7034adb3d0e9c53159918b6
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+there is a duplication issue in the gcc's so this will help with that
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+gcc49,gcc48: move dependencies to common/dependencies.nix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215156
-base-commit: cd57d65bee1b3c36d7c6bb4bb1489e34eba763e8
+ .../development/compilers/gcc/4.8/default.nix | 61 +++++++-------
+ .../development/compilers/gcc/4.9/default.nix | 61 +++++++-------
+ .../compilers/gcc/common/dependencies.nix     | 80 +++++++++++++++++++
+ 3 files changed, 142 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/development/compilers/gcc/common/dependencies.nix
+
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 810706ed0f3d..e2e9cb66d0a9 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -158,37 +158,38 @@ stdenv.mkDerivation ({
+   inherit noSysDirs staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ texinfo which gettext ]
+-    ++ (optional (perl != null) perl)
+-    ++ (optional javaAwtGtk pkg-config)
+-    # The builder relies on GNU sed (for instance, Darwin's `sed' fails with
+-    # "-i may not be used with stdin"), and `stdenvNative' doesn't provide it.
+-    ++ (optional buildPlatform.isDarwin gnused)
+-    ;
+-
+-  # For building runtime libs
+-  depsBuildTarget =
+-    (
+-      if hostPlatform == buildPlatform then [
+-        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-      ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-        stdenv.cc
+-      ]
+-    )
+-    ++ optional targetPlatform.isLinux patchelf;
+-
+-  buildInputs = [
+-    gmp mpfr libmpc
+-    targetPackages.stdenv.cc.bintools # For linking code at run-time
+-  ] ++ (optional (cloog != null) cloog)
+-    ++ (optional (isl != null) isl)
+-    ++ (optional (zlib != null) zlib)
+-    ++ (optionals langJava [ boehmgc zip unzip ])
+-    ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
++  inherit (import ../common/dependencies.nix {
++    inherit
++      lib
++      stdenv
++      buildPackages
++      targetPackages
++      crossStageStatic
++      threadsCross
++      version
++      langJava
++      javaAwtGtk
++      texinfo
++      which
++      gettext
++      pkg-config
++      gnused
++      patchelf
++      gmp
++      mpfr
++      libmpc
++      cloog
++      isl
++      zlib
++      boehmgc
++      zip
++      unzip
++      gtk2
++      libart_lgpl
++      perl
++      xlibs
+     ;
+-
+-  depsTargetTarget = optional (!crossStageStatic && threadsCross != {}) threadsCross;
++  }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index e25af867e537..eba68c39fd50 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -178,37 +178,38 @@ stdenv.mkDerivation ({
+   inherit noSysDirs staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ texinfo which gettext ]
+-    ++ (optional (perl != null) perl)
+-    ++ (optional javaAwtGtk pkg-config)
+-    # The builder relies on GNU sed (for instance, Darwin's `sed' fails with
+-    # "-i may not be used with stdin"), and `stdenvNative' doesn't provide it.
+-    ++ (optional buildPlatform.isDarwin gnused)
+-    ;
+-
+-  # For building runtime libs
+-  depsBuildTarget =
+-    (
+-      if hostPlatform == buildPlatform then [
+-        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
+-      ] else assert targetPlatform == hostPlatform; [ # build != host == target
+-        stdenv.cc
+-      ]
+-    )
+-    ++ optional targetPlatform.isLinux patchelf;
+-
+-  buildInputs = [
+-    gmp mpfr libmpc
+-    targetPackages.stdenv.cc.bintools # For linking code at run-time
+-  ] ++ (optional (cloog != null) cloog)
+-    ++ (optional (isl != null) isl)
+-    ++ (optional (zlib != null) zlib)
+-    ++ (optionals langJava [ boehmgc zip unzip ])
+-    ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
++  inherit (import ../common/dependencies.nix {
++    inherit
++      lib
++      stdenv
++      buildPackages
++      targetPackages
++      crossStageStatic
++      threadsCross
++      version
++      langJava
++      javaAwtGtk
++      texinfo
++      which
++      gettext
++      pkg-config
++      gnused
++      patchelf
++      gmp
++      mpfr
++      libmpc
++      cloog
++      isl
++      zlib
++      boehmgc
++      zip
++      unzip
++      gtk2
++      libart_lgpl
++      perl
++      xlibs
+     ;
+-
+-  depsTargetTarget = optional (!crossStageStatic && threadsCross != {}) threadsCross;
++  }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
+ 
+   preConfigure = import ../common/pre-configure.nix {
+     inherit lib;
+diff --git a/pkgs/development/compilers/gcc/common/dependencies.nix b/pkgs/development/compilers/gcc/common/dependencies.nix
+new file mode 100644
+index 000000000000..fe6d5a68d1cd
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/common/dependencies.nix
+@@ -0,0 +1,80 @@
++{ lib
++, stdenv
++, version
++, buildPackages
++, targetPackages
++, texinfo
++, which
++, gettext
++, pkg-config
++, gnused
++, patchelf
++, gmp
++, mpfr
++, libmpc
++, cloog ? null
++, isl ? null
++, zlib ? null
++, boehmgc
++, zip
++, unzip
++, gtk2
++, libart_lgpl
++, perl ? null
++, xlibs ? null
++, langJava ? null
++, javaAwtGtk ? null
++, crossStageStatic ? null
++, threadsCross ? null
++}:
++
++let
++  inherit (lib) optionals;
++  inherit (stdenv) buildPlatform hostPlatform targetPlatform;
++in
++
++{
++  # same for all gcc's
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++
++  nativeBuildInputs = [
++    texinfo
++    which
++    gettext
++  ]
++  ++ optionals (perl != null) [ perl ]
++  ++ optionals javaAwtGtk [ pkg-config ]
++  # The builder relies on GNU sed (for instance, Darwin's `sed' fails with
++  # "-i may not be used with stdin"), and `stdenvNative' doesn't provide it.
++  ++ optionals buildPlatform.isDarwin [ gnused ]
++  ;
++
++  # For building runtime libs
++  # same for all gcc's
++  depsBuildTarget =
++    (
++      if hostPlatform == buildPlatform then [
++        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++      ] else assert targetPlatform == hostPlatform; [
++        # build != host == target
++        stdenv.cc
++      ]
++    )
++    ++ optionals targetPlatform.isLinux [ patchelf ];
++
++  buildInputs = [
++    gmp
++    mpfr
++    libmpc
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ]
++  ++ optionals (cloog != null) [ cloog ]
++  ++ optionals (isl != null) [ isl ]
++  ++ optionals (zlib != null) [ zlib ]
++  ++ optionals langJava [ boehmgc zip unzip ]
++  ++ optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs)
++  ;
++
++  # threadsCross.package after gcc6 so i assume its okay for 4.8 and 4.9 too
++  depsTargetTarget = optionals (!crossStageStatic && threadsCross != { } && threadsCross.package != null) [ threadsCross.package ];
++}
