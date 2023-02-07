@@ -1,41 +1,79 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lollypop: 1.4.35 -> 1.4.37
-Date: Tue, 07 Feb 2023 07:04:44 +0000
-Message-ID: <215070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lollypop: 1.4.35 -> 1.4.37
+Date: Tue, 07 Feb 2023 07:04:45 +0000
+Message-ID: <215070.patch.f4ff5a5943f2@nixpkgs.nixlore.dev>
+In-Reply-To: <215070@nixpkgs.nixlore.dev>
+References: <215070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215070/commits/f4ff5a5943f2178a868d9bcb7d661e9e194a92ef
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/World/lollypop/-/compare/1.4.35...1.4.37?from_project_id=274&straight=false
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215070
-base-commit: 49b61336534b60897539e3526af9147e23f1e015
+ pkgs/applications/audio/lollypop/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
+index 3ee546de223b..005bef77d456 100644
+--- a/pkgs/applications/audio/lollypop/default.nix
++++ b/pkgs/applications/audio/lollypop/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, fetchgit
++, fetchFromGitLab
+ , nix-update-script
+ , meson
+ , ninja
+@@ -9,7 +9,7 @@
+ , gst_all_1
+ , libhandy
+ , libsecret
+-, libsoup
++, libsoup_3
+ , appstream-glib
+ , desktop-file-utils
+ , totem-pl-parser
+@@ -25,16 +25,17 @@
+ 
+ python3.pkgs.buildPythonApplication rec  {
+   pname = "lollypop";
+-  version = "1.4.35";
++  version = "1.4.37";
+ 
+   format = "other";
+-  doCheck = false;
+ 
+-  src = fetchgit {
+-    url = "https://gitlab.gnome.org/World/lollypop";
+-    rev = "refs/tags/${version}";
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = pname;
++    rev = version;
+     fetchSubmodules = true;
+-    sha256 = "sha256-Rdp0gZjdj2tXOWarsTpqgvSZVXAQsCLfk5oUyalE/ZA=";
++    sha256 = "sha256-3GPmGNbbSxvLq0t3F9q1x64BwNQCEvFQWLb0bSO9KUY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -59,7 +60,7 @@ python3.pkgs.buildPythonApplication rec  {
+     gstreamer
+     gtk3
+     libhandy
+-    libsoup
++    libsoup_3
+     pango
+     totem-pl-parser
+   ] ++ lib.optional lastFMSupport libsecret;
+@@ -98,7 +99,6 @@ python3.pkgs.buildPythonApplication rec  {
+     updateScript = nix-update-script { };
+   };
+ 
+-
+   meta = with lib; {
+     changelog = "https://gitlab.gnome.org/World/lollypop/tags/${version}";
+     description = "A modern music player for GNOME";
