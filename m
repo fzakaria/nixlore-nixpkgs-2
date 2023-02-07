@@ -1,69 +1,62 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Pakages.torch-bin: update cuda version 11.6 -> 11.7
-Date: Tue, 07 Feb 2023 09:51:40 +0000
-Message-ID: <215091.patch.46197f9feed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Pakages.torchaudio-bin: update cuda version 11.6 -> 11.7
+Date: Tue, 07 Feb 2023 09:51:41 +0000
+Message-ID: <215091.patch.d7b2bb1bc750@nixpkgs.nixlore.dev>
 In-Reply-To: <215091@nixpkgs.nixlore.dev>
 References: <215091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215091/commits/46197f9feed72e2ad89345104db365a46c95e787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215091/commits/d7b2bb1bc75071b62fc8d87735d56bc4546f07d2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torch/binary-hashes.nix      | 17 ++++++++---------
- .../python-modules/torch/prefetch.sh            |  2 +-
- 2 files changed, 9 insertions(+), 10 deletions(-)
+ .../python-modules/torchaudio/binary-hashes.nix  | 16 ++++++++--------
+ .../python-modules/torchaudio/prefetch.sh        |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/binary-hashes.nix b/pkgs/development/python-modules/torch/binary-hashes.nix
-index 2802ef080eac..46e64ad15fcb 100644
---- a/pkgs/development/python-modules/torch/binary-hashes.nix
-+++ b/pkgs/development/python-modules/torch/binary-hashes.nix
+diff --git a/pkgs/development/python-modules/torchaudio/binary-hashes.nix b/pkgs/development/python-modules/torchaudio/binary-hashes.nix
+index a5ac20de3efa..bbf1e9220b42 100644
+--- a/pkgs/development/python-modules/torchaudio/binary-hashes.nix
++++ b/pkgs/development/python-modules/torchaudio/binary-hashes.nix
 @@ -9,23 +9,23 @@ version : builtins.getAttr version {
-   "1.13.1" = {
+   "0.13.1" = {
      x86_64-linux-37 = {
-       name = "torch-1.13.1-cp37-cp37m-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp37-cp37m-linux_x86_64.whl";
--      hash = "sha256-INfG4AgEtr6m9pt3JAxPzfJEzOL2sf9zvv98DfZVPZ0=";
-+      url = "https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp37-cp37m-linux_x86_64.whl";
-+      hash = "sha256-bXg6H3mHFyTK2jw3TKUJiGNZqMSseNBT34mxQu6QREA=";
+       name = "torchaudio-0.13.1-cp37-cp37m-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp37-cp37m-linux_x86_64.whl";
+-      hash = "sha256-jrztfOrRCFKVNuXqnyeM3GCRDj/K8DDmW9jNLckCEAs=";
++      url = "https://download.pytorch.org/whl/cu117/torchaudio-0.13.1%2Bcu117-cp37-cp37m-linux_x86_64.whl";
++      hash = "sha256-wQJJ2BPkQAGxXx8H0rt3P39wsl/6KhbF27wYHT5L6/o=";
      };
      x86_64-linux-38 = {
-       name = "torch-1.13.1-cp38-cp38-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl";
--      hash = "sha256-kzj6oKWg62JeF+OXKfBvsKV0CY16uI2Fa72ky3agtmU=";
-+      url = "https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp38-cp38-linux_x86_64.whl";
-+      hash = "sha256-u/lUbw0Ni1EmPKR5Y3tCaogzX8oANPQs7GPU0y3uBa8=";
+       name = "torchaudio-0.13.1-cp38-cp38-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp38-cp38-linux_x86_64.whl";
+-      hash = "sha256-oESJecUUYoHWYkPa8/+t86rjEj4F4CNpvPpCwZAk5AY=";
++      url = "https://download.pytorch.org/whl/cu117/torchaudio-0.13.1%2Bcu117-cp38-cp38-linux_x86_64.whl";
++      hash = "sha256-QCY7LUVyj7/x2zOBJyvkKXD/blj5KZSqWHKlvUx+cmQ=";
      };
      x86_64-linux-39 = {
-       name = "torch-1.13.1-cp39-cp39-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl";
--      hash = "sha256-20V6gi1zYBO2/+UJBTABvJGL3Xj+aJZ7YF9TmEqa+sU=";
-+      url = "https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp39-cp39-linux_x86_64.whl";
-+      hash = "sha256-s6wTng1KCzA8wW9R63cUbsfRTAsecCrWOGE2KPUIavc=";
+       name = "torchaudio-0.13.1-cp39-cp39-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl";
+-      hash = "sha256-W8DinLePfEUu608nApxABJdw1RVTv4QLTKLt1j2iie4=";
++      url = "https://download.pytorch.org/whl/cu117/torchaudio-0.13.1%2Bcu117-cp39-cp39-linux_x86_64.whl";
++      hash = "sha256-Zbs2FdQz1bkwrNwQNu+xJAR9VxfbpN63D0GSkNlC+DY=";
      };
      x86_64-linux-310 = {
-       name = "torch-1.13.1-cp310-cp310-linux_x86_64.whl";
--      url = "https://download.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp310-cp310-linux_x86_64.whl";
--      hash = "sha256-UdWHDN8FtiCLHHOf4LpRG5d+yjf5UHgpZ1WWrMEbbKQ=";
-+      url = "https://download.pytorch.org/whl/cu117/torch-1.13.1%2Bcu117-cp310-cp310-linux_x86_64.whl";
-+      hash = "sha256-FMXJ2wnfjPGzlCo0ecd52m4pOoShYtimrHHiveMOMMU=";
+       name = "torchaudio-0.13.1-cp310-cp310-linux_x86_64.whl";
+-      url = "https://download.pytorch.org/whl/cu116/torchaudio-0.13.1%2Bcu116-cp310-cp310-linux_x86_64.whl";
+-      hash = "sha256-3vRLFxUB3LmU9aGUjVWWYnBXBe475veBvRHvzTu/zTA=";
++      url = "https://download.pytorch.org/whl/cu117/torchaudio-0.13.1%2Bcu117-cp310-cp310-linux_x86_64.whl";
++      hash = "sha256-k/RVSktT+WmNAiJJA8kjwSpsIrPJQtz8IXm1gdjzcUY=";
      };
      x86_64-darwin-37 = {
-       name = "torch-1.13.1-cp37-none-macosx_10_9_x86_64.whl";
-@@ -62,6 +62,5 @@ version : builtins.getAttr version {
-       url = "https://download.pytorch.org/whl/cpu/torch-1.13.1-cp310-none-macosx_11_0_arm64.whl";
-       hash = "sha256-ASKAaxEblJ0h+hpfl2TR/S/MSkfLf4/5FCBP1Px1LtU=";
-     };
--
-   };
- }
-diff --git a/pkgs/development/python-modules/torch/prefetch.sh b/pkgs/development/python-modules/torch/prefetch.sh
-index 78151ae787a5..47aab0430a06 100755
---- a/pkgs/development/python-modules/torch/prefetch.sh
-+++ b/pkgs/development/python-modules/torch/prefetch.sh
+       name = "torchaudio-0.13.1-cp37-cp37m-macosx_10_9_x86_64.whl";
+diff --git a/pkgs/development/python-modules/torchaudio/prefetch.sh b/pkgs/development/python-modules/torchaudio/prefetch.sh
+index 807129f227ea..0807b00142c6 100755
+--- a/pkgs/development/python-modules/torchaudio/prefetch.sh
++++ b/pkgs/development/python-modules/torchaudio/prefetch.sh
 @@ -5,7 +5,7 @@ set -eou pipefail
  
  version=$1
@@ -71,5 +64,5 @@ index 78151ae787a5..47aab0430a06 100755
 -linux_cuda_version="cu116"
 +linux_cuda_version="cu117"
  linux_bucket="https://download.pytorch.org/whl/${linux_cuda_version}"
- darwin_bucket="https://download.pytorch.org/whl/cpu"
+ darwin_bucket="https://download.pytorch.org/whl"
  
