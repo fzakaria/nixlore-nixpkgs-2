@@ -1,84 +1,63 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] fftw: Add `meta.pkgConfigModules` and test
-Date: Tue, 07 Feb 2023 04:17:21 +0000
-Message-ID: <215056.patch.49786f55e158@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] ncurses: Add `meta.pkgConfigModules` and test
+Date: Tue, 07 Feb 2023 04:17:22 +0000
+Message-ID: <215056.patch.51d4fa881b70@nixpkgs.nixlore.dev>
 In-Reply-To: <215056@nixpkgs.nixlore.dev>
 References: <215056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215056/commits/49786f55e158fd4c8bc4c6f5ee96bede1250f646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215056/commits/51d4fa881b70be4723ad08bf43888a5e2e4fd8c8
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `fftwQuad` to `all-packages.nix` too so that variant is tested.
-
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/fftw/default.nix | 19 +++++++++++++++----
- pkgs/top-level/all-packages.nix             |  1 +
- 2 files changed, 16 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/ncurses/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index c5edb5926209..9d83fdb4878e 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -12,18 +12,19 @@
- , enableMpi ? false
- , mpi
- , withDoc ? stdenv.cc.isGNU
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 4caf05ef3cfe..4e2c731d7e2b 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -8,14 +8,15 @@
+ , withCxx ? !stdenv.hostPlatform.useAndroidPrebuilt
+ , mouseSupport ? false, gpm
+ , unicodeSupport ? true
 +, testers
  }:
  
- assert lib.elem precision [ "single" "double" "long-double" "quad-precision" ];
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "fftw-${precision}";
-   version = "3.3.10";
+   version = "6.4";
+   pname = "ncurses" + lib.optionalString (abiVersion == "5") "-abi5-compat";
  
    src = fetchurl {
-     urls = [
--      "https://fftw.org/fftw-${version}.tar.gz"
--      "ftp://ftp.fftw.org/pub/fftw/fftw-${version}.tar.gz"
-+      "https://fftw.org/fftw-${finalAttrs.version}.tar.gz"
-+      "ftp://ftp.fftw.org/pub/fftw/fftw-${finalAttrs.version}.tar.gz"
-     ];
-     sha256 = "sha256-VskyVJhSzdz6/as4ILAgDHdCZ1vpIXnlnmIVs0DiZGc=";
+-    url = "https://invisible-island.net/archives/ncurses/ncurses-${version}.tar.gz";
++    url = "https://invisible-island.net/archives/ncurses/ncurses-${finalAttrs.version}.tar.gz";
+     hash = "sha256-aTEoPZrIfFBz8wtikMTHXyFjK7T8NgOsgQCBK+0kgVk=";
    };
-@@ -60,11 +61,21 @@ stdenv.mkDerivation rec {
  
-   nativeCheckInputs = [ perl ];
+@@ -169,11 +170,20 @@ stdenv.mkDerivation rec {
+       ANSI/POSIX-conforming UNIX. It has even been ported to OS/2 Warp!
+     '';
+     license = licenses.mit;
++    pkgConfigModules = let
++      base = [
++        "form"
++        "menu"
++        "ncurses"
++        "panel"
++      ] ++ lib.optional withCxx "ncurses++";
++    in base ++ lib.optionals unicodeSupport (map (p: p + "w") base);
+     platforms = platforms.all;
+   };
  
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   meta = with lib; {
-     description = "Fastest Fourier Transform in the West library";
-     homepage = "http://www.fftw.org/";
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.spwhitt ];
-+    pkgConfigModules = [
-+      {
-+        "single" = "fftw3f";
-+        "double" = "fftw3";
-+        "long-double" = "fftw3l";
-+        "quad-precision" = "fftw3q";
-+      }.${precision}
-+    ];
-     platforms = platforms.unix;
+   passthru = {
+     ldflags = "-lncurses";
+     inherit unicodeSupport abiVersion;
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
    };
 -}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2ff22c0ad24..7ff5ab82f3fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19593,6 +19593,7 @@ with pkgs;
-   fftwSinglePrec = fftw.override { precision = "single"; };
-   fftwFloat = fftwSinglePrec; # the configure option is just an alias
-   fftwLongDouble = fftw.override { precision = "long-double"; };
-+  fftwQuad = fftw.override { precision = "quad-precision"; };
-   fftwMpi = fftw.override { enableMpi = true; };
- 
-   filter-audio = callPackage ../development/libraries/filter-audio {};
