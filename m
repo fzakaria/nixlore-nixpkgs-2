@@ -1,42 +1,31 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] mpd-discord-rpc: 1.5.3 -> 1.5.4b
-Date: Tue, 07 Feb 2023 15:34:11 +0000
-Message-ID: <215140.patch.aa5ccc2b2f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python310Packages.flax: mark broken
+Date: Tue, 07 Feb 2023 15:34:12 +0000
+Message-ID: <215140.patch.b200b3f2d713@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/aa5ccc2b2f4a23d892a2e29f98aa5dec65c8abe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/b200b3f2d7130e8002551509e3345891d080ca86
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/mpd-discord-rpc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/flax/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/audio/mpd-discord-rpc/default.nix b/pkgs/tools/audio/mpd-discord-rpc/default.nix
-index 9318b22aaf8c..53261bc6b56f 100644
---- a/pkgs/tools/audio/mpd-discord-rpc/default.nix
-+++ b/pkgs/tools/audio/mpd-discord-rpc/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mpd-discord-rpc";
--  version = "1.5.3";
-+  version = "1.5.4b";
- 
-   src = fetchFromGitHub {
-     owner = "JakeStanger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Iw4n3xcc+589/42SfnAklEWTkgwZKAk84dS8fXXLcvs=";
-+    sha256 = "sha256-SMAllqxfae8bNLBkxsY4OmjoIzxFZ0dwIRYconlNZ18=";
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index f19030782827..304b567170fa 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -87,5 +87,8 @@ buildPythonPackage rec {
+     homepage = "https://github.com/google/flax";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ndl ];
++    # Py3.10 requires orbax, tensorstore which needs packaging
++    # Py3.11 requires tensorboard, which is unsupported at py3.11 atm
++    broken = true; # At 2023-02-05
    };
- 
--  cargoSha256 = "sha256-Ss6UUznt9g3XWdeCuMG0y9NxWpGOmHbKsQqOMGOK2jo=";
-+  cargoSha256 = "sha256-vqKKv8eNXkDqcgjlybisSmNBijpvHEKsFAENYjD8zQI=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+ }
