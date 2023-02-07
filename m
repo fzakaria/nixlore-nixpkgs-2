@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bring the Haskell documentation back into nixpkgs
-Date: Sun, 15 Jan 2023 15:30:34 +0000
-Message-ID: <121403.c1383180697@nixpkgs.nixlore.dev>
-In-Reply-To: <121403@nixpkgs.nixlore.dev>
-References: <121403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: clarify pname in package naming
+Date: Tue, 07 Feb 2023 19:32:27 +0000
+Message-ID: <121249.closed.1675798347@nixpkgs.nixlore.dev>
+In-Reply-To: <121249@nixpkgs.nixlore.dev>
+References: <121249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121403#issuecomment-1383180697
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The documentation has landed in master now and can be iterated on. Some of the points mentioned above are still open. Maybe should create a new tracking issue with a checklist?
+Closed without merging.
