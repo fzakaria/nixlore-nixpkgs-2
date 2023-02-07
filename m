@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] signalbackup-tools: 20230203 -> 20230206
-Date: Tue, 07 Feb 2023 04:18:31 +0000
-Message-ID: <215006.rc1098157808@nixpkgs.nixlore.dev>
+Date: Tue, 07 Feb 2023 04:21:39 +0000
+Message-ID: <215006.rc1098158939@nixpkgs.nixlore.dev>
 In-Reply-To: <215006.rc1098017823@nixpkgs.nixlore.dev>
 References: <215006@nixpkgs.nixlore.dev> <215006.rc1098017823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215006#discussion_r1098157808
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215006#discussion_r1098158939
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +(if stdenv.isDarwin then overrideCC stdenv clang else stdenv).mkDerivation rec {
 
-@reckenrode Sorry, to clarify, do you mean we shouldn't promote it globally for the reason that @wegank brought up (it isn't used in-tree), or that we should?
+wegank meant that the `overrideCC` part should be default for `darwin.apple_sdk_11_0`, while (the non working) `clang14Stdenv` approach is not used anywhere else thus should be avoided.
