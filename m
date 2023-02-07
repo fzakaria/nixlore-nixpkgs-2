@@ -1,59 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vips: 8.13.3 -> 8.14.1
-Date: Tue, 07 Feb 2023 07:30:12 +0000
-Message-ID: <215074.patch.152204b08cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vips: don't build gtk_doc on Darwin
+Date: Tue, 07 Feb 2023 07:30:13 +0000
+Message-ID: <215074.patch.b872c2ad6ada@nixpkgs.nixlore.dev>
 In-Reply-To: <215074@nixpkgs.nixlore.dev>
 References: <215074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215074/commits/152204b08cf68bc4f84152e12dddf5b061fea7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215074/commits/b872c2ad6ada8a23e4814fc26fab9f2de3243bfd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libvips/libvips/compare/v8.13.3...v8.14.1
-
-Changelog: https://github.com/libvips/libvips/blob/v8.14.1/ChangeLog
+Otherwise the build hangs.
 ---
- pkgs/tools/graphics/vips/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/vips/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index 35d00a97a84a..2f5ed8aad935 100644
+index 2f5ed8aad935..db44108112f3 100644
 --- a/pkgs/tools/graphics/vips/default.nix
 +++ b/pkgs/tools/graphics/vips/default.nix
-@@ -8,7 +8,6 @@
- , Foundation
- , python3
- , fetchFromGitHub
--, fetchpatch
- , meson
- , ninja
- , gtk-doc
-@@ -40,7 +39,7 @@
- 
- stdenv.mkDerivation rec {
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
    pname = "vips";
--  version = "8.13.3";
-+  version = "8.14.1";
+   version = "8.14.1";
  
-   outputs = [ "bin" "out" "man" "dev" "devdoc" ];
+-  outputs = [ "bin" "out" "man" "dev" "devdoc" ];
++  outputs = [ "bin" "out" "man" "dev" ] ++ lib.optionals (!stdenv.isDarwin) [ "devdoc" ];
  
-@@ -48,7 +47,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "libvips";
-     repo = "libvips";
-     rev = "v${version}";
--    sha256 = "sha256-JkG1f2SGLI6tSNlFJ//S37PXIo+L318Mej0bI7p/dVo=";
-+    hash = "sha256-ajGVSVjnv78S/Xd3Aqn0N87I7m39DWKZHAQjwbog+5U=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
-@@ -108,6 +107,7 @@ stdenv.mkDerivation rec {
+@@ -59,9 +59,10 @@ stdenv.mkDerivation rec {
+     pkg-config
+     meson
+     ninja
+-    gtk-doc
+     docbook-xsl-nons
+     gobject-introspection
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    gtk-doc
+   ];
+ 
+   buildInputs = [
+@@ -99,11 +100,12 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dgtk_doc=true"
+     "-Dcgif=disabled"
+     "-Dspng=disabled"
+     "-Dpdfium=disabled"
+     "-Dnifti=disabled"
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    "-Dgtk_doc=true"
    ];
  
    meta = with lib; {
-+    changelog = "https://github.com/libvips/libvips/blob/${src.rev}/ChangeLog";
-     homepage = "https://libvips.github.io/libvips/";
-     description = "Image processing system for large images";
-     license = licenses.lgpl2Plus;
