@@ -1,45 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: 1.30.0 -> 1.30.1
-Date: Tue, 07 Feb 2023 17:31:30 +0000
-Message-ID: <215161.patch.d40de77d9763@nixpkgs.nixlore.dev>
-In-Reply-To: <215161@nixpkgs.nixlore.dev>
-References: <215161@nixpkgs.nixlore.dev>
+Subject: `pkgConfigModules` testing without boilerplate
+Date: Tue, 07 Feb 2023 17:31:53 +0000
+Message-ID: <215162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215161/commits/d40de77d9763f5c044911fed3700ca3943ec092c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215162
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Koenkk/zigbee2mqtt/compare/1.30.0...1.30.1
+## Issue description
 
-Changelog: https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.30.1
+See https://github.com/NixOS/nixpkgs/blob/6e4a1b18d995605b95365387d3752e279a2c2ccc/doc/languages-frameworks/pkg-config.section.md?plain=1#L23
+
+We currently have a pattern where every package wishing to test its `meta.pkgConfigModules` must have the same
+```nix
+passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+```
+line of boilerplate.
+
+Using `finalAttrs` rather than `rec { ... }` with `mkDerivation` is good, but this line is not so good. The problem is getting rid in the most obviously way would require injecting more deps (`pkg-config`) and logic into `mkDerivation` which is very non-modular.
+
+We would want something like setup hooks but at the Nix level to mix more logic to a package at eval time without cluttering stdenv.
+
 ---
- pkgs/servers/zigbee2mqtt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index b05b96378418..e24397773d51 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "zigbee2mqtt";
--  version = "1.30.0";
-+  version = "1.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     rev = version;
--    hash = "sha256-BmkSpl+6aUTiueB9VILOcmJM+tCxK2NbqJvJYfoyvBo=";
-+    hash = "sha256-e/pV2W9POUxKhuX5RT9INEqneC65V4dg66ywTR9YUyI=";
-   };
- 
--  npmDepsHash = "sha256-ZrUbn/6hbbBRng+TJG6cxBUJ4Td4/P6MoeKVkInPmb4=";
-+  npmDepsHash = "sha256-sHXTwT5gXi5CkfMU/eZDMgsX2qymMhvUEtfUo6MV3hA=";
- 
-   nativeBuildInputs = [
-     python3
+GitHub: https://github.com/NixOS/nixpkgs/issues/215162
