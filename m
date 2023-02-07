@@ -1,38 +1,62 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] openttd-jgrpp: 0.47.1 -> 0.50.3
-Date: Tue, 07 Feb 2023 15:35:10 +0000
-Message-ID: <215140.patch.a1abd931fe62@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] Revert "wayland: mark as broken on darwin"
+Date: Tue, 07 Feb 2023 15:35:11 +0000
+Message-ID: <215140.patch.1c561baac632@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/a1abd931fe62d40bf65d9192e43128c248dd37ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/1c561baac632b589a07ad2119aeb5acde4490e24
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openttd/jgrpp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit d9986a53eefc890b55fd01eb88b990c0bcd7471d.
 
-diff --git a/pkgs/games/openttd/jgrpp.nix b/pkgs/games/openttd/jgrpp.nix
-index a0c70e463b20..12f4660ba3d4 100644
---- a/pkgs/games/openttd/jgrpp.nix
-+++ b/pkgs/games/openttd/jgrpp.nix
-@@ -2,13 +2,13 @@
+That commit turned a package that built for macOS into a package that
+was marked broken for both (also breaking the wayland-scanner
+attribute, which is important for cross-compiling to Linux), and
+complicated the mesa-demos expression, with no explanation given and
+only four hours of opportunity for review.
+---
+ pkgs/development/libraries/wayland/default.nix |  2 +-
+ pkgs/top-level/all-packages.nix                | 12 +-----------
+ 2 files changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index 8d229678a3c8..bb764d641436 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -8,7 +8,7 @@
+ , wayland-scanner
+ , expat
+ , libxml2
+-, withLibraries ? true
++, withLibraries ? stdenv.isLinux
+ , libffi
+ , withDocumentation ? withLibraries && stdenv.hostPlatform == stdenv.buildPlatform
+ , graphviz-nox
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ad4750ce399..2a439e6805f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9084,17 +9084,7 @@ with pkgs;
  
- openttd.overrideAttrs (oldAttrs: rec {
-   pname = "openttd-jgrpp";
--  version = "0.47.1";
-+  version = "0.50.3";
+   memtester = callPackage ../tools/system/memtester { };
  
-   src = fetchFromGitHub rec {
-     owner = "JGRennison";
-     repo = "OpenTTD-patches";
-     rev = "jgrpp-${version}";
--    hash = "sha256-AMd2KXy/ODByeV9CkEd51KbE/+fZ8Us3WzsWCnn7nh0=";
-+    hash = "sha256-VJ8Qd4wiFbX/aY8pEWlh9wEjML0c7P8yrOC1fiQD7ts=";
-   };
+-  mesa-demos =
+-    let
+-      wayland' = wayland.override { withLibraries = stdenv.isLinux; };
+-    in
+-    callPackage ../tools/graphics/mesa-demos {
+-      wayland = wayland';
+-      wayland-protocols = wayland-protocols.override {
+-        wayland = wayland';
+-        wayland-scanner = wayland'.bin;
+-      };
+-    };
++  mesa-demos = callPackage ../tools/graphics/mesa-demos { };
  
-   buildInputs = oldAttrs.buildInputs ++ [ zstd ];
+   mhonarc = perlPackages.MHonArc;
+ 
