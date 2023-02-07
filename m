@@ -1,38 +1,37 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
-Date: Tue, 07 Feb 2023 10:34:18 +0000
-Message-ID: <214943.c1420551540@nixpkgs.nixlore.dev>
-In-Reply-To: <214943@nixpkgs.nixlore.dev>
-References: <214943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.elementpath: 3.0.2 -> 4.0.1
+Date: Tue, 07 Feb 2023 11:20:26 +0000
+Message-ID: <214894.c1420612622@nixpkgs.nixlore.dev>
+In-Reply-To: <214894@nixpkgs.nixlore.dev>
+References: <214894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#issuecomment-1420551540
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214894#issuecomment-1420612622
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edit: works now
-```
-nix-build . -A qt6.examples.qtbase.i18n
-```
-example app build breaks
-```
-nix-build . -A qt6.examples.qtbase.i18n
+Result of `nixpkgs-review pr 214894` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-In file included from languagechooser.cpp:4:
-languagechooser.h:7:10: fatal error: QDialog: No such file or directory
-    7 | #include <QDialog>
-      |          ^~~~~~~~~
-```
-```
-nix-build . -A qMasterPassword
+  3 packages marked as broken and skipped:
 
-In file included from src/edit_site_widget.cpp:15:
-include/edit_site_widget.h:18:10: fatal error: QDialog: No such file or directory
-   18 | #include <QDialog>
-      |          ^~~~~~~~~
-```
-error in qtbase
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
 
-> grep: /nix/store/f68r6rsvj4xz039fdyk3szi6d9lv1bwl-qtbase-6.4.2-dev/mkspecs/features/win32/windeployqt.prf: No such file or directory
+  13 packages built:
+
+- banking
+- cve-bin-tool
+- cyclonedx-python
+- python310Packages.elementpath
+- python310Packages.fints
+- python310Packages.pysaml2
+- python310Packages.sepaxml
+- python310Packages.xmlschema
+- python311Packages.elementpath
+- python311Packages.fints
+- python311Packages.pysaml2
+- python311Packages.sepaxml
+- python311Packages.xmlschema
