@@ -1,51 +1,43 @@
-From: "Beau Simensen" <beau@dflydev.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutagen: 0.16.0 -> 0.16.4
-Date: Tue, 07 Feb 2023 15:42:05 +0000
-Message-ID: <215142.patch.4b71d5beae07@nixpkgs.nixlore.dev>
-In-Reply-To: <215142@nixpkgs.nixlore.dev>
-References: <215142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl_1_1: 1.1.1s -> 1.1.1t
+Date: Tue, 07 Feb 2023 15:42:38 +0000
+Message-ID: <215143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215142/commits/4b71d5beae07067e0b42886897496cce1c221153
-X-GitHub-Login: simensen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215143
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mutagen/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/mutagen/default.nix b/pkgs/tools/misc/mutagen/default.nix
-index 2758b348610c..2f3f224645ac 100644
---- a/pkgs/tools/misc/mutagen/default.nix
-+++ b/pkgs/tools/misc/mutagen/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mutagen";
--  version = "0.16.0";
-+  version = "0.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "mutagen-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nKt/A1LIr+cPWASWFYiOebxsuWcbzd23CQ32GgnWvLA=";
-+    sha256 = "sha256-vIq6dNceLOvmhaE7g8lURS86SZdqRIeKWmftmHVgagI=";
-   };
- 
--  vendorSha256 = "sha256-feQOrZmJ656yD3HsxnN8JFXoP/XM2Gobyzj5MHyH/Xw=";
-+  vendorSha256 = "sha256-iLLxGDdC4KHfbPFDRMmC7CV/HFpaBvx3c7FqQoNl/io=";
- 
-   agents = fetchzip {
-     name = "mutagen-agents-${version}";
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     postFetch = ''
-       rm $out/mutagen # Keep only mutagen-agents.tar.gz.
-     '';
--    sha256 = "sha256-QkleSf/Npbqrx2049tKxxwJk+996gM5AU/BIoyplDYo=";
-+    sha256 = "sha256-vsKziTc+B1NvIfogaBx8yE6fNzaZZGkByqjpEkrYddM=";
-   };
- 
-   doCheck = false;
+https://github.com/openssl/openssl/blob/OpenSSL_1_1_1t/NEWS
+
+Fixes: CVE-2023-0286, CVE-2023-0215, CVE-2022-4450, CVE-2022-4304
+
+###### Things done
+
+- Built on platform(s) vs master
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215143
+base-commit: 6bfd49ed80adb85e377aa26e1f13c94d25575b1f
