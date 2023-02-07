@@ -1,29 +1,276 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signalbackup-tools: 20230203 -> 20230206
-Date: Tue, 07 Feb 2023 04:28:22 +0000
-Message-ID: <215006.rc1098162008@nixpkgs.nixlore.dev>
-In-Reply-To: <215006.rc1098017823@nixpkgs.nixlore.dev>
-References: <215006@nixpkgs.nixlore.dev> <215006.rc1098017823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.17.4 -> 4.17.5
+Date: Tue, 07 Feb 2023 04:37:51 +0000
+Message-ID: <214760.c1420190261@nixpkgs.nixlore.dev>
+In-Reply-To: <214760@nixpkgs.nixlore.dev>
+References: <214760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215006#discussion_r1098162008
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214760#issuecomment-1420190261
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-> @@ -1,14 +1,24 @@
-> [...]
-> +  # required for package to build on `x86_64-darwin`.
-> +  clang = clang_14.override {
-> +    bintools = stdenv.cc.bintools.override { libc = Libsystem; };
-> +    libc = Libsystem;
-> +  };
-> +in
-> +
-> +(if stdenv.isDarwin then overrideCC stdenv clang else stdenv).mkDerivation rec {
+Result of `nixpkgs-review pr 214760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> wegank meant that the `overrideCC` part should be default for `darwin.apple_sdk_11_0`
+  7 packages marked as broken and skipped:
 
-Are you sure? I read it as if it may be worth promoting so `clang1{2..5}Stdenv` will just work when using the 11.0 `callPackage`, not that Clang 14 should be the default. Or is that what you're saying as well? (If so, I understand that, and that's what I'm asking about to clarify if we want to promote it globally or not.)
+- elementary-planner
+- gnome.gnome-todo
+- gnome2.gvfs
+- mailnagWithPlugins
+- obs-studio-plugins.obs-hyperion
+- pantheon.elementary-tasks
+- xmonad_log_applet
+
+  5 packages failed to build:
+
+- handbrake
+- nixops_unstable
+- python310Packages.dm-sonnet
+- python310Packages.tensorflow-datasets
+- python311Packages.pytmx
+
+  240 packages built:
+
+- MIDIVisualizer
+- adapta-gtk-theme
+- almanah
+- appvm
+- arcanPackages.all-wrapped
+- arcanPackages.arcan
+- arcanPackages.arcan-wrapped
+- arcanPackages.cat9-wrapped
+- arcanPackages.durden-wrapped
+- ffmpeg-full (arcanPackages.ffmpeg)
+- arcanPackages.pipeworld-wrapped
+- arcanPackages.prio-wrapped
+- arcanPackages.xarcan
+- autofs5
+- booster
+- bottles
+- bubblemail
+- calls
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- chatty
+- check_zfs
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-python
+- cinnamon.nemo-with-extensions
+- clementine
+- collectd
+- corrscope
+- diffoscope
+- docker-machine-kvm
+- docker-machine-kvm2
+- eaglemode
+- easysnap
+- endeavour
+- enum4linux
+- enum4linux-ng
+- evolution
+- evolution-data-server (gnome.evolution-data-server)
+- evolution-data-server-gtk4
+- evolution-ews
+- evolutionWithPlugins
+- exactaudiocopy
+- far2l
+- ffmpeg_5-full
+- folks
+- gfbgraph
+- gnome-browser-connector
+- gnome-online-accounts
+- gnome-photos
+- gnome-recipes
+- gnome.cheese
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-boxes
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-session
+- gnome.gnome-shell
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gvfs
+- gnome.nixos-gsettings-overrides
+- gnome.totem
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.system-monitor
+- grilo-plugins
+- guestfs-tools
+- gvfs
+- haruna
+- haskellPackages.libvirt-hs
+- heroic
+- imagination
+- jellyfin
+- jellyfin-ffmpeg
+- kaffeine
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-waveform
+- kphotoalbum
+- libceph
+- libgdata
+- libguestfs
+- libsForQt5.elisa (plasma5Packages.elisa)
+- libsForQt5.kdenetwork-filesharing (plasma5Packages.kdenetwork-filesharing)
+- libsForQt5.kdenlive (plasma5Packages.kdenlive)
+- libsForQt5.kio-extras (plasma5Packages.kio-extras)
+- libsForQt5.phonon-backend-vlc (plasma5Packages.phonon-backend-vlc)
+- soundkonverter (libsForQt5.soundkonverter)
+- libvirt
+- libvirt-glib
+- libvlc
+- libzapojit
+- liquidsoap
+- lutris
+- lutris-free
+- manim
+- media-downloader
+- megaglest
+- megasync
+- mgmt
+- minikube
+- minishift
+- minitube
+- mojave-gtk-theme
+- mpd
+- multipass
+- obs-studio
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.wlrobs
+- olive-editor
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- partition-manager
+- perl534Packages.SysVirt
+- perl536Packages.SysVirt
+- phosh
+- phosh-mobile-settings
+- php80Extensions.smbclient
+- php81Extensions.smbclient
+- php82Extensions.smbclient
+- pipelight
+- playonlinux
+- printrun
+- pympress
+- python310Packages.django-scim2
+- python310Packages.guestfs
+- python310Packages.libvirt
+- python310Packages.moderngl-window
+- python310Packages.py-libzfs
+- python310Packages.pydub
+- python310Packages.pyglet
+- python310Packages.pysmbc
+- python310Packages.python-vlc
+- python310Packages.pytmx
+- python311Packages.django-scim2
+- python311Packages.guestfs
+- python311Packages.libvirt
+- python311Packages.moderngl-window
+- python311Packages.py-libzfs
+- python311Packages.pydub
+- python311Packages.pyglet
+- python311Packages.pysmbc
+- python311Packages.python-vlc
+- q4wine
+- qemu_full
+- rabbitvcs
+- reaper
+- restream
+- rubyPackages.ruby-libvirt (rubyPackages_2_7.ruby-libvirt)
+- rubyPackages_3_0.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- samba (samba4)
+- sambaFull (samba4Full)
+- sanoid
+- smbnetfs
+- sssd
+- strawberry
+- sunshine
+- system-config-printer
+- vagrant
+- video-trimmer
+- vimix-gtk-themes
+- virt-manager
+- virt-manager-qt
+- virt-top
+- virt-viewer
+- vlc
+- webcamoid
+- whitesur-gtk-theme
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.stagingFull
+- wine64Packages.unstableFull
+- wine64Packages.waylandFull
+- winePackages.unstableFull
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.stagingFull
+- wineWowPackages.unstableFull
+- wineWowPackages.waylandFull
+- wtwitch
+- zfs (zfsStable)
+- zfsUnstable
+- zfstools
+- zpool-auto-expand-partitions
+- zxfer
