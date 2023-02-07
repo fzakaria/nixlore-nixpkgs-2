@@ -1,27 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pgadmin4-desktopmode: init at 6.19, pgadmin4: simplify tests
-Date: Tue, 07 Feb 2023 12:08:33 +0000
-Message-ID: <215110.rc1098575454@nixpkgs.nixlore.dev>
-In-Reply-To: <215110.rc1098563990@nixpkgs.nixlore.dev>
-References: <215110@nixpkgs.nixlore.dev> <215110.rc1098563990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add LTS version of GnuPG and update libgcrypt to latest LTS version
+Date: Tue, 07 Feb 2023 12:09:09 +0000
+Message-ID: <215109.r1286975659@nixpkgs.nixlore.dev>
+In-Reply-To: <215109@nixpkgs.nixlore.dev>
+References: <215109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215110#discussion_r1098575454
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215109#pullrequestreview-1286975659
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pgadmin4.nix b/nixos/tests/pgadmin4.nix
-> @@ -65,75 +25,48 @@ in
-> [...]
-> -       machine.succeed(
-> -           'cd ${pgadmin4SrcDir}/pgadmin4-${pkgs.pgadmin4.version}/web \
-> -            && export FONTCONFIG_FILE=${pkgs.makeFontsConf { fontDirectories = [];}} \
-> -            && sed -i \'s|builtins.SERVER_MODE = False|builtins.SERVER_MODE = True|\' regression/runtests.py \
-> -            && python regression/runtests.py --pkg feature_tests'
-> -       )
-> +  testScript = ''
-> +    start_all()
+Approved.
 
-As the port is configurable in the module, changing the port itself may also serve as a test.
+I am for it. I would use the latest version by default, but offer the LTS version for those who want it, just like this PR does. 👍
+
+Reviewed-by: peti <peti@users.noreply.github.com>
