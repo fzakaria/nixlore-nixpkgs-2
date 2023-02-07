@@ -1,31 +1,20 @@
-From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] Rename squeak.cog.spur -> sqeak-cog-spur
-Date: Tue, 07 Feb 2023 17:08:23 +0000
-Message-ID: <215158.patch.bc764f454643@nixpkgs.nixlore.dev>
-In-Reply-To: <215158@nixpkgs.nixlore.dev>
-References: <215158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] imagemagick: 7.1.0-60 -> 7.1.0-61
+Date: Tue, 07 Feb 2023 17:10:51 +0000
+Message-ID: <215159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215158/commits/bc764f45464351c5bb1104a376f6d2077dce86be
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215159
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/opensmalltalk-vm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #215031.
 
-diff --git a/pkgs/development/compilers/opensmalltalk-vm/default.nix b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-index 37633d0cb18f..1f392075b94a 100644
---- a/pkgs/development/compilers/opensmalltalk-vm/default.nix
-+++ b/pkgs/development/compilers/opensmalltalk-vm/default.nix
-@@ -162,7 +162,7 @@ let
-         ];
-       };
- 
--      "squeak.cog.spur" = buildVM {
-+      "squeak-cog-spur" = buildVM {
-         platformDir = "linux64x64";
-         vmName = "squeak.cog.spur";
-         scriptName = "squeak";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215159
+base-commit: af96094e9b8eb162d70a84fa3b39f4b7a8b264d2
