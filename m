@@ -1,60 +1,65 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] chromiumBeta: Fix the patch phase
-Date: Tue, 07 Feb 2023 22:20:09 +0000
-Message-ID: <215191.patch.b201240e3ba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] chromiumBeta: Fix the build
+Date: Tue, 07 Feb 2023 22:20:10 +0000
+Message-ID: <215191.patch.90b0ad42433c@nixpkgs.nixlore.dev>
 In-Reply-To: <215191@nixpkgs.nixlore.dev>
 References: <215191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215191/commits/b201240e3ba6c2cffd56b22b55d0aa3200e38266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215191/commits/90b0ad42433ce5820122f00ca5cced2e8ecc04f9
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped use_system_libwayland and related build arguments [0].
-The deprecation is tracked in [1].
-As a result, we must now build with third_party/wayland instead of
-wayland from the system (or complex patches would be required).
+This change (dynamically linking against libffi from Nixpkgs) is
+required since we switched to third_party/wayland instead of linking
+against Wayland from Nixpkgs (26aadca7c61). See also f9d9864cb62 and
+d932886d6ea for more details.
 
-This fixes [2].
+We could alternatively provide libffi_pic.a for static linking but due
+to our immutable dependency model / pure builds the dynamic linking
+shouldn't cause any issues.
 
-[0]: https://source.chromium.org/chromium/chromium/src/+/1c3c8db518f78cb2d08a3990e5280e324c4a6e99
-[1]: https://bugs.chromium.org/p/chromium/issues/detail?id=1385736
-[2]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1411153401
+This fixes the build error shown in [0].
 
-(cherry picked from commit 26aadca7c61d5a9a49ee1e6f1c705516e21bc06d)
+[0]: https://github.com/NixOS/nixpkgs/issues/213862#issuecomment-1412519998
+
+(cherry picked from commit 06eb99ffa2a9933651b5116f888dec20a74b7b12)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 50cbc80e0c7e..c704015d6fdc 100644
+index c704015d6fdc..c94ac89d0f24 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -260,8 +260,6 @@ let
-       host_toolchain = "//build/toolchain/linux/unbundle:default";
-       # Don't build against a sysroot image downloaded from Cloud Storage:
-       use_sysroot = false;
--      # The default value is hardcoded instead of using pkg-config:
--      system_wayland_scanner_path = "${wayland.bin}/bin/wayland-scanner";
-       # Because we use a different toolchain / compiler version:
-       treat_warnings_as_errors = false;
-       # We aren't compiling with Chrome's Clang (would enable Chrome-specific
-@@ -295,12 +293,15 @@ let
-       chrome_pgo_phase = 0;
-       clang_base_path = "${llvmPackages.clang}";
-       use_qt = false;
-+    } // lib.optionalAttrs (!chromiumVersionAtLeast "110") {
-       # The default has changed to false. We'll build with libwayland from
-       # Nixpkgs for now but might want to eventually use the bundled libwayland
-       # as well to avoid incompatibilities (if this continues to be a problem
-       # from time to time):
+@@ -34,6 +34,7 @@
+ , libva
+ , libdrm, wayland, libxkbcommon # Ozone
+ , curl
++, libffi
+ , libepoxy
+ # postPatch:
+ , glibc # gconv + locale
+@@ -153,7 +154,8 @@ let
+       libepoxy
+     ] ++ optional systemdSupport systemd
+       ++ optionals cupsSupport [ libgcrypt cups ]
+-      ++ optional pulseSupport libpulseaudio;
++      ++ optional pulseSupport libpulseaudio
++      ++ lib.optional (chromiumVersionAtLeast "110") libffi;
+ 
+     patches = [
+       # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed):
+@@ -301,6 +303,10 @@ let
        use_system_libwayland = true;
--    } // optionalAttrs proprietaryCodecs {
-+      # The default value is hardcoded instead of using pkg-config:
-+      system_wayland_scanner_path = "${wayland.bin}/bin/wayland-scanner";
-+    } // lib.optionalAttrs proprietaryCodecs {
+       # The default value is hardcoded instead of using pkg-config:
+       system_wayland_scanner_path = "${wayland.bin}/bin/wayland-scanner";
++    } // lib.optionalAttrs (chromiumVersionAtLeast "110") {
++      # To fix the build as we don't provide libffi_pic.a
++      # (ld.lld: error: unable to find library -l:libffi_pic.a):
++      use_system_libffi = true;
+     } // lib.optionalAttrs proprietaryCodecs {
        # enable support for the H.264 codec
        proprietary_codecs = true;
-       enable_hangout_services_extension = true;
