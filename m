@@ -1,40 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 12 to 13
-Date: Tue, 07 Feb 2023 16:42:51 +0000
-Message-ID: <209304.rc1098919807@nixpkgs.nixlore.dev>
-In-Reply-To: <209304.rc1086548630@nixpkgs.nixlore.dev>
-References: <209304@nixpkgs.nixlore.dev> <209304.rc1086548630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.path.subpath.join: init
+Date: Tue, 07 Feb 2023 17:06:14 +0000
+Message-ID: <209099.c1421117600@nixpkgs.nixlore.dev>
+In-Reply-To: <209099@nixpkgs.nixlore.dev>
+References: <209099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209304#discussion_r1098919807
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209099#issuecomment-1421117600
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/kubo-migrator/all-migrations.nix b/pkgs/applications/networking/kubo-migrator/all-migrations.nix
-> @@ -23,8 +23,9 @@ let
->    };
+@fricklerhandwerk @roberth I'm now working on https://github.com/NixOS/nix/pull/7735 to have better Nix testing support in the future. For now I removed the more hacky property tests from this PR so it's not [blocked on that](https://github.com/NixOS/nixpkgs/pull/209099#discussion_r1069177623), there's still unit tests in any case.
 
-just read my reviews ...
-
-my patches from https://github.com/ipfs/fs-repo-migrations/pull/163 can be reduced to something like
-
-```nix
-{
-  # fix build on go 1.17 and later: panic: qtls.ClientHelloInfo doesn't match
-  # https://github.com/ipfs/fs-repo-migrations/pull/163
-  patchPhase = ''
-    substituteInPlace vendor/github.com/marten-seemann/qtls-go1-15/common.go \
-      --replace \
-        '"container/list"' \
-        '"container/list"
-        "context"' \
-      --replace \
-        'config *Config' \
-        'config *Config
-        ctx context.Context'
-  '';
-```
-
-(i hope that go wont cry about the broken indents)
+I also rebased this PR after the merge of #208887, to me this PR looks good like this
