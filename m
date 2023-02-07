@@ -1,158 +1,130 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] deepin.deepin-kwin: init at 5.24.3-deepin.1.9
-Date: Tue, 07 Feb 2023 07:47:57 +0000
-Message-ID: <215075.patch.a89f0a0e0734@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deepin.dde-kwin: init at 5.6.5
+Date: Tue, 07 Feb 2023 07:47:58 +0000
+Message-ID: <215075.patch.952dceb87b2e@nixpkgs.nixlore.dev>
 In-Reply-To: <215075@nixpkgs.nixlore.dev>
 References: <215075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075/commits/a89f0a0e0734b33e2d153f5e6c5099dfd9223eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075/commits/952dceb87b2ebf6ba011ac029b138b2c482b9202
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/deepin-kwin/default.nix       | 120 ++++++++++++++++++
- pkgs/desktops/deepin/default.nix              |   1 +
- 2 files changed, 121 insertions(+)
- create mode 100644 pkgs/desktops/deepin/core/deepin-kwin/default.nix
+ .../desktops/deepin/core/dde-kwin/default.nix | 92 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/core/dde-kwin/default.nix
 
-diff --git a/pkgs/desktops/deepin/core/deepin-kwin/default.nix b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
+diff --git a/pkgs/desktops/deepin/core/dde-kwin/default.nix b/pkgs/desktops/deepin/core/dde-kwin/default.nix
 new file mode 100644
-index 000000000000..456f20b51906
+index 000000000000..bf1ca7317a40
 --- /dev/null
-+++ b/pkgs/desktops/deepin/core/deepin-kwin/default.nix
-@@ -0,0 +1,120 @@
++++ b/pkgs/desktops/deepin/core/dde-kwin/default.nix
+@@ -0,0 +1,92 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
 +, cmake
 +, pkg-config
-+, wayland
-+, dwayland
-+, qtbase
-+, qttools
-+, qtx11extras
-+, wrapQtAppsHook
 +, extra-cmake-modules
++, deepin-gettext-tools
++, wrapQtAppsHook
++, makeWrapper
++, dtkcore
++, qtbase
++, qtx11extras
 +, gsettings-qt
-+, libepoxy
-+, kconfig
-+, kconfigwidgets
-+, kcoreaddons
-+, kcrash
-+, kdbusaddons
-+, kiconthemes
-+, kglobalaccel
-+, kidletime
-+, knotifications
-+, kpackage
-+, plasma-framework
-+, kcmutils
-+, knewstuff
-+, kdecoration
-+, kscreenlocker
-+, breeze-qt5
-+, libinput
-+, mesa
-+, lcms2
 +, xorg
++, libepoxy
++, deepin-kwin
++, kdecoration
++, kconfig
++, kwayland
++, kwindowsystem
++, kglobalaccel
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "deepin-kwin";
-+  version = "5.24.3-deepin.1.9";
-+
-+  /*
-+    There are no buildable tag in github:
-+      - 5.15 tag in eagel branch is used for UOS, it's too old to compile.
-+      - 5.25 tag in master branch only work on unreleased deepin v23.
-+    Since deepin-kwin was not maintained on github before, we lost all
-+    tags in master branch, this version is read from debian/changelog
-+  */
++  pname = "dde-kwin";
++  version = "5.6.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
-+    rev = "98c9085670938937e2a1ce964f6acddc5c1d6eb5";
-+    sha256 = "sha256-/hgDuaDrpwAQsMIoaS8pGBJwWfJSrq6Yjic3a60ITtM=";
++    rev = "b5c00527b86f773595c786c8015d60f8be3a681b";
++    sha256 = "sha256-qXN9AwjLnqO5BpnrX5PaSCKZ6ff874r08ubCMM272tA=";
 +  };
 +
-+  # Avoid using absolute path to distinguish applications
++  /*
++    This is the final version of dde-kwin, upstream has been archived.
++    We should remove this package when deepin-kwin release a new version.
++  */
++
 +  postPatch = ''
-+    substituteInPlace src/effects/screenshot/screenshotdbusinterface1.cpp \
-+      --replace 'file.readAll().startsWith(DEFINE_DDE_DOCK_PATH"dde-dock")' 'file.readAll().contains("dde-dock")'
++    substituteInPlace CMakeLists.txt \
++      --replace "/usr/include/KWaylandServer" "${kwayland.dev}/include/KWaylandServer"
++    substituteInPlace deepin-wm-dbus/deepinwmfaker.cpp \
++      --replace "/usr/lib/deepin-daemon" "/run/current-system/sw/lib/deepin-daemon" \
++      --replace "/usr/share/backgrounds" "/run/current-system/sw/share/backgrounds" \
++      --replace "/usr/share/wallpapers" "/run/current-system/sw/share/wallpapers"
++    patchShebangs .
 +  '';
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
 +    extra-cmake-modules
++    deepin-gettext-tools
 +    wrapQtAppsHook
++    makeWrapper
 +  ];
 +
 +  buildInputs = [
++    dtkcore
 +    qtbase
-+    qttools
 +    qtx11extras
-+    wayland
-+    dwayland
-+    libepoxy
 +    gsettings-qt
-+
-+    kconfig
-+    kconfigwidgets
-+    kcoreaddons
-+    kcrash
-+    kdbusaddons
-+    kiconthemes
-+
-+    kglobalaccel
-+    kidletime
-+    knotifications
-+    kpackage
-+    plasma-framework
-+    kcmutils
-+    knewstuff
-+    kdecoration
-+    kscreenlocker
-+
-+    breeze-qt5
-+    libinput
-+    mesa
-+    lcms2
-+
-+    xorg.libxcb
 +    xorg.libXdmcp
-+    xorg.libXcursor
-+    xorg.xcbutilcursor
-+    xorg.libXtst
++    libepoxy
++    deepin-kwin
++    kdecoration
++    kconfig
++    kwayland
++    kwindowsystem
++    kglobalaccel
 +  ];
 +
 +  cmakeFlags = [
-+    "-DKWIN_BUILD_RUNNERS=OFF"
++    "-DPROJECT_VERSION=${version}"
++    "-DQT_INSTALL_PLUGINS=${placeholder "out"}/${qtbase.qtPluginPrefix}"
 +  ];
 +
-+  outputs = [ "out" "dev" ];
++  # kwin_no_scale is a shell script
++  postFixup = ''
++    wrapProgram $out/bin/kwin_no_scale \
++      --set QT_QPA_PLATFORM_PLUGIN_PATH "${placeholder "out"}/${qtbase.qtPluginPrefix}"
++  '';
 +
 +  meta = with lib; {
-+    description = "Fork of kwin, an easy to use, but flexible, composited Window Manager";
-+    homepage = "https://github.com/linuxdeepin/deepin-kwin";
-+    license = licenses.lgpl21Plus;
++    description = "KWin configuration for Deepin Desktop Environment";
++    homepage = "https://github.com/linuxdeepin/dde-kwin";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.deepin.members;
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 0b4bffe38438..2f7eb9e32908 100644
+index 2f7eb9e32908..7f89e20a7a34 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
 @@ -23,6 +23,7 @@ let
      util-dfm = callPackage ./library/util-dfm { };
  
      #### CORE
-+    deepin-kwin = callPackage ./core/deepin-kwin { };
++    dde-kwin = callPackage ./core/dde-kwin { };
+     deepin-kwin = callPackage ./core/deepin-kwin { };
      dde-app-services = callPackage ./core/dde-app-services { };
      dde-control-center = callPackage ./core/dde-control-center { };
-     dde-calendar = callPackage ./core/dde-calendar { };
