@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbpctrl: init at unstable-2023-02-07
-Date: Tue, 07 Feb 2023 07:04:42 +0000
-Message-ID: <215048.rc1098248623@nixpkgs.nixlore.dev>
-In-Reply-To: <215048.rc1098244892@nixpkgs.nixlore.dev>
-References: <215048@nixpkgs.nixlore.dev> <215048.rc1098244892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.elementpath: 3.0.2 -> 4.0.1
+Date: Tue, 07 Feb 2023 07:07:51 +0000
+Message-ID: <214894.c1420294467@nixpkgs.nixlore.dev>
+In-Reply-To: <214894@nixpkgs.nixlore.dev>
+References: <214894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215048#discussion_r1098248623
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214894#issuecomment-1420294467
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/pbpctrl/default.nix b/pkgs/applications/audio/pbpctrl/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    repo = "${pname}";
-> +    rev = "9fef4bb88046a9f00719b189f8e378c8dbdb8ee6";
-> +    hash = "sha256-8YbsBqqITJ9bKzbGX6d/CSBb8wzr6bDzy8vsyntL1CA=";
-> +  };
-> +
-> +  cargoHash = "sha256-sXbae1XfIiyvW2JaoHzI4vImOGBenZcZuVvJlYwdvQ8=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-
-typo, `protobuf`
+@ofborg build python310Packages.fints
