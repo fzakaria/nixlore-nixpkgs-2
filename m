@@ -1,31 +1,31 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python310Packages.flax: mark broken
-Date: Tue, 07 Feb 2023 15:34:12 +0000
-Message-ID: <215140.patch.b200b3f2d713@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] kalendar: Update maintainers
+Date: Tue, 07 Feb 2023 15:34:13 +0000
+Message-ID: <215140.patch.d47ea2e7f041@nixpkgs.nixlore.dev>
 In-Reply-To: <215140@nixpkgs.nixlore.dev>
 References: <215140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/b200b3f2d7130e8002551509e3345891d080ca86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215140/commits/d47ea2e7f0419b750655730bb7bdc9dd489cd390
 X-GitHub-Login: simensen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flax/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/kde/kalendar.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index f19030782827..304b567170fa 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -87,5 +87,8 @@ buildPythonPackage rec {
-     homepage = "https://github.com/google/flax";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ndl ];
-+    # Py3.10 requires orbax, tensorstore which needs packaging
-+    # Py3.11 requires tensorboard, which is unsupported at py3.11 atm
-+    broken = true; # At 2023-02-05
+diff --git a/pkgs/applications/kde/kalendar.nix b/pkgs/applications/kde/kalendar.nix
+index eb5649a32252..86589606ef07 100644
+--- a/pkgs/applications/kde/kalendar.nix
++++ b/pkgs/applications/kde/kalendar.nix
+@@ -97,7 +97,7 @@ mkDerivation rec {
+     description = "A calendar application using Akonadi to sync with external services (Nextcloud, GMail, ...)";
+     homepage = "https://apps.kde.org/kalendar/";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ chuangzhu ];
++    maintainers = with maintainers; [ Thra11 ];
+     platforms = platforms.linux;
    };
  }
