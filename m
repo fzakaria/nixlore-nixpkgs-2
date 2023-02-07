@@ -1,27 +1,20 @@
-From: "ejgallego" <ejgallego@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages_8_16.coq-lsp: init at 0.1.6+8.16
-Date: Tue, 07 Feb 2023 12:26:15 +0000
-Message-ID: <213397.rc1098593111@nixpkgs.nixlore.dev>
-In-Reply-To: <213397.rc1094305644@nixpkgs.nixlore.dev>
-References: <213397@nixpkgs.nixlore.dev> <213397.rc1094305644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: add curl and libxml2 ld_library_path deps
+Date: Tue, 07 Feb 2023 20:27:05 +0000
+Message-ID: <213500.r1287950170@nixpkgs.nixlore.dev>
+In-Reply-To: <213500@nixpkgs.nixlore.dev>
+References: <213500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213397#discussion_r1098593111
-X-GitHub-Login: ejgallego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213500#pullrequestreview-1287950170
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  useDune = true;
-> +
-> +  release."0.1.4+v8.16".sha256 = "sha256-5jztvAKpCFehtxu9Kw2inbPUZYVFIMcIoD5/u1WBuyI=";
-> +
-> +  inherit version;
-> +  defaultVersion = with lib.versions; lib.switch coq.coq-version [
-> +    { case = range "8.16" "8.17"; out = "0.1.4+v8.16"; }
-> +  ] null;
+Approved.
 
-Thanks @Thesola10 , so to confirm `0.1.4+8.16` is more Nix-friendly than `0.1.4+v8.16`?
+I would add a comment that those dependencies are needed for ReaPack to avoid removal of those in the future.
+Looks good otherwise, thanks a lot!
+
+Reviewed-by: ilian <ilian@users.noreply.github.com>
