@@ -1,48 +1,67 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf3_21: don't build tests on 32-bit platforms
-Date: Tue, 07 Feb 2023 03:21:46 +0000
-Message-ID: <215050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf3_21: don't build tests on 32-bit platforms
+Date: Tue, 07 Feb 2023 03:21:47 +0000
+Message-ID: <215050.patch.025b08b58044@nixpkgs.nixlore.dev>
+In-Reply-To: <215050@nixpkgs.nixlore.dev>
+References: <215050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215050/commits/025b08b580446ed27e4f5fe8e9fa914bddf02d49
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The tests fail to build on 32-bit platforms, due to an upstream bug which will
+be fixed in 3.22. Previously, this was holding back the default protobuf version
+on 32-bit platforms to 3.20, which in turn broke packages such as mypy-protobuf
+which require 3.21
 
-The tests fail to build on 32-bit platforms, due to an upstream bug which will be fixed in 3.22. This was holding back the default protobuf version on 32-bit platforms to 3.20, which in turn broke packages such as mypy-protobuf which require 3.21
+This commit disables building the tests on 32-bit platforms, allowing 3.21 to
+build. Note that we don't ever run the tests on any platform, but they are
+normally still built.
 
-This PR disables building the tests on 32-bit platforms, allowing 3.21 to build. Note that we don't ever run the tests on any platform, but they are normally still built.
-
-Now that 3.21 builds on 32-bit platforms, this PR also unpins 3.20 as the default version.
-
-cc @vcunat
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] armv6l-linux (cross)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now that 3.21 builds on 32-bit, this commit also unpins 3.20 as the default
+version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215050
-base-commit: 8304c7138e62d3223c5cbc9429806fc6eb04e210
+ pkgs/development/libraries/protobuf/generic-v3-cmake.nix | 7 ++++++-
+ pkgs/top-level/all-packages.nix                          | 8 +-------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+index 207017b5edd5..dfe2a6d7a965 100644
+--- a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
++++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+@@ -79,7 +79,12 @@ let
+       "-Dprotobuf_ABSL_PROVIDER=package"
+       ] ++ lib.optionals (!stdenv.targetPlatform.isStatic) [
+       "-Dprotobuf_BUILD_SHARED_LIBS=ON"
+-    ];
++    ]
++    # Tests fail to build on 32-bit platforms; fixed in 3.22
++    # https://github.com/protocolbuffers/protobuf/issues/10418
++    ++ lib.optional
++      (stdenv.targetPlatform.is32bit && lib.versionOlder version "3.22")
++      "-Dprotobuf_BUILD_TESTS=OFF";
+ 
+     # unfortunately the shared libraries have yet to been patched by nix, thus tests will fail
+     doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a7e527e45c50..7b494c671adf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22664,13 +22664,7 @@ with pkgs;
+ 
+   prospector = callPackage ../development/tools/prospector { };
+ 
+-  # https://github.com/protocolbuffers/protobuf/issues/10418
+-  # protobuf versions have to match between build-time and run-time
+-  # Using "targetPlatform" in the check makes sure that the version of
+-  # pkgsCross.armv7l-hf-multiplatform.buildPackages.protobuf matches the
+-  # version of pkgsCross.armv7l-hf-multiplatform.protobuf
+-  protobuf = if stdenv.targetPlatform.is32bit then protobuf3_20 else
+-    protobuf3_21;
++  protobuf = protobuf3_21;
+ 
+   protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix { };
+   protobuf3_20 = callPackage ../development/libraries/protobuf/3.20.nix { };
