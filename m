@@ -1,62 +1,33 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-derivation.nix: Support structuredAttrs in inputDerivation
-Date: Tue, 07 Feb 2023 18:18:06 +0000
-Message-ID: <215173.patch.b44502b6380b@nixpkgs.nixlore.dev>
-In-Reply-To: <215173@nixpkgs.nixlore.dev>
-References: <215173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: add common/dependencies.nix
+Date: Tue, 07 Feb 2023 18:20:11 +0000
+Message-ID: <215156.rc1099038260@nixpkgs.nixlore.dev>
+In-Reply-To: <215156.rc1099033998@nixpkgs.nixlore.dev>
+References: <215156@nixpkgs.nixlore.dev> <215156.rc1099033998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215173/commits/b44502b6380b6b110f9b6abd20da29fde69d5ddf
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215156#discussion_r1099038260
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/make-derivation.nix | 33 ++++++++++++++++++++-----
- 1 file changed, 27 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+> @@ -158,34 +158,31 @@ stdenv.mkDerivation ({
+> [...]
+> -  buildInputs = [
+> -    gmp mpfr libmpc
+> -    targetPackages.stdenv.cc.bintools # For linking code at run-time
+> -  ] ++ (optional (isl != null) isl)
+> -    ++ (optional (zlib != null) zlib)
+> +  inherit (import ../common/dependencies.nix {
+> +    inherit
+> +      lib
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 3d60934557c6..ac4c7a767111 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -563,12 +563,33 @@ lib.extendDerivation
-        _derivation_original_args = derivationArg.args;
- 
-        builder = stdenv.shell;
--       # The bash builtin `export` dumps all current environment variables,
--       # which is where all build input references end up (e.g. $PATH for
--       # binaries). By writing this to $out, Nix can find and register
--       # them as runtime dependencies (since Nix greps for store paths
--       # through $out to find them)
--       args = [ "-c" "export > $out" ];
-+       args =
-+          if __structuredAttrs
-+          then
-+            [ "-c"
-+              ''
-+                set -ex
-+                function dog {
-+                  while read ln; do echo \"$ln\"; done
-+                }
-+                (
-+                  echo 'NOTE: this file only serves as a garbage collection root. inputDerivation'
-+                  echo '      should produce a directory instead of a file, but currently it can'
-+                  echo '      not, as it can not reference mkdir.'
-+                  echo '.attrs.json:'
-+                  dog < .attrs.json
-+                  echo '.attrs.sh:'
-+                  dog < .attrs.sh
-+                ) >''${outputs[out]}
-+              ''
-+            ]
-+          else
-+            # The bash builtin `export` dumps all current environment variables,
-+            # which is where all build input references end up (e.g. $PATH for
-+            # binaries). By writing this to $out, Nix can find and register
-+            # them as runtime dependencies (since Nix greps for store paths
-+            # through $out to find them)
-+            [ "-c" "export > $out" ];
- 
-        # inputDerivation produces the inputs; not the outputs, so any
-        # restrictions on what used to be the outputs don't serve a purpose
+i tried passing `@args` but https://nixos.org/manual/nix/stable/language/constructs.html?highlight=%40args#functions
+
+![image](https://user-images.githubusercontent.com/56650223/217331760-78a8ab24-3e65-493b-b2df-f42d7051ebd0.png)
+
+
+EDIT
+some nix issues i found https://github.com/NixOS/nix/issues/1185 https://github.com/NixOS/nix/issues/745
