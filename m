@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hslua-core: skip tests for Musl
-Date: Tue, 07 Feb 2023 00:36:17 +0000
-Message-ID: <214942.c1419992545@nixpkgs.nixlore.dev>
-In-Reply-To: <214942@nixpkgs.nixlore.dev>
-References: <214942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] apr: 1.7.0 -> 1.7.2
+Date: Tue, 07 Feb 2023 00:38:36 +0000
+Message-ID: <214997.r1286221819@nixpkgs.nixlore.dev>
+In-Reply-To: <214997@nixpkgs.nixlore.dev>
+References: <214997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214942#issuecomment-1419992545
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214997#pullrequestreview-1286221819
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase on the `haskell-updates` branch?  We generally ask that all haskell-related PRs go to that branch.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
