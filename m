@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.types-urllib3: 1.26.25.4 -> 1.26.25.5
-Date: Tue, 07 Feb 2023 11:50:53 +0000
-Message-ID: <215096.merged.1675770653@nixpkgs.nixlore.dev>
-In-Reply-To: <215096@nixpkgs.nixlore.dev>
-References: <215096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm*-ce: wrap native-image to pass -H:CLibraryPath, misc improvements
+Date: Tue, 07 Feb 2023 11:51:11 +0000
+Message-ID: <215093.c1420647891@nixpkgs.nixlore.dev>
+In-Reply-To: <215093@nixpkgs.nixlore.dev>
+References: <215093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215096
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215093#issuecomment-1420647891
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aaead51bfa2e5c7c8d0f91c61b2c178d77d61ec.
+CC @hxtmdev @ericdallo @glittershark @babariviere.
