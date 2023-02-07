@@ -1,49 +1,29 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 5.1.1 -> 6.0.0
-Date: Tue, 07 Feb 2023 21:24:46 +0000
-Message-ID: <215185.patch.1ef9f06820b7@nixpkgs.nixlore.dev>
-In-Reply-To: <215185@nixpkgs.nixlore.dev>
-References: <215185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
+Date: Tue, 07 Feb 2023 21:30:10 +0000
+Message-ID: <215170.rc1099272196@nixpkgs.nixlore.dev>
+In-Reply-To: <215170.patch.fe5d8a3fb7fa@nixpkgs.nixlore.dev>
+References: <215170@nixpkgs.nixlore.dev> <215170.patch.fe5d8a3fb7fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215185/commits/1ef9f06820b7ccfe59cc3f4df04e9b3b3df430cd
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1099272196
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    chmod +x makeBigJar
+> +    patchShebangs --build makeStructorizer
+> +    patchShebangs --build makeBigJar
+> +
+> +    sed -i '158,171d' makeStructorizer
+> +    sed -i '120,122d' makeStructorizer
+> +    sed -i 's/.cgt/.egt/g' makeStructorizer
+> +    sed -i '117,125d' makeBigJar
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 1542ed14fafe..1a737ae3ab45 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "5.1.1";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gPToEeLymKIRjL52wb5AjMpDM6vU0Yb0rbcpouev4rQ=";
-+    hash = "sha256-meUKWAFKT6EgHtzgR6jjDCA8EUD1kVoT3reXaRheukw=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -49,8 +49,8 @@ buildGoModule rec {
-   ];
-   preBuild = let
-     cliConfigToml = fetchurl {
--      url = "https://web.archive.org/web/20221224152051/https://developer.fastly.com/api/internal/cli-config";
--      hash = "sha256-IjakfeqjHshlGoamRJTnhUC8cTVMIY63F3vO6I/ZHO4=";
-+      url = "https://web.archive.org/web/20230207211120/https://developer.fastly.com/api/internal/cli-config";
-+      hash = "sha256-Vkl8V5AkiJMZLswSN0vTnz7S7/5lXftlWD5UZh//vUw=";
-     };
-   in ''
-     cp ${cliConfigToml} ./pkg/config/config.toml
+instead of all these `sed`s, you should create a proper patch. What you currently do will result in great confusion when a line is added at the beginning of the script and whoever updates this doesn't adjust the line numbers.
+
+Also, why do you exclude the applet from the build?
