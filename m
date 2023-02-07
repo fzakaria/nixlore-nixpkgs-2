@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python310Packages.sensorpro-ble: 0.5.1 -> 0.5.3
-Date: Tue, 07 Feb 2023 12:42:12 +0000
-Message-ID: <215115.patch.d10fb5c60415@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python310Packages.sensorpush-ble: add changelog to meta
+Date: Tue, 07 Feb 2023 12:42:13 +0000
+Message-ID: <215115.patch.a58df10aa823@nixpkgs.nixlore.dev>
 In-Reply-To: <215115@nixpkgs.nixlore.dev>
 References: <215115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215115/commits/d10fb5c60415ec9cea28cfc1dbed26226d9cb4b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215115/commits/a58df10aa82311588fa570e3727cc487d9731083
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/sensorpro-ble/compare/v0.5.1...v0.5.3
-
-Changelog: https://github.com/Bluetooth-Devices/sensorpro-ble/blob/v0.5.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/sensorpro-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sensorpush-ble/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sensorpro-ble/default.nix b/pkgs/development/python-modules/sensorpro-ble/default.nix
-index 3e9793d0974e..df3be2b3fe4e 100644
---- a/pkgs/development/python-modules/sensorpro-ble/default.nix
-+++ b/pkgs/development/python-modules/sensorpro-ble/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "sensorpro-ble";
--  version = "0.5.1";
-+  version = "0.5.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/sensorpush-ble/default.nix b/pkgs/development/python-modules/sensorpush-ble/default.nix
+index 821ba9577cb1..d51f6d7d6447 100644
+--- a/pkgs/development/python-modules/sensorpush-ble/default.nix
++++ b/pkgs/development/python-modules/sensorpush-ble/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-D0xHNPsGlNBoHR3LqR6TbVhqXWapzwYsG+uN3kSF1oE=";
-+    hash = "sha256-Zqa6qa0Jw79Iu4VEw6KN0GsZcC1X7OpiYUiyT4zwKyY=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-17Yzpbcy/r+GlkLktgghehfAEboZHMbB/Dze1no4I80=";
    };
  
-   nativeBuildInputs = [
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for SensorPush BLE devices";
+     homepage = "https://github.com/Bluetooth-Devices/sensorpush-ble";
++    changelog = "https://github.com/Bluetooth-Devices/sensorpush-ble/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
