@@ -1,41 +1,72 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rnm: init at 4.0.9
-Date: Tue, 07 Feb 2023 13:41:37 +0000
-Message-ID: <215131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rnm: init at 4.0.9
+Date: Tue, 07 Feb 2023 13:41:38 +0000
+Message-ID: <215131.patch.48b23c04ed03@nixpkgs.nixlore.dev>
+In-Reply-To: <215131@nixpkgs.nixlore.dev>
+References: <215131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215131/commits/48b23c04ed03631c4c4283658a6954093676e855
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packaging [rnm](https://github.com/neurobin/rnm) command line tool for bulk renaming files
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215131
-base-commit: 29a22901dfb3da433928e98422da78fca73e95d0
+ pkgs/tools/filesystems/rnm/default.nix | 33 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/rnm/default.nix
+
+diff --git a/pkgs/tools/filesystems/rnm/default.nix b/pkgs/tools/filesystems/rnm/default.nix
+new file mode 100644
+index 000000000000..69ba0270ecc0
+--- /dev/null
++++ b/pkgs/tools/filesystems/rnm/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, gmp
++, jpcre2
++, pcre2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rnm";
++  version = "4.0.9";
++
++  src = fetchFromGitHub {
++    owner = "neurobin";
++    repo = "rnm";
++    rev = "refs/tags/${version}";
++    hash = "sha256-cMWIxRuL7UCDjGr26+mfEYBPRA/dxEt0Us5qU92TelY=";
++  };
++
++  buildInputs = [
++    gmp
++    jpcre2
++    pcre2
++  ];
++
++  meta = with lib; {
++    homepage = "https://neurobin.org/projects/softwares/unix/rnm/";
++    description = "Bulk rename utility";
++    changelog = "https://github.com/neurobin/rnm/blob/${version}/ChangeLog";
++    platforms = lib.platforms.all;
++    license = licenses.gpl3Only;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29b02a714f17..344e1156ed1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11174,6 +11174,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
+ 
++  rnm = callPackage ../tools/filesystems/rnm { };
++
+   rocket = libsForQt5.callPackage ../tools/graphics/rocket { };
+ 
+   rtabmap = libsForQt5.callPackage ../applications/video/rtabmap/default.nix {
