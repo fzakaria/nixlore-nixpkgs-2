@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Mon, 06 Feb 2023 04:36:25 +0000
-Message-ID: <194345.c1418506282@nixpkgs.nixlore.dev>
-In-Reply-To: <194345@nixpkgs.nixlore.dev>
-References: <194345@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.tophat not working
+Date: Tue, 07 Feb 2023 16:26:01 +0000
+Message-ID: <194524.closed.1675787161@nixpkgs.nixlore.dev>
+In-Reply-To: <194524@nixpkgs.nixlore.dev>
+References: <194524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#issuecomment-1418506282
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194524
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased everything on master and force pushed, including your two suggestions @roberth. So on the current branch the tests fail on `HEAD` and `HEAD~1`, but pass on `HEAD~2`.
+Closed.
