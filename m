@@ -1,23 +1,15 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Wed, 08 Feb 2023 05:05:51 +0000
-Message-ID: <215222.c1422020631@nixpkgs.nixlore.dev>
-In-Reply-To: <215222@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyutil: 3.3.0 -> 3.3.2
+Date: Wed, 08 Feb 2023 05:06:24 +0000
+Message-ID: <215219.c1422021034@nixpkgs.nixlore.dev>
+In-Reply-To: <215219@nixpkgs.nixlore.dev>
+References: <215219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#issuecomment-1422020631
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215219#issuecomment-1422021034
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't get ports < 1024 to work:
->
-> ```
-> listen: listen tcp 10.0.0.23:99: bind: permission denied
-> ```
->
-> Does someone have an idea?
-
-[PrivateUsers=](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#PrivateUsers=) causes the unit to be executed with *no* capabilities in the hosting namespace, so your capability sets do nothing. should work if you drop it.
+@ofborg build python310Packages.pyutil python310Packages.zfec python311Packages.pyutil python311Packages.zfec
