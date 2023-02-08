@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zig 0.10.1: SIGILL on SSE4a instruction insertq
-Date: Wed, 08 Feb 2023 21:02:02 +0000
-Message-ID: <214356.c1423233608@nixpkgs.nixlore.dev>
-In-Reply-To: <214356@nixpkgs.nixlore.dev>
-References: <214356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolutionWithPlugins: wrap with evolution schema
+Date: Wed, 08 Feb 2023 21:59:54 +0000
+Message-ID: <214413.merged.1675893594@nixpkgs.nixlore.dev>
+In-Reply-To: <214413@nixpkgs.nixlore.dev>
+References: <214413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214356#issuecomment-1423233608
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214413
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes it is useful to use a "raw" `zig.exe`, as in ordinary development, whereas a full injected zig with "patches" for determinism is useful for Nixpkgs.
+Merged into master as c8c1e67811313b593e901c91bb0b0b77b0a23306.
