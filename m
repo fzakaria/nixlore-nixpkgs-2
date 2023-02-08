@@ -1,31 +1,15 @@
-From: "Martino Fontana" <tinozzo123@tutanota.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joystickwake: add recommended dep dbus-next
-Date: Wed, 08 Feb 2023 18:31:03 +0000
-Message-ID: <215349.patch.a846eac3b497@nixpkgs.nixlore.dev>
-In-Reply-To: <215349@nixpkgs.nixlore.dev>
-References: <215349@nixpkgs.nixlore.dev>
+Subject: Re: podman: missing 'newuidmap' dependency
+Date: Wed, 08 Feb 2023 18:32:17 +0000
+Message-ID: <215332.c1423066292@nixpkgs.nixlore.dev>
+In-Reply-To: <215332@nixpkgs.nixlore.dev>
+References: <215332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215349/commits/a846eac3b49704648ce3879355783b5189568166
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215332#issuecomment-1423066292
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/joystickwake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/games/joystickwake/default.nix b/pkgs/tools/games/joystickwake/default.nix
-index ad7fc339feab..203c58b8f619 100644
---- a/pkgs/tools/games/joystickwake/default.nix
-+++ b/pkgs/tools/games/joystickwake/default.nix
-@@ -10,7 +10,7 @@ python3.pkgs.buildPythonApplication rec {
-     sha256 = "sha256-0rVVxaaAFHkmJeG3e181x7faTIeFwupplWepoyxc51g=";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [ pyudev xlib ];
-+  propagatedBuildInputs = with python3.pkgs; [ dbus-next pyudev xlib ];
- 
-   postInstall = ''
-     # autostart file
+I'm going to close this issue as I'm not able to consistently get Podman to run as expected. Will revisit this once `podman-compose` gets an update to `1.0.4` with support for `--env-file` which my existing `docker-compose` stack currently requires.
