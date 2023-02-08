@@ -1,156 +1,163 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/6]_libutp:_unstable-2017-01-02_=E2=86=92_unstable-2023?= =?utf-8?q?-03-05?=
-Date: Wed, 08 Feb 2023 14:21:23 +0000
-Message-ID: <215316.patch.418e39ac072d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] transmission_3: init at 3.00
+Date: Wed, 08 Feb 2023 14:21:24 +0000
+Message-ID: <215316.patch.b59c40f5f270@nixpkgs.nixlore.dev>
 In-Reply-To: <215316@nixpkgs.nixlore.dev>
 References: <215316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316/commits/418e39ac072ded90789edfc3f161f81cb396f90a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316/commits/b59c40f5f270f7cdf516e28184991d932cc287bd
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/transmission/libutp/compare/fda9f4b3db97ccb243fcbed2ce280eb4135d705b...9cb9f9c4f0073d78b08d6542cebaea6564ecadfe
-
-Will be required for Transmission 4.0.0, keep the old version for other programs.
+Introduces pared down Transmission 3 package for apps that depend on it, until they are ported to Transmission 4.
+Only keeping the library and daemon, as they are needed for Torrential and Fragments, respectively.
+Not separating into different derivations them since the daemon only adds 1M to the closure.
 ---
- .../networking/p2p/libutp/3.3.nix             | 24 +++++++++++++++++
- .../networking/p2p/libutp/default.nix         | 27 ++++++++++++++-----
- .../networking/p2p/torrential/default.nix     |  4 +--
- .../networking/p2p/transmission/default.nix   |  4 +--
- pkgs/top-level/all-packages.nix               |  2 ++
- 5 files changed, 50 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/applications/networking/p2p/libutp/3.3.nix
+ .../networking/p2p/fragments/default.nix      |  4 +-
+ .../networking/p2p/torrential/default.nix     |  4 +-
+ .../networking/p2p/transmission/3.x.nix       | 79 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 84 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/applications/networking/p2p/transmission/3.x.nix
 
-diff --git a/pkgs/applications/networking/p2p/libutp/3.3.nix b/pkgs/applications/networking/p2p/libutp/3.3.nix
+diff --git a/pkgs/applications/networking/p2p/fragments/default.nix b/pkgs/applications/networking/p2p/fragments/default.nix
+index da74fd5e60ac..fe911688c762 100644
+--- a/pkgs/applications/networking/p2p/fragments/default.nix
++++ b/pkgs/applications/networking/p2p/fragments/default.nix
+@@ -17,12 +17,12 @@
+ , rustPlatform
+ , rustc
+ , sqlite
+-, transmission
++, transmission_3
+ , wrapGAppsHook4
+ }:
+ 
+ let
+-  patchedTransmission = transmission.overrideAttrs (oldAttrs: {
++  patchedTransmission = transmission_3.overrideAttrs (oldAttrs: {
+     patches = (oldAttrs.patches or []) ++ [
+       (fetchpatch {
+         url = "https://raw.githubusercontent.com/flathub/de.haeckerfelix.Fragments/2aee477c8e26a24570f8dbbdbd1c49e017ae32eb/transmission_pdeathsig.patch";
+diff --git a/pkgs/applications/networking/p2p/torrential/default.nix b/pkgs/applications/networking/p2p/torrential/default.nix
+index 7322255d44a3..ce739b4a34bd 100644
+--- a/pkgs/applications/networking/p2p/torrential/default.nix
++++ b/pkgs/applications/networking/p2p/torrential/default.nix
+@@ -17,7 +17,7 @@
+ , libevent
+ , libgee
+ , libnatpmp
+-, libtransmission
++, transmission_3
+ , libutp_3_3
+ , miniupnpc
+ , openssl
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     libevent
+     libgee
+     libnatpmp
+-    libtransmission
++    transmission_3
+     libutp_3_3
+     miniupnpc
+     openssl
+diff --git a/pkgs/applications/networking/p2p/transmission/3.x.nix b/pkgs/applications/networking/p2p/transmission/3.x.nix
 new file mode 100644
-index 000000000000..a07ffdea6b69
+index 000000000000..d429079af3f1
 --- /dev/null
-+++ b/pkgs/applications/networking/p2p/libutp/3.3.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, fetchFromGitHub, cmake }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libutp";
-+  version = "unstable-2017-01-02";
-+
-+  src = fetchFromGitHub {
-+    # Use transmission fork from post-3.3-transmission branch
-+    owner = "transmission";
-+    repo = pname;
-+    rev = "fda9f4b3db97ccb243fcbed2ce280eb4135d705b";
-+    sha256 = "CvuZLOBksIl/lS6LaqOIuzNvX3ihlIPjI3Eqwo7YJH0=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    description = "uTorrent Transport Protocol library";
-+    homepage = "https://github.com/transmission/libutp";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ emilytrau ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/applications/networking/p2p/libutp/default.nix b/pkgs/applications/networking/p2p/libutp/default.nix
-index a07ffdea6b69..a7a7c7325bca 100644
---- a/pkgs/applications/networking/p2p/libutp/default.nix
-+++ b/pkgs/applications/networking/p2p/libutp/default.nix
-@@ -1,18 +1,31 @@
--{ stdenv, lib, fetchFromGitHub, cmake }:
++++ b/pkgs/applications/networking/p2p/transmission/3.x.nix
+@@ -0,0 +1,79 @@
 +{ stdenv
 +, lib
 +, fetchFromGitHub
++, fetchurl
 +, cmake
-+, unstableGitUpdater
++, pkg-config
++, openssl
++, curl
++, libevent
++, inotify-tools
++, zlib
++, pcre
++, libb64
++, libutp
++, miniupnpc
++, dht
++, libnatpmp
++, libiconv
 +}:
- 
- stdenv.mkDerivation rec {
-   pname = "libutp";
--  version = "unstable-2017-01-02";
-+  version = "unstable-2023-03-05";
- 
-   src = fetchFromGitHub {
--    # Use transmission fork from post-3.3-transmission branch
-+    # Use transmission fork from post-3.4-transmission branch
-     owner = "transmission";
--    repo = pname;
--    rev = "fda9f4b3db97ccb243fcbed2ce280eb4135d705b";
--    sha256 = "CvuZLOBksIl/lS6LaqOIuzNvX3ihlIPjI3Eqwo7YJH0=";
-+    repo = "libutp";
-+    rev = "9cb9f9c4f0073d78b08d6542cebaea6564ecadfe";
-+    sha256 = "dpbX1h/gpuVIAXC4hwwuRwQDJ0pwVVEsgemOVN0Dv9Q=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "transmission3";
++  version = "3.00";
++
++  src = fetchFromGitHub {
++    owner = "transmission";
++    repo = "transmission";
++    rev = finalAttrs.version;
++    sha256 = "0ccg0km54f700x9p0jsnncnwvfnxfnxf7kcm7pcx1cj0vw78924z";
++    fetchSubmodules = true;
++  };
++
++  patches = [
++    # fix build with openssl 3.0
++    (fetchurl {
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/net-p2p/transmission/files/transmission-3.00-openssl-3.patch";
++      hash = "sha256-peVrkGck8AfbC9uYNfv1CIu1alIewpca7A6kRXjVlVs=";
++    })
++  ];
++
 +  nativeBuildInputs = [
++    pkg-config
 +    cmake
 +  ];
 +
-+  passthru = {
-+    updateScript = unstableGitUpdater {
-+      branch = "post-3.4-transmission";
-+    };
++  buildInputs = [
++    openssl
++    curl
++    libevent
++    zlib
++    pcre
++    libb64
++    libutp
++    miniupnpc
++    dht
++    libnatpmp
++  ] ++ lib.optionals stdenv.isLinux [
++    inotify-tools
++  ] ++ lib.optionals stdenv.isDarwin [
++    libiconv
++  ];
++
++  cmakeFlags = [
++    "-DENABLE_MAC=OFF" # requires xcodebuild
++    "-DENABLE_GTK=OFF"
++    "-DENABLE_QT=OFF"
++    "-DENABLE_DAEMON=ON"
++    "-DENABLE_CLI=OFF"
++    "-DINSTALL_LIB=ON"
++  ];
++
++  meta = {
++    description = "Old version of libtransmission library for apps that depend on it";
++    homepage = "http://www.transmissionbt.com/";
++    license = lib.licenses.gpl2Plus; # parts are under MIT
++    maintainers = with lib.maintainers; [ ];
++    platforms = lib.platforms.unix;
 +  };
- 
-   meta = with lib; {
-     description = "uTorrent Transport Protocol library";
-diff --git a/pkgs/applications/networking/p2p/torrential/default.nix b/pkgs/applications/networking/p2p/torrential/default.nix
-index cfc10c3f7466..7322255d44a3 100644
---- a/pkgs/applications/networking/p2p/torrential/default.nix
-+++ b/pkgs/applications/networking/p2p/torrential/default.nix
-@@ -18,7 +18,7 @@
- , libgee
- , libnatpmp
- , libtransmission
--, libutp
-+, libutp_3_3
- , miniupnpc
- , openssl
- , pantheon
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     libgee
-     libnatpmp
-     libtransmission
--    libutp
-+    libutp_3_3
-     miniupnpc
-     openssl
-     pantheon.granite7
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index 14127e552d91..1e431a35b692 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -12,7 +12,7 @@
- , zlib
- , pcre
- , libb64
--, libutp
-+, libutp_3_3
- , miniupnpc
- , dht
- , libnatpmp
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     pcre
-     libb64
--    libutp
-+    libutp_3_3
-     miniupnpc
-     dht
-     libnatpmp
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec146342702a..cc1d7089e636 100644
+index cc1d7089e636..8a64f771d1b0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32469,6 +32469,8 @@ with pkgs;
+@@ -34992,6 +34992,7 @@ with pkgs;
+   transcribe = callPackage ../applications/audio/transcribe { };
  
-   libutp = callPackage ../applications/networking/p2p/libutp { };
- 
-+  libutp_3_3 = callPackage ../applications/networking/p2p/libutp/3.3.nix { };
-+
-   lifelines = callPackage ../applications/misc/lifelines { };
- 
-   liferea = callPackage ../applications/networking/newsreaders/liferea { };
+   transmission = callPackage ../applications/networking/p2p/transmission { };
++  transmission_3 = callPackage ../applications/networking/p2p/transmission/3.x.nix { };
+   libtransmission = transmission.override {
+     installLib = true;
+     enableDaemon = false;
