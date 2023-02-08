@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Wed, 08 Feb 2023 20:39:56 +0000
-Message-ID: <175000.rc1100657627@nixpkgs.nixlore.dev>
-In-Reply-To: <175000.rc1100610398@nixpkgs.nixlore.dev>
-References: <175000@nixpkgs.nixlore.dev> <175000.rc1100610398@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 20:52:46 +0000
+Message-ID: <175000.rc1100668422@nixpkgs.nixlore.dev>
+In-Reply-To: <175000.rc1100611811@nixpkgs.nixlore.dev>
+References: <175000@nixpkgs.nixlore.dev> <175000.rc1100611811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1100657627
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1100668422
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,221 @@
 > [...]
 > +
-> +        # Install plugins
-> +        ln -sfT ${cfg.package}/lib ${cfg.dataDir}/lib
-> +        ln -sfT ${cfg.package}/modules ${cfg.dataDir}/modules
+> +        # Note that we copy config files from the nix store instead of symbolically linking them
+> +        # because otherwise X-Pack Security will raise the following exception:
+> +        # java.security.AccessControlException:
+> +        # access denied ("java.io.FilePermission" "/var/lib/opensearch/config/opensearch.yml" "read")
 > +
-> +        # opensearch needs to create the opensearch.keystore in the config directory
-> +        # so this directory needs to be writable.
-> +        mkdir -m 0700 -p ${configDir}
+> +        cp ${opensearchYml} ${configDir}/opensearch.yml
+> +        cat ${configDir}/opensearch.yml
 
-I wouldn't insist on using tmpfiles, they're a bit on the painful end of things.
+AHH yes. It was for debugging. I removed it
