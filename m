@@ -1,41 +1,47 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boundary: 0.11.0 -> 0.12.0
-Date: Wed, 08 Feb 2023 22:19:53 +0000
-Message-ID: <215391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boundary: 0.11.0 -> 0.12.0
+Date: Wed, 08 Feb 2023 22:19:54 +0000
+Message-ID: <215391.patch.43a86a8daa15@nixpkgs.nixlore.dev>
+In-Reply-To: <215391@nixpkgs.nixlore.dev>
+References: <215391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215391/commits/43a86a8daa15a4a9a1dcd0466f907e04d2847763
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/hashicorp/boundary/blob/v0.12.0/CHANGELOG.md
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215391
-base-commit: 72c236b163c28788580c36502ee1d32d518b2f66
+ pkgs/tools/networking/boundary/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+index 3721944575f4..930b82b18fd1 100644
+--- a/pkgs/tools/networking/boundary/default.nix
++++ b/pkgs/tools/networking/boundary/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "boundary";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src =
+     let
+@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
+         aarch64-darwin = "darwin_arm64";
+       };
+       sha256 = selectSystem {
+-        x86_64-linux = "sha256-Dje9uSdE0KBX6bqx4nOtkzeeZvlHFqIlETAEbnw2tp0=";
+-        aarch64-linux = "sha256-0eSqfTwViFdDEoQ5kKjmJI+3jfmk1ZwJQh/UIM7LsA4=";
+-        x86_64-darwin = "sha256-9cxBdp4BxwtfSsvRr5ZSCeMWvttf1r8WaNV38DG0Iog=";
+-        aarch64-darwin = "sha256-04Jhvu742jx3yNCLVa1rbgS1A+Zb7CCuYkQ5OyQbVc0=";
++        x86_64-linux = "sha256-x/uDKxA1xglMNtHKRINOYGtseM31d3UL5O3wk5+rW4E=";
++        aarch64-linux = "sha256-wS5H97iHY0s9e9WHo2rYINJaEBcngmFhcfK9uzS6Ouo=";
++        x86_64-darwin = "sha256-xbBUZlhvdoT0SHqjm+gaWbdXJWoJ7LBy+YbV+0Dsl0c=";
++        aarch64-darwin = "sha256-EagFwNPMvbYu90PkX+gmqZL/PdcVZTyzxZO1GZZh3OA=";
+       };
+     in
+     fetchzip {
