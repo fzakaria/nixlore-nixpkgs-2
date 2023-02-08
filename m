@@ -1,64 +1,86 @@
 From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pythonPackages.cachew: init at 0.11.0
-Date: Wed, 08 Feb 2023 01:38:31 +0000
-Message-ID: <215228.patch.1d25b06da77f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.HPI: init at 0.0.20200417
+Date: Wed, 08 Feb 2023 01:38:32 +0000
+Message-ID: <215228.patch.6fba6b0c5643@nixpkgs.nixlore.dev>
 In-Reply-To: <215228@nixpkgs.nixlore.dev>
 References: <215228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215228/commits/1d25b06da77f48be0a5990852d2aeac84a8b7244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215228/commits/6fba6b0c5643db5e139c3c71be6e6048fb00a715
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cachew/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/cachew/default.nix
+ .../python-modules/HPI/default.nix            | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/HPI/default.nix
 
-diff --git a/pkgs/development/python-modules/cachew/default.nix b/pkgs/development/python-modules/cachew/default.nix
+diff --git a/pkgs/development/python-modules/HPI/default.nix b/pkgs/development/python-modules/HPI/default.nix
 new file mode 100644
-index 000000000000..680ce827edc9
+index 000000000000..8cb808656fca
 --- /dev/null
-+++ b/pkgs/development/python-modules/cachew/default.nix
-@@ -0,0 +1,25 @@
-+{ buildPythonPackage, fetchPypi, lib, appdirs, sqlalchemy, setuptools-scm }:
++++ b/pkgs/development/python-modules/HPI/default.nix
+@@ -0,0 +1,47 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, appdirs
++, click
++, decorator
++, logzero
++, lxml 
++, more-itertools
++, mypy
++, orjson
++, pandas
++, pytz
++, setuptools-scm
++}:
 +
 +buildPythonPackage rec {
-+  pname = "cachew";
-+  version = "0.11.0";
-+
-+  nativeBuildInputs = [ setuptools-scm ];
-+
-+  propagatedBuildInputs = [ appdirs sqlalchemy ];
-+
-+  doCheck = true;
++  pname = "HPI";
++  version = "0.0.20200417";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-4qjgvffInKRpKST9xbwwC2+m8h3ups0ZePyJLUU+KhA=";
++    sha256 = "sha256-cozMmfBF7D1qCZFjf48wRQaeN4MhdHAAxS8tGp/krK8=";
 +  };
 +
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = [
++    appdirs
++    click
++    decorator
++    logzero
++    lxml
++    more-itertools
++    mypy
++    orjson
++    pandas
++    pytz
++  ];
++
 +  meta = with lib; {
-+    description =
-+      "Transparent and persistent cache/serialization powered by type hints";
-+    homepage = "https://github.com/karlicoss/cachew";
++    description = "Human programming interface";
++    homepage = "https://beepb00p.xyz/hpi.html";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ qbit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c672707b90ef..92fea0691668 100644
+index 92fea0691668..4cdd675dd7d4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1513,6 +1513,8 @@ self: super: with self; {
+@@ -4378,6 +4378,8 @@ self: super: with self; {
  
-   cachetools = callPackage ../development/python-modules/cachetools { };
+   hpccm = callPackage ../development/python-modules/hpccm { };
  
-+  cachew = callPackage ../development/python-modules/cachew { };
++  HPI = callPackage ../development/python-modules/HPI { };
 +
-   cachey = callPackage ../development/python-modules/cachey { };
+   hs-dbus-signature = callPackage ../development/python-modules/hs-dbus-signature { };
  
-   cachy = callPackage ../development/python-modules/cachy { };
+   hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };
