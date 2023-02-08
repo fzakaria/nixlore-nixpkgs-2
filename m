@@ -1,21 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cursors: init at 2021-11-26
-Date: Mon, 30 Jan 2023 09:00:04 +0000
-Message-ID: <175959.r1273875583@nixpkgs.nixlore.dev>
-In-Reply-To: <175959@nixpkgs.nixlore.dev>
-References: <175959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init module Matrix<->WhatsApp Bridge
+Date: Wed, 08 Feb 2023 06:40:27 +0000
+Message-ID: <176025.rc1099718713@nixpkgs.nixlore.dev>
+In-Reply-To: <176025.rc962895796@nixpkgs.nixlore.dev>
+References: <176025@nixpkgs.nixlore.dev> <176025.rc962895796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175959#pullrequestreview-1273875583
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176025#discussion_r1099718713
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +
+> +    users.groups.mautrix-whatsapp = { };
+> +    users.users.mautrix-whatsapp = {
+> +      isSystemUser = true;
+> +      group = "mautrix-whatsapp";
+> +      home = dataDir;
+> +    };
+> +    services.matrix-synapse.settings.app_service_config_files = [ "${registrationFile}" ];
 
-Result of `nixpkgs-review pr 175959` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- graphite-cursors
+Generation of the registration file could be moved to a separate unit, that matrix-synapse is made to depend on.
