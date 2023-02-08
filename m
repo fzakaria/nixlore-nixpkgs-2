@@ -1,39 +1,20 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: 2.24.2 -> 2.26.3
-Date: Wed, 08 Feb 2023 13:57:48 +0000
-Message-ID: <215310.patch.9d7af0878d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <215310@nixpkgs.nixlore.dev>
-References: <215310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-22.11] xorg.libX11: 1.8.1 -> 1.8.3
+Date: Wed, 08 Feb 2023 13:59:03 +0000
+Message-ID: <215311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215310/commits/9d7af0878d1f7fc90c17762c12e71ecd1f264d21
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215311
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/libsdl-org/SDL/releases/tag/release-2.26.3
+Bot-based backport to `staging-22.11`, triggered by a label in #212229.
 
-Diff: https://github.com/libsdl-org/SDL/compare/release-2.24.2...release-2.26.3
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index f601e101660d..91f0af4e7ea1 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -57,11 +57,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "SDL2";
--  version = "2.24.2";
-+  version = "2.26.3";
- 
-   src = fetchurl {
-     url = "https://www.libsdl.org/release/${pname}-${version}.tar.gz";
--    sha256 = "sha256-s17wqAKwnZDtOt0NysDpWCCAQgKRT1u3sP63EPGhMp8=";
-+    sha256 = "sha256-xmEgWlU7fSUkJfS3Uf8TIJ5eAguHa7+hWYSUr2F5AFc=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [ "out" "dev" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/215311
+base-commit: 37836e616a46e1f2e8458184d6f6969a6c0d7f60
