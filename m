@@ -1,32 +1,25 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/swap: require mkswap when encrypted
-Date: Wed, 08 Feb 2023 21:54:45 +0000
-Message-ID: <215386.patch.6891d570e3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <215386@nixpkgs.nixlore.dev>
-References: <215386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yubikey-manager: 5.0.0 -> 5.0.1
+Date: Wed, 08 Feb 2023 21:59:35 +0000
+Message-ID: <215271.rc1100724331@nixpkgs.nixlore.dev>
+In-Reply-To: <215271.rc1099814921@nixpkgs.nixlore.dev>
+References: <215271@nixpkgs.nixlore.dev> <215271.rc1099814921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215386/commits/6891d570e3a44e9e29825eb1fe0d2eb77cde2a1a
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215271#discussion_r1100724331
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the mkswap service manages a dm/luks block device when randomEncryption
-is enabled, and is not an optional dependency of the swap unit
----
- nixos/modules/config/swap.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
+> @@ -10,19 +10,19 @@
+>  }:
+>  let
+>    vendorHashes = {
+> -    x86_64-linux = "sha256-BwhWA8N0S55XkljDKPNkDhsj0QSpmJJ5MwEnrPjymS8=";
+> -    aarch64-linux = "sha256-T1aGz3+2Sls+rkUVDUo39Ky2igg+dxGSUaf3qpV7ovQ=";
+> +    x86_64-linux = "sha256-Upe0cEDG02RJD50Ht9VNMwkelsJHX8zOuJZssAhMuMY=";
+> +    aarch64-linux = "sha256-Upe0cEDG02RJD50Ht9VNMwkelsJHX8zOuJZssAhMuMY=";
 
-diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-index 20db5f8a40a4..cdc8d673ee12 100644
---- a/nixos/modules/config/swap.nix
-+++ b/nixos/modules/config/swap.nix
-@@ -277,6 +277,7 @@ in
-             # avoid this race condition.
-             after = [ "systemd-modules-load.service" ];
-             wantedBy = [ "${realDevice'}.swap" ];
-+            requiredBy = lib.optionals sw.randomEncryption.enable [ "${realDevice'}.swap" ];
-             before = [
-               "${realDevice'}.swap"
-               "shutdown.target"
+Thanks! I thought using `pkgsCross` would work but apparently not. Is there a way to get the SHA for an arch I don't have a device for without ofborg?
