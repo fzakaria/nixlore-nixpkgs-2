@@ -1,73 +1,116 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/22] nixos-render-docs: add the .keycap class
-Date: Wed, 08 Feb 2023 15:18:14 +0000
-Message-ID: <215324.patch.4b06b8213047@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/22] nixos-render-docs: promote heading id extraction to a core rule
+Date: Wed, 08 Feb 2023 15:18:15 +0000
+Message-ID: <215324.patch.fd9f6c750123@nixpkgs.nixlore.dev>
 In-Reply-To: <215324@nixpkgs.nixlore.dev>
 References: <215324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215324/commits/4b06b8213047c90965abe5f247dc8dbedb26a17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215324/commits/fd9f6c75012355a24c628f6f50e6486acf5c625f
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this lets us parse the `[F12]{.keycap}` syntax we recently introduced to
-the nixos manual markdown sources. the docbook renderer emits the keycap
-element for this class, the manpage renderer will reject it because it's
-not entirely clear what to do with it: while html has <kbd> mandoc has
-nothing of the sort, and with no current occurences in options doc we
-don't have to settle on a (potentially bad) way to render these.
+this should've been a core rule from the beginning. not being a core
+rule made it always run after smartquotes and replacements, which
+could've wrecked the id.
 ---
- .../src/nixos_render_docs/docbook.py          | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../src/nixos_render_docs/md.py               | 29 ++++++++-------
+ .../src/tests/test_plugins.py                 | 36 +++++++++++++++++++
+ 2 files changed, 53 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py
-index 07fdfb3d46d1..1f0e07650e20 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/docbook.py
-@@ -34,12 +34,14 @@ class DocBookRenderer(Renderer):
-     _link_tags: list[str]
-     _deflists: list[Deflist]
-     _headings: list[Heading]
-+    _attrspans: list[str]
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
+index ca0dec21244d..3ade8f683703 100644
+--- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
++++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/md.py
+@@ -351,6 +351,22 @@ def _block_comment_plugin(md: markdown_it.MarkdownIt) -> None:
  
-     def __init__(self, manpage_urls: Mapping[str, str], parser: Optional[markdown_it.MarkdownIt] = None):
-         super().__init__(manpage_urls, parser)
-         self._link_tags = []
-         self._deflists = []
-         self._headings = []
-+        self._attrspans = []
+ _HEADER_ID_RE = re.compile(r"\s*\{\s*\#([\w-]+)\s*\}\s*$")
  
-     def render(self, tokens: Sequence[Token], options: OptionsDict,
-                env: MutableMapping[str, Any]) -> str:
-@@ -214,16 +216,23 @@ class DocBookRenderer(Renderer):
-         raise NotImplementedError("md node not supported yet", token)
-     def attr_span_begin(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                         env: MutableMapping[str, Any]) -> str:
--        # we currently support *only* inline anchors (and no attributes at all).
--        id_part = ""
-+        # we currently support *only* inline anchors and the special .keycap class to produce
-+        # <keycap> docbook elements.
-+        (id_part, class_part) = ("", "")
-         if s := token.attrs.get('id'):
-             id_part = f'<anchor xml:id={quoteattr(cast(str, s))} />'
--        if 'class' in token.attrs:
--            return super().attr_span_begin(token, tokens, i, options, env)
--        return id_part
-+        if s := token.attrs.get('class'):
-+            if s == 'keycap':
-+                class_part = "<keycap>"
-+                self._attrspans.append("</keycap>")
-+            else:
-+                return super().attr_span_begin(token, tokens, i, options, env)
-+        else:
-+            self._attrspans.append("")
-+        return id_part + class_part
-     def attr_span_end(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                         env: MutableMapping[str, Any]) -> str:
--        return ""
-+        return self._attrspans.pop()
-     def ordered_list_open(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-                           env: MutableMapping[str, Any]) -> str:
-         start = f' startingnumber="{token.attrs["start"]}"' if 'start' in token.attrs else ""
++def _heading_ids(md: markdown_it.MarkdownIt) -> None:
++    def heading_ids(state: markdown_it.rules_core.StateCore) -> None:
++        tokens = state.tokens
++        # this is purposely simple and doesn't support classes or other kinds of attributes.
++        for (i, token) in enumerate(tokens):
++            if token.type == 'heading_open':
++                children = tokens[i + 1].children
++                assert children is not None
++                if len(children) == 0 or children[-1].type != 'text':
++                    continue
++                if m := _HEADER_ID_RE.search(children[-1].content):
++                    tokens[i].attrs['id'] = m[1]
++                    children[-1].content = children[-1].content[:-len(m[0])].rstrip()
++
++    md.core.ruler.before("replacements", "heading_ids", heading_ids)
++
+ class Converter(ABC):
+     __renderer__: Callable[[Mapping[str, str], markdown_it.MarkdownIt], Renderer]
+ 
+@@ -378,21 +394,10 @@ class Converter(ABC):
+         self._md.use(_attr_span_plugin)
+         self._md.use(_inline_comment_plugin)
+         self._md.use(_block_comment_plugin)
++        self._md.use(_heading_ids)
+         self._md.enable(["smartquotes", "replacements"])
+ 
+     def _post_parse(self, tokens: list[Token]) -> list[Token]:
+-        for i in range(0, len(tokens)):
+-            # parse header IDs. this is purposely simple and doesn't support
+-            # classes or other inds of attributes.
+-            if tokens[i].type == 'heading_open':
+-                children = tokens[i + 1].children
+-                assert children is not None
+-                if len(children) == 0 or children[-1].type != 'text':
+-                    continue
+-                if m := _HEADER_ID_RE.search(children[-1].content):
+-                    tokens[i].attrs['id'] = m[1]
+-                    children[-1].content = children[-1].content[:-len(m[0])].rstrip()
+-
+         # markdown-it signifies wide lists by setting the wrapper paragraphs
+         # of each item to hidden. this is not useful for our stylesheets, which
+         # signify this with a special css class on list elements instead.
+diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
+index 11fd23e6e38f..ff5eea97700d 100644
+--- a/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
++++ b/pkgs/tools/nix/nixos-render-docs/src/tests/test_plugins.py
+@@ -348,3 +348,39 @@ def test_block_comment() -> None:
+     assert c._parse("<!--\na\n-->") == []
+     assert c._parse("<!--\n\na\n\n-->") == []
+     assert c._parse("<!--\n\n```\n\n\n```\n\n-->") == []
++
++def test_heading_attributes() -> None:
++    c = Converter({})
++    assert c._parse("# foo *bar* {#hid}") == [
++        Token(type='heading_open', tag='h1', nesting=1, attrs={'id': 'hid'}, map=[0, 1], level=0,
++              children=None, content='', markup='#', info='', meta={}, block=True, hidden=False),
++        Token(type='inline', tag='', nesting=0, attrs={}, map=[0, 1], level=1,
++              content='foo *bar* {#hid}', markup='', info='', meta={}, block=True, hidden=False,
++              children=[
++                  Token(type='text', tag='', nesting=0, attrs={}, map=None, level=0, children=None,
++                        content='foo ', markup='', info='', meta={}, block=False, hidden=False),
++                  Token(type='em_open', tag='em', nesting=1, attrs={}, map=None, level=0, children=None,
++                        content='', markup='*', info='', meta={}, block=False, hidden=False),
++                  Token(type='text', tag='', nesting=0, attrs={}, map=None, level=1, children=None,
++                        content='bar', markup='', info='', meta={}, block=False, hidden=False),
++                  Token(type='em_close', tag='em', nesting=-1, attrs={}, map=None, level=0, children=None,
++                        content='', markup='*', info='', meta={}, block=False, hidden=False),
++                  Token(type='text', tag='', nesting=0, attrs={}, map=None, level=0, children=None,
++                        content='', markup='', info='', meta={}, block=False, hidden=False)
++              ]),
++        Token(type='heading_close', tag='h1', nesting=-1, attrs={}, map=None, level=0, children=None,
++              content='', markup='#', info='', meta={}, block=True, hidden=False)
++    ]
++    assert c._parse("# foo--bar {#id-with--double-dashes}") == [
++        Token(type='heading_open', tag='h1', nesting=1, attrs={'id': 'id-with--double-dashes'}, map=[0, 1],
++              level=0, children=None, content='', markup='#', info='', meta={}, block=True, hidden=False),
++        Token(type='inline', tag='', nesting=0, attrs={}, map=[0, 1], level=1,
++              content='foo--bar {#id-with--double-dashes}', markup='', info='', meta={}, block=True,
++              hidden=False,
++              children=[
++                  Token(type='text', tag='', nesting=0, attrs={}, map=None, level=0, children=None,
++                        content='foo–bar', markup='', info='', meta={}, block=False, hidden=False)
++              ]),
++        Token(type='heading_close', tag='h1', nesting=-1, attrs={}, map=None, level=0, children=None,
++              content='', markup='#', info='', meta={}, block=True, hidden=False)
++    ]
