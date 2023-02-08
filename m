@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lens: add aarch64-darwin support
-Date: Tue, 07 Feb 2023 17:53:30 +0000
-Message-ID: <205348.rc1099011715@nixpkgs.nixlore.dev>
-In-Reply-To: <205348@nixpkgs.nixlore.dev>
-References: <205348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabref: 5.7 -> 5.9
+Date: Wed, 08 Feb 2023 13:41:52 +0000
+Message-ID: <205299.rc1100157996@nixpkgs.nixlore.dev>
+In-Reply-To: <205299.rc1090616340@nixpkgs.nixlore.dev>
+References: <205299@nixpkgs.nixlore.dev> <205299.rc1090616340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205348#discussion_r1099011715
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205299#discussion_r1100157996
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -30134,7 +30134,11 @@ with pkgs;
-> [...]
->    legitify = callPackage ../development/tools/legitify { };
+> @@ -30323,7 +30323,7 @@ with pkgs;
+>    };
 >  
-> -  lens = callPackage ../applications/networking/cluster/lens { };
-> +  lens =
-> +    if stdenv.isDarwin then
-> +      callPackage ../applications/networking/cluster/lens/darwin.nix { }
-> +    else
-> +      callPackage ../applications/networking/cluster/lens { };
+>    jabref = callPackage ../applications/office/jabref {
+> -    jdk = javaPackages.compiler.openjdk18;
+> +    jdk = jdk19;
 
-I would prefer moving this logic to `default.nix`, while renaming the original `default.nix` to `linux.nix`.
+https://github.com/JabRef/jabref/blob/v5.9/build.gradle#L44 It's 19.
