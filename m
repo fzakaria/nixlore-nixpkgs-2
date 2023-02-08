@@ -1,12 +1,12 @@
 From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workbench: init at 43.3
-Date: Wed, 08 Feb 2023 09:17:43 +0000
-Message-ID: <208866.rc1099856432@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 09:22:21 +0000
+Message-ID: <208866.rc1099861844@nixpkgs.nixlore.dev>
 In-Reply-To: <208866.patch.17de7db78367@nixpkgs.nixlore.dev>
 References: <208866@nixpkgs.nixlore.dev> <208866.patch.17de7db78367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208866#discussion_r1099856432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208866#discussion_r1099861844
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/workbench/default.nix b/pkgs/development/tools/workbench/default.nix
 > @@ -0,0 +1,91 @@
 > [...]
-> +, librest_1_0
-> +, libgweather
-> +, geoclue2
-> +, wrapGAppsHook4
-> +, desktop-file-utils
-> +, libshumate
-> +, libsecret
-> +, libsoup_3
+> +    gsettings-desktop-schemas
+> +    gtk4
+> +    libshumate
+> +    libgweather
+> +    libadwaita
+> +    librest_1_0
+> +    libsecret
+> +    libsoup_3
 
 ```suggestion
-, libsoup_3
-, vte-gtk4
-, gtksourceview5
+    libsoup_3
+    vte-gtk4
+    gtksourceview5
 ```
