@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Wed, 08 Feb 2023 01:12:42 +0000
-Message-ID: <213403.rc1099514723@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 01:16:29 +0000
+Message-ID: <213403.rc1099517597@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.patch.a89efdfbda29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1099514723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1099517597
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,24 @@ Content-Transfer-Encoding: 8bit
 > @@ -116,6 +116,65 @@ On Linux, `stdenv` also includes the `patchelf` utility.
 > [...]
 > +
-> +Dependencies needed only to run tests are similarly classified between native (executed during build) and non-native (executed at runtime):
-> +- `nativeCheckInputs` for test tools needed on `$PATH` (like `ctest`) and [setup hooks](#ssec-setup-hooks) (for example [`pytestCheckHook`](#python))
-> +- `checkInputs` for libraries linked into test executables (for example the `qcheck` OCaml package)
+> +  doCheck = true;
+> +  nativeCheckInputs = [ util-linux qemu ];
+> +  checkPhase = '' [elided] '';
+> +}
+> +```
 > +
-> +These dependencies are only injected when `doCheck` is set to `true`.
-> +
-> +Consider for example this simplified derivation for `solo5`, a sandboxing tool:
+> +`makeWrapper` is a setup hook, i.e. a shell script sourced by the generic builder of `stdenv`. It is thus executed during build and must be added to `nativeBuildInputs`. `pkg-config` is a build tool which the configure script of `solo5` expects to be on `$PATH` during build: therefore, it must be added to `nativeBuildInputs`. `libseccomp` is a library referenced by `$out/bin/solo5-elftool`. As it is used at runtime, it must be added to `buildInputs`. Tests need `qemu` and `getopt` (from `util-linux`) on `$PATH`, these must be added to `nativeCheckInputs`.
 
 ```suggestion
-#### Example
-
-Consider this simplified derivation for `solo5`, a sandboxing tool:
+- `makeWrapper` is a setup hook, i.e., a shell script sourced by the generic builder of `stdenv`.
+  It is thus executed during the build and must be added to `nativeBuildInputs`.
+- `pkg-config` is a build tool which the configure script of `solo5` expects to be on `$PATH` during the build:
+  therefore, it must be added to `nativeBuildInputs`.
+- `libseccomp` is a library referenced by `$out/bin/solo5-elftool`.
+  As it is used at runtime, it must be added to `buildInputs`.
+- Tests need `qemu` and `getopt` (from `util-linux`) on `$PATH`, these must be added to `nativeCheckInputs`.
 ```
 
-Since the example is huge and the text before is quite long, it's worth having a subsection we can link to.
+Since you're listing things, and there is lots of information, it would be nice to give it appropriate visual structure.
+
+In any case [we recommend breaking markdown lines at sentence boundaries](https://nix.dev/contributing/documentation#markdown), because it makes edits, reviews, and diffs much more convenient.
