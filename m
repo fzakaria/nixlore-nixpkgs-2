@@ -1,15 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: 2022.4 -> 2023
+Subject: Re: [PATCH 0/1] python310Packages.azure-mgmt-datalake-store: 0.5.0 -> 1.0.0
 Date: Wed, 08 Feb 2023 15:47:34 +0000
-Message-ID: <215303.c1422833145@nixpkgs.nixlore.dev>
-In-Reply-To: <215303@nixpkgs.nixlore.dev>
-References: <215303@nixpkgs.nixlore.dev>
+Message-ID: <215317.c1422833146@nixpkgs.nixlore.dev>
+In-Reply-To: <215317@nixpkgs.nixlore.dev>
+References: <215317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215303#issuecomment-1422833145
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215317#issuecomment-1422833146
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds without problems in nixpkgs-review. LGTM
+@ofborg build azure-cli
