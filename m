@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Wed, 08 Feb 2023 16:46:06 +0000
-Message-ID: <213403.rc1100409738@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 16:48:33 +0000
+Message-ID: <213403.rc1100412568@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.rc1099507289@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.rc1099507289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1100409738
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1100412568
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Add dependencies to `nativeBuildInputs` if they are executed during the build:
 
-So saying "needed" is less wrong, isn't it?
+We do not want to add the runtime libraries to `nativeBuildInputs`, even though they are already “needed” for linking during the build.
