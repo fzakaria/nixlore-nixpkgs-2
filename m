@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.promnesia: init at 1.1.20230129
-Date: Wed, 08 Feb 2023 02:02:26 +0000
-Message-ID: <215228.rc1099557372@nixpkgs.nixlore.dev>
-In-Reply-To: <215228.patch.31a85cd99058@nixpkgs.nixlore.dev>
-References: <215228@nixpkgs.nixlore.dev> <215228.patch.31a85cd99058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] openvscode-server: 1.74.3 -> 1.75.0
+Date: Wed, 08 Feb 2023 02:02:32 +0000
+Message-ID: <215231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215228#discussion_r1099557372
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215231
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/HPI/default.nix b/pkgs/development/python-modules/HPI/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    lxml
-> +    more-itertools
-> +    mypy
-> +    orjson
-> +    pandas
-> +    pytz
-> +  ];
-> +
+Bot-based backport to `release-22.11`, triggered by a label in #214985.
 
-Missing `pytestCheckHook` to run tests.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215231
+base-commit: f666dd488f00e1c93ce6fb9bd6b406bc3f38ffaa
