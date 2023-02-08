@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Wed, 08 Feb 2023 09:09:47 +0000
-Message-ID: <213832.rc1099846933@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 09:15:38 +0000
+Message-ID: <213832.rc1099854053@nixpkgs.nixlore.dev>
 In-Reply-To: <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
 References: <213832@nixpkgs.nixlore.dev> <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1099846933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1099854053
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/ocaml-modules/lem/default.nix b/pkgs/development/ocaml-modules/lem/default.nix
 > @@ -0,0 +1,45 @@
 > [...]
+> +    rev = version;
 > +    hash = "sha256-ZQgcuIVRkJS0KtpzjbO4OPHGg6B0TadWA6XpRir30y8=";
 > +  };
 > +
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ makeWrapper ocamlbuild findlib ocaml ];
 > +  buildInputs = [ ncurses num ];
-> +  propagatedBuildInputs = [ zarith ];
 
-Why isn’t `num` also propagated?
+Is `ncurses` really needed?
