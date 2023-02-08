@@ -1,32 +1,45 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] make-initrd-ng: document wrapped file behavior
-Date: Wed, 08 Feb 2023 21:20:55 +0000
-Message-ID: <215381.patch.d01bc6f9cb7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/console,nixos/systemd-initrd: remove now-unnecessary wrapped bin inclusions
+Date: Wed, 08 Feb 2023 21:20:56 +0000
+Message-ID: <215381.patch.1fa1b58c2521@nixpkgs.nixlore.dev>
 In-Reply-To: <215381@nixpkgs.nixlore.dev>
 References: <215381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215381/commits/d01bc6f9cb7b0b1851fdd80ab45eaccc07e9730d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215381/commits/1fa1b58c2521cc8aa2e4eca41e1422df4724e199
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/kernel/make-initrd-ng/README.md | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/config/console.nix             | 1 -
+ nixos/modules/system/boot/systemd/initrd.nix | 3 ---
+ 2 files changed, 4 deletions(-)
 
-diff --git a/pkgs/build-support/kernel/make-initrd-ng/README.md b/pkgs/build-support/kernel/make-initrd-ng/README.md
-index 741eba67e43f..d92b7eab7fe1 100644
---- a/pkgs/build-support/kernel/make-initrd-ng/README.md
-+++ b/pkgs/build-support/kernel/make-initrd-ng/README.md
-@@ -38,6 +38,9 @@ object is copied depends on its type.
-    - If it is *also* an ELF file, then all of its direct shared
-      library dependencies are also listed as objects to be copied.
+diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
+index 854d7acf9232..f5db5dc5dfc1 100644
+--- a/nixos/modules/config/console.nix
++++ b/nixos/modules/config/console.nix
+@@ -168,7 +168,6 @@ in
+           "${config.boot.initrd.systemd.package.kbd}/bin/setfont"
+           "${config.boot.initrd.systemd.package.kbd}/bin/loadkeys"
+           "${config.boot.initrd.systemd.package.kbd.gzip}/bin/gzip" # Fonts and keyboard layouts are compressed
+-          "${config.boot.initrd.systemd.package.kbd.gzip}/bin/.gzip-wrapped"
+         ] ++ optionals (hasPrefix builtins.storeDir cfg.font) [
+           "${cfg.font}"
+         ] ++ optionals (hasPrefix builtins.storeDir cfg.keyMap) [
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 620d76aef20d..08b90efe140d 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -427,9 +427,6 @@ in {
+         # fido2 support
+         "${cfg.package}/lib/cryptsetup/libcryptsetup-token-systemd-fido2.so"
+         "${pkgs.libfido2}/lib/libfido2.so.1"
+-
+-        # the unwrapped systemd-cryptsetup executable
+-        "${cfg.package}/lib/systemd/.systemd-cryptsetup-wrapped"
+       ] ++ jobScripts;
  
-+   - If an unwrapped file exists as `.[filename]-wrapped`, then it is
-+     also listed as an object to be copied.
-+
- 2. A directory's direct children are listed as objects to be copied,
-    and a directory at the same absolute path in the initrd is created.
- 
+       targets.initrd.aliases = ["default.target"];
