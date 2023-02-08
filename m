@@ -1,21 +1,34 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.screenlogicpy: 0.7.0 -> 0.7.1
-Date: Wed, 08 Feb 2023 10:25:13 +0000
-Message-ID: <215281.c1422368713@nixpkgs.nixlore.dev>
-In-Reply-To: <215281@nixpkgs.nixlore.dev>
-References: <215281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.angr: 9.2.36 -> 9.2.37
+Date: Wed, 08 Feb 2023 10:26:10 +0000
+Message-ID: <215280.c1422369959@nixpkgs.nixlore.dev>
+In-Reply-To: <215280@nixpkgs.nixlore.dev>
+References: <215280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215281#issuecomment-1422368713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215280#issuecomment-1422369959
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 215280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  16 packages built:
 
-- home-assistant-component-tests.screenlogic
-- python310Packages.screenlogicpy
-- python311Packages.screenlogicpy
+- python310Packages.ailment
+- python310Packages.angr
+- python310Packages.angrcli
+- python310Packages.angrop
+- python310Packages.archinfo
+- python310Packages.claripy
+- python310Packages.cle
+- python310Packages.pyvex
+- python311Packages.ailment
+- python311Packages.angr
+- python311Packages.angrcli
+- python311Packages.angrop
+- python311Packages.archinfo
+- python311Packages.claripy
+- python311Packages.cle
+- python311Packages.pyvex
