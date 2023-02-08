@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.6.6 -> 3.7.1
-Date: Wed, 08 Feb 2023 10:16:25 +0000
-Message-ID: <215267.c1422356572@nixpkgs.nixlore.dev>
-In-Reply-To: <215267@nixpkgs.nixlore.dev>
-References: <215267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.peaqevcore: 11.1.2 -> 11.2.0
+Date: Wed, 08 Feb 2023 10:18:39 +0000
+Message-ID: <215278.c1422359710@nixpkgs.nixlore.dev>
+In-Reply-To: <215278@nixpkgs.nixlore.dev>
+References: <215278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215267#issuecomment-1422356572
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215278#issuecomment-1422359710
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> See changelog [nextcloud/desktop@`v3.7.1` (release)](https://github.com/nextcloud/desktop/releases/tag/v3.7.1)
+Result of `nixpkgs-review pr 215278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't want to call that git log a changelog. I found something readable on the forums: https://help.nextcloud.com/t/desktop-client-3-7-with-new-share-dialog-better-syncing-and-more/155010
+  2 packages built:
+
+- python310Packages.peaqevcore
+- python311Packages.peaqevcore
