@@ -1,40 +1,44 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "SubhrajyotiSen" <subhrajyoti12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kotlin-native: 1.8.0 -> 1.8.10
-Date: Wed, 08 Feb 2023 04:50:41 +0000
-Message-ID: <215250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kotlin-native: 1.8.0 -> 1.8.10
+Date: Wed, 08 Feb 2023 04:50:42 +0000
+Message-ID: <215250.patch.aa360b1d6034@nixpkgs.nixlore.dev>
+In-Reply-To: <215250@nixpkgs.nixlore.dev>
+References: <215250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215250/commits/aa360b1d6034ee7e32ccbcabeebd059c9755b12f
 X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/JetBrains/kotlin/releases/tag/v1.8.10
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215250
-base-commit: ab41e13f6ce7bd032920440db104e05ff76c0d12
+ pkgs/development/compilers/kotlin/native.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/kotlin/native.nix b/pkgs/development/compilers/kotlin/native.nix
+index 9288fafa6f77..c7de19cd5b49 100644
+--- a/pkgs/development/compilers/kotlin/native.nix
++++ b/pkgs/development/compilers/kotlin/native.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kotlin-native";
+-  version = "1.8.0";
++  version = "1.8.10";
+ 
+   src = let
+     getArch = {
+@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
+       "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-native-${arch}-${version}.tar.gz";
+ 
+     getHash = arch: {
+-      "macos-aarch64" = "19dcc2ylh11vxirglda8xrrm06i2nd53ndd8b1smf2vyj0v9593m";
+-      "macos-x86_64" = "0pkc4g09qwp4lcvs62qis0zxdjbr9z5mbgyi4mczxx5kqha4fxp3";
+-      "linux-x86_64" = "124nvhjh9xj8nsdjf71vzsgfjdq6mc0nalk79xfvsp2wh7xd8d0n";
++      "macos-aarch64" = "119ar6wax0bkp5fmardplhsvaw1jhpfr5xgkpkkv10nmx4agbkh8";
++      "macos-x86_64" = "1nqqzx397k1ifpdymaw39iz5mzpyi7n00kpw03y5iq5avzr7rsjj";
++      "linux-x86_64" = "0hlpda33y07d8dybjn65gzdl0ws0r8vda515pr2rhfisls18lp2c";
+     }.${arch};
+   in
+     fetchurl {
