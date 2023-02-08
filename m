@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curv: init at 0.5
-Date: Wed, 08 Feb 2023 02:35:36 +0000
-Message-ID: <215119.rc1099582433@nixpkgs.nixlore.dev>
-In-Reply-To: <215119.patch.96c0ecaed56b@nixpkgs.nixlore.dev>
-References: <215119@nixpkgs.nixlore.dev> <215119.patch.96c0ecaed56b@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 02:36:04 +0000
+Message-ID: <215119.rc1099582729@nixpkgs.nixlore.dev>
+In-Reply-To: <215119.rc1099582433@nixpkgs.nixlore.dev>
+References: <215119@nixpkgs.nixlore.dev> <215119.rc1099582433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215119#discussion_r1099582433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215119#discussion_r1099582729
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    cmake
 
-`cmake` should be in `nativeBuildInputs`
+Also you can set `strictDeps = true;` so that stdenv would enforce these rules.
