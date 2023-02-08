@@ -1,15 +1,15 @@
-From: "nektro" <nektro@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvmPackages_15: missing libffi.so.8 at runtime
-Date: Wed, 08 Feb 2023 02:08:38 +0000
-Message-ID: <214282.c1421857677@nixpkgs.nixlore.dev>
-In-Reply-To: <214282@nixpkgs.nixlore.dev>
-References: <214282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka: fix Darwin build
+Date: Wed, 08 Feb 2023 02:16:39 +0000
+Message-ID: <214344.merged.1675822599@nixpkgs.nixlore.dev>
+In-Reply-To: <214344@nixpkgs.nixlore.dev>
+References: <214344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214282#issuecomment-1421857677
-X-GitHub-Login: nektro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214344
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edit: scratch that, tried a fresh build. works now 🎉
+Merged into master as 5843756348b1658de4f5c654da5fad416269c143.
