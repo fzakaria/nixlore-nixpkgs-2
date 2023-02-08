@@ -1,25 +1,15 @@
-From: "snowkes" <snowkes@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python-jwt
-Date: Wed, 08 Feb 2023 14:03:04 +0000
-Message-ID: <215312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2022-11-22 -> 2023-02-03
+Date: Wed, 08 Feb 2023 14:04:26 +0000
+Message-ID: <215302.merged.1675865066@nixpkgs.nixlore.dev>
+In-Reply-To: <215302@nixpkgs.nixlore.dev>
+References: <215302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215312
-X-GitHub-Login: snowkes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215302
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-python-jwt is a JSON Web Token (JWT) implementation in Python developed by Gehirn Inc.
-
-**Metadata**
-
-* homepage URL: https://pypi.org/project/jwt/
-* source URL: https://github.com/GehirnInc/python-jwt
-* license:  Apache-2.0 license
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/215312
+Merged into master as 2d31960dab9314e295824f436557e43cd437dd23.
