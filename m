@@ -1,40 +1,65 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ledger: 3.2.1 -> 3.3.0
-Date: Wed, 08 Feb 2023 11:39:41 +0000
-Message-ID: <215289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ledger: 3.2.1 -> 3.3.0
+Date: Wed, 08 Feb 2023 11:39:42 +0000
+Message-ID: <215289.patch.751b64d656a9@nixpkgs.nixlore.dev>
+In-Reply-To: <215289@nixpkgs.nixlore.dev>
+References: <215289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215289/commits/751b64d656a9447584255ad1c0b04becb18087bf
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/ledger/ledger/releases/tag/v3.3.0
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215289
-base-commit: b71a0e4f1bcb92ac7a50f82d33bec7a9451b2a18
+ pkgs/applications/office/ledger/default.nix | 22 +++------------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+index e885e03c1cd2..2c0ecf21a2e3 100644
+--- a/pkgs/applications/office/ledger/default.nix
++++ b/pkgs/applications/office/ledger/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, lib, fetchFromGitHub, cmake, boost, gmp, mpfr, libedit, python3
+-, fetchpatch, installShellFiles, texinfo, gnused, usePython ? true }:
++, installShellFiles, texinfo, gnused, usePython ? true }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ledger";
+-  version = "3.2.1";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "ledger";
+     repo   = "ledger";
+     rev    = "v${version}";
+-    sha256 = "0x6jxwss3wwzbzlwmnwb8yzjk8f9wfawif4f1b74z2qg6hc4r7f6";
++    hash   = "sha256-0hN6Hpmgwb3naV2K1fxX0OyH0IyCQAh1nZ9TMNAutic=";
+   };
+ 
+   outputs = [ "out" "dev" "py" ];
+@@ -34,22 +34,6 @@ stdenv.mkDerivation rec {
+       --replace 'DESTINATION ''${Python_SITEARCH}' 'DESTINATION "${placeholder "py"}/${python3.sitePackages}"'
+   '';
+ 
+-  patches = [
+-    # Add support for $XDG_CONFIG_HOME. Remove with the next release
+-    (fetchpatch {
+-      url = "https://github.com/ledger/ledger/commit/c79674649dee7577d6061e3d0776922257520fd0.patch";
+-      sha256 = "sha256-vwVQnY9EUCXPzhDJ4PSOmQStb9eF6H0yAOiEmL6sAlk=";
+-      excludes = [ "doc/NEWS.md" ];
+-    })
+-
+-    # Fix included bug with boost >= 1.76. Remove with the next release
+-    (fetchpatch {
+-      url = "https://github.com/ledger/ledger/commit/1cb9b84fdecc5604bd1172cdd781859ff3871a52.patch";
+-      sha256 = "sha256-ipVkRcTmnEvpfyPgMzLVJ9Sz8QxHeCURQI5dX8xh758=";
+-      excludes = [ "test/regress/*" ];
+-    })
+-  ];
+-
+   installTargets = [ "doc" "install" ];
+ 
+   postInstall = ''
