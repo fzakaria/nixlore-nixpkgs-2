@@ -1,56 +1,30 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kio-admin: init at 1.0.0
-Date: Wed, 08 Feb 2023 09:36:03 +0000
-Message-ID: <215276.patch.fe585e398899@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/plasma5: install kio-admin for desktop
+Date: Wed, 08 Feb 2023 09:36:04 +0000
+Message-ID: <215276.patch.4a514c67547e@nixpkgs.nixlore.dev>
 In-Reply-To: <215276@nixpkgs.nixlore.dev>
 References: <215276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215276/commits/fe585e398899151d7aa329fd10e90cb73a028995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215276/commits/4a514c67547e0f1f1638b0f6fa95a7e7aae04596
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/kio-admin/default.nix | 17 +++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/tools/filesystems/kio-admin/default.nix
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/filesystems/kio-admin/default.nix b/pkgs/tools/filesystems/kio-admin/default.nix
-new file mode 100644
-index 000000000000..f7f7484cc00c
---- /dev/null
-+++ b/pkgs/tools/filesystems/kio-admin/default.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, fetchFromGitLab, cmake, extra-cmake-modules, qtbase, wrapQtAppsHook, kio, ki18n, polkit-qt }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "kio-admin";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "system";
-+    repo = "kio-admin";
-+    rev = "v${version}";
-+    hash = "sha256-llnUsOttqFJVArJdZS9s6qHS9eGbdtdoaPMXKHtsUn4=";
-+  };
-+
-+  nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
-+  buildInputs = [ qtbase kio ki18n polkit-qt ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a2404b7e402..6458e9b71680 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8791,6 +8791,8 @@ with pkgs;
- 
-   kibi = callPackage ../applications/editors/kibi { };
- 
-+  kio-admin = libsForQt5.callPackage ../tools/filesystems/kio-admin { };
-+
-   kio-fuse = libsForQt5.callPackage ../tools/filesystems/kio-fuse { };
- 
-   kismet = callPackage ../applications/networking/sniffers/kismet { };
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index eb0373c686c5..181db01ad88e 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -448,6 +448,7 @@ in
+             dolphin-plugins
+             ffmpegthumbs
+             kdegraphics-thumbnailers
++            pkgs.kio-admin
+             kio-extras
+           ];
+           optionalPackages = [
