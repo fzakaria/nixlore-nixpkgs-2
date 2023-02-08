@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yfinance: 0.2.9 -> 0.2.10
-Date: Wed, 08 Feb 2023 04:39:32 +0000
-Message-ID: <215205.c1421990946@nixpkgs.nixlore.dev>
-In-Reply-To: <215205@nixpkgs.nixlore.dev>
-References: <215205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zef: 0.14.6 -> 0.15.0
+Date: Wed, 08 Feb 2023 04:41:02 +0000
+Message-ID: <215212.c1421991780@nixpkgs.nixlore.dev>
+In-Reply-To: <215212@nixpkgs.nixlore.dev>
+References: <215212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215205#issuecomment-1421990946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215212#issuecomment-1421991780
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.qiskit-finance python311Packages.qiskit-finance python310Packages.qiskit
+@ofborg build zef
