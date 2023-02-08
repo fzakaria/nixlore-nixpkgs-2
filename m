@@ -1,195 +1,156 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] transmission: Clean up the expression
-Date: Wed, 08 Feb 2023 14:21:22 +0000
-Message-ID: <215316.patch.fb87bf2d59b1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_libutp:_unstable-2017-01-02_=E2=86=92_unstable-2023?= =?utf-8?q?-03-05?=
+Date: Wed, 08 Feb 2023 14:21:23 +0000
+Message-ID: <215316.patch.418e39ac072d@nixpkgs.nixlore.dev>
 In-Reply-To: <215316@nixpkgs.nixlore.dev>
 References: <215316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316/commits/fb87bf2d59b135661428fc245c9db434094e361c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316/commits/418e39ac072ded90789edfc3f161f81cb396f90a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use one dependency per-line for cleaner diffs.
-- Order derivation attributes according to convention.
-- Extract apparmor rules expression into let binding.
-- Use finalAttrs instead of let binding for consistent overriding.
----
- .../networking/p2p/transmission/default.nix   | 132 ++++++++++--------
- 1 file changed, 77 insertions(+), 55 deletions(-)
+https://github.com/transmission/libutp/compare/fda9f4b3db97ccb243fcbed2ce280eb4135d705b...9cb9f9c4f0073d78b08d6542cebaea6564ecadfe
 
-diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
-index cc82c5038083..14127e552d91 100644
---- a/pkgs/applications/networking/p2p/transmission/default.nix
-+++ b/pkgs/applications/networking/p2p/transmission/default.nix
-@@ -32,17 +32,16 @@
- , apparmorRulesFromClosure
- }:
+Will be required for Transmission 4.0.0, keep the old version for other programs.
+---
+ .../networking/p2p/libutp/3.3.nix             | 24 +++++++++++++++++
+ .../networking/p2p/libutp/default.nix         | 27 ++++++++++++++-----
+ .../networking/p2p/torrential/default.nix     |  4 +--
+ .../networking/p2p/transmission/default.nix   |  4 +--
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 5 files changed, 50 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/networking/p2p/libutp/3.3.nix
+
+diff --git a/pkgs/applications/networking/p2p/libutp/3.3.nix b/pkgs/applications/networking/p2p/libutp/3.3.nix
+new file mode 100644
+index 000000000000..a07ffdea6b69
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/libutp/3.3.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  pname = "libutp";
++  version = "unstable-2017-01-02";
++
++  src = fetchFromGitHub {
++    # Use transmission fork from post-3.3-transmission branch
++    owner = "transmission";
++    repo = pname;
++    rev = "fda9f4b3db97ccb243fcbed2ce280eb4135d705b";
++    sha256 = "CvuZLOBksIl/lS6LaqOIuzNvX3ihlIPjI3Eqwo7YJH0=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "uTorrent Transport Protocol library";
++    homepage = "https://github.com/transmission/libutp";
++    license = licenses.mit;
++    maintainers = with maintainers; [ emilytrau ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/applications/networking/p2p/libutp/default.nix b/pkgs/applications/networking/p2p/libutp/default.nix
+index a07ffdea6b69..a7a7c7325bca 100644
+--- a/pkgs/applications/networking/p2p/libutp/default.nix
++++ b/pkgs/applications/networking/p2p/libutp/default.nix
+@@ -1,18 +1,31 @@
+-{ stdenv, lib, fetchFromGitHub, cmake }:
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, unstableGitUpdater
++}:
  
--let
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "transmission";
-   version = "3.00";
- 
--in stdenv.mkDerivation {
--  pname = "transmission";
--  inherit version;
-+  outputs = [ "out" "apparmor" ];
+ stdenv.mkDerivation rec {
+   pname = "libutp";
+-  version = "unstable-2017-01-02";
++  version = "unstable-2023-03-05";
  
    src = fetchFromGitHub {
+-    # Use transmission fork from post-3.3-transmission branch
++    # Use transmission fork from post-3.4-transmission branch
      owner = "transmission";
-     repo = "transmission";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "0ccg0km54f700x9p0jsnncnwvfnxfnxf7kcm7pcx1cj0vw78924z";
-     fetchSubmodules = true;
+-    repo = pname;
+-    rev = "fda9f4b3db97ccb243fcbed2ce280eb4135d705b";
+-    sha256 = "CvuZLOBksIl/lS6LaqOIuzNvX3ihlIPjI3Eqwo7YJH0=";
++    repo = "libutp";
++    rev = "9cb9f9c4f0073d78b08d6542cebaea6564ecadfe";
++    sha256 = "dpbX1h/gpuVIAXC4hwwuRwQDJ0pwVVEsgemOVN0Dv9Q=";
    };
-@@ -55,28 +54,14 @@ in stdenv.mkDerivation {
-     })
-   ];
  
--  outputs = [ "out" "apparmor" ];
--
--  cmakeFlags =
--    let
--      mkFlag = opt: if opt then "ON" else "OFF";
--    in
--    [
--      "-DENABLE_MAC=OFF" # requires xcodebuild
--      "-DENABLE_GTK=${mkFlag enableGTK3}"
--      "-DENABLE_QT=${mkFlag enableQt}"
--      "-DENABLE_DAEMON=${mkFlag enableDaemon}"
--      "-DENABLE_CLI=${mkFlag enableCli}"
--      "-DINSTALL_LIB=${mkFlag installLib}"
--    ];
--
-   nativeBuildInputs = [
-     pkg-config
-     cmake
--  ]
--  ++ lib.optionals enableGTK3 [ wrapGAppsHook ]
--  ++ lib.optionals enableQt [ qt5.wrapQtAppsHook ]
--  ;
-+  ] ++ lib.optionals enableGTK3 [
-+    wrapGAppsHook
-+  ] ++ lib.optionals enableQt [
-+    qt5.wrapQtAppsHook
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
 +  ];
++
++  passthru = {
++    updateScript = unstableGitUpdater {
++      branch = "post-3.4-transmission";
++    };
++  };
  
-   buildInputs = [
+   meta = with lib; {
+     description = "uTorrent Transport Protocol library";
+diff --git a/pkgs/applications/networking/p2p/torrential/default.nix b/pkgs/applications/networking/p2p/torrential/default.nix
+index cfc10c3f7466..7322255d44a3 100644
+--- a/pkgs/applications/networking/p2p/torrential/default.nix
++++ b/pkgs/applications/networking/p2p/torrential/default.nix
+@@ -18,7 +18,7 @@
+ , libgee
+ , libnatpmp
+ , libtransmission
+-, libutp
++, libutp_3_3
+ , miniupnpc
+ , openssl
+ , pantheon
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     libgee
+     libnatpmp
+     libtransmission
+-    libutp
++    libutp_3_3
+     miniupnpc
      openssl
-@@ -89,38 +74,76 @@ in stdenv.mkDerivation {
+     pantheon.granite7
+diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+index 14127e552d91..1e431a35b692 100644
+--- a/pkgs/applications/networking/p2p/transmission/default.nix
++++ b/pkgs/applications/networking/p2p/transmission/default.nix
+@@ -12,7 +12,7 @@
+ , zlib
+ , pcre
+ , libb64
+-, libutp
++, libutp_3_3
+ , miniupnpc
+ , dht
+ , libnatpmp
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+     pcre
+     libb64
+-    libutp
++    libutp_3_3
      miniupnpc
      dht
      libnatpmp
--  ]
--  ++ lib.optionals enableQt [ qt5.qttools qt5.qtbase ]
--  ++ lib.optionals enableGTK3 [ gtk3 xorg.libpthreadstubs ]
--  ++ lib.optionals enableSystemd [ systemd ]
--  ++ lib.optionals stdenv.isLinux [ inotify-tools ]
--  ++ lib.optionals stdenv.isDarwin [ libiconv ];
-+  ] ++ lib.optionals enableQt [
-+    qt5.qttools
-+    qt5.qtbase
-+  ] ++ lib.optionals enableGTK3 [
-+    gtk3
-+    xorg.libpthreadstubs
-+  ] ++ lib.optionals enableSystemd [
-+    systemd
-+  ] ++ lib.optionals stdenv.isLinux [
-+    inotify-tools
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    libiconv
-+  ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec146342702a..cc1d7089e636 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32469,6 +32469,8 @@ with pkgs;
+ 
+   libutp = callPackage ../applications/networking/p2p/libutp { };
+ 
++  libutp_3_3 = callPackage ../applications/networking/p2p/libutp/3.3.nix { };
 +
-+  cmakeFlags =
-+    let
-+      mkFlag = opt: if opt then "ON" else "OFF";
-+    in
-+    [
-+      "-DENABLE_MAC=OFF" # requires xcodebuild
-+      "-DENABLE_GTK=${mkFlag enableGTK3}"
-+      "-DENABLE_QT=${mkFlag enableQt}"
-+      "-DENABLE_DAEMON=${mkFlag enableDaemon}"
-+      "-DENABLE_CLI=${mkFlag enableCli}"
-+      "-DINSTALL_LIB=${mkFlag installLib}"
-+    ];
+   lifelines = callPackage ../applications/misc/lifelines { };
  
--  postInstall = ''
--    mkdir $apparmor
--    cat >$apparmor/bin.transmission-daemon <<EOF
--    include <tunables/global>
--    $out/bin/transmission-daemon {
--      include <abstractions/base>
--      include <abstractions/nameservice>
--      include <abstractions/ssl_certs>
--      include "${apparmorRulesFromClosure { name = "transmission-daemon"; } ([
--        curl libevent openssl pcre zlib libnatpmp miniupnpc
--      ] ++ lib.optionals enableSystemd [ systemd ]
--        ++ lib.optionals stdenv.isLinux [ inotify-tools ]
--      )}"
--      r @{PROC}/sys/kernel/random/uuid,
--      r @{PROC}/sys/vm/overcommit_memory,
--      r @{PROC}/@{pid}/environ,
--      r @{PROC}/@{pid}/mounts,
--      rwk /tmp/tr_session_id_*,
-+  postInstall =
-+    let
-+      rules =
-+        apparmorRulesFromClosure
-+          {
-+            name = "transmission-daemon";
-+          }
-+          ([
-+            curl
-+            libevent
-+            openssl
-+            pcre
-+            zlib
-+            libnatpmp
-+            miniupnpc
-+          ] ++ lib.optionals enableSystemd [
-+            systemd
-+          ]
-+          ++ lib.optionals stdenv.isLinux [
-+            inotify-tools
-+          ]);
-+    in
-+    ''
-+      mkdir "$apparmor"
-+      cat >"$apparmor/bin.transmission-daemon" <<EOF
-+      include <tunables/global>
-+      $out/bin/transmission-daemon {
-+        include <abstractions/base>
-+        include <abstractions/nameservice>
-+        include <abstractions/ssl_certs>
-+        include "${rules}"
-+        r @{PROC}/sys/kernel/random/uuid,
-+        r @{PROC}/sys/vm/overcommit_memory,
-+        r @{PROC}/@{pid}/environ,
-+        r @{PROC}/@{pid}/mounts,
-+        rwk /tmp/tr_session_id_*,
- 
--      r $out/share/transmission/web/**,
-+        r $out/share/transmission/web/**,
- 
--      include <local/bin.transmission-daemon>
--    }
--    EOF
--  '';
-+        include <local/bin.transmission-daemon>
-+      }
-+      EOF
-+    '';
- 
-   passthru.tests = {
-     apparmor = nixosTests.transmission; # starts the service with apparmor enabled
-@@ -145,5 +168,4 @@ in stdenv.mkDerivation {
-     maintainers = with lib.maintainers; [ astsmtl ];
-     platforms = lib.platforms.unix;
-   };
--
--}
-+})
+   liferea = callPackage ../applications/networking/newsreaders/liferea { };
