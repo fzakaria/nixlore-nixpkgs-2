@@ -1,28 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Wed, 08 Feb 2023 20:14:57 +0000
-Message-ID: <213832.rc1100633763@nixpkgs.nixlore.dev>
-In-Reply-To: <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
-References: <213832@nixpkgs.nixlore.dev> <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-02-01
+Date: Wed, 08 Feb 2023 21:02:59 +0000
+Message-ID: <214010.c1423234714@nixpkgs.nixlore.dev>
+In-Reply-To: <214010@nixpkgs.nixlore.dev>
+References: <214010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1100633763
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214010#issuecomment-1423234714
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/lem/default.nix b/pkgs/development/ocaml-modules/lem/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    owner = "rems-project";
-> +    repo = "lem";
-> +    rev = version;
-> +    hash = "sha256-ZQgcuIVRkJS0KtpzjbO4OPHGg6B0TadWA6XpRir30y8=";
-> +  };
-> +
-> +  minimalOCamlVersion = "4.07";
-> +
-
-```suggestion
-```
+Looked into the strip-nondeterminism build failure: https://github.com/nixos/nixpkgs/pull/212030#issuecomment-1423233063
