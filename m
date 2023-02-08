@@ -1,26 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yfinance: 0.2.9 -> 0.2.10
+Subject: Re: [PATCH 0/1] nixos/luksroot: build pbkdf2-sha512 binary in its own derivation
 Date: Wed, 08 Feb 2023 04:05:25 +0000
-Message-ID: <215205.c1421966715@nixpkgs.nixlore.dev>
-In-Reply-To: <215205@nixpkgs.nixlore.dev>
-References: <215205@nixpkgs.nixlore.dev>
+Message-ID: <215243.c1421966712@nixpkgs.nixlore.dev>
+In-Reply-To: <215243@nixpkgs.nixlore.dev>
+References: <215243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215205#issuecomment-1421966715
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215243#issuecomment-1421966712
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215205` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- python310Packages.qiskit
-- python310Packages.qiskit-finance
-- python311Packages.qiskit-finance
-
-  2 packages built:
-
-- python310Packages.yfinance
-- python311Packages.yfinance
+@trofi Do you think I should specify in the commit message that this is talking about YubiKey support specifically, or is it fine since it's obvious after looking at the diff?
