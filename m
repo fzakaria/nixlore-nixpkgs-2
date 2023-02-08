@@ -1,34 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.karton-core: 5.0.0 -> 5.0.1
-Date: Wed, 08 Feb 2023 06:18:43 +0000
-Message-ID: <215239.c1422075617@nixpkgs.nixlore.dev>
-In-Reply-To: <215239@nixpkgs.nixlore.dev>
-References: <215239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.51.0 -> 1.51.1
+Date: Wed, 08 Feb 2023 06:22:13 +0000
+Message-ID: <215246.merged.1675837333@nixpkgs.nixlore.dev>
+In-Reply-To: <215246@nixpkgs.nixlore.dev>
+References: <215246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215239#issuecomment-1422075617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215246
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215239` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python310Packages.karton-asciimagic
-- python310Packages.karton-autoit-ripper
-- python310Packages.karton-classifier
-- python310Packages.karton-config-extractor
-- python310Packages.karton-core
-- python310Packages.karton-dashboard
-- python310Packages.karton-mwdb-reporter
-- python310Packages.karton-yaramatcher
-- python311Packages.karton-asciimagic
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-classifier
-- python311Packages.karton-config-extractor
-- python311Packages.karton-core
-- python311Packages.karton-dashboard
-- python311Packages.karton-mwdb-reporter
-- python311Packages.karton-yaramatcher
+Merged into master as 346e2480d38b771436a59a157649470d4946bcce.
