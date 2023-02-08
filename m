@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Wed, 08 Feb 2023 00:26:47 +0000
-Message-ID: <194345.rc1099469591@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 00:27:56 +0000
+Message-ID: <194345.rc1099471017@nixpkgs.nixlore.dev>
 In-Reply-To: <194345.patch.700e6e588e94@nixpkgs.nixlore.dev>
 References: <194345@nixpkgs.nixlore.dev> <194345.patch.700e6e588e94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1099469591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1099471017
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,49 @@
 > [...]
 > +
-> +`pkgs.mkBinaryCache` is a function for creating Nix flat-file binary caches. Such a cache exists as a directory on disk, and can be used as a Nix substituter by passing `--substituter file:///path/to/cache` to Nix commands.
+> +```nix
+> +mkBinaryCache {
+> +  rootPaths = [hello];
+> +}
+> +```
 > +
-> +Nix packages are most commonly shared between machines using [HTTP, SSH, or S3](https://nixos.org/manual/nix/stable/package-management/sharing-packages.html), but a flat-file binary cache can still be useful in some situations. For example, you can copy it directly to another machine, or make it available on a network file system. It can also be a convenient way to make some Nix packages available inside a container via bind-mounting.
-> +
-> +Note that this function is meant for advanced use-cases. The more idiomatic way to work with flat-file binary caches is via the [nix-copy-closure](https://nixos.org/manual/nix/stable/command-ref/nix-copy-closure.html) command. You may also want to consider [dockerTools](#sec-pkgs-dockerTools) for your containerization needs.
-> +
-> +## Example
+> +- `rootPaths` specifies a list of root derivations. The transitive closure of these derivations' outputs will be copied into the cache.
 
 ```suggestion
-## Examples
+`rootPaths` specifies a list of root derivations. The transitive closure of these derivations' outputs will be copied into the cache.
 ```
 
-Since we now have multiple in this section
+Since we don't have a proper argument listing, this may just as well be a regular example description. A list with one item seems pointless to me as long as we don't have a strict form for API docs.
