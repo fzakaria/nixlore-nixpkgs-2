@@ -1,24 +1,15 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: request for packaging lunarvim
-Date: Wed, 08 Feb 2023 04:50:43 +0000
-Message-ID: <215251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.yfinance: 0.2.9 -> 0.2.10
+Date: Wed, 08 Feb 2023 04:52:19 +0000
+Message-ID: <215205.merged.1675831939@nixpkgs.nixlore.dev>
+In-Reply-To: <215205@nixpkgs.nixlore.dev>
+References: <215205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215251
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215205
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-An improved version of neovim out of the box
-
-**Metadata**
-
-* homepage URL:https://www.lunarvim.org/
-* source URL:https://github.com/LunarVim/LunarVim
-* license:  GPL-3.0 license
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/215251
+Merged into master as 2996d9fe7ccbddef475b0c89d5a729ae32c59666.
