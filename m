@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Wed, 08 Feb 2023 04:22:40 +0000
-Message-ID: <215222.rc1099636040@nixpkgs.nixlore.dev>
-In-Reply-To: <215222.rc1099611614@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev> <215222.rc1099611614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: update to 3.0.1, update plugins and mail-receiver to latest versions
+Date: Wed, 08 Feb 2023 04:27:23 +0000
+Message-ID: <215244.c1421982261@nixpkgs.nixlore.dev>
+In-Reply-To: <215244@nixpkgs.nixlore.dev>
+References: <215244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1099636040
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215244#issuecomment-1421982261
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +          bool
-> +          int
-> +          (nonEmptyListOf str)
-> +          str
-> +        ]);
-> +
-> +        options = {
-> +          a = mkOption {
-
-I guess we could just add these options outside of `settings`.
+@Ma27 I just noticed you did some discourse updates recently.  Can you give me any pointers on getting this 3.0.1 upgrade cleaned up?
