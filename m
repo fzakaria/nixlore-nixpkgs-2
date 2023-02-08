@@ -1,27 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ledger: 3.2.1 -> 3.3.0
-Date: Wed, 08 Feb 2023 14:22:40 +0000
-Message-ID: <215289.rc1100207637@nixpkgs.nixlore.dev>
-In-Reply-To: <215289.rc1100027899@nixpkgs.nixlore.dev>
-References: <215289@nixpkgs.nixlore.dev> <215289.rc1100027899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.requests-aws4auth: 1.2.1 -> 1.2.2
+Date: Wed, 08 Feb 2023 14:22:50 +0000
+Message-ID: <215305.merged.1675866170@nixpkgs.nixlore.dev>
+In-Reply-To: <215305@nixpkgs.nixlore.dev>
+References: <215305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215289#discussion_r1100207637
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215305
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
-> @@ -1,23 +1,24 @@
-> [...]
->  
->    buildInputs = [
-> -    (boost.override { enablePython = usePython; python = python3; })
->      gmp mpfr libedit gnused
-> -  ] ++ lib.optional usePython python3;
-> +  ] ++ (if usePython
-> +        then [ python3 (boost.override { enablePython = usePython; python = python3; })]
-> +        else [ boost ]);
-
-I see, thanks for the clarification @marsam.
+Merged into master as 8e2666a5a8fb6be7a7df6dc6fbd706d760dfc8e2.
