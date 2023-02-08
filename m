@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mariadb: fix musl, make Numa optional; pmdk: remove
-Date: Wed, 08 Feb 2023 16:05:25 +0000
-Message-ID: <214981.rc1100356789@nixpkgs.nixlore.dev>
-In-Reply-To: <214981.patch.8e8822c87271@nixpkgs.nixlore.dev>
-References: <214981@nixpkgs.nixlore.dev> <214981.patch.8e8822c87271@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 16:15:19 +0000
+Message-ID: <214981.rc1100370966@nixpkgs.nixlore.dev>
+In-Reply-To: <214981.rc1100356789@nixpkgs.nixlore.dev>
+References: <214981@nixpkgs.nixlore.dev> <214981.rc1100356789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214981#discussion_r1100356789
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214981#discussion_r1100370966
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > -         ++ lib.optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32) numactl);
 > +        (lib.optional withNuma numactl);
 
-The conditions could have been combined here IIUTC
+Yes, and I actually think this can be removed because it is deprecated:
+https://dev.mysql.com/doc/refman/5.7/en/source-configuration-options.html#option_cmake_with_embedded_server
+
+NUMA still makes sense though.
