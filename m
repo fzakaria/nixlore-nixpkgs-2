@@ -1,41 +1,57 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iaito: 5.8.0 -> 5.8.2
-Date: Wed, 08 Feb 2023 20:51:23 +0000
-Message-ID: <215375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iaito: 5.8.0 -> 5.8.2
+Date: Wed, 08 Feb 2023 20:51:24 +0000
+Message-ID: <215375.patch.0500164fcff7@nixpkgs.nixlore.dev>
+In-Reply-To: <215375@nixpkgs.nixlore.dev>
+References: <215375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215375/commits/0500164fcff779435f75d698f9a7a1fd4e495397
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This also fixes problems with not being able to load translations.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215375
-base-commit: 75ee2b454d1577871a91cea1bfba774226c4b64e
+ pkgs/tools/security/iaito/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/iaito/default.nix b/pkgs/tools/security/iaito/default.nix
+index 2047b311222e..95b126bce0cf 100644
+--- a/pkgs/tools/security/iaito/default.nix
++++ b/pkgs/tools/security/iaito/default.nix
+@@ -13,14 +13,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iaito";
+-  version = "5.8.0";
++  version = "5.8.2";
+ 
+   srcs = [
+     (fetchFromGitHub rec {
+       owner = "radareorg";
+       repo = "iaito";
+       rev = version;
+-      hash = "sha256-LqJu30Bp+JgB+y3MDyPVuFmEoXTpfA7K2pxv1ZCABx0=";
++      hash = "sha256-6Do06u9axqH+DpGASEce8j3iGlrkIZGv50seyazOo1w=";
+       name = repo;
+     })
+     (fetchFromGitHub rec {
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+ 
+   postBuild = ''
+     pushd ../../../iaito-translations
+-    make build PREFIX=$out
++    make build -j$NIX_BUILD_CORES PREFIX=$out
+     popd
+   '';
+ 
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+     install -m644 -Dt $out/share/pixmaps ../img/iaito-o.svg
+ 
+     pushd ../../../iaito-translations
+-    make install PREFIX=$out -j$NIX_BUILD_CORES
++    make install -j$NIX_BUILD_CORES PREFIX=$out
+     popd
+ 
+     runHook postInstall
