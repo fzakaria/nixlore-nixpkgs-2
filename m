@@ -1,15 +1,23 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OCaml opam: respect dontPatchShebangs variable
-Date: Mon, 23 Jan 2023 23:28:45 +0000
-Message-ID: <144229.c1401148125@nixpkgs.nixlore.dev>
-In-Reply-To: <144229@nixpkgs.nixlore.dev>
-References: <144229@nixpkgs.nixlore.dev>
+Subject: Re: CMake incorrect absolute include/lib paths tracking issue
+Date: Wed, 08 Feb 2023 20:25:39 +0000
+Message-ID: <144170.c1423195220@nixpkgs.nixlore.dev>
+In-Reply-To: <144170@nixpkgs.nixlore.dev>
+References: <144170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144229#issuecomment-1401148125
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/144170#issuecomment-1423195220
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you a test that show what issue this PR fix ?
+For others running into this, slapping this into the derivation code worked for my issue:
+
+```
+  installPhase =  ''
+    ${pkgs.sd}/bin/sd --string-mode '$${"{prefix}//nix/store"}' '/nix/store' **/*.pc
+  '';
+```
+
+It should be pretty robust against false-positives, although it only works when the prefix is literally "prefix"
