@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.screenlogicpy: 0.7.0 -> 0.7.1
-Date: Wed, 08 Feb 2023 10:20:39 +0000
-Message-ID: <215281.patch.88b656ca8aca@nixpkgs.nixlore.dev>
-In-Reply-To: <215281@nixpkgs.nixlore.dev>
-References: <215281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgadmin4-desktopmode: init at 6.19, pgadmin4: simplify tests
+Date: Wed, 08 Feb 2023 10:20:43 +0000
+Message-ID: <215110.rc1099931353@nixpkgs.nixlore.dev>
+In-Reply-To: <215110.rc1099494131@nixpkgs.nixlore.dev>
+References: <215110@nixpkgs.nixlore.dev> <215110.rc1099494131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215281/commits/88b656ca8acaeaeea315d10ba7627fae97f839e2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215110#discussion_r1099931353
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dieselrabbit/screenlogicpy/compare/refs/tags/v0.7.0...v0.7.1
+> diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
+> @@ -111,6 +111,8 @@ in
+>    };
+>  
+>    config = mkIf (cfg.enable) {
+> +    warnings = lib.optional (builtins.any (x: x == pkgs.pgadmin4-desktopmode) config.environment.systemPackages)
+> +      ''pgadmin4 NixOS module conflicts with pgadmin4-desktopmode, since they share a common config file in /etc/pgadmin'';
 
-Changelog: https://github.com/dieselrabbit/screenlogicpy/releases/tag/v0.7.1
----
- pkgs/development/python-modules/screenlogicpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
-index c9223795aec7..cd33595b22f2 100644
---- a/pkgs/development/python-modules/screenlogicpy/default.nix
-+++ b/pkgs/development/python-modules/screenlogicpy/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "screenlogicpy";
--  version = "0.7.0";
-+  version = "0.7.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "dieselrabbit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ah5jllrdZFGACZ9M9sv33b/KFRUqHyu5WckeOsuqbyI=";
-+    hash = "sha256-goziVk8OmPKkDb5oVSo/TVLLzwwqx3/Vlw0s/P9+Wss=";
-   };
- 
-   propagatedBuildInputs = [
+I would vote to remove this because it gives us a false sense of security. This check easily misses many variants to install a package and could also be rather expensive.
