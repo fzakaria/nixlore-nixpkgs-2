@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nghttp3,ngtcp2: add curlHTTP3 to passthru.tests
-Date: Wed, 08 Feb 2023 00:43:14 +0000
-Message-ID: <215017.merged.1675816994@nixpkgs.nixlore.dev>
-In-Reply-To: <215017@nixpkgs.nixlore.dev>
-References: <215017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ghidra.withPatches: init
+Date: Wed, 08 Feb 2023 00:45:08 +0000
+Message-ID: <214970.c1421713347@nixpkgs.nixlore.dev>
+In-Reply-To: <214970@nixpkgs.nixlore.dev>
+References: <214970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215017
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214970#issuecomment-1421713347
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd58d11047aaa9c112869aebf1cb877a77f86d2b.
+I do not expect to work on this currently, sorry. Thanks for working on this infra though. :)
