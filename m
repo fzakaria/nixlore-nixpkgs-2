@@ -1,13 +1,13 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Wed, 08 Feb 2023 13:41:23 +0000
-Message-ID: <213832.rc1100157451@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 13:44:03 +0000
+Message-ID: <213832.rc1100160397@nixpkgs.nixlore.dev>
 In-Reply-To: <213832.rc1099843178@nixpkgs.nixlore.dev>
 References: <213832@nixpkgs.nixlore.dev> <213832.rc1099843178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1100157451
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1100160397
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  minimalOCamlVersion = "4.07";
 > +
 
-What do you mean? I check a couple of other ocaml packages, couldn't find any that use `throw`, but all of them used `minimalOCamlVersion`/`minimumOCamlVersion`
+Here is an example: https://github.com/NixOS/nixpkgs/blob/9313ae3ba50422fb5b916103dcca9d77898264fa/pkgs/development/ocaml-modules/uuidm/default.nix#L3-L4
+
+`minimalOCamlVersion` is handled by `buildDunePackage` only.
