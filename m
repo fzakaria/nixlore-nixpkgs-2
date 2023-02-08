@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyter-book: 0.13.1 -> 0.13.2
-Date: Wed, 08 Feb 2023 08:18:56 +0000
-Message-ID: <215253.merged.1675844336@nixpkgs.nixlore.dev>
-In-Reply-To: <215253@nixpkgs.nixlore.dev>
-References: <215253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.soundfile: Fix build on darwin
+Date: Wed, 08 Feb 2023 08:21:59 +0000
+Message-ID: <215240.c1422208703@nixpkgs.nixlore.dev>
+In-Reply-To: <215240@nixpkgs.nixlore.dev>
+References: <215240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215240#issuecomment-1422208703
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a641949137835468a06e2a24d31362d88a9bfa9.
+Oh, I just added `export PYSOUNDFILE_ARCHITECTURE=x86_64` to fix this issue on master. Could you please remove my lines once the PR is merged upstream? Thanks!
