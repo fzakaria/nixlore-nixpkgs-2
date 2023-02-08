@@ -1,28 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.deep-translator: 1.9.2 -> 1.9.3
-Date: Wed, 08 Feb 2023 14:18:07 +0000
-Message-ID: <214419.rc1100201833@nixpkgs.nixlore.dev>
-In-Reply-To: <214419.patch.0e52a5627ecf@nixpkgs.nixlore.dev>
-References: <214419@nixpkgs.nixlore.dev> <214419.patch.0e52a5627ecf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] nixos/manual: optionally render configuration.nix.5 directly from MD
+Date: Wed, 08 Feb 2023 14:23:35 +0000
+Message-ID: <214292.merged.1675866215@nixpkgs.nixlore.dev>
+In-Reply-To: <214292@nixpkgs.nixlore.dev>
+References: <214292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214419#discussion_r1100201833
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214292
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deep-translator/default.nix b/pkgs/development/python-modules/deep-translator/default.nix
-> @@ -25,8 +35,9 @@ buildPythonPackage rec {
->    doCheck = false;
->  
->    meta = with lib; {
-> -    description = "Flexible, free and unlimited Python tool to translate between different languages in a simple way using multiple translators";
-> +    description = "Python tool to translate between different languages by using multiple translators";
->      homepage = "https://deep-translator.readthedocs.io";
-> +    changelog = "https://github.com/nidhaloff/deep-translator/releases/tag/v1.10.0";
->      license = licenses.mit;
-
-```suggestion
-    license = licenses.asl20;
-```
+Merged into master as 702e1fc743cfe66f9ccb38ca7bfcc1f5aae8279b.
