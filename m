@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php82Extensions.snuffleupagus: 0.7.0 -> 0.9.0
-Date: Wed, 08 Feb 2023 11:07:51 +0000
-Message-ID: <215279.c1422421342@nixpkgs.nixlore.dev>
-In-Reply-To: <215279@nixpkgs.nixlore.dev>
-References: <215279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 102.7.1 -> 102.7.2
+Date: Wed, 08 Feb 2023 11:10:08 +0000
+Message-ID: <215202.r1288949948@nixpkgs.nixlore.dev>
+In-Reply-To: <215202@nixpkgs.nixlore.dev>
+References: <215202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215279#issuecomment-1422421342
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215202#pullrequestreview-1288949948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Update snuffleupagus` -> `snuffleupagus: 0.7.0 -> 0.9.0`
+Approved.
+
+The release notes are really tiny, and both run without issues (for me).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
