@@ -1,20 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yubikey-manager: 5.0.0 -> 5.0.1
-Date: Wed, 08 Feb 2023 08:26:15 +0000
-Message-ID: <215271.c1422213523@nixpkgs.nixlore.dev>
-In-Reply-To: <215271@nixpkgs.nixlore.dev>
-References: <215271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 0.26.4 -> 0.26.5
+Date: Wed, 08 Feb 2023 08:26:32 +0000
+Message-ID: <215196.r1288679808@nixpkgs.nixlore.dev>
+In-Reply-To: <215196@nixpkgs.nixlore.dev>
+References: <215196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215271#issuecomment-1422213523
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215196#pullrequestreview-1288679808
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215271` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- gen-oath-safe
-- yubikey-manager
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
