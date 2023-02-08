@@ -1,34 +1,26 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: don't solicit or accept ipv6 router advertisements if use static addresses
-Date: Wed, 08 Feb 2023 04:33:45 +0000
-Message-ID: <209045.c1421987893@nixpkgs.nixlore.dev>
-In-Reply-To: <209045@nixpkgs.nixlore.dev>
-References: <209045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workbench: init at 43.3
+Date: Wed, 08 Feb 2023 07:41:00 +0000
+Message-ID: <208866.c1422166435@nixpkgs.nixlore.dev>
+In-Reply-To: <208866@nixpkgs.nixlore.dev>
+References: <208866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209045#issuecomment-1421987893
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208866#issuecomment-1422166435
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working with this variant?
-```diff
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 9a0b29fbe5a..55b726e8155 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -81,9 +81,9 @@ let
-         noipv6
-       ''}
-
--      ${cfg.extraConfig}
--
-       ${optionalString config.networking.enableIPv6 noIPv6rs}
-+
-+      ${cfg.extraConfig}
-     '';
-
-   exitHook = pkgs.writeText "dhcpcd.exit-hook"
-
+Unfortunately I get following error when trying to compile workbench
 ```
+       > [28/30] Compiling C object src/Previewer/workbench-vala-previewer.p/meson-generated_previewer.c.o
+       > [29/30] Linking target src/Previewer/workbench-vala-previewer
+       > [30/30] Generating src/gjspack with a custom command
+       > FAILED: src/re.sonny.Workbench.src.gresource
+       > /build/source/src/../troll/gjspack/bin/gjspack --appid=re.sonny.Workbench --prefix /re/sonny/Workbench --resource-root /build/source --blueprint-compiler /nix/store/2p9zl4sz7ndvi5qm5fb760k8irnnwkn8-blueprint-compiler-0.6.0/bin/blueprint-compiler --no-executable ../src/main.js --potfiles ../src/../po/POTFILES src
+       > ninja: build stopped: subcommand failed.
+```
+There is no further output why this command is failing.
+
+Can someone familiar with packaging GTK Vala apps help out with this issue? @austinbutler @chuangzhu @hqurve
