@@ -1,19 +1,19 @@
 From: "shanesveller" <shanesveller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gfold: 4.2.0 -> 4.3.0
-Date: Wed, 08 Feb 2023 19:16:55 +0000
-Message-ID: <215356.c1423116441@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 19:19:06 +0000
+Message-ID: <215356.r1289832340@nixpkgs.nixlore.dev>
 In-Reply-To: <215356@nixpkgs.nixlore.dev>
 References: <215356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215356#issuecomment-1423116441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215356#pullrequestreview-1289832340
 X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM! 4.3.1 is available but I don't have the bandwidth to cut a PR right now. It seems quite low-urgency in content, though.
 
-- gfold
+Reviewed-by: shanesveller <shanesveller@users.noreply.github.com>
