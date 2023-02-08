@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/65] haskellPackages: update stackage and hackage
-Date: Wed, 08 Feb 2023 21:20:46 +0000
-Message-ID: <213089.c1423253517@nixpkgs.nixlore.dev>
-In-Reply-To: <213089@nixpkgs.nixlore.dev>
-References: <213089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
+Date: Wed, 08 Feb 2023 21:52:16 +0000
+Message-ID: <213403.c1423286529@nixpkgs.nixlore.dev>
+In-Reply-To: <213403@nixpkgs.nixlore.dev>
+References: <213403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089#issuecomment-1423253517
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#issuecomment-1423286529
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newest Agda available on this branch is still 2.6.2.2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/what-is-nativecheckinputs-when-should-it-be-used-instead-of-checkinputs/25329/3
