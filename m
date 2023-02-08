@@ -1,55 +1,25 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: 2022.2.2 -> 2022.2.3
-Date: Wed, 08 Feb 2023 17:34:34 +0000
-Message-ID: <215341.patch.dfd3e6e1e560@nixpkgs.nixlore.dev>
-In-Reply-To: <215341@nixpkgs.nixlore.dev>
-References: <215341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: update to 3.0.1, update plugins and mail-receiver to latest versions
+Date: Wed, 08 Feb 2023 17:35:02 +0000
+Message-ID: <215244.c1422994630@nixpkgs.nixlore.dev>
+In-Reply-To: <215244@nixpkgs.nixlore.dev>
+References: <215244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215341/commits/dfd3e6e1e56043ede66463aceb2e9c3bffdcb537
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215244#issuecomment-1422994630
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.2.3
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+I rebuilt this on master following @Ma27's suggestion.  Everything seems to run, but the tests do not pass, eventually generating messages like this forever:
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 51a694006528..8abe197bee7d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2023.2.2";
-+  version = "2023.2.3";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 07bb320e7112..94ab3ab5b509 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -271,7 +271,7 @@ let
-   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2023.2.2";
-+  hassVersion = "2023.2.3";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -289,7 +289,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HEL8e/2zoWPjeJL9iaCRu8aIldE3uTw9Yu9Q06Nyvz4=";
-+    hash = "sha256-cRdxlmlgkKTnrtqGQPbSpBLHf+vfI9T6sdETcGshN9M=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+```
+discourse # curl: (35) OpenSSL/3.0.7: error:0200008A:rsa routines::invalid padding
+discourse # curl: (35) OpenSSL/3.0.7: error:0200008A:rsa routines::invalid padding
+discourse # curl: (35) OpenSSL/3.0.7: error:0200008A:rsa routines::invalid padding
+discourse # curl: (35) OpenSSL/3.0.7: error:0200008A:rsa routines::invalid padding
+discourse # curl: (35) OpenSSL/3.0.7: error:0200008A:rsa routines::invalid padding
+```
+
+It seems to work correctly when applied to the release-22.11 branch and I will be testing it more with that version.  I would be happy for more feedback!
