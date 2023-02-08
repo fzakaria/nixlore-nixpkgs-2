@@ -1,26 +1,59 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workbench: init at 43.3
-Date: Wed, 08 Feb 2023 07:41:00 +0000
-Message-ID: <208866.c1422166435@nixpkgs.nixlore.dev>
-In-Reply-To: <208866@nixpkgs.nixlore.dev>
-References: <208866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: don't solicit or accept ipv6 router advertisements if use static addresses
+Date: Wed, 08 Feb 2023 08:39:54 +0000
+Message-ID: <209045.c1422229553@nixpkgs.nixlore.dev>
+In-Reply-To: <209045@nixpkgs.nixlore.dev>
+References: <209045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208866#issuecomment-1422166435
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209045#issuecomment-1422229553
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I get following error when trying to compile workbench
-```
-       > [28/30] Compiling C object src/Previewer/workbench-vala-previewer.p/meson-generated_previewer.c.o
-       > [29/30] Linking target src/Previewer/workbench-vala-previewer
-       > [30/30] Generating src/gjspack with a custom command
-       > FAILED: src/re.sonny.Workbench.src.gresource
-       > /build/source/src/../troll/gjspack/bin/gjspack --appid=re.sonny.Workbench --prefix /re/sonny/Workbench --resource-root /build/source --blueprint-compiler /nix/store/2p9zl4sz7ndvi5qm5fb760k8irnnwkn8-blueprint-compiler-0.6.0/bin/blueprint-compiler --no-executable ../src/main.js --potfiles ../src/../po/POTFILES src
-       > ninja: build stopped: subcommand failed.
-```
-There is no further output why this command is failing.
+Or this variant:
+```diff
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 305458c6654..5f56390a6dc 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -179,6 +179,7 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - `services.chronyd` is now started with additional systemd sandbox/hardening options for better security.
 
-Can someone familiar with packaging GTK Vala apps help out with this issue? @austinbutler @chuangzhu @hqurve
+ - `services.dhcpcd` service now don't solicit or accept IPv6 Router Advertisements on interfaces that use static IPv6 addresses.
++  If network uses both IPv6 unique local addresses (ULA) and global IPv6 addresses distributed via SLAAC, must add the parameter `networking.dhcpcd.forceIPv6rs = true;`.
+
+ - The module `services.headscale` was refactored to be compliant with [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md). To be precise, this means that the following things have changed:
+
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index 9a0b29fbe5a..abab86760a2 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -83,7 +83,7 @@ let
+
+       ${cfg.extraConfig}
+
+-      ${optionalString config.networking.enableIPv6 noIPv6rs}
++      ${optionalString (config.networking.enableIPv6 && (!cfg.forceIPv6rs)) noIPv6rs}
+     '';
+
+   exitHook = pkgs.writeText "dhcpcd.exit-hook"
+@@ -160,6 +160,15 @@ in
+       '';
+     };
+
++    networking.dhcpcd.forceIPv6rs = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Forced use of ipv6 router advertisement if static addresses are used.
++        For example, when used on a network IPv6 unique local address (ULA).
++      '';
++    };
++
+     networking.dhcpcd.runHook = mkOption {
+       type = types.lines;
+       default = "";
+
+```
