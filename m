@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deepin(go-packages): init at 20.8
-Date: Wed, 08 Feb 2023 10:37:54 +0000
-Message-ID: <213522.merged.1675852674@nixpkgs.nixlore.dev>
-In-Reply-To: <213522@nixpkgs.nixlore.dev>
-References: <213522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
+Date: Wed, 08 Feb 2023 13:08:45 +0000
+Message-ID: <213403.rc1100119121@nixpkgs.nixlore.dev>
+In-Reply-To: <213403.rc1099507289@nixpkgs.nixlore.dev>
+References: <213403@nixpkgs.nixlore.dev> <213403.rc1099507289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213522
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1100119121
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a033d6395a500f53c03b808855d33a9aafc894b.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -116,6 +116,65 @@ On Linux, `stdenv` also includes the `patchelf` utility.
+> [...]
+>  ## Specifying dependencies {#ssec-stdenv-dependencies}
+>  
+> +Build systems often require more dependencies than just what `stdenv` provides. This section describes attributes accepted by `stdenv.mkDerivation` that can be used to make these dependencies available to the build system.
+> +
+> +### Simplified overview {#ssec-stdenv-dependencies-overview}
+> +A full reference of the many kinds of dependencies needed to cover all possible cases is provided in the next section, but here is a simplified overview of the most common kinds. It should cover most derivations.
+> +
+> +Add dependencies to `nativeBuildInputs` if they are executed during the build:
+
+The issue is that runtime libraries are also needed during the build (for linking).
