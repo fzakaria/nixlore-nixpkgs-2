@@ -1,41 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kio-admin: add meta
-Date: Wed, 08 Feb 2023 13:38:07 +0000
-Message-ID: <215307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kio-admin: add meta
+Date: Wed, 08 Feb 2023 13:38:08 +0000
+Message-ID: <215307.patch.85dac16ffb10@nixpkgs.nixlore.dev>
+In-Reply-To: <215307@nixpkgs.nixlore.dev>
+References: <215307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215307/commits/85dac16ffb10ba0f848c056c54d855d6e0f53cdd
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am bad at git.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215307
-base-commit: 666ae72408b9fa0a60f8dc964e117f5d6b704ad0
+ pkgs/tools/filesystems/kio-admin/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/kio-admin/default.nix b/pkgs/tools/filesystems/kio-admin/default.nix
+index f7f7484cc00c..7e4a97fa255a 100644
+--- a/pkgs/tools/filesystems/kio-admin/default.nix
++++ b/pkgs/tools/filesystems/kio-admin/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitLab, cmake, extra-cmake-modules, qtbase, wrapQtAppsHook, kio, ki18n, polkit-qt }:
++{ lib, stdenv, fetchFromGitLab, cmake, extra-cmake-modules, qtbase, wrapQtAppsHook, kio, ki18n, polkit-qt }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kio-admin";
+@@ -14,4 +14,12 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
+   buildInputs = [ qtbase kio ki18n polkit-qt ];
++
++  meta = with lib; {
++    description = "Manage files as administrator using the admin:// KIO protocol.";
++    homepage = "https://invent.kde.org/system/kio-admin";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ k900 ];
++  };
+ }
