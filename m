@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.types-requests: 2.28.11.11 -> 2.28.11.12
-Date: Wed, 08 Feb 2023 03:09:05 +0000
-Message-ID: <215235.patch.41463817adea@nixpkgs.nixlore.dev>
-In-Reply-To: <215235@nixpkgs.nixlore.dev>
-References: <215235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-providers: update 2023-02-08
+Date: Wed, 08 Feb 2023 03:16:07 +0000
+Message-ID: <215236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215235/commits/41463817adead6cd168d061752afa06fc8057367
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215236
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index a6d685a5371e..1d22826b6eea 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.28.11.11";
-+  version = "2.28.11.12";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-GWIqzjWl2hg47pytDfSlDH46Qg+KN+g1fOhw/tSS+oE=";
-+    sha256 = "sha256-/VMKqz/E8F7jZAavFo8INubwDx7lGguWtzEfgstnUjA=";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/NixOS/nixpkgs/actions/runs/4120394328
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215236
+base-commit: 67aa2302039a948e7de6b102575a54dac8be0805
