@@ -1,61 +1,108 @@
 From: "Aaron Bieber" <aaron@bolddaemon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.sqlcipher3: init at 0.5.0
-Date: Wed, 08 Feb 2023 01:38:34 +0000
-Message-ID: <215228.patch.7e169967e571@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.promnesia: init at 1.1.20230129
+Date: Wed, 08 Feb 2023 01:38:35 +0000
+Message-ID: <215228.patch.a96c7c56daa6@nixpkgs.nixlore.dev>
 In-Reply-To: <215228@nixpkgs.nixlore.dev>
 References: <215228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215228/commits/7e169967e571bbaa8aecd0782399fd85a2d6606b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215228/commits/a96c7c56daa6d444c36bc3b0a1e18b8cd171fc43
 X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlcipher3/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlcipher3/default.nix
+ .../python-modules/promnesia/default.nix      | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/promnesia/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
+diff --git a/pkgs/development/python-modules/promnesia/default.nix b/pkgs/development/python-modules/promnesia/default.nix
 new file mode 100644
-index 000000000000..23016a8ac5d7
+index 000000000000..ccbbdf07f7b4
 --- /dev/null
-+++ b/pkgs/development/python-modules/sqlcipher3/default.nix
-@@ -0,0 +1,22 @@
-+{ buildPythonPackage, fetchPypi, lib, sqlcipher }:
++++ b/pkgs/development/python-modules/promnesia/default.nix
+@@ -0,0 +1,69 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, beautifulsoup4
++, cachew
++, fastapi
++, HPI 
++, httptools
++, logzero
++, lxml
++, mistletoe
++, more-itertools
++, mypy
++, orgparse
++, pytz 
++, setuptools
++, setuptools-scm
++, sqlcipher3
++, tzlocal
++, urlextract
++, uvicorn
++, uvloop 
++, watchfiles
++, websockets
++}:
 +
 +buildPythonPackage rec {
-+  pname = "sqlcipher3";
-+  version = "0.5.0";
-+
-+  propagatedBuildInputs = [ sqlcipher ];
-+
-+  doCheck = true;
++  pname = "promnesia";
++  version = "1.1.20230129";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-+wa7UzaCWvIE6Obb/Ihema8UnFPr2P+HeDe1R4+iU+U=";
++    sha256 = "sha256-T6sayrPkz8I0u11ZvFbkDdOyVodbaTVkRzLib5lMX+Q=";
 +  };
 +
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    cachew
++    fastapi
++    HPI
++    httptools
++    logzero
++    lxml
++    mistletoe
++    more-itertools
++    mypy
++    orgparse
++    pytz
++    setuptools
++    sqlcipher3
++    tzlocal
++    urlextract
++    uvicorn
++    uvloop
++    watchfiles
++    websockets
++  ];
++
++  doCheck = true;
++
 +  meta = with lib; {
-+    description = "Python 3 bindings for SQLCipher";
-+    homepage = "https://github.com/coleifer/sqlcipher3";
-+    license = with licenses; [ zlib ];
++    homepage = "https://github.com/karlicoss/promnesia";
++    description = "Another piece of your extended mind";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ qbit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b07ba2aa53c0..ca58bf0c5b64 100644
+index ca58bf0c5b64..09a3046fbf71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10972,6 +10972,8 @@ self: super: with self; {
+@@ -7553,6 +7553,8 @@ self: super: with self; {
  
-   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
+   promise = callPackage ../development/python-modules/promise { };
  
-+  sqlcipher3 = callPackage ../development/python-modules/sqlcipher3 { };
++  promnesia = callPackage ../development/python-modules/promnesia { };
 +
-   sqlglot = callPackage ../development/python-modules/sqlglot { };
+   prompt-toolkit = callPackage ../development/python-modules/prompt-toolkit { };
  
-   sqlitedict = callPackage ../development/python-modules/sqlitedict { };
+   property-manager = callPackage ../development/python-modules/property-manager { };
