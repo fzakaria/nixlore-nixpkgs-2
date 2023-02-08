@@ -1,41 +1,73 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] torq: build frontend
-Date: Wed, 08 Feb 2023 11:12:03 +0000
-Message-ID: <215288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] torq: build frontend
+Date: Wed, 08 Feb 2023 11:12:04 +0000
+Message-ID: <215288.patch.7da5418f1d20@nixpkgs.nixlore.dev>
+In-Reply-To: <215288@nixpkgs.nixlore.dev>
+References: <215288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215288/commits/7da5418f1d20665113c1530f3bb72a65ca008ac7
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The package is currently missing its frontend files, this PR adds build instructions for that.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215288
-base-commit: 69de4ddc4b722701a6ba3fff70c537750eb250b3
+ .../applications/blockchains/torq/default.nix | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/blockchains/torq/default.nix b/pkgs/applications/blockchains/torq/default.nix
+index cf7722238ef7..4b786168bce3 100644
+--- a/pkgs/applications/blockchains/torq/default.nix
++++ b/pkgs/applications/blockchains/torq/default.nix
+@@ -1,9 +1,10 @@
+ { lib
+ , buildGoModule
++, buildNpmPackage
+ , fetchFromGitHub
+ }:
+ 
+-buildGoModule rec {
++let
+   pname = "torq";
+   version = "0.17.3";
+ 
+@@ -14,6 +15,27 @@ buildGoModule rec {
+     hash = "sha256-fqHJZi1NQCrZqsa+N+FVYZ8s9o0D555Sqn5qNlJ1MmI=";
+   };
+ 
++  web = buildNpmPackage {
++    pname = "${pname}-frontend";
++    inherit version;
++    src = "${src}/web";
++    npmDepsHash = "sha256-8mUfTFzPjQlQvhC3zZf+WruDBkYnmGt3yckNi0CPWs0=";
++
++    # copied from upstream Dockerfile
++    npmInstallFlags = [ "--legacy-peer-deps" ];
++    TSX_COMPILE_ON_ERROR="true";
++    ESLINT_NO_DEV_ERRORS="true";
++
++    # override npmInstallHook, we only care about the build/ directory
++    installPhase = ''
++      mkdir $out
++      cp -r build $out/
++    '';
++  };
++in
++buildGoModule rec {
++  inherit pname version src;
++
+   vendorHash = "sha256-HETN2IMnpxnTyg6bQDpoD0saJu+gKocdEf0VzEi12Gs=";
+ 
+   subPackages = [ "cmd/torq" ];
+@@ -24,6 +46,10 @@ buildGoModule rec {
+     "-X github.com/lncapital/torq/build.version=v${version}"
+   ];
+ 
++  postInstall = ''
++    ln -s ${web} $out/web
++  '';
++
+   meta = with lib; {
+     description = "Capital management tool for lightning network nodes";
+     license = licenses.mit;
