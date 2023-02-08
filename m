@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission leaks memory
-Date: Wed, 08 Feb 2023 14:50:09 +0000
-Message-ID: <207047.c1422716312@nixpkgs.nixlore.dev>
-In-Reply-To: <207047@nixpkgs.nixlore.dev>
-References: <207047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snabb: 2022.10 -> 2022.12
+Date: Wed, 08 Feb 2023 17:42:29 +0000
+Message-ID: <206644.merged.1675878149@nixpkgs.nixlore.dev>
+In-Reply-To: <206644@nixpkgs.nixlore.dev>
+References: <206644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207047#issuecomment-1422716312
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206644
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My [trivial attempt at version 4](https://github.com/NixOS/nixpkgs/compare/master...vcunat:nixpkgs:p/transmission-4) fails with `error: 'dht_callback_t' has not been declared`.
-
-`dht` also needed an update. See https://github.com/NixOS/nixpkgs/pull/215316 for that.
+Merged into master as 12913e0f4623628f9cfaac2a367ed001a64c002b.
