@@ -1,45 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] less: Apply patch for CVE-2022-46663
-Date: Wed, 08 Feb 2023 01:02:45 +0000
-Message-ID: <215216.patch.5277b187cc6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] less: Build with pcre2 regex engine and reformat
+Date: Wed, 08 Feb 2023 01:02:46 +0000
+Message-ID: <215216.patch.3b3e38b4d1a7@nixpkgs.nixlore.dev>
 In-Reply-To: <215216@nixpkgs.nixlore.dev>
 References: <215216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215216/commits/5277b187cc6bfa4c30ca4d7ea261002a88675ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215216/commits/3b3e38b4d1a76fc80ca64f878d2ed31101b0fa46
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2023/02/07/7
+Add a notice about their versioning/release policy.
 ---
- pkgs/tools/misc/less/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/less/default.nix | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
-index a7212ccf7648..ebb15a3fd98b 100644
+index ebb15a3fd98b..19f4c455965f 100644
 --- a/pkgs/tools/misc/less/default.nix
 +++ b/pkgs/tools/misc/less/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, ncurses, lessSecure ? false }:
-+{ lib, stdenv, fetchurl, fetchpatch, ncurses, lessSecure ? false }:
+@@ -1,12 +1,20 @@
+-{ lib, stdenv, fetchurl, fetchpatch, ncurses, lessSecure ? false }:
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, ncurses
++, pcre2
++}:
  
  stdenv.mkDerivation rec {
    pname = "less";
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "02f2d9d6hyf03va28ip620gjc6rf4aikmdyk47h7frqj18pbx6m6";
+   version = "608";
+ 
++  # Only tarballs on the website are valid releases,
++  # other versions, e.g. git tags are considered snapshots.
+   src = fetchurl {
+     url = "https://www.greenwoodsoftware.com/less/less-${version}.tar.gz";
+-    sha256 = "02f2d9d6hyf03va28ip620gjc6rf4aikmdyk47h7frqj18pbx6m6";
++    hash = "sha256-ppq+LgoSZ3fgIdO3OqMiLhsmHxDmRiTUHsB5aFpqwgk=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/advisories/GHSA-5xw7-xf7p-gm82
-+      name = "CVE-2022-46663.patch";
-+      url = "https://github.com/gwsw/less/commit/a78e1351113cef564d790a730d657a321624d79c.patch";
-+      hash = "sha256-gWgCzoMt1WyVJVKYzkMq8HfaTlU1XUtC8fvNFUQT0sI=";
-+    })
-+  ];
-+
-   configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
-     ++ lib.optionals lessSecure [ "--with-secure" ];
+   patches = [
+@@ -18,10 +26,16 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
+-  configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
+-    ++ lib.optionals lessSecure [ "--with-secure" ];
++  configureFlags = [
++    # Look for ‘sysless’ in /etc.
++    "--sysconfdir=/etc"
++    "--with-regex=pcre2"
++  ];
+ 
+-  buildInputs = [ ncurses ];
++  buildInputs = [
++    ncurses
++    pcre2
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://www.greenwoodsoftware.com/less/";
