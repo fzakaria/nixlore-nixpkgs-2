@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Wed, 08 Feb 2023 17:51:37 +0000
-Message-ID: <213403.rc1100490881@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 18:32:05 +0000
+Message-ID: <213403.rc1100531378@nixpkgs.nixlore.dev>
 In-Reply-To: <213403.rc1099507289@nixpkgs.nixlore.dev>
 References: <213403@nixpkgs.nixlore.dev> <213403.rc1099507289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1100490881
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1100531378
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Add dependencies to `nativeBuildInputs` if they are executed during the build:
 
-Okay, what's the right phrasing then? Dependencies executed during the build sounds weird, because dependencies are generic and may or may not even contain executables.
+Maybe something like “if their code is executed” then? If the dependency does not contain code, it should not really matter where it is placed anyway.
