@@ -1,92 +1,17 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
-Date: Wed, 08 Feb 2023 19:42:03 +0000
-Message-ID: <214943.c1423145263@nixpkgs.nixlore.dev>
-In-Reply-To: <214943@nixpkgs.nixlore.dev>
-References: <214943@nixpkgs.nixlore.dev>
+Subject: Re: Overlay for redistributable + relocatable packages
+Date: Wed, 08 Feb 2023 21:28:07 +0000
+Message-ID: <214832.c1423262583@nixpkgs.nixlore.dev>
+In-Reply-To: <214832@nixpkgs.nixlore.dev>
+References: <214832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#issuecomment-1423145263
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214832#issuecomment-1423262583
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-quickfix:
+Unfortunately I believe a relocatable overlay is a pipe dream. Somehow rewriting absolute references to relative ones would not be enough, as absolute paths can't necessarily be replaced with relative ones, as the reference point would not be fixed. Instead software would need to be patched somehow to resolve these references correctly – and already discovering your own location can be error prone. Maintaining such invasive patches that are not strictly required does not seem viable to me. 
 
-> sudo mv -v /nix/store/yi7029nmxdfp5vhhl7i71ig18fy2ar54-qtbase-6.4.2-dev/mkspecs/features/qt.prf{.bak,}
-
-qt.prf is disabled because
-
-> moveQmakeMkspecsFiles: missing tool: /nix/store/yi7029nmxdfp5vhhl7i71ig18fy2ar54-qtbase-6.4.2-dev/libexec/qmlimports
-canner
-> moveQmakeMkspecsFiles: disabling mkspecs file: /nix/store/yi7029nmxdfp5vhhl7i71ig18fy2ar54-qtbase-6.4.2-dev/mkspecs/features/qt.prf
-
-this should be in qt6.qtdeclarative ...
-```
-# static builds: link qml import plugins into the target.
-contains(all_qt_module_deps, qml): \
-        qtConfig(static):import_plugins:!host_build:!no_import_scan {
-    exists(/nix/store/yxd1c89dk9vqbs0502z9587bp4k5mxy0-qtbase-6.4.2/lib/qt-6/qml): \
-        QMLPATHS *= /nix/store/yxd1c89dk9vqbs0502z9587bp4k5mxy0-qtbase-6.4.2/lib/qt-6/qml
-
-    # run qmlimportscanner
-    qtPrepareLibExecTool(QMLIMPORTSCANNER, qmlimportscanner, , system)
-```
-all disabled files in qtbase.dev
-```
-( cd /nix/store/yi7029nmxdfp5vhhl7i71ig18fy2ar54-qtbase-6.4.2-dev/mkspecs/features/ && ls *.bak ) | cat
-
-lrelease.prf.bak
-qgltf.prf.bak
-qml_plugin.prf.bak
-qmltestcase.prf.bak
-qt_docs.prf.bak
-qt_module_headers.prf.bak
-wayland-scanner.prf.bak
-```
-worst case: all these files break in some edgecase
-
-hmm
-
-maybe use something similar to `command -v`
-but instead of $PATH look only in $QMAKEPATH + /bin or /libexec
-
-pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-```sh
-    qmakePathHook() {
-        # Skip this path if we have seen it before.
-        # MUST use 'if' because 'qmakePathSeen[$]' may be unset.
-        if [ -n "${qmakePathSeen[$1]-}" ]; then return; fi
-        qmakePathSeen[$1]=1
-        if [ -d "$1/mkspecs" ]; then
-            QMAKEMODULES="${QMAKEMODULES}${QMAKEMODULES:+:}/mkspecs"
-            QMAKEPATH="${QMAKEPATH}${QMAKEPATH:+:}$1"
-        fi
-    }
-```
-so we need to make sure that all qtModule's have mkspecs/ (also empty folder)
-
-for every missing tool in qtbase:
-patch the qtPrepareTool call so it calls something like
-${qtbase.dev}/bin/.findQtTool
-
-.findQtTool looks something like
-```sh
-#!/bin/sh
-
-tool_name=$1
-tool_dir=$1 # bin or libexec
-
-while IFS=: read path
-do
-  tool_file=$path/$tool_dir/$tool_name
-  if [ -e $tool_file ]; then
-    echo $tool_file
-    exit
-  fi
-done <<< "$QMAKEPATH"
-
-exit 1
-```
-will continue tomorrow
+What would be possible would be to have an setup hook that verifies that a store path is “relocatable”, i.e. it has no references to other store paths, but you can kind of already see that from `nix-store -q --references`, so it'd just be valuable preventing regressions.
