@@ -1,20 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pontos: 23.2.0 -> 23.2.4
-Date: Wed, 08 Feb 2023 14:24:17 +0000
-Message-ID: <215308.c1422678720@nixpkgs.nixlore.dev>
-In-Reply-To: <215308@nixpkgs.nixlore.dev>
-References: <215308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: 2.5.3 -> 2.5.4
+Date: Wed, 08 Feb 2023 14:29:29 +0000
+Message-ID: <215192.c1422687078@nixpkgs.nixlore.dev>
+In-Reply-To: <215192@nixpkgs.nixlore.dev>
+References: <215192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215308#issuecomment-1422678720
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215192#issuecomment-1422687078
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215308` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+And also a bug, where some pages can break the serialization, which in turn breaks the frontend.
 
-  2 packages built:
-
-- python310Packages.pontos
-- python311Packages.pontos
+https://github.com/wallabag/wallabag/issues/5242
