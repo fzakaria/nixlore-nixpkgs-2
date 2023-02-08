@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyisy: 3.1.11 -> 3.1.13
-Date: Wed, 08 Feb 2023 15:33:54 +0000
-Message-ID: <215326.patch.5494775bb3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <215326@nixpkgs.nixlore.dev>
-References: <215326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] nixos/manual: remove md-to-db.sh
+Date: Wed, 08 Feb 2023 15:39:07 +0000
+Message-ID: <215324.rc1100322464@nixpkgs.nixlore.dev>
+In-Reply-To: <215324.patch.a15d7335a55e@nixpkgs.nixlore.dev>
+References: <215324@nixpkgs.nixlore.dev> <215324.patch.a15d7335a55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215326/commits/5494775bb3b134b1cd3ae7e92b7e8e50ba4efaf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215324#discussion_r1100322464
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyisy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/hooks/breakpoint.section.md b/doc/hooks/breakpoint.section.md
+> @@ -10,9 +10,7 @@ nativeBuildInputs = [ breakpointHook ];
+>  When a build failure happens there will be an instruction printed that shows how to attach with `cntr` to the build sandbox.
+>  
+>  ::: {.note}
+> -::: {.title}
 
-diff --git a/pkgs/development/python-modules/pyisy/default.nix b/pkgs/development/python-modules/pyisy/default.nix
-index 472bf727edca..892c44b0b3b2 100644
---- a/pkgs/development/python-modules/pyisy/default.nix
-+++ b/pkgs/development/python-modules/pyisy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyisy";
--  version = "3.1.11";
-+  version = "3.1.13";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "automicus";
-     repo = "PyISY";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RYC0mfskDcCU9O2pSKRL9ulPUaJQO9UKp7WANXZWJ60=";
-+    hash = "sha256-FjreG+xjX8f68nUq/4HHEaYcUYjU/9sYvzmIN6kXezU=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Possibly because they were not nested properly. I would expect the following to be [recognized by the DocBook Writer](https://github.com/jgm/pandoc/blob/d9a7d473d990450cd6892d878b72b1dc4b79a51c/src/Text/Pandoc/Writers/DocBook.hs#L214-L217):
+
+```markdown
+:::: {.note}
+::: {.title}
+Title
+:::
+
+Admonition body
+::::
+```
+
+But I never liked the syntax, would be better served by a heading.
