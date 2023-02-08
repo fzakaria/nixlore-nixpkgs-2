@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapcast: 0.26.0 -> 0.27.0
-Date: Wed, 08 Feb 2023 01:59:41 +0000
-Message-ID: <215230.patch.1ebe29e665d8@nixpkgs.nixlore.dev>
-In-Reply-To: <215230@nixpkgs.nixlore.dev>
-References: <215230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.promnesia: init at 1.1.20230129
+Date: Wed, 08 Feb 2023 02:00:29 +0000
+Message-ID: <215228.rc1099555035@nixpkgs.nixlore.dev>
+In-Reply-To: <215228.patch.31a85cd99058@nixpkgs.nixlore.dev>
+References: <215228@nixpkgs.nixlore.dev> <215228.patch.31a85cd99058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215230/commits/1ebe29e665d84c2b2dea2c0319810dd1c3288072
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215228#discussion_r1099555035
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/snapcast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/HPI/default.nix b/pkgs/development/python-modules/HPI/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  version = "0.0.20200417";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-cozMmfBF7D1qCZFjf48wRQaeN4MhdHAAxS8tGp/krK8=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
 
-diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
-index 558948ab4a0d..aef561e692a6 100644
---- a/pkgs/applications/audio/snapcast/default.nix
-+++ b/pkgs/applications/audio/snapcast/default.nix
-@@ -9,13 +9,13 @@ assert pulseaudioSupport -> libpulseaudio != null;
- 
- stdenv.mkDerivation rec {
-   pname = "snapcast";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner  = "badaix";
-     repo   = "snapcast";
-     rev    = "v${version}";
--    sha256 = "sha256-CCifn9OEFM//Hk1PJj8T3MXIV8pXCTdBBXPsHuZwLyQ=";
-+    sha256 = "sha256-dlK1xQQqst4VQjioC7MZzqXwMC+JfqtvnD5lrOqGhYI=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+```suggestion
+  nativeBuildInputs = [
+    setuptools-scm
+  ];
+```
+
+In python-modules we do expand all lists.
