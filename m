@@ -1,19 +1,18 @@
 From: "souxd" <souxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: zandronum update available & licensing question
-Date: Wed, 08 Feb 2023 02:18:24 +0000
-Message-ID: <195547.c1421882402@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 02:27:01 +0000
+Message-ID: <195547.c1421888896@nixpkgs.nixlore.dev>
 In-Reply-To: <195547@nixpkgs.nixlore.dev>
 References: <195547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195547#issuecomment-1421882402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195547#issuecomment-1421888896
 X-GitHub-Login: souxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zandronum still depends on fmodex
+Also, [TSPG](https://allfearthesentinel.net/) (the most used hosting server on the zandronum community) is pushing the use of the 3.2 dev builds for feedback and removed 3.1 from the hosting options, so it would be nice  to have a separate nightly/beta package.
 
-> gzdoom has [changed it's license](https://github.com/NixOS/nixpkgs/commit/6c7b2081a793b2d988a609a478752bc40e477c93#diff-87058619d0e878c7f8629590e850efb05c3adafddc94a3bc7caa80f73f7f620eL46) away from unfree
-
-GZDoom is using openal
+[The current devbuild is 3.2-221030-0316](https://zandronum.com/download)
+https://hg.osdn.net/view/zandronum/zandronum-stable/rev/2c280cd262f3
