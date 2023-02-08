@@ -1,15 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Wed, 08 Feb 2023 00:46:55 +0000
-Message-ID: <214974.closed.1675817215@nixpkgs.nixlore.dev>
-In-Reply-To: <214974@nixpkgs.nixlore.dev>
-References: <214974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haguichi: Add passthru.updateScript
+Date: Wed, 08 Feb 2023 00:47:53 +0000
+Message-ID: <214727.r1288290447@nixpkgs.nixlore.dev>
+In-Reply-To: <214727@nixpkgs.nixlore.dev>
+References: <214727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214974
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214727#pullrequestreview-1288290447
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
