@@ -1,24 +1,15 @@
-From: "shashurup" <shashurup@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix out usage
-Date: Wed, 08 Feb 2023 16:53:09 +0000
-Message-ID: <215178.rc1100417981@nixpkgs.nixlore.dev>
-In-Reply-To: <215178.rc1099306249@nixpkgs.nixlore.dev>
-References: <215178@nixpkgs.nixlore.dev> <215178.rc1099306249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm*-ce: wrap native-image to pass -H:CLibraryPath, misc improvements
+Date: Wed, 08 Feb 2023 16:56:40 +0000
+Message-ID: <215093.merged.1675875400@nixpkgs.nixlore.dev>
+In-Reply-To: <215093@nixpkgs.nixlore.dev>
+References: <215093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215178#discussion_r1100417981
-X-GitHub-Login: shashurup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215093
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-xcb/default.nix b/pkgs/development/guile-modules/guile-xcb/default.nix
-> @@ -26,10 +26,12 @@ stdenv.mkDerivation rec {
->    ];
->  
->    configureFlags = [
-> -    "--with-guile-site-dir=$out/share/guile/site"
-> -    "--with-guile-site-ccache-dir=$out/share/guile/site"
-> +    "--with-guile-site-dir=\${out}/share/guile/site"
-
-Aha, got the idea. Now I'm deciding which one is less clumsy :)
+Merged into master as 9630f025c684f0f6789c0e7f0b6a692a4b2cab03.
