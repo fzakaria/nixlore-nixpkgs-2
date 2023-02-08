@@ -1,17 +1,21 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.soundfile: Fix build on darwin
-Date: Wed, 08 Feb 2023 08:47:49 +0000
-Message-ID: <215240.c1422238551@nixpkgs.nixlore.dev>
-In-Reply-To: <215240@nixpkgs.nixlore.dev>
-References: <215240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cryptodev: unpin kernel
+Date: Wed, 08 Feb 2023 08:47:55 +0000
+Message-ID: <215274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215240#issuecomment-1422238551
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215274
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure.
+cryptodev: unpin kernel
 
-Should I close this PR, or rebase it to master(remove preConfigure)?
+* Kernel 4.9 is deprecated.
+
+(I don't know about the functionality of this. Just builds.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215274
+base-commit: 34b11b8d108a398a75033585ceb8f6fdfa1ef45b
