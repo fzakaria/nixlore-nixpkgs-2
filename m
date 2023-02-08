@@ -1,21 +1,21 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocfft: split base outputs for hydra
-Date: Wed, 08 Feb 2023 06:41:38 +0000
-Message-ID: <214606.c1422091208@nixpkgs.nixlore.dev>
-In-Reply-To: <214606@nixpkgs.nixlore.dev>
-References: <214606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libptytty: fix cross compilation, musl (dynamic), static
+Date: Wed, 08 Feb 2023 08:21:17 +0000
+Message-ID: <214929.c1422207975@nixpkgs.nixlore.dev>
+In-Reply-To: <214929@nixpkgs.nixlore.dev>
+References: <214929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214606#issuecomment-1422091208
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214929#issuecomment-1422207975
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Was the build failing on darwin?
 
-  3 packages built:
+Yes.
 
-- hipfft
-- python310Packages.torchWithRocm
-- rocfft
+https://logs.nix.ci/?key=nixos/nixpkgs.214929&attempt_id=7d868e75-2d81-4a78-955d-86d83d13c25e
+
+~~(But I don't think this is a `darwin` package.)~~
