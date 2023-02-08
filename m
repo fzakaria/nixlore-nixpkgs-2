@@ -1,17 +1,15 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zig: builds for -march=native by default
-Date: Sat, 04 Feb 2023 03:17:23 +0000
-Message-ID: <185665.c1416645785@nixpkgs.nixlore.dev>
-In-Reply-To: <185665@nixpkgs.nixlore.dev>
-References: <185665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gss: 1.0.3 -> 1.0.4
+Date: Wed, 08 Feb 2023 18:36:53 +0000
+Message-ID: <186045.closed.1675881413@nixpkgs.nixlore.dev>
+In-Reply-To: <186045@nixpkgs.nixlore.dev>
+References: <186045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185665#issuecomment-1416645785
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186045
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Zig guarantees deterministic builds when the optimization mode is a release build rather than a debug build
-
-Pretty sure this means that release builds are deterministic for the given target. It does not mean that release builds are portable by default.
+Closed without merging.
