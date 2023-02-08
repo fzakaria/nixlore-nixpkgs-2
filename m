@@ -1,130 +1,76 @@
 From: =?utf-8?q?Cl=C3=A9ment_DOUIN?= <clement.douin@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] himalaya: revert formatting
-Date: Wed, 08 Feb 2023 16:05:46 +0000
-Message-ID: <215330.patch.f645f1ce98ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] himalaya: add args to manage cargo features
+Date: Wed, 08 Feb 2023 16:05:47 +0000
+Message-ID: <215330.patch.06d21e8659dd@nixpkgs.nixlore.dev>
 In-Reply-To: <215330@nixpkgs.nixlore.dev>
 References: <215330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330/commits/f645f1ce98ac0ebdb63b1efd194dee21393f00a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330/commits/06d21e8659ddb58ee1bcde88610ad7f3a2a7e2f4
 X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/overrides.nix         | 72 +++++++++----------
- 1 file changed, 34 insertions(+), 38 deletions(-)
+ .../mailreaders/himalaya/default.nix          | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 575e6cc356f9..9cf5c01468a1 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -580,30 +580,28 @@ self: super: {
-     dependencies = with self; [ plenary-nvim ];
-   });
+diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+index cd82c8e1f961..fc31c5efd487 100644
+--- a/pkgs/applications/networking/mailreaders/himalaya/default.nix
++++ b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+@@ -9,6 +9,10 @@
+ , Security
+ , libiconv
+ , openssl
++, notmuch
++, withImapBackend ? true
++, withNotmuchBackend ? false
++, withSmtpSender ? true
+ }:
  
--  markdown-preview-nvim = super.markdown-preview-nvim.overrideAttrs (old:
--    let
--      # We only need its dependencies `node-modules`.
--      nodeDep = nodePackages."markdown-preview-nvim-../../applications/editors/vim/plugins/markdown-preview-nvim".overrideAttrs (old: {
--        dontNpmInstall = true;
--      });
--    in
--    {
--      patches = [
--        (substituteAll {
--          src = ./markdown-preview-nvim/fix-node-paths.patch;
--          node = "${nodejs}/bin/node";
--        })
--      ];
--      postInstall = ''
--        ln -s ${nodeDep}/lib/node_modules/markdown-preview/node_modules $out/app
--      '';
+ rustPlatform.buildRustPackage rec {
+@@ -25,28 +29,28 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "sha256-FXfh6T8dNsnD/V/wYSMDWs+ll0d1jg1Dc3cQT39b0ws=";
+ 
+   nativeBuildInputs = [ ]
+-    ++ lib.optionals (installManPages || installShellCompletions) [ installShellFiles ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
 -
--      nativeBuildInputs = [ nodejs ];
--      doInstallCheck = true;
--      installCheckPhase = ''
--        node $out/app/index.js --version
--      '';
-+  markdown-preview-nvim = super.markdown-preview-nvim.overrideAttrs (old: let
-+    # We only need its dependencies `node-modules`.
-+    nodeDep = nodePackages."markdown-preview-nvim-../../applications/editors/vim/plugins/markdown-preview-nvim".overrideAttrs (old: {
-+      dontNpmInstall = true;
-     });
-+  in {
-+    patches = [
-+      (substituteAll {
-+        src = ./markdown-preview-nvim/fix-node-paths.patch;
-+        node = "${nodejs}/bin/node";
-+      })
-+    ];
-+    postInstall = ''
-+      ln -s ${nodeDep}/lib/node_modules/markdown-preview/node_modules $out/app
-+    '';
+-  buildInputs =
+-    if stdenv.hostPlatform.isDarwin then [
+-      Security
+-      libiconv
+-    ] else [
+-      openssl
+-    ];
+-
+-  # TODO: remove this flag once this issue is fixed:
++    ++ lib.optional (installManPages || installShellCompletions) installShellFiles
++    ++ lib.optional (!stdenv.hostPlatform.isDarwin) pkg-config;
 +
-+    nativeBuildInputs = [ nodejs ];
-+    doInstallCheck = true;
-+    installCheckPhase = ''
-+      node $out/app/index.js --version
-+    '';
-+  });
++  buildInputs = [ ]
++    ++ (if stdenv.hostPlatform.isDarwin then [ Security libiconv ] else [ openssl ])
++    ++ lib.optional withNotmuchBackend notmuch;
++
++  buildNoDefaultFeatures = true;
++  buildFeatures = [ ]
++    ++ lib.optional withImapBackend "imap-backend"
++    ++ lib.optional withNotmuchBackend "notmuch-backend"
++    ++ lib.optional withSmtpSender "smtp-sender";
++
++  # TODO: remove me once this issue is fixed:
+   # https://todo.sr.ht/~soywod/pimalaya/36
+   cargoTestFlags = [ "--lib" ];
  
-   mason-lspconfig-nvim = super.mason-lspconfig-nvim.overrideAttrs (old: {
-     dependencies = with self; [ mason-nvim nvim-lspconfig ];
-@@ -664,7 +662,7 @@ self: super: {
-     dependencies = with self; [ plenary-nvim nui-nvim ];
-   });
- 
--  noice-nvim = super.noice-nvim.overrideAttrs (old: {
-+  noice-nvim = super.noice-nvim.overrideAttrs(old: {
-     dependencies = with self; [ nui-nvim nvim-notify ];
-   });
- 
-@@ -827,14 +825,12 @@ self: super: {
-     };
- 
-   sqlite-lua = super.sqlite-lua.overrideAttrs (old: {
--    postPatch =
--      let
--        libsqlite = "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}";
--      in
--      ''
--        substituteInPlace lua/sqlite/defs.lua \
--          --replace "path = vim.g.sqlite_clib_path" "path = vim.g.sqlite_clib_path or ${lib.escapeShellArg libsqlite}"
--      '';
-+    postPatch = let
-+      libsqlite = "${sqlite.out}/lib/libsqlite3${stdenv.hostPlatform.extensions.sharedLibrary}";
-+    in ''
-+      substituteInPlace lua/sqlite/defs.lua \
-+        --replace "path = vim.g.sqlite_clib_path" "path = vim.g.sqlite_clib_path or ${lib.escapeShellArg libsqlite}"
-+    '';
-   });
- 
-   ssr = super.ssr-nvim.overrideAttrs (old: {
-@@ -856,11 +852,11 @@ self: super: {
-   };
- 
-   stylish-nvim = super.stylish-nvim.overrideAttrs (old: {
--    postPatch = ''
--      substituteInPlace lua/stylish/common/mouse_hover_handler.lua --replace xdotool ${xdotool}/bin/xdotool
--      substituteInPlace lua/stylish/components/menu.lua --replace xdotool ${xdotool}/bin/xdotool
--      substituteInPlace lua/stylish/components/menu.lua --replace xwininfo ${xorg.xwininfo}/bin/xwininfo
--    '';
-+      postPatch = ''
-+        substituteInPlace lua/stylish/common/mouse_hover_handler.lua --replace xdotool ${xdotool}/bin/xdotool
-+        substituteInPlace lua/stylish/components/menu.lua --replace xdotool ${xdotool}/bin/xdotool
-+        substituteInPlace lua/stylish/components/menu.lua --replace xwininfo ${xorg.xwininfo}/bin/xwininfo
-+      '';
-   });
- 
-   sved =
-@@ -977,7 +973,7 @@ self: super: {
-         cp "${ftdetect}" vim-plugin/ftdetect/tup.vim
-         cd vim-plugin
-       '';
--      meta.maintainers = with lib.maintainers; [ enderger ];
-+      meta.maintainers = with lib.maintainers; [enderger];
-     };
- 
-   unicode-vim =
+   postInstall = lib.optionalString installManPages ''
+-    # Install man pages
+     mkdir -p $out/man
+     $out/bin/himalaya man $out/man
+     installManPage $out/man/*
+   '' + lib.optionalString installShellCompletions ''
+-    # Install shell completions
+     installShellCompletion --cmd himalaya \
+       --bash <($out/bin/himalaya completion bash) \
+       --fish <($out/bin/himalaya completion fish) \
