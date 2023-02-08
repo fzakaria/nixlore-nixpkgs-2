@@ -1,23 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] nixos/manual: remove md-to-db.sh
-Date: Wed, 08 Feb 2023 16:02:43 +0000
-Message-ID: <215324.rc1100353450@nixpkgs.nixlore.dev>
-In-Reply-To: <215324.rc1100331755@nixpkgs.nixlore.dev>
-References: <215324@nixpkgs.nixlore.dev> <215324.rc1100331755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.3.1 -> 0.4.0
+Date: Wed, 08 Feb 2023 16:03:35 +0000
+Message-ID: <215211.rc1100354514@nixpkgs.nixlore.dev>
+In-Reply-To: <215211.rc1099523697@nixpkgs.nixlore.dev>
+References: <215211@nixpkgs.nixlore.dev> <215211.rc1099523697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215324#discussion_r1100353450
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215211#discussion_r1100354514
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-> @@ -68,7 +68,30 @@ let
->        optionIdPrefix = "test-opt-";
->      };
->  
-> -  sources = lib.sourceFilesBySuffices ./. [".xml"];
-> +  sources = runCommand "manual-sources" {
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -40,37 +37,28 @@ stdenv.mkDerivation rec {
+> [...]
+>      gdk-pixbuf
+> -    gtk3
+> +    gtk4
+>      libnotify
+>      gpgme
+>      libgcrypt
+>      libsoup
+> -    pcre
 
-we could probably merge the two into just `generatedSources` at this point, but for this PR we wanted to not disturb too much. once we get a different document layout scheme working the whole thing will have to be rewritten from scratch anyway.
+It is not a hard config check but pkg-config spits some errors out which don't make the build fail. I'd rather left it then trying to figure out what would break by removing it. There are other warnings related to glib dependencies, too.
