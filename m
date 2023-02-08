@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.defaultPkgConfigPackages: Test `meta.pkgConfigModules`
-Date: Wed, 08 Feb 2023 14:39:14 +0000
-Message-ID: <215198.c1422701355@nixpkgs.nixlore.dev>
-In-Reply-To: <215198@nixpkgs.nixlore.dev>
-References: <215198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] shiori: 1.5.3 -> 1.5.4
+Date: Wed, 08 Feb 2023 14:39:24 +0000
+Message-ID: <215318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215198#issuecomment-1422701355
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone have any idea on how this ought to work work, so it doesn't fail ofborg?
+Bot-based backport to `release-22.11`, triggered by a label in #213332.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215318
+base-commit: 507b380d95dcfea25caebdd0f82bd519fb0a7b9c
