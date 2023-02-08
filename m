@@ -1,21 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.requests-aws4auth: 1.2.1 -> 1.2.2
-Date: Wed, 08 Feb 2023 14:22:07 +0000
-Message-ID: <215305.c1422675645@nixpkgs.nixlore.dev>
-In-Reply-To: <215305@nixpkgs.nixlore.dev>
-References: <215305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dduper: Update btrfs-progs patch to v6.1
+Date: Wed, 08 Feb 2023 14:22:28 +0000
+Message-ID: <215203.r1289282066@nixpkgs.nixlore.dev>
+In-Reply-To: <215203@nixpkgs.nixlore.dev>
+References: <215203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215305#issuecomment-1422675645
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215203#pullrequestreview-1289282066
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215305` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- elasticsearch-curator
-- python310Packages.requests-aws4auth
-- python311Packages.requests-aws4auth
+thank you
