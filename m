@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka: fix Darwin build
-Date: Wed, 08 Feb 2023 02:16:39 +0000
-Message-ID: <214344.merged.1675822599@nixpkgs.nixlore.dev>
-In-Reply-To: <214344@nixpkgs.nixlore.dev>
-References: <214344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3b: use cdrecord from cdrtools rather than cdrkit
+Date: Wed, 08 Feb 2023 02:48:01 +0000
+Message-ID: <214363.r1288388231@nixpkgs.nixlore.dev>
+In-Reply-To: <214363@nixpkgs.nixlore.dev>
+References: <214363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214344
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214363#pullrequestreview-1288388231
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5843756348b1658de4f5c654da5fad416269c143.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
