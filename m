@@ -1,43 +1,74 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubico-piv-tool: 2.3.0 -> 2.3.1
-Date: Wed, 08 Feb 2023 12:32:22 +0000
-Message-ID: <215299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubico-piv-tool: 2.3.0 -> 2.3.1
+Date: Wed, 08 Feb 2023 12:32:23 +0000
+Message-ID: <215299.patch.84d8894b2b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <215299@nixpkgs.nixlore.dev>
+References: <215299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215299/commits/84d8894b2b9de245ffa3f14fafb935cbe6c755de
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-See https://developers.yubico.com/yubico-piv-tool/Release_Notes.html
-
-Also ran nixpkgs-fmt on pkgs/tools/misc/yubico-piv-tool/default.nix
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215299
-base-commit: 87b9c4bde5cfb4e0b35cbbc4c6478dd13601a325
+ pkgs/tools/misc/yubico-piv-tool/default.nix | 31 +++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/yubico-piv-tool/default.nix b/pkgs/tools/misc/yubico-piv-tool/default.nix
+index 60fc7c2ac709..a8a7dfd3ee68 100644
+--- a/pkgs/tools/misc/yubico-piv-tool/default.nix
++++ b/pkgs/tools/misc/yubico-piv-tool/default.nix
+@@ -1,14 +1,26 @@
+-{ lib, stdenv, fetchurl, pkg-config, openssl, check, pcsclite, PCSC, gengetopt, cmake
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, openssl
++, check
++, pcsclite
++, PCSC
++, gengetopt
++, cmake
+ , withApplePCSC ? stdenv.isDarwin
++, gitUpdater
++, testers
++, yubico-piv-tool
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yubico-piv-tool";
+-  version = "2.3.0";
++  version = "2.3.1";
+ 
+   src = fetchurl {
+     url = "https://developers.yubico.com/yubico-piv-tool/Releases/yubico-piv-tool-${version}.tar.gz";
+-    hash = "sha256-oCoS2VRdHvehuZhgbYm3tlWl9aFDdzbPUdsIP4dvVak=";
++    hash = "sha256-2ona/YthhapjU0Z1P53bKa8pvEq9kt2B832dZWC11k4=";
+   };
+ 
+   postPatch = ''
+@@ -29,8 +41,21 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--with-backend=${if withApplePCSC then "macscard" else "pcsc"}" ];
+ 
++  passthru = {
++    updateScript = gitUpdater {
++      url = "https://github.com/Yubico/yubico-piv-tool.git";
++      rev-prefix = "yubico-piv-tool-";
++    };
++    tests.version = testers.testVersion {
++      inherit version;
++      package = yubico-piv-tool;
++      command = "yubico-piv-tool --version";
++    };
++  };
++
+   meta = with lib; {
+     homepage = "https://developers.yubico.com/yubico-piv-tool/";
++    changelog = "https://developers.yubico.com/yubico-piv-tool/Release_Notes.html";
+     description = ''
+       Used for interacting with the Privilege and Identification Card (PIV)
+       application on a YubiKey
