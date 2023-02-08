@@ -1,23 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: update to 3.0.1, update plugins and mail-receiver to latest versions
-Date: Wed, 08 Feb 2023 08:47:57 +0000
-Message-ID: <215244.rc1099822410@nixpkgs.nixlore.dev>
-In-Reply-To: <215244.patch.fce38d8ec4cb@nixpkgs.nixlore.dev>
-References: <215244@nixpkgs.nixlore.dev> <215244.patch.fce38d8ec4cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yubikey-manager: 5.0.0 -> 5.0.1
+Date: Wed, 08 Feb 2023 08:51:04 +0000
+Message-ID: <215271.c1422242314@nixpkgs.nixlore.dev>
+In-Reply-To: <215271@nixpkgs.nixlore.dev>
+References: <215271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215244#discussion_r1099822410
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215271#issuecomment-1422242314
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
-> @@ -1367,15 +1292,15 @@
->      version = "2.5.8";
->    };
->    nokogiri = {
-> -    dependencies = ["mini_portile2" "racc"];
-> +    dependencies = ["racc"];
+Result of `nixpkgs-review pr 215271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@pdg137 the trick is to manually re-add `mini_portile2` to the `dependencies` section of `nokogiri`. No idea why this happens, but let's be honest: life's too short to debug rubygems issues :upside_down_face:
+  3 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubioath-flutter
