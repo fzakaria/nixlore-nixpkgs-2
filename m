@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Wed, 08 Feb 2023 18:32:05 +0000
-Message-ID: <213403.rc1100531378@nixpkgs.nixlore.dev>
-In-Reply-To: <213403.rc1099507289@nixpkgs.nixlore.dev>
-References: <213403@nixpkgs.nixlore.dev> <213403.rc1099507289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/65] haskellPackages: update stackage and hackage
+Date: Wed, 08 Feb 2023 19:01:08 +0000
+Message-ID: <213089.c1423097709@nixpkgs.nixlore.dev>
+In-Reply-To: <213089@nixpkgs.nixlore.dev>
+References: <213089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1100531378
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213089#issuecomment-1423097709
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -116,6 +116,65 @@ On Linux, `stdenv` also includes the `patchelf` utility.
-> [...]
->  ## Specifying dependencies {#ssec-stdenv-dependencies}
->  
-> +Build systems often require more dependencies than just what `stdenv` provides. This section describes attributes accepted by `stdenv.mkDerivation` that can be used to make these dependencies available to the build system.
-> +
-> +### Simplified overview {#ssec-stdenv-dependencies-overview}
-> +A full reference of the many kinds of dependencies needed to cover all possible cases is provided in the next section, but here is a simplified overview of the most common kinds. It should cover most derivations.
-> +
-> +Add dependencies to `nativeBuildInputs` if they are executed during the build:
+@iblech Is this PR new enough? If so, yes, go ahead. But your agda PR seems to be newer than this one, so I would be a bit surprised.
 
-Maybe something like “if their code is executed” then? If the dependency does not contain code, it should not really matter where it is placed anyway.
+Otherwise this PR is probably ready to be merged now. So we can do the Agda thing in the hopefully soonish next round.
