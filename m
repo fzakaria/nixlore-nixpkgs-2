@@ -1,23 +1,28 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.26.10 -> 6.28.06
-Date: Wed, 08 Feb 2023 19:43:34 +0000
-Message-ID: <215187.c1423148230@nixpkgs.nixlore.dev>
-In-Reply-To: <215187@nixpkgs.nixlore.dev>
-References: <215187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cmake_3.24.3_=E2=86=92_3.25.2?=
+Date: Wed, 08 Feb 2023 19:46:02 +0000
+Message-ID: <215365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215187#issuecomment-1423148230
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215365
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> <off-topic>
-> Did you have any success doing the > > > same with Singularity?
-> </off-topic>
+- Package name: cmake
+- Latest released version: 3.25.2
 
-I haven't tried before.
+- Current version on the unstable channel:
+- Current version on the stable/release channel:
 
-The Docker-based workflow is merely using the Nix Docker image, bind `/tmp:/tmp` and `$PWD:$PWD` and build the flake.
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-To replace Docker with Singularity, first we need a Singularity image of Nix (probably achieveable with `Bootstrap: docker` image conversion. Not sure if it requires the root privileges.), bind `/tmp` for Singularity, and specify a mutable chroot store location with `--store` for Nix.
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215365
