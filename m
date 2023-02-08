@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.3.1 -> 0.4.0
-Date: Wed, 08 Feb 2023 01:23:15 +0000
-Message-ID: <215211.rc1099522643@nixpkgs.nixlore.dev>
-In-Reply-To: <215211.patch.23a2446c564f@nixpkgs.nixlore.dev>
-References: <215211@nixpkgs.nixlore.dev> <215211.patch.23a2446c564f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] flexoptix-app: 5.13.1 -> 5.13.3
+Date: Wed, 08 Feb 2023 01:23:21 +0000
+Message-ID: <215223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215211#discussion_r1099522643
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215223
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-> @@ -40,37 +38,28 @@ stdenv.mkDerivation rec {
-> [...]
-> +    gtk4
->      libnotify
->      gpgme
->      libgcrypt
->      libsoup
-> -    pcre
-> -    libepoxy
-> -    at-spi2-core
+Bot-based backport to `release-22.11`, triggered by a label in #212447.
 
-atk is only used in gtk3, not gtk4.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215223
+base-commit: 6c82586bcbd4cd84fe0f444349cda2dc5a365e6e
