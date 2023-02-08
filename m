@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyutil: 3.3.0 -> 3.3.2
-Date: Wed, 08 Feb 2023 05:05:37 +0000
-Message-ID: <215219.c1422020475@nixpkgs.nixlore.dev>
-In-Reply-To: <215219@nixpkgs.nixlore.dev>
-References: <215219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/imaginary: init
+Date: Wed, 08 Feb 2023 05:05:51 +0000
+Message-ID: <215222.c1422020631@nixpkgs.nixlore.dev>
+In-Reply-To: <215222@nixpkgs.nixlore.dev>
+References: <215222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215219#issuecomment-1422020475
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#issuecomment-1422020631
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215219` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> I can't get ports < 1024 to work:
+>
+> ```
+> listen: listen tcp 10.0.0.23:99: bind: permission denied
+> ```
+>
+> Does someone have an idea?
 
-  2 packages failed to build:
-
-- blocksat-cli (python310Packages.blocksat-cli)
-- python311Packages.blocksat-cli
-
-  4 packages built:
-
-- python310Packages.pyutil
-- python310Packages.zfec
-- python311Packages.pyutil
-- python311Packages.zfec
+[PrivateUsers=](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#PrivateUsers=) causes the unit to be executed with *no* capabilities in the hosting namespace, so your capability sets do nothing. should work if you drop it.
