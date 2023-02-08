@@ -1,158 +1,379 @@
 From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] nixos-render-docs: render manual chapters during manual build
-Date: Wed, 08 Feb 2023 15:18:21 +0000
-Message-ID: <215324.patch.652a283e51d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] nixos/manual: remove md-to-db
+Date: Wed, 08 Feb 2023 15:18:22 +0000
+Message-ID: <215324.patch.d041641b1abc@nixpkgs.nixlore.dev>
 In-Reply-To: <215324@nixpkgs.nixlore.dev>
 References: <215324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215324/commits/652a283e51d57ed294cb07774ebf7b95b1a7e59c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215324/commits/d041641b1abc901191947cd9d7676cd803ccd00b
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-render all manual chapters to docbook from scratch every time the manual
-is built. nixos-render-docs is quick enough at this to not worry about
-the cost (needing only about a second), and it means we can remove
-md-to-db.sh in the next commit.
-
-no changes to the rendered html manual except for replacements and smartquotes.
+with manual chapters no longer needing pandoc for their conversion to
+xml we can get rid of this source of confusion, and its huge cache of
+xml files.
 ---
- nixos/doc/manual/default.nix                  | 25 ++++++++-
- .../src/nixos_render_docs/manual.py           | 52 +++++++++++++++++++
- 2 files changed, 76 insertions(+), 1 deletion(-)
+ .github/PULL_REQUEST_TEMPLATE.md              |    1 -
+ .github/workflows/nixos-manual.yml            |   34 -
+ CONTRIBUTING.md                               |    9 +-
+ doc/Makefile                                  |    2 +-
+ .../docbook-writer/html-elements.lua          |   11 -
+ .../contributing-to-this-manual.chapter.md    |    1 -
+ nixos/doc/manual/default.nix                  |    1 -
+ nixos/doc/manual/from_md/README.md            |    5 -
+ .../administration/boot-problems.section.xml  |  144 -
+ .../administration/cleaning-store.chapter.xml |   72 -
+ .../container-networking.section.xml          |   54 -
+ .../administration/containers.chapter.xml     |   31 -
+ .../administration/control-groups.chapter.xml |   67 -
+ .../declarative-containers.section.xml        |   60 -
+ .../imperative-containers.section.xml         |  132 -
+ .../administration/logging.chapter.xml        |   45 -
+ .../maintenance-mode.section.xml              |   14 -
+ .../network-problems.section.xml              |   25 -
+ .../administration/rebooting.chapter.xml      |   38 -
+ .../administration/rollback.section.xml       |   42 -
+ .../administration/service-mgmt.chapter.xml   |  141 -
+ .../store-corruption.section.xml              |   34 -
+ .../troubleshooting.chapter.xml               |   12 -
+ .../administration/user-sessions.chapter.xml  |   46 -
+ .../configuration/abstractions.section.xml    |  101 -
+ .../ad-hoc-network-config.section.xml         |   16 -
+ .../configuration/ad-hoc-packages.section.xml |   59 -
+ .../adding-custom-packages.section.xml        |  118 -
+ .../configuration/config-file.section.xml     |  231 --
+ .../configuration/config-syntax.chapter.xml   |   20 -
+ .../customizing-packages.section.xml          |   90 -
+ .../declarative-packages.section.xml          |   53 -
+ .../configuration/file-systems.chapter.xml    |   55 -
+ .../configuration/firewall.section.xml        |   39 -
+ .../configuration/gpu-accel.chapter.xml       |  281 --
+ .../configuration/ipv4-config.section.xml     |   43 -
+ .../configuration/ipv6-config.section.xml     |   47 -
+ .../configuration/kubernetes.chapter.xml      |  115 -
+ .../configuration/linux-kernel.chapter.xml    |  221 --
+ .../luks-file-systems.section.xml             |   84 -
+ .../configuration/modularity.section.xml      |  151 -
+ .../configuration/network-manager.section.xml |   49 -
+ .../configuration/networking.chapter.xml      |   15 -
+ .../configuration/package-mgmt.chapter.xml    |   28 -
+ .../configuration/profiles.chapter.xml        |   38 -
+ .../profiles/all-hardware.section.xml         |   15 -
+ .../configuration/profiles/base.section.xml   |   10 -
+ .../profiles/clone-config.section.xml         |   16 -
+ .../configuration/profiles/demo.section.xml   |   10 -
+ .../profiles/docker-container.section.xml     |   12 -
+ .../profiles/graphical.section.xml            |   14 -
+ .../profiles/hardened.section.xml             |   25 -
+ .../profiles/headless.section.xml             |   15 -
+ .../profiles/installation-device.section.xml  |   32 -
+ .../profiles/minimal.section.xml              |   13 -
+ .../profiles/qemu-guest.section.xml           |   11 -
+ .../renaming-interfaces.section.xml           |   62 -
+ .../from_md/configuration/ssh.section.xml     |   23 -
+ .../sshfs-file-systems.section.xml            |  139 -
+ .../configuration/subversion.chapter.xml      |  121 -
+ .../configuration/user-mgmt.chapter.xml       |  105 -
+ .../from_md/configuration/wayland.chapter.xml |   32 -
+ .../configuration/wireless.section.xml        |   73 -
+ .../configuration/x-windows.chapter.xml       |  380 ---
+ .../from_md/configuration/xfce.chapter.xml    |   70 -
+ .../contributing-to-this-manual.chapter.xml   |   52 -
+ .../development/activation-script.section.xml |  150 -
+ .../development/assertions.section.xml        |   58 -
+ .../from_md/development/bootspec.chapter.xml  |   73 -
+ .../development/building-parts.chapter.xml    |  124 -
+ .../development/freeform-modules.section.xml  |   87 -
+ .../development/importing-modules.section.xml |   47 -
+ ...inking-nixos-tests-to-packages.section.xml |   10 -
+ .../development/meta-attributes.section.xml   |   97 -
+ .../development/nixos-tests.chapter.xml       |   14 -
+ .../option-declarations.section.xml           |  340 --
+ .../development/option-def.section.xml        |  132 -
+ .../development/option-types.section.xml      | 1148 -------
+ .../development/replace-modules.section.xml   |   70 -
+ ...ning-nixos-tests-interactively.section.xml |  104 -
+ .../running-nixos-tests.section.xml           |   23 -
+ .../development/settings-options.section.xml  |  421 ---
+ .../from_md/development/sources.chapter.xml   |   90 -
+ .../development/testing-installer.chapter.xml |   22 -
+ .../development/unit-handling.section.xml     |  131 -
+ ...happens-during-a-system-switch.chapter.xml |  122 -
+ .../writing-documentation.chapter.xml         |  144 -
+ .../development/writing-modules.chapter.xml   |  245 --
+ .../writing-nixos-tests.section.xml           |  782 -----
+ .../installation/building-nixos.chapter.xml   |  111 -
+ .../installation/changing-config.chapter.xml  |  117 -
+ .../installing-behind-a-proxy.section.xml     |   41 -
+ .../installing-from-other-distro.section.xml  |  388 ---
+ .../installation/installing-kexec.section.xml |   94 -
+ .../installation/installing-pxe.section.xml   |   42 -
+ .../installation/installing-usb.section.xml   |  135 -
+ .../installing-virtualbox-guest.section.xml   |   92 -
+ .../installation/installing.chapter.xml       |  887 -----
+ .../installation/obtaining.chapter.xml        |   47 -
+ .../installation/upgrading.chapter.xml        |  152 -
+ .../from_md/release-notes/rl-1310.section.xml |    6 -
+ .../from_md/release-notes/rl-1404.section.xml |  189 --
+ .../from_md/release-notes/rl-1412.section.xml |  466 ---
+ .../from_md/release-notes/rl-1509.section.xml |  776 -----
+ .../from_md/release-notes/rl-1603.section.xml |  695 ----
+ .../from_md/release-notes/rl-1609.section.xml |  273 --
+ .../from_md/release-notes/rl-1703.section.xml |  818 -----
+ .../from_md/release-notes/rl-1709.section.xml |  922 ------
+ .../from_md/release-notes/rl-1803.section.xml |  879 -----
+ .../from_md/release-notes/rl-1809.section.xml |  941 ------
+ .../from_md/release-notes/rl-1903.section.xml |  790 -----
+ .../from_md/release-notes/rl-1909.section.xml | 1197 -------
+ .../from_md/release-notes/rl-2003.section.xml | 1497 ---------
+ .../from_md/release-notes/rl-2009.section.xml | 2210 -------------
+ .../from_md/release-notes/rl-2105.section.xml | 1568 ---------
+ .../from_md/release-notes/rl-2111.section.xml | 2122 ------------
+ .../from_md/release-notes/rl-2205.section.xml | 2840 -----------------
+ .../from_md/release-notes/rl-2211.section.xml | 1841 -----------
+ .../from_md/release-notes/rl-2305.section.xml | 1036 ------
+ nixos/doc/manual/md-to-db.sh                  |   52 -
+ 120 files changed, 7 insertions(+), 31756 deletions(-)
+ delete mode 100644 .github/workflows/nixos-manual.yml
+ delete mode 100644 doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua
+ delete mode 100644 nixos/doc/manual/from_md/README.md
+ delete mode 100644 nixos/doc/manual/from_md/administration/boot-problems.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/container-networking.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/containers.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/control-groups.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/declarative-containers.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/imperative-containers.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/logging.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/maintenance-mode.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/network-problems.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/rebooting.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/rollback.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/store-corruption.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/troubleshooting.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/administration/user-sessions.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/abstractions.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/ad-hoc-network-config.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/ad-hoc-packages.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/adding-custom-packages.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/config-file.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/config-syntax.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/customizing-packages.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/declarative-packages.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/file-systems.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/firewall.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/luks-file-systems.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/modularity.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/network-manager.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/networking.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/package-mgmt.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/all-hardware.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/base.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/clone-config.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/demo.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/docker-container.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/graphical.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/hardened.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/headless.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/installation-device.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/minimal.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/profiles/qemu-guest.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/renaming-interfaces.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/ssh.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/sshfs-file-systems.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/subversion.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/user-mgmt.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/wayland.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/wireless.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/x-windows.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/configuration/xfce.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/activation-script.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/assertions.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/bootspec.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/building-parts.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/freeform-modules.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/importing-modules.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/linking-nixos-tests-to-packages.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/meta-attributes.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/nixos-tests.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/option-declarations.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/option-def.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/option-types.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/replace-modules.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/settings-options.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/sources.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/testing-installer.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/unit-handling.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/what-happens-during-a-system-switch.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/writing-documentation.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/writing-modules.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/changing-config.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing-behind-a-proxy.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing-kexec.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing-pxe.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing-usb.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/installing.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/obtaining.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/installation/upgrading.chapter.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1310.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1404.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1412.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1509.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1603.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1609.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1703.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1709.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1803.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1809.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1903.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-1909.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2003.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2009.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+ delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+ delete mode 100755 nixos/doc/manual/md-to-db.sh
 
+[nixlore: this patch is 1301831 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+diff --git a/doc/Makefile b/doc/Makefile
+diff --git a/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua b/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua
+diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
 diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index 9f0998089787..8f05ff27749b 100644
---- a/nixos/doc/manual/default.nix
-+++ b/nixos/doc/manual/default.nix
-@@ -68,7 +68,30 @@ let
-       optionIdPrefix = "test-opt-";
-     };
- 
--  sources = lib.sourceFilesBySuffices ./. [".xml"];
-+  sources = runCommand "manual-sources" {
-+    inputs = lib.sourceFilesBySuffices ./. [ ".xml" ".md" ];
-+    nativeBuildInputs = [ pkgs.nixos-render-docs ];
-+  } ''
-+    mkdir $out
-+    cd $out
-+    cp -r --no-preserve=all $inputs/* .
-+    rm -rf from_md
-+
-+    declare -a convert_args
-+    while read -r mf; do
-+      if [[ "$mf" = *.chapter.md ]]; then
-+        convert_args+=("--chapter")
-+      else
-+        convert_args+=("--section")
-+      fi
-+
-+      convert_args+=("from_md/''${mf%.md}.xml" "$mf")
-+    done < <(find . -type f -name '*.md')
-+
-+    nixos-render-docs manual docbook-fragment \
-+      --manpage-urls ${manpageUrls} \
-+      "''${convert_args[@]}"
-+  '';
- 
-   modulesDoc = runCommand "modules.xml" {
-     nativeBuildInputs = [ pkgs.nixos-render-docs ];
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-index 8bb108d8c251..ab61d699d7f5 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -76,6 +76,10 @@ class ManualDocBookRenderer(DocBookRenderer):
-         return f"<programlisting>\n{escape(token.content)}</programlisting>"
-     def fence(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-               env: MutableMapping[str, Any]) -> str:
-+        # HACK for temporarily being able to replace md-to-db.sh. pandoc used this syntax to
-+        # allow md files to inject arbitrary docbook, and manual chapters use it.
-+        if token.info == '{=docbook}':
-+            return token.content
-         info = f" language={quoteattr(token.info)}" if token.info != "" else ""
-         return f"<programlisting{info}>\n{escape(token.content)}</programlisting>"
- 
-@@ -93,6 +97,29 @@ class DocBookSectionConverter(BaseConverter):
- 
-         return "\n".join(result)
- 
-+class ManualFragmentDocBookRenderer(ManualDocBookRenderer):
-+    _tag: str = "chapter"
-+
-+    def _heading_tag(self, token: Token, tokens: Sequence[Token], i: int, options: OptionsDict,
-+                     env: MutableMapping[str, Any]) -> tuple[str, dict[str, str]]:
-+        (tag, attrs) = super()._heading_tag(token, tokens, i, options, env)
-+        if token.tag == 'h1':
-+            return (self._tag, attrs | { 'xmlns:xi': "http://www.w3.org/2001/XInclude" })
-+        return (tag, attrs)
-+
-+class DocBookFragmentConverter(Converter):
-+    __renderer__ = ManualFragmentDocBookRenderer
-+
-+    def convert(self, file: Path, tag: str) -> str:
-+        assert isinstance(self._md.renderer, ManualFragmentDocBookRenderer)
-+        try:
-+            with open(file, 'r') as f:
-+                self._md.renderer._title_seen = False
-+                self._md.renderer._tag = tag
-+                return self._render(f.read())
-+        except Exception as e:
-+            raise RuntimeError(f"failed to render manual {tag} {file}") from e
-+
- 
- 
- class Section:
-@@ -124,6 +151,14 @@ class ChaptersAction(argparse.Action):
-         if sections is None: raise argparse.ArgumentError(self, "no active section")
-         sections[-1].chapters.extend(map(Path, cast(Sequence[str], values)))
- 
-+class SingleFileAction(argparse.Action):
-+    def __call__(self, parser: argparse.ArgumentParser, ns: argparse.Namespace,
-+                 values: Union[str, Sequence[Any], None], opt_str: Optional[str] = None) -> None:
-+        assert isinstance(values, Sequence)
-+        chapters = getattr(ns, self.dest) or []
-+        chapters.append((Path(values[0]), Path(values[1])))
-+        setattr(ns, self.dest, chapters)
-+
- def _build_cli_db_section(p: argparse.ArgumentParser) -> None:
-     p.add_argument('--manpage-urls', required=True)
-     p.add_argument("outfile")
-@@ -131,6 +166,11 @@ def _build_cli_db_section(p: argparse.ArgumentParser) -> None:
-     p.add_argument("--section-id", dest="contents", action=SectionIDAction)
-     p.add_argument("--chapters", dest="contents", action=ChaptersAction, nargs='+')
- 
-+def _build_cli_db_fragment(p: argparse.ArgumentParser) -> None:
-+    p.add_argument('--manpage-urls', required=True)
-+    p.add_argument("--chapter", action=SingleFileAction, required=True, nargs=2)
-+    p.add_argument("--section", action=SingleFileAction, required=True, nargs=2)
-+
- def _run_cli_db_section(args: argparse.Namespace) -> None:
-     with open(args.manpage_urls, 'r') as manpage_urls:
-         md = DocBookSectionConverter(json.load(manpage_urls))
-@@ -139,12 +179,24 @@ def _run_cli_db_section(args: argparse.Namespace) -> None:
-         with open(args.outfile, 'w') as f:
-             f.write(md.finalize())
- 
-+def _run_cli_db_fragment(args: argparse.Namespace) -> None:
-+    with open(args.manpage_urls, 'r') as manpage_urls:
-+        md = DocBookFragmentConverter(json.load(manpage_urls))
-+        for kind in [ 'chapter', 'section' ]:
-+            for (target, file) in getattr(args, kind):
-+                converted = md.convert(file, kind)
-+                target.parent.mkdir(parents=True, exist_ok=True)
-+                target.write_text(converted)
-+
- def build_cli(p: argparse.ArgumentParser) -> None:
-     formats = p.add_subparsers(dest='format', required=True)
-     _build_cli_db_section(formats.add_parser('docbook-section'))
-+    _build_cli_db_fragment(formats.add_parser('docbook-fragment'))
- 
- def run_cli(args: argparse.Namespace) -> None:
-     if args.format == 'docbook-section':
-         _run_cli_db_section(args)
-+    elif args.format == 'docbook-fragment':
-+        _run_cli_db_fragment(args)
-     else:
-         raise RuntimeError('format not hooked up', args)
+diff --git a/nixos/doc/manual/from_md/README.md b/nixos/doc/manual/from_md/README.md
+diff --git a/nixos/doc/manual/from_md/administration/boot-problems.section.xml b/nixos/doc/manual/from_md/administration/boot-problems.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml b/nixos/doc/manual/from_md/administration/cleaning-store.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/container-networking.section.xml b/nixos/doc/manual/from_md/administration/container-networking.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/containers.chapter.xml b/nixos/doc/manual/from_md/administration/containers.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/control-groups.chapter.xml b/nixos/doc/manual/from_md/administration/control-groups.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/declarative-containers.section.xml b/nixos/doc/manual/from_md/administration/declarative-containers.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/imperative-containers.section.xml b/nixos/doc/manual/from_md/administration/imperative-containers.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/logging.chapter.xml b/nixos/doc/manual/from_md/administration/logging.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/maintenance-mode.section.xml b/nixos/doc/manual/from_md/administration/maintenance-mode.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/network-problems.section.xml b/nixos/doc/manual/from_md/administration/network-problems.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/rebooting.chapter.xml b/nixos/doc/manual/from_md/administration/rebooting.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/rollback.section.xml b/nixos/doc/manual/from_md/administration/rollback.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml b/nixos/doc/manual/from_md/administration/service-mgmt.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/store-corruption.section.xml b/nixos/doc/manual/from_md/administration/store-corruption.section.xml
+diff --git a/nixos/doc/manual/from_md/administration/troubleshooting.chapter.xml b/nixos/doc/manual/from_md/administration/troubleshooting.chapter.xml
+diff --git a/nixos/doc/manual/from_md/administration/user-sessions.chapter.xml b/nixos/doc/manual/from_md/administration/user-sessions.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/abstractions.section.xml b/nixos/doc/manual/from_md/configuration/abstractions.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/ad-hoc-network-config.section.xml b/nixos/doc/manual/from_md/configuration/ad-hoc-network-config.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/ad-hoc-packages.section.xml b/nixos/doc/manual/from_md/configuration/ad-hoc-packages.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/adding-custom-packages.section.xml b/nixos/doc/manual/from_md/configuration/adding-custom-packages.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/config-file.section.xml b/nixos/doc/manual/from_md/configuration/config-file.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/config-syntax.chapter.xml b/nixos/doc/manual/from_md/configuration/config-syntax.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/customizing-packages.section.xml b/nixos/doc/manual/from_md/configuration/customizing-packages.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/declarative-packages.section.xml b/nixos/doc/manual/from_md/configuration/declarative-packages.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/file-systems.chapter.xml b/nixos/doc/manual/from_md/configuration/file-systems.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/firewall.section.xml b/nixos/doc/manual/from_md/configuration/firewall.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml b/nixos/doc/manual/from_md/configuration/gpu-accel.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml b/nixos/doc/manual/from_md/configuration/ipv4-config.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml b/nixos/doc/manual/from_md/configuration/ipv6-config.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml b/nixos/doc/manual/from_md/configuration/kubernetes.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml b/nixos/doc/manual/from_md/configuration/linux-kernel.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/luks-file-systems.section.xml b/nixos/doc/manual/from_md/configuration/luks-file-systems.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/modularity.section.xml b/nixos/doc/manual/from_md/configuration/modularity.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/network-manager.section.xml b/nixos/doc/manual/from_md/configuration/network-manager.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/networking.chapter.xml b/nixos/doc/manual/from_md/configuration/networking.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/package-mgmt.chapter.xml b/nixos/doc/manual/from_md/configuration/package-mgmt.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles.chapter.xml b/nixos/doc/manual/from_md/configuration/profiles.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/all-hardware.section.xml b/nixos/doc/manual/from_md/configuration/profiles/all-hardware.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/base.section.xml b/nixos/doc/manual/from_md/configuration/profiles/base.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/clone-config.section.xml b/nixos/doc/manual/from_md/configuration/profiles/clone-config.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/demo.section.xml b/nixos/doc/manual/from_md/configuration/profiles/demo.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/docker-container.section.xml b/nixos/doc/manual/from_md/configuration/profiles/docker-container.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/graphical.section.xml b/nixos/doc/manual/from_md/configuration/profiles/graphical.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/hardened.section.xml b/nixos/doc/manual/from_md/configuration/profiles/hardened.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/headless.section.xml b/nixos/doc/manual/from_md/configuration/profiles/headless.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/installation-device.section.xml b/nixos/doc/manual/from_md/configuration/profiles/installation-device.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/minimal.section.xml b/nixos/doc/manual/from_md/configuration/profiles/minimal.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/profiles/qemu-guest.section.xml b/nixos/doc/manual/from_md/configuration/profiles/qemu-guest.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/renaming-interfaces.section.xml b/nixos/doc/manual/from_md/configuration/renaming-interfaces.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/ssh.section.xml b/nixos/doc/manual/from_md/configuration/ssh.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/sshfs-file-systems.section.xml b/nixos/doc/manual/from_md/configuration/sshfs-file-systems.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/subversion.chapter.xml b/nixos/doc/manual/from_md/configuration/subversion.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/user-mgmt.chapter.xml b/nixos/doc/manual/from_md/configuration/user-mgmt.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/wayland.chapter.xml b/nixos/doc/manual/from_md/configuration/wayland.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/wireless.section.xml b/nixos/doc/manual/from_md/configuration/wireless.section.xml
+diff --git a/nixos/doc/manual/from_md/configuration/x-windows.chapter.xml b/nixos/doc/manual/from_md/configuration/x-windows.chapter.xml
+diff --git a/nixos/doc/manual/from_md/configuration/xfce.chapter.xml b/nixos/doc/manual/from_md/configuration/xfce.chapter.xml
+diff --git a/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml b/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/activation-script.section.xml b/nixos/doc/manual/from_md/development/activation-script.section.xml
+diff --git a/nixos/doc/manual/from_md/development/assertions.section.xml b/nixos/doc/manual/from_md/development/assertions.section.xml
+diff --git a/nixos/doc/manual/from_md/development/bootspec.chapter.xml b/nixos/doc/manual/from_md/development/bootspec.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/building-parts.chapter.xml b/nixos/doc/manual/from_md/development/building-parts.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/freeform-modules.section.xml b/nixos/doc/manual/from_md/development/freeform-modules.section.xml
+diff --git a/nixos/doc/manual/from_md/development/importing-modules.section.xml b/nixos/doc/manual/from_md/development/importing-modules.section.xml
+diff --git a/nixos/doc/manual/from_md/development/linking-nixos-tests-to-packages.section.xml b/nixos/doc/manual/from_md/development/linking-nixos-tests-to-packages.section.xml
+diff --git a/nixos/doc/manual/from_md/development/meta-attributes.section.xml b/nixos/doc/manual/from_md/development/meta-attributes.section.xml
+diff --git a/nixos/doc/manual/from_md/development/nixos-tests.chapter.xml b/nixos/doc/manual/from_md/development/nixos-tests.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/option-declarations.section.xml b/nixos/doc/manual/from_md/development/option-declarations.section.xml
+diff --git a/nixos/doc/manual/from_md/development/option-def.section.xml b/nixos/doc/manual/from_md/development/option-def.section.xml
+diff --git a/nixos/doc/manual/from_md/development/option-types.section.xml b/nixos/doc/manual/from_md/development/option-types.section.xml
+diff --git a/nixos/doc/manual/from_md/development/replace-modules.section.xml b/nixos/doc/manual/from_md/development/replace-modules.section.xml
+diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests-interactively.section.xml
+diff --git a/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/running-nixos-tests.section.xml
+diff --git a/nixos/doc/manual/from_md/development/settings-options.section.xml b/nixos/doc/manual/from_md/development/settings-options.section.xml
+diff --git a/nixos/doc/manual/from_md/development/sources.chapter.xml b/nixos/doc/manual/from_md/development/sources.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/testing-installer.chapter.xml b/nixos/doc/manual/from_md/development/testing-installer.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/unit-handling.section.xml b/nixos/doc/manual/from_md/development/unit-handling.section.xml
+diff --git a/nixos/doc/manual/from_md/development/what-happens-during-a-system-switch.chapter.xml b/nixos/doc/manual/from_md/development/what-happens-during-a-system-switch.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/writing-documentation.chapter.xml b/nixos/doc/manual/from_md/development/writing-documentation.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/writing-modules.chapter.xml b/nixos/doc/manual/from_md/development/writing-modules.chapter.xml
+diff --git a/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml b/nixos/doc/manual/from_md/development/writing-nixos-tests.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml b/nixos/doc/manual/from_md/installation/building-nixos.chapter.xml
+diff --git a/nixos/doc/manual/from_md/installation/changing-config.chapter.xml b/nixos/doc/manual/from_md/installation/changing-config.chapter.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-behind-a-proxy.section.xml b/nixos/doc/manual/from_md/installation/installing-behind-a-proxy.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml b/nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-kexec.section.xml b/nixos/doc/manual/from_md/installation/installing-kexec.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-pxe.section.xml b/nixos/doc/manual/from_md/installation/installing-pxe.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-usb.section.xml b/nixos/doc/manual/from_md/installation/installing-usb.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml b/nixos/doc/manual/from_md/installation/installing-virtualbox-guest.section.xml
+diff --git a/nixos/doc/manual/from_md/installation/installing.chapter.xml b/nixos/doc/manual/from_md/installation/installing.chapter.xml
+diff --git a/nixos/doc/manual/from_md/installation/obtaining.chapter.xml b/nixos/doc/manual/from_md/installation/obtaining.chapter.xml
+diff --git a/nixos/doc/manual/from_md/installation/upgrading.chapter.xml b/nixos/doc/manual/from_md/installation/upgrading.chapter.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1310.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1310.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1404.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1404.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1412.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1412.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1509.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1509.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1603.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1603.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1609.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1609.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1703.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1703.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1709.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1709.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1803.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1803.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1809.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1809.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1903.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1903.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-1909.section.xml b/nixos/doc/manual/from_md/release-notes/rl-1909.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2003.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2003.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2009.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2009.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2105.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d041641b1abc901191947cd9d7676cd803ccd00b.patch
