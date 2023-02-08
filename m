@@ -1,63 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cryptography: 39.0.0 -> 39.0.1
-Date: Wed, 08 Feb 2023 19:25:42 +0000
-Message-ID: <215361.patch.1f6d0b6016de@nixpkgs.nixlore.dev>
-In-Reply-To: <215361@nixpkgs.nixlore.dev>
-References: <215361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mistune: 2.0.4 -> 2.0.5
+Date: Wed, 08 Feb 2023 19:28:46 +0000
+Message-ID: <215225.c1423131360@nixpkgs.nixlore.dev>
+In-Reply-To: <215225@nixpkgs.nixlore.dev>
+References: <215225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215361/commits/1f6d0b6016debe137e7648532c50d74fd3b4a33c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215225#issuecomment-1423131360
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2023-23931
+> `python3.pkgs.karton-dashboard` pins 2.0.4.
 
-Changelog: https://cryptography.io/en/latest/changelog/#v39-0-1
----
- pkgs/development/python-modules/cryptography/default.nix | 6 +++---
- pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 4c671a169955..813cefe59b86 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -28,20 +28,20 @@ let
- in
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "39.0.0"; # Also update the hash in vectors.nix
-+  version = "39.0.1"; # Also update the hash in vectors.nix
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+WTH3PeALRM+jb0VZZFPoBlPnWg9gkEZiYiezXAeit8=";
-+    hash = "sha256-0fYZjubZFIQF5JiHgDkH/olioj5sb4PqfZjxwN43VpU=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${pname}-${version}/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256-clorC0NtGukpE3DnZ84MSdGhJN+qC89DZPITZFuL01Q=";
-+    hash = "sha256-0x+KIqJznDEyIUqVuYfIESKmHBWfzirPeX2R/cWlngc=";
-   };
- 
-   cargoRoot = "src/rust";
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index bc50444e1fac..b054f89aa3a6 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "cryptography_vectors";
-     inherit version;
--    hash = "sha256-UuWWcKCCC1u/qF9yS4rr1hOFeH64tmB/ZNUzlpEksqA=";
-+    hash = "sha256-DLrrUL2388nXqTsmoEYu9ul8doynjZAoVP4EXDC2gMY=";
-   };
- 
-   # No tests included
+@fabaff Can you check whether that pin can simply be relaxed? The package has no tests so I don't feel comfortable doing it myself.
