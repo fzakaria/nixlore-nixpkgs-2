@@ -1,39 +1,28 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portaudio: build with jack support
-Date: Wed, 08 Feb 2023 10:43:11 +0000
-Message-ID: <215284.patch.a83c427483fd@nixpkgs.nixlore.dev>
-In-Reply-To: <215284@nixpkgs.nixlore.dev>
-References: <215284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgadmin4-desktopmode: init at 6.19, pgadmin4: simplify tests
+Date: Wed, 08 Feb 2023 10:46:22 +0000
+Message-ID: <215110.rc1099960212@nixpkgs.nixlore.dev>
+In-Reply-To: <215110.rc1099494131@nixpkgs.nixlore.dev>
+References: <215110@nixpkgs.nixlore.dev> <215110.rc1099494131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215284/commits/a83c427483fd701c49daac19dde9b2965ad60acd
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215110#discussion_r1099960212
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/portaudio/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
+> @@ -111,6 +111,8 @@ in
+>    };
+>  
+>    config = mkIf (cfg.enable) {
+> +    warnings = lib.optional (builtins.any (x: x == pkgs.pgadmin4-desktopmode) config.environment.systemPackages)
+> +      ''pgadmin4 NixOS module conflicts with pgadmin4-desktopmode, since they share a common config file in /etc/pgadmin'';
 
-diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-index 22ff1e450c19..d0e9935032ed 100644
---- a/pkgs/development/libraries/portaudio/default.nix
-+++ b/pkgs/development/libraries/portaudio/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchurl
- , alsa-lib
-+, libjack2
- , pkg-config
- , which
- , AudioUnit
-@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
-   nativeBuildInputs = [ pkg-config which ];
--  buildInputs = lib.optional (!stdenv.isDarwin) alsa-lib;
-+  buildInputs = [ libjack2 ] ++ lib.optionals (!stdenv.isDarwin) [ alsa-lib ];
- 
-   configureFlags = [ "--disable-mac-universal" "--enable-cxx" ];
- 
+> A quick grep for `config.environment.systemPackages` shows no prior arts of doing so, and the worst outcome of using them together seems to be a port collision and nothing more?
+
+No. Server mode is also set there. Pgadmin4-desktopmode won't start.
+I have another idea, but can't test it until tomorrow. I'm thinking of a patch of pgadmin to check for the file in /etc/pgadmin
+
+I'll ping you with an update
