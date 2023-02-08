@@ -1,47 +1,36 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "Guillaume Racicot" <grc@pixmob.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: 3.25.1 -> 3.25.2
-Date: Wed, 08 Feb 2023 19:50:17 +0000
-Message-ID: <215366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake: 3.25.1 -> 3.25.2
+Date: Wed, 08 Feb 2023 19:50:18 +0000
+Message-ID: <215366.patch.fa65b293a903@nixpkgs.nixlore.dev>
+In-Reply-To: <215366@nixpkgs.nixlore.dev>
+References: <215366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215366/commits/fa65b293a90390e25b7f4d94bbaf9d410140c9ee
 X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR updates CMake to version 3.25:
-
-https://cmake.org/cmake/help/latest/release/3.25.html
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Fixes #215365
-
-Sorry I haven't checked all the checkmarks yet, I'm not sure how to complete all of them.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215366
-base-commit: 19a3d0a6e806a8fe6694f54510ea1760e807a203
+ pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index 2aff749ebcb0..a8d47b1a11dc 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -40,11 +40,11 @@ stdenv.mkDerivation rec {
+     + lib.optionalString isBootstrap "-boot"
+     + lib.optionalString cursesUI "-cursesUI"
+     + lib.optionalString qt5UI "-qt5UI";
+-  version = "3.25.1";
++  version = "3.25.2";
+ 
+   src = fetchurl {
+     url = "https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
+-    sha256 = "sha256-HFEdCVFq9JNpTtm68TxVlHo2OJZ01lei1eDM7caykdg=";
++    sha256 = "0g6k9sa23smh9z5dz8v6dqy89887gxc7s24gchpm7p9ip4ng49n0";
+   };
+ 
+   patches = [
