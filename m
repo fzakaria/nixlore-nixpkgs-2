@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.riscof: init 1.25.2
-Date: Wed, 08 Feb 2023 09:07:26 +0000
-Message-ID: <213832.rc1099844456@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 09:09:47 +0000
+Message-ID: <213832.rc1099846933@nixpkgs.nixlore.dev>
 In-Reply-To: <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
 References: <213832@nixpkgs.nixlore.dev> <213832.patch.7ff1dcdf744a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1099844456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213832#discussion_r1099846933
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/ocaml-modules/lem/default.nix b/pkgs/development/ocaml-modules/lem/default.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/rems-project/lem";
-> +    description = "A tool for lightweight executable mathematics";
-> +    maintainers = with maintainers; [ genericnerdyusername ];
-> +    license = with licenses; [ bsd3 gpl2 ];
+> +    hash = "sha256-ZQgcuIVRkJS0KtpzjbO4OPHGg6B0TadWA6XpRir30y8=";
 > +  };
+> +
+> +  minimalOCamlVersion = "4.07";
+> +
+> +  nativeBuildInputs = [ makeWrapper ocamlbuild findlib ocaml ];
+> +  buildInputs = [ ncurses num ];
+> +  propagatedBuildInputs = [ zarith ];
 
-The `platforms` attribute seems missing.
+Why isn’t `num` also propagated?
