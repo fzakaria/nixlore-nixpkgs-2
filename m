@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL2_image: 2.0.5 -> 2.6.3
-Date: Wed, 08 Feb 2023 15:06:09 +0000
-Message-ID: <215200.c1422740970@nixpkgs.nixlore.dev>
-In-Reply-To: <215200@nixpkgs.nixlore.dev>
-References: <215200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
+Date: Wed, 08 Feb 2023 15:07:51 +0000
+Message-ID: <215170.rc1100269232@nixpkgs.nixlore.dev>
+In-Reply-To: <215170.rc1099272196@nixpkgs.nixlore.dev>
+References: <215170@nixpkgs.nixlore.dev> <215170.rc1099272196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215200#issuecomment-1422740970
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1100269232
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    chmod +x makeBigJar
+> +    patchShebangs --build makeStructorizer
+> +    patchShebangs --build makeBigJar
+> +
+> +    sed -i '158,171d' makeStructorizer
+> +    sed -i '120,122d' makeStructorizer
+> +    sed -i 's/.cgt/.egt/g' makeStructorizer
+> +    sed -i '117,125d' makeBigJar
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/827
+`sed`s have been replaced with patch files.
