@@ -1,16 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: build pbkdf2-sha512 binary in its own derivation
-Date: Wed, 08 Feb 2023 04:46:27 +0000
-Message-ID: <215243.c1421994699@nixpkgs.nixlore.dev>
-In-Reply-To: <215243@nixpkgs.nixlore.dev>
-References: <215243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/imaginary: init
+Date: Wed, 08 Feb 2023 04:48:22 +0000
+Message-ID: <215222.c1421996660@nixpkgs.nixlore.dev>
+In-Reply-To: <215222@nixpkgs.nixlore.dev>
+References: <215222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215243#issuecomment-1421994699
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#issuecomment-1421996660
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just found that we do not have a test for yubikeySupport yet, no wonder this wasn't caught earlier.
-We do have infrastructure for emulating canokey in qemu, but not yubikey, at least we can have a build test.
+I can't get ports < 1024 to work:
+```
+listen: listen tcp 10.0.0.23:99: bind: permission denied
+```
+Does someone have an idea?
