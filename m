@@ -1,122 +1,147 @@
 From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos: add module for GameScope
-Date: Wed, 08 Feb 2023 17:42:19 +0000
-Message-ID: <215343.patch.f809125a05f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos(steam): add gamescope session option
+Date: Wed, 08 Feb 2023 17:42:20 +0000
+Message-ID: <215343.patch.c2172f03b2a9@nixpkgs.nixlore.dev>
 In-Reply-To: <215343@nixpkgs.nixlore.dev>
 References: <215343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215343/commits/f809125a05f973e8ad9f4feca65035c284bd99d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215343/commits/c2172f03b2a941d67036e23028bb0b04dbf947eb
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix        |  1 +
- nixos/modules/programs/gamescope.nix | 84 ++++++++++++++++++++++++++++
- 2 files changed, 85 insertions(+)
- create mode 100644 nixos/modules/programs/gamescope.nix
+ nixos/modules/programs/steam.nix | 83 +++++++++++++++++++++++++++++---
+ 1 file changed, 76 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index abd88d285a99..206cd35cca9d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -169,6 +169,7 @@
-   ./programs/fuse.nix
-   ./programs/fzf.nix
-   ./programs/gamemode.nix
-+  ./programs/gamescope.nix
-   ./programs/geary.nix
-   ./programs/git.nix
-   ./programs/gnome-disks.nix
-diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
-new file mode 100644
-index 000000000000..ac2c7db0237d
---- /dev/null
-+++ b/nixos/modules/programs/gamescope.nix
-@@ -0,0 +1,84 @@
-+{ config
-+, lib
-+, pkgs
-+, ...
-+}:
-+with lib; let
-+  cfg = config.programs.gamescope;
+diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+index fc63f0f187e8..53c2d910f3f9 100644
+--- a/nixos/modules/programs/steam.nix
++++ b/nixos/modules/programs/steam.nix
+@@ -4,9 +4,40 @@ with lib;
+ 
+ let
+   cfg = config.programs.steam;
+-in {
++  gamescopeCfg = config.programs.gamescope;
 +
-+  gamescope =
-+    let
-+      wrapperArgs =
-+        optional (cfg.args != [ ])
-+          ''--add-flags "${toString cfg.args}"''
-+        ++ builtins.attrValues (mapAttrs (var: val: "--set-default ${var} ${val}") cfg.env);
-+    in
-+    pkgs.runCommand "gamescope" { nativeBuildInputs = [ pkgs.makeBinaryWrapper ]; } ''
-+      mkdir -p $out/bin
-+      makeWrapper ${cfg.package}/bin/gamescope $out/bin/gamescope --inherit-argv0 \
-+        ${toString wrapperArgs}
-+    '';
++  steam = pkgs.steam.override ({
++    extraLibraries = pkgs: with config.hardware.opengl;
++      if pkgs.stdenv.hostPlatform.is64bit
++      then [ package ] ++ extraPackages
++      else [ package32 ] ++ extraPackages32;
++  } // optionalAttrs
++    (cfg.gamescopeSession.enable && gamescopeCfg.capSysNice)
++    {
++      buildFHSUserEnv = pkgs.buildFHSUserEnvBubblewrap.override {
++        # use the setuid wrapped bubblewrap
++        bubblewrap = "/run/wrappers";
++      };
++    }
++  );
++
++  gamescopeSessionFile = (pkgs.writeTextDir "share/wayland-sessions/steam.desktop" ''
++    [Desktop Entry]
++    Name=Steam
++    Comment=A digital distribution platform
++    Exec=${pkgs.writeShellScript "steam-gamescope" ''
++      ${let
++        exports = builtins.attrValues (builtins.mapAttrs (n: v: "export ${n}=${v}") cfg.gamescopeSession.env);
++      in
++        builtins.concatStringsSep "\n" exports}
++        gamescope --steam ${toString cfg.gamescopeSession.args} -- steam -tenfoot -pipewire-dmabuf
++    ''}
++    Type=Application
++  '').overrideAttrs (_: { passthru.providedSessions = [ "steam" ]; });
 +in
 +{
-+  options.programs.gamescope = {
-+    enable = mkEnableOption (mdDoc "gamescope");
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.gamescope;
-+      defaultText = literalExpression "pkgs.gamescope";
+   options.programs.steam = {
+-    enable = mkEnableOption (lib.mdDoc "steam");
++    enable = mkEnableOption (mdDoc "steam");
+ 
+     package = mkOption {
+       type = types.package;
+@@ -45,7 +76,7 @@ in {
+     remotePlay.openFirewall = mkOption {
+       type = types.bool;
+       default = false;
+-      description = lib.mdDoc ''
 +      description = mdDoc ''
-+        The GameScope package to use.
-+      '';
-+    };
-+
-+    capSysNice = mkOption {
-+      type = types.bool;
-+      default = false;
+         Open ports in the firewall for Steam Remote Play.
+       '';
+     };
+@@ -53,19 +84,57 @@ in {
+     dedicatedServer.openFirewall = mkOption {
+       type = types.bool;
+       default = false;
+-      description = lib.mdDoc ''
 +      description = mdDoc ''
-+        Add cap_sys_nice capability to the GameScope binary.
-+      '';
-+    };
+         Open ports in the firewall for Source Dedicated Server.
+       '';
+     };
 +
-+    args = mkOption {
-+      type = types.listOf types.string;
-+      default = [ ];
-+      example = [ "--rt" "--prefer-vk-device 8086:9bc4" ];
-+      description = mdDoc ''
-+        Arguments passed to GameScope on startup.
-+      '';
-+    };
++    gamescopeSession = mkOption {
++      description = mdDoc "Run a GameScope driven Steam session from your display-manager";
++      type = types.submodule {
++        options = {
++          enable = mkEnableOption (mdDoc "GameScope Session");
++          args = mkOption {
++            type = types.listOf types.string;
++            default = [ ];
++            description = mdDoc ''
++              Arguments to be passed to GameScope for the session.
++            '';
++          };
 +
-+    env = mkOption {
-+      type = types.attrsOf types.string;
-+      default = { };
-+      example = literalExpression ''
-+        # for Prime render offload on Nvidia laptops.
-+        # Also requires `hardware.nvidia.prime.offload.enable`.
-+        {
-+          __NV_PRIME_RENDER_OFFLOAD = "1";
-+          __VK_LAYER_NV_optimus = "NVIDIA_only";
-+          __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-+        }
-+      '';
-+      description = mdDoc ''
-+        Default environment variables available to the GameScope process, overridable at runtime.
-+      '';
++          env = mkOption {
++            type = types.attrsOf types.string;
++            default = { };
++            description = mdDoc ''
++              Environmental variables to be passed to GameScope for the session.
++            '';
++          };
++        };
++      };
 +    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    security.wrappers = mkIf cfg.capSysNice {
-+      gamescope = {
+   };
+ 
+   config = mkIf cfg.enable {
+-    hardware.opengl = { # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
++    hardware.opengl = {
++      # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
+       enable = true;
+       driSupport = true;
+       driSupport32Bit = true;
+     };
+ 
++    security.wrappers = mkIf (cfg.gamescopeSession.enable && gamescopeCfg.capSysNice) {
++      # needed or steam fails
++      bwrap = {
 +        owner = "root";
 +        group = "root";
-+        source = "${gamescope}/bin/gamescope";
-+        capabilities = "cap_sys_nice+pie";
++        source = "${pkgs.bubblewrap}/bin/bwrap";
++        setuid = true;
 +      };
 +    };
 +
-+    environment.systemPackages = mkIf (!cfg.capSysNice) [ gamescope ];
-+  };
++    programs.gamescope.enable = mkDefault cfg.gamescopeSession.enable;
++    services.xserver.displayManager.sessionPackages = mkIf cfg.gamescopeSession.enable [ gamescopeSessionFile ];
 +
-+  meta.maintainers = with maintainers; [ nrdxp ];
-+}
+     # optionally enable 32bit pulseaudio support if pulseaudio is enabled
+     hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
+ 
+@@ -76,10 +145,10 @@ in {
+       cfg.package.run
+     ];
+ 
+-    networking.firewall = lib.mkMerge [
++    networking.firewall = mkMerge [
+       (mkIf cfg.remotePlay.openFirewall {
+         allowedTCPPorts = [ 27036 ];
+-        allowedUDPPortRanges = [ { from = 27031; to = 27036; } ];
++        allowedUDPPortRanges = [{ from = 27031; to = 27036; }];
+       })
+ 
+       (mkIf cfg.dedicatedServer.openFirewall {
