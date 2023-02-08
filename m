@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qdmr: init at 0.11.2, added janik as maintainer
-Date: Tue, 07 Feb 2023 23:21:25 +0000
-Message-ID: <209733.rc1099399573@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2023 08:43:08 +0000
+Message-ID: <209733.rc1099817369@nixpkgs.nixlore.dev>
 In-Reply-To: <209733.rc1098995187@nixpkgs.nixlore.dev>
 References: <209733@nixpkgs.nixlore.dev> <209733.rc1098995187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1099399573
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209733#discussion_r1099817369
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  qtbase,
 > +}:
 
-It literally just had a meeting today -- there is momentum.
+Since there currently is no specified formatting that has to be used I will leave it with the current formatting.
