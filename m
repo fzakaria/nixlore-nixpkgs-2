@@ -1,37 +1,27 @@
-From: "pennae" <github@quasiparticle.net>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: force make to use old-style two-pipe-fds jobserver
-Date: Thu, 09 Feb 2023 13:54:15 +0000
-Message-ID: <215511.patch.44649a53e952@nixpkgs.nixlore.dev>
-In-Reply-To: <215511@nixpkgs.nixlore.dev>
-References: <215511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.fvcore: init at 0.1.5
+Date: Thu, 09 Feb 2023 13:57:41 +0000
+Message-ID: <215116.rc1101496825@nixpkgs.nixlore.dev>
+In-Reply-To: <215116@nixpkgs.nixlore.dev>
+References: <215116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215511/commits/44649a53e95203abed1a1b1d7876a4a9967a9947
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215116#discussion_r1101496825
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc lto-wrapper uses the make jobserver to speed up linking, and it
-doesn't support the new fifo:/path style of jobserver-auth yet. it'll
-still work but use only one thread, so we should stick to the old style
-for now.
----
- pkgs/tools/package-management/nix/common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/development/python-modules/fvcore/default.nix b/pkgs/development/python-modules/fvcore/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "fvcore"
+> +    "fvcore.nn"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Collection of common code that's shared among different research projects in FAIR computer vision team.";
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index d85e40bdc28a..f0032916db9d 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -181,6 +181,10 @@ self = stdenv.mkDerivation {
-   ];
- 
-   makeFlags = [
-+    # gcc runs multi-threaded LTO using make and does not yet detect the new fifo:/path style
-+    # of make jobserver. until gcc adds support for this we have to instruct make to use this
-+    # old style or LTO builds will run their linking on only one thread, which takes forever.
-+    "--jobserver-style=pipe"
-     "profiledir=$(out)/etc/profile.d"
-   ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "PRECOMPILE_HEADERS=0"
-     ++ lib.optional (stdenv.hostPlatform.isDarwin) "PRECOMPILE_HEADERS=1";
+Don’t include a period at the end. (See https://nixos.org/manual/nixpkgs/unstable/#var-meta-description)
