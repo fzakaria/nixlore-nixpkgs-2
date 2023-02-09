@@ -1,41 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bite-parser: 0.2.1 -> 0.2.2
-Date: Thu, 09 Feb 2023 22:32:28 +0000
-Message-ID: <215586.patch.03ec693b53a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dmarc-metrics-exporter: 0.9.0 -> 0.9.1
+Date: Thu, 09 Feb 2023 22:32:29 +0000
+Message-ID: <215586.patch.b8acaaea35d4@nixpkgs.nixlore.dev>
 In-Reply-To: <215586@nixpkgs.nixlore.dev>
 References: <215586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215586/commits/03ec693b53a53404e8de0ce3e88d1976a7e0c92f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215586/commits/b8acaaea35d47109c80e081e2df23fff92c9c8e6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jgosmann/bite-parser/blob/v0.2.2/CHANGELOG.rst
----
- pkgs/development/python-modules/bite-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jgosmann/dmarc-metrics-exporter/compare/refs/tags/v0.9.0...v0.9.1
 
-diff --git a/pkgs/development/python-modules/bite-parser/default.nix b/pkgs/development/python-modules/bite-parser/default.nix
-index 9d5ba8eaa8a9..82994b9d0d1d 100644
---- a/pkgs/development/python-modules/bite-parser/default.nix
-+++ b/pkgs/development/python-modules/bite-parser/default.nix
-@@ -10,7 +10,7 @@
+Changelog: https://github.com/jgosmann/dmarc-metrics-exporter/blob/v0.9.1/CHANGELOG.rst
+---
+ .../prometheus/dmarc-metrics-exporter/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix b/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
+index f1044ca4f816..95fd5135b4c1 100644
+--- a/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
++++ b/pkgs/servers/monitoring/prometheus/dmarc-metrics-exporter/default.nix
+@@ -5,9 +5,9 @@
  
- buildPythonPackage rec {
-   pname = "bite-parser";
--  version = "0.2.1";
-+  version = "0.2.2";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dmarc-metrics-exporter";
+-  version = "0.9.0";
++  version = "0.9.1";
  
-   disabled = pythonOlder "3.8";
+-  disabled = python3.pythonOlder "3.7";
++  disabled = python3.pythonOlder "3.8";
  
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "bite_parser";
-     inherit version;
--    hash = "sha256-PmZCCQzxCfCq6Mr1qn03tj/7/0we9Bfk5fj4K+wMhsk=";
-+    hash = "sha256-mBghKgrNv4ZaRNowo7csWekmqrI0xAVKJKowSeumr4g=";
+   format = "pyproject";
+ 
+@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "jgosmann";
+     repo = "dmarc-metrics-exporter";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-OUeTOnb9ZhdJWzO+Wzl+liv4u3mlbyJ4tWyCHU5loqc=";
++    hash = "sha256-o22Jn2x2mFczjQTttKEfrzGBAKpXSe9JT8kIA5WGjmA=";
    };
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = true;
