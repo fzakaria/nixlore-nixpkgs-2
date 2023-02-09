@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.opcache: remove flaky test on darwin
-Date: Thu, 09 Feb 2023 17:28:10 +0000
-Message-ID: <215539.c1424555531@nixpkgs.nixlore.dev>
-In-Reply-To: <215539@nixpkgs.nixlore.dev>
-References: <215539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portaudio: build with jack support
+Date: Thu, 09 Feb 2023 17:29:03 +0000
+Message-ID: <215284.r1291657927@nixpkgs.nixlore.dev>
+In-Reply-To: <215284@nixpkgs.nixlore.dev>
+References: <215284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215539#issuecomment-1424555531
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215284#pullrequestreview-1291657927
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure because OfBorg was happy about them in the PR and in the backport PR
+Approved.
+
+If it builds on darwin, the diff looks good to me and portaudio builds from x86_64-linux with JACK support
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
