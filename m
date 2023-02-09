@@ -1,45 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stratisd: 3.5.0 -> 3.5.1
-Date: Thu, 09 Feb 2023 01:41:01 +0000
-Message-ID: <215422.patch.39a4220aaf60@nixpkgs.nixlore.dev>
-In-Reply-To: <215422@nixpkgs.nixlore.dev>
-References: <215422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: allow ExecStartPre additions
+Date: Thu, 09 Feb 2023 01:44:11 +0000
+Message-ID: <215407.c1423490000@nixpkgs.nixlore.dev>
+In-Reply-To: <215407@nixpkgs.nixlore.dev>
+References: <215407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215422/commits/39a4220aaf607cdd5544c52081b95da25fe26fb7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215407#issuecomment-1423490000
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stratis-storage/stratisd/compare/v3.5.0...v3.5.1
----
- pkgs/tools/filesystems/stratisd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No! But all options set with the module's `jq` call are options configurable by the module, so overriding them after setting them indirectly shouldn't make sense. And to be clear about it, `ExecStartPre` can serve other purposes than overriding the conf.
 
-diff --git a/pkgs/tools/filesystems/stratisd/default.nix b/pkgs/tools/filesystems/stratisd/default.nix
-index 7e0c30ebf19c..0b16c7465294 100644
---- a/pkgs/tools/filesystems/stratisd/default.nix
-+++ b/pkgs/tools/filesystems/stratisd/default.nix
-@@ -25,18 +25,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stratisd";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-1x6zVWFr4WNpYGVz/UGlP+lycVF2cbWJoiAmiXWzGT8=";
-+    hash = "sha256-PM+griFtuFT9g+Pqx33frWrucVCXSzfyWAJJXAzrMtI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
--    hash = "sha256-emsmdQY2od8XVjNY/rt0BbNsVy2XKtLpe8ydZGRil+Q=";
-+    hash = "sha256-P5GKMNifnEvGcsg0hGZn6hg3/S44fUIzqf5Qjp4R/EM=";
-   };
- 
-   postPatch = ''
+Nevertheless, I'm in favor of implementing `services.onlyoffice.settings`, but I won't do this today :)
