@@ -1,18 +1,27 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
-Date: Thu, 09 Feb 2023 09:44:44 +0000
-Message-ID: <206559.c1423902833@nixpkgs.nixlore.dev>
-In-Reply-To: <206559@nixpkgs.nixlore.dev>
-References: <206559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geph: init at 4.7.8
+Date: Thu, 09 Feb 2023 10:49:01 +0000
+Message-ID: <206817.rc1101280653@nixpkgs.nixlore.dev>
+In-Reply-To: <206817.rc1081437821@nixpkgs.nixlore.dev>
+References: <206817@nixpkgs.nixlore.dev> <206817.rc1081437821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1423902833
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206817#discussion_r1101280653
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you.
-I have just added unstable channel to my `configuration.nix`.
-But it wasn't as straight forward as I would have hope it would be.
-But it is working now, thanks
+> diff --git a/pkgs/applications/networking/geph/default.nix b/pkgs/applications/networking/geph/default.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +        ln -s ${gephgui}/dist ./gephgui
+> +      '';
+> +    };
+> +
+> +    dontPatch = true;
+> +    dontConfigure = true;
+> +    dontBuild = true;
+> +    dontFixup = true;
+
+Done.
