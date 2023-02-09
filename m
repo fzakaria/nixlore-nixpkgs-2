@@ -1,35 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 110.0.5481.77 -> 111.0.5563.19
-Date: Thu, 09 Feb 2023 23:14:39 +0000
-Message-ID: <215591.patch.7893a8f78fbe@nixpkgs.nixlore.dev>
-In-Reply-To: <215591@nixpkgs.nixlore.dev>
-References: <215591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnn: init 8.0.5, 8.2.4, 8.7.0; update 8.3.2 -> 8.3.3, 8.4.0 -> 8.4.1
+Date: Thu, 09 Feb 2023 23:18:44 +0000
+Message-ID: <215578.c1424968233@nixpkgs.nixlore.dev>
+In-Reply-To: <215578@nixpkgs.nixlore.dev>
+References: <215578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215591/commits/7893a8f78fbea7dbca89268c4af14eb8a99d74d4
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215578#issuecomment-1424968233
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 620041643676..3206e56670b3 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "110.0.5481.77",
--    "sha256": "1kl1k29sr5qw8pg7shvizw4b37fxjlgah56p57kq641iqhnsnj73",
--    "sha256bin64": "0wnzgvwbpmb5ja4ba5mjk4bk0aaxzbw4zi509vw96q6mbqmr4iwr",
-+    "version": "111.0.5563.19",
-+    "sha256": "0hrapzi45jpkb1b87nzlb896jd2h2jbz1mq91md5r2y6ag6fc55w",
-+    "sha256bin64": "1mjrp13xf913xhm9hz6yg595g0jg2afmwvzxzpw79y4snaf2ihza",
-     "deps": {
-       "gn": {
-         "version": "2022-12-12",
+@samuela who should I tag for review in general on CUDA-related issues? The CUDA maintainers team listed at the beginning of https://nixos.wiki/wiki/CUDA gives a 404: https://github.com/orgs/NixOS/teams/cuda-maintainers. Does the tag still work? When I tried typing it, GitHub didn't provide an auto-complete so I wasn't sure if it's valid.
