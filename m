@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aiowatttime: 2021.10.0 -> 2022.10.0
-Date: Mon, 06 Feb 2023 16:46:42 +0000
-Message-ID: <198563.closed.1675702002@nixpkgs.nixlore.dev>
-In-Reply-To: <198563@nixpkgs.nixlore.dev>
-References: <198563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use acme locations only on port 80
+Date: Thu, 09 Feb 2023 12:12:02 +0000
+Message-ID: <199033.c1424092665@nixpkgs.nixlore.dev>
+In-Reply-To: <199033@nixpkgs.nixlore.dev>
+References: <199033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198563
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199033#issuecomment-1424092665
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+After several months of using this changes I did not find any problems with certificates :)
