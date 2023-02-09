@@ -1,17 +1,28 @@
-From: "CameronNemo" <CameronNemo@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/envoy: hardening, add options `package` & `requireValidConfig`, extend test
-Date: Thu, 09 Feb 2023 16:52:53 +0000
-Message-ID: <215503.r1291594080@nixpkgs.nixlore.dev>
-In-Reply-To: <215503@nixpkgs.nixlore.dev>
-References: <215503@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_flutter_3.3.8_=E2=86=92_3.7.2?=
+Date: Thu, 09 Feb 2023 16:59:07 +0000
+Message-ID: <215537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215503#pullrequestreview-1291594080
-X-GitHub-Login: CameronNemo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215537
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: `flutter`
+- Latest released version: 3.7.0
+-  Current version on the unstable channel: 3.3.8
+- Current version on the stable/release channel: 3.3.8
 
-Reviewed-by: CameronNemo <CameronNemo@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@babariviere  @ericdallo
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215537
