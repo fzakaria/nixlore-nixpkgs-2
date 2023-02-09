@@ -1,15 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bun crashes immediately
-Date: Thu, 09 Feb 2023 20:01:02 +0000
-Message-ID: <215517.c1424737736@nixpkgs.nixlore.dev>
-In-Reply-To: <215517@nixpkgs.nixlore.dev>
-References: <215517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnn: 8.7.0
+Date: Thu, 09 Feb 2023 20:02:17 +0000
+Message-ID: <215226.c1424739161@nixpkgs.nixlore.dev>
+In-Reply-To: <215226@nixpkgs.nixlore.dev>
+References: <215226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215517#issuecomment-1424737736
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215226#issuecomment-1424739161
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running `nix run github:nixos/nixpkgs?rev=fab09085df1b60d6a0870c8a89ce26d5a4a708c2#bun` on `x86_64-linux`, but I wasn't able to reproduce the issue.
+btw there's now cuDNN v8.8.0 available. we should prob add that one. we need a new cuDNN version in order to upgrade CUDA 11.x -> 12.x
