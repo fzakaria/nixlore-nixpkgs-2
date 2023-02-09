@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.bokeh: Build from source & enable tests
-Date: Thu, 09 Feb 2023 12:37:08 +0000
-Message-ID: <215406.c1424129620@nixpkgs.nixlore.dev>
-In-Reply-To: <215406@nixpkgs.nixlore.dev>
-References: <215406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosec: 2.14.0 -> 2.15.0
+Date: Thu, 09 Feb 2023 12:41:26 +0000
+Message-ID: <215474.merged.1675946486@nixpkgs.nixlore.dev>
+In-Reply-To: <215474@nixpkgs.nixlore.dev>
+References: <215474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215406#issuecomment-1424129620
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215474
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/holoviz/panel/issues/4097
-
-Panel isn't compatible with bokeh 3.0 yet.
+Merged into master as 05b6385388bde7c03abbbec9c50f4e9054ca6d75.
