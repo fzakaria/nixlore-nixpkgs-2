@@ -1,33 +1,34 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] himalaya: 0.6.0 -> 0.7.1
-Date: Thu, 09 Feb 2023 10:14:57 +0000
-Message-ID: <215330.rc1101242270@nixpkgs.nixlore.dev>
-In-Reply-To: <215330.rc1100882923@nixpkgs.nixlore.dev>
-References: <215330@nixpkgs.nixlore.dev> <215330.rc1100882923@nixpkgs.nixlore.dev>
+Subject: A safe module system type for overlays
+Date: Thu, 09 Feb 2023 10:25:48 +0000
+Message-ID: <215486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330#discussion_r1101242270
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215486
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
-> @@ -34,12 +36,17 @@ rustPlatform.buildRustPackage rec {
->        openssl
->      ];
->  
-> -  # flag added because without end-to-end testing is ran which requires
-> -  # additional tooling and servers to test
-> +  # TODO: is there a way to spawn an IMAP server to run integration
-> +  # tests?
+**Problem description**
 
-In general, the phase running test is check phase
-https://gsc.io/70266391-48a6-49be-ab5d-acb5d7f17e76-nixpkgs/doc/nixpkgs-manual/html/sec-stdenv-phases.html#ssec-check-phase
+Some overlays are sensitive to ordering.
+The module system does not guarantee the ordering of definitions in mergeable types.
 
-For Rust application, we use `rustPlatform.buildRustPackage`, so we will not directly touch the check phase.  Here is the instruction of test part of `buildRustpackage`
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#running-package-tests-running-package-tests
+Currently, if you have two modules that each declare an overlay, the order in which you import these modules matters.
 
-I think nix package will be tested in a sandbox, using the docker pull image from the network will not work.(unless the all docker image is included in the commit, but it sounds crazy) If you decide to use a stand-alone `.jar` file for testing.  It should be included in the commit.  Such that everything will be really reproducible. 
+**Proposed solution**
 
-I have checked the lib in sourcehut, and find out the package for your testing environment. :smile: However, I still think if the test case can handle in-side Rust, and leaving nix package with the standard `buildRustpackage` will be a good thing for maintenance in the future.  Also, Himalaya contributors not using Nix can also use the test environment for this solution.  If something is not clear or I can help.  Please let me know.
+Possible solutions:
+ - an overlay type that requires all overlays to be explicitly sorted using `lib.mkAfter` etc
+ - an overlay type that does accept multiple unordered overlays, but checks at overlay attribute granularity that the individual updates are well-ordered
+
+See also
+ - https://github.com/NixOS/nixpkgs/issues/147052
+
+To apply such a new type in NixOS, we'll want to use a variant that perhaps only warns about a potential ambiguity, and we'll want to offer a way to turn that off.
+
+Impossible solution: allow each overlay attribute to declare how it should be ordered amongst the overlays. This can't be done because we wouldn't know what `super` would be, and an overlay is currently allowed to let its attribute set structure (set of names) to depend on `super`, so we're asking for infinite recursions. Maybe there's a useful concept hiding here, but we shouldn't call that overlays.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215486
