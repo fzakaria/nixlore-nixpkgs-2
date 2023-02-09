@@ -1,17 +1,48 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "usdogu" <usdogu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: Remove the Python 2 dependency
-Date: Thu, 09 Feb 2023 14:46:45 +0000
-Message-ID: <215412.c1424305615@nixpkgs.nixlore.dev>
-In-Reply-To: <215412@nixpkgs.nixlore.dev>
-References: <215412@nixpkgs.nixlore.dev>
+Subject: Bun crashes immediately
+Date: Thu, 09 Feb 2023 14:47:03 +0000
+Message-ID: <215517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215412#issuecomment-1424305615
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215517
+X-GitHub-Login: usdogu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we remove the null fallbacks?
+### Describe the bug
+Bun crashes immediately when launching
 
-I have no idea, sorry.  I'm not very familiar with the kernel headers build requirements nor with the motivation behind the current nix expression.
+nixpkgs: master @ fab09085df1b60d6a0870c8a89ce26d5a4a708c2
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run nixpkgs#bun`
+
+### Expected behavior
+Bun launching without error
+
+## Additional context
+```
+fish: Job 1, 'nix run nixpkgs#bun' terminated by signal SIGILL (Illegal instruction)
+```
+
+### Notify maintainers
+@DAlperin 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[dogu@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.89, NixOS, 23.05 (Stoat), 23.05.20230207.fab0908`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ismzj4bksv54y4x2b9spfvk9mqhbcwf8-source`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215517
