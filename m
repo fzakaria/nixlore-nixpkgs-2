@@ -1,41 +1,41 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.torch:_0.15_=E2=86=92_0.17?=
-Date: Thu, 09 Feb 2023 07:43:36 +0000
-Message-ID: <215458.patch.4ec0d5193060@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.npy: use Dune 3
+Date: Thu, 09 Feb 2023 07:43:37 +0000
+Message-ID: <215458.patch.219ecd48762b@nixpkgs.nixlore.dev>
 In-Reply-To: <215458@nixpkgs.nixlore.dev>
 References: <215458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215458/commits/4ec0d51930608ea97b75de54e19b0d76f9a9cd1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215458/commits/219ecd48762b0d55579cc3218578637d0c0eb951
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/torch/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/npy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
-index dddbf8a790d5..e46374ee1c27 100644
---- a/pkgs/development/ocaml-modules/torch/default.nix
-+++ b/pkgs/development/ocaml-modules/torch/default.nix
-@@ -17,15 +17,16 @@
+diff --git a/pkgs/development/ocaml-modules/npy/default.nix b/pkgs/development/ocaml-modules/npy/default.nix
+index 9375029f5f68..f604780f4769 100644
+--- a/pkgs/development/ocaml-modules/npy/default.nix
++++ b/pkgs/development/ocaml-modules/npy/default.nix
+@@ -4,15 +4,15 @@ buildDunePackage rec {
+   pname = "npy";
+   version = "0.0.9";
  
- buildDunePackage rec {
-   pname = "torch";
--  version = "0.15";
-+  version = "0.17";
- 
+-  useDune2 = true;
 +  duneVersion = "3";
-   minimalOCamlVersion = "4.08";
+ 
+-  minimumOCamlVersion = "4.06";
++  minimalOCamlVersion = "4.06";
  
    src = fetchFromGitHub {
      owner = "LaurentMazare";
-     repo   = "ocaml-${pname}";
+     repo   = "${pname}-ocaml";
      rev    = version;
--    sha256 = "sha256-EXJqlAGa0LwQKY8IlmcoJs0l2eRTiUhuzMHfakrslXU=";
-+    hash = "sha256-z/9NUBjeFWE63Z/e8OyzDiy8hrn6qzjaiBH8G9MPeos=";
+-    sha256 = "1fryglkm20h6kdqjl55b7065b34bdg3g3p6j0jv33zvd1m5888m1";
++    hash = "sha256:1fryglkm20h6kdqjl55b7065b34bdg3g3p6j0jv33zvd1m5888m1";
    };
  
-   buildInputs = [ dune-configurator ];
+   propagatedBuildInputs = [ camlzip ];
