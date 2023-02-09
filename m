@@ -1,17 +1,17 @@
-From: "andrewhamon" <andrewhamon@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update watchman (and create all the packages it now depends on)
-Date: Thu, 09 Feb 2023 06:46:44 +0000
-Message-ID: <181787.c1423715364@nixpkgs.nixlore.dev>
-In-Reply-To: <181787@nixpkgs.nixlore.dev>
-References: <181787@nixpkgs.nixlore.dev>
+Subject: Re: flake check mentions cabal2nix in its error message
+Date: Thu, 09 Feb 2023 11:36:58 +0000
+Message-ID: <181855.c1424047735@nixpkgs.nixlore.dev>
+In-Reply-To: <181855@nixpkgs.nixlore.dev>
+References: <181855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787#issuecomment-1423715364
-X-GitHub-Login: andrewhamon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181855#issuecomment-1424047735
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my bad, i assumed the previous version was in a working state (since it was breaking the build in this PR which touched it before your upgrade, the history is a little unclear since I've force pushed).
+> As I see it, this is not a bug, but a case of holding it wrong.
 
-Either way, fixed here.
+How do I "hold it right"? What can I use instead of `developPackage` that yields a similar result?
