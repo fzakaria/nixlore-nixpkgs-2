@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zathura throws critical error, yet runs fine, but is not configurable
-Date: Tue, 07 Feb 2023 17:51:02 +0000
-Message-ID: <201507.c1421203695@nixpkgs.nixlore.dev>
-In-Reply-To: <201507@nixpkgs.nixlore.dev>
-References: <201507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: init at 0.9.0
+Date: Thu, 09 Feb 2023 20:27:26 +0000
+Message-ID: <201531.r1291943424@nixpkgs.nixlore.dev>
+In-Reply-To: <201531@nixpkgs.nixlore.dev>
+References: <201531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201507#issuecomment-1421203695
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201531#pullrequestreview-1291943424
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this issue still present? I tried testing it using `zathura` from both the `master` and `nixos-22.11` branches, but I couldn't replicate any of the problems. Neither did a critical error occur nor was I unable to change the color of the input bar.
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
