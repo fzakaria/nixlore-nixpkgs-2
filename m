@@ -1,29 +1,27 @@
 From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] eks-node-viewer: init at 0.2.0
-Date: Thu, 09 Feb 2023 09:56:22 +0000
-Message-ID: <210510.rc1101220341@nixpkgs.nixlore.dev>
-In-Reply-To: <210510.patch.d52fbe60ff18@nixpkgs.nixlore.dev>
-References: <210510@nixpkgs.nixlore.dev> <210510.patch.d52fbe60ff18@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 09:57:11 +0000
+Message-ID: <210510.rc1101221388@nixpkgs.nixlore.dev>
+In-Reply-To: <210510.rc1084670014@nixpkgs.nixlore.dev>
+References: <210510@nixpkgs.nixlore.dev> <210510.rc1084670014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210510#discussion_r1101220341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210510#discussion_r1101221388
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/cluster/eks-node-viewer/default.nix b/pkgs/applications/networking/cluster/eks-node-viewer/default.nix
-> @@ -0,0 +1,22 @@
+> @@ -0,0 +1,23 @@
 > [...]
+> +buildGoModule rec {
+> +  pname = "eks-node-viewer";
+> +  version = "2022-12-10";
+> +
 > +  src = fetchFromGitHub {
 > +    owner = "awslabs";
 > +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-+MQMChTNlphldzg05Pbi4HpT4SsI/bhTsC2GZK70dgs";
-> +  };
-> +
-> +  vendorSha256 = "sha256-fuZIPRZdG7jbyMbnk6ocHL8LNEfNQtc2R361QMFTswQ";
+> +    rev = version;
 
-```suggestion
-  vendorSha256 = "sha256-PJ6TakF2yN8eB/SV5Dx164lDZDi4Hr4N2ZW8dzz8jcg";
-```
+Updated with new version.
