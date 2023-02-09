@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Mixxx: adding jack support for portaudio
-Date: Wed, 08 Feb 2023 10:45:15 +0000
-Message-ID: <205671.c1422393242@nixpkgs.nixlore.dev>
-In-Reply-To: <205671@nixpkgs.nixlore.dev>
-References: <205671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flac2all: init at version 5.1
+Date: Thu, 09 Feb 2023 17:27:36 +0000
+Message-ID: <206026.c1424554408@nixpkgs.nixlore.dev>
+In-Reply-To: <206026@nixpkgs.nixlore.dev>
+References: <206026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205671#issuecomment-1422393242
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206026#issuecomment-1424554408
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that https://github.com/NixOS/nixpkgs/pull/215284 has higher chance of merging than https://github.com/NixOS/nixpkgs/pull/157561 which it supersedes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1808
