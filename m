@@ -1,41 +1,48 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] draco: 1.5.5 -> 1.5.6
-Date: Thu, 09 Feb 2023 06:33:00 +0000
-Message-ID: <215447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] draco: 1.5.5 -> 1.5.6
+Date: Thu, 09 Feb 2023 06:33:01 +0000
+Message-ID: <215447.patch.ae9fec21409e@nixpkgs.nixlore.dev>
+In-Reply-To: <215447@nixpkgs.nixlore.dev>
+References: <215447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215447/commits/ae9fec21409ec92c1a77bbc2dbd5e267101265e9
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #215376.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215447
-base-commit: 879ed0225d6522055de7951a0411adb0f83ba59f
+ pkgs/development/libraries/draco/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/draco/default.nix b/pkgs/development/libraries/draco/default.nix
+index ab354b836b6a..4b02b11b3d23 100644
+--- a/pkgs/development/libraries/draco/default.nix
++++ b/pkgs/development/libraries/draco/default.nix
+@@ -16,17 +16,23 @@ let
+   cmakeBool = b: if b then "ON" else "OFF";
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.5.5";
++  version = "1.5.6";
+   pname = "draco";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "draco";
+     rev = version;
+-    sha256 = "sha256-WYWEUfBPz/Pt7sE8snG3/LnOA3DEUm/SUVLtsH7zG5g=";
++    hash = "sha256-2YQMav0JJMbJ2bvnN/Xv90tjE/OWLbrZDO4WlaOvcfI=";
+     fetchSubmodules = true;
+   };
+ 
++  # ld: unknown option: --start-group
++  postPatch = ''
++    substituteInPlace cmake/draco_targets.cmake \
++      --replace "^Clang" "^AppleClang"
++  '';
++
+   buildInputs = [ gtest ]
+     ++ lib.optionals withTranscoder [ eigen ghc_filesystem tinygltf ];
+ 
