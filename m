@@ -1,13 +1,13 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] opensearch: init at 2.5.0
-Date: Wed, 08 Feb 2023 21:25:01 +0000
-Message-ID: <175000.rc1100696655@nixpkgs.nixlore.dev>
-In-Reply-To: <175000.rc1100613057@nixpkgs.nixlore.dev>
-References: <175000@nixpkgs.nixlore.dev> <175000.rc1100613057@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 00:54:39 +0000
+Message-ID: <175000.rc1100846999@nixpkgs.nixlore.dev>
+In-Reply-To: <175000.rc1100610790@nixpkgs.nixlore.dev>
+References: <175000@nixpkgs.nixlore.dev> <175000.rc1100610790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1100696655
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175000#discussion_r1100846999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
 > @@ -0,0 +1,221 @@
 > [...]
-> +        cp ${loggingConfigFile} ${configDir}/${loggingConfigFilename}
-> +        mkdir -p ${configDir}/scripts
-> +        cp ${cfg.package}/config/jvm.options ${configDir}/jvm.options
-> +        # redirect jvm logs to the data directory
-> +        mkdir -m 0700 -p ${cfg.dataDir}/logs
-> +        ${pkgs.sd}/bin/sd 'logs/gc.log' '${cfg.dataDir}/logs/gc.log' ${configDir}/jvm.options \
+> +          fi
+> +        ''}
 > +
-> +        if [ "$(id -u)" = 0 ]; then chown -R opensearch:opensearch ${cfg.dataDir}; fi
+> +        mkdir -m 0700 -p ${cfg.dataDir}
+> +
+> +        # Install plugins
+> +        ln -sfT ${cfg.package}/lib ${cfg.dataDir}/lib
+> +        ln -sfT ${cfg.package}/modules ${cfg.dataDir}/modules
 
-Seems so. I have tested it and adjusted it
+https://github.com/NixOS/nixpkgs/blob/35d1efaf52d8e3956a9a91ed5972fbc2ad1c1f48/nixos/modules/services/cluster/hadoop/yarn.nix#L144-L146
+
+also see ``man tmpfiles.d`` for all the details
