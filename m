@@ -1,17 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.torch-bin, python3Packages.torchvision-bin, python3Packages.torchaudio-bin: update cuda 11.6 -> 11.7
-Date: Thu, 09 Feb 2023 14:03:43 +0000
-Message-ID: <215091.r1291200181@nixpkgs.nixlore.dev>
-In-Reply-To: <215091@nixpkgs.nixlore.dev>
-References: <215091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.msgspec: 0.12.0 -> 0.13.0
+Date: Thu, 09 Feb 2023 14:05:06 +0000
+Message-ID: <215490.c1424242310@nixpkgs.nixlore.dev>
+In-Reply-To: <215490@nixpkgs.nixlore.dev>
+References: <215490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215091#pullrequestreview-1291200181
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215490#issuecomment-1424242310
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 215490` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+  2 packages built:
+
+- python310Packages.msgspec
+- python311Packages.msgspec
