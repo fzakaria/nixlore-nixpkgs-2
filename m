@@ -1,54 +1,83 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] buildGraalvm: do not add products inputs
-Date: Thu, 09 Feb 2023 22:21:49 +0000
-Message-ID: <215583.patch.1da6843f1b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] maintainers/team-list: create graalvm-ce team
+Date: Thu, 09 Feb 2023 22:21:50 +0000
+Message-ID: <215583.patch.0c7f039bad78@nixpkgs.nixlore.dev>
 In-Reply-To: <215583@nixpkgs.nixlore.dev>
 References: <215583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215583/commits/1da6843f1b5b47ecc6857caafdeb025bd39a14f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215583/commits/0c7f039bad78d09982ad242496a1ee4494a2bdc9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/graalvm/community-edition/buildGraalvm.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ maintainers/team-list.nix                           | 13 +++++++++++++
+ .../graalvm/community-edition/buildGraalvm.nix      |  9 +--------
+ .../community-edition/buildGraalvmProduct.nix       |  9 +--------
+ 3 files changed, 15 insertions(+), 16 deletions(-)
 
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 49ddf1f10be8..4d338675c654 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -312,6 +312,19 @@ with lib.maintainers; {
+     enableFeatureFreezePing = true;
+   };
+ 
++  graalvm-ce = {
++    members = [
++      bandresen
++      hlolli
++      glittershark
++      babariviere
++      ericdallo
++      thiagokokada
++    ];
++    scope = "Maintain GraalVM Community Edition packages.";
++    shortName = "GraalVM-CE";
++  };
++
+   haskell = {
+     members = [
+       cdepillabout
 diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index 88ab5866dad3..c5b289f6f21c 100644
+index c5b289f6f21c..5debe942e8ae 100644
 --- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -24,7 +24,6 @@ let
-   runtimeLibraryPath = lib.makeLibraryPath
-     ([ cups ] ++ lib.optionals gtkSupport [ cairo glib gtk3 ]);
-   mapProducts = key: default: (map (p: p.${key} or default) products);
--  mapProductsList = key: mapProducts key [ ];
-   concatProducts = key: lib.concatStringsSep "\n" (mapProducts key "");
- 
-   graalvmXXX-ce = stdenv.mkDerivation (args // {
-@@ -69,12 +68,10 @@ let
-     dontStrip = true;
- 
-     nativeBuildInputs = [ unzip makeWrapper ]
--      ++ lib.optional stdenv.isLinux autoPatchelfHook
--      ++ mapProductsList "nativeBuildInputs";
-+      ++ lib.optional stdenv.isLinux autoPatchelfHook;
- 
-     propagatedBuildInputs = [ setJavaClassPath zlib ]
--      ++ lib.optional stdenv.isDarwin Foundation
--      ++ mapProductsList "propagatedBuildInputs";
-+      ++ lib.optional stdenv.isDarwin Foundation;
- 
-     buildInputs = lib.optionals stdenv.isLinux [
-       alsa-lib # libasound.so wanted by lib/libjsound.so
-@@ -85,7 +82,7 @@ let
-       xorg.libXi
-       xorg.libXrender
-       xorg.libXtst
--    ] ++ mapProductsList "buildInputs";
-+    ];
- 
-     preInstall = concatProducts "preInstall";
-     postInstall = ''
+@@ -141,14 +141,7 @@ let
+       license = with licenses; [ upl gpl2Classpath bsd3 ];
+       sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+       mainProgram = "java";
+-      maintainers = with maintainers; [
+-        bandresen
+-        hlolli
+-        glittershark
+-        babariviere
+-        ericdallo
+-        thiagokokada
+-      ];
++      maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
+     } // meta);
+   });
+ in graalvmXXX-ce
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+index 75a8e527b5ba..e4b55cc756b7 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvmProduct.nix
+@@ -68,13 +68,6 @@ stdenv.mkDerivation (args // {
+     description = "High-Performance Polyglot VM (Product: ${product})";
+     license = with licenses; [ upl gpl2Classpath bsd3 ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    maintainers = with maintainers; [
+-      bandresen
+-      hlolli
+-      glittershark
+-      babariviere
+-      ericdallo
+-      thiagokokada
+-    ];
++    maintainers = with maintainers; teams.graalvm-ce.members ++ [ ];
+   } // meta);
+ })
