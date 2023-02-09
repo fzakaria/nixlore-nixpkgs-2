@@ -1,67 +1,41 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dhcpcd: add IPv6rs option
-Date: Thu, 09 Feb 2023 11:07:35 +0000
-Message-ID: <215493.patch.3ab26f9f0021@nixpkgs.nixlore.dev>
-In-Reply-To: <215493@nixpkgs.nixlore.dev>
-References: <215493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webdav-server-rs: Add debug option
+Date: Thu, 09 Feb 2023 11:08:49 +0000
+Message-ID: <215494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215493/commits/3ab26f9f0021dd4d519a0fd1fc976a0c399f8f08
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215494
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/release-notes/rl-2305.section.md |  1 +
- nixos/modules/services/networking/dhcpcd.nix    | 17 +++++++++++++++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index e23f1b562e71..f4fdc38493c2 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -284,6 +284,7 @@ In addition to numerous new and upgraded packages, this release has the followin
-   ```
- 
- - `services.dhcpcd` service now don't solicit or accept IPv6 Router Advertisements on interfaces that use static IPv6 addresses.
-+  If network uses both IPv6 Unique local addresses (ULA) and global IPv6 address auto-configuration with SLAAC, must add the parameter `networking.dhcpcd.IPv6rs = true;`.
- 
- - The module `services.headscale` was refactored to be compliant with [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md). To be precise, this means that the following things have changed:
- 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index 9a0b29fbe5a7..8b6d3fc55f3e 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -81,9 +81,12 @@ let
-         noipv6
-       ''}
- 
--      ${cfg.extraConfig}
-+      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == null && staticIPv6Addresses != [ ]) noIPv6rs}
-+      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == false) ''
-+        noipv6rs
-+      ''}
- 
--      ${optionalString config.networking.enableIPv6 noIPv6rs}
-+      ${cfg.extraConfig}
-     '';
- 
-   exitHook = pkgs.writeText "dhcpcd.exit-hook"
-@@ -160,6 +163,16 @@ in
-       '';
-     };
- 
-+    networking.dhcpcd.IPv6rs = mkOption {
-+      type = types.nullOr types.bool;
-+      default = null;
-+      description = lib.mdDoc ''
-+        Force enable or disable solicitation and receipt of IPv6 Router Advertisements.
-+        This is required, for example, when using a static unique local IPv6 address (ULA)
-+        and global IPv6 address auto-configuration with SLAAC.
-+      '';
-+    };
-+
-     networking.dhcpcd.runHook = mkOption {
-       type = types.lines;
-       default = "";
+add services.webdav-server-rs.debug which starts server in debug mode. This will print debug logging and allows to fix broken routes.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215494
+base-commit: 6ccc4a59c3f1b56d039d93da52696633e641bc71
