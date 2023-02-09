@@ -1,28 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strip-nondeterminism: fix build
-Date: Thu, 09 Feb 2023 13:42:54 +0000
-Message-ID: <215488.rc1101478908@nixpkgs.nixlore.dev>
-In-Reply-To: <215488.patch.18d1c014bfa4@nixpkgs.nixlore.dev>
-References: <215488@nixpkgs.nixlore.dev> <215488.patch.18d1c014bfa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: fix rocksdb build under mingw64
+Date: Thu, 09 Feb 2023 13:43:57 +0000
+Message-ID: <215502.rc1101480078@nixpkgs.nixlore.dev>
+In-Reply-To: <215502.patch.8605d6c6a6ed@nixpkgs.nixlore.dev>
+References: <215502@nixpkgs.nixlore.dev> <215502.patch.8605d6c6a6ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215488#discussion_r1101478908
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215502#discussion_r1101480078
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-> @@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-N1HH+6jbyDHLjXzIr/IQNUWbjOUVXviwiAon0ChHXzs=";
->    };
+> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+> @@ -63,10 +67,13 @@ stdenv.mkDerivation rec {
+>    # otherwise "cc1: error: -Wformat-security ignored without -Wformat [-Werror=format-security]"
+>    hardeningDisable = lib.optional stdenv.hostPlatform.isWindows "format";
 >  
-> +  patches = [
-> +    # Backport fix to identification for pyzip files.
-> +    # Needed for strip-nondeterminism.
-> +    # https://salsa.debian.org/reproducible-builds/strip-nondeterminism/-/issues/20
-> +    ./pyzip.patch
+> -  preInstall = ''
+> +  preInstall = (if stdenv.hostPlatform.isWindows then ''
+> +    mkdir -p $tools/bin
+> +    cp tools/{ldb,sst_dump}.exe $tools/bin/
 
-Maybe pull it from here:
-
-https://github.com/file/file/commit/dc71304b3b1fd2ed5f7098d59fb7f6ef10cfdc85
+```suggestion
+  preInstall = ''
+    mkdir -p $tools/bin
+    cp tools/{ldb,sst_dump}${stdenv.buildPlatform.extensions.executable} $tools/bin/
+```
