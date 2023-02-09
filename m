@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudnn: 8.7.0
-Date: Thu, 09 Feb 2023 19:36:31 +0000
-Message-ID: <215226.closed.1675971391@nixpkgs.nixlore.dev>
-In-Reply-To: <215226@nixpkgs.nixlore.dev>
-References: <215226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Improve module conflict error messages
+Date: Thu, 09 Feb 2023 19:37:13 +0000
+Message-ID: <215455.r1291871072@nixpkgs.nixlore.dev>
+In-Reply-To: <215455@nixpkgs.nixlore.dev>
+References: <215455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215226
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215455#pullrequestreview-1291871072
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
