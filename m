@@ -1,27 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: init at 0.5.3
-Date: Mon, 06 Feb 2023 10:20:27 +0000
-Message-ID: <198435.rc1097190127@nixpkgs.nixlore.dev>
-In-Reply-To: <198435.patch.7c62bfae2aa6@nixpkgs.nixlore.dev>
-References: <198435@nixpkgs.nixlore.dev> <198435.patch.7c62bfae2aa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chart-studio: 5.11.0 -> 5.13.0
+Date: Thu, 09 Feb 2023 08:27:24 +0000
+Message-ID: <198188.c1423808855@nixpkgs.nixlore.dev>
+In-Reply-To: <198188@nixpkgs.nixlore.dev>
+References: <198188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198435#discussion_r1097190127
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198188#issuecomment-1423808855
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/flare-signal/default.nix b/pkgs/applications/networking/instant-messengers/flare-signal/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    libsecret
-> +    protobuf
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A unofficial Signal GTK client.";
-> +    homepage = "https://gitlab.com/Schmiddiii/flare";
-> +    license = licenses.agpl3;
-
-Ack: https://gitlab.com/Schmiddiii/flare/-/blob/5b45d81088e01beb36e8865b1adbe69bdb1e0af3/LICENSE#L637-638
+@ofborg build python311Packages.cufflinks
