@@ -1,41 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] strip-nondeterminism: 1.13.0 -> 1.13.1
-Date: Thu, 09 Feb 2023 10:39:58 +0000
-Message-ID: <215488.patch.92e6b205ed8b@nixpkgs.nixlore.dev>
-In-Reply-To: <215488@nixpkgs.nixlore.dev>
-References: <215488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: add common/dependencies.nix
+Date: Thu, 09 Feb 2023 10:41:31 +0000
+Message-ID: <215156.r1290854477@nixpkgs.nixlore.dev>
+In-Reply-To: <215156@nixpkgs.nixlore.dev>
+References: <215156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215488/commits/92e6b205ed8b823e2d832cde5928239c4466e7f7
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215156#pullrequestreview-1290854477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build.
----
- .../development/perl-modules/strip-nondeterminism/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/perl-modules/strip-nondeterminism/default.nix b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-index d33362d4a170..806ad65b737b 100644
---- a/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-+++ b/pkgs/development/perl-modules/strip-nondeterminism/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPerlPackage rec {
-   pname = "strip-nondeterminism";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   outputs = [ "out" "dev" ]; # no "devdoc"
- 
-@@ -20,7 +20,7 @@ buildPerlPackage rec {
-     repo = "strip-nondeterminism";
-     domain = "salsa.debian.org";
-     rev = version;
--    sha256 = "sha256-KZQeoJYBPJzUvz4wlUZbiGODbpCp7/52dsg5OemKDkI=";
-+    sha256 = "czx9UhdgTsQSfDNo1mMOXCM/3/nuNe+cPZeyy2xdnKs=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
