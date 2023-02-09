@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rawtherapee: upgrade from version 5.8 to 5.9
-Date: Thu, 09 Feb 2023 17:37:04 +0000
-Message-ID: <215516.rc1101812184@nixpkgs.nixlore.dev>
-In-Reply-To: <215516.rc1101810864@nixpkgs.nixlore.dev>
-References: <215516@nixpkgs.nixlore.dev> <215516.rc1101810864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.opcache: remove flaky test on darwin
+Date: Thu, 09 Feb 2023 17:38:29 +0000
+Message-ID: <215539.c1424568816@nixpkgs.nixlore.dev>
+In-Reply-To: <215539@nixpkgs.nixlore.dev>
+References: <215539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215516#discussion_r1101812184
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215539#issuecomment-1424568816
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
-> @@ -4,20 +4,22 @@
-> [...]
-> -  # This patch is upstream; remove it in 5.9.
-> -  patches = [ ./fix-6324.patch ]
-> +  # Disable upstream-enforced bundling on macOS.
-> +  patches = lib.optionals stdenv.isDarwin [
-> +    ./do-not-bundle.patch
-> +  ];
->    # Disable upstream-enforced bundling on macOS.
->    ++ lib.optionals stdenv.isDarwin [ ./do-not-bundle.patch ];
+Maybe we have 2 interleaved issues here ¯\_(ツ)_/¯
 
-I'll open another PR to handle the darwin case.
+I updated the PR to remove the tests for the time being.
