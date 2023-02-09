@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 23.1.2 -> 23.2.0
-Date: Thu, 09 Feb 2023 14:02:04 +0000
-Message-ID: <215453.c1424237719@nixpkgs.nixlore.dev>
-In-Reply-To: <215453@nixpkgs.nixlore.dev>
-References: <215453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torch-bin, python3Packages.torchvision-bin, python3Packages.torchaudio-bin: update cuda 11.6 -> 11.7
+Date: Thu, 09 Feb 2023 14:03:43 +0000
+Message-ID: <215091.r1291200181@nixpkgs.nixlore.dev>
+In-Reply-To: <215091@nixpkgs.nixlore.dev>
+References: <215091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215453#issuecomment-1424237719
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215091#pullrequestreview-1291200181
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qownnotes
+Approved.
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
