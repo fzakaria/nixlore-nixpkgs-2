@@ -1,57 +1,72 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upx: 3.96 -> 4.0.2
-Date: Thu, 09 Feb 2023 21:59:16 +0000
-Message-ID: <215581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upx: 3.96 -> 4.0.2
+Date: Thu, 09 Feb 2023 21:59:17 +0000
+Message-ID: <215581.patch.38f0b51a3e49@nixpkgs.nixlore.dev>
+In-Reply-To: <215581@nixpkgs.nixlore.dev>
+References: <215581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215581/commits/38f0b51a3e49d806cce83d020b39c996a159cbdd
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/upx/upx/blob/v4.0.2/NEWS
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- kega-fusion
-
-  7 packages built:
-
-- brogue
-- libtcod
-- retdec
-- retdec-full
-- teensyduino
-- upx
-- vlang
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215581
-base-commit: 03b08dca798e2ffcbba4cc00d6a5b94f6a775ffa
+ pkgs/tools/compression/upx/default.nix | 40 ++++++--------------------
+ 1 file changed, 9 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/tools/compression/upx/default.nix b/pkgs/tools/compression/upx/default.nix
+index c556f31e6918..d176b32d60cf 100644
+--- a/pkgs/tools/compression/upx/default.nix
++++ b/pkgs/tools/compression/upx/default.nix
+@@ -1,39 +1,17 @@
+-{ lib, stdenv, fetchurl, ucl, zlib, perl, fetchpatch }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "upx";
+-  version = "3.96";
+-  src = fetchurl {
+-    url = "https://github.com/upx/upx/releases/download/v${version}/${pname}-${version}-src.tar.xz";
+-    sha256 = "051pk5jk8fcfg5mpgzj43z5p4cn7jy5jbyshyn78dwjqr7slsxs7";
++  version = "4.0.2";
++  src = fetchFromGitHub {
++    owner = "upx";
++    repo = pname;
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "sha256-5jqEdMlHmsD88kT/EGieL7DktppVdfWyJWGRNRKbRc4=";
+   };
+ 
+-  buildInputs = [ ucl zlib perl ];
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/upx/upx/commit/13bc031163863cb3866aa6cdc018dff0697aa5d4.patch";
+-      sha256 = "sha256-7uazgx1lOgHh2J7yn3yb1q9lTJsv4BbexdGlWRiAG/M=";
+-      name = "CVE-2021-20285.patch";
+-    })
+-  ];
+-
+-  preConfigure = ''
+-    export UPX_UCLDIR=${ucl}
+-  '';
+-
+-  makeFlags = [
+-    "-C" "src"
+-    "CHECK_WHITESPACE=true"
+-
+-    # Disable blanket -Werror. Triggers failues on minor gcc-11 warnings.
+-    "CXXFLAGS_WERROR="
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp src/upx.out $out/bin/upx
+-  '';
++  nativeBuildInputs = [ cmake ];
+ 
+   meta = with lib; {
+     homepage = "https://upx.github.io/";
