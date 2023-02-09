@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clipboard-jh: init at 0.3.2
-Date: Thu, 09 Feb 2023 18:35:13 +0000
-Message-ID: <207928.c1424645746@nixpkgs.nixlore.dev>
-In-Reply-To: <207928@nixpkgs.nixlore.dev>
-References: <207928@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 21:26:08 +0000
+Message-ID: <207928.rc1102040211@nixpkgs.nixlore.dev>
+In-Reply-To: <207928.r1292041806@nixpkgs.nixlore.dev>
+References: <207928@nixpkgs.nixlore.dev> <207928.r1292041806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207928#issuecomment-1424645746
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207928#discussion_r1102040211
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/clipboard/default.nix b/pkgs/tools/misc/clipboard/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    xorg.libX11
+> +    wayland-protocols
+> +    wayland
+> +    libffi
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1809
+Please split the packages ready for cross compilation.
