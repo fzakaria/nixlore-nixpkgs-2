@@ -1,39 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.adafruit-pureio: 1.1.9 -> 1.1.10
-Date: Thu, 09 Feb 2023 12:10:24 +0000
-Message-ID: <215504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.adafruit-pureio: add changelog to meta
+Date: Thu, 09 Feb 2023 12:10:25 +0000
+Message-ID: <215504.patch.a7ad2c2852e4@nixpkgs.nixlore.dev>
+In-Reply-To: <215504@nixpkgs.nixlore.dev>
+References: <215504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215504/commits/a7ad2c2852e43a55eacfc0a654237f7d532acf65
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215504
-base-commit: 724bfc0892363087709bd3a5a1666296759154b1
+ .../python-modules/adafruit-pureio/default.nix   | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adafruit-pureio/default.nix b/pkgs/development/python-modules/adafruit-pureio/default.nix
+index d3712ba46c24..0dea38c5b1f5 100644
+--- a/pkgs/development/python-modules/adafruit-pureio/default.nix
++++ b/pkgs/development/python-modules/adafruit-pureio/default.nix
+@@ -1,12 +1,16 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "Adafruit-PureIO";
++  pname = "adafruit-pureio";
+   version = "1.1.9";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Adafruit_PureIO";
+@@ -14,15 +18,21 @@ buildPythonPackage rec {
+     sha256 = "0yd8hw676s7plq75gac4z0ilfcfydjkk3wv76bc73xy70zxj5brc";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
+ 
+   # Physical SMBus is not present
+   doCheck = false;
+-  pythonImportsCheck = [ "Adafruit_PureIO" ];
++
++  pythonImportsCheck = [
++    "Adafruit_PureIO"
++  ];
+ 
+   meta = with lib; {
+     description = "Python interface to Linux IO including I2C and SPI";
+     homepage = "https://github.com/adafruit/Adafruit_Python_PureIO";
++    changelog = "https://github.com/adafruit/Adafruit_Python_PureIO/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
