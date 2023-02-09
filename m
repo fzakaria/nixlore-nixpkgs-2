@@ -1,15 +1,45 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cmaes: init at 0.9.1
-Date: Thu, 09 Feb 2023 03:56:00 +0000
-Message-ID: <215069.merged.1675914960@nixpkgs.nixlore.dev>
-In-Reply-To: <215069@nixpkgs.nixlore.dev>
-References: <215069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.bokeh: Build from source & enable tests
+Date: Thu, 09 Feb 2023 03:56:08 +0000
+Message-ID: <215406.c1423589403@nixpkgs.nixlore.dev>
+In-Reply-To: <215406@nixpkgs.nixlore.dev>
+References: <215406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215406#issuecomment-1423589403
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ab0b7c48b947df3a930d89b9658fd850ae8a051.
+Result of `nixpkgs-review pr 215406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- python310Packages.dalle-mini
+- python310Packages.optuna
+- python310Packages.rl-coach
+
+  11 packages failed to build:
+
+- python310Packages.datashader
+- python310Packages.holoviews
+- python310Packages.hvplot
+- python310Packages.livelossplot
+- python310Packages.nbsmoke
+- python310Packages.panel
+- python311Packages.holoviews
+- python311Packages.hvplot
+- python311Packages.livelossplot
+- python311Packages.nbsmoke
+- python311Packages.panel
+
+  7 packages built:
+
+- python310Packages.bokeh
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.wandb
+- python311Packages.bokeh
