@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyvmomi: 8.0.0.1.1 -> 8.0.0.1.2
-Date: Thu, 09 Feb 2023 08:25:49 +0000
-Message-ID: <206668.merged.1675931149@nixpkgs.nixlore.dev>
-In-Reply-To: <206668@nixpkgs.nixlore.dev>
-References: <206668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: 3.6.2 -> 4.0.1
+Date: Thu, 09 Feb 2023 08:26:43 +0000
+Message-ID: <206559.c1423808161@nixpkgs.nixlore.dev>
+In-Reply-To: <206559@nixpkgs.nixlore.dev>
+References: <206559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206668
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206559#issuecomment-1423808161
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47773312034cce8fc09ee166df4d61dd47d8e7d9.
+It is currently not back ported to the stable release channels, so you will have to use the NixOS unstable channel to get it.
