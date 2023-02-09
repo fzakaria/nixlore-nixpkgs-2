@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP testWaylandHeadless
-Date: Tue, 31 Jan 2023 14:06:20 +0000
-Message-ID: <168859.closed.1675173980@nixpkgs.nixlore.dev>
-In-Reply-To: <168859@nixpkgs.nixlore.dev>
-References: <168859@nixpkgs.nixlore.dev>
+Subject: Re: SteamVR does not work
+Date: Thu, 09 Feb 2023 17:50:12 +0000
+Message-ID: <168809.c1424584422@nixpkgs.nixlore.dev>
+In-Reply-To: <168809@nixpkgs.nixlore.dev>
+References: <168809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168859
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168809#issuecomment-1424584422
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Played Beat Saber just yesterday.
