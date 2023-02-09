@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Studio can't run emulators
-Date: Thu, 09 Feb 2023 21:02:20 +0000
-Message-ID: <214817.c1424836408@nixpkgs.nixlore.dev>
-In-Reply-To: <214817@nixpkgs.nixlore.dev>
-References: <214817@nixpkgs.nixlore.dev>
+Subject: Re: gdbgui fails to start: KeyError: WERKZEUG_SERVER_FD
+Date: Thu, 09 Feb 2023 21:19:23 +0000
+Message-ID: <214614.c1424854255@nixpkgs.nixlore.dev>
+In-Reply-To: <214614@nixpkgs.nixlore.dev>
+References: <214614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214817#issuecomment-1424836408
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214614#issuecomment-1424854255
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is this related to Nixpkgs?
+Same issue for me :cry: 
+
+Looks related to this cs01/gdbgui/issues/425
