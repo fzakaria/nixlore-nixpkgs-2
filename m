@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sublime-merge:_2079_=E2=86=92_2083?=
-Date: Thu, 09 Feb 2023 15:41:53 +0000
-Message-ID: <215315.c1424400610@nixpkgs.nixlore.dev>
-In-Reply-To: <215315@nixpkgs.nixlore.dev>
-References: <215315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Rust sysroot
+Date: Thu, 09 Feb 2023 15:50:05 +0000
+Message-ID: <215408.c1424412860@nixpkgs.nixlore.dev>
+In-Reply-To: <215408@nixpkgs.nixlore.dev>
+References: <215408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215315#issuecomment-1424400610
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215408#issuecomment-1424412860
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+I think backporting would fix 22.11 but the Cargo.lock will probably differ. How do I PR that?
