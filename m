@@ -1,30 +1,15 @@
-From: "oati" <oati@users.noreply.github.com>
+From: "andrewsmith" <andrewsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging request: `idris2-lsp` - Idris 2 Language Server
-Date: Thu, 09 Feb 2023 19:47:24 +0000
-Message-ID: <214412.c1424722952@nixpkgs.nixlore.dev>
-In-Reply-To: <214412@nixpkgs.nixlore.dev>
-References: <214412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] squawk: init at 0.20.0
+Date: Thu, 09 Feb 2023 20:12:02 +0000
+Message-ID: <214481.c1424750257@nixpkgs.nixlore.dev>
+In-Reply-To: <214481@nixpkgs.nixlore.dev>
+References: <214481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214412#issuecomment-1424722952
-X-GitHub-Login: oati
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214481#issuecomment-1424750257
+X-GitHub-Login: andrewsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the best way to approach this would be to improve the `idris2` derivation.
-
-I think `idris2` should be self-hosted by default, though I'm not sure what the best way to achieve this would be in nixpkgs. For self-hosting, the [Idris2 flake](https://github.com/idris-lang/Idris2/blob/main/flake.nix) uses a [derivation with an optional dependency](https://github.com/idris-lang/Idris2/blob/main/nix/package.nix) `idris2Bootstrap` to toggle the equivalent of this:
-
-```nix
-pkgs.idris2.overrideAttrs (oldAttrs: {
-  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.idris2 ];
-  buildFlags = [ ]; # replaces [ "bootstrap" "SCHEME=scheme" ]
-})
-```
-
-We could maybe use a `selfhosted ? true` flag with a "self-dependency," but I don't know enough nix to know if that will work, or if there are better ways of doing it in nixpkgs.
-
-We could use [multiple outputs](https://nixos.org/manual/nixpkgs/stable/#chap-multiple-output) for the `idris2-api`, and for docs and shell completions while we're at it.
-
-Build commands: https://github.com/idris-lang/Idris2/blob/main/INSTALL.md
+Hi @marsam! Does this approach (to add another version of libpg_query) make sense? Would you rather see that commit as a separate PR? Thanks for your time!
