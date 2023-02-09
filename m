@@ -1,23 +1,17 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] transmission_4: init at 4.0.3
-Date: Thu, 09 Feb 2023 22:52:41 +0000
-Message-ID: <215316.c1424945280@nixpkgs.nixlore.dev>
-In-Reply-To: <215316@nixpkgs.nixlore.dev>
-References: <215316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudnn: 8.7.0
+Date: Thu, 09 Feb 2023 22:57:05 +0000
+Message-ID: <215226.c1424948878@nixpkgs.nixlore.dev>
+In-Reply-To: <215226@nixpkgs.nixlore.dev>
+References: <215226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215316#issuecomment-1424945280
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215226#issuecomment-1424948878
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` on x86_64-linux:
+> Is there anything to do but wait for it to appear there? Or is it possible they'd put it somewhere else?
 
-```
-2 packages failed to build:
-fragments torrential
-
-5 packages built:
-dht libtransmission transmission transmission-gtk transmission-qt
-```
+Hmm, well it does appear to be a recent release. It's also not showing up on https://developer.nvidia.com/rdp/cudnn-archive. If it doesn't show up in a week, ping me and we can reach out to them.
