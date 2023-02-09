@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afterburn: 5.3.0 -> 5.4.0
-Date: Thu, 09 Feb 2023 08:14:09 +0000
-Message-ID: <215446.c1423794943@nixpkgs.nixlore.dev>
-In-Reply-To: <215446@nixpkgs.nixlore.dev>
-References: <215446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 4.4.0 -> 4.4.1
+Date: Thu, 09 Feb 2023 08:14:35 +0000
+Message-ID: <215382.merged.1675930475@nixpkgs.nixlore.dev>
+In-Reply-To: <215382@nixpkgs.nixlore.dev>
+References: <215382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215446#issuecomment-1423794943
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215382
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build afterburn afterburn.passthru.tests
+Merged into master as 015188525a1d48f903ff893d4986a216e7b82391.
