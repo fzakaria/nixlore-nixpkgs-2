@@ -1,109 +1,181 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] faust: replace qt4 with qt5
-Date: Thu, 09 Feb 2023 19:52:22 +0000
-Message-ID: <215561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] faust: replace qt4 with qt5
+Date: Thu, 09 Feb 2023 19:52:23 +0000
+Message-ID: <215561.patch.d58c684ecfcf@nixpkgs.nixlore.dev>
+In-Reply-To: <215561@nixpkgs.nixlore.dev>
+References: <215561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215561/commits/d58c684ecfcfab0dfd2c4a499c3ffe76b92809f8
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Replaces https://github.com/NixOS/nixpkgs/pull/180387
-See also https://github.com/NixOS/nixpkgs/pull/174634:  "qt4: remove"
-
-To test:
-
-Create a simple faust program:
-```bash
-echo "process = _,_; " >> tst.dsp
-```
-Compile and run it.  This needs access to an alsa sound card, so you need to have either pipewire running or you need bare alsa, iow you need to stop pulse for a moment.
-```bash
-faust2alqt tst.dsp && ./tst
-```
-This one needs either pipewire or jack to be running:
-```bash
-faust2jaqt tst.dsp && ./tst
-```
-The third script; ``faust2lv2``, works too, but not fully.
-It produces a plugin, to be loaded inside another program (usually a daw).
-This plugin can be compiled either without a GUI, which is the default and works fine, or with a QT GUI.
-The plugin with a GUI works as well, but only if you "manually wrap" the calling program, like so:
-```bash
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH:+':'$QT_PLUGIN_PATH':'}
-
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH/':''/nix/store/imd975l7lpqx4y9479yn6bp7vgkgzmzn-qtbase-5.15.8-bin/lib/qt-5.15.8/plugins'':'/':'}
-QT_PLUGIN_PATH='/nix/store/imd975l7lpqx4y9479yn6bp7vgkgzmzn-qtbase-5.15.8-bin/lib/qt-5.15.8/plugins'$QT_PLUGIN_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH#':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH%':'}
-export QT_PLUGIN_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH:+':'$QT_PLUGIN_PATH':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH/':''/nix/store/0y0y7sqakvbi4k15ji4q17czbq652jl6-qtsvg-5.15.8-bin/lib/qt-5.15.8/plugins'':'/':'}
-QT_PLUGIN_PATH='/nix/store/0y0y7sqakvbi4k15ji4q17czbq652jl6-qtsvg-5.15.8-bin/lib/qt-5.15.8/plugins'$QT_PLUGIN_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH#':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH%':'}
-export QT_PLUGIN_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH:+':'$QT_PLUGIN_PATH':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH/':''/nix/store/jldpa244glc8y66lz77kyz6xk349bciv-qtdeclarative-5.15.8-bin/lib/qt-5.15.8/plugins'':'/':'}
-QT_PLUGIN_PATH='/nix/store/jldpa244glc8y66lz77kyz6xk349bciv-qtdeclarative-5.15.8-bin/lib/qt-5.15.8/plugins'$QT_PLUGIN_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH#':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH%':'}
-export QT_PLUGIN_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH:+':'$QML2_IMPORT_PATH':'}
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH/':''/nix/store/jldpa244glc8y66lz77kyz6xk349bciv-qtdeclarative-5.15.8-bin/lib/qt-5.15.8/qml'':'/':'}
-QML2_IMPORT_PATH='/nix/store/jldpa244glc8y66lz77kyz6xk349bciv-qtdeclarative-5.15.8-bin/lib/qt-5.15.8/qml'$QML2_IMPORT_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH#':'}
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH%':'}
-export QML2_IMPORT_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH:+':'$QML2_IMPORT_PATH':'}
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH/':''/nix/store/6vk5p8x3kars7v9siimmqmcsiw0vvlbc-qtquickcontrols-5.15.8/lib/qt-5.15.8/qml'':'/':'}
-QML2_IMPORT_PATH='/nix/store/6vk5p8x3kars7v9siimmqmcsiw0vvlbc-qtquickcontrols-5.15.8/lib/qt-5.15.8/qml'$QML2_IMPORT_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH#':'}
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH%':'}
-export QML2_IMPORT_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH:+':'$QT_PLUGIN_PATH':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH/':''/nix/store/ba6wycyx4kh690iiwifppdfi2qbii2ks-qtwayland-5.15.8-bin/lib/qt-5.15.8/plugins'':'/':'}
-QT_PLUGIN_PATH='/nix/store/ba6wycyx4kh690iiwifppdfi2qbii2ks-qtwayland-5.15.8-bin/lib/qt-5.15.8/plugins'$QT_PLUGIN_PATH
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH#':'}
-QT_PLUGIN_PATH=${QT_PLUGIN_PATH%':'}
-export QT_PLUGIN_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH:+':'$QML2_IMPORT_PATH':'}
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH/':''/nix/store/ba6wycyx4kh690iiwifppdfi2qbii2ks-qtwayland-5.15.8-bin/lib/qt-5.15.8/qml'':'/':'}
-QML2_IMPORT_PATH='/nix/store/ba6wycyx4kh690iiwifppdfi2qbii2ks-qtwayland-5.15.8-bin/lib/qt-5.15.8/qml'$QML2_IMPORT_PATH
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH#':'}
-QML2_IMPORT_PATH=${QML2_IMPORT_PATH%':'}
-export QML2_IMPORT_PATH
-exec -a "$0" $the_calling_program
-```
-Any ideas on how to make this work without the manual wrapping?
-@ajs124 @pmahoney Wanna take a look? Thanks!
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215561
-base-commit: 287f80473e226cb184e55a4fbe09c29d01752aae
+ pkgs/applications/audio/faust/faust2alqt.nix | 32 +++++++++++++++++--
+ pkgs/applications/audio/faust/faust2jaqt.nix | 33 ++++++++++++++++++--
+ pkgs/applications/audio/faust/faust2lv2.nix  | 10 ++++--
+ pkgs/top-level/all-packages.nix              |  6 ++--
+ 4 files changed, 69 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
+index 111d1c9e5574..1d86cc3f6c3f 100644
+--- a/pkgs/applications/audio/faust/faust2alqt.nix
++++ b/pkgs/applications/audio/faust/faust2alqt.nix
+@@ -1,15 +1,41 @@
+ { faust
+ , alsa-lib
+-, qt4
++, qtbase
++, writeText
++, makeWrapper
+ }:
+-
++let
++  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
++  wrapBinary = writeText "wrapBinary" ''
++    source ${makeWrapper}/nix-support/setup-hook
++    for p in $FILES; do
++      workpath=$PWD
++      cd -- "$(dirname "$p")"
++      binary=$(basename --suffix=.dsp "$p")
++      rm -f .$binary-wrapped
++      wrapProgram $binary --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}"
++      sed -i $binary -e 's@exec@cd "$(dirname "$(readlink -f "''${BASH_SOURCE[0]}")")" \&\& exec@g'
++      cd $workpath
++    done
++  '';
++in
+ faust.wrapWithBuildEnv {
+ 
+   baseName = "faust2alqt";
+ 
+   propagatedBuildInputs = [
+     alsa-lib
+-    qt4
++    qtbase
+   ];
+ 
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    for script in "$out"/bin/*; do
++      # append the wrapping code to the compilation script
++      cat ${wrapBinary} >> $script
++      # prevent the qmake error when running the script
++      sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" $script
++    done
++  '';
+ }
+diff --git a/pkgs/applications/audio/faust/faust2jaqt.nix b/pkgs/applications/audio/faust/faust2jaqt.nix
+index 6bebd97ddd24..90498c9e3e3a 100644
+--- a/pkgs/applications/audio/faust/faust2jaqt.nix
++++ b/pkgs/applications/audio/faust/faust2jaqt.nix
+@@ -1,11 +1,27 @@
+ { faust
+ , jack2
+-, qt4
++, qtbase
+ , libsndfile
+ , alsa-lib
++, writeText
++, makeWrapper
+ , which
+ }:
+-
++let
++  # Wrap the binary coming out of the the compilation script, so it knows QT_PLUGIN_PATH
++  wrapBinary = writeText "wrapBinary" ''
++    source ${makeWrapper}/nix-support/setup-hook
++    for p in $FILES; do
++      workpath=$PWD
++      cd -- "$(dirname "$p")"
++      binary=$(basename --suffix=.dsp "$p")
++      rm -f .$binary-wrapped
++      wrapProgram $binary --set QT_PLUGIN_PATH "${qtbase}/${qtbase.qtPluginPrefix}"
++      sed -i $binary -e 's@exec@cd "$(dirname "$(readlink -f "''${BASH_SOURCE[0]}")")" \&\& exec@g'
++      cd $workpath
++    done
++  '';
++in
+ faust.wrapWithBuildEnv {
+ 
+   baseName = "faust2jaqt";
+@@ -17,10 +33,21 @@ faust.wrapWithBuildEnv {
+ 
+   propagatedBuildInputs = [
+     jack2
+-    qt4
++    qtbase
+     libsndfile
+     alsa-lib
+     which
+   ];
+ 
++
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    for script in "$out"/bin/*; do
++      # append the wrapping code to the compilation script
++      cat ${wrapBinary} >> $script
++      # prevent the qmake error when running the script
++      sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" $script
++    done
++  '';
+ }
+diff --git a/pkgs/applications/audio/faust/faust2lv2.nix b/pkgs/applications/audio/faust/faust2lv2.nix
+index 51d956b14036..b7e9ffb488c4 100644
+--- a/pkgs/applications/audio/faust/faust2lv2.nix
++++ b/pkgs/applications/audio/faust/faust2lv2.nix
+@@ -1,15 +1,19 @@
+ { boost
+ , faust
+ , lv2
+-, qt4
++, qtbase
+ , which
+-
+ }:
+ 
+ faust.wrapWithBuildEnv {
+ 
+   baseName = "faust2lv2";
+ 
+-  propagatedBuildInputs = [ boost lv2 qt4 which ];
++  propagatedBuildInputs = [ boost lv2 qtbase ];
++
++  dontWrapQtApps = true;
+ 
++  preFixup = ''
++    sed -i "/QMAKE=/c\ QMAKE="${qtbase.dev}/bin/qmake"" "$out"/bin/faust2lv2;
++  '';
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 930a9c58276d..ca5be7eda6bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37850,7 +37850,7 @@ with pkgs;
+ 
+   faust2 = callPackage ../applications/audio/faust/faust2.nix { };
+ 
+-  faust2alqt = callPackage ../applications/audio/faust/faust2alqt.nix { };
++  faust2alqt = libsForQt5.callPackage ../applications/audio/faust/faust2alqt.nix { };
+ 
+   faust2alsa = callPackage ../applications/audio/faust/faust2alsa.nix { };
+ 
+@@ -37862,11 +37862,11 @@ with pkgs;
+ 
+   faust2jackrust = callPackage ../applications/audio/faust/faust2jackrust.nix { };
+ 
+-  faust2jaqt = callPackage ../applications/audio/faust/faust2jaqt.nix { };
++  faust2jaqt = libsForQt5.callPackage ../applications/audio/faust/faust2jaqt.nix { };
+ 
+   faust2ladspa = callPackage ../applications/audio/faust/faust2ladspa.nix { };
+ 
+-  faust2lv2 = callPackage ../applications/audio/faust/faust2lv2.nix { };
++  faust2lv2 = libsForQt5.callPackage ../applications/audio/faust/faust2lv2.nix { };
+ 
+   faustlive = callPackage ../applications/audio/faust/faustlive.nix { };
+ 
