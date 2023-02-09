@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `505dac8a`
-Date: Thu, 09 Feb 2023 02:14:53 +0000
-Message-ID: <215207.closed.1675908893@nixpkgs.nixlore.dev>
-In-Reply-To: <215207@nixpkgs.nixlore.dev>
-References: <215207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
+Date: Thu, 09 Feb 2023 02:18:00 +0000
+Message-ID: <215170.c1423521070@nixpkgs.nixlore.dev>
+In-Reply-To: <215170@nixpkgs.nixlore.dev>
+References: <215170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215207
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#issuecomment-1423521070
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- [x] fix that darwin specific error in `makeStructorizer`
