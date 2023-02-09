@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.67.0 -> 1.67.1
-Date: Thu, 09 Feb 2023 20:55:18 +0000
-Message-ID: <215530.merged.1675976118@nixpkgs.nixlore.dev>
-In-Reply-To: <215530@nixpkgs.nixlore.dev>
-References: <215530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: bump default 5.15 -> 6.1
+Date: Thu, 09 Feb 2023 20:55:46 +0000
+Message-ID: <215313.c1424827711@nixpkgs.nixlore.dev>
+In-Reply-To: <215313@nixpkgs.nixlore.dev>
+References: <215313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215530
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215313#issuecomment-1424827711
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5bc96030b03cf1199899b07a04c2076dcd1d75ff.
+I'd like to have a bit of time to test this (and others as well, perhaps we should even open up a discourse post). I still remember default kernel version updates that caused problems for e.g. everyone using Intel graphic cards :)
