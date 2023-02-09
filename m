@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rawtherapee: upgrade from version 5.8 to 5.9
-Date: Thu, 09 Feb 2023 17:35:50 +0000
-Message-ID: <215516.r1291668364@nixpkgs.nixlore.dev>
-In-Reply-To: <215516@nixpkgs.nixlore.dev>
-References: <215516@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 17:37:04 +0000
+Message-ID: <215516.rc1101812184@nixpkgs.nixlore.dev>
+In-Reply-To: <215516.rc1101810864@nixpkgs.nixlore.dev>
+References: <215516@nixpkgs.nixlore.dev> <215516.rc1101810864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215516#pullrequestreview-1291668364
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215516#discussion_r1101812184
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
+> @@ -4,20 +4,22 @@
+> [...]
+> -  # This patch is upstream; remove it in 5.9.
+> -  patches = [ ./fix-6324.patch ]
+> +  # Disable upstream-enforced bundling on macOS.
+> +  patches = lib.optionals stdenv.isDarwin [
+> +    ./do-not-bundle.patch
+> +  ];
+>    # Disable upstream-enforced bundling on macOS.
+>    ++ lib.optionals stdenv.isDarwin [ ./do-not-bundle.patch ];
+
+I'll open another PR to handle the darwin case.
