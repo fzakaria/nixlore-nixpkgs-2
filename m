@@ -1,61 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxHeaders: cleanup android
-Date: Thu, 09 Feb 2023 17:54:58 +0000
-Message-ID: <215547.patch.1e60099f870a@nixpkgs.nixlore.dev>
-In-Reply-To: <215547@nixpkgs.nixlore.dev>
-References: <215547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepass: 2.53 -> 2.53.1
+Date: Thu, 09 Feb 2023 17:56:22 +0000
+Message-ID: <215548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215547/commits/1e60099f870a1bafa649e4777306a235fc8f78f1
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215548
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-compared output and the build log and python2 is not required
+###### Description of changes
+fixes CVE-2023-24055
 
-both build
+Changelog: https://keepass.info/news/n230109_2.53.html
 
-'pkgsCross.aarch64-android.linuxHeaders'
-'pkgsCross.aarch64-android.bionic.linuxHeaders'
+###### Things done
 
-linux-headers>   LEX     scripts/kconfig/lexer.lex.c
-linux-headers> sh: line 1: flex: command not found
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-linux-headers>   YACC    scripts/kconfig/parser.tab.[ch]
-linux-headers> sh: line 1: bison: command not found
-
-linux-headers>   INSTALL ./usr/include
-linux-headers> sh: line 1: rsync: command not found
-
-Co-authored-by: exarkun <exarkun@twistedmatrix.com>
 ---
- pkgs/os-specific/linux/kernel-headers/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 34fbde9d676a..a64787cac1eb 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -1,11 +1,8 @@
- { stdenvNoCC, lib, buildPackages, fetchurl, perl, elf-header
--, bison ? null, flex ? null, python ? null, rsync ? null
-+, bison, flex, rsync
- , writeTextFile
- }:
- 
--assert stdenvNoCC.hostPlatform.isAndroid ->
--  (flex != null && bison != null && python != null && rsync != null);
--
- let
- 
-   # As part of building a hostPlatform=mips kernel, Linux creates and runs a
-@@ -50,7 +47,7 @@ let
-     nativeBuildInputs = [
-       perl elf-header
-     ] ++ lib.optionals stdenvNoCC.hostPlatform.isAndroid [
--      flex bison python rsync
-+      bison flex rsync
-     ] ++ lib.optionals (stdenvNoCC.buildPlatform.isDarwin &&
-                         stdenvNoCC.hostPlatform.isMips) [
-       darwin-endian-h
+GitHub: https://github.com/NixOS/nixpkgs/pull/215548
+base-commit: bcf5eb336379e5952824a08da2654620db3b029f
