@@ -1,39 +1,83 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 109.0.5414.120 -> 110.0.5481.78
-Date: Thu, 09 Feb 2023 13:04:19 +0000
-Message-ID: <215509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 109.0.5414.120 -> 110.0.5481.78
+Date: Thu, 09 Feb 2023 13:04:20 +0000
+Message-ID: <215509.patch.998c3cd1ce7d@nixpkgs.nixlore.dev>
+In-Reply-To: <215509@nixpkgs.nixlore.dev>
+References: <215509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215509/commits/998c3cd1ce7d6186f9931ccd9dce9e89208972a0
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215509
-base-commit: ecfbe53246ac3db8e77547d38615573a40613ca5
+ .../networking/browsers/chromium/common.nix        | 13 ++-----------
+ .../browsers/chromium/upstream-info.json           | 14 +++++++-------
+ 2 files changed, 9 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 4a7048010c81..b79c69275adf 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -150,10 +150,10 @@ let
+       libdrm wayland mesa.drivers libxkbcommon
+       curl
+       libepoxy
++      libffi
+     ] ++ lib.optional systemdSupport systemd
+       ++ lib.optionals cupsSupport [ libgcrypt cups ]
+-      ++ lib.optional pulseSupport libpulseaudio
+-      ++ lib.optional (chromiumVersionAtLeast "110") libffi;
++      ++ lib.optional pulseSupport libpulseaudio;
+ 
+     patches = [
+       # Optional patch to use SOURCE_DATE_EPOCH in compute_build_timestamp.py (should be upstreamed):
+@@ -293,15 +293,6 @@ let
+       chrome_pgo_phase = 0;
+       clang_base_path = "${llvmPackages.clang}";
+       use_qt = false;
+-    } // lib.optionalAttrs (!chromiumVersionAtLeast "110") {
+-      # The default has changed to false. We'll build with libwayland from
+-      # Nixpkgs for now but might want to eventually use the bundled libwayland
+-      # as well to avoid incompatibilities (if this continues to be a problem
+-      # from time to time):
+-      use_system_libwayland = true;
+-      # The default value is hardcoded instead of using pkg-config:
+-      system_wayland_scanner_path = "${wayland.bin}/bin/wayland-scanner";
+-    } // lib.optionalAttrs (chromiumVersionAtLeast "110") {
+       # To fix the build as we don't provide libffi_pic.a
+       # (ld.lld: error: unable to find library -l:libffi_pic.a):
+       use_system_libffi = true;
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 1eeec11742a6..620041643676 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,19 +45,19 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "109.0.5414.120",
+-    "sha256": "1yvfd0a7zfz4x00f83irrs6hy15wn85mrbbm7mk5wy4gjwg5zyrj",
++    "version": "110.0.5481.78",
++    "sha256": "1m67xfdgggaan09xsbppna209b8sm882xq587i0hsnnnzb3fdxdj",
+     "sha256bin64": null,
+     "deps": {
+       "gn": {
+-        "version": "2022-11-10",
++        "version": "2022-12-12",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "1c4151ff5c1d6fbf7fa800b8d4bb34d3abc03a41",
+-        "sha256": "02621c9nqpr4pwcapy31x36l5kbyd0vdgd0wdaxj5p8hrxk67d6b"
++        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
++        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
+       },
+       "ungoogled-patches": {
+-        "rev": "109.0.5414.120-1",
+-        "sha256": "0hq48lsjl7da8rdq129mc7cd0z5ykqbaf1sbhhs1d10dzm5zs4p3"
++        "rev": "110.0.5481.78-1",
++        "sha256": "1ffb2wf1bdmzlxk4ih8qq439jzqz17f8nchvx7na52y48am1qr3c"
+       }
+     }
+   }
