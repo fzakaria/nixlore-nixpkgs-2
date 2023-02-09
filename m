@@ -1,39 +1,37 @@
-From: "DCsunset" <DCsunset@protonmail.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goldendict: fix gsettings crash when adding paths for dictionaries
-Date: Thu, 09 Feb 2023 03:57:50 +0000
-Message-ID: <215435.patch.9eb19d6cf356@nixpkgs.nixlore.dev>
-In-Reply-To: <215435@nixpkgs.nixlore.dev>
-References: <215435@nixpkgs.nixlore.dev>
+Subject: cudaFlags: Incorrect cudaGencode when cudaForwardCompat is true
+Date: Thu, 09 Feb 2023 04:06:33 +0000
+Message-ID: <215436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215435/commits/9eb19d6cf356174ebf5a8237dd45f91ade6a2ba3
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215436
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/goldendict/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+When `cudaForwardCompat = true`, invalid architectures are present in `cudaGencode`.
 
-diff --git a/pkgs/applications/misc/goldendict/default.nix b/pkgs/applications/misc/goldendict/default.nix
-index 1222fefab07a..54eb35dccbfc 100644
---- a/pkgs/applications/misc/goldendict/default.nix
-+++ b/pkgs/applications/misc/goldendict/default.nix
-@@ -2,6 +2,7 @@
- , libXtst, libvorbis, hunspell, lzo, xz, bzip2, libiconv
- , qtbase, qtsvg, qtwebkit, qtx11extras, qttools, qmake
- , wrapQtAppsHook
-+, wrapGAppsHook
- , withCC ? true, opencc
- , withEpwing ? true, libeb
- , withExtraTiff ? true, libtiff
-@@ -31,7 +32,7 @@ stdenv.mkDerivation rec {
-       --replace "opencc.2" "opencc"
-   '';
- 
--  nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook ];
-+  nativeBuildInputs = [ pkg-config qmake wrapQtAppsHook wrapGAppsHook ];
-   buildInputs = [
-     qtbase qtsvg qtwebkit qttools
-     libvorbis hunspell xz lzo
+Loading master in the REPL and taking a look:
+
+```nix
+nix-repl> legacyPackages.x86_64-linux.cudaPackages_11_8.cudaFlags.cudaGencode
+[ "-gencode=arch=compute_35,code=sm_35" "-gencode=arch=compute_50,code=sm_50" "-gencode=arch=compute_52,code=sm_52" "-gencode=arch=compute_60,code=sm_60" "-gencode=arch=compute_61,code=sm_61" "-gencode=arch=compute_70,code=sm_70" "-gencode=arch=compute_75,code=sm_75" "-gencode=arch=compute_80,code=sm_80" "-gencode=arch=compute_86,code=sm_86" "-gencode=arch=compute_compute_86,code=compute_compute_86" ]
+```
+
+The last entry is not a valid architecture, per https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#gpu-name-gpuname-arch.
+
+I believe the cause is this line:
+
+https://github.com/NixOS/nixpkgs/blob/7483351ce74b8d9765c17b76b5c7754bf4573d99/pkgs/development/compilers/cudatoolkit/flags.nix#L68
+
+`cudaPTXArchs` will already have a `compute_` prefix. Instead, I think you should use `cudaRealCapabilities` to construct the value, the the same way you do at the beginning of `cudaGencode` for the `sm` prefix (you don't use `cudaRealArchs`, the counterpart to `cudaPTXArchs`).
+
+Maybe like the following?
+
+```nix
+cudaGencode = gencodeMapper "sm" cudaRealCapabilities ++ lib.optionals (config.cudaForwardCompat or true) (gencodeMapper "compute" [ (lib.last cudaRealCapabilities) ]);
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215436
