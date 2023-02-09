@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: don't set phases
-Date: Mon, 06 Feb 2023 16:37:19 +0000
-Message-ID: <186899.c1419381763@nixpkgs.nixlore.dev>
-In-Reply-To: <186899@nixpkgs.nixlore.dev>
-References: <186899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windmill: init at 1.60.0
+Date: Thu, 09 Feb 2023 18:37:55 +0000
+Message-ID: <186810.rc1101882177@nixpkgs.nixlore.dev>
+In-Reply-To: <186810.rc1092037875@nixpkgs.nixlore.dev>
+References: <186810@nixpkgs.nixlore.dev> <186810.rc1092037875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186899#issuecomment-1419381763
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186810#discussion_r1101882177
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't see it before because of the github buggy interface on mobile app.
+> diff --git a/pkgs/servers/windmill/default.nix b/pkgs/servers/windmill/default.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +      version = "0.49.0";
+> +      shas = {
+> +        x86_64-linux = "sha256-l6+NdMzYI9r2aHU7/OUhbgmc/LmAZjEFL8y8GrJ+EX8=";
+> +        aarch64-linux = "sha256-uo+/Wsrlkm+xotoIr8xlQWoiWzMz02TKFW+olfXtpz8=";
+> +        x86_64-darwin = "sha256-gWxljTgt6aXUzwex2zu46B9YzTvhN0Pi9C1Ll1eiohg=";
+> +        aarch64-darwin = "sha256-/UnBIQ/wA/0biIG9vIDKylhqFJ8QCoqjKH7xiePZ/eg=";
+> +      };
+> +    };
 
-(Anyway, my point about the code was stated.)
+@SuperSandro2000
