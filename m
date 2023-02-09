@@ -1,21 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix Rust sysroot
-Date: Thu, 09 Feb 2023 00:42:32 +0000
-Message-ID: <215408.c1423438818@nixpkgs.nixlore.dev>
-In-Reply-To: <215408@nixpkgs.nixlore.dev>
-References: <215408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
+Date: Thu, 09 Feb 2023 00:43:03 +0000
+Message-ID: <215170.rc1100841172@nixpkgs.nixlore.dev>
+In-Reply-To: <215170.rc1100818480@nixpkgs.nixlore.dev>
+References: <215170@nixpkgs.nixlore.dev> <215170.rc1100818480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215408#issuecomment-1423438818
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1100841172
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: please fill in the PR template (specifically motivation/description and testing) where possible, as well as add some descriptions to the commit messages.
+> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    cd src/lu/fisch/structorizer/gui
+> +    install -D icons/000_structorizer.png $out/share/icons/hicolor/16x16/apps/structorizer.png
+> +    install -D icons_24/000_structorizer.png $out/share/icons/hicolor/24x24/apps/structorizer.png
+> +    install -D icons_32/000_structorizer.png $out/share/icons/hicolor/32x32/apps/structorizer.png
+> +    install -D icons_48/000_structorizer.png $out/share/icons/hicolor/48x48/apps/structorizer.png
+> +    install -D icons_64/000_structorizer.png $out/share/icons/hicolor/64x64/apps/structorizer.png
+> +    install -D icons_128/000_structorizer.png $out/share/icons/hicolor/128x128/apps/structorizer.png
+> +    install -D icons_256/000_structorizer.png $out/share/icons/hicolor/256x256/apps/structorizer.png
 
-Oh, lastly: why is this a draft, does it not work/does more need to be done to get this up to shape?
-
-I will do a proper review of this, but I'd appreciate it if those points were addressed in the meantime.
-
-Thank you!
+I think it's worth it, pushed it.
