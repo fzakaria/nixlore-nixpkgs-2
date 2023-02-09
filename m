@@ -1,28 +1,19 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_flutter_3.3.8_=E2=86=92_3.7.2?=
-Date: Thu, 09 Feb 2023 16:59:07 +0000
-Message-ID: <215537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.1.2 -> 23.2.0
+Date: Thu, 09 Feb 2023 16:59:43 +0000
+Message-ID: <215453.c1424515519@nixpkgs.nixlore.dev>
+In-Reply-To: <215453@nixpkgs.nixlore.dev>
+References: <215453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215537
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215453#issuecomment-1424515519
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `flutter`
-- Latest released version: 3.7.0
--  Current version on the unstable channel: 3.3.8
-- Current version on the stable/release channel: 3.3.8
+Result of `nixpkgs-review pr 215453` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+  1 package built:
 
-**Notify maintainers**
-
-@babariviere  @ericdallo
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/215537
+- qownnotes
