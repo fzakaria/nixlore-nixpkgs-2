@@ -1,15 +1,17 @@
-From: "jgonyea" <jgonyea@users.noreply.github.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
-Date: Thu, 09 Feb 2023 03:00:24 +0000
-Message-ID: <210579.c1423551167@nixpkgs.nixlore.dev>
-In-Reply-To: <210579@nixpkgs.nixlore.dev>
-References: <210579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discordo: init at unstable-2023-04-07
+Date: Thu, 09 Feb 2023 04:05:52 +0000
+Message-ID: <210667.c1423599183@nixpkgs.nixlore.dev>
+In-Reply-To: <210667@nixpkgs.nixlore.dev>
+References: <210667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1423551167
-X-GitHub-Login: jgonyea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210667#issuecomment-1423599183
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything more that I should do on this for merging?  This is my first submission, so I don't know the process.
+What about [clipboard support](https://github.com/ayn2op/discordo#linux-clipboard-support)?
+
+Should add them to `buildInputs`.
