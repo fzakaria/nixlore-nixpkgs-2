@@ -1,16 +1,27 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: playwright
-Date: Thu, 09 Feb 2023 07:02:48 +0000
-Message-ID: <215450.c1423727251@nixpkgs.nixlore.dev>
-In-Reply-To: <215450@nixpkgs.nixlore.dev>
-References: <215450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pgadmin4-desktopmode: init at 6.19, pgadmin4: simplify tests
+Date: Thu, 09 Feb 2023 07:08:03 +0000
+Message-ID: <215110.rc1101053051@nixpkgs.nixlore.dev>
+In-Reply-To: <215110.patch.a380674d85f4@nixpkgs.nixlore.dev>
+References: <215110@nixpkgs.nixlore.dev> <215110.patch.a380674d85f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215450#issuecomment-1423727251
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215110#discussion_r1101053051
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we create a single `default.nix` and offer to add it to the Microsoft repo?
-I am not sure if that is the Nix way, but it might help the maintainers of the `playwright` offival repo begin to understand how `nix` can help them even??? :kneeling_man: 2Birds1Rock?
+> diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+> @@ -200,23 +160,112 @@ pythonPackages.buildPythonApplication rec {
+> [...]
+> +    postgresqlTestHook
+> +    postgresql
+> +    pythonPackages.testscenarios
+> +    pythonPackages.selenium
+> +  ];
+> +
+> +  checkPhase =
+> +    ''
+
+Looks like some commits are lost?
