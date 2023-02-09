@@ -1,35 +1,47 @@
-From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv: fix patching linux prebuilt binaries
-Date: Thu, 09 Feb 2023 11:07:06 +0000
-Message-ID: <215492.patch.af7c4c68bf09@nixpkgs.nixlore.dev>
-In-Reply-To: <215492@nixpkgs.nixlore.dev>
-References: <215492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: add IPv6rs option
+Date: Thu, 09 Feb 2023 11:07:34 +0000
+Message-ID: <215493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215492/commits/af7c4c68bf0977f34f8bb0f0c870f990c4cd7785
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215493
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been broken by following PR due to typo:
-https://github.com/NixOS/nixpkgs/pull/195752
+###### Description of changes
+Issue - https://github.com/NixOS/nixpkgs/pull/209045#issuecomment-1421836859
 
-Signed-off-by: Jakub Sokołowski <jakub@status.im>
+RS logic:
+(IPv6rs == false) => disabled
+(staticIPv6Addresses==true && IPv6rs==null) => disabled
+(staticIPv6Addresses==true && IPv6rs==true) => enabled
+(staticIPv6Addresses==false && IPv6rs!=false) => enabled
+
+cc @abyxcos
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/mobile/androidenv/ndk-bundle/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-index f57a5c08422b..cc99dfb2971c 100644
---- a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-+++ b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-@@ -49,7 +49,7 @@ deployAndroidPackage {
-     done
- 
-     # Patch executables
--    if [ -d prebuild/linux-x86_64 ]; then
-+    if [ -d prebuilt/linux-x86_64 ]; then
-         autoPatchelf prebuilt/linux-x86_64
-     fi
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/215493
+base-commit: 9448487d9f7056253ecadfdab7d7bdc638191de2
