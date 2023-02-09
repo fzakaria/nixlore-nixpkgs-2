@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] shiori: 1.5.3 -> 1.5.4
-Date: Thu, 09 Feb 2023 00:39:41 +0000
-Message-ID: <215318.merged.1675903181@nixpkgs.nixlore.dev>
-In-Reply-To: <215318@nixpkgs.nixlore.dev>
-References: <215318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix Rust sysroot
+Date: Thu, 09 Feb 2023 00:39:57 +0000
+Message-ID: <215408.c1423434543@nixpkgs.nixlore.dev>
+In-Reply-To: <215408@nixpkgs.nixlore.dev>
+References: <215408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215408#issuecomment-1423434543
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as d3c11cedb2841a09aa3fbf0c278dcbc14533211f.
+I've marked this as a draft per the title.
