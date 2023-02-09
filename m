@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add a simpler explanation of dependencies
-Date: Thu, 09 Feb 2023 20:49:42 +0000
-Message-ID: <213403.rc1102008908@nixpkgs.nixlore.dev>
-In-Reply-To: <213403.rc1099518317@nixpkgs.nixlore.dev>
-References: <213403@nixpkgs.nixlore.dev> <213403.rc1099518317@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 20:50:19 +0000
+Message-ID: <213403.rc1102009821@nixpkgs.nixlore.dev>
+In-Reply-To: <213403.rc1099511332@nixpkgs.nixlore.dev>
+References: <213403@nixpkgs.nixlore.dev> <213403.rc1099511332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1102008908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213403#discussion_r1102009821
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
 > @@ -116,6 +116,65 @@ On Linux, `stdenv` also includes the `patchelf` utility.
 > [...]
-> +  doCheck = true;
-> +  nativeCheckInputs = [ util-linux qemu ];
-> +  checkPhase = '' [elided] '';
-> +}
-> +```
+> +- [setup hooks](#ssec-setup-hooks), for example [`makeWrapper`](#fun-makeWrapper)
+> +- interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for build scripts (with the `--build` flag), which can be the case for e.g. `perl`
 > +
-> +`makeWrapper` is a setup hook, i.e. a shell script sourced by the generic builder of `stdenv`. It is thus executed during build and must be added to `nativeBuildInputs`. `pkg-config` is a build tool which the configure script of `solo5` expects to be on `$PATH` during build: therefore, it must be added to `nativeBuildInputs`. `libseccomp` is a library referenced by `$out/bin/solo5-elftool`. As it is used at runtime, it must be added to `buildInputs`. Tests need `qemu` and `getopt` (from `util-linux`) on `$PATH`, these must be added to `nativeCheckInputs`.
-> +Finally, notice that some dependencies are injected directly in the shell code of phases: `syslinux`, `dosfstools`, `mtools`, and `parted`. This is perfectly fine. Nix will detect that they are present in the output `$out` and will mark them as runtime dependencies even if they are not present in `buildInputs`.
+> +Add dependencies to `buildInputs` if they will end up copied or linked into the final output or otherwise used at runtime:
+> +- libraries used by compilers, for example `zlib`,
+> +- interpreters needed by [`patchShebangs`](#patch-shebangs.sh) for scripts which are installed, which can be the case for e.g. `perl`
+> +
+> +Note that these criteria are not incompatible: for example software using Wayland usually needs the `wayland` library at runtime (so `wayland` should be added to `buildInputs`) but also executes the `wayland-scanner` program as part of the build to generate code (so `wayland` should also be added to `nativeBuildInputs`).
 
-I tried something, tell me what you think
+cool, I didn't know you could do that, it looks nice :)
