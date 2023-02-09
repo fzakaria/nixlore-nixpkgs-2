@@ -1,27 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "oati" <oati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libgovirt: 0.3.8 -> 0.3.9, virt-viewer: touchups
-Date: Thu, 09 Feb 2023 17:34:40 +0000
-Message-ID: <214384.rc1101809905@nixpkgs.nixlore.dev>
-In-Reply-To: <214384.rc1101657738@nixpkgs.nixlore.dev>
-References: <214384@nixpkgs.nixlore.dev> <214384.rc1101657738@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: `idris2-lsp` - Idris 2 Language Server
+Date: Thu, 09 Feb 2023 19:47:24 +0000
+Message-ID: <214412.c1424722952@nixpkgs.nixlore.dev>
+In-Reply-To: <214412@nixpkgs.nixlore.dev>
+References: <214412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214384#discussion_r1101809905
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/214412#issuecomment-1424722952
+X-GitHub-Login: oati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
-> @@ -1,46 +1,48 @@
-> [...]
->    pname = "libgovirt";
-> -  version = "0.3.8";
-> +  version = "0.3.9";
->  
->    outputs = [ "out" "dev" ];
->  
-> -  src = fetchurl {
-> +  src = fetchzip {
+I think the best way to approach this would be to improve the `idris2` derivation.
 
-Note that all of this is about build-time dependencies. Anyone who's regularly building libraries should be prepared for large build-time closures for pretty much anything and unzip is a drop in the water in that case.
+I think `idris2` should be self-hosted by default, though I'm not sure what the best way to achieve this would be in nixpkgs. For self-hosting, the [Idris2 flake](https://github.com/idris-lang/Idris2/blob/main/flake.nix) uses a [derivation with an optional dependency](https://github.com/idris-lang/Idris2/blob/main/nix/package.nix) `idris2Bootstrap` to toggle the equivalent of this:
+
+```nix
+pkgs.idris2.overrideAttrs (oldAttrs: {
+  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ pkgs.idris2 ];
+  buildFlags = [ ]; # replaces [ "bootstrap" "SCHEME=scheme" ]
+})
+```
+
+We could maybe use a `selfhosted ? true` flag with a "self-dependency," but I don't know enough nix to know if that will work, or if there are better ways of doing it in nixpkgs.
+
+We could use [multiple outputs](https://nixos.org/manual/nixpkgs/stable/#chap-multiple-output) for the `idris2-api`, and for docs and shell completions while we're at it.
+
+Build commands: https://github.com/idris-lang/Idris2/blob/main/INSTALL.md
