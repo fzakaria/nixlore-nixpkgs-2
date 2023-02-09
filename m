@@ -1,15 +1,29 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joystickwake: add recommended dep dbus-next
-Date: Thu, 09 Feb 2023 16:10:25 +0000
-Message-ID: <215349.c1424444539@nixpkgs.nixlore.dev>
-In-Reply-To: <215349@nixpkgs.nixlore.dev>
-References: <215349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Thu, 09 Feb 2023 16:11:43 +0000
+Message-ID: <215482.rc1101708250@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.patch.0ca947e125c5@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.patch.0ca947e125c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215349#issuecomment-1424444539
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1101708250
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this change is correct. I've seen the new dbus solution implemented in 0.4 and while it is described as optional by the author it's probably the best if we include that library as dependency.
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,18 @@
+> [...]
+> +  oneTest = k3s: {
+> +    # Run a single node k3s cluster and verify a pod can run
+> +    "single-node-${k3s.name}" = import ./single-node.nix { inherit system pkgs k3s; };
+> +    # Run a multi-node k3s cluster and verify pod networking works across nodes
+> +    "multi-node-${k3s.name}" = import ./multi-node.nix { inherit system pkgs k3s; };
+> +  };
+> +in
+> +builtins.foldl' (allTests: k3s: allTests // (oneTest k3s)) { } allK3s
+
+```suggestion
+lib.mapAttrs (_: k3s: oneTest k3s) allK3s
+```
