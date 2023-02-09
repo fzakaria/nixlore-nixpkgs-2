@@ -1,22 +1,17 @@
-From: "abyxcos" <abyxcos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: don't solicit or accept ipv6 router advertisements if use static addresses
-Date: Wed, 08 Feb 2023 22:13:06 +0000
-Message-ID: <209045.c1423309171@nixpkgs.nixlore.dev>
-In-Reply-To: <209045@nixpkgs.nixlore.dev>
-References: <209045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] samba: fix broken sssd because of bundled samba dependencies
+Date: Thu, 09 Feb 2023 05:08:23 +0000
+Message-ID: <208795.c1423642254@nixpkgs.nixlore.dev>
+In-Reply-To: <208795@nixpkgs.nixlore.dev>
+References: <208795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/209045#issuecomment-1423309171
-X-GitHub-Login: abyxcos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208795#issuecomment-1423642254
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These patches work, thanks. 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-After thinking a bit, I would maybe suggest leaving the location after ${cfg.extraConfig} but exposing IPv6rs as a full option (default null) and then change the RS logic to:
-
-(IPv6rs == false) => disabled
-(staticIPv6Addresses==true && IPv6rs==null) => disabled
-(staticIPv6Addresses==true && IPv6rs==true) => enabled
-(staticIPv6Addresses==false && IPv6rs!=false) => enabled
+https://discourse.nixos.org/t/prs-already-reviewed/2617/828
