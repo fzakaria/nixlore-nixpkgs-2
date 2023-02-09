@@ -1,19 +1,27 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: update to 3.0.1, update plugins and mail-receiver to latest versions
-Date: Thu, 09 Feb 2023 18:09:37 +0000
-Message-ID: <215244.c1424614604@nixpkgs.nixlore.dev>
-In-Reply-To: <215244@nixpkgs.nixlore.dev>
-References: <215244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Thu, 09 Feb 2023 18:10:40 +0000
+Message-ID: <215482.rc1101851646@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.rc1101703703@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.rc1101703703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215244#issuecomment-1424614604
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1101851646
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @talyz! I am happy with my little fix getting merged in that way. FYI the 22.11 rebase of this has worked for me so far in some actual deployments, though I haven't tested everything yet.
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,18 @@
+> [...]
+> -}
+> +let
+> +  allK3s = with pkgs; [
+> +    k3s_1_23
+> +    k3s_1_24
+> +    k3s_1_25
+> +    k3s_1_26
+> +  ];
 
-I don't know what discourse intends exactly with their "beta" and stable releases but had the impression that only minor changes are supposed to get merged into nixos-22.11, so it seemed like getting it onto the stable release was the thing to do.  Do you expect the latest beta version to always go into 22.11 going forward?
-
-Also, how did you fix the mini-portile2 problem without changing update.py?
+Was just clarifying. No worry.
