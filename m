@@ -1,30 +1,43 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@yaxi.tech>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy: build with noexecstack
-Date: Thu, 09 Feb 2023 11:48:29 +0000
-Message-ID: <215501.patch.304c84ff106e@nixpkgs.nixlore.dev>
-In-Reply-To: <215501@nixpkgs.nixlore.dev>
-References: <215501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.14.0 -> 1.15.0
+Date: Thu, 09 Feb 2023 11:48:35 +0000
+Message-ID: <215498.c1424060440@nixpkgs.nixlore.dev>
+In-Reply-To: <215498@nixpkgs.nixlore.dev>
+References: <215498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215501/commits/304c84ff106e11ca05db09e2207b9dcd9cad1e88
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215498#issuecomment-1424060440
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/envoy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 215498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
-index aed6a36be1d7..4a219a9cfb05 100644
---- a/pkgs/servers/http/envoy/default.nix
-+++ b/pkgs/servers/http/envoy/default.nix
-@@ -149,6 +149,7 @@ buildBazelPackage rec {
-     "--spawn_strategy=standalone"
-     "--noexperimental_strict_action_env"
-     "--cxxopt=-Wno-error"
-+    "--linkopt=-Wl,-z,noexecstack"
- 
-     # Force use of system Java.
-     "--extra_toolchains=@local_jdk//:all"
+  1 package marked as broken and skipped:
+
+- python310Packages.dalle-mini
+
+  21 packages built:
+
+- alerta-server
+- cura
+- gns3-gui
+- gns3-server
+- home-assistant-component-tests.sentry
+- moodle-dl
+- mozphab
+- netbox
+- octoprint
+- peering-manager
+- python310Packages.django-rq
+- python310Packages.sentry-sdk
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.wandb
+- python311Packages.django-rq
+- python311Packages.sentry-sdk
+- skytemple
+- tribler
