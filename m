@@ -1,36 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gallia: relax msgspec constraint
-Date: Thu, 09 Feb 2023 11:05:06 +0000
-Message-ID: <215490.patch.bdf3a9e1cfe6@nixpkgs.nixlore.dev>
-In-Reply-To: <215490@nixpkgs.nixlore.dev>
-References: <215490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.twilio: 7.16.2 -> 7.16.3
+Date: Thu, 09 Feb 2023 11:05:19 +0000
+Message-ID: <215491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215490/commits/bdf3a9e1cfe65c1f35bd50e32f42a592e3028b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215491
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gallia/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Diff: https://github.com/twilio/twilio-python/compare/refs/tags/7.16.2...7.16.3
 
-diff --git a/pkgs/tools/security/gallia/default.nix b/pkgs/tools/security/gallia/default.nix
-index 6c83a01ef0bb..438c22f0046c 100644
---- a/pkgs/tools/security/gallia/default.nix
-+++ b/pkgs/tools/security/gallia/default.nix
-@@ -17,8 +17,13 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-McHzHK404kDB992T2f84dZHDxujpPIz4qglYMmv3kTw=";
-   };
- 
-+  pythonRelaxDeps = [
-+    "msgspec"
-+  ];
-+
-   nativeBuildInputs = with python3.pkgs; [
-     poetry-core
-+    pythonRelaxDepsHook
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Changelog: https://github.com/twilio/twilio-python/blob/7.16.3/CHANGES.md
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215491
+base-commit: 6ccc4a59c3f1b56d039d93da52696633e641bc71
