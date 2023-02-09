@@ -1,22 +1,18 @@
-From: "hyphenrf" <hyphenrf@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unityhub: 2.3.2 -> 3.4.1
-Date: Thu, 09 Feb 2023 14:48:38 +0000
-Message-ID: <204005.c1424308394@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 14:55:27 +0000
+Message-ID: <204005.c1424318566@nixpkgs.nixlore.dev>
 In-Reply-To: <204005@nixpkgs.nixlore.dev>
 References: <204005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204005#issuecomment-1424308394
-X-GitHub-Login: hyphenrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/204005#issuecomment-1424318566
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, similar experience here.. The signup process is basically:
-- open the hub
-- click sign in, it opens the default browser window (likely with xdg-open)
-- sign in on the browser, it redirects to a `unityhub://login?...` URL <-- firefox by default (?) prevents this from going through
-- if x-scheme-handler is set up correctly, and the browser allows redirection, the hub picks up the URL <-- possible failure point
-- once the token is picked up from the URL, finalize the sign-in process in the hub <-- fails here because of firewall (?)
+Well it's obviously a NixOS issue (thus the package may already be fine as is, I haven't tested it yet, maybe I'll come to this later).
+So I guess the best way to fix it, is to provide a NixOS option `programs.unityhub.enable` that does all the relevant things necessary to run it on NixOS without issues (i.e. set xdg-mime and maybe open the relevant port(s) on the firewall, or at least assert that this port needs to be open, so that the user can set it manually).
 
-I'm not sure how much of this process are we supposed to streamline from our side.
+But I think this can be done in a separate PR.
