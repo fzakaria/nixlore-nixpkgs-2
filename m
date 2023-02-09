@@ -1,89 +1,22 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/minidlna: minor changes
-Date: Thu, 09 Feb 2023 18:13:35 +0000
-Message-ID: <215554.patch.76bf633dc23c@nixpkgs.nixlore.dev>
-In-Reply-To: <215554@nixpkgs.nixlore.dev>
-References: <215554@nixpkgs.nixlore.dev>
+Subject: dxvk - The vendored setup script is not performing the DLL overrides
+Date: Thu, 09 Feb 2023 18:15:00 +0000
+Message-ID: <215555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215554/commits/76bf633dc23ce7ff2996356bee6cd76059d938e2
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215555
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/services/networking/minidlna.nix  | 38 ++++++++-----------
- 1 file changed, 16 insertions(+), 22 deletions(-)
+The DXVK setup script installs the DXVK DLLS in the WINEPREFIX by copying the files. That still works. However, when it uses `wine reg` to perform the necessary DLL overrides it's not doing so correctly. Instead of overriding the Direct3D3 DLLS, it's overriding a DLL named `srcpath`. That seemed like a variable name to me, and sure enough here you can that the `srcpath` variable is missing the `$`; It should be `$srcpath`: https://github.com/NixOS/nixpkgs/blob/16e9b550259092803b1d7fcf9f98863060c22862/pkgs/misc/dxvk/setup_dxvk.sh#L264
 
-diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
-index 549f1fe5de30..d0de6cd4fdc6 100644
---- a/nixos/modules/services/networking/minidlna.nix
-+++ b/nixos/modules/services/networking/minidlna.nix
-@@ -16,7 +16,7 @@ in
-     description = lib.mdDoc ''
-       Whether to enable MiniDLNA, a simple DLNA server.
-       It serves media files such as video and music to DLNA client devices
--      such as televisions and media players. If you use the firewall consider
-+      such as televisions and media players. If you use the firewall, consider
-       adding the following: `services.minidlna.openFirewall = true;`
-     '';
-   };
-@@ -54,10 +54,7 @@ in
-         description = lib.mdDoc ''
-           The interval between announces (in seconds).
-           Instead of waiting for announces, you should set `openFirewall` option to use SSDP discovery.
--          Furthermore, this option has been set to 90000 in order to prevent disconnects with certain
--          clients and relies solely on the discovery.
--
--          Lower values (e.g. 30 seconds) should be used if you can't use the discovery.
-+          Lower values (e.g. 30 seconds) should be used if your network blocks the discovery unicast.
-           Some relevant information can be found here:
-           https://sourceforge.net/p/minidlna/discussion/879957/thread/1389d197/
-         '';
-@@ -82,8 +79,8 @@ in
-       };
-       options.root_container = mkOption {
-         type = types.str;
--        default = ".";
--        example = "B";
-+        default = "B";
-+        example = ".";
-         description = lib.mdDoc "Use a different container as the root of the directory tree presented to clients.";
-       };
-       options.log_level = mkOption {
-@@ -133,22 +130,19 @@ in
- 
-     users.groups.minidlna.gid = config.ids.gids.minidlna;
- 
--    systemd.services.minidlna =
--      { description = "MiniDLNA Server";
--
--        wantedBy = [ "multi-user.target" ];
--        after = [ "network.target" ];
-+    systemd.services.minidlna = {
-+      description = "MiniDLNA Server";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
- 
--        serviceConfig =
--          { User = "minidlna";
--            Group = "minidlna";
--            CacheDirectory = "minidlna";
--            RuntimeDirectory = "minidlna";
--            PIDFile = "/run/minidlna/pid";
--            ExecStart =
--              "${pkgs.minidlna}/sbin/minidlnad -S -P /run/minidlna/pid" +
--              " -f ${settingsFile}";
--          };
-+      serviceConfig = {
-+        User = "minidlna";
-+        Group = "minidlna";
-+        CacheDirectory = "minidlna";
-+        RuntimeDirectory = "minidlna";
-+        PIDFile = "/run/minidlna/pid";
-+        ExecStart = "${pkgs.minidlna}/sbin/minidlnad -S -P /run/minidlna/pid -f ${settingsFile}";
-       };
-+    };
-   };
- }
+You can see the result of this in the screenshot below:
+
+![dxvk-srcpath](https://user-images.githubusercontent.com/13485450/217901653-a29b22fe-8070-4be6-a47f-8d3307061afa.png)
+
+If fact, the `install_override()` and `uninstall_override()` functions expect the argument to be a path to the DLL, so perhaps `${action}_override "$(basename srcpath)"` should be `${action}_override "$srcpath"`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215555
