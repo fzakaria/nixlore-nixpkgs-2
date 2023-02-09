@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: build from source
-Date: Thu, 09 Feb 2023 00:06:59 +0000
-Message-ID: <214678.c1423400739@nixpkgs.nixlore.dev>
-In-Reply-To: <214678@nixpkgs.nixlore.dev>
-References: <214678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: fix darwin build
+Date: Thu, 09 Feb 2023 01:45:22 +0000
+Message-ID: <215041.r1290295718@nixpkgs.nixlore.dev>
+In-Reply-To: <215041@nixpkgs.nixlore.dev>
+References: <215041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214678#issuecomment-1423400739
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215041#pullrequestreview-1290295718
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank I think this one is ready to merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
