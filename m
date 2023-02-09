@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "abyxcos" <abyxcos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.opcache: remove flaky test on darwin
-Date: Thu, 09 Feb 2023 21:52:29 +0000
-Message-ID: <215539.rc1102060817@nixpkgs.nixlore.dev>
-In-Reply-To: <215539.patch.7a09daa9139d@nixpkgs.nixlore.dev>
-References: <215539@nixpkgs.nixlore.dev> <215539.patch.7a09daa9139d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: add IPv6rs option
+Date: Thu, 09 Feb 2023 22:11:19 +0000
+Message-ID: <215493.c1424902685@nixpkgs.nixlore.dev>
+In-Reply-To: <215493@nixpkgs.nixlore.dev>
+References: <215493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215539#discussion_r1102060817
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215493#issuecomment-1424902685
+X-GitHub-Login: abyxcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -413,6 +413,15 @@ lib.makeScope pkgs.newScope (self: with self; {
->              valgrind.dev
->            ];
->            zendExtension = true;
-> +          postPatch = lib.optional stdenv.isDarwin ''
-
-This will turn it into a list, you want `lib.optionalString`.
+This doesn't seem to work in my testing, the disable logic doesn't seem to work. I'll give this a bit of a think and see if I can straighten it out. I'm not familiar with nix though. (Also a few minor spelling changes in the option documentation.)
