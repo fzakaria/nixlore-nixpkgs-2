@@ -1,31 +1,23 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.fvcore: init at 0.1.5
-Date: Thu, 09 Feb 2023 13:59:29 +0000
-Message-ID: <215116.rc1101499433@nixpkgs.nixlore.dev>
-In-Reply-To: <215116@nixpkgs.nixlore.dev>
-References: <215116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: Remove the Python 2 dependency
+Date: Thu, 09 Feb 2023 13:59:53 +0000
+Message-ID: <215412.rc1101500018@nixpkgs.nixlore.dev>
+In-Reply-To: <215412.patch.87a20d45bdef@nixpkgs.nixlore.dev>
+References: <215412@nixpkgs.nixlore.dev> <215412.patch.87a20d45bdef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215116#discussion_r1101499433
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215412#discussion_r1101500018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/iopath/default.nix b/pkgs/development/python-modules/iopath/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [
-> +    "iopath"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = " A python library that provides common I/O interface across different storage backends. ";
+> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+> @@ -1,10 +1,10 @@
+>  { stdenvNoCC, lib, buildPackages, fetchurl, perl, elf-header
+> -, bison ? null, flex ? null, python ? null, rsync ? null
+> +, bison ? null, flex ? null, rsync ? null
 
-
-
-Don’t include a period at the end. (See https://nixos.org/manual/nixpkgs/unstable/#var-meta-description)
-
-You should also remove the leading and trailing white space in description.
+```suggestion
+, bison, flex, rsync
+```
