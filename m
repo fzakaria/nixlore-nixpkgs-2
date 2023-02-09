@@ -1,44 +1,73 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] discourse: 2.9.0.beta14 -> 3.1.0.beta2
-Date: Thu, 09 Feb 2023 15:29:21 +0000
-Message-ID: <215523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] discourse: Reformat function arguments
+Date: Thu, 09 Feb 2023 15:29:22 +0000
+Message-ID: <215523.patch.aef5ef01089e@nixpkgs.nixlore.dev>
+In-Reply-To: <215523@nixpkgs.nixlore.dev>
+References: <215523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215523/commits/aef5ef01089eb39c4abea5d1cf05866a57cc444a
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update Discourse and all its plugins to the latest version.
-
-This also includes a few minor formatting fixes and adds documentation on how to update discourse, which was missing.
-
-cc @pdg137
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215523
-base-commit: 8f0c1b40c5f3350ae62e29d2f06a9c5d4994f89e
+ pkgs/servers/web-apps/discourse/default.nix | 47 ++++++++++++++++++---
+ 1 file changed, 40 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 7a9b390d014e..977e438fa0cd 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -1,10 +1,43 @@
+-{ stdenv, pkgs, makeWrapper, runCommand, lib, writeShellScript
+-, fetchFromGitHub, bundlerEnv, callPackage
+-
+-, ruby, replace, gzip, gnutar, git, cacert, util-linux, gawk, nettools
+-, imagemagick, optipng, pngquant, libjpeg, jpegoptim, gifsicle, jhead
+-, oxipng, libpsl, redis, postgresql, which, brotli, procps, rsync, icu
+-, fetchYarnDeps, yarn, fixup_yarn_lock, nodePackages, nodejs-14_x
++{ stdenv
++, pkgs
++, makeWrapper
++, runCommand
++, lib
++, writeShellScript
++, fetchFromGitHub
++, bundlerEnv
++, callPackage
++
++, ruby
++, replace
++, gzip
++, gnutar
++, git
++, cacert
++, util-linux
++, gawk
++, nettools
++, imagemagick
++, optipng
++, pngquant
++, libjpeg
++, jpegoptim
++, gifsicle
++, jhead
++, oxipng
++, libpsl
++, redis
++, postgresql
++, which
++, brotli
++, procps
++, rsync
++, icu
++, fetchYarnDeps
++, yarn
++, fixup_yarn_lock
++, nodePackages
++, nodejs-14_x
+ , nodejs-16_x
+ 
+ , plugins ? []
