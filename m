@@ -1,31 +1,43 @@
-From: "Philipp Hausmann" <ph_git@314.ch>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-init: remove phile314 as maintainer
-Date: Thu, 09 Feb 2023 21:18:09 +0000
-Message-ID: <215573.patch.8f972f694f1a@nixpkgs.nixlore.dev>
-In-Reply-To: <215573@nixpkgs.nixlore.dev>
-References: <215573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simutrans: Remove phile314 as maintainer
+Date: Thu, 09 Feb 2023 21:20:09 +0000
+Message-ID: <215574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215573/commits/8f972f694f1a78401298018a0e00e468192e81a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215574
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cloud-init/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index 40e3bfd5c1bd..97c80ec560cc 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -118,7 +118,7 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://cloudinit.readthedocs.org";
-     description = "Provides configuration and customization of cloud instance";
-     license = with licenses; [ asl20 gpl3Plus ];
--    maintainers = with maintainers; [ phile314 illustris ];
-+    maintainers = with maintainers; [ illustris ];
-     platforms = platforms.all;
-   };
- }
+I no longer use simutrans personally, so I am removing myself as maintainer.
+
+This means there is no longer any maintainer. Not sure if this package should be removed for good?
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215574
+base-commit: 9f6c8925bc19ab67292da521948e5840de807ffd
