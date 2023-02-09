@@ -1,74 +1,41 @@
-From: "Lux" <lux@lux.name>
+From: "xlambein" <xlambein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bugdom,nanosaur,nanosaur2,otto-matic: add desktop files
-Date: Thu, 09 Feb 2023 16:00:14 +0000
-Message-ID: <215525.patch.11683f2c20c0@nixpkgs.nixlore.dev>
-In-Reply-To: <215525@nixpkgs.nixlore.dev>
-References: <215525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: add autoPatchElf to components
+Date: Thu, 09 Feb 2023 16:00:58 +0000
+Message-ID: <215526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215525/commits/11683f2c20c09d54588516b887d5e7a6f2e912a1
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215526
+X-GitHub-Login: xlambein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/bugdom/default.nix     | 2 ++
- pkgs/games/nanosaur/default.nix   | 2 ++
- pkgs/games/nanosaur2/default.nix  | 2 ++
- pkgs/games/otto-matic/default.nix | 3 ++-
- 4 files changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/games/bugdom/default.nix b/pkgs/games/bugdom/default.nix
-index 9bceef012907..01db213de985 100644
---- a/pkgs/games/bugdom/default.nix
-+++ b/pkgs/games/bugdom/default.nix
-@@ -51,6 +51,8 @@ stdenv.mkDerivation rec {
-     mv Data $out/share/bugdom
-     install -Dm755 {.,$out/bin}/Bugdom
-     wrapProgram $out/bin/Bugdom --run "cd $out/share/bugdom"
-+    install -Dm644 $src/packaging/bugdom.desktop $out/share/applications/bugdom.desktop
-+    install -Dm644 $src/packaging/bugdom-desktopicon.png $out/share/pixmaps/bugdom-desktopicon.png
-   '') + ''
- 
-     runHook postInstall
-diff --git a/pkgs/games/nanosaur/default.nix b/pkgs/games/nanosaur/default.nix
-index 32c2a0b9ecc9..45f695edf9f7 100644
---- a/pkgs/games/nanosaur/default.nix
-+++ b/pkgs/games/nanosaur/default.nix
-@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
-     mkdir -p "$out/bin"
-     mv Nanosaur Data ReadMe.txt "$out/"
-     makeWrapper $out/Nanosaur $out/bin/Nanosaur --chdir "$out"
-+    install -Dm644 $src/packaging/nanosaur.desktop $out/share/applications/nanosaur.desktop
-+    install -Dm644 $src/packaging/nanosaur-desktopicon.png $out/share/pixmaps/nanosaur-desktopicon.png
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/games/nanosaur2/default.nix b/pkgs/games/nanosaur2/default.nix
-index e4e0919cd30c..28ea13ebff3c 100644
---- a/pkgs/games/nanosaur2/default.nix
-+++ b/pkgs/games/nanosaur2/default.nix
-@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
-     mkdir -p "$out/bin"
-     mv Nanosaur2 Data ReadMe.txt "$out/"
-     makeWrapper $out/Nanosaur2 $out/bin/Nanosaur2 --chdir "$out"
-+    install -Dm644 $src/packaging/nanosaur2.desktop $out/share/applications/nanosaur2.desktop
-+    install -Dm644 $src/packaging/nanosaur2-desktopicon.png $out/share/pixmaps/nanosaur2-desktopicon.png
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
-index a3d75bc34aa0..7f066b743af6 100644
---- a/pkgs/games/otto-matic/default.nix
-+++ b/pkgs/games/otto-matic/default.nix
-@@ -29,7 +29,8 @@ stdenv.mkDerivation rec {
-     mkdir -p "$out/bin"
-     mv OttoMatic Data ReadMe.txt "$out/"
-     makeWrapper $out/OttoMatic $out/bin/OttoMatic --chdir "$out"
--
-+    install -Dm644 $src/packaging/io.jor.ottomatic.desktop $out/share/applications/io.jor.ottomatic.desktop
-+    install -Dm644 $src/packaging/io.jor.ottomatic.png $out/share/pixmaps/io.jor.ottomatic.png
-     runHook postInstall
-   '';
- 
+Some gcloud components contain binaries that fail to run on NixOS.  This adds `autoPatchElfHook` and a few other dependencies to the components in order to make sure they work properly.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215526
+base-commit: 4edf3f1ef52149f81907295c285133e9a9586a15
