@@ -1,49 +1,15 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] discourse: Document how to update
-Date: Thu, 09 Feb 2023 15:29:26 +0000
-Message-ID: <215523.patch.ca6aa0730465@nixpkgs.nixlore.dev>
-In-Reply-To: <215523@nixpkgs.nixlore.dev>
-References: <215523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: update to 3.0.1, update plugins and mail-receiver to latest versions
+Date: Thu, 09 Feb 2023 15:29:59 +0000
+Message-ID: <215244.c1424376380@nixpkgs.nixlore.dev>
+In-Reply-To: <215244@nixpkgs.nixlore.dev>
+References: <215244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215523/commits/ca6aa0730465ad871a2abc3bf696a01893fc62fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215244#issuecomment-1424376380
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../web-apps/discourse/how_to_update.md       | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
- create mode 100644 pkgs/servers/web-apps/discourse/how_to_update.md
-
-diff --git a/pkgs/servers/web-apps/discourse/how_to_update.md b/pkgs/servers/web-apps/discourse/how_to_update.md
-new file mode 100644
-index 000000000000..c402325babc8
---- /dev/null
-+++ b/pkgs/servers/web-apps/discourse/how_to_update.md
-@@ -0,0 +1,24 @@
-+To update discourse, do the following:
-+
-+1. Switch to and work from the `master` branch and the directory this
-+   file is in.
-+2. Run `./update.py print-diffs` and update the nginx settings and
-+   backend settings accordingly. If you don't know how to, ask for
-+   help - do not skip this step!
-+3. Run `./update.py update`.
-+4. Run `nix build -L -f ../../../../ discourse.tests` to make sure the
-+   update works. Also test manually, if possible.
-+5. If the update works, commit it. If not, apply necessary fixes and
-+   commit. No manual fixes that would be overwritten by the
-+   `./update.py` script should be committed - the script should be
-+   fixed instead.
-+6. Run `./update.py update-mail-receiver`. If there's an update, do
-+   step 4 and 5 again.
-+7. Run `./update.py update-plugins`.
-+8. Run `nix build -L -f ../../../../ discourseAllPlugins.tests` to
-+   make sure the plugins build and discourse starts with them. Also
-+   test manually, if possible.
-+9. If the update works, commit it. If not, apply necessary fixes and
-+   commit. No manual fixes that would be overwritten by the
-+   `./update.py` script should be committed - the script should be
-+   fixed instead.
+Hi! Thanks for working on this! We generally don't package the stable versions of Discourse, but the beta versions, to better follow upstream behavior. I've opened a PR (#215523) that updates to the latest beta version instead and fixes a few other issues. I realize that we don't have any step-by-step guide on how to update Discourse, so I've added that as well. I took the liberty of copying your line split fix and assigned you co-author - if you're not okay with that, just tell me.
