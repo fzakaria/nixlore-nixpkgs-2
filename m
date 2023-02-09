@@ -1,54 +1,48 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cppcheck "Failed to load std.cfg"
-Date: Thu, 09 Feb 2023 08:05:51 +0000
-Message-ID: <215462@nixpkgs.nixlore.dev>
+Subject: SpamAssassin broken due to failures when compiling rules
+Date: Thu, 09 Feb 2023 08:08:34 +0000
+Message-ID: <215463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215462
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215463
+X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-Running `cppcheck` with the `--std` option errors out:
-
-``` console
-$ cppcheck --std=c++20 ./src
-…
-Failed to load std.cfg. Your Cppcheck installation is broken, please re-install.
-The Cppcheck binary was compiled without FILESDIR set.
-Either the std.cfg should be available in /nix/store/mw3r6vcf8jqbiixq6d6z44lvjfxkg4xk-cppcheck-2.10/bin/cfg
-or the FILESDIR should be configured. [failedToLoadCfg]
-```
-
-Seems it is trying to find configuration files inside the `bin` directory but the configuration files are available inside
-
-    /nix/store/mw3r6vcf8jqbiixq6d6z44lvjfxkg4xk-cppcheck-2.10/share/cppcheck/cfg
+SpamAssassin generates and compiles C code from anti-spam rules. This currently fails because the generated code makes use of the `crypt` function, which is not available during the rule compilation process.
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Run the command above.
+1. Enable the SpamAssassin service
+2. Observe that sa-update.service fails with the error message: `fatal error: cryp t.h: No such file or directory`
+3. Observe that, consequently, spamd.service will not function.
+
+Alternatively, the error can also be observed by invoking `sa-compile` directly.
 
 ### Expected behavior
-
-Cppcheck runs successfully.
+sa-update.service succeeds
 
 ### Notify maintainers
 
-@joachifm 
+@qknight
+@alyssais
 
 ### Metadata
-
-Tested with cppcheck from Nixpkgs rev fab09085df1b60d6a0870c8a89ce26d5a4a708c2.
-
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 5.15.91, NixOS, 22.11 (Raccoon), 22.11pre-git`
+ - host os: `Linux 6.1.9, NixOS, 22.11 (Raccoon), 22.11.20230203.f7543a7`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - nixpkgs: `/nix/store/82hffg3k242whzz4ipxvjif6mkgk250i-ml9lxsmpsn6287h8wv5valam7iwnsmwa-source`
+ - version: `nix-env (Nix) 2.13.2`
+ - channels(root): `""`
+ - channels(seb): `""`
+ - nixpkgs: `/etc/nixpkgs/channels/stable`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/215462
+GitHub: https://github.com/NixOS/nixpkgs/issues/215463
