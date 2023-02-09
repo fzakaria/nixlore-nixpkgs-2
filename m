@@ -1,29 +1,19 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/imaginary: init
-Date: Thu, 09 Feb 2023 06:07:42 +0000
-Message-ID: <215222.rc1101017046@nixpkgs.nixlore.dev>
-In-Reply-To: <215222.patch.efee1b5234eb@nixpkgs.nixlore.dev>
-References: <215222@nixpkgs.nixlore.dev> <215222.patch.efee1b5234eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.11.2 -> 0.11.3
+Date: Thu, 09 Feb 2023 06:08:06 +0000
+Message-ID: <215352.c1423683651@nixpkgs.nixlore.dev>
+In-Reply-To: <215352@nixpkgs.nixlore.dev>
+References: <215352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215222#discussion_r1101017046
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215352#issuecomment-1423683651
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/imaginary.nix b/nixos/modules/services/networking/imaginary.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +        LockPersonality = true;
-> +        MemoryDenyWriteExecute = true;
-> +        RestrictRealtime = true;
-> +        PrivateMounts = true;
-> +        SystemCallFilter = [
-> +          "@system-service"
-> +        ] ++ lib.optionals (cfg.port >= 1024) [
-> +          "~@privileged"
+Result of `nixpkgs-review pr 215352` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-this shouldn't be necessary, `@privileged` doesn't inspect arguments (https://github.com/systemd/systemd/blob/main/src/shared/seccomp-util.c#L701)
-```suggestion
-```
+  1 package built:
+
+- kubernetes-controller-tools
