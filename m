@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drill: 0.8.1 -> 0.8.2
-Date: Thu, 09 Feb 2023 09:07:43 +0000
-Message-ID: <215470.patch.997b955af135@nixpkgs.nixlore.dev>
-In-Reply-To: <215470@nixpkgs.nixlore.dev>
-References: <215470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
+Date: Thu, 09 Feb 2023 09:08:18 +0000
+Message-ID: <215170.rc1101163618@nixpkgs.nixlore.dev>
+In-Reply-To: <215170.patch.fe5d8a3fb7fa@nixpkgs.nixlore.dev>
+References: <215170@nixpkgs.nixlore.dev> <215170.patch.fe5d8a3fb7fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215470/commits/997b955af1359f4bcb0587efcee8c2bc4a7a5cc6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1101163618
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/drill/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    install -D ${pname}.jar -t $out/share/java/
+> +    install -d $out/bin
+> +    makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
+> +      --add-flags "-jar $out/share/java/${pname}.jar"
+> +
+> +    mkdir -p $out/share/mime/application
 
-diff --git a/pkgs/tools/networking/drill/default.nix b/pkgs/tools/networking/drill/default.nix
-index 5fb8fc33997b..a0ca8453ec92 100644
---- a/pkgs/tools/networking/drill/default.nix
-+++ b/pkgs/tools/networking/drill/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "drill";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "fcsonline";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-J4zg5mAZ/xXKxBbEYYZRNjlbyUD/SDD/LSu43FrCbBE=";
-+    sha256 = "sha256-x+ljh96RkmZQBPxUcXwcYQhRQAxMB8YOAsdg3aiht+U=";
-   };
- 
--  cargoSha256 = "sha256-N0Rj6n8mQHZR4/4m1FHcqCKDqG7GeVxUs2XN0oxQVqQ=";
-+  cargoHash = "sha256-GPa3gfqY3fiBI75+hLlqnR1+vUUWCxkracOdR6SsJFk=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-     pkg-config
+```suggestion
+```
