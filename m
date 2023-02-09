@@ -1,15 +1,32 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xgboost: R Package Support
-Date: Thu, 09 Feb 2023 00:11:20 +0000
-Message-ID: <208446.r1290210369@nixpkgs.nixlore.dev>
-In-Reply-To: <208446@nixpkgs.nixlore.dev>
-References: <208446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Systemd stage 1 fsck
+Date: Thu, 09 Feb 2023 13:57:46 +0000
+Message-ID: <208269.rc1101496947@nixpkgs.nixlore.dev>
+In-Reply-To: <208269.patch.14b77582da46@nixpkgs.nixlore.dev>
+References: <208269@nixpkgs.nixlore.dev> <208269.patch.14b77582da46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208446#pullrequestreview-1290210369
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208269#discussion_r1101496947
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -140,7 +140,10 @@ let
+>          else if config.fsType == "reiserfs" then "-q"
+>          else null;
+>      in {
+> -      options = mkIf config.autoResize [ "x-nixos.autoresize" ];
+> +      options = mkMerge [
+> +        (mkIf config.autoResize [ "x-nixos.autoresize" ])
+> +        (mkIf (utils.fsNeededForBoot config) [ "x-initrd.mount" ])
+> +      ];
+
+```suggestion
+      options = [
+        (mkIf config.autoResize "x-nixos.autoresize")
+        (mkIf (utils.fsNeededForBoot config) "x-initrd.mount")
+      ];
+```
+I just wanted to test my module knowledge: does this work, too? I think so.
