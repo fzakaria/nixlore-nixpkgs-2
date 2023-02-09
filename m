@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adam248" <adam248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] ddcci-driver: patch to support linux 6.1
-Date: Thu, 09 Feb 2023 09:26:36 +0000
-Message-ID: <215309.c1423880459@nixpkgs.nixlore.dev>
-In-Reply-To: <215309@nixpkgs.nixlore.dev>
-References: <215309@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: playwright
+Date: Thu, 09 Feb 2023 09:27:38 +0000
+Message-ID: <215450.c1423881814@nixpkgs.nixlore.dev>
+In-Reply-To: <215450@nixpkgs.nixlore.dev>
+References: <215450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215309#issuecomment-1423880459
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215450#issuecomment-1423881814
+X-GitHub-Login: adam248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build linuxPackages_6_1.ddcci-driver
+thanks, I seemed to have missed #184511 in my previous search.
+will read though soon.
+Still wondering how to get the playwright CLI working (even if I am misunderstanding the wrapped version being ok) ...
+maybe a `playwright-cli` version is needed that has all of its dependencies included... (will try to read a bit more...)
