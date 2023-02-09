@@ -1,42 +1,49 @@
-From: "IndeedNotJames" <git@indeednotjames.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/caddy: fix `caddy fmt` for caddy v2.6.3
-Date: Thu, 09 Feb 2023 04:07:25 +0000
-Message-ID: <215437.patch.0b395018caf0@nixpkgs.nixlore.dev>
-In-Reply-To: <215437@nixpkgs.nixlore.dev>
-References: <215437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [22.11] nixos/headscale: Update openidconnect options to be in sync with package
+Date: Thu, 09 Feb 2023 04:18:32 +0000
+Message-ID: <215438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215437/commits/0b395018caf0b8bc6a5c7cf2260d6d1231dbf3ce
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215438
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos module uses `caddy fmt` to *format* the generated Caddyfile.
-v2.6.3 slightly altered `caddy fmt`'s behavior.
+###### Description of changes
 
-Excerpt from https://github.com/caddyserver/caddy/releases/tag/v2.6.3
-> cmd: caddy fmt return code is 1 if not formatted
-> cmd: fmt exit successfully after overwriting config file
+Updated openIdConnect options to match the config options available in the version actually used on 22.11
 
-Which is why the internal `Caddyfile-formatted` now uses `cp` and `caddy fmt --overwrite` instead
+I've also hidden the option that isn't applicable anymore so people won't be confused when looking at the available options in the man page
 
-(cherry picked from commit f5a06f7150d534ab3a849ca500164b9707e1bb69)
+This is only a problem for 22.11 as on master #203938 was merged
+
+On a related note:
+
+I think it headscale might fit the bill for something that can be backported even with breaking changes - since it relies heavily on external infrastructure and client applications, but maintaining two separate modules like this would be a pain.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-servers/caddy/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-index 50213ec252ff..f5a9cfac5d77 100644
---- a/nixos/modules/services/web-servers/caddy/default.nix
-+++ b/nixos/modules/services/web-servers/caddy/default.nix
-@@ -35,7 +35,8 @@ let
- 
-       Caddyfile-formatted = pkgs.runCommand "Caddyfile-formatted" { nativeBuildInputs = [ cfg.package ]; } ''
-         mkdir -p $out
--        ${cfg.package}/bin/caddy fmt ${Caddyfile}/Caddyfile > $out/Caddyfile
-+        cp --no-preserve=mode ${Caddyfile}/Caddyfile $out/Caddyfile
-+        caddy fmt --overwrite $out/Caddyfile
-       '';
-     in
-       "${if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform then Caddyfile-formatted else Caddyfile}/Caddyfile";
+GitHub: https://github.com/NixOS/nixpkgs/pull/215438
+base-commit: 80d54821fffaffbc90409a1262ea91071e0dff8f
