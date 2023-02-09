@@ -1,19 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 23.1.2 -> 23.2.0
-Date: Thu, 09 Feb 2023 16:59:43 +0000
-Message-ID: <215453.c1424515519@nixpkgs.nixlore.dev>
-In-Reply-To: <215453@nixpkgs.nixlore.dev>
-References: <215453@nixpkgs.nixlore.dev>
+Subject: add Celeste
+Date: Thu, 09 Feb 2023 17:02:16 +0000
+Message-ID: <215538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215453#issuecomment-1424515519
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215538
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215453` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Celeste is a GUI file synchronization client that can connect to virtually any cloud provider.
 
-- qownnotes
+-     Backed by [rclone](https://rclone.org/), giving you a reliable and battle-tested way to sync your files anywhere
+-     Written with GTK4 and Libadwaita, giving Celeste a native look and feel on your desktop
+-     Written in Rust, making Celeste blazingly fast to use
+
+**Metadata**
+
+* homepage URL: https://github.com/hwittenborn/celeste
+* source URL: https://github.com/hwittenborn/celeste
+* license: gpl3.0
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215538
