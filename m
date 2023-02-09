@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Systemd stage 1 fsck
-Date: Thu, 09 Feb 2023 17:05:17 +0000
-Message-ID: <208269.rc1101775641@nixpkgs.nixlore.dev>
-In-Reply-To: <208269.patch.14b77582da46@nixpkgs.nixlore.dev>
-References: <208269@nixpkgs.nixlore.dev> <208269.patch.14b77582da46@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 17:34:07 +0000
+Message-ID: <208269.rc1101809360@nixpkgs.nixlore.dev>
+In-Reply-To: <208269.rc1101775641@nixpkgs.nixlore.dev>
+References: <208269@nixpkgs.nixlore.dev> <208269.rc1101775641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208269#discussion_r1101775641
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208269#discussion_r1101809360
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      initrdFstab = pkgs.writeText "initrd-fstab" (makeFstabEntries (filter utils.fsNeededForBoot fileSystems) {
 >        rootPrefix = "/sysroot";
 
-Can't we just get rid of `rootPrefix` entirely now if we're using `SYSTEMD_SYSROOT_FSTAB`? Since it'll canonicalize all entries anyway under `/sysroot` with that and we won't need to handle bind mounts specially anymore
+@lilyinstarlight We still need `rootPrefix` for the `isBindMount` case a little bit above. Systemd doesn't automatically prepend `/sysroot` to anything except for the mountpoint. So stuff like a bind mount's "device" need it added anyway. It'd be cool if `fstab-generator` could do some string substitution on something like `%r` (r for root) or something so you could write your bind / overlayfs / etc. mounts just in terms of the host root fs and still have it work in initrd, but oh well.
