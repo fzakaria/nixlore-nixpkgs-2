@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.20.0 -> 1.26.0
-Date: Thu, 09 Feb 2023 08:18:23 +0000
-Message-ID: <215451.merged.1675930703@nixpkgs.nixlore.dev>
-In-Reply-To: <215451@nixpkgs.nixlore.dev>
-References: <215451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterburn: 5.3.0 -> 5.4.0
+Date: Thu, 09 Feb 2023 08:18:43 +0000
+Message-ID: <215446.merged.1675930723@nixpkgs.nixlore.dev>
+In-Reply-To: <215446@nixpkgs.nixlore.dev>
+References: <215446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215446
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c585c6b437d12cc252635937a6745cc0fed624bc.
+Merged into master as deba294d720982f16a07b46da4327e314c2e0e9b.
