@@ -1,15 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmake: 3.24.3 -> 3.25.2
-Date: Thu, 09 Feb 2023 19:43:49 +0000
-Message-ID: <215559.c1424719235@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2023 19:45:03 +0000
+Message-ID: <215559.c1424720438@nixpkgs.nixlore.dev>
 In-Reply-To: <215559@nixpkgs.nixlore.dev>
 References: <215559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215559#issuecomment-1424719235
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215559#issuecomment-1424720438
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- It looks like this update has already been addressed in #215366
+Good catch! Apologies for not seeing that one.
