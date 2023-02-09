@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.argh: 0.26.2 -> 0.27.1
-Date: Thu, 09 Feb 2023 02:23:34 +0000
-Message-ID: <215418.merged.1675909414@nixpkgs.nixlore.dev>
-In-Reply-To: <215418@nixpkgs.nixlore.dev>
-References: <215418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyregion: skip failing tests
+Date: Thu, 09 Feb 2023 02:27:25 +0000
+Message-ID: <215426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215418
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215426
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f719deda58cf63230badfbffce2bb8d723a9829.
+python311Packages.pyregion: skip failing tests
+* test_calculate_rotation_angle
+* test_region
+
+Error logs:
+* Py3.11: https://termbin.com/qs583
+* Py3.10: https://termbin.com/9p3r
+
+(This package has shown as broken in my downstream builds. I have no domain knowledge here.)
+
+Maybe of interest? Upstream is retiring package: https://github.com/astropy/pyregion/issues/153
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215426
+base-commit: fa90359876285998d9e1877c671dc6cadaf9cb2c
