@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-spanner: 3.27.0 -> 3.27.1
-Date: Thu, 09 Feb 2023 15:16:17 +0000
-Message-ID: <215522.patch.164489aac9a6@nixpkgs.nixlore.dev>
-In-Reply-To: <215522@nixpkgs.nixlore.dev>
-References: <215522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytenable: 1.4.11 -> 1.4.12
+Date: Thu, 09 Feb 2023 15:19:54 +0000
+Message-ID: <215521.c1424358726@nixpkgs.nixlore.dev>
+In-Reply-To: <215521@nixpkgs.nixlore.dev>
+References: <215521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215522/commits/164489aac9a6f0b0b70a45905107877dcaaeb64b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215521#issuecomment-1424358726
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 215521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-index 1c0536749019..18c57e8898b1 100644
---- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-spanner";
--  version = "3.27.0";
-+  version = "3.27.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6zrAz+VqO8ojC+E0wcYMktZpnWF7skSj6R4GRrJ3nOs=";
-+    hash = "sha256-1/pGE8Ql50B8hY4I/o5AhPIDOuE3EQcro2zMN23zLsc=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python310Packages.pytenable
+- python311Packages.pytenable
