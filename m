@@ -1,19 +1,15 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
-Date: Thu, 09 Feb 2023 00:07:22 +0000
-Message-ID: <215170.c1423401119@nixpkgs.nixlore.dev>
-In-Reply-To: <215170@nixpkgs.nixlore.dev>
-References: <215170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] der-ascii: init at unstable-2022-01-18
+Date: Thu, 09 Feb 2023 00:07:40 +0000
+Message-ID: <215137.c1423401414@nixpkgs.nixlore.dev>
+In-Reply-To: <215137@nixpkgs.nixlore.dev>
+References: <215137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#issuecomment-1423401119
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215137#issuecomment-1423401414
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how do I tell my desktop that Structorizer can only open XML files with `xmlns:nsd="https://structorizer.fisch.lu"`, or just `.nsd` files?
-
-I think you have to create a new MIME type for that. The content of the file is explained [here](https://www.freedesktop.org/wiki/Specifications/AddingMIMETutor/). I think you can just create the file within installPhase as a heredoc and write it to `$out/share/mime/application/x-structorizer.xml` (or however you want to name the Mimetype).
-
-I'm not sure whether there exist any nixpkgs-specific quirks, conventions or helper functions.
+@azahi The `vendor/` thing is weird, I can try to clean my Nix store and try to force it to appear but I don’t really know that much about Go so any suggestions would be appreciated. (The base of this PR is the somewhat stale Nixpkgs commit my system is on, if that helps.)
