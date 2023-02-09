@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-api: init at 5.5.32
-Date: Thu, 09 Feb 2023 03:50:12 +0000
-Message-ID: <215433.c1423585211@nixpkgs.nixlore.dev>
-In-Reply-To: <215433@nixpkgs.nixlore.dev>
-References: <215433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] translate-shell: 0.9.7 -> 0.9.7.1
+Date: Thu, 09 Feb 2023 03:51:16 +0000
+Message-ID: <215425.r1290396715@nixpkgs.nixlore.dev>
+In-Reply-To: <215425@nixpkgs.nixlore.dev>
+References: <215425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215433#issuecomment-1423585211
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215425#pullrequestreview-1290396715
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build deepin.dde-api
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
