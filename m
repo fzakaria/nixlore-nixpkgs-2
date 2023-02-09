@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vifm: fix `:help` by pulling in `perl` to build depends
-Date: Thu, 09 Feb 2023 00:07:00 +0000
-Message-ID: <215272.rc1100817252@nixpkgs.nixlore.dev>
-In-Reply-To: <215272.patch.afd204905e4c@nixpkgs.nixlore.dev>
-References: <215272@nixpkgs.nixlore.dev> <215272.patch.afd204905e4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
+Date: Thu, 09 Feb 2023 00:07:22 +0000
+Message-ID: <215170.c1423401119@nixpkgs.nixlore.dev>
+In-Reply-To: <215170@nixpkgs.nixlore.dev>
+References: <215170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215272#discussion_r1100817252
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#issuecomment-1423401119
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/vifm/default.nix b/pkgs/applications/file-managers/vifm/default.nix
-> @@ -17,9 +18,14 @@ in stdenv.mkDerivation rec {
->      sha256 = "sha256-j+KBPr3Mz+ma7OArBdYqIJkVJdRrDM+67Dr2FMZlVog=";
->    };
->  
-> -  nativeBuildInputs = [ pkg-config makeWrapper ];
-> +  nativeBuildInputs = [ perl pkg-config makeWrapper ];
->    buildInputs = [ ncurses libX11 util-linux file which groff ];
+> how do I tell my desktop that Structorizer can only open XML files with `xmlns:nsd="https://structorizer.fisch.lu"`, or just `.nsd` files?
 
-Wouldn't this need to go to buildInputs for patchshebang?
+I think you have to create a new MIME type for that. The content of the file is explained [here](https://www.freedesktop.org/wiki/Specifications/AddingMIMETutor/). I think you can just create the file within installPhase as a heredoc and write it to `$out/share/mime/application/x-structorizer.xml` (or however you want to name the Mimetype).
+
+I'm not sure whether there exist any nixpkgs-specific quirks, conventions or helper functions.
