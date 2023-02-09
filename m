@@ -1,15 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steam: add extraEnv argument
-Date: Thu, 09 Feb 2023 15:17:09 +0000
-Message-ID: <213378.c1424354319@nixpkgs.nixlore.dev>
-In-Reply-To: <213378@nixpkgs.nixlore.dev>
-References: <213378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tts: init
+Date: Thu, 09 Feb 2023 16:17:33 +0000
+Message-ID: <213232.rc1101716095@nixpkgs.nixlore.dev>
+In-Reply-To: <213232.patch.198713cf8229@nixpkgs.nixlore.dev>
+References: <213232@nixpkgs.nixlore.dev> <213232.patch.198713cf8229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213378#issuecomment-1424354319
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213232#discussion_r1101716095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump.
+> diff --git a/nixos/modules/services/audio/tts.nix b/nixos/modules/services/audio/tts.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +  config = let
+> +    inherit (lib) mkIf mapAttrs' nameValuePair optionalString concatMapStringsSep escapeShellArgs;
+> +  in mkIf (cfg.servers != {}) {
+> +    systemd.services = mapAttrs' (server: options:
+> +      nameValuePair "tts-${server}" {
+> +        description = "Coqui TTS server instance ${server}";
+> +        after = [
+> +          "network-online.target"
+
+```suggestion
+          "network.target" "network-online.target"
+```
