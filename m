@@ -1,29 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python310: 3.10.9 -> 3.10.10; python311: 3.11.1 -> 3.11.2
-Date: Thu, 09 Feb 2023 12:15:32 +0000
-Message-ID: <215401.c1424099492@nixpkgs.nixlore.dev>
-In-Reply-To: <215401@nixpkgs.nixlore.dev>
-References: <215401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.20.0 -> 1.20.1
+Date: Thu, 09 Feb 2023 12:15:42 +0000
+Message-ID: <215478.r1291011497@nixpkgs.nixlore.dev>
+In-Reply-To: <215478@nixpkgs.nixlore.dev>
+References: <215478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215401#issuecomment-1424099492
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215478#pullrequestreview-1291011497
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### x86_64-linux
-- [x] python310.tests
-- [x] python311.tests
+Approved.
 
-##### aarch64-linux
-- [x] python310.tests
-- [x] python311.tests
+Diff LGTM, builds and runs fine
 
-##### aarch64-darwin
-- [x] python310.tests
-- [x] python311.tests
+---
 
-##### x86_64-darwin
-- [x] python310.tests
-- [x] python311.tests
+Result of `nixpkgs-review pr 215478` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- broot
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>
