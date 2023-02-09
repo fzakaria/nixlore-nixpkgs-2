@@ -1,25 +1,27 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: fix rocksdb build under mingw64
-Date: Thu, 09 Feb 2023 14:19:09 +0000
-Message-ID: <215502.rc1101525124@nixpkgs.nixlore.dev>
-In-Reply-To: <215502.rc1101480078@nixpkgs.nixlore.dev>
-References: <215502@nixpkgs.nixlore.dev> <215502.rc1101480078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiowinreg: 0.0.7 -> 0.0.8
+Date: Thu, 09 Feb 2023 14:20:11 +0000
+Message-ID: <215505.c1424264671@nixpkgs.nixlore.dev>
+In-Reply-To: <215505@nixpkgs.nixlore.dev>
+References: <215505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215502#discussion_r1101525124
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215505#issuecomment-1424264671
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -63,10 +67,13 @@ stdenv.mkDerivation rec {
->    # otherwise "cc1: error: -Wformat-security ignored without -Wformat [-Werror=format-security]"
->    hardeningDisable = lib.optional stdenv.hostPlatform.isWindows "format";
->  
-> -  preInstall = ''
-> +  preInstall = (if stdenv.hostPlatform.isWindows then ''
-> +    mkdir -p $tools/bin
-> +    cp tools/{ldb,sst_dump}.exe $tools/bin/
+Result of `nixpkgs-review pr 215505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  9 packages built:
+
+- crackmapexec
+- python310Packages.aesedb
+- python310Packages.aiowinreg
+- python310Packages.lsassy
+- python310Packages.pypykatz
+- python311Packages.aesedb
+- python311Packages.aiowinreg
+- python311Packages.lsassy
+- python311Packages.pypykatz
