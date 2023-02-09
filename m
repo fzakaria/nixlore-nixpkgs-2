@@ -1,26 +1,41 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudnn: 8.7.0
-Date: Thu, 09 Feb 2023 04:28:26 +0000
-Message-ID: <215226.rc1100969177@nixpkgs.nixlore.dev>
-In-Reply-To: <215226.rc1099579272@nixpkgs.nixlore.dev>
-References: <215226@nixpkgs.nixlore.dev> <215226.rc1099579272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea-actions-runner: init at unstable
+Date: Thu, 09 Feb 2023 04:33:19 +0000
+Message-ID: <215439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215226#discussion_r1100969177
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215439
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
-> @@ -148,22 +148,38 @@ final: prev: let
->          supportedCudaVersions = [ "11.0" "11.1" "11.2" "11.3" "11.4" "11.5" "11.6" "11.7" "11.8" ];
->        }
->      ];
-> +    "8.7.0" = [
-> +      rec {
-> +        fileVersion = "10.2";
-> +        fullVersion = "8.7.0.84";
-> +        hash = "065m4bwdz3fd144gkgb08af1bpvxxsvbsbslv3av669yrylmm63d";
+###### Description of changes
 
-Just pushed the fix. Is this also the case for elsewhere? For example, in my PR to bump CUDA 12.0.0 to 12.0.1: https://github.com/NixOS/nixpkgs/pull/215229.
+more details found here: https://gitea.com/gitea/act_runner.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215439
+base-commit: e95397343c370a6e223fcce804e7fcfafb5c8c0e
