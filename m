@@ -1,30 +1,27 @@
-From: "noisersup" <noisersup@users.noreply.github.com>
+From: "nirs" <nirs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: 2.53 -> 2.53.1
-Date: Thu, 09 Feb 2023 19:17:26 +0000
-Message-ID: <215548.r1291844045@nixpkgs.nixlore.dev>
-In-Reply-To: <215548@nixpkgs.nixlore.dev>
-References: <215548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blkhash: init at 0.7.1
+Date: Thu, 09 Feb 2023 19:24:15 +0000
+Message-ID: <215551.rc1101924170@nixpkgs.nixlore.dev>
+In-Reply-To: <215551.patch.7944544336d7@nixpkgs.nixlore.dev>
+References: <215551@nixpkgs.nixlore.dev> <215551.patch.7944544336d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215548#pullrequestreview-1291844045
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215551#discussion_r1101924170
+X-GitHub-Login: nirs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/blkhash/default.nix b/pkgs/development/libraries/blkhash/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  pname = "blkhash";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "nirs";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "+7SIZdvkdMYVgeklbqU0MHKc1VJnk9opqhsCmkg6bcI=";
+> +  };
 
-```
-> nix run nixpkgs#nixpkgs-review pr 215548
-
-1 package built:
-keepass
-
-[nix-shell:~/.cache/nixpkgs-review/pr-215548]$ keepass --version
-KeePass 2.53.1
-Copyright © 2003-2023 Dominik Reichl
-```
-
-Checked for GUI and it works.
-
-Reviewed-by: noisersup <noisersup@users.noreply.github.com>
+Does this fetch the code from gitlab or download a tarball?
