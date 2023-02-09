@@ -1,44 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustup: 1.25.1 -> 1.25.2
-Date: Thu, 09 Feb 2023 11:28:51 +0000
-Message-ID: <215499.patch.bbd31f5ec2b0@nixpkgs.nixlore.dev>
-In-Reply-To: <215499@nixpkgs.nixlore.dev>
-References: <215499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] himalaya: 0.6.0 -> 0.7.1
+Date: Thu, 09 Feb 2023 11:28:59 +0000
+Message-ID: <215330.c1424039317@nixpkgs.nixlore.dev>
+In-Reply-To: <215330@nixpkgs.nixlore.dev>
+References: <215330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215499/commits/bbd31f5ec2b02e4ca7248ecf76f610644bdc4c2c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330#issuecomment-1424039317
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.1 won't build since 2023-02-01 (date impurity)
-https://hydra.nixos.org/log/akk9d52ainbdvd8x9v9l34csl1hr8ilz-rustup-1.25.1.drv
----
- pkgs/development/tools/rust/rustup/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index d7c4aaa39eef..6f9466b60d20 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -23,16 +23,16 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustup";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rustup";
-     rev = version;
--    sha256 = "sha256-zCr8xu0j/pBsdJEAYTCGrEouA8QumBnyhM4YLFZJqZI=";
-+    sha256 = "sha256-zFdw6P4yrLDshtF9A5MbkxFcUE8KvlZGx5qkW4LSPzw=";
-   };
- 
--  cargoSha256 = "sha256-FDVZn2PjqxovQmmandJICkidurhoXCAxo3bibuxQSMY=";
-+  cargoSha256 = "sha256-QJKxKAW7MutpJsJwB/EImQLPaax7L/A25yRAAwEDXUQ=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper pkg-config ];
- 
+@toastal how should I proceed to update the vim deps? I found this script `pkgs/applications/editors/vim/plugins/update.py`, should I run it myself or it is done automatically by a bot/CI?
