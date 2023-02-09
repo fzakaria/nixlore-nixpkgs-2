@@ -1,24 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _5etools: init at 1.175.2
-Date: Thu, 09 Feb 2023 21:10:05 +0000
-Message-ID: <215304.rc1102027093@nixpkgs.nixlore.dev>
-In-Reply-To: <215304.patch.83c770cf530f@nixpkgs.nixlore.dev>
-References: <215304@nixpkgs.nixlore.dev> <215304.patch.83c770cf530f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass: 2.53 -> 2.53.1
+Date: Thu, 09 Feb 2023 21:11:36 +0000
+Message-ID: <215548.r1292025290@nixpkgs.nixlore.dev>
+In-Reply-To: <215548@nixpkgs.nixlore.dev>
+References: <215548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215304#discussion_r1102027093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215548#pullrequestreview-1292025290
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/5etools/default.nix b/pkgs/servers/web-apps/5etools/default.nix
-> @@ -0,0 +1,19 @@
-> +{ fetchFromGitHub, lib }:
-> +
-> +fetchFromGitHub rec {
-> +  name = "5etools-${version}";
+Approved.
 
-```suggestion
-  pname = "5etools";
-```
+Looks good.
+
+Result of `nixpkgs-review pr 215548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- keepass
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
