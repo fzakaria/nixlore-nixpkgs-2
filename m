@@ -1,27 +1,25 @@
-From: "Hjdskes" <Hjdskes@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Foundationdb: package 7.1.26
-Date: Thu, 09 Feb 2023 14:10:43 +0000
-Message-ID: <215336.rc1101513286@nixpkgs.nixlore.dev>
-In-Reply-To: <215336.patch.73ca83e965a2@nixpkgs.nixlore.dev>
-References: <215336@nixpkgs.nixlore.dev> <215336.patch.73ca83e965a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] himalaya: 0.6.0 -> 0.7.1
+Date: Thu, 09 Feb 2023 14:14:32 +0000
+Message-ID: <215330.rc1101519260@nixpkgs.nixlore.dev>
+In-Reply-To: <215330.rc1100882923@nixpkgs.nixlore.dev>
+References: <215330@nixpkgs.nixlore.dev> <215330.rc1100882923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215336#discussion_r1101513286
-X-GitHub-Login: Hjdskes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215330#discussion_r1101519260
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/foundationdb/cmake.nix b/pkgs/servers/foundationdb/cmake.nix
-> @@ -31,23 +32,28 @@ let
-> [...]
-> +            # Disable CMake warnings for project developers.
-> +            "-Wno-dev"
-> +
-> +            # CMake Error at fdbserver/CMakeLists.txt:332 (find_library):
-> +            # >   Could not find lz4_STATIC_LIBRARIES using the following names: liblz4.a
-> +            "-DSSD_ROCKSDB_EXPERIMENTAL=FALSE"
-> +
-> +            # FoundationDB's CMake is hardcoded to pull in jemalloc as an external
+> diff --git a/pkgs/applications/networking/mailreaders/himalaya/default.nix b/pkgs/applications/networking/mailreaders/himalaya/default.nix
+> @@ -34,12 +36,17 @@ rustPlatform.buildRustPackage rec {
+>        openssl
+>      ];
+>  
+> -  # flag added because without end-to-end testing is ran which requires
+> -  # additional tooling and servers to test
+> +  # TODO: is there a way to spawn an IMAP server to run integration
+> +  # tests?
 
-Likewise, we can patch the build system to look for a system-provided jemalloc, but I don't know enough CMake to make that happen.
+Thank you again for your replies, I understand better now. I just created [an issue](https://todo.sr.ht/~soywod/pimalaya/36) to run integration tests without docker images, which will fix issues for everyone (nix included).
