@@ -1,37 +1,15 @@
-From: "kilianar" <mail@kilianar.de>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.8.16 -> 0.8.17
-Date: Fri, 10 Feb 2023 10:25:30 +0000
-Message-ID: <215667.patch.faab5d47a896@nixpkgs.nixlore.dev>
-In-Reply-To: <215667@nixpkgs.nixlore.dev>
-References: <215667@nixpkgs.nixlore.dev>
+Subject: Re: Deprecation of `dhclient` breaks cloud-init's network-config.
+Date: Fri, 10 Feb 2023 10:27:35 +0000
+Message-ID: <215571.c1425581163@nixpkgs.nixlore.dev>
+In-Reply-To: <215571@nixpkgs.nixlore.dev>
+References: <215571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215667/commits/faab5d47a896ef3c40fa678588607b107cac0dc5
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215571#issuecomment-1425581163
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logseq/logseq/releases/tag/0.8.17
----
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 9a9db9d70f94..f0ed6a07e53c 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.8.16";
-+  version = "0.8.17";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "sha256-0tIDoNQoqSn1nYm+YdgzXh34aH1e5N8wl9lqGbQoOeU=";
-+    hash = "sha256-z7v59wXvSIDC7f4IMT8bblPgn+3+J54XqIPzXqWDses=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+Did you take a look at Fedora and other distros? It's often helpful to see if they have patches we can reuse or what direction they are taking. I haven't looked at the problem in detail but it seems like the simplest solution here would be to patch the python code to use another DHCP client instead. It would be good if they could use networkd directly.
