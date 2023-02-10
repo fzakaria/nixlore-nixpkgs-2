@@ -1,70 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/8]_libchamplain:_0.12.20_=E2=86=92_0.12.21?=
-Date: Fri, 10 Feb 2023 20:24:12 +0000
-Message-ID: <215722.patch.fdc4d9975b92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] vte-gtk4: Fix copying text
+Date: Fri, 10 Feb 2023 20:24:13 +0000
+Message-ID: <215722.patch.de22ce4cd5d2@nixpkgs.nixlore.dev>
 In-Reply-To: <215722@nixpkgs.nixlore.dev>
 References: <215722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722/commits/fdc4d9975b922262887e78da673ec64650367cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215722/commits/de22ce4cd5d2af5bace08fe73636e0aeb4fae125
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libchamplain/-/compare/LIBCHAMPLAIN_0_12_20...0.12.21
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
-(cherry picked from commit 3411da7c2f1091ab203e4bc3ae90fcd21c2f6fd9)
+(cherry picked from commit 9acabf9c601b2178f0d682a3eacc3ff9a4e05560)
 ---
- .../libraries/libchamplain/default.nix        | 20 +++++--------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/vte/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/libchamplain/default.nix b/pkgs/development/libraries/libchamplain/default.nix
-index 34440d67818d..9079f3363c99 100644
---- a/pkgs/development/libraries/libchamplain/default.nix
-+++ b/pkgs/development/libraries/libchamplain/default.nix
-@@ -1,5 +1,4 @@
- { fetchurl
--, fetchpatch
- , lib
- , stdenv
- , meson
-@@ -23,25 +22,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libchamplain";
--  version = "0.12.20";
-+  version = "0.12.21";
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index f87557ac4623..8fbec97356f8 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -48,6 +48,13 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/aports/plain/community/vte3/fix-W_EXITCODE.patch?id=4d35c076ce77bfac7655f60c4c3e4c86933ab7dd";
+       sha256 = "FkVyhsM0mRUzZmS2Gh172oqwcfXv6PyD6IEgjBhy2uU=";
+     })
 +
-+  outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0rihpb0npqpihqcdz4w03rq6xl7jdckfqskvv9diq2hkrnzv8ch2";
-+    sha256 = "qRXNFyoMUpRMVXn8tGg/ioeMVxv16SglS12v78cn5ac=";
-   };
- 
--  patches = lib.optionals withLibsoup3 [
--    # Port to libsoup3
--    # https://gitlab.gnome.org/GNOME/libchamplain/-/merge_requests/13
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/libchamplain/-/commit/1cbaf3193c2b38e447fbc383d4c455c3dcac6db8.patch";
--      excludes = [ ".gitlab-ci.yml" ];
--      sha256 = "uk38gExnUgeUKwhDsqRU77hGWhJ+8fG5dSiV2MAWLFk=";
--    })
--  ];
--
--  outputs = [ "out" "dev" "devdoc" ];
--
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -68,6 +57,7 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dgtk_doc=true"
-     "-Dvapi=true"
-+    "-Dlibsoup3=${lib.boolToString withLibsoup3}"
++    # Fix copying text with GTK 4.
++    # https://gitlab.gnome.org/GNOME/vte/-/issues/2584
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/vte/-/commit/ddb2c8ae0baf3b73d77d1f6ce6142e92faa632af.patch";
++      hash = "sha256-5Eu0EH0MBJqJUZ6d5bVe5+hl4Z/Gd3Yltz0VAQK7ogY=";
++    })
    ];
  
-   passthru = {
+   nativeBuildInputs = [
