@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: 0.11.0 -> 0.12.0
-Date: Fri, 10 Feb 2023 22:03:21 +0000
-Message-ID: <215391.c1426398391@nixpkgs.nixlore.dev>
-In-Reply-To: <215391@nixpkgs.nixlore.dev>
-References: <215391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttercup-desktop: 2.17.0 -> 2.18.2
+Date: Fri, 10 Feb 2023 22:10:36 +0000
+Message-ID: <215531.c1426405365@nixpkgs.nixlore.dev>
+In-Reply-To: <215531@nixpkgs.nixlore.dev>
+References: <215531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215391#issuecomment-1426398391
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215531#issuecomment-1426405365
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh it's a binary package, we wouldn't be able to patch anyway.
+Result of `nixpkgs-review pr 215531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Guess users take on that risk when using a binary package.
+  1 package built:
+
+- buttercup-desktop
