@@ -1,32 +1,24 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] signal-desktop-beta: 6.5.0-beta.2 -> 6.6.0-beta.1
-Date: Fri, 10 Feb 2023 05:35:55 +0000
-Message-ID: <215638.patch.334c645375a1@nixpkgs.nixlore.dev>
-In-Reply-To: <215638@nixpkgs.nixlore.dev>
-References: <215638@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_google-chrome_109.0.5414.119_=E2=86=92_110.0.54?= =?utf-8?q?81?=
+Date: Fri, 10 Feb 2023 05:42:47 +0000
+Message-ID: <215639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215638/commits/334c645375a166f9144797fc482cb1f1a585ae51
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215639
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: google-chrome
+- Latest released version: 110.0.5481
+- Current version on the unstable channel: 109.0.5414.119
+- Current version on the stable/release channel: 109.0.5414.119
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 2cd0dcbbb9f7..d8f3fcb17939 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -6,7 +6,7 @@
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.5.0-beta.2";
--    hash = "sha256-cAX9oU3bJrTOH3RbbfUK+49OiRSLjEZLdpJNOMAa94I=";
-+    version = "6.6.0-beta.1";
-+    hash = "sha256-txSvMg7Q+r9UWJMC9Rj2XQ8y1WN3xphMruvOZok/VPk=";
-   };
- }
+@primeos
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215639
