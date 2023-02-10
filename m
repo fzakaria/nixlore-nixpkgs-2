@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k8s-gen: init 20200804-27edf66731c4c32a2b13ed7376f75e5291665a52
-Date: Thu, 02 Feb 2023 20:51:50 +0000
-Message-ID: <94657.closed.1675371110@nixpkgs.nixlore.dev>
-In-Reply-To: <94657@nixpkgs.nixlore.dev>
-References: <94657@nixpkgs.nixlore.dev>
+Subject: Re: `services.xserver` naming is confusing
+Date: Fri, 10 Feb 2023 00:37:13 +0000
+Message-ID: <94799.c1425019988@nixpkgs.nixlore.dev>
+In-Reply-To: <94799@nixpkgs.nixlore.dev>
+References: <94799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94657
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94799#issuecomment-1425019988
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/enabling-x11-still-results-in-wayland/25362/2
