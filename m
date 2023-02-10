@@ -1,19 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.opcache: fix test environment for darwin
-Date: Thu, 09 Feb 2023 22:18:52 +0000
-Message-ID: <215004.r1292107041@nixpkgs.nixlore.dev>
-In-Reply-To: <215004@nixpkgs.nixlore.dev>
-References: <215004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
+Date: Fri, 10 Feb 2023 00:49:25 +0000
+Message-ID: <214943.rc1102168423@nixpkgs.nixlore.dev>
+In-Reply-To: <214943.patch.bca70f06c483@nixpkgs.nixlore.dev>
+References: <214943@nixpkgs.nixlore.dev> <214943.patch.bca70f06c483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215004#pullrequestreview-1292107041
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#discussion_r1102168423
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think this does anything. The attribute is only removed for non-darwin platforms:
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -65,6 +65,8 @@ let
+>              url = "https://github.com/Homebrew/formula-patches/raw/c363f0edf9e90598d54bc3f4f1bacf95abbda282/qt/qt_internal_check_if_path_has_symlinks.patch";
+>              sha256 = "sha256-Gv2L8ymZSbJxcmUijKlT2NnkIB3bVH9D7YSsDX2noTU=";
+>            })
+> +          # this patch requires postprocessing, see postPatch in qtbase.nix
+> +          ./patches/qtbase-qmake-qt-prepare-tool.diff
 
-https://github.com/NixOS/nixpkgs/blob/2b013e9bc2a74fc63ff6714485b4a4325be59c00/pkgs/stdenv/generic/make-derivation.nix#L433
-
-Any success is likely random.
+```suggestion
+          (substituteAll {
+            src = ./patches/qtbase-qmake-qt-prepare-tool.diff
+            NIXPKGS_QTBASE_FIND_QT_TOOL = ./patches/qtbase-qmake-qt-prepare-tool-find-qt-tool.sh
+          })
+```
