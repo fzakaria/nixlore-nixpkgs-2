@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.watchdog: 2.2.0 -> 2.2.1
-Date: Fri, 10 Feb 2023 08:45:54 +0000
-Message-ID: <213544.merged.1676018754@nixpkgs.nixlore.dev>
-In-Reply-To: <213544@nixpkgs.nixlore.dev>
-References: <213544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: fix verbose logs
+Date: Fri, 10 Feb 2023 09:46:04 +0000
+Message-ID: <213400.r1292795252@nixpkgs.nixlore.dev>
+In-Reply-To: <213400@nixpkgs.nixlore.dev>
+References: <213400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213544
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213400#pullrequestreview-1292795252
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 806b928949a3b6767532f2397baaca10147a4861.
+Approved.
+
+LGTM :rocket:
+
+Reviewed-by: kini <kini@users.noreply.github.com>
