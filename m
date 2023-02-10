@@ -1,40 +1,83 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python310Packages.leb128: 1.0.4 -> 1.0.5
-Date: Fri, 10 Feb 2023 14:30:48 +0000
-Message-ID: <215689.patch.406011352929@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] cwltool: 3.1.20230209161050 -> 3.1.20230213100550
+Date: Fri, 10 Feb 2023 14:30:49 +0000
+Message-ID: <215689.patch.e95847df9bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/406011352929499939f36c46224e4e16e882f95e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/e95847df9bc3a00eac38d020760d5fcc9cd3b70c
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/leb128/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/misc/cwltool/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/leb128/default.nix b/pkgs/development/python-modules/leb128/default.nix
-index fa71abd735e7..0d311a3f0d87 100644
---- a/pkgs/development/python-modules/leb128/default.nix
-+++ b/pkgs/development/python-modules/leb128/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/applications/science/misc/cwltool/default.nix b/pkgs/applications/science/misc/cwltool/default.nix
+index 6a1bdc3de160..7c28f65f3bf7 100644
+--- a/pkgs/applications/science/misc/cwltool/default.nix
++++ b/pkgs/applications/science/misc/cwltool/default.nix
+@@ -7,19 +7,19 @@
  
- buildPythonPackage rec {
-   pname = "leb128";
--  version = "1.0.4";
-+  version = "1.0.5";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cwltool";
+-  version = "3.1.20220224085855";
++  version = "3.1.20230213100550";
+   format = "setuptools";
  
-   # fetchPypi doesn't include files required for tests
    src = fetchFromGitHub {
-     owner = "mohanson";
-     repo = "leb128";
--    rev = "v${version}";
--    sha256 = "040l6fxyzqal841kirf783kk1840gcy1gjd374jfr46v96qc8scm";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-zK14LPziBkvXAMzuPbcg/47caO/5GEYA9txAzCGfpS8=";
+     owner = "common-workflow-language";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-7+1xOV5Lodqtku0wX1urAEHsCcYKM3Vcd5RDg4DdVow=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-BtHkIVadcccnYYX8lRqiCzO+/qFeBaZfdUuu6qrjysk=";
    };
  
-   checkInputs = [ pytestCheckHook ];
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "ruamel.yaml >= 0.15, < 0.17.18" "ruamel.yaml" \
++      --replace "ruamel.yaml >= 0.15, < 0.17.22" "ruamel.yaml" \
+       --replace "prov == 1.5.1" "prov" \
+       --replace "setup_requires=PYTEST_RUNNER," ""
+   '';
+@@ -32,6 +32,7 @@ python3.pkgs.buildPythonApplication rec {
+     argcomplete
+     bagit
+     coloredlogs
++    cwl-utils
+     mypy-extensions
+     prov
+     psutil
+@@ -44,10 +45,11 @@ python3.pkgs.buildPythonApplication rec {
+     typing-extensions
+   ];
+ 
+-  checkInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3.pkgs; [
+     mock
+     nodejs
+     pytest-mock
++    pytest-httpserver
+     pytest-xdist
+     pytestCheckHook
+   ];
+@@ -56,6 +58,7 @@ python3.pkgs.buildPythonApplication rec {
+     "test_content_types"
+     "test_env_filtering"
+     "test_http_path_mapping"
++    "test_modification_date"
+   ];
+ 
+   disabledTestPaths = [
+@@ -70,6 +73,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Common Workflow Language reference implementation";
+     homepage = "https://www.commonwl.org";
++    changelog = "https://github.com/common-workflow-language/cwltool/releases/tag/${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ veprbl ];
+   };
