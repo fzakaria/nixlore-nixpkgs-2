@@ -1,17 +1,17 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nitter: add replaceReddit option
-Date: Fri, 10 Feb 2023 07:56:16 +0000
-Message-ID: <215130.r1292581944@nixpkgs.nixlore.dev>
-In-Reply-To: <215130@nixpkgs.nixlore.dev>
-References: <215130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-api: init at 5.5.32
+Date: Fri, 10 Feb 2023 08:01:21 +0000
+Message-ID: <215433.c1425367700@nixpkgs.nixlore.dev>
+In-Reply-To: <215433@nixpkgs.nixlore.dev>
+References: <215433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215130#pullrequestreview-1292581944
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215433#issuecomment-1425367700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: erdnaxe <erdnaxe@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1811
