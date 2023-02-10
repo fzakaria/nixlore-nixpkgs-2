@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gimme-aws-creds: init at 2.5.0
-Date: Thu, 09 Feb 2023 21:03:23 +0000
-Message-ID: <206598.rc1102021987@nixpkgs.nixlore.dev>
-In-Reply-To: <206598.patch.d72c372c0c65@nixpkgs.nixlore.dev>
-References: <206598@nixpkgs.nixlore.dev> <206598.patch.d72c372c0c65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xrootd: provide fuse support (xrootdfs) for Darwin and fix the tests
+Date: Fri, 10 Feb 2023 00:02:03 +0000
+Message-ID: <206969.c1424996926@nixpkgs.nixlore.dev>
+In-Reply-To: <206969@nixpkgs.nixlore.dev>
+References: <206969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206598#discussion_r1102021987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206969#issuecomment-1424996926
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/gimme-aws-creds/default.nix b/pkgs/tools/admin/gimme-aws-creds/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    ctap-keyring-device
-> +    requests
-> +    okta
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytestCheckHook
-> +    nose
+> My PR was just a minimal one, with zero rebuilds on Linux. Feel free to add the tests again.
 
-Do we really must use nose?
+That's because the position of `fuse` in the `buildInputs` aren't changed.
+
+I try to place them in alphabetical order, which changes its position when moving it up and causes the rebuild.
