@@ -1,79 +1,31 @@
-From: "fleaz" <mail@felixbreidenstein.de>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytapo: init at 2.9.2
-Date: Fri, 10 Feb 2023 21:12:45 +0000
-Message-ID: <215732.patch.13504907e0d2@nixpkgs.nixlore.dev>
-In-Reply-To: <215732@nixpkgs.nixlore.dev>
-References: <215732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-your-shell: init at 1.0.1
+Date: Fri, 10 Feb 2023 21:19:57 +0000
+Message-ID: <215733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215732/commits/13504907e0d2a9e3bf9f848ef3574bdae29e3d6b
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215733
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytapo/default.nix         | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytapo/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/pytapo/default.nix b/pkgs/development/python-modules/pytapo/default.nix
-new file mode 100644
-index 000000000000..1a8ee768fb65
---- /dev/null
-+++ b/pkgs/development/python-modules/pytapo/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+
-+# propagates
-+, pycryptodome
-+, requests
-+, urllib3
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pytapo";
-+  version = "2.9.2";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-LW14uDQBqIVsigOzO0bNTpjY7Fk0IWAeDMPEuWM/nOo=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pycryptodome
-+    requests
-+    urllib3
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pytapo"
-+  ];
-+
-+  # Tests require actual hardware
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Python library for communication with Tapo Cameras ";
-+    homepage = "https://github.com/JurajNyiri/pytapo";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fleaz ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 511fea250077..a70dfe8ba3b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8772,6 +8772,8 @@ self: super: with self; {
- 
-   pytap2 = callPackage ../development/python-modules/pytap2 { };
- 
-+  pytapo = callPackage ../development/python-modules/pytapo { };
-+
-   pytautulli = callPackage ../development/python-modules/pytautulli { };
- 
-   pyte = callPackage ../development/python-modules/pyte { };
+An `any-nix-shell` alternative with support for `nix develop` / flakes.
+
+https://github.com/MercuryTechnologies/nix-your-shell
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/215733
+base-commit: eafe7ce7c6de875f05157bc21f0434058af9d8d2
