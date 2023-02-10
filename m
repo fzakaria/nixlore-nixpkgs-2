@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: fix rocksdb build under mingw64
-Date: Fri, 10 Feb 2023 04:38:01 +0000
-Message-ID: <215502.merged.1676003881@nixpkgs.nixlore.dev>
-In-Reply-To: <215502@nixpkgs.nixlore.dev>
-References: <215502@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sublime-merge:_2079_=E2=86=92_2083?=
+Date: Fri, 10 Feb 2023 04:48:51 +0000
+Message-ID: <215315.r1292370274@nixpkgs.nixlore.dev>
+In-Reply-To: <215315@nixpkgs.nixlore.dev>
+References: <215315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215502
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215315#pullrequestreview-1292370274
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85f37d420f5269a5ed408c062e62ee0f29d4049f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
