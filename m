@@ -1,81 +1,42 @@
-From: "Kylie McClain" <kylie@somas.is>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] nasin-nanpa: init at 2.5.1
-Date: Fri, 10 Feb 2023 14:30:38 +0000
-Message-ID: <215689.patch.576b59d8be8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] syncthing: fix cross
+Date: Fri, 10 Feb 2023 14:30:39 +0000
+Message-ID: <215689.patch.7722addf817d@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/576b59d8be8e88c53bb5b81b72348b4a7f8468c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/7722addf817df5d5c1f3ae71468b0c87f735457f
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/nasin-nanpa/default.nix | 42 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/data/fonts/nasin-nanpa/default.nix
+ pkgs/applications/networking/syncthing/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/nasin-nanpa/default.nix b/pkgs/data/fonts/nasin-nanpa/default.nix
-new file mode 100644
-index 000000000000..cd05c667a248
---- /dev/null
-+++ b/pkgs/data/fonts/nasin-nanpa/default.nix
-@@ -0,0 +1,42 @@
-+{ lib, stdenvNoCC, fetchurl }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "nasin-nanpa";
-+  version = "2.5.1";
-+
-+  srcs = [
-+    (fetchurl {
-+      name = "nasin-nanpa.otf";
-+      url = "https://github.com/ETBCOR/nasin-nanpa/releases/download/n${version}/nasin-nanpa-${version}.otf";
-+      hash = "sha256-++uOrqFzQ6CB/OPEmBivpjMfAtFk3PSsCNpFBjOtGEg=";
-+    })
-+    (fetchurl {
-+      name = "nasin-nanpa-lasina-kin.otf";
-+      url = "https://github.com/ETBCOR/nasin-nanpa/releases/download/n${version}/nasin-nanpa-${version}-lasina-kin.otf";
-+      hash = "sha256-4WIX74y2O4NaKi/JQrgTbOxlKDQKJ/F9wkQuoOdWuTI=";
-+    })
-+  ];
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/opentype
-+    for src in $srcs; do
-+        file=$(stripHash $src)
-+        cp $src $out/share/fonts/opentype/$file
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ETBCOR/nasin-nanpa";
-+    description = "UCSUR OpenType monospaced font for the Toki Pona writing system, Sitelen Pona";
-+    longDescription = ''
-+      ni li nasin pi sitelen pona.
-+      sitelen ale pi nasin ni li sama mute weka.
-+      sitelen pi nasin ni li lon nasin UCSUR kin.
-+    '';
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ somasis ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c88191e7db74..651d095f8621 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27541,6 +27541,8 @@ with pkgs;
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 4bfe3efec121..6be0bee431d1 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -1,4 +1,4 @@
+-{ buildGoModule, stdenv, lib, procps, fetchFromGitHub, nixosTests }:
++{ pkgsBuildBuild, go, buildGoModule, stdenv, lib, procps, fetchFromGitHub, nixosTests }:
  
-   nanum-gothic-coding = callPackage ../data/fonts/nanum-gothic-coding {  };
+ let
+   common = { stname, target, postInstall ? "" }:
+@@ -22,7 +22,12 @@ let
  
-+  nasin-nanpa = callPackage ../data/fonts/nasin-nanpa {};
-+
-   national-park-typeface = callPackage ../data/fonts/national-park { };
+       buildPhase = ''
+         runHook preBuild
+-        go run build.go -no-upgrade -version v${version} build ${target}
++        (
++          export GOOS="${pkgsBuildBuild.go.GOOS}" GOARCH="${pkgsBuildBuild.go.GOARCH}" CC=$CC_FOR_BUILD
++          go build build.go
++          go generate github.com/syncthing/syncthing/lib/api/auto github.com/syncthing/syncthing/cmd/strelaypoolsrv/auto
++        )
++        ./build -goos ${go.GOOS} -goarch ${go.GOARCH} -no-upgrade -version v${version} build ${target}
+         runHook postBuild
+       '';
  
-   netease-music-tui = callPackage ../applications/audio/netease-music-tui { };
