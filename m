@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flac2all: init at version 5.1
-Date: Thu, 09 Feb 2023 21:24:30 +0000
-Message-ID: <206026.merged.1675977870@nixpkgs.nixlore.dev>
-In-Reply-To: <206026@nixpkgs.nixlore.dev>
-References: <206026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Mixxx: adding jack support for portaudio
+Date: Fri, 10 Feb 2023 10:28:16 +0000
+Message-ID: <205671.c1425581960@nixpkgs.nixlore.dev>
+In-Reply-To: <205671@nixpkgs.nixlore.dev>
+References: <205671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206026
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205671#issuecomment-1425581960
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03b08dca798e2ffcbba4cc00d6a5b94f6a775ffa.
+Not needed since https://github.com/NixOS/nixpkgs/pull/215284 has been merged.
