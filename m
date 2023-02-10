@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.nptyping: 2.4.1 -> 2.5.0
-Date: Fri, 10 Feb 2023 08:53:02 +0000
-Message-ID: <215655.patch.0ec6770eaf3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.numpy: 1.23.5 -> 1.24.2
+Date: Fri, 10 Feb 2023 08:53:03 +0000
+Message-ID: <215655.patch.2aa7b134f285@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/0ec6770eaf3c190aaf1f661d308e5201ca69a179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/2aa7b134f2852f0a0b34c81f3739f4ad2e65d42a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nptyping/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nptyping/default.nix b/pkgs/development/python-modules/nptyping/default.nix
-index 517512f6b791..c449c8b0ec17 100644
---- a/pkgs/development/python-modules/nptyping/default.nix
-+++ b/pkgs/development/python-modules/nptyping/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "nptyping";
--  version = "2.4.1";
-+  version = "2.5.0";
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 5640c01d6430..d18a93e1509c 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -40,14 +40,14 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.23.5";
++  version = "1.24.2";
    format = "setuptools";
- 
    disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "ramonhagenaars";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jV2MVMP/tlYN3djoViemGaJyzREoOJJamwG97WFhIvc=";
-+    hash = "sha256-hz4YrcvARCAA7TXapmneIwle/F4pzcIYLPSmiFHC0VQ=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "tar.gz";
+-    hash = "sha256-Gxdm1vOXwYFT1AAV3fx53bcVyrrcBNLSKNTlqLxN7Ro=";
++    hash = "sha256-ADqfUw6IDLLNF3y6GvciC5qkLe+cSvwqL8Pua+frKyI=";
    };
  
-   propagatedBuildInputs = [
+   patches = lib.optionals python.hasDistutilsCxxPatch [
