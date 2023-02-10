@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oci: 2.90.4 -> 2.91.0
-Date: Fri, 10 Feb 2023 12:14:25 +0000
-Message-ID: <215679.patch.80c5fe46e845@nixpkgs.nixlore.dev>
-In-Reply-To: <215679@nixpkgs.nixlore.dev>
-References: <215679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flit-scm: Fix src hash
+Date: Fri, 10 Feb 2023 12:15:28 +0000
+Message-ID: <215678.r1293064648@nixpkgs.nixlore.dev>
+In-Reply-To: <215678@nixpkgs.nixlore.dev>
+References: <215678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215679/commits/80c5fe46e8457841d27c80651788eb2dad302942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215678#pullrequestreview-1293064648
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 3c3c43c7ed98..532add5a6a38 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.90.4";
-+  version = "2.91.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-alJ0FMh2bZLHG3pUfBJDpnihreSkswQ4BizIMIXKcFc=";
-+    hash = "sha256-sKz++PtqLjgBTf8Y/pYoa/wyuK3OoXOdGyjsbXX0iao=";
-   };
- 
-   propagatedBuildInputs = [
+Tested the build of exceptiongroup on aarch64-linux and x86_64-linux. LGTM, thanks!
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
