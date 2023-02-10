@@ -1,40 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.pylsp-mypy: 0.6.5 -> 0.6.6
-Date: Fri, 10 Feb 2023 08:53:53 +0000
-Message-ID: <215655.patch.d0cbcfb7acb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.pymanopt: 2.0.1 -> 2.1.1
+Date: Fri, 10 Feb 2023 08:53:54 +0000
+Message-ID: <215655.patch.c53cc4b2397e@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/d0cbcfb7acb960af86a55723e736019568b43fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/c53cc4b2397e392aaa61afa9bf8b5b017bbd71d0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylsp-mypy/default.nix | 4 ++--
+ pkgs/development/python-modules/pymanopt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylsp-mypy/default.nix b/pkgs/development/python-modules/pylsp-mypy/default.nix
-index 02139d368247..5793cccd55ba 100644
---- a/pkgs/development/python-modules/pylsp-mypy/default.nix
-+++ b/pkgs/development/python-modules/pylsp-mypy/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pymanopt/default.nix b/pkgs/development/python-modules/pymanopt/default.nix
+index 33799515c09a..ed11eb33095b 100644
+--- a/pkgs/development/python-modules/pymanopt/default.nix
++++ b/pkgs/development/python-modules/pymanopt/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "pylsp-mypy";
--  version = "0.6.5";
-+  version = "0.6.6";
-   format = "setuptools";
+   pname = "pymanopt";
+-  version = "2.0.1";
++  version = "2.1.1";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Richardk2n";
-     repo = "pylsp-mypy";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-LQ9Kw/dG3XA67WaVObE72fxERb21eZzk+MCqIp2Qy0o=";
-+    hash = "sha256-9B+GSEoQEqd1W/g0oup4xULKWOF0TgSG5DfBtyWA3vs=";
+-    sha256 = "sha256-VwCUqKI1PkR8nUVaa73bkTw67URKPaza3VU9g+rB+Mg=";
++    sha256 = "sha256-nbSxqMmYWi71s74bbB9LAlPKEslTqG/j266cLfNHrwg=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ numpy scipy torch ];
