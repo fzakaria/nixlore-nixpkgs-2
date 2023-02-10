@@ -1,23 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
-Date: Fri, 10 Feb 2023 23:49:15 +0000
-Message-ID: <215699.rc1103394050@nixpkgs.nixlore.dev>
-In-Reply-To: <215699@nixpkgs.nixlore.dev>
-References: <215699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyside2: Add qt3d to buildInputs
+Date: Fri, 10 Feb 2023 23:49:26 +0000
+Message-ID: <215729.c1426502012@nixpkgs.nixlore.dev>
+In-Reply-To: <215729@nixpkgs.nixlore.dev>
+References: <215729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103394050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215729#issuecomment-1426502012
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-> @@ -97,6 +97,8 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - Calling `makeSetupHook` without passing a `name` argument is deprecated.
->  
-> +- Texinfo has been updated to 7.0.2
-> +
+Result of `nixpkgs-review pr 215729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We should expand this with more information especially why this is relevant or drop it.
+  1 package marked as broken and skipped:
+
+- tumpa
+
+  5 packages failed to build:
+
+- napari (python310Packages.napari)
+- python311Packages.magicgui
+- python311Packages.napari-npe2
+- python311Packages.pyside2
+- python311Packages.pyside2-tools
+
+  13 packages built:
+
+- cutter
+- freecad
+- hydrus
+- onionshare-gui
+- patray
+- python310Packages.magicgui
+- python310Packages.napari-npe2
+- python310Packages.pyside2
+- python310Packages.pyside2-tools
+- renderdoc
+- sl1-to-photon
+- streamdeck-ui
+- syncplay
