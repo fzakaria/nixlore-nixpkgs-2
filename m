@@ -1,27 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] structorizer: init at 3.32-11
-Date: Fri, 10 Feb 2023 00:05:27 +0000
-Message-ID: <215170.rc1102148072@nixpkgs.nixlore.dev>
-In-Reply-To: <215170.rc1102090327@nixpkgs.nixlore.dev>
-References: <215170@nixpkgs.nixlore.dev> <215170.rc1102090327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torch-bin, python3Packages.torchvision-bin, python3Packages.torchaudio-bin: update cuda 11.6 -> 11.7
+Date: Fri, 10 Feb 2023 00:06:00 +0000
+Message-ID: <215091.merged.1675987560@nixpkgs.nixlore.dev>
+In-Reply-To: <215091@nixpkgs.nixlore.dev>
+References: <215091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215170#discussion_r1102148072
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215091
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +
-> +    install -D ${pname}.jar -t $out/share/java/
-> +    install -d $out/bin
-> +    makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
-> +      --add-flags "-jar $out/share/java/${pname}.jar"
-> +
-> +    mkdir -p $out/share/mime/application
-> +    cat << EOF > $out/share/mime/application/nsd.xml
-
-How do I test tho, if it works?
+Merged into master as 46288cd92e9bd545a86b0fd84409b246d7183bb8.
