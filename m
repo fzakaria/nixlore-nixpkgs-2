@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {deepin/dde}-kwin: init
-Date: Fri, 10 Feb 2023 08:01:23 +0000
-Message-ID: <215075.c1425367746@nixpkgs.nixlore.dev>
-In-Reply-To: <215075@nixpkgs.nixlore.dev>
-References: <215075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] k3s: test all versions
+Date: Fri, 10 Feb 2023 08:05:01 +0000
+Message-ID: <215482.rc1102406052@nixpkgs.nixlore.dev>
+In-Reply-To: <215482.rc1101703703@nixpkgs.nixlore.dev>
+References: <215482@nixpkgs.nixlore.dev> <215482.rc1101703703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215075#issuecomment-1425367746
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1102406052
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -1,9 +1,18 @@
+> [...]
+> -}
+> +let
+> +  allK3s = with pkgs; [
+> +    k3s_1_23
+> +    k3s_1_24
+> +    k3s_1_25
+> +    k3s_1_26
+> +  ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1811
+Yeah, that's intentional ;)
