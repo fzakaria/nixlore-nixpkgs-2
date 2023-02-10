@@ -1,43 +1,26 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyside2: Add qt3d to buildInputs
-Date: Fri, 10 Feb 2023 23:49:26 +0000
-Message-ID: <215729.c1426502012@nixpkgs.nixlore.dev>
-In-Reply-To: <215729@nixpkgs.nixlore.dev>
-References: <215729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Fri, 10 Feb 2023 23:52:09 +0000
+Message-ID: <215699.rc1103398817@nixpkgs.nixlore.dev>
+In-Reply-To: <215699.rc1103177112@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev> <215699.rc1103177112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215729#issuecomment-1426502012
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103398817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18667,7 +18667,8 @@ with pkgs;
+>    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+>    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+>    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+> -  texinfo = texinfo6;
+> +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+> +  texinfo = texinfo7;
 
-  1 package marked as broken and skipped:
+> This way we can guarrantee each commit is buildable.
 
-- tumpa
-
-  5 packages failed to build:
-
-- napari (python310Packages.napari)
-- python311Packages.magicgui
-- python311Packages.napari-npe2
-- python311Packages.pyside2
-- python311Packages.pyside2-tools
-
-  13 packages built:
-
-- cutter
-- freecad
-- hydrus
-- onionshare-gui
-- patray
-- python310Packages.magicgui
-- python310Packages.napari-npe2
-- python310Packages.pyside2
-- python310Packages.pyside2-tools
-- renderdoc
-- sl1-to-photon
-- streamdeck-ui
-- syncplay
+Then ``texinfo: Add version 7.0.2`` and ``texinfo: Add postPatch with patchShebangs to common.nix`` would need to be combined, right?
