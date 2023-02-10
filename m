@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sarasa-gothic: 0.39.0 -> 0.40.0
-Date: Fri, 10 Feb 2023 01:26:08 +0000
-Message-ID: <215587.merged.1675992368@nixpkgs.nixlore.dev>
-In-Reply-To: <215587@nixpkgs.nixlore.dev>
-References: <215587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-confluence: 7.19.1 -> 7.19.5
+Date: Fri, 10 Feb 2023 01:26:47 +0000
+Message-ID: <215560.r1292257170@nixpkgs.nixlore.dev>
+In-Reply-To: <215560@nixpkgs.nixlore.dev>
+References: <215560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215587
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215560#pullrequestreview-1292257170
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0520c3e59a29c4bb43bedd16b16f684210821ea4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
