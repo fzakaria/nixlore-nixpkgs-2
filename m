@@ -1,13 +1,13 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] k3s: test all versions
-Date: Fri, 10 Feb 2023 08:54:57 +0000
-Message-ID: <215482.rc1102456205@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2023 08:57:54 +0000
+Message-ID: <215482.rc1102459736@nixpkgs.nixlore.dev>
 In-Reply-To: <215482.rc1102445960@nixpkgs.nixlore.dev>
 References: <215482@nixpkgs.nixlore.dev> <215482.rc1102445960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1102456205
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1102459736
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    multi-node = import ./multi-node.nix { inherit system pkgs k3s; };
 > +  };
 
-Shouldn't it be `nixosTests.k3s.single-mode` and `nixosTests.k3s.multi-mode` instead? I think having all under the `k3s` top key is more helpful IMHO.
+That's even better but I'm not sure how hydra interacts with tests; it might require top-level attrs.
