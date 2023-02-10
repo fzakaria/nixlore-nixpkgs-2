@@ -1,38 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] mpc-qt: 22.02 -> 23.02
-Date: Fri, 10 Feb 2023 14:29:50 +0000
-Message-ID: <215689.patch.5e825046e185@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python310Packages.jupyter_console: 6.5.0 -> 6.5.1
+Date: Fri, 10 Feb 2023 14:29:51 +0000
+Message-ID: <215689.patch.271ae362c706@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/5e825046e1858c1082f7618929889a6e0af6b745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/271ae362c706291c18fb0388e725c854d397cf1f
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpc-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyter_console/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
-index 9f91cc0c3c08..372bc52044e7 100644
---- a/pkgs/applications/video/mpc-qt/default.nix
-+++ b/pkgs/applications/video/mpc-qt/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/jupyter_console/default.nix b/pkgs/development/python-modules/jupyter_console/default.nix
+index 8943ba8adc0b..f6065afa2bc6 100644
+--- a/pkgs/development/python-modules/jupyter_console/default.nix
++++ b/pkgs/development/python-modules/jupyter_console/default.nix
+@@ -12,12 +12,12 @@
  
- mkDerivation rec {
-   pname = "mpc-qt";
--  version = "22.02";
-+  version = "23.02";
+ buildPythonPackage rec {
+   pname = "jupyter_console";
+-  version = "6.4.4";
++  version = "6.5.1";
+   disabled = pythonOlder "3.5";
  
-   src = fetchFromGitHub {
-     owner = "mpc-qt";
-     repo = "mpc-qt";
-     rev = "v${version}";
--    sha256 = "sha256-DRbNDrWnaTT4A0dRFAv9MX/MDwV/rXIw+R8fQJmVN+g=";
-+    sha256 = "sha256-b8efsdWWpwoaiX+oQhHK15KxD6JpvPhESTxCR2kS7Mk=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Fy9TNeMdYA32FhOpe38DUvLIJQu9EJLvLWWPdySfifs=";
++    sha256 = "sha256-a5G3tuinFQU7U22yCaL0sCQp17KNsnNzpWomsL69Ygs=";
    };
  
-   nativeBuildInputs = [ pkg-config qmake qttools ];
+   propagatedBuildInputs = [
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     prompt-toolkit
+     pygments
+   ];
+-  checkInputs = [ nose ];
++  nativeCheckInputs = [ nose ];
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
