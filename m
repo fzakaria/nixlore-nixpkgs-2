@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openrgb-plugin-hardwaresync,openrgb-plugin-effects: init at 0.8
-Date: Thu, 09 Feb 2023 16:02:56 +0000
-Message-ID: <206404.c1424432064@nixpkgs.nixlore.dev>
-In-Reply-To: <206404@nixpkgs.nixlore.dev>
-References: <206404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.njs: 0.7.8 -> 0.7.10
+Date: Fri, 10 Feb 2023 08:58:30 +0000
+Message-ID: <206368.c1425444222@nixpkgs.nixlore.dev>
+In-Reply-To: <206368@nixpkgs.nixlore.dev>
+References: <206368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206404#issuecomment-1424432064
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206368#issuecomment-1425444222
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1807
+@ofborg test nginx-njs
