@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arrow-cpp: 9.0.1 -> 11.0.0
-Date: Fri, 10 Feb 2023 07:51:36 +0000
-Message-ID: <213324.c1425348448@nixpkgs.nixlore.dev>
-In-Reply-To: <213324@nixpkgs.nixlore.dev>
-References: <213324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deepin(go-packages): init at 20.8
+Date: Fri, 10 Feb 2023 07:58:15 +0000
+Message-ID: <213522.rc1102400952@nixpkgs.nixlore.dev>
+In-Reply-To: <213522.rc1094630959@nixpkgs.nixlore.dev>
+References: <213522@nixpkgs.nixlore.dev> <213522.rc1094630959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213324#issuecomment-1425348448
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213522#discussion_r1102400952
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `tifffile` needs `dask` for tests only. We can remove that input and the test scaffold will automatically skip the affected tests. I just verified that this change is enough to fix the build.
-> 
-> Should we do this in general, only for the affected platform, or is it a bad idea?
+> diff --git a/pkgs/desktops/deepin/go-package/go-lib/default.nix b/pkgs/desktops/deepin/go-package/go-lib/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +, gdk-pixbuf
+> +, pulseaudio
+> +, mobile-broadband-provider-info
+> +, runtimeShell
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "go-lib";
 
-There are over 20 packages that depend directly on `python3Packages.dask`, I guess the change is still too specific and doesn't help to unbreak other packages (that I don't maintain).
+I tend to wait for Decodetalkers 's work,  deepin v23 is a major version update and needs a lot of work to port
