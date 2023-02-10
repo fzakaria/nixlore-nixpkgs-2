@@ -1,72 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nviets" <nathan.g.viets@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] cemu: 2.0-22 -> 2.0-26
-Date: Fri, 10 Feb 2023 14:30:08 +0000
-Message-ID: <215689.patch.7162be823954@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] rPackages.quarto: add quarto dependency
+Date: Fri, 10 Feb 2023 14:30:09 +0000
+Message-ID: <215689.patch.fd26819f9b27@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/7162be82395445479c6ee75db2357192e4ce50d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/fd26819f9b27c498565f10eae0954682027d9a6e
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/cemu/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 2e7b99f4c607..91f6cb0de1a6 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -20,21 +20,24 @@
- , pugixml
- , rapidjson
- , vulkan-headers
-+, wayland
- , wxGTK32
- , zarchive
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index aa7d65320671..58d85c0051be 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1044,6 +1044,13 @@ let
+       '';
+     });
  
- , vulkan-loader
++    quarto = old.quarto.overrideDerivation (attrs: {
++      postPatch = ''
++        substituteInPlace "R/quarto.R" \
++          --replace "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = NA)" "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
++      '';
++    });
 +
-+, nix-update-script
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "cemu";
--  version = "2.0-13";
-+  version = "2.0-26";
- 
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
-     rev = "v${version}";
--    hash = "sha256-0yomEJoXMKZV2PAjINegSvtDB6gbYxQ6XcXA60/ZkEM=";
-+    hash = "sha256-+y+PJE2biRvuxIwrFVMjmkZyD8/zhHVMw6vzNKlsOZE=";
-   };
- 
-   patches = [
-@@ -68,6 +71,7 @@ stdenv.mkDerivation rec {
-     pugixml
-     rapidjson
-     vulkan-headers
-+    wayland
-     wxGTK32
-     zarchive
-   ];
-@@ -106,9 +110,13 @@ stdenv.mkDerivation rec {
-   preFixup = let
-     libs = [ vulkan-loader ] ++ cubeb.passthru.backendLibs;
-   in ''
--    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath libs}")
-+    gappsWrapperArgs+=(
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath libs}"
-+    )
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Cemu is a Wii U emulator";
-     homepage = "https://cemu.info";
+     s2 = old.s2.overrideDerivation (attrs: {
+       PKGCONFIG_CFLAGS = "-I${pkgs.openssl.dev}/include";
+       PKGCONFIG_LIBS = "-Wl,-rpath,${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.openssl}/lib -lssl -lcrypto";
