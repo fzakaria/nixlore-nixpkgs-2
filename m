@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zstd: 1.5.2 -> 1.5.4
-Date: Fri, 10 Feb 2023 08:34:03 +0000
-Message-ID: <215653.patch.32693f33a2b0@nixpkgs.nixlore.dev>
-In-Reply-To: <215653@nixpkgs.nixlore.dev>
-References: <215653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocm-thunk: 5.4.2 -> 5.4.3
+Date: Fri, 10 Feb 2023 08:34:25 +0000
+Message-ID: <215640.merged.1676018065@nixpkgs.nixlore.dev>
+In-Reply-To: <215640@nixpkgs.nixlore.dev>
+References: <215640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215653/commits/32693f33a2b0636985e09a7bc91680704f062007
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215640
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/facebook/zstd/releases/tag/v1.5.4
----
- pkgs/tools/compression/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 6a489779cb02..ed3eb9288c5b 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zstd";
--  version = "1.5.2";
-+  version = "1.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "zstd";
-     rev = "v${version}";
--    sha256 = "sha256-yJvhcysxcbUGuDOqe/TQ3Y5xyM2AUw6r1THSHOqmUy0=";
-+    sha256 = "sha256-2blY4hY4eEcxY8K9bIhYPbfb//rt/+J2TmvxABPG78A=";
-   };
- 
-   nativeBuildInputs = [ cmake ]
+Merged into master as 6c5da41c25c10b9f7a43bfefaf19f145c93d0a35.
