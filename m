@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add stdenv.isAarchDarwin
-Date: Fri, 10 Feb 2023 20:10:28 +0000
-Message-ID: <215685.c1426285507@nixpkgs.nixlore.dev>
-In-Reply-To: <215685@nixpkgs.nixlore.dev>
-References: <215685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.2.3 -> 0.2.4
+Date: Fri, 10 Feb 2023 20:13:27 +0000
+Message-ID: <215709.c1426288494@nixpkgs.nixlore.dev>
+In-Reply-To: <215709@nixpkgs.nixlore.dev>
+References: <215709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215685#issuecomment-1426285507
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215709#issuecomment-1426288494
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't believe this is useful. No one in its fullest capacities would test things like `isLinuxRiscV` or `isFreebsdAarch64`.
+that's so strange, since your cpu supports the `x86-64-v3` feature set
