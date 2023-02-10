@@ -1,91 +1,81 @@
-From: "Morgan Helton" <mhelton@gmail.com>
+From: "Luiz Irber" <contact+github@luizirber.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] theforceengine: init at 1.09.100
-Date: Fri, 10 Feb 2023 14:30:00 +0000
-Message-ID: <215689.patch.b74b47dc2bdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.screed: init at 1.1.1
+Date: Fri, 10 Feb 2023 14:30:01 +0000
+Message-ID: <215689.patch.8ab263348f53@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/b74b47dc2bdbf5af2e0f77015d0fc78a3b5c0149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/8ab263348f5382623b2ae53903fc67483c3c1fef
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/theforceengine/default.nix | 52 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/games/theforceengine/default.nix
+ .../python-modules/screed/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/screed/default.nix
 
-diff --git a/pkgs/games/theforceengine/default.nix b/pkgs/games/theforceengine/default.nix
+diff --git a/pkgs/development/python-modules/screed/default.nix b/pkgs/development/python-modules/screed/default.nix
 new file mode 100644
-index 000000000000..ffc9811e869e
+index 000000000000..b2353ad30adf
 --- /dev/null
-+++ b/pkgs/games/theforceengine/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/screed/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
-+, SDL2
-+, libdevil
-+, rtaudio
-+, rtmidi
-+, glew
-+, alsa-lib
-+, cmake
-+, pkg-config
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, bz2file
++, setuptools
++, setuptools-scm
++, pytestCheckHook
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "theforceengine";
-+  version = "1.09.100";
++buildPythonPackage rec {
++  pname = "screed";
++  version = "1.1.1";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "luciusDXL";
-+    repo = "TheForceEngine";
-+    rev = "v${version}";
-+    sha256 = "sha256-nw9yp/StaSi5thafVT1V5YA2ZCYGWNoHUvQTpK90Foc=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-EB4ZNImNLUoU+dnJd3S4wTyQpmuNK3NLtakPsO1iCbU=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++  nativeBuildInputs = [ setuptools-scm ];
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  pythonImportsCheck = [ "screed" ];
++  checkInputs = [ pytestCheckHook ];
++
++  # These tests use the screed CLI and make assumptions on how screed is
++  # installed that break with nix. Can be enabled when upstream is fixed.
++  disabledTests = [
++    "Test_convert_shell"
++    "Test_fa_shell_command"
++    "Test_fq_shell_command"
 +  ];
 +
-+  buildInputs = [
-+    SDL2
-+    libdevil
-+    rtaudio
-+    rtmidi
-+    glew
-+    alsa-lib
-+  ];
-+
-+  prePatch = ''
-+    # use nix store path instead of hardcoded /usr/share for support data
-+    substituteInPlace TheForceEngine/TFE_FileSystem/paths-posix.cpp \
-+      --replace "/usr/share" "$out/share"
-+  '';
++  propagatedBuildInputs = [ bz2file setuptools ];
 +
 +  meta = with lib; {
-+    description = "Modern \"Jedi Engine\" replacement supporting Dark Forces, mods, and in the future Outlaws.";
-+    homepage = "https://theforceengine.github.io";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ devusb ];
-+    platforms = [ "x86_64-linux" ];
++    description = "A simple read-only sequence database, designed for short reads";
++    homepage = "https://pypi.org/project/screed/";
++    license = licenses.bsd3;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afbfd25f39d5..22b10fdd2af1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35770,6 +35770,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a7ed8454fa7e..9c9dabfa1cd4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10007,6 +10007,8 @@ self: super: with self; {
  
-+  theforceengine = callPackage ../games/theforceengine { };
+   scrapy-splash = callPackage ../development/python-modules/scrapy-splash { };
+ 
++  screed = callPackage ../development/python-modules/screed { };
 +
-   tbe = libsForQt5.callPackage ../games/the-butterfly-effect { };
+   screeninfo = callPackage ../development/python-modules/screeninfo { };
  
-   tbls = callPackage ../tools/misc/tbls { };
+   screenlogicpy = callPackage ../development/python-modules/screenlogicpy { };
