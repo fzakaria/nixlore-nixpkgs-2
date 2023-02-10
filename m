@@ -1,88 +1,104 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Tobias Markus" <tobias@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] skopeo: 1.11.0 -> 1.11.1
-Date: Fri, 10 Feb 2023 14:30:17 +0000
-Message-ID: <215689.patch.63a986622854@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.gdtoolkit: Enable tests
+Date: Fri, 10 Feb 2023 14:30:18 +0000
+Message-ID: <215689.patch.83a5ca1a3e03@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/63a9866228549bc41e70bf5c1c3d86ac0a4bcb47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/83a5ca1a3e031b4e67311751f2bb7c104861b915
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/containers/skopeo/compare/v1.11.0...v1.11.1
-
-Changelog: https://github.com/containers/skopeo/releases/tag/v1.11.1
 ---
- pkgs/development/tools/skopeo/default.nix | 26 +++++++++++++++++------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ .../python-modules/gdtoolkit/default.nix      | 64 ++++++++++++++++---
+ 1 file changed, 54 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 6d08ec9163fa..f39f7510c1bf 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -11,22 +11,25 @@
- , makeWrapper
- , fuse-overlayfs
- , dockerTools
-+, runCommand
-+, testers
-+, skopeo
- }:
+diff --git a/pkgs/development/python-modules/gdtoolkit/default.nix b/pkgs/development/python-modules/gdtoolkit/default.nix
+index 5323e12e4c55..cc6c9c7ee440 100644
+--- a/pkgs/development/python-modules/gdtoolkit/default.nix
++++ b/pkgs/development/python-modules/gdtoolkit/default.nix
+@@ -1,4 +1,15 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, lark, docopt, pyyaml, setuptools }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, lark
++, docopt
++, pyyaml
++, setuptools
++, pytestCheckHook
++, godot-server
++, hypothesis
++}:
  
- buildGoModule rec {
-   pname = "skopeo";
--  version = "1.10.0";
-+  version = "1.11.1";
+ let lark080 = lark.overrideAttrs (old: rec {
+   # gdtoolkit needs exactly this lark version
+@@ -16,13 +27,6 @@ buildPythonPackage rec {
+   pname = "gdtoolkit";
+   version = "3.3.1";
  
+-  propagatedBuildInputs = [
+-    lark080
+-    docopt
+-    pyyaml
+-    setuptools
+-  ];
+-
+   # If we try to get using fetchPypi it requires GeoIP (but the package dont has that dep!?)
    src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "containers";
-     repo = "skopeo";
--    sha256 = "sha256-Q6gdkaIYTDUqDbjmE9TcRtQcHjpOJ3bXLJtN8NPp9KA=";
-+    hash = "sha256-wTOcluPSguF6ZnKHlLelM5R2dIF9nd66qu7u/48uNyU=";
-   };
+     owner = "Scony";
+@@ -33,8 +37,48 @@ buildPythonPackage rec {
  
-   outputs = [ "out" "man" ];
+   disabled = pythonOlder "3.7";
  
--  vendorSha256 = null;
-+  vendorHash = null;
- 
-   doCheck = false;
- 
-@@ -44,8 +47,8 @@ buildGoModule rec {
- 
-   installPhase = ''
-     runHook preInstall
--    PREFIX=$out make install-binary install-completions
--    PREFIX=$man make install-docs
-+    PREFIX=${placeholder "out"} make install-binary install-completions install-docs
-+    install ${passthru.policy}/default-policy.json -Dt $out/etc/containers
-   '' + lib.optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/skopeo \
-       --prefix PATH : ${lib.makeBinPath [ fuse-overlayfs ]}
-@@ -53,11 +56,20 @@ buildGoModule rec {
-     runHook postInstall
-   '';
- 
--  passthru.tests = {
--    inherit (dockerTools.examples) testNixFromDockerHub;
-+  passthru = {
-+    policy = runCommand "policy" { } ''
-+      install ${src}/default-policy.json -Dt $out
+-  # Tests cannot be run because they need network to install additional dependencies using pip and tox
+-  doCheck = false;
++  propagatedBuildInputs = [
++    lark080
++    docopt
++    pyyaml
++    setuptools
++  ];
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    hypothesis
++    godot-server
++  ];
++
++  preCheck =
++    let
++      godotServerMajorVersion = lib.versions.major godot-server.version;
++      gdtoolkitMajorVersion = lib.versions.major version;
++      msg = ''
++        gdtoolkit major version ${gdtoolkitMajorVersion} does not match godot-server major version ${godotServerMajorVersion}!
++        gdtoolkit needs a matching godot-server for its tests.
++        If you see this error, you can either:
++         - disable doCheck for gdtoolkit, or
++         - provide a compatible godot-server version to gdtoolkit"
++      '';
++    in lib.throwIf (godotServerMajorVersion != gdtoolkitMajorVersion) msg ''
++      # The tests want to run the installed executables
++      export PATH=$out/bin:$PATH
++
++      # gdtoolkit tries to write cache variables to $HOME/.cache
++      export HOME=$TMP
++
++      # Work around https://github.com/godotengine/godot/issues/20503
++      # Without this, Godot will complain about a missing project file
++      touch project.godot
++
++      # Remove broken test case
++      # (hard to skip via disabledTests since the test name contains an absolute path)
++      rm tests/potential-godot-bugs/multiline-subscription-expression.gd
 +    '';
-+    tests = {
-+      version = testers.testVersion {
-+        package = skopeo;
-+      };
-+      inherit (dockerTools.examples) testNixFromDockerHub;
-+    };
-   };
++
+   pythonImportsCheck = [ "gdtoolkit" "gdtoolkit.formatter" "gdtoolkit.linter" "gdtoolkit.parser" ];
  
    meta = with lib; {
-+    changelog = "https://github.com/containers/skopeo/releases/tag/${src.rev}";
-     description = "A command line utility for various operations on container images and image repositories";
-     homepage = "https://github.com/containers/skopeo";
-     maintainers = with maintainers; [ lewo ] ++ teams.podman.members;
