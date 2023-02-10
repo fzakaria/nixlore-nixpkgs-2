@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ManoftheSea" <ManoftheSea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] chrome-remote-desktop: init at unstable-2022-02-03
-Date: Wed, 25 Jan 2023 22:55:17 +0000
-Message-ID: <157962.r1270244681@nixpkgs.nixlore.dev>
-In-Reply-To: <157962@nixpkgs.nixlore.dev>
-References: <157962@nixpkgs.nixlore.dev>
+Subject: Re: Swaylock not getting through pam check, when installed through home-manager
+Date: Fri, 10 Feb 2023 03:51:52 +0000
+Message-ID: <158025.c1425136496@nixpkgs.nixlore.dev>
+In-Reply-To: <158025@nixpkgs.nixlore.dev>
+References: <158025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157962#pullrequestreview-1270244681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158025#issuecomment-1425136496
+X-GitHub-Login: ManoftheSea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm running into this on nixos-22.11.  With nixos config, I have "programs.sway.enable = true", but I don't get a "/etc/pam.d/swaylock" configuration.  I am also using home manager, with "wayland.windowManager.sway".
+
+I attempted to add "security.pam.services.swaylock = {}" to nixos configuration as mentioned above, but I do not see a change in /etc/pam.d nor swaylock.  Copying /etc/pam.d/login to /etc/pam.d/swaylock allows success.  I believe this is because swaylock ends up using "other", which is just set to "warn and deny"
+
+[later update] "security.pam.services.swaylock = {}" does work on a system without a conflicting manually created "/etc/pam.d/swaylock"
