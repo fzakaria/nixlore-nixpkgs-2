@@ -1,122 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "milahu" <milahu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qt6: fix mkspecs files for qmake
-Date: Fri, 10 Feb 2023 02:19:33 +0000
-Message-ID: <214943.c1425085589@nixpkgs.nixlore.dev>
-In-Reply-To: <214943@nixpkgs.nixlore.dev>
-References: <214943@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2023 07:33:46 +0000
+Message-ID: <214943.rc1102379865@nixpkgs.nixlore.dev>
+In-Reply-To: <214943.rc1102168923@nixpkgs.nixlore.dev>
+References: <214943@nixpkgs.nixlore.dev> <214943.rc1102168923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#issuecomment-1425085589
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214943#discussion_r1102379865
+X-GitHub-Login: milahu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 214943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/qt-6/examples/qtbase/i18n.nix b/pkgs/development/libraries/qt-6/examples/qtbase/i18n.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +, qmake
+> +, qttools
+> +, wrapQtAppsHook
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "qtbase-example-i18n";
+> +  inherit (qtbase) version src;
 
-  1 package marked as broken and skipped:
+this only works with `src = fetchgit`
 
-- obs-studio-plugins.obs-hyperion
+qtbase.src is a tar.xz file
 
-  100 packages built:
-
-- adwaita-qt6
-- alice-tools-qt6
-- bambootracker-qt6
-- beamerpresenter (beamerpresenter-mupdf)
-- beamerpresenter-poppler
-- calcmysky
-- calibre
-- copyq
-- cudaPackages.nsight_compute
-- cutemaze
-- dolphin-emu-beta
-- duckstation
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-unikey
-- fcitx5-with-addons
-- gpxsee-qt6
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- jami-client
-- khoj
-- ladybird
-- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
-- maestral-gui
-- mediaelch-qt6
-- mozillavpn
-- obs-studio
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.wlrobs
-- pgmodeler
-- pokefinder
-- prismlauncher
-- punes-qt6
-- python310Packages.pyqt6
-- python310Packages.pyqt6-webengine
-- python311Packages.pyqt6
-- python311Packages.pyqt6-webengine
-- qMasterPassword
-- qalculate-qt
-- qgnomeplatform-qt6
-- qmmp
-- qt6.full (qt6Packages.full)
-- qt6.qmake (qt6Packages.qmake)
-- qt6.qt3d (qt6Packages.qt3d)
-- qt6.qt5compat (qt6Packages.qt5compat)
-- qt6.qtbase (qt6Packages.qtbase)
-- qt6.qtcharts (qt6Packages.qtcharts)
-- qt6.qtconnectivity (qt6Packages.qtconnectivity)
-- qt6.qtdatavis3d (qt6Packages.qtdatavis3d)
-- qt6.qtdeclarative (qt6Packages.qtdeclarative)
-- qt6.qtdoc (qt6Packages.qtdoc)
-- qt6.qthttpserver (qt6Packages.qthttpserver)
-- qt6.qtimageformats (qt6Packages.qtimageformats)
-- qt6.qtlanguageserver (qt6Packages.qtlanguageserver)
-- qt6.qtlottie (qt6Packages.qtlottie)
-- qt6.qtmultimedia (qt6Packages.qtmultimedia)
-- qt6.qtnetworkauth (qt6Packages.qtnetworkauth)
-- qt6.qtpositioning (qt6Packages.qtpositioning)
-- qt6.qtquick3d (qt6Packages.qtquick3d)
-- qt6.qtquick3dphysics (qt6Packages.qtquick3dphysics)
-- qt6.qtquicktimeline (qt6Packages.qtquicktimeline)
-- qt6.qtremoteobjects (qt6Packages.qtremoteobjects)
-- qt6.qtscxml (qt6Packages.qtscxml)
-- qt6.qtsensors (qt6Packages.qtsensors)
-- qt6.qtserialbus (qt6Packages.qtserialbus)
-- qt6.qtserialport (qt6Packages.qtserialport)
-- qt6.qtshadertools (qt6Packages.qtshadertools)
-- qt6.qtspeech (qt6Packages.qtspeech)
-- qt6.qtsvg (qt6Packages.qtsvg)
-- qt6.qttools (qt6Packages.qttools)
-- qt6.qttranslations (qt6Packages.qttranslations)
-- qt6.qtvirtualkeyboard (qt6Packages.qtvirtualkeyboard)
-- qt6.qtwayland (qt6Packages.qtwayland)
-- qt6.qtwebchannel (qt6Packages.qtwebchannel)
-- qt6.qtwebengine (qt6Packages.qtwebengine)
-- qt6.qtwebsockets (qt6Packages.qtwebsockets)
-- qt6.qtwebview (qt6Packages.qtwebview)
-- qt6Packages.kcoreaddons
-- qt6Packages.poppler
-- qt6Packages.qtpbfimageplugin
-- qt6Packages.quazip
-- qt6Packages.qxlsx
-- qutebrowser-qt6
-- retext
-- stellarium
-- tdesktop
-- zeal-qt6
-- zint
+```
+unpacking sources
+unpacking source archive /nix/store/xdlkvzjshjh8q5ym69hb2c9x2qaargqn-qtbase-everywhere-src-6.4.2.tar.xz/examples/widgets/tools/i18n
+tar: /nix/store/xdlkvzjshjh8q5ym69hb2c9x2qaargqn-qtbase-everywhere-src-6.4.2.tar.xz/examples/widgets/tools/i18n: Cannot open: Not a directory
+tar: Error is not recoverable: exiting now
+do not know how to unpack source archive /nix/store/xdlkvzjshjh8q5ym69hb2c9x2qaargqn-qtbase-everywhere-src-6.4.2.tar.xz/examples/widgets/tools/i18n
+```
