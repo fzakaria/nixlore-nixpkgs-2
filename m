@@ -1,23 +1,22 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vadimcn.vscode-lldb: fix on Darwin
-Date: Fri, 10 Feb 2023 03:01:20 +0000
-Message-ID: <211321.c1425109462@nixpkgs.nixlore.dev>
-In-Reply-To: <211321@nixpkgs.nixlore.dev>
-References: <211321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ChowKick: 1.1.1 -> 1.2.0
+Date: Fri, 10 Feb 2023 10:34:12 +0000
+Message-ID: <211348.c1425590874@nixpkgs.nixlore.dev>
+In-Reply-To: <211348@nixpkgs.nixlore.dev>
+References: <211348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211321#issuecomment-1425109462
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211348#issuecomment-1425590874
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieracDelta -- ah, thanks, I think there may have been a small confusion. The patch that I have written for this PR tries to fix `vadimcn.vscode-lldb`, which is not the same as `llvm-org.lldb-vscode`. The latter value, which you tested and which I agree is broken is defined by https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/default.nix#L3049 to be:
-
-```nix
-llvm-org.lldb-vscode = llvmPackages_8.lldb;
+I get the same:
+```bash
+/home/me/.nix-profile/bin/ChowKick
+zsh: killed     /home/bart/.nix-profile/bin/ChowKick
 ```
 
-which is from many years ago and which I haven't looked into the history of.
-
-(Also, for clarity, I think the right way to approach testing this PR is not directly via `nix run` but instead to test `vscode-with-extensions.override { vscodeExtensions = with vscode-extensions; [ vadimcn.vscode-lldb ]; }` (likely also with `matklad.rust-analyzer` or some other analogous rust tooling).
+Any ideas on how to troubleschoot this?  
+Ping @jatinchowdhury18.
