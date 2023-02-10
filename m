@@ -1,38 +1,54 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-osc52: init at 2023-01-10
-Date: Fri, 10 Feb 2023 21:59:44 +0000
-Message-ID: <215736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-osc52: init at 2023-01-10
+Date: Fri, 10 Feb 2023 21:59:45 +0000
+Message-ID: <215736.patch.446187c22c9a@nixpkgs.nixlore.dev>
+In-Reply-To: <215736@nixpkgs.nixlore.dev>
+References: <215736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215736/commits/446187c22c9acd3d15f287c1ab4110f3a25e9366
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215736
-base-commit: 9943fcc75d4e43c3116b408b0f93e682927ffbb4
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 343d6936c0ed..91425fe0b18d 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6297,6 +6297,18 @@ final: prev:
+     meta.homepage = "https://github.com/rcarriga/nvim-notify/";
+   };
+ 
++  nvim-osc52 = buildVimPluginFrom2Nix {
++    pname = "nvim-osc52";
++    version = "2023-01-10";
++    src = fetchFromGitHub {
++      owner = "ojroques";
++      repo = "nvim-osc52";
++      rev = "27da4724a887dabed3768b41fa51c785cb62ef26";
++      sha256 = "1wylh055y2dyb7zcdk9sa41wnkfbknp2bgnlrhmxdq5h2bkr8hbd";
++    };
++    meta.homepage = "https://github.com/ojroques/nvim-osc52/";
++  };
++
+   nvim-peekup = buildVimPluginFrom2Nix {
+     pname = "nvim-peekup";
+     version = "2022-11-16";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6552349d1e3a..a1cf1dd374d9 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -530,6 +530,7 @@ https://github.com/smiteshp/nvim-navic/,HEAD,
+ https://github.com/AckslD/nvim-neoclip.lua/,,
+ https://github.com/yamatsum/nvim-nonicons/,,
+ https://github.com/rcarriga/nvim-notify/,,
++https://github.com/ojroques/nvim-osc52/,,
+ https://github.com/gennaro-tedesco/nvim-peekup/,,
+ https://github.com/olrtg/nvim-rename-state/,HEAD,
+ https://github.com/petertriho/nvim-scrollbar/,HEAD,
