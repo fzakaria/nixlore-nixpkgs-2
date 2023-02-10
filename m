@@ -1,252 +1,581 @@
-From: "Tobias Markus" <tobias@miglix.eu>
+From: "Alexey Vakhrenev" <avakhrenev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.gdtoolkit: Move to pkgs/development/tools
-Date: Fri, 10 Feb 2023 14:30:20 +0000
-Message-ID: <215689.patch.a6f8a7ea0257@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] redpanda: 22.3.11 -> 22.3.13
+Date: Fri, 10 Feb 2023 14:30:21 +0000
+Message-ID: <215689.patch.8d209a4ae995@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/a6f8a7ea0257b8b5ecdf032942a984cd5877c109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/8d209a4ae9952589969cc94299c6b4ca2b9f00ea
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gdtoolkit is not a library. Move to pkgs/development/tools and use
-buildPythonApplication.
-
-Fixes #216243.
+Build rpk from source. Add redpanda server.
 ---
- .../python-modules/gdtoolkit/default.nix      | 90 -------------------
- pkgs/development/tools/gdtoolkit/default.nix  | 84 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 5 files changed, 87 insertions(+), 92 deletions(-)
- delete mode 100644 pkgs/development/python-modules/gdtoolkit/default.nix
- create mode 100644 pkgs/development/tools/gdtoolkit/default.nix
+ maintainers/maintainer-list.nix           |   6 ++
+ pkgs/servers/redpanda/base64.nix          |  26 +++++
+ pkgs/servers/redpanda/default.nix         |  80 +++++++-------
+ pkgs/servers/redpanda/hdr-histogram.nix   |  28 +++++
+ pkgs/servers/redpanda/rapidjson.nix       |  32 ++++++
+ pkgs/servers/redpanda/redpanda.patch      |  73 +++++++++++++
+ pkgs/servers/redpanda/seastar-fixes.patch |  13 +++
+ pkgs/servers/redpanda/seastar.nix         |  84 +++++++++++++++
+ pkgs/servers/redpanda/server.nix          | 123 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   2 +
+ 10 files changed, 429 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/servers/redpanda/base64.nix
+ create mode 100644 pkgs/servers/redpanda/hdr-histogram.nix
+ create mode 100644 pkgs/servers/redpanda/rapidjson.nix
+ create mode 100644 pkgs/servers/redpanda/redpanda.patch
+ create mode 100644 pkgs/servers/redpanda/seastar-fixes.patch
+ create mode 100644 pkgs/servers/redpanda/seastar.nix
+ create mode 100644 pkgs/servers/redpanda/server.nix
 
-diff --git a/pkgs/development/python-modules/gdtoolkit/default.nix b/pkgs/development/python-modules/gdtoolkit/default.nix
-deleted file mode 100644
-index 2ca2f67cc9e2..000000000000
---- a/pkgs/development/python-modules/gdtoolkit/default.nix
-+++ /dev/null
-@@ -1,90 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, lark
--, docopt
--, pyyaml
--, setuptools
--, pytestCheckHook
--, godot-server
--, hypothesis
--}:
--
--let lark080 = lark.overrideAttrs (old: rec {
--  # gdtoolkit needs exactly this lark version
--  version = "0.8.0";
--  src = fetchFromGitHub {
--    owner = "lark-parser";
--    repo = "lark";
--    rev = version;
--    sha256 = "su7kToZ05OESwRCMPG6Z+XlFUvbEb3d8DgsTEcPJMg4=";
--  };
--});
--
--in
--buildPythonPackage rec {
--  pname = "gdtoolkit";
--  version = "3.3.1";
--
--  # If we try to get using fetchPypi it requires GeoIP (but the package dont has that dep!?)
--  src = fetchFromGitHub {
--    owner = "Scony";
--    repo = "godot-gdscript-toolkit";
--    rev = version;
--    sha256 = "13nnpwy550jf5qnm9ixpxl1bwfnhhbiys8vqfd25g3aim4bm3gnn";
--  };
--
--  disabled = pythonOlder "3.7";
--
--  propagatedBuildInputs = [
--    lark080
--    docopt
--    pyyaml
--    setuptools
--  ];
--
--  doCheck = true;
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    hypothesis
--    godot-server
--  ];
--
--  preCheck =
--    let
--      godotServerMajorVersion = lib.versions.major godot-server.version;
--      gdtoolkitMajorVersion = lib.versions.major version;
--      msg = ''
--        gdtoolkit major version ${gdtoolkitMajorVersion} does not match godot-server major version ${godotServerMajorVersion}!
--        gdtoolkit needs a matching godot-server for its tests.
--        If you see this error, you can either:
--         - disable doCheck for gdtoolkit, or
--         - provide a compatible godot-server version to gdtoolkit"
--      '';
--    in lib.throwIf (godotServerMajorVersion != gdtoolkitMajorVersion) msg ''
--      # The tests want to run the installed executables
--      export PATH=$out/bin:$PATH
--
--      # gdtoolkit tries to write cache variables to $HOME/.cache
--      export HOME=$TMP
--
--      # Work around https://github.com/godotengine/godot/issues/20503
--      # Without this, Godot will complain about a missing project file
--      touch project.godot
--
--      # Remove broken test case
--      # (hard to skip via disabledTests since the test name contains an absolute path)
--      rm tests/potential-godot-bugs/multiline-subscription-expression.gd
--    '';
--
--  pythonImportsCheck = [ "gdtoolkit" "gdtoolkit.formatter" "gdtoolkit.linter" "gdtoolkit.parser" ];
--
--  meta = with lib; {
--    description = "Independent set of tools for working with Godot's GDScript - parser, linter and formatter";
--    homepage = "https://github.com/Scony/godot-gdscript-toolkit";
--    license = licenses.mit;
--    maintainers = with maintainers; [ shiryel tmarkus ];
--  };
--}
-diff --git a/pkgs/development/tools/gdtoolkit/default.nix b/pkgs/development/tools/gdtoolkit/default.nix
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0c50e0d39f7c..e43fe2968afc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1337,6 +1337,12 @@
+     githubId = 12958979;
+     name = "Mika Naylor";
+   };
++  avakhrenev = {
++    email = "avakhrenev@gmail.com";
++    github = "avakhrenev";
++    githubId = 1060224;
++    name = "Alexey Vakhrenev";
++  };
+   avaq = {
+     email = "nixpkgs@account.avaq.it";
+     github = "Avaq";
+diff --git a/pkgs/servers/redpanda/base64.nix b/pkgs/servers/redpanda/base64.nix
 new file mode 100644
-index 000000000000..67d98e0aa36b
+index 000000000000..305456c55ccf
 --- /dev/null
-+++ b/pkgs/development/tools/gdtoolkit/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, python3Packages
++++ b/pkgs/servers/redpanda/base64.nix
+@@ -0,0 +1,26 @@
++{ clangStdenv
++, cmake
 +, fetchFromGitHub
-+, godot-server
++, lib
 +}:
-+
-+let lark080 = python3Packages.lark.overrideAttrs (old: rec {
-+  # gdtoolkit needs exactly this lark version
-+  version = "0.8.0";
-+  src = fetchFromGitHub {
-+    owner = "lark-parser";
-+    repo = "lark";
-+    rev = version;
-+    hash = "sha256-KN9buVlH8hJ8t0ZP5yefeYM5vH5Gg7a7TEDGKJYpozs=";
-+    fetchSubmodules = true;
-+  };
-+});
-+
++let
++  pname = "base64";
++  version = "0.5.0";
 +in
-+python3Packages.buildPythonApplication rec {
-+  pname = "gdtoolkit";
-+  version = "3.3.1";
-+
-+  # If we try to get using fetchPypi it requires GeoIP (but the package dont has that dep!?)
++clangStdenv.mkDerivation {
++  inherit pname version;
 +  src = fetchFromGitHub {
-+    owner = "Scony";
-+    repo = "godot-gdscript-toolkit";
-+    rev = version;
-+    sha256 = "13nnpwy550jf5qnm9ixpxl1bwfnhhbiys8vqfd25g3aim4bm3gnn";
++    owner = "aklomp";
++    repo = "base64";
++    rev = "v${version}";
++    sha256 = "sha256-2HNI9ycT9f+NLwLElEuR61qmTguOsI+kNxv01ipxSqQ=";
 +  };
++  nativeBuildInputs = [ cmake ];
++  meta = with lib; {
++    description = "Fast Base64 stream encoder/decoder in C99, with SIMD acceleration";
++    license = licenses.bsd2;
++    homepage = "https://github.com/aklomp/base64";
++    maintainers = with maintainers; [ avakhrenev ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
+index 90edc3e278ad..c59aa621cc4d 100644
+--- a/pkgs/servers/redpanda/default.nix
++++ b/pkgs/servers/redpanda/default.nix
+@@ -1,48 +1,52 @@
+-{ lib, stdenv, fetchzip }:
+-
++{ buildGoModule
++, callPackage
++, doCheck ? !stdenv.isDarwin # Can't start localhost test server in MacOS sandbox.
++, fetchFromGitHub
++, installShellFiles
++, lib
++, stdenv
++}:
+ let
+-  version = "22.2.7";
+-  platform = if stdenv.isLinux then "linux" else "darwin";
+-  arch = if stdenv.isAarch64 then "arm" else "amd";
+-  sha256s = {
+-    darwin.amd = "sha256-AXk3aP1SGiHTfHTCBRTagX0DAVmdcVVIkxWaTnZxB8g=";
+-    darwin.arm = "sha256-pvOVvNc8lZ2d2fVZVYWvumVWYpnLORNY/3o1t4BN2N4=";
+-    linux.amd = "sha256-hUChGYimCFXEvSxb49QgPo/LYlef0ZMVhKNy9i3SpVA=";
+-    linux.arm = "sha256-WHjYAbytiu747jFqN0KZ/CkIwAVI7fb32ywtRiQOBm8=";
+-  };
+-in stdenv.mkDerivation rec {
+-  pname = "redpanda";
+-  inherit version;
+-
+-  src = fetchzip {
+-    url = "https://github.com/redpanda-data/redpanda/releases/download/v${version}/rpk-${platform}-${arch}64.zip";
+-    sha256 = sha256s.${platform}.${arch};
++  version = "22.3.13";
++  src = fetchFromGitHub {
++    owner = "redpanda-data";
++    repo = "redpanda";
++    rev = "v${version}";
++    sha256 = "sha256-cUQFDXWnQYSLcfKFYg6BLrxF77iX+Yx3hcul4tMxdoc=";
+   };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp rpk $out/bin
+-
+-    ${lib.optionalString stdenv.isLinux ''
+-        patchelf \
+-          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-          $out/bin/rpk
+-    ''}
+-
+-    runHook postInstall
++  server = callPackage ./server.nix { inherit src version; };
++in
++buildGoModule rec {
++  pname = "redpanda-rpk";
++  inherit doCheck src version;
++  modRoot = "./src/go/rpk";
++  runVend = false;
++  vendorSha256 = "sha256-JVZuHRh3gavIGArxDkqUQsL5oBjz35EKGsC75Sy+cMo=";
 +
-+  disabled = python3Packages.pythonOlder "3.7";
-+
-+  propagatedBuildInputs = [ lark080
-+  ] ++ (with python3Packages; [
-+    docopt
-+    pyyaml
-+    setuptools
-+  ]);
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    hypothesis
-+    godot-server
++  ldflags = [
++    ''-X "github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/cmd/version.version=${version}"''
++    ''-X "github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/cmd/version.rev=v${version}"''
++    ''-X "github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/cmd/container/common.tag=v${version}"''
 +  ];
 +
-+  preCheck =
-+    let
-+      godotServerMajorVersion = lib.versions.major godot-server.version;
-+      gdtoolkitMajorVersion = lib.versions.major version;
-+      msg = ''
-+        gdtoolkit major version ${gdtoolkitMajorVersion} does not match godot-server major version ${godotServerMajorVersion}!
-+        gdtoolkit needs a matching godot-server for its tests.
-+        If you see this error, you can either:
-+         - disable doCheck for gdtoolkit, or
-+         - provide a compatible godot-server version to gdtoolkit"
-+      '';
-+    in lib.throwIf (godotServerMajorVersion != gdtoolkitMajorVersion) msg ''
-+      # The tests want to run the installed executables
-+      export PATH=$out/bin:$PATH
++  nativeBuildInputs = [ installShellFiles ];
 +
-+      # gdtoolkit tries to write cache variables to $HOME/.cache
-+      export HOME=$TMP
++  postInstall = ''
++    for shell in bash fish zsh; do
++      $out/bin/rpk generate shell-completion $shell > rpk.$shell
++      installShellCompletion rpk.$shell
++    done
+   '';
+ 
+-  # stripping somehow completely breaks it
+-  dontStrip = true;
++  passthru = {
++    inherit server;
++  };
+ 
+   meta = with lib; {
+-    description = "Redpanda is a streaming data platform for developers. Kafka API compatible. 10x faster. No ZooKeeper. No JVM! ";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.bsl11;
++    description = "Redpanda client";
+     homepage = "https://redpanda.com/";
+-    maintainers = with maintainers; [ happysalada ];
++    license = licenses.bsl11;
++    maintainers = with maintainers; [ avakhrenev happysalada ];
+     platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/servers/redpanda/hdr-histogram.nix b/pkgs/servers/redpanda/hdr-histogram.nix
+new file mode 100644
+index 000000000000..91000649e130
+--- /dev/null
++++ b/pkgs/servers/redpanda/hdr-histogram.nix
+@@ -0,0 +1,28 @@
++{ clangStdenv
++, cmake
++, fetchFromGitHub
++, lib
++, zlib
++}:
++let
++  pname = "HdrHistogram_c";
++  version = "0.11.5";
++in
++clangStdenv.mkDerivation {
++  inherit pname version;
++  src = fetchFromGitHub {
++    owner = "HdrHistogram";
++    repo = "HdrHistogram_c";
++    rev = version;
++    sha256 = "sha256-29if+0H8wdpQBN48lt0ylGgtUCv/tJYZnG5LzcIqXDs=";
++  };
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ zlib ];
++  meta = with lib; {
++    description = "C port of the HdrHistogram";
++    license = licenses.bsd2;
++    homepage = "https://github.com/HdrHistogram/HdrHistogram_c";
++    maintainers = with maintainers; [ avakhrenev ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/redpanda/rapidjson.nix b/pkgs/servers/redpanda/rapidjson.nix
+new file mode 100644
+index 000000000000..99ada8c05f88
+--- /dev/null
++++ b/pkgs/servers/redpanda/rapidjson.nix
+@@ -0,0 +1,32 @@
++# rapidjson used in nixpkgs is too old. Although it is technically a latest release, it was made in 2016.
++# Redpanda uses its own version
++{ clangStdenv
++, cmake
++, fetchFromGitHub
++, lib
++, pkg-config
++}:
 +
-+      # Work around https://github.com/godotengine/godot/issues/20503
-+      # Without this, Godot will complain about a missing project file
-+      touch project.godot
++clangStdenv.mkDerivation rec {
++  pname = "rapidjson";
++  version = "1.1.1";
 +
-+      # Remove broken test case
-+      # (hard to skip via disabledTests since the test name contains an absolute path)
-+      rm tests/potential-godot-bugs/multiline-subscription-expression.gd
-+    '';
++  src = fetchFromGitHub {
++    owner = "redpanda-data";
++    repo = "rapidjson";
++    rev = "27c3a8dc0e2c9218fe94986d249a12b5ed838f1d";
++    sha256 = "sha256-wggyCL5uEsnJDxkYAUsXOjoO1MNQBGB05E6aSpsNcl0=";
++  };
 +
-+  pythonImportsCheck = [ "gdtoolkit" "gdtoolkit.formatter" "gdtoolkit.linter" "gdtoolkit.parser" ];
++  nativeBuildInputs = [ pkg-config cmake ];
++
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Independent set of tools for working with Godot's GDScript - parser, linter and formatter";
-+    homepage = "https://github.com/Scony/godot-gdscript-toolkit";
++    description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
++    homepage = "http://rapidjson.org/";
++    maintainers = with maintainers; [ avakhrenev ];
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ shiryel tmarkus ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/redpanda/redpanda.patch b/pkgs/servers/redpanda/redpanda.patch
+new file mode 100644
+index 000000000000..c3ee76d3c9ae
+--- /dev/null
++++ b/pkgs/servers/redpanda/redpanda.patch
+@@ -0,0 +1,73 @@
++diff --git a/cmake/main.cmake b/cmake/main.cmake
++index 8c60c4214..194f33a21 100644
++--- a/cmake/main.cmake
+++++ b/cmake/main.cmake
++@@ -15,15 +15,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
++ set(CMAKE_UNITY_BUILD_BATCH_SIZE 10)
++ set(CMAKE_CXX_EXTENSIONS OFF)
++ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
++-list(APPEND BASE_LD_FLAGS_LIST
++-  -L${REDPANDA_DEPS_INSTALL_DIR}/lib
++-  -L${REDPANDA_DEPS_INSTALL_DIR}/lib64
++-  -fuse-ld=lld)
++-set(PKG_CONFIG_PATH_LIST
++-  ${REDPANDA_DEPS_INSTALL_DIR}/lib64/pkgconfig
++-  ${REDPANDA_DEPS_INSTALL_DIR}/share/pkgconfig
++-  ${REDPANDA_DEPS_INSTALL_DIR}/lib/pkgconfig
++-  )
++ 
++ list(APPEND BASE_CXX_FLAGS_LIST -fPIC)
++ list(APPEND BASE_C_FLAGS_LIST -fPIC)
++diff --git a/cmake/testing.cmake b/cmake/testing.cmake
++index 7f149dc82..7c57aa3dd 100644
++--- a/cmake/testing.cmake
+++++ b/cmake/testing.cmake
++@@ -24,6 +24,7 @@ message(STATUS "RP_ENABLE_BENCHMARK_TESTS=${RP_ENABLE_BENCHMARK_TESTS}")
++ message(STATUS "RP_ENABLE_HONEY_BADGER_TESTS=${RP_ENABLE_HONEY_BADGER_TESTS}")
++ 
++ function (rp_test)
+++  return()
++   set(options
++     INTEGRATION_TEST UNIT_TEST BENCHMARK_TEST HBADGER_TEST)
++   set(oneValueArgs BINARY_NAME TIMEOUT PREPARE_COMMAND POST_COMMAND)
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index eecd145ed..b9efa89b5 100644
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -5,4 +5,5 @@ find_package(Boost REQUIRED
++     unit_test_framework)
++ find_package(absl REQUIRED)
++ add_subdirectory(v)
++-add_subdirectory(go/kreq-gen)
+++# Don't build kafka-request-generator, it is needed only for tests
+++# add_subdirectory(go/kreq-gen)
++diff --git a/src/v/CMakeLists.txt b/src/v/CMakeLists.txt
++index 075da485e..af7ede2bc 100644
++--- a/src/v/CMakeLists.txt
+++++ b/src/v/CMakeLists.txt
++@@ -58,7 +58,9 @@ else()
++   if(${ENABLE_GIT_HASH})
++     message(FATAL_ERROR "ENABLE_GIT_HASH cannot be 'on' when ENABLE_GIT_VERSION is 'off'")
++   endif()
++-  set(GIT_VER "no_version")
+++  if(NOT GIT_VER)
+++    set(GIT_VER "no_version")
+++  endif()
++ endif()
++ 
++ if(${ENABLE_GIT_HASH})
++@@ -71,8 +73,12 @@ if(${ENABLE_GIT_HASH})
++     set(GIT_CLEAN_DIRTY "")
++   endif()
++ else()
++-  set(GIT_SHA1 "000")
++-  set(GIT_CLEAN_DIRTY "-dev")
+++  if(NOT GIT_SHA1)
+++    set(GIT_SHA1 "000")
+++  endif()
+++  if(NOT GIT_CLEAN_DIRTY)
+++    set(GIT_CLEAN_DIRTY "-dev")
+++  endif()
++ endif()
++ 
++ configure_file(version.h.in version.h @ONLY)
+diff --git a/pkgs/servers/redpanda/seastar-fixes.patch b/pkgs/servers/redpanda/seastar-fixes.patch
+new file mode 100644
+index 000000000000..c6b12b88c149
+--- /dev/null
++++ b/pkgs/servers/redpanda/seastar-fixes.patch
+@@ -0,0 +1,13 @@
++diff --git a/include/seastar/core/std-coroutine.hh b/include/seastar/core/std-coroutine.hh
++index ea364bee..57474529 100644
++--- a/include/seastar/core/std-coroutine.hh
+++++ b/include/seastar/core/std-coroutine.hh
++@@ -87,7 +87,7 @@ class coroutine_handle<void> {
++ 
++     explicit operator bool() const noexcept { return _pointer; }
++ 
++-    static coroutine_handle from_address(void* ptr) noexcept {
+++    static constexpr coroutine_handle from_address(void* ptr) noexcept {
++         coroutine_handle hndl;
++         hndl._pointer = ptr;
++         return hndl;
+diff --git a/pkgs/servers/redpanda/seastar.nix b/pkgs/servers/redpanda/seastar.nix
+new file mode 100644
+index 000000000000..3c7120e6c876
+--- /dev/null
++++ b/pkgs/servers/redpanda/seastar.nix
+@@ -0,0 +1,84 @@
++{ boost175
++, c-ares
++, cmake
++, cryptopp
++, fetchFromGitHub
++, fmt_8
++, gnutls
++, hwloc
++, lib
++, libsystemtap
++, libtasn1
++, liburing
++, libxfs
++, lksctp-tools
++, llvmPackages_14
++, lz4
++, ninja
++, numactl
++, openssl
++, pkg-config
++, python3
++, ragel
++, valgrind
++, yaml-cpp
++}:
++let
++  pname = "seastar";
++  version = "22.11.0";
++in
++llvmPackages_14.stdenv.mkDerivation {
++  inherit pname version;
++  strictDeps = true;
++  src = fetchFromGitHub {
++    owner = "redpanda-data";
++    repo = "seastar";
++    rev = "30d3a28bde08d2228b4e560c173b89fdd94c3f05";
++    sha256 = "sha256-Xzu7AJMkvE++BGEqluod3fwMEIpDnbCczmlEad0/4v4=";
++  };
++  nativeBuildInputs = [
++    cmake
++    ninja
++    openssl
++    pkg-config
++    python3
++    ragel
++  ];
++  buildInputs = [
++    libsystemtap
++    libxfs
++  ];
++  propagatedBuildInputs = [
++    boost175
++    c-ares
++    gnutls
++    cryptopp
++    fmt_8
++    hwloc
++    libtasn1
++    liburing
++    lksctp-tools
++    lz4
++    numactl
++    valgrind
++    yaml-cpp
++  ];
++  patches = [
++    ./seastar-fixes.patch
++  ];
++  postPatch = ''
++    patchShebangs ./scripts/seastar-json2code.py
++  '';
++  cmakeFlags = [
++    "-DSeastar_EXCLUDE_DEMOS_FROM_ALL=ON"
++    "-DSeastar_EXCLUDE_TESTS_FROM_ALL=ON"
++  ];
++  doCheck = false;
++  meta = with lib; {
++    description = "High performance server-side application framework.";
++    license = licenses.asl20;
++    homepage = "https://seastar.io/";
++    maintainers = with maintainers; [ avakhrenev ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/servers/redpanda/server.nix b/pkgs/servers/redpanda/server.nix
+new file mode 100644
+index 000000000000..9cb050eb5f45
+--- /dev/null
++++ b/pkgs/servers/redpanda/server.nix
+@@ -0,0 +1,123 @@
++{ abseil-cpp
++, avro-cpp
++, callPackage
++, ccache
++, cmake
++, crc32c
++, croaring
++, ctre
++, curl
++, dpdk
++, git
++, lib
++, llvmPackages_14
++, llvm_14
++, ninja
++, p11-kit
++, pkg-config
++, procps
++, protobuf3_21
++, python3
++, snappy
++, src
++, unzip
++, version
++, writeShellScriptBin
++, xxHash
++, zip
++, zstd
++}:
++let
++  pname = "redpanda";
++  pythonPackages = p: with p; [ jinja2 ];
++  seastar = callPackage ./seastar.nix { };
++  base64 = callPackage ./base64.nix { };
++  hdr-histogram = callPackage ./hdr-histogram.nix { };
++  kafka-codegen-venv = python3.withPackages (ps: [
++    ps.jinja2
++    ps.jsonschema
++  ]);
++  rapidjson = callPackage ./rapidjson.nix { };
++in
++llvmPackages_14.stdenv.mkDerivation rec {
++  inherit pname version src;
++
++  preConfigure = ''
++    # setup sccache
++    export CCACHE_DIR=$TMPDIR/sccache-redpanda
++    mkdir -p $CCACHE_DIR
++  '';
++  patches = [
++    ./redpanda.patch
++  ];
++  postPatch = ''
++    # Fix 'error: use of undeclared identifier 'roaring'; did you mean 'Roaring
++    #      qualified reference to 'Roaring' is a constructor name rather than a type in this context'
++    substituteInPlace \
++        ./src/v/storage/compacted_offset_list.h \
++        ./src/v/storage/compaction_reducers.cc \
++        ./src/v/storage/compaction_reducers.h \
++        ./src/v/storage/segment_utils.h \
++        ./src/v/storage/segment_utils.cc \
++        --replace 'roaring::Roaring' 'Roaring'
++
++    patchShebangs ./src/v/rpc/rpc_compiler.py
++  '';
++
++  doCheck = false;
++
++  nativeBuildInputs = [
++    (python3.withPackages pythonPackages)
++    (writeShellScriptBin "kafka-codegen-venv" "exec -a $0 ${kafka-codegen-venv}/bin/python3 $@")
++    ccache
++    cmake
++    curl
++    git
++    llvm_14
++    ninja
++    pkg-config
++    procps
++    seastar
++    unzip
++    zip
++  ];
++
++  cmakeFlags = [
++    "-DREDPANDA_DEPS_SKIP_BUILD=ON"
++    "-DRP_ENABLE_TESTS=OFF"
++    "-Wno-dev"
++    "-DGIT_VER=${version}"
++    "-DGIT_CLEAN_DIRTY=\"\""
++  ];
++
++  buildInputs = [
++    abseil-cpp
++    avro-cpp
++    base64
++    crc32c
++    croaring
++    ctre
++    dpdk
++    hdr-histogram
++    p11-kit
++    protobuf3_21
++    rapidjson
++    seastar
++    snappy
++    xxHash
++    zstd
++  ];
++
++  meta = with lib; {
++    description = "Kafka-compatible streaming platform.";
++    license = licenses.bsl11;
++    longDescription = ''
++      Redpanda is a Kafka-compatible streaming data platform that is
++      proven to be 10x faster and 6x lower in total costs. It is also JVM-free,
++      ZooKeeper-free, Jepsen-tested and source available.
++    '';
++    homepage = "https://redpanda.com/";
++    maintainers = with maintainers; [ avakhrenev happysalada ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ce382334eff..64d46f1399b3 100644
+index 64d46f1399b3..ed6900f8f3db 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7584,6 +7584,8 @@ with pkgs;
+@@ -11397,6 +11397,8 @@ with pkgs;
  
-   gdmap = callPackage ../tools/system/gdmap { };
+   redpanda = callPackage ../servers/redpanda { };
  
-+  gdtoolkit = callPackage ../development/tools/gdtoolkit { };
++  redpanda-server = redpanda.server;
 +
-   gef = callPackage ../development/tools/misc/gef { };
+   redsocks = callPackage ../tools/networking/redsocks { };
  
-   gelasio = callPackage ../data/fonts/gelasio { };
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 77088aa1bef2..96535fada17d 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -81,6 +81,7 @@ mapAliases ({
-   flask_testing = flask-testing; # added 2022-04-25
-   flask_wtf = flask-wtf; # added 2022-05-24
-   garminconnect-ha = garminconnect; # added 2022-02-05
-+  gdtoolkit = throw "gdtoolkit has been promoted to a top-level attribute"; # added 2023-02-15
-   gigalixir = throw "gigalixir has been promoted to a top-level attribute"; # Added 2022-10-02
-   gitdb2 = throw "gitdb2 has been deprecated, use gitdb instead."; # added 2020-03-14
-   glances = throw "glances has moved to pkgs.glances"; # added 2020-20-28
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c9dabfa1cd4..1172b2e5be48 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3598,8 +3598,6 @@ self: super: with self; {
- 
-   gdown = callPackage ../development/python-modules/gdown { };
- 
--  gdtoolkit = callPackage ../development/python-modules/gdtoolkit { };
--
-   ge25519 = callPackage ../development/python-modules/ge25519 { };
- 
-   geant4 = toPythonModule (pkgs.geant4.override {
+   renpy = callPackage ../development/interpreters/renpy { };
