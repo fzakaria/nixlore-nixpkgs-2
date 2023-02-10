@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.pygame-gui: 067 -> 068
-Date: Fri, 10 Feb 2023 08:53:45 +0000
-Message-ID: <215655.patch.f8e23373fcec@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.pygdbmi: 0.10.0.0 -> 0.11.0.0
+Date: Fri, 10 Feb 2023 08:53:46 +0000
+Message-ID: <215655.patch.5873f73df485@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/f8e23373fceca5b52d7c27c6768130dee0702f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/5873f73df485346602cd7902b91773beacb3796c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygame-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pygdbmi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygame-gui/default.nix b/pkgs/development/python-modules/pygame-gui/default.nix
-index 80a8f4eaadeb..7232b00835a4 100644
---- a/pkgs/development/python-modules/pygame-gui/default.nix
-+++ b/pkgs/development/python-modules/pygame-gui/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
+index af328835752e..7d493a36fc79 100644
+--- a/pkgs/development/python-modules/pygdbmi/default.nix
++++ b/pkgs/development/python-modules/pygdbmi/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "pygame-gui";
--  version = "067";
-+  version = "068";
-   # nixpkgs-update: no auto update
+   pname = "pygdbmi";
+-  version = "0.10.0.0";
++  version = "0.11.0.0";
  
    src = fetchFromGitHub {
-     owner = "MyreMylar";
-     repo = "pygame_gui";
-     rev = "refs/tags/v_${version}";
--    sha256 = "sha256-ZBd9jq+20A8kxsvZxuCIfyzuZvk5/73vhh4xmExuwGQ=";
-+    sha256 = "sha256-BCgSCOnuIqjpROpEtkzkvIXK7dIO0dNYsPmQSwXfmTQ=";
+     owner = "cs01";
+     repo = "pygdbmi";
+-    rev = version;
+-    sha256 = "0a6b3zyxwdcb671c6lrwxm8fhvsbjh0m8hf1r18m9dha86laimjr";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-JqEDN8Pg/JttyYQbwkxKkLYuxVnvV45VlClD23eaYyc=";
    };
  
-   propagatedBuildInputs = [ pygame python-i18n ];
+   nativeCheckInputs = [ gdb ];
