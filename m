@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add OpenPrinting Printer Applications and support libraries (for PPD-less CUPS)
-Date: Fri, 10 Feb 2023 22:15:39 +0000
-Message-ID: <211615.r1294128483@nixpkgs.nixlore.dev>
-In-Reply-To: <211615@nixpkgs.nixlore.dev>
-References: <211615@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2023 23:11:18 +0000
+Message-ID: <211615.rc1103355231@nixpkgs.nixlore.dev>
+In-Reply-To: <211615.rc1103302358@nixpkgs.nixlore.dev>
+References: <211615@nixpkgs.nixlore.dev> <211615.rc1103302358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#pullrequestreview-1294128483
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211615#discussion_r1103355231
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just some minor things, otherwise LGTM
+> diff --git a/pkgs/misc/cups/libppd.nix b/pkgs/misc/cups/libppd.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    in with lib; {
+> +      description = "Legacy support library for PPD files";
+> +      inherit homepage;
+> +      changelog = "${homepage}/releases/tag/${version}";
+> +      license = licenses.asl20;
+> +      maintainers = with maintainers; [ tmarkus ];
+> +      platforms = platforms.unix;
+> +    };
 
-Feel free to mark the nits as resolved but they would make this a little bit nicer :)
+I tried this variant previously, but it results in `error: infinite recursion encountered` (not sure why exactly?)
