@@ -1,36 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.plotly: 5.11.0 -> 5.13.1
-Date: Fri, 10 Feb 2023 08:53:28 +0000
-Message-ID: <215655.patch.45c1f33eb04b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.plumbum: 1.8.0 -> 1.8.1
+Date: Fri, 10 Feb 2023 08:53:29 +0000
+Message-ID: <215655.patch.0d4bc53c8aea@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/45c1f33eb04bb6ae642deaff2e29c1c47683164c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/0d4bc53c8aeada173b03dcbc0a39ed5a1d2438b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plotly/default.nix | 4 ++--
+ pkgs/development/python-modules/plumbum/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 05e7e15a0086..ea2a4b3b53dd 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/plumbum/default.nix b/pkgs/development/python-modules/plumbum/default.nix
+index 2fe218080ce6..b12b119ba069 100644
+--- a/pkgs/development/python-modules/plumbum/default.nix
++++ b/pkgs/development/python-modules/plumbum/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "plotly";
--  version = "5.11.0";
-+  version = "5.13.1";
+   pname = "plumbum";
+-  version = "1.8.0";
++  version = "1.8.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Tv70ecLsHYbc2shAW2ynDKZWSad0COOafoSh6i22x4c=";
-+    sha256 = "sha256-kO6aH+4N2jDigw4SmFUIHqF70bBqVTpiti3hXK/xohk=";
+   src = fetchFromGitHub {
+     owner = "tomerfiliba";
+     repo = "plumbum";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-SqZO9qYOtBB+KWP0DLsImI64QTTpYKzWMYwSua9k2S0=";
++    sha256 = "sha256-5nRI9y2Y7itkqDdLRSX4qWfh96WmhqdP1Eo7HLoRHaQ=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
