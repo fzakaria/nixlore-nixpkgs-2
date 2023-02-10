@@ -1,32 +1,36 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pre-commit: fix build on aarch64-linux
-Date: Fri, 10 Feb 2023 08:52:53 +0000
-Message-ID: <215656.patch.cb88681631e5@nixpkgs.nixlore.dev>
-In-Reply-To: <215656@nixpkgs.nixlore.dev>
-References: <215656@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.nbval: 0.9.6 -> 0.10.0
+Date: Fri, 10 Feb 2023 08:52:54 +0000
+Message-ID: <215655.patch.b1643efe039d@nixpkgs.nixlore.dev>
+In-Reply-To: <215655@nixpkgs.nixlore.dev>
+References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215656/commits/cb88681631e57de52828dfccc8e9092801b70f62
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/b1643efe039de2a9d319eb290bdeb7eeb2b2f1a7
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/pre-commit/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/nbval/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
-index 593ff2c68bd0..f51fcf254f98 100644
---- a/pkgs/tools/misc/pre-commit/default.nix
-+++ b/pkgs/tools/misc/pre-commit/default.nix
-@@ -159,6 +159,9 @@ buildPythonPackage rec {
-     "test_sub_staged"
-     "test_submodule_does_not_discard_changes"
-     "test_submodule_does_not_discard_changes_recurse"
-+  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-+    # requires gcc bump
-+    "test_rust_hook"
-   ];
+diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
+index 1e135a80d1ce..7559772ad656 100644
+--- a/pkgs/development/python-modules/nbval/default.nix
++++ b/pkgs/development/python-modules/nbval/default.nix
+@@ -15,11 +15,11 @@
  
-   pythonImportsCheck = [
+ buildPythonPackage rec {
+   pname = "nbval";
+-  version = "0.9.6";
++  version = "0.10.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "cfefcd2ef66ee2d337d0b252c6bcec4023384eb32e8b9e5fcc3ac80ab8cd7d40";
++    sha256 = "sha256-tKzv3BEyrvihtbYr+ak9Eo66UoObKFTqPkJZj023vrM=";
+   };
+ 
+   buildInputs = [
