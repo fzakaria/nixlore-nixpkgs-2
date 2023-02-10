@@ -1,245 +1,116 @@
-From: "Anna Aurora" <anna@annaaurora.eu>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] structorizer: init at 3.32-11
-Date: Fri, 10 Feb 2023 14:30:03 +0000
-Message-ID: <215689.patch.8c2b5c26e7b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] chromium: 110.0.5481.77 -> 110.0.5481.100
+Date: Fri, 10 Feb 2023 14:30:04 +0000
+Message-ID: <215689.patch.bab65eb2aeda@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/8c2b5c26e7b33173d38a8ecfc996300b6047de56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/bab65eb2aeda1996e39dc3ba6a366000952c6124
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: laalsaas <43275254+laalsaas@users.noreply.github.com>
+https://chromereleases.googleblog.com/2023/02/stable-channel-desktop-update_14.html
 ---
- .../graphics/structorizer/default.nix         | 104 ++++++++++++++++++
- .../graphics/structorizer/makeBigJar.patch    |  31 ++++++
- .../structorizer/makeStructorizer.patch       |  54 +++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 191 insertions(+)
- create mode 100755 pkgs/applications/graphics/structorizer/default.nix
- create mode 100644 pkgs/applications/graphics/structorizer/makeBigJar.patch
- create mode 100644 pkgs/applications/graphics/structorizer/makeStructorizer.patch
+ .../browsers/chromium/upstream-info.json      | 58 +++++++++----------
+ 1 file changed, 29 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/applications/graphics/structorizer/default.nix b/pkgs/applications/graphics/structorizer/default.nix
-new file mode 100755
-index 000000000000..ca58271425d9
---- /dev/null
-+++ b/pkgs/applications/graphics/structorizer/default.nix
-@@ -0,0 +1,104 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, jdk11
-+, makeDesktopItem
-+, makeWrapper
-+, copyDesktopItems
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "structorizer";
-+  version = "3.32-11";
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      type = "Application";
-+      name = "Structorizer";
-+      desktopName = "Structorizer";
-+      genericName = "Diagram creator";
-+      comment = meta.description;
-+      icon = pname;
-+      exec = pname;
-+      terminal = false;
-+      mimeTypes = [ "application/nsd" ];
-+      categories = [
-+        "Development"
-+        "Graphics"
-+        "VectorGraphics"
-+        "RasterGraphics"
-+        "ComputerScience"
-+      ];
-+      keywords = [ "nsd" "diagrams" ];
-+    })
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "fesch";
-+    repo = "Structorizer.Desktop";
-+    rev = version;
-+    hash = "sha256-rGyeOcGm6uBplgTjMIOy/xRekfHacwDy9kkMigmRSdk=";
-+  };
-+
-+  patches = [ ./makeStructorizer.patch ./makeBigJar.patch ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ jdk11 makeWrapper copyDesktopItems ];
-+
-+  buildInputs = [ jdk11 ];
-+
-+  postPatch = ''
-+    chmod +x makeStructorizer
-+    chmod +x makeBigJar
-+
-+    patchShebangs --build makeStructorizer
-+    patchShebangs --build makeBigJar
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./makeStructorizer
-+    ./makeBigJar
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -d $out/bin $out/share/mime/packages
-+
-+    install -D ${pname}.jar -t $out/share/java/
-+      makeWrapper ${jdk11}/bin/java $out/bin/${pname} \
-+      --add-flags "-jar $out/share/java/${pname}.jar"
-+
-+    cat << EOF > $out/share/mime/packages/structorizer.xml
-+    <?xml version="1.0" encoding="UTF-8"?>
-+    <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-+      <mime-type type="application/nsd">
-+             <comment xml:lang="en">Nassi-Shneiderman diagram</comment>
-+             <comment xml:lang="de">Nassi-Shneiderman-Diagramm</comment>
-+             <glob pattern="*.nsd"/>
-+      </mime-type>
-+    </mime-info>
-+    EOF
-+
-+    cd src/lu/fisch/${pname}/gui
-+    install -vD icons/000_${pname}.png $out/share/icons/hicolor/16x16/apps/${pname}.png
-+    for icon_width in 24 32 48 64 128 256; do
-+      install -vD icons_"$icon_width"/000_${pname}.png $out/share/icons/hicolor/"$icon_width"x"$icon_width"/apps/${pname}.png
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Create Nassi-Shneiderman diagrams (NSD)";
-+    homepage = "https://structorizer.fisch.lu";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ annaaurora ];
-+  };
-+}
-diff --git a/pkgs/applications/graphics/structorizer/makeBigJar.patch b/pkgs/applications/graphics/structorizer/makeBigJar.patch
-new file mode 100644
-index 000000000000..2090a7b35a45
---- /dev/null
-+++ b/pkgs/applications/graphics/structorizer/makeBigJar.patch
-@@ -0,0 +1,31 @@
-+Reason: Running the program in a headless environment fails. Besides, tests should be conducted in passthru.tests anyway. There is also no AppleStructorizerApplication.class, only the jar.
-+
-+diff --git a/makeBigJar b/makeBigJar
-+index 25547020..c34d0d9c 100644
-+--- a/makeBigJar
-++++ b/makeBigJar
-+@@ -75,9 +75,8 @@ jars="bsh-2.1.0                     \
-+       freehep-xml-2.1.1             \
-+       freehep"
-+ 
-+-# Apple specific stuff is only used if it exists and the compiled class is available
-+-if test -f ../bin/lu/fisch/structorizer/application/AppleStructorizerApplication.class -a \
-+-        -f AppleJavaExtensions.jar; then
-++# Apple specific stuff is only used if the jar is available
-++if test -f lib/AppleJavaExtensions.jar; then
-+   jars="$jars AppleJavaExtensions"
-+ fi
-+ 
-+@@ -114,12 +113,3 @@ echo "Done"
-+ # remove the jar-directory
-+ rm -R jar/
-+ 
-+-if test -n "$start_compiled"; then
-+-  # execute the archive
-+-  echo; echo "Running Structorizer from all-in-one jar"
-+-  if test "$start_compiled" = "s"; then
-+-    java -jar structorizer.jar
-+-  else
-+-    java -jar structorizer.jar &
-+-  fi
-+-fi  # start block end
-diff --git a/pkgs/applications/graphics/structorizer/makeStructorizer.patch b/pkgs/applications/graphics/structorizer/makeStructorizer.patch
-new file mode 100644
-index 000000000000..b08ec0f30f6f
---- /dev/null
-+++ b/pkgs/applications/graphics/structorizer/makeStructorizer.patch
-@@ -0,0 +1,54 @@
-+Reason: There is no StructorizerApplet.java anywhere in the source, no .cgt files and running the program in a headless environment fails. Besides, tests should be conducted in passthru.tests anyway. There is also no AppleStructorizerApplication.java, only the jar.
-+
-+diff --git a/makeStructorizer b/makeStructorizer
-+index 99a5e8d3..e954be13 100644
-+--- a/makeStructorizer
-++++ b/makeStructorizer
-+@@ -117,18 +117,6 @@ echo "Done"
-+ echo; echo "Compiling Structorizer..."
-+ javac $str_javac_opts -classpath "$str_classpath" Structorizer.java
-+ echo "Done"
-+-echo; echo "Compiling Structorizer Applet..."
-+-javac $str_javac_opts -classpath "$str_classpath" StructorizerApplet.java
-+-echo "Done"
-+-
-+-# OS specific classes
-+-if test -n "$do_apple"; then
-+-  echo; echo "Compiling Apple specific code..."
-+-  javac $str_javac_opts -classpath "$str_classpath" lu/fisch/structorizer/application/AppleStructorizerApplication.java
-+-  echo "Done"
-+-else
-+-  echo; echo "Apple specific code skipped"
-+-fi
-+ 
-+ # copying some other files to binary tree
-+ echo; echo "Copying resources..."
-+@@ -147,7 +135,6 @@ cp lu/fisch/structorizer/gui/*.txt ../bin/lu/fisch/structorizer/gui/
-+ cp lu/fisch/structorizer/gui/*.xml ../bin/lu/fisch/structorizer/gui/
-+ cp lu/fisch/structorizer/locales/*.txt ../bin/lu/fisch/structorizer/locales/
-+ cp lu/fisch/structorizer/generators/*.txt ../bin/lu/fisch/structorizer/generators/
-+-cp lu/fisch/structorizer/parsers/*.cgt ../bin/lu/fisch/structorizer/parsers/
-+ cp lu/fisch/structorizer/parsers/*.egt ../bin/lu/fisch/structorizer/parsers/
-+ cp lu/fisch/structorizer/parsers/*.grm ../bin/lu/fisch/structorizer/parsers/
-+ cp lu/fisch/structorizer/parsers/*.xsd ../bin/lu/fisch/structorizer/parsers/
-+@@ -155,20 +142,5 @@ cp lu/fisch/structorizer/parsers/*.nsd ../bin/lu/fisch/structorizer/parsers/
-+ cp lu/fisch/structorizer/*.properties ../bin/lu/fisch/structorizer/
-+ echo "Done"
-+ 
-+-if test -n "$start_compiled"; then
-+-
-+-  # changing into binary directory
-+-  cd ../bin/
-+-
-+-  # run the application
-+-  echo; echo "Running Structorizer from compiled class files"
-+-  if test "$start_compiled" = "s"; then
-+-    java -cp $str_classpath Structorizer
-+-  else
-+-    java -cp $str_classpath Structorizer &
-+-  fi
-+-
-+-fi  # start block end
-+-
-+ # move back into the folder where we started
-+ popd >/dev/null
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22b10fdd2af1..5ce382334eff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12200,6 +12200,8 @@ with pkgs;
- 
-   strip-nondeterminism = perlPackages.strip-nondeterminism;
- 
-+  structorizer = callPackage ../applications/graphics/structorizer { };
-+
-   structure-synth = callPackage ../tools/graphics/structure-synth { };
- 
-   su-exec = callPackage ../tools/security/su-exec {};
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 060c9f53361b..32542718b3b2 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,63 +1,63 @@
+ {
+   "stable": {
+-    "version": "107.0.5304.87",
+-    "sha256": "0n9wr5v7zcdmbqs7mmnyydjvzw0glh5l3skpj7i1nap2hv0h03kc",
+-    "sha256bin64": "16a6qisxkfmx60qh67rvfy3knp66hdgxan48cga6j3zd683inas2",
++    "version": "110.0.5481.100",
++    "sha256": "0czn47gbyp91z6jfgssr2izhg096fm4h26q1i2i42b0z1ilhv1vd",
++    "sha256bin64": "11g71rr7fcp2bybd9z19lb8pb29yqscffkzn4ybjbhbvd74s4pjr",
+     "deps": {
+       "gn": {
+-        "version": "2022-09-14",
++        "version": "2022-12-12",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "fff29c1b3f9703ea449f720fe70fa73575ef24e5",
+-        "sha256": "1c0dvpp4im1hf277bs5w7rgqxz3g2bax266i2g6smi3pl7a8jpnp"
++        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
++        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
+       }
+     },
+     "chromedriver": {
+-      "version": "107.0.5304.62",
+-      "sha256_linux": "13s0kl0k8c6q6h548ay2qssv8j4bmm5b4p3h8bgby30nj9014bsh",
+-      "sha256_darwin": "0awd59xz4cllkbd9r5hhk6sinf291ii81chi361nw67aj5vmj7is",
+-      "sha256_darwin_aarch64": "01fr6518qycwsn6js64k7727jmp3hxmj70jcghmw1cgxam59nh7w"
++      "version": "110.0.5481.77",
++      "sha256_linux": "1bdc4n9nz3m6vv0p4qr9v65zarbnkrbh21ivpvl7y7c25m7fxl20",
++      "sha256_darwin": "1scv9vvy5ybgbgycyz2wrymjhdqnvz0m6lxkax107437anxixs00",
++      "sha256_darwin_aarch64": "0gqayzhlif6hvsmpx04mxr1bld6kirv5q1n5dg42rc16gv954dkn"
+     }
+   },
+   "beta": {
+-    "version": "108.0.5359.22",
+-    "sha256": "1wwrwqyl9nl4kpkmkybw14ygj5lfrk274yx5f817ha1kpk8vma0y",
+-    "sha256bin64": "0dq3mf1rai7i3aqq9h8g4iy9nxy3hbb6gd86c31admxygdpgpds5",
++    "version": "111.0.5563.19",
++    "sha256": "0hrapzi45jpkb1b87nzlb896jd2h2jbz1mq91md5r2y6ag6fc55w",
++    "sha256bin64": "1mjrp13xf913xhm9hz6yg595g0jg2afmwvzxzpw79y4snaf2ihza",
+     "deps": {
+       "gn": {
+-        "version": "2022-10-05",
++        "version": "2022-12-12",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "b9c6c19be95a3863e02f00f1fe403b2502e345b6",
+-        "sha256": "1rhadb6qk867jafr85x2m3asis3jv7x06blhmad2d296p26d5w6x"
++        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
++        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
+       }
+     }
+   },
+   "dev": {
+-    "version": "109.0.5384.0",
+-    "sha256": "195lbklp5c6bvfzhdvah4k2yr44jwy64499y37kgxky0mb79a26n",
+-    "sha256bin64": "02qbwj9gfcgxdqm1mhxg0mljvrhnl994lhis615y23099r3r67i8",
++    "version": "112.0.5582.0",
++    "sha256": "139g5cpqxvh6bf2x3aqs4md379rwrx143f8lcsym8hgpqdwq5sfk",
++    "sha256bin64": "1npksnnxcni62wx517xy64ysk3ja868gw48vgx4q8xc93g15n89c",
+     "deps": {
+       "gn": {
+-        "version": "2022-10-26",
++        "version": "2023-01-30",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "3e98c606ed0dff59fa461fbba4892c0b6de1966e",
+-        "sha256": "08cz58svkb7c71f1x1ahr60a6ircr31rfmkk4d46z2v39sgry1gv"
++        "rev": "84c8431f3e03cc6226c59dd49637c15ea31169a1",
++        "sha256": "15dqiy1bf1cixqg23bqpfb8mrlcxqbarjwzajc5hjmivykrjn2s3"
+       }
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "107.0.5304.88",
+-    "sha256": "1k4j4j9b1m7kjybfgns9akb7adfby3gnjpibk0kjd22n3sprar8y",
++    "version": "110.0.5481.78",
++    "sha256": "1m67xfdgggaan09xsbppna209b8sm882xq587i0hsnnnzb3fdxdj",
+     "sha256bin64": null,
+     "deps": {
+       "gn": {
+-        "version": "2022-09-14",
++        "version": "2022-12-12",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "fff29c1b3f9703ea449f720fe70fa73575ef24e5",
+-        "sha256": "1c0dvpp4im1hf277bs5w7rgqxz3g2bax266i2g6smi3pl7a8jpnp"
++        "rev": "5e19d2fb166fbd4f6f32147fbb2f497091a54ad8",
++        "sha256": "1b5fwldfmkkbpp5x63n1dxv0nc965hphc8rm8ah7zg44zscm9z30"
+       },
+       "ungoogled-patches": {
+-        "rev": "107.0.5304.88-1",
+-        "sha256": "1m9hjbs79ga5jw7x332jl882lh7yrr4n4r4qrzy37ai75x371pz2"
++        "rev": "110.0.5481.78-1",
++        "sha256": "1ffb2wf1bdmzlxk4ih8qq439jzqz17f8nchvx7na52y48am1qr3c"
+       }
+     }
+   }
