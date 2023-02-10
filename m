@@ -1,41 +1,52 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] wrapGAppsHook: add gtk3 to depsTargetTargetPropagated
-Date: Fri, 10 Feb 2023 18:51:49 +0000
-Message-ID: <215715.patch.2c471e647963@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] librsvg: withIntrospection when stdenv.hostPlatform.emulatorAvailable buildPackages
+Date: Fri, 10 Feb 2023 18:51:50 +0000
+Message-ID: <215715.patch.7637168dd21b@nixpkgs.nixlore.dev>
 In-Reply-To: <215715@nixpkgs.nixlore.dev>
 References: <215715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715/commits/2c471e647963e8bf50934580fe38c5ea176c6b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215715/commits/7637168dd21b4ab0c64499ea20065b532ba11858
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for typelibs and girs
 ---
- pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/librsvg/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index cb773e33b6e1..3c5199be3132 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -25,13 +25,16 @@ makeSetupHook {
-   ];
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index a78bf86a18c3..36bd6ef90a93 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -20,7 +20,8 @@
+ , python3Packages
+ , gnome
+ , vala
+-, withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
++, withIntrospection ? stdenv.hostPlatform.emulatorAvailable buildPackages
++, buildPackages
+ , gobject-introspection
+ , _experimental-update-script-combinators
+ , common-updater-scripts
+@@ -71,6 +72,7 @@ stdenv.mkDerivation rec {
+     bzip2
+     pango
+     libintl
++    vala # for share/vala/Makefile.vapigen
+   ] ++ lib.optionals stdenv.isDarwin [
+     ApplicationServices
+     Foundation
+@@ -93,6 +95,11 @@ stdenv.mkDerivation rec {
  
-   # depsTargetTargetPropagated will essentially be buildInputs when wrapGAppsHook is placed into nativeBuildInputs
--  # the librsvg above should be removed but kept to not break anything that implicitly depended on its binaries
-+  # the librsvg and gtk3 above should be removed but kept to not break anything that implicitly depended on its binaries
-   depsTargetTargetPropagated = assert (lib.assertMsg (!targetPackages ? raw) "wrapGAppsHook must be in nativeBuildInputs"); lib.optionals isGraphical [
-     # librsvg provides a module for gdk-pixbuf to allow rendering
-     # SVG icons. Most icon themes are SVG-based and so are some
-     # graphics in GTK (e.g. cross for closing window in window title bar)
-     # so it is pretty much required for applications using GTK.
-     librsvg
+   doCheck = false; # all tests fail on libtool-generated rsvg-convert not being able to find coreutils
+ 
++  preConfigure = ''
++    PKG_CONFIG_VAPIGEN_VAPIGEN="$(type -p vapigen)"
++    export PKG_CONFIG_VAPIGEN_VAPIGEN
++  '';
 +
-+    # TODO: remove this, packages should depend on GTK explicitly.
-+    gtk3
-   ] ++ lib.optionals (!stdenv.isDarwin) [
-     # It is highly probable that a program will use GSettings,
-     # at minimum through GTK file chooser dialogue.
+   # It wants to add loaders and update the loaders.cache in gdk-pixbuf
+   # Patching the Makefiles to it creates rsvg specific loaders and the
+   # relevant loader.cache here.
