@@ -1,15 +1,15 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] indi: update and fix dependencies
-Date: Fri, 10 Feb 2023 13:30:55 +0000
-Message-ID: <176839.c1425815834@nixpkgs.nixlore.dev>
-In-Reply-To: <176839@nixpkgs.nixlore.dev>
-References: <176839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
+Date: Fri, 10 Feb 2023 19:19:15 +0000
+Message-ID: <176557.c1426234274@nixpkgs.nixlore.dev>
+In-Reply-To: <176557@nixpkgs.nixlore.dev>
+References: <176557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176839#issuecomment-1425815834
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1426234274
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding fxload: I think it would be better to use the fxload from the libusb examples. The fx3load fork on sourceforge has not seen any changes for 10 years now. The version in libusb seems to be more actively maintained.
+Hi, what's the status on this?
