@@ -1,15 +1,20 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.16.1 -> 1.16.2
-Date: Fri, 10 Feb 2023 05:17:10 +0000
-Message-ID: <215601.merged.1676006230@nixpkgs.nixlore.dev>
-In-Reply-To: <215601@nixpkgs.nixlore.dev>
-References: <215601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.17.5 -> 0.17.7
+Date: Fri, 10 Feb 2023 05:19:13 +0000
+Message-ID: <215618.c1425187880@nixpkgs.nixlore.dev>
+In-Reply-To: <215618@nixpkgs.nixlore.dev>
+References: <215618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215618#issuecomment-1425187880
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f47ae69c1a71b9fc5ffa7ec4e85a1e8211ccf6c.
+Result of `nixpkgs-review pr 215618` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- esbuild
+- vscode-extensions.matklad.rust-analyzer (vscode-extensions.rust-lang.rust-analyzer)
