@@ -1,31 +1,15 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texinfo: 6.8 -> 7.0.2
-Date: Fri, 10 Feb 2023 17:20:05 +0000
-Message-ID: <215699.patch.9aace434084b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Fri, 10 Feb 2023 17:22:40 +0000
+Message-ID: <215699.c1426114669@nixpkgs.nixlore.dev>
 In-Reply-To: <215699@nixpkgs.nixlore.dev>
 References: <215699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699/commits/9aace434084bb67d7adcbb0fc0919f0ed84b777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#issuecomment-1426114669
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b79d583208c..e31a09be874d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18679,7 +18679,7 @@ with pkgs;
-   texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
-   texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
-   texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
--  texinfo = texinfo6;
-+  texinfo = texinfo7;
-   texinfoInteractive = texinfo.override { interactive = true; };
- 
-   texi2html = callPackage ../development/tools/misc/texi2html { };
+Here is a new PR as requested by @winterqt (for context see #215654). Do you have any idea of what may have gone wrong with a review having been requested from so many folks?
