@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-api: init at 5.5.32
-Date: Fri, 10 Feb 2023 08:01:21 +0000
-Message-ID: <215433.c1425367700@nixpkgs.nixlore.dev>
-In-Reply-To: <215433@nixpkgs.nixlore.dev>
-References: <215433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-reader: init at 5.10.28
+Date: Fri, 10 Feb 2023 08:01:22 +0000
+Message-ID: <215238.c1425367729@nixpkgs.nixlore.dev>
+In-Reply-To: <215238@nixpkgs.nixlore.dev>
+References: <215238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215433#issuecomment-1425367700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215238#issuecomment-1425367729
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
