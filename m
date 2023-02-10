@@ -1,47 +1,26 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkcord4: 0.0.8 -> 0.0.9
-Date: Fri, 10 Feb 2023 20:36:35 +0000
-Message-ID: <215726.patch.3d5101344e5b@nixpkgs.nixlore.dev>
-In-Reply-To: <215726@nixpkgs.nixlore.dev>
-References: <215726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Fri, 10 Feb 2023 20:37:31 +0000
+Message-ID: <215699.rc1103219974@nixpkgs.nixlore.dev>
+In-Reply-To: <215699.rc1103177112@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev> <215699.rc1103177112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215726/commits/3d5101344e5be1e849a34e602c97d003d2e65159
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103219974
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gtkcord4/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18667,7 +18667,8 @@ with pkgs;
+>    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+>    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+>    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+> -  texinfo = texinfo6;
+> +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+> +  texinfo = texinfo7;
 
-diff --git a/pkgs/applications/audio/gtkcord4/default.nix b/pkgs/applications/audio/gtkcord4/default.nix
-index 7471a0afb4ca..f5b2cf5576e3 100644
---- a/pkgs/applications/audio/gtkcord4/default.nix
-+++ b/pkgs/applications/audio/gtkcord4/default.nix
-@@ -19,13 +19,13 @@
- 
- buildGoModule rec {
-   pname = "gtkcord4";
--  version = "0.0.8";
-+  version = "0.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "diamondburned";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-aJRVk9KFCJbIFInkg5BCJ6ygBlDCFF53WXO9qyACFus=";
-+    hash = "sha256-55mS+hrhLLRkhgih5lvdM9Xka+WKg2iliFm6TYF6n3w=";
-   };
- 
-   nativeBuildInputs = [
-@@ -61,7 +61,7 @@ buildGoModule rec {
-     install -D -m 444 internal/icons/png/logo.png $out/share/icons/hicolor/256x256/apps/gtkcord4.png
-   '';
- 
--  vendorHash = "sha256-usnlaOqyMd8rdnFpuCqfaCES8bPaB+NbdL4pFybKJbM=";
-+  vendorHash = "sha256-IQpokMeo46vZIdVA1F7JILXCN9bUqTMOCa/SQ0JSjaM=";
- 
-   meta = with lib; {
-     description = "GTK4 Discord client in Go, attempt #4.";
+I have corrected the typo in the commit message—thanks for noticing and pointing it out—and divided the addition of texinfo 7.0.2 and making that the default version into separate commits.
+
+What are your thoughts on [@trofi's comment](https://github.com/NixOS/nixpkgs/pull/215699#pullrequestreview-1293873954), @AndersonTorres?
