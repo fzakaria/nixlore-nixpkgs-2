@@ -1,19 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ogre: 13.6.1 -> 13.6.2
-Date: Fri, 10 Feb 2023 03:52:53 +0000
-Message-ID: <215590.c1425136902@nixpkgs.nixlore.dev>
-In-Reply-To: <215590@nixpkgs.nixlore.dev>
-References: <215590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.importCargoLock: add support for v1 lock files
+Date: Fri, 10 Feb 2023 03:54:16 +0000
+Message-ID: <215629.rc1102248517@nixpkgs.nixlore.dev>
+In-Reply-To: <215629.patch.f8690b85eca0@nixpkgs.nixlore.dev>
+References: <215629@nixpkgs.nixlore.dev> <215629.patch.f8690b85eca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215590#issuecomment-1425136902
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215629#discussion_r1102248517
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 215590` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+> @@ -79,17 +81,16 @@ let
+>    # We can't use the existing fetchCrate function, since it uses a
+>    # recursive hash of the unpacked crate.
+>    fetchCrate = pkg:
+> -    assert lib.assertMsg (pkg ? checksum) ''
+> +    let
+> +      checksum = pkg.checksum or parsedLockFile.metadata."checksum ${pkg.name} ${pkg.version} (${pkg.source})";
 
-  1 package built:
-
-- ogre
+we might be able to look at the version key, but this will also do
