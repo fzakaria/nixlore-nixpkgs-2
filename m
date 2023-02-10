@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.pytensor: 2.9.1 -> 2.10.1
-Date: Fri, 10 Feb 2023 08:54:17 +0000
-Message-ID: <215655.patch.141ab4cd6156@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.pytest-datafiles: 2.0.1 -> 3.0.0
+Date: Fri, 10 Feb 2023 08:54:18 +0000
+Message-ID: <215655.patch.76f9d7b0ed8a@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/141ab4cd61562e4085884ee004e4bef0cac91fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/76f9d7b0ed8aceee87b572bde024b93ce54a58f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytensor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/pytest-datafiles/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-index aed37ab14229..68edd7b9ede7 100644
---- a/pkgs/development/python-modules/pytensor/default.nix
-+++ b/pkgs/development/python-modules/pytensor/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/pytest-datafiles/default.nix b/pkgs/development/python-modules/pytest-datafiles/default.nix
+index 5215dad5ab2f..4f17be9b1f36 100644
+--- a/pkgs/development/python-modules/pytest-datafiles/default.nix
++++ b/pkgs/development/python-modules/pytest-datafiles/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pytensor";
--  version = "2.9.1";
-+  version = "2.10.1";
+   pname = "pytest-datafiles";
+-  version = "2.0.1";
++  version = "3.0.0";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "pymc-devs";
+@@ -17,8 +17,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "omarkohl";
      repo = pname;
-     rev = "refs/tags/rel-${version}";
--    hash = "sha256-vuZHiDbGg55lXr9BwPT66Hy8RUe/RfYVaV57i/YlBwg=";
-+    hash = "sha256-sk/HGfiiNKrgnf5fPaxoOySvAEpnAXnLFmK0yah51ww=";
+-    rev = version;
+-    sha256 = "sha256-M0Lnsqi05Xs0uN6LlafNS7HJZOut+nrMZyvGPMMhIkc=";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-YFD8M5TG6VtLRX04R3u0jtYDDlaK32D4ArWxS6x2b/E=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [
