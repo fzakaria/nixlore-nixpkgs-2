@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.snowflake-sqlalchemy: 1.4.5 -> 1.4.6
-Date: Fri, 10 Feb 2023 17:30:46 +0000
-Message-ID: <215698.merged.1676050246@nixpkgs.nixlore.dev>
-In-Reply-To: <215698@nixpkgs.nixlore.dev>
-References: <215698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
+Date: Fri, 10 Feb 2023 17:31:04 +0000
+Message-ID: <215699.c1426123655@nixpkgs.nixlore.dev>
+In-Reply-To: <215699@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215698
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#issuecomment-1426123655
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f564a30247a2a3c5f0f61a0a4dc31bf5b50f120.
+Thanks for the explanation @ncfavier. I was not aware about the special procedure that is necessary when rebasing. I apologies for the unnecessary pings to people and disruption of their time and attention this has likely created. Mea culpa 😞
