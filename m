@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.nvidia-ml-py: 11.515.75 -> 11.525.84
-Date: Fri, 10 Feb 2023 08:53:06 +0000
-Message-ID: <215655.patch.27caca3a7640@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.oci: 2.92.0 -> 2.93.0
+Date: Fri, 10 Feb 2023 08:53:07 +0000
+Message-ID: <215655.patch.a9098bf47b85@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/27caca3a764050685a738aafcaa086e3f62feb19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/a9098bf47b85764ea0e5c03147a85115abc6e758
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nvidia-ml-py/default.nix | 4 ++--
+ pkgs/development/python-modules/oci/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-index 64ecf95ef5d2..a7309398def4 100644
---- a/pkgs/development/python-modules/nvidia-ml-py/default.nix
-+++ b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
+index 3a8df43b31b8..2c0c31279356 100644
+--- a/pkgs/development/python-modules/oci/default.nix
++++ b/pkgs/development/python-modules/oci/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "nvidia-ml-py";
--  version = "11.515.75";
-+  version = "11.525.84";
+   pname = "oci";
+-  version = "2.92.0";
++  version = "2.93.0";
    format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-48dfBtWjIB3FETbgDljFwTKzvl1gTYbBQ0Jq205BxJA=";
-+    hash = "sha256-WckO3WyKdkWL3JVFrLDc+Iv4igrYi2A3v8wFZDqkvVU=";
+   disabled = pythonOlder "3.6";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "oracle";
+     repo = "oci-python-sdk";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-evxY/1MhSCZOTjhH/2tI5amnZpd+fCdSdFBD4W9uZ+c=";
++    hash = "sha256-yH9SCrTASP+O9VLVs6tliteCOWi+Pc7nDOgiboHQE4s=";
    };
  
-   patches = [
+   propagatedBuildInputs = [
