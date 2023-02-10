@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "shiryel" <shiryel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.87 -> 3.88.1
-Date: Fri, 10 Feb 2023 18:05:55 +0000
-Message-ID: <215553.c1426159619@nixpkgs.nixlore.dev>
-In-Reply-To: <215553@nixpkgs.nixlore.dev>
-References: <215553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: 4.0-beta16 -> 4.0-rc1 & use `hash =` instead of `sha256 =`
+Date: Fri, 10 Feb 2023 18:19:22 +0000
+Message-ID: <215379.r1293760037@nixpkgs.nixlore.dev>
+In-Reply-To: <215379@nixpkgs.nixlore.dev>
+References: <215379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215553#issuecomment-1426159619
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215379#pullrequestreview-1293760037
+X-GitHub-Login: shiryel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-22.11`:
-- #215705
+Approved.
+
+`nix-review pr 215379` building and running as expected.
+
+Reviewed-by: shiryel <shiryel@users.noreply.github.com>
