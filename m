@@ -1,15 +1,25 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Signal desktop 6.5.0 and signal desktop beta 6.6.0 beta.1
-Date: Fri, 10 Feb 2023 09:07:29 +0000
-Message-ID: <215638.c1425457887@nixpkgs.nixlore.dev>
-In-Reply-To: <215638@nixpkgs.nixlore.dev>
-References: <215638@nixpkgs.nixlore.dev>
+Subject: Package request: spyglass
+Date: Fri, 10 Feb 2023 09:10:46 +0000
+Message-ID: <215659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215638#issuecomment-1425457887
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215659
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-signal-desktop (not beta) works for me and fixes https://github.com/signalapp/Signal-Desktop/issues/6273
+**Project description**
+
+A personal search engine, crawl & index websites/files you want with a simple set of rules.
+
+**Metadata**
+
+* homepage URL: https://docs.spyglass.fyi
+* source URL: https://github.com/a5huynh/spyglass
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/215659
