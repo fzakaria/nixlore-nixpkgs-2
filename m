@@ -1,10 +1,12 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-validation-layers: Fix path to layer binary in layer description
-Date: Fri, 10 Feb 2023 02:19:23 +0000
-Message-ID: <215612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-validation-layers: Fix path to layer binary in layer description
+Date: Fri, 10 Feb 2023 02:19:24 +0000
+Message-ID: <215612.patch.5c3070a693fc@nixpkgs.nixlore.dev>
+In-Reply-To: <215612@nixpkgs.nixlore.dev>
+References: <215612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215612/commits/5c3070a693fc1d00e1b16187a2040a48c3087e3a
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,29 +15,52 @@ Content-Transfer-Encoding: 8bit
 Fixes https://github.com/NixOS/nixpkgs/issues/215607
 
 This solution (rather than patching the cmake source) is in line with how the other vulkan layer packages do things
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215612
-base-commit: 51d7844b9d2723fbaca38af31e4914768a3c890f
+ .../tools/vulkan-validation-layers/default.nix  | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+index 17e898301956..efc161095580 100644
+--- a/pkgs/development/tools/vulkan-validation-layers/default.nix
++++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , cmake
+ , pkg-config
++, jq
+ , glslang
+ , libffi
+ , libX11
+@@ -37,15 +38,10 @@ stdenv.mkDerivation rec {
+       hash = "sha256-+VbiXtxzYaF5o+wIrJ+09LmgBdaLv/0VJGFDnBkrXms=";
+     });
+ 
+-  # Include absolute paths to layer libraries in their associated
+-  # layer definition json files.
+-  postPatch = ''
+-    sed "s|\([[:space:]]*set(INSTALL_DEFINES \''${INSTALL_DEFINES} -DRELATIVE_LAYER_BINARY=\"\)\(\$<TARGET_FILE_NAME:\''${TARGET_NAME}>\")\)|\1$out/lib/\2|" -i layers/CMakeLists.txt
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
++    jq
+   ];
+ 
+   buildInputs = [
+@@ -74,6 +70,15 @@ stdenv.mkDerivation rec {
+   # available in Nix sandbox. Fails with VK_ERROR_INCOMPATIBLE_DRIVER.
+   doCheck = false;
+ 
++  # Include absolute paths to layer libraries in their associated
++  # layer definition json files.
++  preFixup = ''
++    for f in "$out"/share/vulkan/explicit_layer.d/*.json "$out"/share/vulkan/implicit_layer.d/*.json; do
++      jq <"$f" >tmp.json ".layer.library_path = \"$out/lib/\" + .layer.library_path"
++      mv tmp.json "$f"
++    done
++  '';
++
+   meta = with lib; {
+     description = "The official Khronos Vulkan validation layers";
+     homepage    = "https://github.com/KhronosGroup/Vulkan-ValidationLayers";
