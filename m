@@ -1,27 +1,29 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: test all versions
-Date: Fri, 10 Feb 2023 07:39:26 +0000
-Message-ID: <215482.rc1102384253@nixpkgs.nixlore.dev>
-In-Reply-To: <215482.rc1101703703@nixpkgs.nixlore.dev>
-References: <215482@nixpkgs.nixlore.dev> <215482.rc1101703703@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: playwright
+Date: Fri, 10 Feb 2023 07:47:38 +0000
+Message-ID: <215450.c1425337900@nixpkgs.nixlore.dev>
+In-Reply-To: <215450@nixpkgs.nixlore.dev>
+References: <215450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1102384253
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215450#issuecomment-1425337900
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-> @@ -1,9 +1,18 @@
-> [...]
-> -}
-> +let
-> +  allK3s = with pkgs; [
-> +    k3s_1_23
-> +    k3s_1_24
-> +    k3s_1_25
-> +    k3s_1_26
-> +  ];
+Ah, now I see what you're trying to do 😉 If you're only looking for the CLI, try something like this:
 
-This changed the structure from a attrlist of tests to an attrlist of attrlists of tests. I guess it doesn't matter.
+```nix
+{
+  users.users.myuser.packages = [
+    (pkgs.runCommand "wrapped-playwright" {} ''
+      mkdir -p "$out/bin"
+      makeWrapper "${pkgs.playwright}/bin/playwright" "$out/bin/playwright" \
+        --set PLAYWRIGHT_BROWSERS_PATH "${pkgs.playwright.browsers}
+    }))
+  ];
+}
+```
+
+This will create a new package with a single binary `playwright`, which is a script that executes the Playwright CLI preconfigured with the environment variable.
