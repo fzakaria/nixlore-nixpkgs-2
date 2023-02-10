@@ -1,19 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE, unable to read dark/light color scheme preference
-Date: Fri, 10 Feb 2023 08:31:45 +0000
-Message-ID: <202810.c1425411810@nixpkgs.nixlore.dev>
-In-Reply-To: <202810@nixpkgs.nixlore.dev>
-References: <202810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudatext: 1.176.0 -> 1.183.0
+Date: Fri, 10 Feb 2023 20:03:54 +0000
+Message-ID: <202881.c1426278144@nixpkgs.nixlore.dev>
+In-Reply-To: <202881@nixpkgs.nixlore.dev>
+References: <202881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202810#issuecomment-1425411810
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202881#issuecomment-1426278144
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So just to elaborate - there were no crashed/failed services, but I used `busctl` to see what service was responsible for `org.freedesktop.portal.Desktop` which turned out to be `xdg-desktop-portal` (I probably should have been able to guess that).
+Result of `nixpkgs-review pr 202881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I then rebooted the machine a few times and every time, the current scheme couldn't be read after start-up but restarting that particular service was enough to make things work.
+  2 packages built:
 
-I'm guessing that whatever component is responsible for providing the portal service with the settings only comes up *after* the portal service is running and that messes it up.
+- cudatext
+- cudatext-gtk
