@@ -1,39 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerd: 1.6.16 -> 1.6.17
-Date: Fri, 10 Feb 2023 21:22:44 +0000
-Message-ID: <215734.patch.e84f1438a124@nixpkgs.nixlore.dev>
-In-Reply-To: <215734@nixpkgs.nixlore.dev>
-References: <215734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-your-shell: init at 1.0.1
+Date: Fri, 10 Feb 2023 21:22:59 +0000
+Message-ID: <215733.rc1103260533@nixpkgs.nixlore.dev>
+In-Reply-To: <215733@nixpkgs.nixlore.dev>
+References: <215733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215734/commits/e84f1438a1241235452b3fdf978784db0e353a0a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215733#discussion_r1103260533
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containerd/containerd/releases/tag/v1.6.17
----
- pkgs/applications/virtualization/containerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/shells/nix-your-shell/update.sh b/pkgs/shells/nix-your-shell/update.sh
+> @@ -0,0 +1,36 @@
+> +#!/usr/bin/env nix-shell
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index d95b37ef1d30..3c76f5679778 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.6.16";
-+  version = "1.6.17";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    hash = "sha256-p2I188MGoxnd7dBAMQ0bM5+GT8z3y9S4cZW2Q99DyzY=";
-+    hash = "sha256-5Kpqgn4g08i8UVw9mfK5gc2wSx4wTk6NIzbT7tzY+ho=";
-   };
- 
-   vendorHash = null;
+This is based on the `rust-analyzer` update script. I checked that it works.
