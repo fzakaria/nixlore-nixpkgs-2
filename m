@@ -1,30 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: add aarch64-linux support
-Date: Fri, 10 Feb 2023 16:37:12 +0000
-Message-ID: <215697.patch.7d9230761a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <215697@nixpkgs.nixlore.dev>
-References: <215697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solo5: mark broken
+Date: Fri, 10 Feb 2023 16:38:58 +0000
+Message-ID: <215691.c1426062242@nixpkgs.nixlore.dev>
+In-Reply-To: <215691@nixpkgs.nixlore.dev>
+References: <215691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215697/commits/7d9230761a4ce8c4c33b0ed4cd4107f3356560bb
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215691#issuecomment-1426062242
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/rpcs3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> This should be filed as an issue, the context is that solo5 needs to be tested.
 
-diff --git a/pkgs/applications/emulators/rpcs3/default.nix b/pkgs/applications/emulators/rpcs3/default.nix
-index d3d5f1e11f5f..8ef49e7b84d9 100644
---- a/pkgs/applications/emulators/rpcs3/default.nix
-+++ b/pkgs/applications/emulators/rpcs3/default.nix
-@@ -82,6 +82,6 @@ gcc11Stdenv.mkDerivation {
-     homepage = "https://rpcs3.net/";
-     maintainers = with maintainers; [ abbradar neonfuz ilian zane ];
-     license = licenses.gpl2Only;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-   };
- }
+I want to mark it broken then.
