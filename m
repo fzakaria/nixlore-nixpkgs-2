@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ympd: Unit hardening
-Date: Thu, 09 Feb 2023 18:10:19 +0000
-Message-ID: <210747.merged.1675966219@nixpkgs.nixlore.dev>
-In-Reply-To: <210747@nixpkgs.nixlore.dev>
-References: <210747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
+Date: Fri, 10 Feb 2023 00:05:06 +0000
+Message-ID: <210579.c1424999757@nixpkgs.nixlore.dev>
+In-Reply-To: <210579@nixpkgs.nixlore.dev>
+References: <210579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210747
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1424999757
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63dd9fb5c8b99209ea9fea0ab9aeb82f2710dba0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/831
