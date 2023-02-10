@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.pygdbmi: 0.10.0.0 -> 0.11.0.0
-Date: Fri, 10 Feb 2023 08:53:46 +0000
-Message-ID: <215655.patch.5873f73df485@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.pygithub: 1.57 -> 1.58.0
+Date: Fri, 10 Feb 2023 08:53:47 +0000
+Message-ID: <215655.patch.79323e84b784@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/5873f73df485346602cd7902b91773beacb3796c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/79323e84b784c14e5743bf5c2d281fe94c19df4a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygdbmi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygithub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
-index af328835752e..7d493a36fc79 100644
---- a/pkgs/development/python-modules/pygdbmi/default.nix
-+++ b/pkgs/development/python-modules/pygdbmi/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/pygithub/default.nix b/pkgs/development/python-modules/pygithub/default.nix
+index f510fcc8d8f4..2eedfb578e2e 100644
+--- a/pkgs/development/python-modules/pygithub/default.nix
++++ b/pkgs/development/python-modules/pygithub/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "pygdbmi";
--  version = "0.10.0.0";
-+  version = "0.11.0.0";
+   pname = "pygithub";
+-  version = "1.57";
++  version = "1.58.0";
+   format = "setuptools";
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "cs01";
-     repo = "pygdbmi";
--    rev = version;
--    sha256 = "0a6b3zyxwdcb671c6lrwxm8fhvsbjh0m8hf1r18m9dha86laimjr";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-JqEDN8Pg/JttyYQbwkxKkLYuxVnvV45VlClD23eaYyc=";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "PyGithub";
+     repo = "PyGithub";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-7CNvSOwDXXcJ082/Fmgr6OtTQeA30yDjt/Oq2nx4vEk=";
++    sha256 = "sha256-DZmKF0C5zexTQ/kbDtTg0FLEocNU4dYMOFCJyvuiV98=";
    };
  
-   nativeCheckInputs = [ gdb ];
+   propagatedBuildInputs = [
