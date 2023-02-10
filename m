@@ -1,19 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SkyLeite" <SkyLeite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alertmanager: add checkConfig option
-Date: Fri, 10 Feb 2023 13:29:28 +0000
-Message-ID: <207093.r1293177705@nixpkgs.nixlore.dev>
-In-Reply-To: <207093@nixpkgs.nixlore.dev>
-References: <207093@nixpkgs.nixlore.dev>
+Subject: Re: Radeon RX 7900 XTX not supported
+Date: Fri, 10 Feb 2023 18:17:47 +0000
+Message-ID: <207552.c1426171811@nixpkgs.nixlore.dev>
+In-Reply-To: <207552@nixpkgs.nixlore.dev>
+References: <207552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207093#pullrequestreview-1293177705
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207552#issuecomment-1426171811
+X-GitHub-Login: SkyLeite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Makes sense. I probably only used this with settings where the unsubstituted string was also a valid alertmanager configuration.
-
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+The current version of Mesa in unstable (22.3) still has quite a few bugs with the 7900 XTX, particularly related to crashes. Looking at the Mesa repository it seems like there have been multiple fixes submitted recently, but unfortunately I couldn't get Mesa 23 (which includes these fixes) to work reliably either.
