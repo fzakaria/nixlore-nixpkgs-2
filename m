@@ -1,33 +1,21 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flit-scm: Fix src hash
-Date: Fri, 10 Feb 2023 11:13:18 +0000
-Message-ID: <215676.patch.6b5fa3bb3bc3@nixpkgs.nixlore.dev>
-In-Reply-To: <215676@nixpkgs.nixlore.dev>
-References: <215676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.7.1 -> 3.7.3
+Date: Fri, 10 Feb 2023 11:15:48 +0000
+Message-ID: <215658.c1425653245@nixpkgs.nixlore.dev>
+In-Reply-To: <215658@nixpkgs.nixlore.dev>
+References: <215658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215676/commits/6b5fa3bb3bc3df52efbdbc5cc15b6b89042c5950
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215658#issuecomment-1425653245
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fetcher params were changed in the previous commit (de08f0ba6dec),
-but the hash wasn't updated.
----
- pkgs/development/python-modules/flit-scm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Indeed only translation fixes.
 
-diff --git a/pkgs/development/python-modules/flit-scm/default.nix b/pkgs/development/python-modules/flit-scm/default.nix
-index 2a209f2b7cd8..6b7c57100017 100644
---- a/pkgs/development/python-modules/flit-scm/default.nix
-+++ b/pkgs/development/python-modules/flit-scm/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "WillDaSilva";
-     repo = "flit_scm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-K5sH+oHgX/ftvhkY+vIg6wUokAP96YxrTWds3tnEtyg=";
-+    hash = "sha256-2nx9kWq/2TzauOW+c67g9a3JZ2dhBM4QzKyK/sqWOPo=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+changelog at https://github.com/nextcloud/desktop/blob/master/CHANGELOG.md .
+In it I found for 3.7.X:
+" Add a nix flake for easy building and dev environments by @claucambra in https://github.com/nextcloud/desktop/pull/5007"
+
+wow :)
