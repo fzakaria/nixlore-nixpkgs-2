@@ -1,40 +1,34 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Keshav Kini" <keshav.kini@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slack: silence stdout spam
-Date: Fri, 10 Feb 2023 06:50:22 +0000
-Message-ID: <215641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slack: silence stdout spam
+Date: Fri, 10 Feb 2023 06:50:23 +0000
+Message-ID: <215641.patch.928b6469418f@nixpkgs.nixlore.dev>
+In-Reply-To: <215641@nixpkgs.nixlore.dev>
+References: <215641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215641/commits/928b6469418f43df2ef4616ef650d30483de9429
 X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Slack desktop app prints way too many messages to stdout which clog up the syslog / journald log.  This commit changes the wrapper for the app so that it passes `--silent`, disabling those verbose messages.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Slack desktop app prints way too many messages to stdout which
+clog up the syslog / journald log.  This commit changes the wrapper
+for the app so that it passes `--silent`, disabling those verbose
+messages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/215641
-base-commit: 79654bc109e9f2bcafc3e173ec0c00f52f5f6489
+ .../applications/networking/instant-messengers/slack/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 7bd88eaa7545..924b29e688a4 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -172,6 +172,7 @@ let
+       makeWrapper $out/lib/slack/slack $out/bin/slack \
+         --prefix XDG_DATA_DIRS : $GSETTINGS_SCHEMAS_PATH \
+         --suffix PATH : ${lib.makeBinPath [xdg-utils]} \
++        --add-flags "--silent" \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+ 
+       # Fix the desktop link
