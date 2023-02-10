@@ -1,42 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.nettigo-air-monitor: 1.6.0 -> 2.1.0
-Date: Fri, 10 Feb 2023 08:52:55 +0000
-Message-ID: <215655.patch.87a829d6c381@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.networkx: 2.8.8 -> 3.0
+Date: Fri, 10 Feb 2023 08:52:56 +0000
+Message-ID: <215655.patch.a3ba890a6fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <215655@nixpkgs.nixlore.dev>
 References: <215655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/87a829d6c381fe60ad8a593779976a0eeddd91eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215655/commits/a3ba890a6fb98303a7154e507313e82d89c8aab7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nettigo-air-monitor/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/networkx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-index 71cd3b9a260d..58f65b6e3d46 100644
---- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-+++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-@@ -14,7 +14,7 @@
- 
+diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
+index 01e21ae877fd..90e2afc39e1d 100644
+--- a/pkgs/development/python-modules/networkx/default.nix
++++ b/pkgs/development/python-modules/networkx/default.nix
+@@ -11,12 +11,12 @@
  buildPythonPackage rec {
-   pname = "nettigo-air-monitor";
--  version = "1.6.0";
-+  version = "2.1.0";
-   format = "setuptools";
- 
+   pname = "networkx";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.8.8";
++  version = "3.0";
    disabled = pythonOlder "3.8";
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "bieniu";
-     repo = pname;
--    rev = version;
--    hash = "sha256-86YEpn3rI6Y4v0pcNk+/4tHCUzXpXZN5xwV9M/1gZ8U=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-6pLdaBeyTIrsAzkr83Iywta+K4Vx3nt0QyL8opHNwV8=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-Iw04gRevhw/OVkejxSQB/PdT6Ucg5uprQZelNVZIiF4=";
++    sha256 = "sha256-mpmSNFNTYYrpgznCtj2CAcOBwpRPOKKrSctFpMZn5BI=";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ decorator setuptools ];
