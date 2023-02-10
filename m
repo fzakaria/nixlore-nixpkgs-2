@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s: test all versions
-Date: Fri, 10 Feb 2023 08:05:01 +0000
-Message-ID: <215482.rc1102406052@nixpkgs.nixlore.dev>
-In-Reply-To: <215482.rc1101703703@nixpkgs.nixlore.dev>
-References: <215482@nixpkgs.nixlore.dev> <215482.rc1101703703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nitter: add replaceReddit option
+Date: Fri, 10 Feb 2023 08:28:17 +0000
+Message-ID: <215130.merged.1676017697@nixpkgs.nixlore.dev>
+In-Reply-To: <215130@nixpkgs.nixlore.dev>
+References: <215130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215482#discussion_r1102406052
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215130
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-> @@ -1,9 +1,18 @@
-> [...]
-> -}
-> +let
-> +  allK3s = with pkgs; [
-> +    k3s_1_23
-> +    k3s_1_24
-> +    k3s_1_25
-> +    k3s_1_26
-> +  ];
-
-Yeah, that's intentional ;)
+Merged into master as 06972ea1fe235d6214cf5f4316e3d24a3c36a73b.
