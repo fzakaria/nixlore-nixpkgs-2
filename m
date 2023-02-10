@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] mutagen-compose: 0.16.4 -> 0.16.5
-Date: Fri, 10 Feb 2023 14:30:44 +0000
-Message-ID: <215689.patch.8a7754850615@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] pianotrans: 1.0 -> 1.0.1
+Date: Fri, 10 Feb 2023 14:30:45 +0000
+Message-ID: <215689.patch.ea6433ba8bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/8a77548506154e2b5d85883cab8b33aac22cd01d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/ea6433ba8bfcab69cd0928630f05f37ed3df1d65
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/mutagen-compose/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/audio/pianotrans/default.nix | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/audio/pianotrans/default.nix
 
-diff --git a/pkgs/tools/misc/mutagen-compose/default.nix b/pkgs/tools/misc/mutagen-compose/default.nix
-index 669ad1d3aea2..1cd914bec657 100644
---- a/pkgs/tools/misc/mutagen-compose/default.nix
-+++ b/pkgs/tools/misc/mutagen-compose/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mutagen-compose";
--  version = "0.16.0";
-+  version = "0.16.5";
- 
-   src = fetchFromGitHub {
-     owner = "mutagen-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fr4Emw8S7Uu0I08Yxha+hzZF54cJZ8UQgWF4GGvWDu0=";
-+    sha256 = "sha256-Rn3aXwez/WUGpuRvA6lkuECchpYek8KDMh6xzZOV9v0=";
-   };
- 
--  vendorSha256 = "sha256-P6FnDp+nEEZM/7uvSb9Zkrn2zLha816A82xN2AFNgWc=";
-+  vendorHash = "sha256-EkLeB2zUJkKCWsJxMiYHSDgr0/8X24MT0Jp0nuYebds=";
- 
-   doCheck = false;
- 
+diff --git a/pkgs/applications/audio/pianotrans/default.nix b/pkgs/applications/audio/pianotrans/default.nix
+new file mode 100644
+index 000000000000..e5848de03dac
+--- /dev/null
++++ b/pkgs/applications/audio/pianotrans/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, fetchFromGitHub
++, python3
++, ffmpeg
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "pianotrans";
++  version = "1.0.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "azuwis";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-gRbyUQmPtGvx5QKAyrmeJl0stp7hwLBWwjSbJajihdE=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    piano-transcription-inference
++    torch
++    tkinter
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  makeWrapperArgs = [
++    ''--prefix PATH : "${lib.makeBinPath [ ffmpeg ]}"''
++  ];
++
++  meta = with lib; {
++    description = "Simple GUI for ByteDance's Piano Transcription with Pedals";
++    homepage = "https://github.com/azuwis/pianotrans";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azuwis ];
++  };
++}
