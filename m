@@ -1,39 +1,61 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_041/100]_terraform-providers.aws:_4.54.0_=E2=86=92_4.55.?= =?utf-8?q?0?=
-Date: Fri, 10 Feb 2023 14:30:14 +0000
-Message-ID: <215689.patch.e888eedfc1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] openocd: 0.11.0 -> 0.12.0
+Date: Fri, 10 Feb 2023 14:30:15 +0000
+Message-ID: <215689.patch.0a292e4deaad@nixpkgs.nixlore.dev>
 In-Reply-To: <215689@nixpkgs.nixlore.dev>
 References: <215689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/e888eedfc1d01d5721e4b334e49635b2d60d7a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215689/commits/0a292e4deaad225a55a2e7a294258b82490ba790
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Remove upstreamed patch which now fails to apply.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index fe9620b4f6eb..76647ede165a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,13 +110,13 @@
-     "vendorHash": null
-   },
-   "aws": {
--    "hash": "sha256-gAIZQIljgrYNtaDrPqWnd7K0rQkKz67hQWJyVgs4ZNs=",
-+    "hash": "sha256-WBb1cio+vxt7QM3bM1T2OEusHXpQs/bjUFxRGCFTbIE=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v4.54.0",
-+    "rev": "v4.55.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-9YvQP1QWnT2Rb9D65j6g2edxTDaoGisVlQWFNnH4lSs="
-+    "vendorHash": "sha256-WndEg+n0hId7R35OeHamP+OxzzRee7f+qXIhWmos8WI="
-   },
-   "azuread": {
-     "hash": "sha256-StoT7ujiJhEMpQ4wMN/qzILFxJ18ZkgLkY56LwxKY+Y=",
+Fixes https://github.com/NixOS/nixpkgs/issues/190866
+---
+ pkgs/development/embedded/openocd/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/embedded/openocd/default.nix b/pkgs/development/embedded/openocd/default.nix
+index c80f5f3dd573..5ffb9071534b 100644
+--- a/pkgs/development/embedded/openocd/default.nix
++++ b/pkgs/development/embedded/openocd/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, fetchpatch
+ , fetchurl
+ , pkg-config
+ , hidapi
+@@ -11,10 +10,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openocd";
+-  version = "0.11.0";
++  version = "0.12.0";
+   src = fetchurl {
+     url = "mirror://sourceforge/project/${pname}/${pname}/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "0z8y7mmv0mhn2l5gs3vz6l7cnwak7agklyc7ml33f7gz99rwx8s3";
++    sha256 = "sha256-ryVHiL6Yhh8r2RA/5uYKd07Jaow3R0Tu+Rl/YEMHWvo=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -22,15 +21,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [ hidapi libftdi1 libusb1 ]
+     ++ lib.optional stdenv.isLinux libgpiod;
+ 
+-  patches = [
+-    # Patch is upstream, so can be removed when OpenOCD 0.12.0 or later is released.
+-    (fetchpatch
+-      {
+-        url = "https://github.com/openocd-org/openocd/commit/cff0e417da58adef1ceef9a63a99412c2cc87ff3.patch";
+-        sha256 = "Xxzf5miWy4S34sbQq8VQdAbY/oqGyhL/AJxiEPRuj3Q=";
+-      })
+-  ];
+-
+   configureFlags = [
+     "--disable-werror"
+     "--enable-jtag_vpi"
