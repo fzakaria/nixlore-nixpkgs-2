@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texinfo: 6.8 -> 7.0.2
-Date: Fri, 10 Feb 2023 20:37:31 +0000
-Message-ID: <215699.rc1103219974@nixpkgs.nixlore.dev>
-In-Reply-To: <215699.rc1103177112@nixpkgs.nixlore.dev>
-References: <215699@nixpkgs.nixlore.dev> <215699.rc1103177112@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2023 20:39:32 +0000
+Message-ID: <215699.rc1103221558@nixpkgs.nixlore.dev>
+In-Reply-To: <215699.rc1103157771@nixpkgs.nixlore.dev>
+References: <215699@nixpkgs.nixlore.dev> <215699.rc1103157771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103219974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/215699#discussion_r1103221558
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
 > -  texinfo = texinfo6;
 > +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
-> +  texinfo = texinfo7;
 
-I have corrected the typo in the commit message—thanks for noticing and pointing it out—and divided the addition of texinfo 7.0.2 and making that the default version into separate commits.
-
-What are your thoughts on [@trofi's comment](https://github.com/NixOS/nixpkgs/pull/215699#pullrequestreview-1293873954), @AndersonTorres?
+Yes, texinfo is used by several packages.
+Regarding "versioned files (and attributes)" I followed the same style that exists currently; happy to change it if folks agree that is an improvement or how it should be done.
